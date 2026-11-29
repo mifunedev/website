@@ -1,8 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ExternalLink, Headphones } from "lucide-react";
+import { ArrowRight, Check, Copy, ExternalLink, Headphones } from "lucide-react";
 import { OFFERING_URLS } from "@/config/offerings";
+
+const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
 const flowNodes = [
   {
@@ -27,6 +30,49 @@ const flowNodes = [
   },
 ] as const;
 
+const InstallCommand = () => {
+  const [copied, setCopied] = useState(false);
+
+  const copyCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(INSTALL_COMMAND);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <div className="mx-auto mb-3 flex w-full max-w-2xl min-w-0 items-center gap-3 rounded-xl border border-green-500/40 bg-card/90 py-2 pl-4 pr-2 text-left shadow-lg lg:mx-0">
+      <span aria-hidden="true" className="shrink-0 font-mono text-sm text-oh-accent">
+        $
+      </span>
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm text-foreground sm:text-base">
+        {INSTALL_COMMAND}
+      </code>
+      <button
+        type="button"
+        onClick={copyCommand}
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border px-3 font-montserrat text-sm font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+      >
+        {copied ? (
+          <Check className="h-4 w-4 text-oh-accent" aria-hidden="true" />
+        ) : (
+          <Copy className="h-4 w-4" aria-hidden="true" />
+        )}
+        <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
+        <span className="sr-only sm:hidden">
+          {copied ? "Copied install command" : "Copy install command"}
+        </span>
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? "Install command copied to clipboard" : ""}
+      </span>
+    </div>
+  );
+};
+
 const HeroSection = () => {
   const shouldReduceMotion = useReducedMotion();
 
@@ -46,6 +92,23 @@ const HeroSection = () => {
             isolated, and still working after you disconnect. Self-host it, or
             start free in your browser.
           </p>
+
+          <p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            Install AGRO in one line
+          </p>
+
+          <InstallCommand />
+
+          <a
+            href={OFFERING_URLS.cloud}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="decoration-current/40 mb-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-1 font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+          >
+            Or try the Mifune Console in your browser at console.mifune.dev
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
 
           <div className="mb-3 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
             <a
