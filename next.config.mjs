@@ -1,10 +1,9 @@
 import withPWAInit from "@ducanh2912/next-pwa";
 import { createMDX } from "fumadocs-mdx/next";
-import { agroHostRedirects } from "./src/config/agro-redirects.ts";
 
 const withMDX = createMDX();
 
-const INSTALLER_FILES = ["install.sh", "get-agro.sh", "agro.js", "oh.js"];
+const INSTALLER_FILES = ["install.sh", "get-agro.sh", "agro.js"];
 
 const withPWA = withPWAInit({
   cacheOnFrontEndNav: true,
@@ -22,7 +21,7 @@ const withPWA = withPWAInit({
     disableDevLogs: true,
     runtimeCaching: [
       {
-        urlPattern: /^https?:\/\/[^/]+\/(?:install\.sh|get-agro\.sh|agro\.js|oh\.js)(?:[?#].*)?$/i,
+        urlPattern: /^https?:\/\/[^/]+\/(?:install\.sh|get-agro\.sh|agro\.js)(?:[?#].*)?$/i,
         handler: "NetworkOnly",
         options: { cacheName: "agro-installers" },
       },
@@ -77,7 +76,6 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...agroHostRedirects(INSTALLER_FILES),
       { source: "/docs/agro", destination: "/docs/agro/intro", permanent: true },
       { source: "/case-studies", destination: "/", permanent: false },
       {

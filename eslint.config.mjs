@@ -14,7 +14,6 @@ export default defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/agro.js",
-    "public/oh.js",
     "public/install.sh",
     "public/get-agro.sh",
     "public/sw.js",

@@ -43,7 +43,7 @@ npm install -g @mifune/agro
 Without Node, use the release script. It installs `agro` to `~/.local/bin/agro` and offers to install Node:
 
 ```bash
-curl -fsSL https://github.com/mifunedev/agro/releases/latest/download/install.sh | bash
+curl -fsSL https://mifune.dev/install.sh | bash
 ```
 
 To read the script before it runs, download it first, then run `bash install.sh`. [Installation](/docs/agro/installation) covers the review-first install, the PATH rules, and upgrades. Run `agro --version` to confirm the install.

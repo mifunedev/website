@@ -8,7 +8,7 @@ import {
 
 const TAG = "build-oh-cli";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const DESTS = ["agro.js", "oh.js"].map((name) => join(ROOT, "public", name));
+export const DESTS = ["agro.js"].map((name) => join(ROOT, "public", name));
 
 export async function mirrorBundle({
   fetchImpl = globalThis.fetch.bind(globalThis),
