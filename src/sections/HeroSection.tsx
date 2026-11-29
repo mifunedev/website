@@ -44,11 +44,11 @@ const InstallCommand = () => {
   };
 
   return (
-    <div className="mx-auto mb-3 flex w-full max-w-2xl min-w-0 items-center gap-3 rounded-xl border border-green-500/40 bg-card/90 py-2 pl-4 pr-2 text-left shadow-lg lg:mx-0">
-      <span aria-hidden="true" className="shrink-0 font-mono text-sm text-oh-accent">
+    <div className="mx-auto mb-3 flex w-full min-w-0 max-w-2xl items-center gap-2 overflow-hidden rounded-xl border border-green-500/40 bg-card/90 py-2 pl-3 pr-2 text-left shadow-lg sm:gap-3 sm:pl-4 lg:mx-0">
+      <span aria-hidden="true" className="shrink-0 font-mono text-xs text-oh-accent sm:text-sm">
         $
       </span>
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-sm text-foreground sm:text-base">
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-foreground [scrollbar-width:thin] sm:text-sm md:text-base">
         {INSTALL_COMMAND}
       </code>
       <button
@@ -77,12 +77,12 @@ const HeroSection = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden px-4 pb-16 pt-28 sm:pt-32">
+    <section className="relative flex min-h-svh min-w-0 max-w-full flex-col overflow-x-clip px-4 pb-16 pt-28 sm:pt-32">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
-      <div className="absolute left-1/2 top-1/4 h-112 w-[min(50rem,100vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]" />
+      <div className="absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]" />
 
-      <div className="relative mx-auto my-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div className="text-center lg:text-left">
+      <div className="relative mx-auto my-auto grid w-full min-w-0 max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="min-w-0 max-w-full text-center lg:text-left">
           <h1 className="mb-6 text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-6xl lg:leading-none">
             A portable home for autonomous coding agents.
           </h1>
@@ -103,9 +103,11 @@ const HeroSection = () => {
             href={OFFERING_URLS.cloud}
             target="_blank"
             rel="noopener noreferrer"
-            className="decoration-current/40 mb-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-1 font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="decoration-current/40 mb-6 inline-flex min-h-11 w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-md px-1 text-pretty font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus lg:w-auto lg:justify-start"
           >
-            Or try the Mifune Console in your browser at console.mifune.dev
+            <span className="min-w-0 text-wrap wrap-break-word">
+              Or try the Mifune Console in your browser at console.mifune.dev
+            </span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
@@ -139,10 +141,12 @@ const HeroSection = () => {
 
           <a
             href={OFFERING_URLS.support}
-            className="decoration-current/40 inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-1 font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="decoration-current/40 inline-flex min-h-11 w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-md px-1 text-pretty font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus lg:w-auto lg:justify-start"
           >
-            <Headphones className="h-4 w-4" aria-hidden="true" />
-            Need hands-on help? Explore Mifune engineering support
+            <Headphones className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="min-w-0 text-wrap wrap-break-word">
+              Need hands-on help? Explore Mifune engineering support
+            </span>
           </a>
 
           <p className="mt-4 font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
@@ -157,7 +161,7 @@ const HeroSection = () => {
           transition={
             shouldReduceMotion ? { duration: 0 } : { duration: 0.6, delay: 0.3 }
           }
-          className="relative mx-auto w-full min-w-0 max-w-xl px-1 pb-12 pt-5 sm:px-5 sm:pb-10 lg:px-0 lg:py-7"
+          className="relative mx-auto w-full min-w-0 max-w-xl overflow-x-clip px-1 pb-12 pt-5 sm:px-5 sm:pb-10 lg:overflow-visible lg:px-0 lg:py-7"
           aria-labelledby="cloud-operating-model-caption"
         >
           <div
