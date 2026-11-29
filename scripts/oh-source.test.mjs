@@ -110,17 +110,55 @@ test("no ref setting means the latest release", () => {
   assert.equal(payload.REF, "");
 });
 
-const json = (body, status = 200, headers = {}) =>
-  new Response(JSON.stringify(body), { status, headers });
+const redirect = (location, status = 302) =>
+  new Response(null, { status, headers: location === undefined ? {} : { location } });
 
-test("resolveReleaseTag asks GitHub for the latest release by default", async () => {
-  const urls = [];
-  const fetchImpl = async (url) => {
-    urls.push(String(url));
-    return json({ tag_name: "v0.18.1" });
+test("resolveReleaseTag reads the tag from the releases/latest redirect", async () => {
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url: String(url), redirect: options.redirect });
+    return redirect("https://github.com/mifunedev/agro/releases/tag/v0.18.1");
   };
   assert.equal(await resolveReleaseTag({ ref: "", fetchImpl }), "v0.18.1");
-  assert.deepEqual(urls, ["https://api.github.com/repos/mifunedev/agro/releases/latest"]);
+  assert.deepEqual(calls, [{ url: "https://github.com/mifunedev/agro/releases/latest", redirect: "manual" }]);
+});
+
+test("a relative Location resolves against github.com", async () => {
+  const fetchImpl = async () => redirect("/mifunedev/agro/releases/tag/v0.18.2", 301);
+  assert.equal(await resolveReleaseTag({ ref: "", fetchImpl }), "v0.18.2");
+});
+
+test("an encoded tag in the Location is decoded", async () => {
+  const fetchImpl = async () => redirect("https://github.com/mifunedev/agro/releases/tag/v1.0.0%2Drc.1");
+  assert.equal(await resolveReleaseTag({ ref: "", fetchImpl }), "v1.0.0-rc.1");
+});
+
+const assertFatal = (pattern) => (err) => {
+  assert.ok(err instanceof MirrorError);
+  assert.equal(err.transient, false);
+  assert.match(err.message, pattern);
+  return true;
+};
+
+test("a redirect without a Location is fatal", async () => {
+  const fetchImpl = async () => redirect(undefined);
+  await assert.rejects(() => resolveReleaseTag({ ref: "", fetchImpl }), assertFatal(/Location null/));
+});
+
+test("a Location outside the repository's release tags is fatal", async () => {
+  for (const location of [
+    "https://github.com/someone/else/releases/tag/v1.0.0",
+    "https://github.com/mifunedev/agro/releases",
+    "https://github.com/mifunedev/agro/releases/tag/",
+  ]) {
+    const fetchImpl = async () => redirect(location);
+    await assert.rejects(() => resolveReleaseTag({ ref: "", fetchImpl }), assertFatal(/unexpected Location/));
+  }
+});
+
+test("a 200 page instead of a redirect is fatal", async () => {
+  const fetchImpl = async () => new Response("<html></html>", { status: 200 });
+  await assert.rejects(() => resolveReleaseTag({ ref: "", fetchImpl }), assertFatal(/does not resolve .*HTTP 200/));
 });
 
 test("an explicit ref overrides the latest release without a lookup", async () => {
@@ -131,24 +169,18 @@ test("an explicit ref overrides the latest release without a lookup", async () =
 });
 
 test("a missing latest release is fatal", async () => {
-  const fetchImpl = async () => json({ message: "Not Found" }, 404);
-  await assert.rejects(
-    () => resolveReleaseTag({ ref: "", fetchImpl }),
-    (err) => {
-      assert.ok(err instanceof MirrorError);
-      assert.equal(err.transient, false);
-      assert.match(err.message, /latest release/);
-      return true;
-    },
-  );
+  const fetchImpl = async () => new Response("Not Found", { status: 404 });
+  await assert.rejects(() => resolveReleaseTag({ ref: "", fetchImpl }), assertFatal(/latest release .*HTTP 404/));
 });
 
-test("a rate-limited or unreachable release lookup is transient", async () => {
-  const limited = async () => json({}, 403, { "x-ratelimit-remaining": "0" });
-  await assert.rejects(
-    () => resolveReleaseTag({ ref: "", fetchImpl: limited }),
-    (err) => err instanceof MirrorError && err.transient === true,
-  );
+test("a throttled or unreachable release lookup is transient", async () => {
+  for (const status of [429, 500, 503]) {
+    const fetchImpl = async () => new Response("", { status });
+    await assert.rejects(
+      () => resolveReleaseTag({ ref: "", fetchImpl }),
+      (err) => err instanceof MirrorError && err.transient === true,
+    );
+  }
   const down = async () => {
     throw new Error("ECONNRESET");
   };
@@ -159,7 +191,7 @@ test("a rate-limited or unreachable release lookup is transient", async () => {
 });
 
 test("an unsafe tag name from GitHub is rejected", async () => {
-  const fetchImpl = async () => json({ tag_name: "-v1;rm" });
+  const fetchImpl = async () => redirect("https://github.com/mifunedev/agro/releases/tag/-v1%3Brm");
   await assert.rejects(() => resolveReleaseTag({ ref: "", fetchImpl }), /not a valid ref/);
 });
 
