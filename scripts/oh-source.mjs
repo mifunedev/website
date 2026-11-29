@@ -63,10 +63,10 @@ function authHeaders() {
 
 const defaultFetch = () => globalThis.fetch.bind(globalThis);
 
-export async function get(url, fetchImpl, headers = {}) {
+export async function get(url, fetchImpl, headers = {}, options = {}) {
   let res;
   try {
-    res = await fetchImpl(url, { headers: { ...headers, ...authHeaders() } });
+    res = await fetchImpl(url, { ...options, headers: { ...headers, ...authHeaders() } });
   } catch (err) {
     throw classifyFetchError(err);
   }
@@ -79,14 +79,38 @@ export async function get(url, fetchImpl, headers = {}) {
 
 export async function resolveReleaseTag({ ref = REF, fetchImpl = defaultFetch() } = {}) {
   if (ref) return assertSafeRef(ref, "AGRO_SCRIPTS_REF");
-  const url = `https://api.github.com/repos/${REPO}/releases/latest`;
-  const res = await get(url, fetchImpl, { accept: "application/vnd.github+json" });
-  if (!res.ok) {
+  const url = `https://github.com/${REPO}/releases/latest`;
+  const res = await get(url, fetchImpl, {}, { redirect: "manual" });
+  if (res.status < 300 || res.status >= 400) {
     throw new MirrorError(`latest release of ${REPO} does not resolve (${url} -> HTTP ${res.status})`);
   }
-  const { tag_name: tag } = await res.json();
-  if (!tag) throw new MirrorError(`latest release of ${REPO} has no tag_name`);
+  const location = res.headers.get("location");
+  const tag = releaseTagFromLocation(location, url);
+  if (!tag) {
+    throw new MirrorError(
+      `latest release of ${REPO} redirects to an unexpected Location ${JSON.stringify(location)} (${url} -> HTTP ${res.status})`,
+    );
+  }
   return assertSafeRef(tag, "tag_name");
+}
+
+function releaseTagFromLocation(location, base) {
+  if (!location) return "";
+  let pathname;
+  try {
+    pathname = new URL(location, base).pathname;
+  } catch {
+    return "";
+  }
+  const prefix = `/${REPO}/releases/tag/`;
+  if (!pathname.startsWith(prefix)) return "";
+  const encoded = pathname.slice(prefix.length);
+  if (!encoded || encoded.includes("/")) return "";
+  try {
+    return decodeURIComponent(encoded);
+  } catch {
+    return "";
+  }
 }
 
 export function releaseAssetUrl(tag, asset) {
