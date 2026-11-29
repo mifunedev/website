@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Check, Copy, ExternalLink, Headphones } from "lucide-react";
+import { Check, Copy, ExternalLink, Headphones } from "lucide-react";
 import { OFFERING_URLS } from "@/config/offerings";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
@@ -44,7 +44,7 @@ const InstallCommand = () => {
   };
 
   return (
-    <div className="mx-auto mb-3 flex w-full min-w-0 max-w-2xl items-center gap-2 overflow-hidden rounded-xl border border-green-500/40 bg-card/90 py-2 pl-3 pr-2 text-left shadow-lg sm:gap-3 sm:pl-4 lg:mx-0">
+    <div className="mx-auto mb-6 flex w-full min-w-0 max-w-2xl items-center gap-2 overflow-hidden rounded-xl border border-green-500/40 bg-card/90 py-2 pl-3 pr-2 text-left shadow-lg sm:gap-3 sm:pl-4 lg:mx-0">
       <span aria-hidden="true" className="shrink-0 font-mono text-xs text-oh-accent sm:text-sm">
         $
       </span>
@@ -98,19 +98,6 @@ const HeroSection = () => {
           </p>
 
           <InstallCommand />
-
-          <a
-            href={OFFERING_URLS.cloud}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="decoration-current/40 mb-6 inline-flex min-h-11 w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-md px-1 text-pretty font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus lg:w-auto lg:justify-start"
-          >
-            <span className="min-w-0 text-wrap wrap-break-word">
-              Or try the Mifune Console in your browser at console.mifune.dev
-            </span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
 
           <div className="mb-3 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
             <a
