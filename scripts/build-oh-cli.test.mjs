@@ -29,14 +29,14 @@ function releaseFetch(assets) {
   return { fetchImpl, requested };
 }
 
-test("the release bundle is served at public/agro.js and public/oh.js", () => {
-  assert.deepEqual(DESTS, [join(ROOT, "public", "agro.js"), join(ROOT, "public", "oh.js")]);
+test("the release bundle is served at public/agro.js", () => {
+  assert.deepEqual(DESTS, [join(ROOT, "public", "agro.js")]);
 });
 
 test("mirrors agro.js from the release of the resolved tag", async () => {
   const out = mkdtempSync(join(tmpdir(), "agro-cli-out-"));
   try {
-    const dests = [join(out, "agro.js"), join(out, "oh.js")];
+    const dests = [join(out, "agro.js")];
     const { fetchImpl, requested } = releaseFetch({
       "v0.18.1": { "agro.js": bundle("0.18.1") },
       "v0.17.0": { "agro.js": bundle("0.17.0") },

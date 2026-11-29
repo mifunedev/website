@@ -88,7 +88,7 @@ agro shell my-agent
 Without Node on the host, install `agro` with the bootstrap script instead of npm:
 
 ```bash
-curl -fsSL https://github.com/mifunedev/agro/releases/latest/download/install.sh | bash
+curl -fsSL https://mifune.dev/install.sh | bash
 ```
 
 `agro sandbox install docker` runs from any directory. The full docs are in the [Quickstart](/docs/agro/quickstart). The source is at [github.com/mifunedev/agro](https://github.com/mifunedev/agro). Send issues and pull requests. To improve BYOH, bring _your_ harness rules and tell me what is missing.
