@@ -39,8 +39,8 @@
         "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run build` exit 0."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted: docs updated (reasoned via diff); npm test (101/101), npm run lint, npm run check:docs-drift (128 files), npm run check:ste (30 files, 0 findings), npm run build (84 pages) all executed, exit 0.",
       "dependsOn": [
         "US-001"
       ],
@@ -48,7 +48,8 @@
         "content/docs/console/free-tier.md",
         "content/docs/console/getting-started.md",
         "content/docs/index.md"
-      ]
+      ],
+      "commit": "5a871ba1d0e062e85f2874d95c8550a6f726037b"
     },
     {
       "id": "US-003",
