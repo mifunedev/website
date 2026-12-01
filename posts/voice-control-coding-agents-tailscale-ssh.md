@@ -59,16 +59,18 @@ ssh mifune@brain-console.tail1234.ts.net whoami
 ssh mifune@brain-legion.tail1234.ts.net whoami
 ```
 
-Both commands should print `mifune`. For a first voice request, try “On the Mifune Console Brain, open the Codex workspace in Herdr and ask the supervisor for a status update.”
+Both commands should print `mifune`. For a first voice request, try this:
+
+> Ask the Antigravity workspace in the supervisor tab on brain-console for a status update.
 
 ## How the Herdr supervisor drives advisor tabs
 
-Herdr is the terminal session manager on each Brain. I keep a separate workspace for each harness I use, including `claude`, `antigravity`, `codex`, and `pi`. Every workspace has a `supervisor` tab. Asking for “the Codex supervisor on brain-console” names the destination machine and the active workspace.
+Herdr is the terminal session manager on each Brain. I keep a separate workspace for each harness I use, including `claude`, `antigravity`, `codex`, and `pi`. Every workspace has a `supervisor` tab. For the voice request above, Grokbot connects to `brain-console`, selects the `antigravity` workspace in Herdr, and addresses its `supervisor` tab.
 
 ```mermaid
 flowchart LR
     bot["🎙️ Grokbot"] -->|via SSH| sup
-    subgraph ws["Selected Herdr workspace"]
+    subgraph ws["Antigravity workspace"]
         sup["supervisor"] -->|creates and drives| adv["advisor-* tabs"]
     end
 ```
@@ -79,9 +81,9 @@ The supervisor creates tabs with the prefix `advisor-` in its own workspace and 
 
 For example, suppose a branch fails its build on the Hand. I could ask Grokbot the following.
 
-> Ask the Codex supervisor on brain-console to find the first failing test on this branch. Run the test on the Hand and bring back the test name and the assertion that failed.
+> Ask the Antigravity workspace in the supervisor tab on brain-console to find the first failing test on this branch. Run the test on the Hand and bring back the test name and the assertion that failed.
 
-Grokbot connects to `brain-console` and sends the request to `supervisor` in the `codex` workspace. The supervisor can open a tab such as `advisor-test-failure` to drive the investigation. The test process runs against the checkout on the Hand. The advisor can quote the test name, the expected value, and the value the code returned.
+Grokbot connects to `brain-console` and sends the request to `supervisor` in the `antigravity` workspace. The supervisor can open a tab such as `advisor-test-failure` to drive the investigation. The test process runs against the checkout on the Hand. The advisor can quote the test name, the expected value, and the value the code returned.
 
 The supervisor already has the branch name and test output. My next voice request can be short. “Which commit changed the expected value?”
 
