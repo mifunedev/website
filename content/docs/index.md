@@ -20,7 +20,7 @@ Each page of this guide covers one task:
 - [Nodes](/docs/console/nodes): create, rename, restart, pause, resume, rebuild, and destroy a node.
 - [Connect](/docs/console/connect): open a node in the browser editor, the browser terminal, the remote desktop, or SSH.
 - [Snapshots](/docs/console/snapshots): save the workspace of a node, restore it, or create a new node from it.
-- [Free tier](/docs/console/free-tier): use the free node and its 24 running hours each UTC month.
+- [Free tier](/docs/console/free-tier): use up to two free nodes (`n2` or `n4`) with 12 shared running hours each UTC month.
 - [Billing](/docs/console/billing): add a card with **Add card** and read your usage in **Usage & spend**.
 - [Organizations](/docs/console/organizations): share nodes with members and give each member a role.
 - [API tokens](/docs/console/api-tokens): call the Console API from a script.

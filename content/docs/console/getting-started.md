@@ -41,7 +41,7 @@ To create an organization, do these steps:
 
 ## Create your first free node
 
-The free node is available only in your personal space. A free node always uses the `n4` size. You can have up to three free nodes at a time. The free nodes share 24 running hours each UTC month.
+The free tier is available only in your personal space. Free-tier enrollment caps at 50 seats. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share 12 running hours each UTC month. A paused free node keeps its workspace for 7 days.
 
 1. In the context switcher, select your personal space.
 2. On the **Nodes** page, select **Create free node**. If the page does not show this button, select **Create node**. The **Create your free node** page opens.
@@ -63,7 +63,7 @@ The free node is available only in your personal space. A free node always uses 
    Callouts: 1 is the **Running** status.
 
 
-A free node pauses when the free hours of the month run out. For the free-tier limits, read [Free tier](/docs/console/free-tier).
+When the free hours of the month run out, cutoff pause pauses each running free node. For all free-tier limits, read [Free tier](/docs/console/free-tier).
 
 ## After you connect
 
