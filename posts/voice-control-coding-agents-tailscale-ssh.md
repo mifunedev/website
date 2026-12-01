@@ -21,13 +21,16 @@ flowchart TD
     net -->|SSH to brain-console| consoleBrain["🧠 Mifune Console Brain · VM"]
     net -->|SSH to brain-legion| legion["🧠 Legion Brain · Docker container"]
     consoleBrain -->|builds and tests| hand["🖐️ Hand VM · separate capacity"]
-    legion -->|mounted Docker socket| docker["Host Docker daemon"]
-    docker -->|runs builds and tests in| localHand["🖐️ mifunetu Hand container"]
+    legion -->|host Docker socket| localHand["`🖐️ mifunetu · default sandbox
+Herdr manages the dev environment`"]
+    localHand -->|manages via Docker socket| services["Project service containers"]
 ```
 
 **On Mifune Console**, the Brain and Hand each run on their own node. For a small Brain, the `n4` spec provides 2 vCPUs and 4 GB of RAM for Herdr and the coding agent. I run builds and tests on the Hand node so a test suite can use its memory while the Brain stays available for voice requests. [Mifune Console node specs](/docs/console/nodes#node-specs) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
 
-**On the Legion**, the Brain and Hand are sibling Docker containers. Grokbot connects to `brain-legion`, where `tailscaled` and Herdr run. The Brain uses its mounted `/var/run/docker.sock` to ask the host Docker daemon to run builds and tests inside the `mifunetu` Hand container. Both containers share the laptop’s CPU and its 32 GB of host RAM. I treat access to the Brain as privileged because its socket grants control over the host Docker daemon. [Docker Engine security](https://docs.docker.com/engine/security/)
+**On the Legion**, `mifunetu` is my default Hand. It gives the project its own container for development. Grokbot talks to the supervisor in `brain-legion`, and the Brain uses its Docker socket to drive the Hand. Both containers share the laptop’s CPU and 32 GB of host RAM.
+
+For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s development environment. For example, a Herdr tab can keep the dev server running while I use another tab to run tests. From the Hand, I use `/var/run/docker.sock` to reach the host Docker daemon and manage the project’s service containers, such as a database. The socket grants control over the host daemon, so I reserve this sandbox for trusted work. [Docker Engine security](https://docs.docker.com/engine/security/)
 
 ## Connect Grokbot to the Brains with Tailscale SSH
 
