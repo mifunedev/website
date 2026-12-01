@@ -40,7 +40,9 @@
       "priority": 2,
       "passes": false,
       "notes": "",
-      "dependsOn": ["US-001"],
+      "dependsOn": [
+        "US-001"
+      ],
       "files": [
         "content/docs/console/free-tier.md",
         "content/docs/console/getting-started.md",
@@ -58,10 +60,14 @@
       "priority": 3,
       "passes": false,
       "notes": "",
-      "dependsOn": ["US-001", "US-002"],
+      "dependsOn": [
+        "US-001",
+        "US-002"
+      ],
       "files": [
         ".agro/tasks/free-tier-policy-update/evidence/manual-review.md"
       ]
     }
-  ]
+  ],
+  "pr": 117
 }
