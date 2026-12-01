@@ -100,3 +100,6 @@ None.
 - [ ] The task branch commits manual review evidence at `.agro/tasks/free-tier-policy-update/evidence/manual-review.md`.
 
 ## Lessons
+
+- **Claim:** Additive wording ("two live nodes and one paused free node") implied three total free nodes instead of two total nodes including paused nodes. **Evidence:** Code Review Round 1 diff inspection against `agro-console` `hasFreeNodeCapacityIn` and `content/docs/console/free-tier.md`. **Outcome:** fixed in this PR (commit `b21bd065`).
+- **Claim:** Running `next build` in parallel with another heavy worker hit transient container memory limits (exit 137) after TypeScript compile passed. **Evidence:** Local Close run vs isolated US-002 and US-003 `npm run build` runs (`84/84` static pages, exit 0). **Outcome:** dropped, transient local memory pressure; GitHub Actions CI verifies the production build cleanly.

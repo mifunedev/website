@@ -17,7 +17,7 @@
       ],
       "priority": 1,
       "passes": true,
-      "notes": "Accepted: constants/copy updated (reasoned via diff); node scripts/generate-llm-txt.mjs (executed, exit 0); npm test (101/101), npm run lint, npm run check:docs-drift (executed, exit 0). Note for review: clarify wording so 1 paused node is within the 2-node cap, not additive.",
+      "notes": "Accepted after Code Review Round 1 repair (commits 04e74f3, b21bd065). Executed: node scripts/generate-llm-txt.mjs (exit 0), npm test (101/101, exit 0), npm run lint (exit 0), npm run check:docs-drift (128 files, exit 0), npm run check:ste (30 files, 0 findings, exit 0).",
       "dependsOn": [],
       "files": [
         "src/config/cloud-pricing.ts",
@@ -27,7 +27,8 @@
         "scripts/generate-llm-txt.mjs",
         "public/llm.txt"
       ],
-      "commit": "04e74f321d129d3e51339d373d54c98eaf1cb087"
+      "commit": "b21bd065a3c9a2c2b1d0ce0e358cf9559f2c24d1",
+      "rounds": 1
     },
     {
       "id": "US-002",
@@ -72,5 +73,6 @@
       "commit": "3016d2641afe18d435f3ecea763e359346209e75"
     }
   ],
-  "pr": 117
+  "pr": 117,
+  "reviewed": "b21bd065a3c9a2c2b1d0ce0e358cf9559f2c24d1"
 }
