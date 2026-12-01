@@ -23,14 +23,15 @@ flowchart TD
     consoleBrain -->|builds and tests| hand["🖐️ Hand VM · separate capacity"]
     legion -->|host Docker socket| localHand["`🖐️ mifunetu · default sandbox
 Herdr manages the dev environment`"]
-    localHand -->|manages via Docker socket| services["Project service containers"]
+    localHand -->|manages via Docker socket| services["`Project service containers
+postgres · redis`"]
 ```
 
 **On Mifune Console**, the Brain and Hand each run on their own node. For a small Brain, the `n4` spec provides 2 vCPUs and 4 GB of RAM for Herdr and the coding agent. I run builds and tests on the Hand node so a test suite can use its memory while the Brain stays available for voice requests. [Mifune Console node specs](/docs/console/nodes#node-specs) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
 
 **On the Legion**, `mifunetu` is my default Hand. It gives the project its own container for development. Grokbot talks to the supervisor in `brain-legion`, and the Brain uses its Docker socket to drive the Hand. Both containers share the laptop’s CPU and 32 GB of host RAM.
 
-For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s development environment. For example, a Herdr tab can keep the dev server running while I use another tab to run tests. From the Hand, I use `/var/run/docker.sock` to reach the host Docker daemon and manage the project’s service containers, such as a database. The socket grants control over the host daemon, so I reserve this sandbox for trusted work. [Docker Engine security](https://docs.docker.com/engine/security/)
+For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s development environment. For example, a Herdr tab can keep the dev server running while I use another tab to run tests. From the Hand, I use `/var/run/docker.sock` to reach the host Docker daemon and manage the project’s service containers, such as `postgres` and `redis`. The socket grants control over the host daemon, so I reserve this sandbox for trusted work. [Docker Engine security](https://docs.docker.com/engine/security/)
 
 ## Connect Grokbot to the Brains with Tailscale SSH
 
