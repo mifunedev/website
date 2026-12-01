@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "project": "website",
+  "branchName": "task/116-free-tier-policy-update",
+  "description": "Update website pricing constants, pages, FAQs, generated public/llm.txt, and Console docs to reflect the reshaped free-tier policy (50 seats, 2 live / 1 paused free nodes, 12 monthly hours, 7-day paused retention).",
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Update website pricing constants, pages, FAQs, and generated llm.txt",
+      "description": "As a site visitor, I want pricing, offerings, FAQs, and public/llm.txt to show the reshaped free-tier limits so that published terms match Console config.",
+      "acceptanceCriteria": [
+        "`src/config/cloud-pricing.ts` sets `FREE_TIER_NODE_COUNT` to `2`, `FREE_TIER_RUNNING_HOURS_PER_MONTH` to `12`, `FREE_TIER_PAUSED_RETENTION_DAYS` to `7`, and exports `FREE_TIER_PAUSED_NODE_CAP = 1` and `FREE_TIER_ENROLLMENT_CAP = 50`.",
+        "`src/app/pricing/page.tsx`, `src/config/offerings.ts`, `src/data/faqs.ts`, and `scripts/generate-llm-txt.mjs` list `50` seats, `2` live nodes, `1` paused node, `12` hours, and `7` retention days.",
+        "Running `node scripts/generate-llm-txt.mjs` updates `public/llm.txt` so it matches `src/config/cloud-pricing.ts`.",
+        "Paid-tier prices, credit top-up rules, and paid paused-disk prices remain unchanged."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/config/cloud-pricing.ts",
+        "src/app/pricing/page.tsx",
+        "src/config/offerings.ts",
+        "src/data/faqs.ts",
+        "scripts/generate-llm-txt.mjs",
+        "public/llm.txt"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Update Console docs under content/docs/ to match reshaped free-tier limits",
+      "description": "As a Console user reading documentation, I want the Console docs pages to describe the current free-tier limits and deferred paused-volume change accurately.",
+      "acceptanceCriteria": [
+        "`content/docs/console/free-tier.md`, `content/docs/console/getting-started.md`, and `content/docs/index.md` list `50` seats, `2` live nodes (`n2` or `n4`), `1` paused node, `12` hours, and `7` days.",
+        "`content/docs/console/free-tier.md` removes stale limits (`three` nodes, `24` hours, `60` days). It states that turning off the paused OVH volume stays deferred pending code.",
+        "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run build` exit 0."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "dependsOn": ["US-001"],
+      "files": [
+        "content/docs/console/free-tier.md",
+        "content/docs/console/getting-started.md",
+        "content/docs/index.md"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Capture manual review evidence for the website free-tier update",
+      "description": "As a reviewer, I want reproducible CLI verification output so that I can confirm tests, lint, drift, STE, and build pass.",
+      "acceptanceCriteria": [
+        "`.agro/tasks/free-tier-policy-update/evidence/manual-review.md` records observed commands, trimmed output, and exit status `0` for `npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run build`.",
+        "`.agro/tasks/free-tier-policy-update/evidence/manual-review.md` records a failure-path check showing `node scripts/check-docs-drift.mjs` or `node scripts/check-ste.mjs` rejecting a fresh temp invalid file, then deletes the temp file."
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "",
+      "dependsOn": ["US-001", "US-002"],
+      "files": [
+        ".agro/tasks/free-tier-policy-update/evidence/manual-review.md"
+      ]
+    }
+  ]
+}
