@@ -46,16 +46,16 @@ Follow each sign-in link and choose the same tailnet for both Brains. If a Brain
 
 **2. Connect Grokbot to that tailnet.** In Grok Bot, open **Connect apps**, select **Tailscale**, and choose **Authenticate** for your personal tailnet. Complete the Tailscale consent screen as a tailnet owner or admin. For a company tailnet, ask the team admin to enable **Bot computers can reach** before you connect. [Grok Bot private network setup](https://docs.grok.com/grok-bot/private-networks)
 
-**3. Allow the Herdr login.** In your tailnet policy, allow Grokbot’s identity to reach TCP port 22 on the two Brains. Add or verify an SSH rule that permits that identity to sign in as the Linux user who owns the Herdr sessions. Copy each Brain’s full MagicDNS name from the Tailscale **Machines** page. [Tailscale SSH access rules](https://tailscale.com/docs/features/tailscale-ssh#ensure-tailscale-ssh-is-permitted-in-access-control-policies)
+**3. Allow the Herdr login.** In your tailnet policy, allow Grokbot’s identity to reach TCP port 22 on the two Brains. Add or verify an SSH rule that permits that identity to sign in as the `mifune` Linux user who owns the Herdr sessions. Copy each Brain’s full MagicDNS name from the Tailscale **Machines** page. [Tailscale SSH access rules](https://tailscale.com/docs/features/tailscale-ssh#ensure-tailscale-ssh-is-permitted-in-access-control-policies)
 
-**4. Check the connection from Grokbot.** Ask Grokbot to run the following on its computer. Replace the example hostnames with the full names you copied, and replace `ryan` with the Herdr user on each Brain. Grokbot’s built-in Tailscale connection supports a standard SSH client and requires the full hostname.
+**4. Check the connection from Grokbot.** Ask Grokbot to run the following on its computer. Replace the example hostnames with the full names you copied. Grokbot’s built-in Tailscale connection supports a standard SSH client and requires the full hostname.
 
 ```bash
-ssh ryan@brain-exe.tail1234.ts.net whoami
-ssh ryan@brain-legion.tail1234.ts.net whoami
+ssh mifune@brain-exe.tail1234.ts.net whoami
+ssh mifune@brain-legion.tail1234.ts.net whoami
 ```
 
-Each command should print the account that owns the sessions. For a first voice request, try “On the exe.dev Brain, open the Codex workspace in Herdr and ask the supervisor for a status update.”
+Both commands should print `mifune`. For a first voice request, try “On the exe.dev Brain, open the Codex workspace in Herdr and ask the supervisor for a status update.”
 
 ## How the Herdr supervisor drives advisor tabs
 
