@@ -12,8 +12,10 @@ import {
   formatTopUpAmounts,
   formatUsdTotal,
   FREE_PAUSED_DAYS,
+  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
+  FREE_TIER_PAUSED_NODE_CAP,
   FREE_TIER_PAUSED_RETENTION_DAYS,
   FREE_TIER_RUNNING_HOURS_PER_MONTH,
   fullHourUsd,
@@ -28,7 +30,10 @@ import {
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 
-const freeTierOffer = `${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month`;
+const freePausedNodeLabel =
+  FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
+
+const freeTierOffer = `${countWord(FREE_TIER_NODE_COUNT)} live free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month`;
 
 export interface Faq {
   question: string;
@@ -63,7 +68,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "How do I start?",
-    answer: `Open console.mifune.dev and start free with a personal account: ${freeTierOffer}, no card, opened in your browser. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
+    answer: `Open console.mifune.dev and start free with a personal account: ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, capped at ${FREE_TIER_ENROLLMENT_CAP} seats, no card, opened in your browser. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
   },
 ];
 
@@ -99,7 +104,7 @@ export const pricingFaqs: Faq[] = [
   },
   {
     question: "Do I need a card to start?",
-    answer: `No, not for the free tier. A personal account gets ${freeTierOffer}, and no card. At the limit, the nodes pause, and each workspace is kept for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. A paid node runs from prepaid credit, which you buy with a card. Free spots are limited.`,
+    answer: `No, not for the free tier. A personal account gets ${freeTierOffer}, and no card. At the limit, a paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Free tier enrollment is limited to ${FREE_TIER_ENROLLMENT_CAP} free seats. A paid node runs from prepaid credit, which you buy with a card.`,
   },
   {
     question: "How does prepaid credit work?",
@@ -107,7 +112,7 @@ export const pricingFaqs: Faq[] = [
   },
   {
     question: "What happens when my free hours run out?",
-    answer: `Your free nodes pause automatically, and nothing is billed. Add credit to continue now, or wait for the next UTC month. The workspace is kept for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause.`,
+    answer: `Your free nodes pause automatically, and nothing is billed. Add credit to continue now, or wait for the next UTC month. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause, up to ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} per personal account.`,
   },
   {
     question: "Do I need an SSH key?",
@@ -116,6 +121,6 @@ export const pricingFaqs: Faq[] = [
   },
   {
     question: "How many nodes can I run?",
-    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.`,
+    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits (${countWord(FREE_TIER_NODE_COUNT)} live ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}, capped at ${FREE_TIER_ENROLLMENT_CAP} seats) are separate.`,
   },
 ];

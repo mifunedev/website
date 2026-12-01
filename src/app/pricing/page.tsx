@@ -14,8 +14,10 @@ import {
   formatSpecList,
   formatTopUpAmounts,
   FREE_PAUSED_DAYS,
+  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
+  FREE_TIER_PAUSED_NODE_CAP,
   FREE_TIER_PAUSED_RETENTION_DAYS,
   FREE_TIER_RUNNING_HOURS_PER_MONTH,
   GRACE_WINDOW_HOURS,
@@ -64,6 +66,9 @@ export const metadata: Metadata = {
 };
 
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
+const freePausedNodeWord = countWord(FREE_TIER_PAUSED_NODE_CAP);
+const freePausedNodeLabel =
+  FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
 
 const billingFacts = [
   {
@@ -160,7 +165,7 @@ export default function PricingPage() {
             </div>
 
             <p className="mx-auto mt-7 max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
-              {`Free for personal accounts: ${freeNodeWord} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month, no card, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention · Limited free spots · Paid nodes run from prepaid credit`}
+              {`Free for personal accounts: ${freeNodeWord} live ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${freePausedNodeWord} ${freePausedNodeLabel} sharing ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month, no card, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention · Limited to ${FREE_TIER_ENROLLMENT_CAP} free seats · Paid nodes run from prepaid credit`}
             </p>
           </div>
         </section>
@@ -178,7 +183,7 @@ export default function PricingPage() {
                 Start your free workspace
               </h2>
               <p className="mt-3 max-w-xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-                {`Personal accounts get ${freeNodeWord} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month. No credit card. No SSH key. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days.`}
+                {`Personal accounts get ${freeNodeWord} live free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${freePausedNodeWord} ${freePausedNodeLabel} that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month. No credit card. No SSH key. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days.`}
               </p>
             </div>
             <div className="flex shrink-0 flex-col items-start gap-2 sm:items-center">
@@ -193,7 +198,7 @@ export default function PricingPage() {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <p className="font-mono text-xs text-muted-foreground">
-                Limited free spots.
+                {`Limited to ${FREE_TIER_ENROLLMENT_CAP} free seats.`}
               </p>
             </div>
           </div>
