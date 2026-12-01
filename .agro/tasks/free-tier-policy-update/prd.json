@@ -60,15 +60,16 @@
         "`.agro/tasks/free-tier-policy-update/evidence/manual-review.md` records a failure-path check showing `node scripts/check-docs-drift.mjs` or `node scripts/check-ste.mjs` rejecting a fresh temp invalid file, then deletes the temp file."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted: manual-review.md verified (executed npm test/lint/check:docs-drift/check:ste/build exit 0, STE failure path exit 1, temp file cleaned up).",
       "dependsOn": [
         "US-001",
         "US-002"
       ],
       "files": [
         ".agro/tasks/free-tier-policy-update/evidence/manual-review.md"
-      ]
+      ],
+      "commit": "3016d2641afe18d435f3ecea763e359346209e75"
     }
   ],
   "pr": 117
