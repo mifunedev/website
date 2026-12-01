@@ -1,8 +1,11 @@
 import {
   countWord,
   formatSpecList,
+  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
+  FREE_TIER_PAUSED_NODE_CAP,
+  FREE_TIER_PAUSED_RETENTION_DAYS,
   FREE_TIER_RUNNING_HOURS_PER_MONTH,
 } from "@/config/cloud-pricing";
 
@@ -40,7 +43,7 @@ export const offeringPaths: OfferingPath[] = [
       "Give coding agents an isolated, persistent AGRO workspace while Mifune operates the managed environment.",
     bullets: [
       "Persistent workspace for coding agents",
-      `Free: ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours a month`,
+      `Free (capped at ${FREE_TIER_ENROLLMENT_CAP} seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) sharing ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention`,
       "Paid nodes: compute per second, storage per started hour, from prepaid credit",
       "Browser terminal and editor, no SSH key",
     ],

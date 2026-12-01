@@ -39,7 +39,7 @@ Hourly rates: compute bills per second with a 60-second minimum for each run, an
 - 32 GB (8 vCPU / 32 GB RAM / 25 GB SSD): compute $0.4200 per hour, storage $0.0090 per started hour, $0.4290 per full running hour
 - 64 GB (8 vCPU / 64 GB RAM / 25 GB SSD): compute $0.5400 per hour, storage $0.0090 per started hour, $0.5490 per full running hour
 
-A personal free tier gives two n2 or n4 nodes that share 24 running hours per UTC month, with no card; the nodes auto-pause at the limit and each workspace is kept 14 days after each pause. Free spots are limited, and a paid node runs from prepaid credit. There is no monthly plan.
+A personal free tier gives up to two n2 or n4 nodes (at most one paused) that share 12 running hours per UTC month, with no card; the nodes auto-pause at the limit and a paused free node keeps its workspace for 7 days after each pause. Free tier enrollment is capped at 50 seats, and a paid node runs from prepaid credit. There is no monthly plan.
 
 Each org can run 10 paid nodes by default. To request more, email support@mifune.dev. The free-tier limits are separate.
 
