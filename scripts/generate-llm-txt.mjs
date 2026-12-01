@@ -44,9 +44,6 @@ const HOURLY_RATES = cloudNodePlans
   )
   .join("\n");
 
-const FREE_PAUSED_NODE_LABEL =
-  FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
-
 const TOP_UP_AMOUNTS = `${TOP_UP_AMOUNTS_USD.slice(0, -1).join(", ")}, or ${TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1]} USD`;
 
 const MONTHLY_ESTIMATES = cloudNodePlans
@@ -94,7 +91,7 @@ Hourly rates: compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second m
 
 ${HOURLY_RATES}
 
-A personal free tier gives ${countWord(FREE_TIER_NODE_COUNT)} live ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${FREE_PAUSED_NODE_LABEL} that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, with no card; the nodes auto-pause at the limit and a paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Free tier enrollment is capped at ${FREE_TIER_ENROLLMENT_CAP} seats, and a paid node runs from prepaid credit. There is no monthly plan.
+A personal free tier gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, with no card; the nodes auto-pause at the limit and a paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Free tier enrollment is capped at ${FREE_TIER_ENROLLMENT_CAP} seats, and a paid node runs from prepaid credit. There is no monthly plan.
 
 Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.
 

@@ -9,9 +9,6 @@ import {
   FREE_TIER_RUNNING_HOURS_PER_MONTH,
 } from "@/config/cloud-pricing";
 
-const freePausedNodeLabel =
-  FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
-
 export const OFFERING_URLS = {
   cloud: "https://console.mifune.dev",
   openSource: "https://github.com/mifunedev/agro",
@@ -46,7 +43,7 @@ export const offeringPaths: OfferingPath[] = [
       "Give coding agents an isolated, persistent AGRO workspace while Mifune operates the managed environment.",
     bullets: [
       "Persistent workspace for coding agents",
-      `Free (capped at ${FREE_TIER_ENROLLMENT_CAP} seats): ${countWord(FREE_TIER_NODE_COUNT)} live ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} sharing ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention`,
+      `Free (capped at ${FREE_TIER_ENROLLMENT_CAP} seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) sharing ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention`,
       "Paid nodes: compute per second, storage per started hour, from prepaid credit",
       "Browser terminal and editor, no SSH key",
     ],

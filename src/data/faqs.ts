@@ -33,7 +33,7 @@ import {
 const freePausedNodeLabel =
   FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
 
-const freeTierOffer = `${countWord(FREE_TIER_NODE_COUNT)} live free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month`;
+const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month`;
 
 export interface Faq {
   question: string;
@@ -112,7 +112,7 @@ export const pricingFaqs: Faq[] = [
   },
   {
     question: "What happens when my free hours run out?",
-    answer: `Your free nodes pause automatically, and nothing is billed. Add credit to continue now, or wait for the next UTC month. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause, up to ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} per personal account.`,
+    answer: `Your free nodes pause automatically, and nothing is billed. Add credit to continue now, or wait for the next UTC month. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause, and manual pauses are capped at ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} per personal account.`,
   },
   {
     question: "Do I need an SSH key?",
@@ -121,6 +121,6 @@ export const pricingFaqs: Faq[] = [
   },
   {
     question: "How many nodes can I run?",
-    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits (${countWord(FREE_TIER_NODE_COUNT)} live ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes and ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}, capped at ${FREE_TIER_ENROLLMENT_CAP} seats) are separate.`,
+    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits (up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes total, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused, capped at ${FREE_TIER_ENROLLMENT_CAP} seats) are separate.`,
   },
 ];
