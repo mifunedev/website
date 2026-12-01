@@ -81,31 +81,31 @@ flowchart LR
 
 The supervisor creates tabs with the prefix `advisor-` in its own workspace and directs the work in those tabs. That naming convention matters when I come back by voice. I can ask the same supervisor for an update without remembering which advisor was investigating which part of the problem.
 
-## Parallel Git worktrees, one verification queue per Hand
+## Build and test in worktrees, queue QA in the main checkout
 
-On a Hand, I give each change its own Git worktree. One worker can fix a database query while another edits the cache code in a second worktree. Both can keep editing while a verification run is in progress. When a change is ready, the worker queues its commit SHA so the verifier can test that exact revision even if editing continues.
+On a Hand, each worker edits, builds, and tests a change in its own Git worktree. One worker can fix a database query while another works on cache invalidation. If a test fails, the worker fixes the change and reruns the test in that worktree. When the build and tests pass, the worker queues the commit SHA for QA.
 
 ```mermaid
 flowchart TD
-    a["Worktree A · edit and commit"] --> queue["Queue ready commits"]
-    b["Worktree B · edit and commit"] --> queue
-    queue -->|one at a time| main["🖐️ Main checkout · build and test"]
-    main -->|pass| accept["Accept verified revision"]
-    main -->|fail| fix["Return result to the originating worktree"]
-    fix -->|queue the corrected commit| queue
+    a["Worktree A · edit, build, test"] -->|checks pass| queue["Queue commit SHA for QA"]
+    b["Worktree B · edit, build, test"] -->|checks pass| queue
+    queue -->|one revision at a time| qa["🖐️ Main checkout · run QA"]
+    qa --> evidence["Record evidence against the SHA"]
+    evidence -->|pass| accept["Accept revision"]
+    evidence -->|fail| fix["Return evidence to originating worktree"]
 ```
 
-The verifier takes one entry at a time. In the Hand’s main checkout, it applies the candidate to the latest accepted revision and runs the build and tests. A passing run advances the accepted revision. On failure, the worker gets the failing output, fixes the change in its own worktree, and queues a new SHA. Before taking the next entry, the verifier returns the checkout to the accepted revision and restores the test data to its baseline.
+QA takes one queued revision at a time in the Hand’s main checkout. The reviewer exercises the changed behavior in the configured development environment and records the outcome against the SHA. For a cache fix, the reviewer might update a record, reload the page, and capture the value on screen. If the old value still appears, QA sends the reproduction steps and evidence back to the worker. The worker fixes, builds, and tests in the original worktree before queuing the new SHA.
 
-On the Legion, each run reuses the development environment inside `mifunetu`, including the same `postgres` and `redis` services. Serial verification keeps two builds from competing for the Hand’s CPU and RAM or writing to the same test database at once. The tradeoff is queue time for a ready change. Other worktrees can keep moving while it waits.
+On the Legion, QA reuses one environment in `mifunetu` with `postgres` and `redis`. Queuing QA avoids starting a full service stack for every change and keeps simultaneous QA runs from interfering with each other’s data. Workers can keep building and testing in their own worktrees while QA collects evidence.
 
 ## A voice request for a failing build
 
 For example, suppose a branch fails its build on the Hand. I could ask Grokbot the following.
 
-> Ask the Antigravity workspace in the supervisor tab on brain-console to find the first failing test on this branch. Run the test on the Hand and bring back the test name and the assertion that failed.
+> Ask the Antigravity workspace in the supervisor tab on brain-console to find the first failing test on this branch. Run the test in the branch’s worktree on the Hand and bring back the test name and the assertion that failed.
 
-Grokbot connects to `brain-console` and sends the request to `supervisor` in the `antigravity` workspace. The supervisor can open a tab such as `advisor-test-failure` to drive the investigation. The advisor queues the revision for verification in the Hand’s main checkout. The advisor can quote the test name, the expected value, and the value the code returned.
+Grokbot connects to `brain-console` and sends the request to `supervisor` in the `antigravity` workspace. The supervisor can open a tab such as `advisor-test-failure` to drive the investigation. The advisor reproduces the failure in the branch’s worktree on the Hand. The advisor can quote the test name, the expected value, and the value the code returned.
 
 The supervisor already has the branch name and test output. My next voice request can be short. “Which commit changed the expected value?”
 
