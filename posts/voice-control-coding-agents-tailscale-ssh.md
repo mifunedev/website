@@ -13,12 +13,12 @@ Two choices shape the setup. The **workspace** determines which coding harness g
 
 ## How Grokbot reaches each Brain over Tailscale SSH
 
-On my tailnet, `brain-legion` runs in a Docker container on my laptop. Mifune provides the hosted VM, `brain-mifune`. I provision it through the Mifune Console web interface. The `brain-` prefix groups both SSH destinations together when I sort the device list by name.
+On my tailnet, `brain-local` runs in a Docker container on my laptop. Mifune provides the hosted VM, `brain-mifune`. I provision it through the Mifune Console web interface. The `brain-` prefix groups both SSH destinations together when I sort the device list by name.
 
 ```mermaid
 flowchart TD
     bot["🎙️ Grokbot · voice by default"] --> net["Tailnet"]
-    net -->|SSH to brain-legion| legion["🧠 Legion Brain · Docker container"]
+    net -->|SSH to brain-local| localBrain["🧠 Local Brain · Docker container"]
     net -->|SSH to brain-mifune| mifuneBrain["🧠 Mifune Brain · VM"]
     mifuneBrain -->|builds and tests| hand["🖐️ Hand VM · separate capacity"]
     subgraph projectNet["Project Docker network"]
@@ -27,22 +27,22 @@ Herdr manages the dev environment`"]
         localHand --> postgres["postgres"]
         localHand --> redis["redis"]
     end
-    legion -->|host Docker socket| localHand
+    localBrain -->|host Docker socket| localHand
 ```
 
-**On the Legion**, `mifunetu` is my default Hand. It gives the project its own container for development. Grokbot talks to the supervisor in `brain-legion`, and the Brain uses its Docker socket to drive the Hand. Both containers share the laptop’s CPU and 32 GB of host RAM.
+**On the local laptop**, `mifunetu` is my default Hand. It gives the project its own container for development. Grokbot talks to the supervisor in `brain-local`, and the Brain uses its Docker socket to drive the Hand. Both containers share the laptop’s CPU and 32 GB of host RAM.
 
-For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s development environment. For example, a Herdr tab can keep the dev server running while I use another tab to run tests. In this example, `mifunetu`, `postgres`, and `redis` share a user-defined Docker bridge network on the Legion. Applications in the Hand connect to `postgres` and `redis` by name over that network. From the Hand, I use `/var/run/docker.sock` to manage the containers through the host Docker daemon. The socket grants control over the host daemon, so I reserve this sandbox for trusted work. [Docker bridge networks](https://docs.docker.com/engine/network/drivers/bridge/) · [Docker Engine security](https://docs.docker.com/engine/security/)
+For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s development environment. For example, a Herdr tab can keep the dev server running while I use another tab to run tests. In this example, `mifunetu`, `postgres`, and `redis` share a user-defined Docker bridge network on the local laptop. Applications in the Hand connect to `postgres` and `redis` by name over that network. From the Hand, I use `/var/run/docker.sock` to manage the containers through the host Docker daemon. The socket grants control over the host daemon, so I reserve this sandbox for trusted work. [Docker bridge networks](https://docs.docker.com/engine/network/drivers/bridge/) · [Docker Engine security](https://docs.docker.com/engine/security/)
 
 **On Mifune**, the Brain and Hand each run on their own node. For a small Brain, the `n4` spec provides 2 vCPUs and 4 GB of RAM for Herdr and the coding agent. I run builds and tests on the Hand node so a test suite can use its memory while the Brain stays available for voice requests. [Mifune node specs](/docs/console/nodes#node-specs) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
 
 ## Connect Grokbot to the Brains with Tailscale SSH
 
-**1. Enable incoming SSH on each Brain.** In Mifune Console, select the running Brain node and open **Connect → Browser terminal** to get a shell. Start with Tailscale installed and `tailscaled` running in both environments. Run these commands with administrator privileges. In the Legion command, replace the container name after `-u 0` with your actual container name. Keep `--hostname=brain-legion` for the tailnet name.
+**1. Enable incoming SSH on each Brain.** In Mifune Console, select the running Brain node and open **Connect → Browser terminal** to get a shell. Start with Tailscale installed and `tailscaled` running in both environments. Run these commands with administrator privileges. In the local Docker command, replace the container name after `-u 0` with your actual container name. Keep `--hostname=brain-local` for the tailnet name.
 
 ```bash
-# On the Legion, run Tailscale inside the Brain container.
-docker exec -u 0 brain-legion tailscale up --ssh --hostname=brain-legion
+# On the local laptop, run Tailscale inside the Brain container.
+docker exec -u 0 brain-local tailscale up --ssh --hostname=brain-local
 ```
 
 ```bash
@@ -59,7 +59,7 @@ Follow each sign-in link and choose the same tailnet for both Brains. If a Brain
 **4. Check the connection from Grokbot.** Ask Grokbot to run the following on its computer. Replace the example hostnames with the full names you copied. Grokbot’s built-in Tailscale connection supports a standard SSH client and requires the full hostname.
 
 ```bash
-ssh mifune@brain-legion.tail1234.ts.net whoami
+ssh mifune@brain-local.tail1234.ts.net whoami
 ssh mifune@brain-mifune.tail1234.ts.net whoami
 ```
 
@@ -99,7 +99,7 @@ flowchart TD
 
 QA takes one queued revision at a time in the Hand’s main checkout. For UI QA, the reviewer uses `agent-browser` against the app running from that checkout. For a cache fix, the reviewer updates a record through the UI, reloads the page, and checks the displayed value. The reviewer saves a screenshot with the expected value, observed value, and commit SHA. [agent-browser documentation](https://github.com/vercel-labs/agent-browser) If the old value still appears, QA sends the reproduction steps and evidence back to the worker. The worker fixes, builds, and tests in the original worktree before queuing the new SHA.
 
-On the Legion, QA reuses one environment in `mifunetu` with `postgres` and `redis`. Queuing QA avoids starting a full service stack for every change and keeps simultaneous QA runs from interfering with each other’s data. Workers can keep building and testing in their own worktrees while QA collects evidence.
+On the local laptop, QA reuses one environment in `mifunetu` with `postgres` and `redis`. Queuing QA avoids starting a full service stack for every change and keeps simultaneous QA runs from interfering with each other’s data. Workers can keep building and testing in their own worktrees while QA collects evidence.
 
 ## A voice request for a failing build
 
