@@ -17,18 +17,45 @@ One Brain runs in a Docker container on my Legion laptop. The other runs on an e
 
 ```mermaid
 flowchart TD
-    bot["Grokbot · voice by default"] --> net["Tailnet"]
-    net -->|tailscale ssh legion-brain| legion["Legion Brain · Docker container"]
-    net -->|tailscale ssh exe-brain| exe["exe.dev Brain · VM"]
+    bot["🎙️ Grokbot · voice by default"] --> net["Tailnet"]
+    net -->|SSH to legion-brain| legion["🧠 Legion Brain · Docker container"]
+    net -->|SSH to exe-brain| exe["🧠 exe.dev Brain · VM"]
     legion -->|mounted Docker socket| docker["Host Docker daemon"]
-    exe -->|builds and tests| hand["Hand VM · separate capacity"]
+    exe -->|builds and tests| hand["🖐️ Hand VM · separate capacity"]
 ```
 
 **On the Legion**, the laptop has 32 GB of host RAM. The Tailscale daemon, `tailscaled`, runs inside the Brain container, so connecting to `legion-brain` lands Grokbot in the container running Herdr. I can keep work local and use the mounted socket at `/var/run/docker.sock` to manage containers through the host Docker daemon. That socket grants control over the daemon, so I treat access to this Brain as privileged. [Docker Engine security](https://docs.docker.com/engine/security/)
 
 **On exe.dev**, the $15/month Personal plan provides a shared pool of 2 vCPUs and 4 GiB of memory. Herdr and the coding agent run on the Brain VM. I give builds and tests to a **Hand**, a VM with CPU and memory allocated outside that pool. A second VM drawn from the same pool would still share the 4 GiB budget. Separate capacity lets me ask the supervisor about a failing test while the build uses the Hand’s memory. [exe.dev Personal plan](https://exe.dev/docs/billing/personal) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
 
-The SSH labels are example tailnet names. To reproduce this layout, enable Tailscale SSH on each destination with `tailscale set --ssh` and allow the connection in your tailnet policy. On the Legion, the destination is the container. On exe.dev, it’s the Brain VM. [Tailscale SSH documentation](https://tailscale.com/docs/features/tailscale-ssh)
+## Connect Grokbot to the Brains with Tailscale SSH
+
+**1. Enable incoming SSH on each Brain.** Start with Tailscale installed and `tailscaled` running in both environments. Run these commands with administrator privileges. Replace `legion-brain` in the first command with your Docker container name if it differs.
+
+```bash
+# On the Legion, run Tailscale inside the Brain container.
+docker exec -u 0 legion-brain tailscale up --ssh --hostname=legion-brain
+```
+
+```bash
+# In a shell on the exe.dev Brain VM.
+sudo tailscale up --ssh --hostname=exe-brain
+```
+
+Follow each sign-in link and choose the same tailnet for both Brains. If a Brain already belongs to that tailnet and has the name you want, use `tailscale set --ssh` to enable SSH with its existing settings. [Tailscale SSH setup](https://tailscale.com/docs/features/tailscale-ssh)
+
+**2. Connect Grokbot to that tailnet.** In Grok Bot, open **Connect apps**, select **Tailscale**, and choose **Authenticate** for your personal tailnet. Complete the Tailscale consent screen as a tailnet owner or admin. For a company tailnet, ask the team admin to enable **Bot computers can reach** before you connect. [Grok Bot private network setup](https://docs.grok.com/grok-bot/private-networks)
+
+**3. Allow the Herdr login.** In your tailnet policy, allow Grokbot’s identity to reach TCP port 22 on the two Brains. Add or verify an SSH rule that permits that identity to sign in as the Linux user who owns the Herdr sessions. Copy each Brain’s full MagicDNS name from the Tailscale **Machines** page. [Tailscale SSH access rules](https://tailscale.com/docs/features/tailscale-ssh#ensure-tailscale-ssh-is-permitted-in-access-control-policies)
+
+**4. Check the connection from Grokbot.** Ask Grokbot to run the following on its computer. Replace the example hostnames with the full names you copied, and replace `ryan` with the Herdr user on each Brain. Grokbot’s built-in Tailscale connection supports a standard SSH client and requires the full hostname.
+
+```bash
+ssh ryan@legion-brain.tail1234.ts.net whoami
+ssh ryan@exe-brain.tail1234.ts.net whoami
+```
+
+Each command should print the account that owns the sessions. For a first voice request, try “On the exe.dev Brain, open the Codex workspace in Herdr and ask the supervisor for a status update.”
 
 ## How the Herdr supervisor drives advisor tabs
 
@@ -36,7 +63,7 @@ Herdr is the terminal session manager on each Brain. I keep a separate workspace
 
 ```mermaid
 flowchart LR
-    bot["Grokbot"] -->|via SSH| sup
+    bot["🎙️ Grokbot"] -->|via SSH| sup
     subgraph ws["Selected Herdr workspace"]
         sup["supervisor"] -->|creates and drives| adv["advisor-* tabs"]
     end
