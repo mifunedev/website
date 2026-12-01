@@ -16,8 +16,8 @@
         "Paid-tier prices, credit top-up rules, and paid paused-disk prices remain unchanged."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted: constants/copy updated (reasoned via diff); node scripts/generate-llm-txt.mjs (executed, exit 0); npm test (101/101), npm run lint, npm run check:docs-drift (executed, exit 0). Note for review: clarify wording so 1 paused node is within the 2-node cap, not additive.",
       "dependsOn": [],
       "files": [
         "src/config/cloud-pricing.ts",
@@ -26,7 +26,8 @@
         "src/data/faqs.ts",
         "scripts/generate-llm-txt.mjs",
         "public/llm.txt"
-      ]
+      ],
+      "commit": "04e74f321d129d3e51339d373d54c98eaf1cb087"
     },
     {
       "id": "US-002",
