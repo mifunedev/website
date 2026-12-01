@@ -87,14 +87,14 @@ On a Hand, each worker edits, builds, and tests a change in its own Git worktree
 
 ```mermaid
 flowchart TD
-    a["Worktree A · edit, build, test"] -->|checks pass| queue["Queue commit SHA for QA"]
-    b["Worktree B · edit, build, test"] -->|checks pass| queue
+    a["Worktree A · edit, build, test"] -->|"✅ checks pass"| queue["Queue commit SHA for QA"]
+    b["Worktree B · edit, build, test"] -->|"✅ checks pass"| queue
     queue -->|one revision at a time| qa["🖐️ Main checkout · run QA"]
     qa -->|UI changes| browser["Exercise the UI with agent-browser"]
     browser --> evidence["Record evidence against the SHA"]
     qa -->|other changes| evidence
-    evidence -->|pass| accept["Accept revision"]
-    evidence -->|fail| fix["Return evidence to originating worktree"]
+    evidence -->|"✅ pass"| accept["Accept revision"]
+    evidence -->|"❌ fail"| fix["Return evidence to originating worktree"]
 ```
 
 QA takes one queued revision at a time in the Hand’s main checkout. For UI QA, the reviewer uses `agent-browser` against the app running from that checkout. For a cache fix, the reviewer updates a record through the UI, reloads the page, and checks the displayed value. The reviewer saves a screenshot with the expected value, observed value, and commit SHA. [agent-browser documentation](https://github.com/vercel-labs/agent-browser) If the old value still appears, QA sends the reproduction steps and evidence back to the worker. The worker fixes, builds, and tests in the original worktree before queuing the new SHA.
