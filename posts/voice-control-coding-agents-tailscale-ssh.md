@@ -22,11 +22,12 @@ flowchart TD
     net -->|SSH to brain-legion| legion["🧠 Legion Brain · Docker container"]
     consoleBrain -->|builds and tests| hand["🖐️ Hand VM · separate capacity"]
     legion -->|mounted Docker socket| docker["Host Docker daemon"]
+    docker -->|runs builds and tests in| localHand["🖐️ mifunetu Hand container"]
 ```
 
 **On Mifune Console**, the Brain and Hand each run on their own node. For a small Brain, the `n4` spec provides 2 vCPUs and 4 GB of RAM for Herdr and the coding agent. I run builds and tests on the Hand node so a test suite can use its memory while the Brain stays available for voice requests. [Mifune Console node specs](/docs/console/nodes#node-specs) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
 
-**On the Legion**, the laptop has 32 GB of host RAM. The Tailscale daemon, `tailscaled`, runs inside the Brain container, so connecting to `brain-legion` lands Grokbot in the container running Herdr. I can keep work local and use the mounted socket at `/var/run/docker.sock` to manage containers through the host Docker daemon. That socket grants control over the daemon, so I treat access to this Brain as privileged. [Docker Engine security](https://docs.docker.com/engine/security/)
+**On the Legion**, the Brain and Hand are sibling Docker containers. Grokbot connects to `brain-legion`, where `tailscaled` and Herdr run. The Brain uses its mounted `/var/run/docker.sock` to ask the host Docker daemon to run builds and tests inside the `mifunetu` Hand container. Both containers share the laptop’s CPU and its 32 GB of host RAM. I treat access to the Brain as privileged because its socket grants control over the host Docker daemon. [Docker Engine security](https://docs.docker.com/engine/security/)
 
 ## Connect Grokbot to the Brains with Tailscale SSH
 
@@ -81,4 +82,4 @@ Grokbot connects to `brain-console` and sends the request to `supervisor` in the
 
 The supervisor already has the branch name and test output. My next voice request can be short. “Which commit changed the expected value?”
 
-To try this with your own project, start with one Brain, one Herdr workspace, and a tab named `supervisor`. Give it a request you can verify, such as reporting a failing test by name. Add a Hand when running that test starts competing with the agent session for memory. [Get started with AGRO](/blog/agro-getting-started)
+To try this with your own project, start with one Brain, one Herdr workspace, and a tab named `supervisor`. Give it a request you can verify, such as reporting a failing test by name. Choose a Hand on a separate VM when the build needs its own memory budget. [Get started with AGRO](/blog/agro-getting-started)
