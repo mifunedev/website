@@ -14,13 +14,15 @@
 5. **Stale claim scan (`grep -rnE "platform\.pause\.freeRetentionDays|24 running hours|post-paid|whole-hour" content/docs/console/ posts/run-agro-on-mifune-console.md src/`)** — `0` matches.
 6. **Production build (`npm run build` executed on `agro-sbx-dev-001`)** — exit `0` (`next build --webpack` compiled in 26.1s, TypeScript 5.6s, 85/85 static pages generated).
 
-## Browser Verification (`agent-browser` at `1280x720` on `agro-sbx-dev-001`, `http://127.0.0.1:4120`)
+## Browser Verification (`agent-browser` at `1280x720` on `agro-sbx-dev-001`, `http://127.0.0.1:3000`, plan reframe build `6bc8667`)
 
 - **Home (`/`)**: `home-desktop.png`
-  - Callouts: 1 is hero headline. 2 is pricing link.
-- **Pricing (`/pricing`)**: `pricing-desktop.png`
-  - Callouts: 1 is pricing headline. 2 is three-tier cards and quiet PAYG.
+  - Callouts: 1 is hero headline. 2 is pricing link. 3 is solo plans and PAYG line.
+- **Pricing monthly plans (`/pricing`)**: `pricing-desktop.png`
+  - Callouts: 1 is solo monthly vs PAYG headline. 2 is Free Beta Plus Pro Max cards.
+- **Pricing Pay-As-You-Go (`/pricing`)**: `pricing-payg-desktop.png`
+  - Callouts: 1 is Pay-As-You-Go heading. 2 is PAYG card for small teams agencies and orgs.
 - **Console Free Tier Docs (`/docs/console/free-tier`)**: `docs-free-tier-desktop.png`
-  - Callouts: 1 is free-tier guide heading. 2 is closed-beta 12h starter and 7-day paused policy.
+  - Callouts: 1 is free-tier guide heading. 2 is closed-beta 12h starter allowance.
 - **Console Billing Docs (`/docs/console/billing`)**: `docs-billing-desktop.png`
-  - Callouts: 1 is billing guide heading. 2 is Pro Team and quiet PAYG two-bucket billing.
+  - Callouts: 1 is plans and PAYG wallet heading. 2 is Plus Pro Max and PAYG billing.
