@@ -4,7 +4,7 @@
   "branchName": "feat/119-free-tier-closed-beta",
   "description": "Update mifunedev/website pricing constants, 3-tier + quiet PAYG /pricing, Brain+Hands FleetCalculator, Hero, Offerings, FAQs, Console docs, walkthrough post, and generated public/llm.txt.",
   "review": true,
-  "reviewed": "64f37882ae215b492a8a6aa035710c96b1dbe5ad",
+  "reviewed": "ad46860893fa193aac9034a16f23d79ec7ca47ce",
   "userStories": [
     {
       "id": "US-001",
