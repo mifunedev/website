@@ -97,40 +97,41 @@ const monthlyEstimateList = cloudNodePlans
 export const pricingFaqs: Faq[] = [
   {
     question: "How does billing work?",
-    answer: `Running nodes bill per second at the all-in rate for their size, starting at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk and a ${MINIMUM_BILLED_SECONDS}-second minimum for each run. There is no separate storage line at minimum disk. Time spent queued, building, or on a build that failed is not billed. Solo monthly plans — Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), and Max ($${MAX_PLAN_MONTHLY_USD}/mo) — include monthly credit, ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month, manual snapshots, and priority bare metal. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) give small teams, agencies, and orgs a shared non-expiring wallet with ${FREE_PAUSED_DAYS} free paused days per node each UTC month and manual snapshots, and automatically act as Bucket 2 Overage Wallet above monthly plans (Bucket 1 Plan Credit drains first). After free paused days, a paused paid node bills $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month cold until you resume or destroy it.`,
+    answer: `Running nodes bill per second, from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with disk included. Each run bills at least ${MINIMUM_BILLED_SECONDS} seconds. Queued, building, and failed-build time is free. Monthly plans (Plus $${PLUS_PLAN_MONTHLY_USD}, Pro $${PRO_PLAN_MONTHLY_USD}, Max $${MAX_PLAN_MONTHLY_USD}) include monthly credit and ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire, include ${FREE_PAUSED_DAYS} free paused days per node each UTC month, and cover overage on monthly plans. After free paused days, a paused paid node costs $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold.`,
   },
   {
     question: "What does a node cost?",
-    answer: `Each size has one all-in running rate, billed per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run and included disk: ${hourlyRateSentence}. Every node is a dedicated VM rather than shared infrastructure, and each node meters on its own. Left running for a full ${HOURS_PER_MONTH}-hour month that works out to roughly ${monthlyEstimateList}. You can add extra disk in steps of ${DISK_SIZE_STEP_GB} GB up to ${MAX_DISK_GB} GB at $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month. A disposable hand has no data volume and pays a boot storage fee of about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} for each started hour on top of compute; it cannot pause or fork, and deletes at the end of the grace window or when starter hours run out.`,
+    answer: `Each size has one all-in rate with disk included, billed per second with a ${MINIMUM_BILLED_SECONDS}-second minimum per run: ${hourlyRateSentence}. Each node is a dedicated VM and meters on its own. A full ${HOURS_PER_MONTH}-hour month costs about ${monthlyEstimateList}. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB. A disposable hand has no data volume and adds about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} boot storage per started hour. It cannot pause or fork, and it deletes at the end of the grace window or when starter hours run out.`,
   },
   {
     question: "Is AI usage included?",
     answer:
-      "No. The price covers the node and the AGRO workspace running on it. You sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account, and you pay that provider directly for the AI usage. Mifune holds no model credential and does not mark up tokens.",
+      "No. The price covers the node and its AGRO workspace. Sign in to each agent CLI, such as Claude Code, Codex, Pi, OpenCode, or Hermes, with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.",
   },
   {
     question: "Do I need a card to start?",
-    answer: `No, not for Free Beta. Free Beta is reviewed closed-beta access limited to ${FREE_TIER_ENROLLMENT_CAP} seats. Approved personal accounts get ${freeTierOffer} with no card, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access with optional SSH keys. Solo monthly plans (Plus at $${PLUS_PLAN_MONTHLY_USD}/mo, Pro at $${PRO_PLAN_MONTHLY_USD}/mo, Max at $${MAX_PLAN_MONTHLY_USD}/mo) and Pay-As-You-Go packs require a card.`,
+    answer: `Not for Free Beta. Free Beta is reviewed closed-beta access with ${FREE_TIER_ENROLLMENT_CAP} seats. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. Monthly plans and Pay-As-You-Go packs require a card.`,
   },
   {
     question: "Are manual snapshots included?",
-    answer: `Manual snapshots are available on paid plans and Pay-As-You-Go: Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), Max ($${MAX_PLAN_MONTHLY_USD}/mo), and Pay-As-You-Go accounts. Free Beta nodes do not include manual snapshots.`,
+    answer:
+      "Yes, on Plus, Pro, Max, and Pay-As-You-Go. Free Beta nodes do not include manual snapshots.",
   },
   {
     question: "How do monthly plans and Pay-As-You-Go work together?",
-    answer: `Solo monthly plans — Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), and Max ($${MAX_PLAN_MONTHLY_USD}/mo) — hold monthly plan credits in Bucket 1. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) sit in Bucket 2 and never expire. Usage drains Bucket 1 Plan Credit first, then automatically draws from Bucket 2 as your overage wallet. Small teams, agencies, and orgs can invite org members and fund a shared Pay-As-You-Go wallet directly (or pair it with Max) to scale across multiple brains and burst hands. The Console debits running nodes per second, with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run. When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at your current spend, each org admin and billing account manager gets an email, and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; if no top-up arrives, the Console pauses running paid nodes.`,
+    answer: `Monthly plans hold plan credit. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold PAYG credit that never expires. Usage spends plan credit first, then PAYG credit. Teams can also run on PAYG credit alone and share it across members and brains. When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at current spend, org admins and billing managers get an email and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; with no top-up, running paid nodes pause.`,
   },
   {
     question: "What happens when my free hours run out?",
-    answer: `When your ${FREE_TIER_STARTER_HOURS} one-time starter hours run out, your free nodes pause automatically and nothing is billed. Subscribe to Plus, Pro, or Max, or buy a Pay-As-You-Go pack to continue on paid usage. A paused free node keeps its workspace at $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause, and manual pauses are capped at ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} per personal account.`,
+    answer: `Your free nodes pause automatically and nothing is billed. To continue, subscribe to Plus, Pro, or Max, or buy a Pay-As-You-Go pack. A paused free node keeps its workspace at $0 for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Each personal account can have at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}.`,
   },
   {
     question: "Do I need an SSH key?",
     answer:
-      "No. Browser free nodes open directly in your browser with a terminal and an editor, so SSH keys are optional. Add an SSH key only if you also want direct SSH access.",
+      "No. Free nodes open in your browser with a terminal and an editor. Add an SSH key only if you want direct SSH access.",
   },
   {
     question: "How many nodes can I run?",
-    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default (Max includes a higher paid node cap, and you can email ${NODE_LIMIT_SUPPORT_EMAIL} to request more). Free Beta limits (up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes total, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused, across ${FREE_TIER_ENROLLMENT_CAP} reviewed closed-beta seats) are separate.`,
+    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. Max raises that cap, and you can email ${NODE_LIMIT_SUPPORT_EMAIL} for more. Free Beta has separate limits: up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused.`,
   },
 ];

@@ -15,12 +15,10 @@ import {
   formatHourlyUsd,
   formatPausedMonthlyList,
   formatSpecList,
-  formatTopUpAmounts,
   FREE_PAUSED_DAYS,
   FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
-  FREE_TIER_PAUSED_NODE_CAP,
   FREE_TIER_PAUSED_RETENTION_DAYS,
   FREE_TIER_STARTER_HOURS,
   fullHourUsd,
@@ -77,7 +75,6 @@ export const metadata: Metadata = {
 };
 
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
-const freePausedNodeWord = countWord(FREE_TIER_PAUSED_NODE_CAP);
 
 type PlanCard = {
   id: "free-beta" | "plus" | "pro" | "max";
@@ -98,13 +95,13 @@ const planCards: PlanCard[] = [
     name: "Free Beta",
     price: "$0",
     cadence: "reviewed access",
-    summary: `Up to ${freeNodeWord} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${freePausedNodeWord} manually paused) sharing ${FREE_TIER_STARTER_HOURS} one-time starter hours.`,
+    summary: "Try the Console free. No card needed.",
     bullets: [
-      `${FREE_TIER_ENROLLMENT_CAP} reviewed closed-beta seats, no credit card`,
-      `${FREE_TIER_STARTER_HOURS} one-time starter hours (no calendar expiration)`,
-      `$0 and 0 free hours while paused (up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days)`,
-      "2–60 minute idle auto-pause; browser terminal & editor",
-      "No manual snapshots (paid plans & PAYG only)",
+      `${FREE_TIER_STARTER_HOURS} one-time starter hours`,
+      `Up to ${freeNodeWord} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes`,
+      `$0 paused for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days`,
+      "Idle auto-pause (2–60 min)",
+      "No manual snapshots",
     ],
     cta: "Request Free Beta",
     primary: false,
@@ -115,14 +112,13 @@ const planCards: PlanCard[] = [
     name: "Plus",
     price: `$${PLUS_PLAN_MONTHLY_USD}`,
     cadence: "/mo",
-    summary:
-      "Predictable monthly billing for solo developers running a part-time brain and on-demand hands.",
+    summary: "A part-time brain with on-demand hands.",
     bullets: [
-      `$${PLUS_PLAN_MONTHLY_USD}/mo included credit (~415 h n4 or ~664 h n2)`,
-      `${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month`,
-      "Manual snapshots included",
-      "Priority bare metal & direct SSH access",
-      `All node sizes from ${entryHourlyLabel} with included disk`,
+      `$${PLUS_PLAN_MONTHLY_USD} credit each month (~415 h on n4)`,
+      `${PLAN_FREE_PAUSED_DAYS} free paused days per node`,
+      "Manual snapshots",
+      "Priority bare metal & direct SSH",
+      `All sizes from ${entryHourlyLabel}`,
     ],
     cta: "Start Plus",
     primary: false,
@@ -133,14 +129,13 @@ const planCards: PlanCard[] = [
     name: "Pro",
     price: `$${PRO_PLAN_MONTHLY_USD}`,
     cadence: "/mo",
-    summary:
-      "For solo developers running 1 × 4 GB always-on brain ($35.19/mo) plus ~307 hours of 4 GB hand hours.",
+    summary: "An always-on brain plus hands for daily work.",
     bullets: [
-      `$${PRO_PLAN_MONTHLY_USD}/mo included credit (always-on 4 GB brain + ~307 h hands)`,
-      `${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month`,
-      "Manual snapshots included",
-      "Priority bare metal & direct SSH access",
-      "Overages draw automatically from your PAYG wallet",
+      `$${PRO_PLAN_MONTHLY_USD} credit each month`,
+      "Covers a 4 GB always-on brain + ~307 h of hands",
+      `${PLAN_FREE_PAUSED_DAYS} free paused days per node`,
+      "Manual snapshots & priority bare metal",
+      "Overage draws from PAYG credit",
     ],
     cta: "Start Pro",
     primary: true,
@@ -151,14 +146,14 @@ const planCards: PlanCard[] = [
     name: "Max",
     price: `$${MAX_PLAN_MONTHLY_USD}`,
     cadence: "/mo",
-    summary:
-      "For solo developers running an always-on brain with heavy parallel hands, or two always-on brains.",
+    summary: "An always-on brain with heavy parallel hands.",
     bullets: [
-      `$${MAX_PLAN_MONTHLY_USD}/mo included credit (1 brain + ~1,344 h hands, or 2 brains + ~614 h hands)`,
-      `${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month`,
+      `$${MAX_PLAN_MONTHLY_USD} credit each month`,
+      "Brain + ~1,344 h of hands, or 2 brains + ~614 h",
+      `${PLAN_FREE_PAUSED_DAYS} free paused days per node`,
       "Manual snapshots & priority bare metal",
       "Higher paid node cap",
-      "Overages draw automatically from your PAYG wallet",
+      "Overage draws from PAYG credit",
     ],
     cta: "Start Max",
     primary: false,
@@ -166,38 +161,39 @@ const planCards: PlanCard[] = [
 ];
 
 const paygBullets = [
-  `7 prepaid packs: ${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)} — no monthly commitment, never expires`,
-  "Built for small teams, agencies, and orgs scaling across multiple brains and invited members",
-  `${FREE_PAUSED_DAYS} free paused days per node each UTC month plus manual snapshots`,
-  "Acts automatically as Bucket 2 Overage Wallet above Plus, Pro, or Max (Bucket 1 Plan Credit drains first)",
+  `Packs from $${minTopUpUsd} to $${maxTopUpUsd}`,
+  "Share across members and multiple brains",
+  `${FREE_PAUSED_DAYS} free paused days per node`,
+  "Manual snapshots",
+  "Also covers overage on any monthly plan",
 ];
 
 const billingFacts = [
   {
     title: "A dedicated VM",
     detail:
-      "One node is a dedicated virtual machine, not shared infrastructure. Its vCPU, memory, and included disk are yours for as long as the node exists.",
+      "Each node is its own virtual machine, not shared infrastructure. Its vCPU, memory, and disk are yours while the node exists.",
   },
   {
     title: "Per-second running meter",
-    detail: `Every node bills per second it runs at the all-in rate for its size, starting at ${entryHourlyLabel} with included disk. Each run pays for at least ${MINIMUM_BILLED_SECONDS} seconds.`,
+    detail: `Nodes bill per second while they run, from ${entryHourlyLabel} with disk included. Each run bills at least ${MINIMUM_BILLED_SECONDS} seconds.`,
   },
   {
     title: "Included disk, no separate storage line",
-    detail: `Minimum disk (20 GB on 2 GB nodes, 25 GB on 4 GB and larger) is included in the running rate with no separate storage line. Add extra disk in steps of ${DISK_SIZE_STEP_GB} GB up to ${MAX_DISK_GB} GB at $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month.`,
+    detail: `The rate includes 20 GB of disk on 2 GB nodes and 25 GB on 4 GB and larger. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB.`,
   },
   {
     title: "Monthly plans & PAYG wallet",
-    detail: `Solo monthly plans — Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), and Max ($${MAX_PLAN_MONTHLY_USD}/mo) — include monthly plan credit, ${PLAN_FREE_PAUSED_DAYS} free paused days per node, manual snapshots, and priority bare metal. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) scale small teams, agencies, and orgs with ${FREE_PAUSED_DAYS} free paused days and act as Bucket 2 Overage Wallet above monthly plans (Bucket 1 Plan Credit drains first). Under ${LOW_BALANCE_WARNING_HOURS} hours of balance, org admins get an email; a negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window before running paid nodes pause.`,
+    detail: `Usage spends plan credit first, then PAYG credit. Below ${LOW_BALANCE_WARNING_HOURS} hours of balance, admins get an email; a negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window before paid nodes pause.`,
   },
   {
     title: "Queued and failed time is free",
     detail:
-      "Time spent queued, building, or on a build that failed is not billed. The meter starts when the node is running.",
+      "Queued, building, and failed-build time is not billed. The meter starts when the node runs.",
   },
   {
     title: "Pause, snapshots, or destroy",
-    detail: `Pause a node to stop the running charge and keep /home/sandbox. Plus, Pro, and Max include ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month; Pay-As-You-Go includes ${FREE_PAUSED_DAYS}. After free paused days, paused paid nodes pay $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold. Manual snapshots are available on paid plans and Pay-As-You-Go.`,
+    detail: `Pausing stops the running charge and keeps /home/sandbox. After free paused days (${PLAN_FREE_PAUSED_DAYS} per node each UTC month on plans, ${FREE_PAUSED_DAYS} on PAYG), paused paid nodes cost $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold.`,
   },
 ];
 
@@ -235,12 +231,10 @@ export default function PricingPage() {
               Pay by the second your node runs.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground">
-              A node is a dedicated cloud VM running your AGRO workspace, billed
-              per second while it runs with included disk. AI usage is not
-              included: you sign in to each agent CLI you use, such as Claude
-              Code, Codex, or Hermes, inside the workspace with your own
-              account, and pay that provider directly. Mifune holds no model
-              credential.
+              A node is a dedicated cloud VM running your AGRO workspace,
+              billed per second with disk included. AI usage is separate: sign
+              in to Claude Code, Codex, or Hermes with your own account and pay
+              that provider directly. Mifune holds no model credential.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
@@ -284,9 +278,8 @@ export default function PricingPage() {
                 Predictable monthly plans for solo developers. Pay-As-You-Go for teams and orgs.
               </h2>
               <p className="mt-4 font-montserrat text-base leading-relaxed text-muted-foreground">
-                Start in Free Beta, pick a solo monthly plan for an always-on
-                brain plus hand hours, or fund a shared Pay-As-You-Go wallet to
-                scale across multiple brains and team members.
+                Pick a monthly plan for a predictable bill, or prepay credit
+                that scales with your team.
               </p>
             </div>
 
@@ -382,10 +375,8 @@ export default function PricingPage() {
                     </p>
                   </div>
                   <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    Fund a shared org wallet with no monthly commitment. Invite
-                    org members, scale across multiple brains and burst hands on
-                    demand, or pair packs with Plus, Pro, or Max as your
-                    automatic Bucket 2 Overage Wallet.
+                    Prepay shared credit for your org. No monthly commitment,
+                    and credit never expires.
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-4">
                     <a
@@ -477,9 +468,7 @@ export default function PricingPage() {
                 What a node costs
               </h2>
               <p className="mt-5 font-montserrat text-lg leading-relaxed text-muted-foreground">
-                Estimate a Brain + Hands workflow or price a custom fleet. Each
-                size has one all-in running rate with included disk, and every
-                node meters on its own.
+                Estimate a Brain + Hands workflow or price a custom fleet.
               </p>
             </div>
 
