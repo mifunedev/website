@@ -2,6 +2,15 @@
 
 Status: DRAFT
 
+## Scope Revision (operator walkthrough, final)
+
+The operator revised the plan lineup during the live walkthrough. This section supersedes the 3-tier Pro (`$20/mo`) / Team (`$50/mo`) and quiet PAYG strip wording in the user stories below.
+
+- Monthly plans are Plus (`$20/mo`), Pro (`$50/mo`, recommended), and Max (`$100/mo`) for solo developers, behind `features.monthlyPlans` in `src/config/features.ts`, default `false`.
+- With the default, the site shows only Free Beta and a recommended Pay-As-You-Go card (`$10`–`$500` packs) as the paid path for solo developers, small teams, agencies, and organizations. `src/config/pricing-copy.ts` and `buildFaqs`/`buildPricingFaqs` derive pricing, home, offerings, billing facts, FAQs, FAQ JSON-LD, and `public/llm.txt` from the flag.
+- Docs and the walkthrough post describe Pay-As-You-Go only. `src/config/monthly-plans-guard.test.ts` fails when the flag and docs disagree.
+- Turn monthly plans on: set `features.monthlyPlans` to `true`, run `git checkout 57b53db -- content/docs/console/billing.md content/docs/console/free-tier.md content/docs/console/nodes.md content/docs/index.md posts/run-agro-on-mifune-console.md`, run `node scripts/generate-llm-txt.mjs`, and commit.
+
 ## User Stories
 
 ### US-001: Update cloud-pricing.ts to 20%-net rates, 7 PAYG packs, and Brain+Hands helpers
@@ -143,3 +152,12 @@ None. All Epic E0 decisions hold operator approval. Tracking issue: `#119`.
 - **Next.js webpack build OOM on 3.8 GiB / 0B swap brain VM**: Local `npm run build` exited 137 (`Killed`) during webpack compilation; offloading `npm run build` and headless `agent-browser` captures to hand `agro-sbx-dev-001` (4 GiB swap, 6.7 GiB free disk) succeeded in 26.1s (`85/85` static pages). Outcome: dropped (environment/tooling constraint, no repo code change required).
 - **STE compliance in Console docs and walkthrough post**: Two passive-voice sentences in `getting-started.md` and `connect.md` plus long sentences in `posts/run-agro-on-mifune-console.md` were flagged during US-004 verification and rewritten to active voice under the 25-word cap (`npm run check:ste` exited 0 with 0 findings across 31 files). Outcome: fixed in this PR.
 - **Lean & code review pass on `64f37882ae215b492a8a6aa035710c96b1dbe5ad`**: Diff audit confirmed single source of truth in `src/config/cloud-pricing.ts`, zero explanatory comments in tracked code, zero personal names, zero stale `24 running hours` / `14 days` / `platform.pause.freeRetentionDays` / post-paid invoicing references, and CI green (`1m36s`). Outcome: dropped (no defects found).
+- **Operator plan reframe (Plus, Pro, Max) during the live walkthrough**: Pro `$20/mo` / Team `$50/mo` became Plus `$20/mo`, Pro `$50/mo`, and Max `$100/mo`, and Pay-As-You-Go became a first-class card. Evidence: `ad46860`, CI run `46950481930` success. Outcome: fixed in this PR.
+- **Pricing copy too dense for plan comparison**: card summaries, bullets, billing facts, and pricing FAQ answers were shortened (pricing FAQs 685 → 457 words) and Bucket jargon left the page. Evidence: `57b53db`. Outcome: fixed in this PR.
+- **Monthly plans behind `features.monthlyPlans` (default off)**: the operator chose a slow rollout with Pay-As-You-Go as the only default paid path. Evidence: `0c56fa1`, CI success, sbx rendered-text check with 0 plan matches. Outcome: fixed in this PR.
+- **Review pass on `6bc8667..27b94dc` — docs not flag-gated**: flipping the flag would advertise plans on the site while docs say PAYG only. Evidence: `monthly-plans-guard.test.ts` fails with the restore command when the flag is `true`. Outcome: fixed in this PR (`c33524d`).
+- **Review pass — `llm.txt` untested and generator copy duplicated**: plan and PAYG wording moved to `llmTxtBillingCopy` in `pricing-copy.ts`; `generate-llm-txt.test.mjs` checks the committed file equals the generator output. Outcome: fixed in this PR (`c33524d`).
+- **Review pass — pages could hard-code plan copy**: a source-scan test blocks plan constants and plan names in the pricing page, home sections, offerings, and calculator. Outcome: fixed in this PR (`c33524d`).
+- **Review pass — grace window trigger stated as zero and negative balance**: docs and `llm.txt` now say a negative balance starts the 24-hour grace window, matching the console and legal drafts. Outcome: fixed in this PR (`c33524d`).
+- **Review pass — test-only parameter in `monthlyPlansEnabled`**: removed. Outcome: fixed in this PR (`c33524d`).
+- **Review pass — duplicated plan grid branches in `pricing/page.tsx`**: the two branches differ in layout and PAYG placement. Outcome: dropped (merging adds conditional classes without improving clarity).
