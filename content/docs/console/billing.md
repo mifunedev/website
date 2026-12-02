@@ -12,25 +12,26 @@ A free node needs no card. For the free tier, read [Free tier](/docs/console/fre
 
 ## Plans and PAYG wallet
 
-You can fund a context with a monthly plan, with quiet PAYG wallet packs, or with both:
+You can fund a context with a solo monthly plan, with pay-as-you-go (PAYG) wallet packs, or with both:
 
-- **Pro (`$20/mo`)**: includes $20 in monthly plan credits and 7 free paused days per paused node.
-- **Team (`$50/mo`)**: includes $50 in monthly plan credits and 7 free paused days per paused node.
-- **Quiet PAYG packs (`$10`–`$500`)**: buy prepaid wallet funds in packs of $10, $25, $50, $75, $100, $250, or $500. PAYG nodes get 3 free paused days per paused node.
+- **Plus (`$20/mo`)**: for solo developers running a part-time brain and hands. Includes $20 in monthly credits (~415 hours of `n4` or ~664 hours of `n2`). Also includes 7 free paused days per paused node, manual snapshots, and priority bare metal.
+- **Pro (`$50/mo`, recommended)**: for solo developers running an always-on 4 GB brain ($35.19/mo) plus ~307 hours of 4 GB hands. Includes $50 in monthly credits, 7 free paused days per paused node, manual snapshots, and priority bare metal.
+- **Max (`$100/mo`)**: for solo developers running an always-on brain with heavy parallel hands (~1,344 hours) or two always-on brains (~614 hours of hands). Includes $100 in monthly credits, 7 free paused days per paused node, manual snapshots, priority bare metal, and a higher paid node cap.
+- **Pay-As-You-Go (`$10`–`$500` packs)**: for small teams, agencies, and organizations scaling across multiple brains and invited members with a shared org wallet. Buy non-expiring packs of $10, $25, $50, $75, $100, $250, or $500 with no monthly commitment. PAYG includes 3 free paused days per paused node and manual snapshots. PAYG also acts as the Bucket 2 Overage Wallet above monthly plans.
 
 ### Two-bucket plan-first drain
 
-The Console holds monthly plan credits and prepaid wallet funds in two separate buckets.
+The Console holds monthly plan credits (Bucket 1) and prepaid PAYG wallet funds (Bucket 2) in two separate buckets.
 
-- Usage drains monthly plan credits first.
-- After monthly plan credits reach $0, usage drains prepaid wallet funds.
+- Usage drains Bucket 1 monthly plan credits first.
+- After Bucket 1 monthly plan credits reach $0, usage drains Bucket 2 prepaid PAYG wallet funds automatically.
 - Monthly plan credits reset on each billing cycle.
-- Prepaid wallet funds never expire.
+- Prepaid PAYG wallet funds never expire.
 
 ### Compute and paused storage
 
 - **Per-second compute**: the Console bills running compute by the second while a node status is **Running**, with a 60-second minimum. Running rates include the base disk.
-- **Paused storage**: paused nodes incur no compute charge. Pro and Team plans include 7 free paused days; PAYG includes 3 free paused days. After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo.
+- **Paused storage**: paused nodes incur no compute charge. Plus, Pro, and Max plans include 7 free paused days; PAYG includes 3 free paused days. After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo.
 
 ## Billing for each context
 
@@ -56,7 +57,7 @@ You must have the `admin` role in the context to manage billing. In your persona
 
 An `admin` can do these actions:
 
-- Subscribe to Pro or Team, or change the plan.
+- Subscribe to Plus, Pro, or Max, or change the plan.
 - Buy a prepaid PAYG wallet pack ($10, $25, $50, $75, $100, $250, or $500).
 - Add or update the card.
 - Open the billing portal.
@@ -72,7 +73,7 @@ To manage billing, sign in to the Console in your browser. An API token cannot m
 
 A paid node needs an active plan or a positive prepaid wallet balance. Before you create the first paid node of a context, choose a plan or buy a PAYG pack.
 
-1. On the **Billing** page, select **Pro ($20/mo)**, **Team ($50/mo)**, or a quiet PAYG pack ($10, $25, $50, $75, $100, $250, or $500). The checkout page of Stripe opens.
+1. On the **Billing** page, select **Plus ($20/mo)**, **Pro ($50/mo)**, **Max ($100/mo)**, or a PAYG pack ($10, $25, $50, $75, $100, $250, or $500). The checkout page of Stripe opens.
 2. Enter the payment details and complete the checkout. The Console opens the **Billing** page again.
 3. Confirm that the **Billing** page shows the active plan or the new wallet balance.
 

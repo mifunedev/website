@@ -82,7 +82,7 @@ After the change, the node is a paid node. The Console bills compute by the seco
 
 You must have the `operator` role or a higher role. In your personal space, you have the `admin` role. If your role is lower, the card shows "Ask an operator to continue this node on paid usage."
 
-The personal space must have an active plan or prepaid wallet funds. If the personal space has no active plan or wallet balance, subscribe to a plan or buy a pay-as-you-go (PAYG) pack on the **Billing** page. For plans and wallet packs, read [Billing](/docs/console/billing).
+The personal space must have an active plan or prepaid wallet funds. Without a balance, subscribe to Plus, Pro, or Max, or buy a PAYG pack on the **Billing** page. For plans and wallet packs, read [Billing](/docs/console/billing).
 
 ### Steps
 

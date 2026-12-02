@@ -10,8 +10,10 @@ import {
   FREE_TIER_PAUSED_RETENTION_DAYS,
   FREE_TIER_STARTER_HOURS,
   fullHourUsd,
+  MAX_PLAN_MONTHLY_USD,
+  PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
-  TEAM_PLAN_MONTHLY_USD,
+  TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 
 export const OFFERING_URLS = {
@@ -48,9 +50,9 @@ export const offeringPaths: OfferingPath[] = [
       "Give coding agents an isolated, persistent AGRO workspace while Mifune operates the managed environment.",
     bullets: [
       "Persistent workspace for coding agents",
-      `Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) sharing ${FREE_TIER_STARTER_HOURS} starter hours per UTC month, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention`,
-      `Pro ($${PRO_PLAN_MONTHLY_USD}/mo), Team ($${TEAM_PLAN_MONTHLY_USD}/mo), or Pay-As-You-Go from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk`,
-      "Browser terminal and editor on free nodes (SSH keys optional); manual snapshots on paid plans only",
+      `Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) sharing ${FREE_TIER_STARTER_HOURS} one-time starter hours, $0 paused storage up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days`,
+      `Solo monthly plans — Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), Max ($${MAX_PLAN_MONTHLY_USD}/mo) — or Pay-As-You-Go from $${TOP_UP_AMOUNTS_USD[0]} for small teams, agencies, and orgs (paid nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk)`,
+      "Browser terminal and editor on free nodes (SSH keys optional); manual snapshots on paid plans and Pay-As-You-Go",
     ],
     cta: "Open Mifune Console",
     href: OFFERING_URLS.cloud,

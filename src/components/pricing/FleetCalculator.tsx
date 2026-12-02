@@ -49,6 +49,7 @@ function clampHandHours(value: number): number {
 }
 
 function buildEstimatePreset(
+  brainCount: number,
   brainHoursPerMonth: number,
   handHoursPerMonth: number,
 ): BrainPlusHandsPreset {
@@ -56,6 +57,7 @@ function buildEstimatePreset(
     id: "brain-only",
     label: "Custom Brain + Hands",
     description: "",
+    brainCount,
     brainSpec: BRAIN_PRESET_SPEC,
     brainHoursPerMonth,
     handSpec: HAND_PRESET_SPEC,
@@ -64,13 +66,15 @@ function buildEstimatePreset(
 }
 
 function describeEstimate(
+  brainCount: number,
   brainHours: number,
   handHours: number,
   monthlyUsd: number,
   fleet: FleetQuantities,
   hours: number,
 ): string {
-  const base = `Brain plus Hands estimate: 1 × ${brainPlan.label} brain for ${brainHours} hours per month plus ${handHours} hours of ${handPlan.label} hands at ${formatHourlyUsd(handPlan.hourlyUsd)} per hour, totaling ${formatUsdTotal(monthlyUsd)} per month.`;
+  const brainWord = brainCount === 1 ? "brain" : "brains";
+  const base = `Brain plus Hands estimate: ${brainCount} × ${brainPlan.label} ${brainWord} for ${brainHours} hours per month each plus ${handHours} hours of ${handPlan.label} hands at ${formatHourlyUsd(handPlan.hourlyUsd)} per hour, totaling ${formatUsdTotal(monthlyUsd)} per month.`;
   const count = fleetNodeCount(fleet);
   if (count === 0) return base;
   const nodeWord = count === 1 ? "node" : "nodes";
@@ -78,6 +82,9 @@ function describeEstimate(
 }
 
 export default function FleetCalculator() {
+  const [brainCount, setBrainCount] = useState<number>(
+    defaultBrainPreset.brainCount ?? 1,
+  );
   const [brainHours, setBrainHours] = useState<number>(
     defaultBrainPreset.brainHoursPerMonth,
   );
@@ -88,19 +95,20 @@ export default function FleetCalculator() {
   const [hours, setHours] = useState<number>(monthlyHourPresets[0].hours);
 
   const activeEstimatePreset = useMemo(
-    () => buildEstimatePreset(brainHours, handHours),
-    [brainHours, handHours],
+    () => buildEstimatePreset(brainCount, brainHours, handHours),
+    [brainCount, brainHours, handHours],
   );
   const activeEstimateUsd = brainPlusHandsMonthlyUsd(activeEstimatePreset);
   const brainOnlyMonthlyUsd = brainPlusHandsMonthlyUsd(
-    buildEstimatePreset(brainHours, 0),
+    buildEstimatePreset(brainCount, brainHours, 0),
   );
   const handsOnlyMonthlyUsd = brainPlusHandsMonthlyUsd(
-    buildEstimatePreset(0, handHours),
+    buildEstimatePreset(0, 0, handHours),
   );
 
   const matchedPreset = brainPlusHandsPresets.find(
     (preset) =>
+      (preset.brainCount ?? 1) === brainCount &&
       preset.brainHoursPerMonth === brainHours &&
       preset.handHoursPerMonth === handHours,
   );
@@ -112,13 +120,14 @@ export default function FleetCalculator() {
   const nextAnnouncement = useMemo(
     () =>
       describeEstimate(
+        brainCount,
         brainHours,
         handHours,
         activeEstimateUsd,
         fleet,
         hours,
       ),
-    [brainHours, handHours, activeEstimateUsd, fleet, hours],
+    [brainCount, brainHours, handHours, activeEstimateUsd, fleet, hours],
   );
 
   const [announcement, setAnnouncement] = useState<string>(nextAnnouncement);
@@ -129,6 +138,7 @@ export default function FleetCalculator() {
   }, [nextAnnouncement]);
 
   function applyPreset(preset: BrainPlusHandsPreset) {
+    setBrainCount(preset.brainCount ?? 1);
     setBrainHours(preset.brainHoursPerMonth);
     setHandHours(preset.handHoursPerMonth);
   }
@@ -189,10 +199,11 @@ export default function FleetCalculator() {
           <legend className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
             Presets
           </legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {brainPlusHandsPresets.map((preset) => {
               const selected = matchedPreset?.id === preset.id;
               const monthly = brainPlusHandsMonthlyUsd(preset);
+              const presetBrains = preset.brainCount ?? 1;
               return (
                 <button
                   key={preset.id}
@@ -215,7 +226,9 @@ export default function FleetCalculator() {
                     </span>
                   </span>
                   <span className="mt-2 font-mono text-[11px] leading-relaxed text-muted-foreground">
-                    {preset.brainHoursPerMonth} h brain
+                    {presetBrains > 1 ? `${presetBrains} × ` : ""}
+                    {preset.brainHoursPerMonth} h{" "}
+                    {presetBrains > 1 ? "brains" : "brain"}
                     {preset.handHoursPerMonth > 0
                       ? ` + ${preset.handHoursPerMonth} h hands`
                       : ""}
@@ -229,26 +242,52 @@ export default function FleetCalculator() {
         <div className="mt-6 grid gap-6 border-t border-border pt-6 md:grid-cols-2">
           <div>
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
-              1 × {brainPlan.label} brain schedule
+              {brainCount} × {brainPlan.label}{" "}
+              {brainCount === 1 ? "brain" : "brains"} schedule
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                aria-pressed={brainHours === HOURS_PER_MONTH}
-                onClick={() => setBrainHours(HOURS_PER_MONTH)}
+                aria-pressed={brainCount === 1 && brainHours === HOURS_PER_MONTH}
+                onClick={() => {
+                  setBrainCount(1);
+                  setBrainHours(HOURS_PER_MONTH);
+                }}
                 className={`min-h-11 rounded-xl border px-4 py-2 font-montserrat text-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
-                  brainHours === HOURS_PER_MONTH
+                  brainCount === 1 && brainHours === HOURS_PER_MONTH
                     ? "border-oh-accent/60 bg-oh-accent/10 font-semibold text-oh-accent"
                     : "hover:border-oh-accent/40 border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Always on ({HOURS_PER_MONTH} h/mo)
+                1 brain always on ({HOURS_PER_MONTH} h/mo)
               </button>
               <button
                 type="button"
-                aria-pressed={brainHours === AUTO_PAUSED_BRAIN_HOURS_PER_MONTH}
-                onClick={() => setBrainHours(AUTO_PAUSED_BRAIN_HOURS_PER_MONTH)}
+                aria-pressed={brainCount === 2 && brainHours === HOURS_PER_MONTH}
+                onClick={() => {
+                  setBrainCount(2);
+                  setBrainHours(HOURS_PER_MONTH);
+                }}
                 className={`min-h-11 rounded-xl border px-4 py-2 font-montserrat text-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                  brainCount === 2 && brainHours === HOURS_PER_MONTH
+                    ? "border-oh-accent/60 bg-oh-accent/10 font-semibold text-oh-accent"
+                    : "hover:border-oh-accent/40 border-border text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                2 brains always on
+              </button>
+              <button
+                type="button"
+                aria-pressed={
+                  brainCount === 1 &&
+                  brainHours === AUTO_PAUSED_BRAIN_HOURS_PER_MONTH
+                }
+                onClick={() => {
+                  setBrainCount(1);
+                  setBrainHours(AUTO_PAUSED_BRAIN_HOURS_PER_MONTH);
+                }}
+                className={`min-h-11 rounded-xl border px-4 py-2 font-montserrat text-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                  brainCount === 1 &&
                   brainHours === AUTO_PAUSED_BRAIN_HOURS_PER_MONTH
                     ? "border-oh-accent/60 bg-oh-accent/10 font-semibold text-oh-accent"
                     : "hover:border-oh-accent/40 border-border text-muted-foreground hover:text-foreground"
@@ -258,7 +297,7 @@ export default function FleetCalculator() {
               </button>
             </div>
             <p className="mt-2 font-mono text-xs text-muted-foreground">
-              1 × {brainPlan.label} ({brainHours} h/mo ×{" "}
+              {brainCount} × {brainPlan.label} ({brainHours} h/mo ×{" "}
               {formatHourlyUsd(brainPlan.hourlyUsd)}/hr) ={" "}
               <span className="tabular-nums text-foreground">
                 {formatUsdTotal(brainOnlyMonthlyUsd)}/mo

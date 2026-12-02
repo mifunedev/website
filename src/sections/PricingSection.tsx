@@ -6,6 +6,10 @@ import {
   formatHourlyUsd,
   FREE_TIER_ENROLLMENT_CAP,
   fullHourUsd,
+  MAX_PLAN_MONTHLY_USD,
+  PLUS_PLAN_MONTHLY_USD,
+  PRO_PLAN_MONTHLY_USD,
+  TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 import {
   cloudOptions,
@@ -33,10 +37,11 @@ export default function PricingSection() {
             engineering support when adoption needs hands-on help.
           </p>
           <p className="mx-auto mt-5 font-montserrat text-base text-muted-foreground">
-            Free Beta ({FREE_TIER_ENROLLMENT_CAP} reviewed seats, browser free
-            nodes with optional SSH keys) or paid nodes from{" "}
-            {formatHourlyUsd(fullHourUsd(entryPlan))}/hr with paid-only manual
-            snapshots.{" "}
+            Free Beta ({FREE_TIER_ENROLLMENT_CAP} reviewed seats), solo monthly
+            plans (Plus ${PLUS_PLAN_MONTHLY_USD}/mo, Pro ${PRO_PLAN_MONTHLY_USD}
+            /mo, Max ${MAX_PLAN_MONTHLY_USD}/mo), or Pay-As-You-Go from $
+            {TOP_UP_AMOUNTS_USD[0]} for small teams, agencies, and orgs — paid
+            nodes from {formatHourlyUsd(fullHourUsd(entryPlan))}/hr.{" "}
             <Link
               href={OFFERING_URLS.pricing}
               className="decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"

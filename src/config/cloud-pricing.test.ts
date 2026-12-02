@@ -15,15 +15,17 @@ import {
   formatHourlyUsd,
   formatTopUpAmounts,
   formatUsdTotal,
+  FREE_PAUSED_DAYS,
   FREE_TIER_STARTER_HOURS,
   fullHourUsd,
   HAND_PRESET_SPEC,
   HOURS_PER_MONTH,
+  MAX_PLAN_MONTHLY_USD,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PLAN_FREE_PAUSED_DAYS,
   planBySpec,
+  PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
-  TEAM_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
   type NodeSpec,
 } from "./cloud-pricing.ts";
@@ -71,9 +73,11 @@ test("all seven PAYG top-up packs and plan constants match the pricing contract"
     formatTopUpAmounts(TOP_UP_AMOUNTS_USD),
     "$10, $25, $50, $75, $100, $250, or $500",
   );
-  assert.equal(PRO_PLAN_MONTHLY_USD, 20);
-  assert.equal(TEAM_PLAN_MONTHLY_USD, 50);
+  assert.equal(PLUS_PLAN_MONTHLY_USD, 20);
+  assert.equal(PRO_PLAN_MONTHLY_USD, 50);
+  assert.equal(MAX_PLAN_MONTHLY_USD, 100);
   assert.equal(PLAN_FREE_PAUSED_DAYS, 7);
+  assert.equal(FREE_PAUSED_DAYS, 3);
   assert.equal(FREE_TIER_STARTER_HOURS, 12);
 });
 
@@ -88,33 +92,45 @@ test("Brain plus Hands presets anchor on 4 GB brain and hand hours and match mon
   const expectedPresets = [
     {
       id: "auto-paused-brain",
+      brainCount: 1,
       brainHoursPerMonth: 120,
       handHoursPerMonth: 0,
       formattedMonthly: "$5.78",
     },
     {
       id: "brain-only",
+      brainCount: 1,
       brainHoursPerMonth: 730,
       handHoursPerMonth: 0,
       formattedMonthly: "$35.19",
     },
     {
       id: "brain-plus-light-hands",
+      brainCount: 1,
       brainHoursPerMonth: 730,
       handHoursPerMonth: 50,
       formattedMonthly: "$37.60",
     },
     {
       id: "brain-plus-steady-hands",
+      brainCount: 1,
       brainHoursPerMonth: 730,
       handHoursPerMonth: 150,
       formattedMonthly: "$42.42",
     },
     {
       id: "brain-plus-heavy-hands",
+      brainCount: 1,
       brainHoursPerMonth: 730,
       handHoursPerMonth: 300,
       formattedMonthly: "$49.65",
+    },
+    {
+      id: "two-brains-plus-hands",
+      brainCount: 2,
+      brainHoursPerMonth: 730,
+      handHoursPerMonth: 600,
+      formattedMonthly: "$99.29",
     },
   ] as const;
 
@@ -125,6 +141,7 @@ test("Brain plus Hands presets anchor on 4 GB brain and hand hours and match mon
       (candidate) => candidate.id === expected.id,
     );
     assert.ok(preset, `missing preset ${expected.id}`);
+    assert.equal(preset.brainCount ?? 1, expected.brainCount);
     assert.equal(preset.brainSpec, "n4");
     assert.equal(preset.handSpec, "n4");
     assert.equal(preset.brainHoursPerMonth, expected.brainHoursPerMonth);

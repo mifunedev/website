@@ -8,6 +8,10 @@ import {
   formatHourlyUsd,
   FREE_TIER_ENROLLMENT_CAP,
   fullHourUsd,
+  MAX_PLAN_MONTHLY_USD,
+  PLUS_PLAN_MONTHLY_USD,
+  PRO_PLAN_MONTHLY_USD,
+  TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 import { OFFERING_URLS } from "@/config/offerings";
 
@@ -129,7 +133,7 @@ const HeroSection = () => {
           </div>
 
           <p className="mb-5 font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
-            {`Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats) · Browser free nodes (SSH keys optional) · Paid nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr · Manual snapshots on paid plans only`}
+            {`Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats) · Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${TOP_UP_AMOUNTS_USD[0]} · Paid nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`}
           </p>
 
           <a

@@ -85,8 +85,9 @@ export const MAX_DISK_GB = 500;
 export const DISPOSABLE_BOOT_STORAGE_HOURLY_USD = 0.003;
 export const FREE_PAUSED_DAYS = 3;
 export const PLAN_FREE_PAUSED_DAYS = 7;
-export const PRO_PLAN_MONTHLY_USD = 20;
-export const TEAM_PLAN_MONTHLY_USD = 50;
+export const PLUS_PLAN_MONTHLY_USD = 20;
+export const PRO_PLAN_MONTHLY_USD = 50;
+export const MAX_PLAN_MONTHLY_USD = 100;
 export const FREE_TIER_NODE_COUNT = 2;
 export const FREE_TIER_PAUSED_NODE_CAP = 1;
 export const FREE_TIER_ENROLLMENT_CAP = 50;
@@ -193,12 +194,14 @@ export type BrainPlusHandsPresetId =
   | "brain-only"
   | "brain-plus-light-hands"
   | "brain-plus-steady-hands"
-  | "brain-plus-heavy-hands";
+  | "brain-plus-heavy-hands"
+  | "two-brains-plus-hands";
 
 export type BrainPlusHandsPreset = {
   id: BrainPlusHandsPresetId;
   label: string;
   description: string;
+  brainCount?: number;
   brainSpec: NodeSpec;
   brainHoursPerMonth: number;
   handSpec: NodeSpec;
@@ -210,6 +213,7 @@ export const brainPlusHandsPresets: readonly BrainPlusHandsPreset[] = [
     id: "auto-paused-brain",
     label: "Auto-paused brain",
     description: "1 × 4 GB brain running 120 h/mo, auto-paused when idle",
+    brainCount: 1,
     brainSpec: BRAIN_PRESET_SPEC,
     brainHoursPerMonth: AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
     handSpec: HAND_PRESET_SPEC,
@@ -219,6 +223,7 @@ export const brainPlusHandsPresets: readonly BrainPlusHandsPreset[] = [
     id: "brain-only",
     label: "Always-on brain",
     description: "1 × 4 GB always-on brain (730 h/mo)",
+    brainCount: 1,
     brainSpec: BRAIN_PRESET_SPEC,
     brainHoursPerMonth: HOURS_PER_MONTH,
     handSpec: HAND_PRESET_SPEC,
@@ -228,6 +233,7 @@ export const brainPlusHandsPresets: readonly BrainPlusHandsPreset[] = [
     id: "brain-plus-light-hands",
     label: "Brain + 50 h hands",
     description: "1 × 4 GB always-on brain plus 50 h/mo of 4 GB hands",
+    brainCount: 1,
     brainSpec: BRAIN_PRESET_SPEC,
     brainHoursPerMonth: HOURS_PER_MONTH,
     handSpec: HAND_PRESET_SPEC,
@@ -237,6 +243,7 @@ export const brainPlusHandsPresets: readonly BrainPlusHandsPreset[] = [
     id: "brain-plus-steady-hands",
     label: "Brain + 150 h hands",
     description: "1 × 4 GB always-on brain plus 150 h/mo of 4 GB hands",
+    brainCount: 1,
     brainSpec: BRAIN_PRESET_SPEC,
     brainHoursPerMonth: HOURS_PER_MONTH,
     handSpec: HAND_PRESET_SPEC,
@@ -246,18 +253,30 @@ export const brainPlusHandsPresets: readonly BrainPlusHandsPreset[] = [
     id: "brain-plus-heavy-hands",
     label: "Brain + 300 h hands",
     description: "1 × 4 GB always-on brain plus 300 h/mo of 4 GB hands",
+    brainCount: 1,
     brainSpec: BRAIN_PRESET_SPEC,
     brainHoursPerMonth: HOURS_PER_MONTH,
     handSpec: HAND_PRESET_SPEC,
     handHoursPerMonth: 300,
   },
+  {
+    id: "two-brains-plus-hands",
+    label: "2 brains + 600 h hands",
+    description: "2 × 4 GB always-on brains plus 600 h/mo of 4 GB hands",
+    brainCount: 2,
+    brainSpec: BRAIN_PRESET_SPEC,
+    brainHoursPerMonth: HOURS_PER_MONTH,
+    handSpec: HAND_PRESET_SPEC,
+    handHoursPerMonth: 600,
+  },
 ];
 
 export function brainPlusHandsMonthlyUsd(preset: BrainPlusHandsPreset): number {
+  const brainCount = preset.brainCount ?? 1;
   const brainRate = toTenThousandths(planBySpec(preset.brainSpec).hourlyUsd);
   const handRate = toTenThousandths(planBySpec(preset.handSpec).hourlyUsd);
   return (
-    (brainRate * preset.brainHoursPerMonth +
+    (brainRate * brainCount * preset.brainHoursPerMonth +
       handRate * preset.handHoursPerMonth) /
     10000
   );
