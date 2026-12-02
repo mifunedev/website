@@ -4,7 +4,7 @@ title: "Getting started"
 
 # Getting started
 
-This guide takes you from sign-in to a running free node. You need a GitHub account. You do not need a credit card or an SSH key.
+This guide takes you from sign-in to a running free node. You need a GitHub account. The free tier is a 50-seat closed beta with closed-beta review. You do not need a credit card. An SSH key is optional for browser free nodes, and required for direct SSH or the `agro` CLI.
 
 ## Sign in with GitHub
 
@@ -41,7 +41,7 @@ To create an organization, do these steps:
 
 ## Create your first free node
 
-The free tier is available only in your personal space. Free-tier enrollment caps at 50 seats. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share 12 running hours each UTC month. A paused free node keeps its workspace for 7 days.
+The free tier is a 50-seat closed beta with closed-beta review, available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves.
 
 1. In the context switcher, select your personal space.
 2. On the **Nodes** page, select **Create free node**. If the page does not show this button, select **Create node**. The **Create your free node** page opens.
@@ -51,7 +51,7 @@ The free tier is available only in your personal space. Free-tier enrollment cap
    Callouts: 1 is **Billing**. 2 is the **Free** option.
 
 4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the node UUID.
-5. Optional: open **Advanced: direct SSH access (optional)** and add an SSH key. A free node does not need an SSH key, because you connect in your browser.
+5. Optional: open **Advanced: direct SSH access (optional)** and add an SSH key. An SSH key is optional for browser free nodes, because you connect in your browser. Direct SSH and the `agro` CLI require an SSH key.
 6. Select **Create free node**. The Console opens the page of the new node.
 
    ![The bottom of the Create your free node page shows the Create free node button.](/docs/console/getting-started-4.png)
@@ -63,7 +63,7 @@ The free tier is available only in your personal space. Free-tier enrollment cap
    Callouts: 1 is the **Running** status.
 
 
-When the free hours of the month run out, cutoff pause pauses each running free node. For all free-tier limits, read [Free tier](/docs/console/free-tier).
+When the 12-hour starter allowance runs out, cutoff pause pauses each running free node. For all free-tier limits, read [Free tier](/docs/console/free-tier).
 
 ## After you connect
 

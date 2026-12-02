@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import {
   cloudNodePlans,
+  COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
   DISK_SIZE_STEP_GB,
   DISPOSABLE_BOOT_STORAGE_HOURLY_USD,
@@ -20,7 +21,7 @@ import {
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
   FREE_TIER_PAUSED_RETENTION_DAYS,
-  FREE_TIER_RUNNING_HOURS_PER_MONTH,
+  FREE_TIER_STARTER_HOURS,
   fullHourUsd,
   GRACE_WINDOW_HOURS,
   HOURS_PER_MONTH,
@@ -30,6 +31,9 @@ import {
   NODE_LIMIT_SUPPORT_EMAIL,
   PAID_NODE_LIMIT_PER_ORG,
   PAUSED_DISK_USD_PER_GB_MONTH,
+  PLAN_FREE_PAUSED_DAYS,
+  PRO_PLAN_MONTHLY_USD,
+  TEAM_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
 } from "../src/config/cloud-pricing.ts";
 
@@ -40,7 +44,7 @@ const rootDir = path.resolve(__dirname, "..");
 const HOURLY_RATES = cloudNodePlans
   .map(
     (plan) =>
-      `- ${plan.label} (${plan.vcpu} vCPU / ${plan.ramGb} GB RAM / ${plan.diskGb} GB SSD): compute ${formatHourlyUsd(plan.computeHourlyUsd)} per hour, storage ${formatHourlyUsd(plan.storageHourlyUsd)} per started hour, ${formatHourlyUsd(fullHourUsd(plan))} per full running hour`,
+      `- ${plan.label} (${plan.spec}, ${plan.vcpu} vCPU / ${plan.ramGb} GB RAM / ${plan.diskGb} GB SSD): ${formatHourlyUsd(fullHourUsd(plan))} per running hour (base disk included, billed per second)`,
   )
   .join("\n");
 
@@ -51,7 +55,7 @@ const MONTHLY_ESTIMATES = cloudNodePlans
     (plan) =>
       `- ${plan.label}: about ${formatUsdTotal(
         fleetTotalUsd({ ...emptyFleet(), [plan.spec]: 1 }, HOURS_PER_MONTH),
-      )} for ${HOURS_PER_MONTH} running hours — an estimate from the hourly rate, not a monthly plan`,
+      )} for ${HOURS_PER_MONTH} always-on running hours at the hourly rate`,
   )
   .join("\n");
 
@@ -85,21 +89,21 @@ The Mifune Console gives coding agents an isolated, persistent workspace while M
 - Mifune Console: https://console.mifune.dev
 - Pricing: https://mifune.dev/pricing
 
-Nodes run from prepaid credit, each on a dedicated VM rather than shared infrastructure. Compute bills per second, with a minimum of ${MINIMUM_BILLED_SECONDS} seconds for each run. Storage for the node volumes bills for each started clock hour while the node runs. Queued, building, and failed time is free. The storage price covers the included data disk of each size. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs, on every node with a data volume; on a free node, the included disk stays free and extra disk bills from prepaid credit. Credit comes in top-ups of ${TOP_UP_AMOUNTS}, with an optional automatic top-up in the same amounts. When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps /home/sandbox, where the repositories live; it does not keep running processes, memory, or Docker volume data. Each paid node gets ${FREE_PAUSED_DAYS} free paused days per UTC calendar month, summed across all its pauses that month; a new pause does not restart the free days. After the free days, a paused paid node pays ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month for its whole disk, prorated per second, until it is resumed or destroyed; each billable paused second bills once. With the included disk, the paused price is ${formatPausedMonthlyList()}. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor, and needs no SSH key. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
+Paid nodes run from a monthly plan (Pro at $${PRO_PLAN_MONTHLY_USD}/mo with $${PRO_PLAN_MONTHLY_USD} in monthly plan credits and ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node, or Team at $${TEAM_PLAN_MONTHLY_USD}/mo with $${TEAM_PLAN_MONTHLY_USD} in monthly plan credits and ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node), prepaid pay-as-you-go (PAYG) wallet packs of ${TOP_UP_AMOUNTS} (${FREE_PAUSED_DAYS} free paused days per paused node), or both, each on a dedicated VM rather than shared infrastructure. Usage drains monthly plan credits first, then prepaid wallet funds; monthly plan credits reset on each billing cycle, while prepaid wallet funds never expire. Compute bills per second at 20%-net all-in running rates, with a minimum of ${MINIMUM_BILLED_SECONDS} seconds for each run, and the running rate includes the base disk. Queued, building, and failed time is free. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs. When remaining plan credits and wallet funds cover less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a zero balance or failed plan renewal starts a ${GRACE_WINDOW_HOURS}-hour grace window, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps /home/sandbox, where the repositories live; it does not keep running processes, memory, or Docker volume data. Pro and Team plans include ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node, and PAYG includes ${FREE_PAUSED_DAYS} free paused days. After the free paused window, warm paused storage costs ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month (${formatPausedMonthlyList()} with the included disk) and cold R2 storage costs ${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for browser free nodes and required for direct SSH or the agro CLI. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
 
-Hourly rates: compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run, and storage bills for each started clock hour while the node runs:
+All-in hourly rates (20%-net pricing; compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run, base disk included while running):
 
 ${HOURLY_RATES}
 
-A personal free tier gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, with no card; the nodes auto-pause at the limit and a paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Free tier enrollment is capped at ${FREE_TIER_ENROLLMENT_CAP} seats, and a paid node runs from prepaid credit. There is no monthly plan.
+A personal free tier runs as a ${FREE_TIER_ENROLLMENT_CAP}-seat closed beta with closed-beta review. It gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share a one-time ${FREE_TIER_STARTER_HOURS}-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Manual snapshots are paid-only.
 
 Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.
 
-A node left running for a whole month pays compute for ${HOURS_PER_MONTH} hours and storage for ${HOURS_PER_MONTH} started hours at the rates above, which works out to:
+A node left running for a whole month (${HOURS_PER_MONTH} hours) at the all-in hourly rates above works out to:
 
 ${MONTHLY_ESTIMATES}
 
-Those are arithmetic on the hourly rate for a node that never stops; a node that runs only on weekdays costs proportionally less, and there is no monthly plan to buy at any usage.
+Those figures are arithmetic on the hourly rate for a node that never stops; a node that runs only on weekdays costs proportionally less, and usage drains monthly Pro ($${PRO_PLAN_MONTHLY_USD}/mo) or Team ($${TEAM_PLAN_MONTHLY_USD}/mo) plan credits before prepaid PAYG wallet packs (${TOP_UP_AMOUNTS}).
 
 ### 2. AGRO Open Source — self-hosted path
 
