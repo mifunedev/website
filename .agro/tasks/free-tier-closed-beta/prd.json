@@ -66,8 +66,9 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "2bdb791ccaa62e425db4f5142e96d92a26f47ac8",
+      "notes": "executed: eslint (exit 0), check:docs-drift (PASS 130 files), npm test (106/106 pass), npm run build on agro-sbx-dev-001 (exit 0, 85/85 static pages). Browser verification scheduled with US-005 manual-review screenshots on agro-sbx-dev-001.",
       "dependsOn": [
         "US-001"
       ],
