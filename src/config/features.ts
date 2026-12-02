@@ -6,8 +6,6 @@ export const features: WebsiteFeatures = {
   monthlyPlans: false,
 };
 
-export function monthlyPlansEnabled(
-  config: WebsiteFeatures = features,
-): boolean {
-  return config.monthlyPlans;
+export function monthlyPlansEnabled(): boolean {
+  return features.monthlyPlans;
 }

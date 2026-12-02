@@ -1,9 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { buildFaqs, buildPricingFaqs, faqs, pricingFaqs } from "./faqs.ts";
-
-const MONTHLY_PLAN_COPY =
-  /\bPlus\b|\bPro\b|\bMax\b|monthly plan|plan credit|paid plans|overage|subscribe/i;
+import { MONTHLY_PLAN_COPY } from "../config/pricing-copy.ts";
 
 test("default FAQs follow the disabled monthly plans flag", () => {
   assert.deepEqual(faqs, buildFaqs(false));

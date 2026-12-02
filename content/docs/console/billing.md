@@ -109,7 +109,7 @@ The section also shows these items:
 
 When remaining wallet funds drop below 24 hours of active run rate, the Console sends a low-balance warning.
 
-If the wallet reaches $0, the status badge shows **Payment attention needed**. A 24-hour grace window applies before running paid nodes pause.
+If the wallet balance falls below zero, the status badge shows **Payment attention needed**, and a 24-hour grace window starts. Running paid nodes pause at the end of the grace window.
 
 While the context has no remaining balance, the Console blocks these actions:
 

@@ -22,6 +22,9 @@ import {
   TOP_UP_AMOUNTS_USD,
 } from "./cloud-pricing.ts";
 
+export const MONTHLY_PLAN_COPY =
+  /\b(?:Plus|Pro|Max)\b|[Mm]onthly plans?|[Pp]lan credits?|[Pp]aid plans|[Oo]verage|[Ss]ubscri(?:be|ption)|Bucket|\$(?:20|50|100)\/mo/;
+
 const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
 const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
@@ -239,4 +242,32 @@ export function pauseBillingFact(monthlyPlans: boolean): BillingFact {
     title: "Pause, snapshots, or destroy",
     detail: `Pausing stops the running charge and keeps /home/sandbox. ${freeDays}, paused paid nodes cost $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold.`,
   };
+}
+
+export type LlmTxtBillingCopy = {
+  funding: string;
+  lowBalance: string;
+  freePausedWindow: string;
+  nodeCapNote: string;
+  drainNote: string;
+};
+
+const topUpAmountsText = `${TOP_UP_AMOUNTS_USD.slice(0, -1).join(", ")}, or ${maxTopUpUsd} USD`;
+
+export function llmTxtBillingCopy(monthlyPlans: boolean): LlmTxtBillingCopy {
+  return monthlyPlans
+    ? {
+        funding: `Paid nodes run from a solo monthly plan, a prepaid pay-as-you-go (PAYG) wallet, or both, each on a dedicated VM rather than shared infrastructure. Solo monthly plans provide predictable monthly billing: Plus at $${PLUS_PLAN_MONTHLY_USD}/mo ($${PLUS_PLAN_MONTHLY_USD} monthly credit, ~415 h n4 or ~664 h n2), Pro (recommended) at $${PRO_PLAN_MONTHLY_USD}/mo ($${PRO_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain at $35.19/mo plus ~307 h of 4 GB hands), and Max at $${MAX_PLAN_MONTHLY_USD}/mo ($${MAX_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain plus ~1,344 h of 4 GB hands, or 2 x 4 GB always-on brains plus ~614 h of 4 GB hands, plus a higher paid node cap). Each monthly plan includes ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node, manual snapshots, and priority bare metal. Pay-As-You-Go (PAYG) wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per paused node and manual snapshots, with no monthly commitment) are built for small teams, agencies, and orgs scaling across multiple brains and invited members with a shared org wallet, and automatically act as Bucket 2 Overage Wallet above monthly plans. Usage drains Bucket 1 monthly plan credits first, then Bucket 2 prepaid PAYG wallet funds; monthly plan credits reset on each billing cycle, while prepaid wallet funds never expire.`,
+        lowBalance: `When remaining plan credits and wallet funds cover less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a negative balance or failed plan renewal starts a ${GRACE_WINDOW_HOURS}-hour grace window`,
+        freePausedWindow: `Plus, Pro, and Max plans include ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node, and PAYG includes ${FREE_PAUSED_DAYS} free paused days.`,
+        nodeCapNote: " (Max includes a higher paid node cap)",
+        drainNote: `, and usage drains Bucket 1 monthly Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), or Max ($${MAX_PLAN_MONTHLY_USD}/mo) plan credits before Bucket 2 prepaid PAYG wallet packs (${topUpAmountsText}).`,
+      }
+    : {
+        funding: `Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet, each on a dedicated VM rather than shared infrastructure. PAYG is the paid path for solo developers, small teams, agencies, and orgs: wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per paused node and manual snapshots, with no monthly commitment) scale across multiple brains and invited members with a shared org wallet, and prepaid wallet funds never expire.`,
+        lowBalance: `When remaining wallet funds cover less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window`,
+        freePausedWindow: `PAYG includes ${FREE_PAUSED_DAYS} free paused days per paused node.`,
+        nodeCapNote: "",
+        drainNote: `, and usage draws from prepaid PAYG wallet packs (${topUpAmountsText}).`,
+      };
 }

@@ -5,6 +5,7 @@ import {
   consoleOfferingPricingBullets,
   homeHeroSummary,
   homePricingSummary,
+  MONTHLY_PLAN_COPY,
   pauseBillingFact,
   paygCardCopy,
   planCards,
@@ -13,9 +14,6 @@ import {
   pricingPageDescription,
   walletBillingFact,
 } from "./pricing-copy.ts";
-
-const MONTHLY_PLAN_COPY =
-  /\bPlus\b|\bPro\b|\bMax\b|monthly plan|plan credit|\$20\/mo|\$50\/mo|\$100\/mo|overage|Bucket/i;
 
 function allCopy(monthlyPlans: boolean): string[] {
   return [
