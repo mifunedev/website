@@ -139,3 +139,7 @@ None. All Epic E0 decisions hold operator approval. Tracking issue: `#119`.
 - [ ] Lean pass, `/delegate` code review (`"review": true`), `## Lessons`, sequencing notice, and `/ci-status PASS` complete on a ready pull request targeting `master` (unmerged pending `agro-console` prod cutover).
 
 ## Lessons
+
+- **Next.js webpack build OOM on 3.8 GiB / 0B swap brain VM**: Local `npm run build` exited 137 (`Killed`) during webpack compilation; offloading `npm run build` and headless `agent-browser` captures to hand `agro-sbx-dev-001` (4 GiB swap, 6.7 GiB free disk) succeeded in 26.1s (`85/85` static pages). Outcome: dropped (environment/tooling constraint, no repo code change required).
+- **STE compliance in Console docs and walkthrough post**: Two passive-voice sentences in `getting-started.md` and `connect.md` plus long sentences in `posts/run-agro-on-mifune-console.md` were flagged during US-004 verification and rewritten to active voice under the 25-word cap (`npm run check:ste` exited 0 with 0 findings across 31 files). Outcome: fixed in this PR.
+- **Lean & code review pass on `64f37882ae215b492a8a6aa035710c96b1dbe5ad`**: Diff audit confirmed single source of truth in `src/config/cloud-pricing.ts`, zero explanatory comments in tracked code, zero personal names, zero stale `24 running hours` / `14 days` / `platform.pause.freeRetentionDays` / post-paid invoicing references, and CI green (`1m36s`). Outcome: dropped (no defects found).
