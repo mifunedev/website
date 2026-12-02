@@ -39,8 +39,9 @@
         "`npm run check:ste && npm run check:docs-drift && npm test` exits 0."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "e88d0f1349abb6a70fc8ed5915c702506d8b8e0c",
+      "notes": "executed: NODE_OPTIONS=\"--max-old-space-size=1024\" npm run check:ste && npm run check:docs-drift && npm test (exit 0; 0 STE findings in 31 files, docs-drift PASS 130 files, 106/106 tests pass). Verified platform.pause.freeRetentionDays and deferral leak removed from free-tier.md.",
       "dependsOn": [
         "US-001"
       ],
