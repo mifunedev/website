@@ -3,17 +3,9 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, ExternalLink, Headphones } from "lucide-react";
-import {
-  entryPlan,
-  formatHourlyUsd,
-  FREE_TIER_ENROLLMENT_CAP,
-  fullHourUsd,
-  MAX_PLAN_MONTHLY_USD,
-  PLUS_PLAN_MONTHLY_USD,
-  PRO_PLAN_MONTHLY_USD,
-  TOP_UP_AMOUNTS_USD,
-} from "@/config/cloud-pricing";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
+import { homeHeroSummary } from "@/config/pricing-copy";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -133,7 +125,7 @@ const HeroSection = () => {
           </div>
 
           <p className="mb-5 font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
-            {`Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats) · Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${TOP_UP_AMOUNTS_USD[0]} · Paid nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`}
+            {homeHeroSummary(monthlyPlansEnabled())}
           </p>
 
           <a

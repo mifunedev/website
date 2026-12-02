@@ -27,9 +27,12 @@ import {
   type FleetQuantities,
   type NodeSpec,
 } from "@/config/cloud-pricing";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
+import { billingSourcePhrase } from "@/config/pricing-copy";
 
 const MAX_NODES_PER_SPEC = 24;
+const billingSource = billingSourcePhrase(monthlyPlansEnabled());
 const MAX_HAND_HOURS = HOURS_PER_MONTH;
 
 const brainPlan = planBySpec(BRAIN_PRESET_SPEC);
@@ -357,8 +360,8 @@ export default function FleetCalculator() {
           <p className="max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground">
             All-in running rate includes {brainPlan.diskGb} GB SSD with no
             separate storage line at minimum disk. Billed per second (
-            {MINIMUM_BILLED_SECONDS}-second minimum per run) from your plan
-            credit or Pay-As-You-Go balance.
+            {MINIMUM_BILLED_SECONDS}-second minimum per run) from{" "}
+            {billingSource}.
           </p>
           <a
             href={OFFERING_URLS.cloud}
@@ -551,8 +554,7 @@ export default function FleetCalculator() {
                   {formatUsdTotal(periodUsd)}
                 </span>{" "}
                 for {hours} running hours in a month — an estimate from the
-                hourly rates above, drawn from your plan credit or Pay-As-You-Go
-                balance.
+                hourly rates above, drawn from {billingSource}.
               </p>
             </div>
           </div>

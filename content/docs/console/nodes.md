@@ -54,7 +54,7 @@ Each all-in running rate includes the base disk while the node status is **Runni
 
 The Console bills running compute by the second while a paid node status is **Running**, with a 60-second minimum. Running rates include the base disk.
 
-A paused node incurs no compute charge. Paused disk storage is free for 7 days on Plus, Pro, and Max plans, and for 3 days on pay-as-you-go (PAYG). After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo. A destroyed node gets no charge. For plans and wallet packs, read [Billing](/docs/console/billing).
+A paused node incurs no compute charge. Paused disk storage is free for 3 days on pay-as-you-go (PAYG). After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo. A destroyed node gets no charge. For wallet packs, read [Billing](/docs/console/billing).
 
 ## Create
 

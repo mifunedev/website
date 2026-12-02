@@ -21,7 +21,7 @@ Each page of this guide covers one task:
 - [Connect](/docs/console/connect): open a node in the browser editor, the browser terminal, the remote desktop, or SSH.
 - [Snapshots](/docs/console/snapshots): save the workspace of a node, restore it, or create a new node from it.
 - [Free tier](/docs/console/free-tier): join the 50-seat closed beta with up to two free nodes (`n2` or `n4`). You get a one-time 12-hour starter allowance with no calendar expiration, $0 paused storage up to 7 days, and 2–60 minute idle auto-pause.
-- [Billing](/docs/console/billing): pick a solo monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo) or Pay-As-You-Go packs ($10–$500) for teams and organizations. Bucket 1 plan credits drain before non-expiring Bucket 2 wallet funds. Monthly plans include 7 free paused days; PAYG includes 3.
+- [Billing](/docs/console/billing): buy Pay-As-You-Go packs ($10–$500) for solo developers, teams, and organizations. Wallet funds never expire, and PAYG includes 3 free paused days.
 - [Organizations](/docs/console/organizations): share nodes with members and give each member a role.
 - [API tokens](/docs/console/api-tokens): call the Console API from a script.
 
