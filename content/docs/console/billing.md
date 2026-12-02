@@ -4,15 +4,37 @@ title: "Billing"
 
 # Billing
 
-The [Mifune Console](/docs) charges each paid node by the hour. The Console charges only for the hours in which the node status is **Running**. For the price of each node spec, read [mifune.dev/pricing](https://mifune.dev/pricing).
+The [Mifune Console](/docs) bills paid usage from a monthly plan, a prepaid pay-as-you-go (PAYG) wallet, or both. Compute bills by the second while a node status is **Running**, with a 60-second minimum. For the all-in running rate of each node spec, read [Nodes](/docs/console/nodes#node-specs) or [mifune.dev/pricing](https://mifune.dev/pricing).
 
 AI usage is not included. Your AI provider bills you directly.
 
 A free node needs no card. For the free tier, read [Free tier](/docs/console/free-tier).
 
+## Plans and PAYG wallet
+
+You can fund a context with a monthly plan, with quiet PAYG wallet packs, or with both:
+
+- **Pro (`$20/mo`)**: includes $20 in monthly plan credits and 7 free paused days per paused node.
+- **Team (`$50/mo`)**: includes $50 in monthly plan credits and 7 free paused days per paused node.
+- **Quiet PAYG packs (`$10`–`$500`)**: buy prepaid wallet funds in packs of $10, $25, $50, $75, $100, $250, or $500. PAYG nodes get 3 free paused days per paused node.
+
+### Two-bucket plan-first drain
+
+The Console holds monthly plan credits and prepaid wallet funds in two separate buckets.
+
+- Usage drains monthly plan credits first.
+- After monthly plan credits reach $0, usage drains prepaid wallet funds.
+- Monthly plan credits reset on each billing cycle.
+- Prepaid wallet funds never expire.
+
+### Compute and paused storage
+
+- **Per-second compute**: the Console bills running compute by the second while a node status is **Running**, with a 60-second minimum. Running rates include the base disk.
+- **Paused storage**: paused nodes incur no compute charge. Pro and Team plans include 7 free paused days; PAYG includes 3 free paused days. After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo.
+
 ## Billing for each context
 
-Each context has its own billing. The card, the invoices, and the usage of a context cover only that context. Your personal space has its own billing. Each organization has its own billing.
+Each context has its own billing. The plan, the wallet balance, the card, and the usage of a context cover only that context. Your personal space has its own billing. Each organization has its own billing.
 
 To open the billing of a context, do these steps:
 
@@ -25,8 +47,8 @@ To open the billing of a context, do these steps:
 
 The status badge at the top of the **Billing** page shows one of these values:
 
-- **Billing current**: the context has no unpaid invoice.
-- **Payment attention needed**: the context has an unpaid invoice.
+- **Billing current**: the context has an active plan or wallet balance in good standing.
+- **Payment attention needed**: a plan renewal failed or the wallet balance is empty.
 
 ## Who can manage billing
 
@@ -34,6 +56,8 @@ You must have the `admin` role in the context to manage billing. In your persona
 
 An `admin` can do these actions:
 
+- Subscribe to Pro or Team, or change the plan.
+- Buy a prepaid PAYG wallet pack ($10, $25, $50, $75, $100, $250, or $500).
 - Add or update the card.
 - Open the billing portal.
 - Read the usage and spend of the context.
@@ -44,16 +68,15 @@ A member with the `viewer` role or the `operator` role can open the **Billing** 
 
 To manage billing, sign in to the Console in your browser. An API token cannot manage billing.
 
-## Add a card
+## Subscribe to a plan or buy a PAYG pack
 
-A paid node needs a card on file. Before you create the first paid node of a context, add a card.
+A paid node needs an active plan or a positive prepaid wallet balance. Before you create the first paid node of a context, choose a plan or buy a PAYG pack.
 
-1. On the **Billing** page, find the **Payment method** card.
-2. Select **Add card**. The checkout page of Stripe opens.
-3. Enter the card details and complete the checkout. The Console opens the **Billing** page again.
-4. Confirm that the **Payment method** card shows "Card on file."
+1. On the **Billing** page, select **Pro ($20/mo)**, **Team ($50/mo)**, or a quiet PAYG pack ($10, $25, $50, $75, $100, $250, or $500). The checkout page of Stripe opens.
+2. Enter the payment details and complete the checkout. The Console opens the **Billing** page again.
+3. Confirm that the **Billing** page shows the active plan or the new wallet balance.
 
-If you try to create a paid node and the context has no card, the Console opens the checkout page.
+If you try to create a paid node with no active plan and no wallet balance, the Console prompts you to fund the context.
 
 ## Update the card
 
@@ -63,14 +86,14 @@ If you try to create a paid node and the context has no card, the Console opens 
 
 ## Open the billing portal
 
-The billing portal is a page of Stripe. In the billing portal, you can change the card, read the invoices, and read the payment history of the context.
+The billing portal is a page of Stripe. In the billing portal, you can change the card, manage your subscription, and read the payment receipts of the context.
 
 1. On the **Billing** page, find the **Invoices & history** card.
 2. Select **Open Billing Portal**. The billing portal opens.
 
 ## Read your usage and spend
 
-The **Usage & spend** section shows the usage of the current context in the current UTC month. The usage that the section shows is the usage on your invoice. The Console counts whole running hours in UTC.
+The **Usage & spend** section shows the usage of the current context in the current UTC month. The Console meters running compute by the second (60-second minimum) and tracks paused storage after the free paused window.
 
 Only an `admin` sees this section.
 
@@ -88,14 +111,16 @@ The section shows these values:
 
 The section also shows these items:
 
-- The **Daily spend** chart shows the hourly usage of each day in the last 30 days, in UTC.
+- The **Daily spend** chart shows daily usage in the last 30 days, in UTC.
 - The **Month-to-date by node** table shows the **Node**, **Spec**, **Mode**, **Hours**, and **Cost** of each node.
 
-## Unpaid invoice
+## Low balance and payment attention
 
-If a payment of an invoice fails, the context gets an unpaid invoice. The status badge shows **Payment attention needed**. The **Payment method** card shows a warning about the unpaid invoice.
+When remaining plan credits and wallet funds drop below 24 hours of active run rate, the Console sends a low-balance warning.
 
-While the invoice stays unpaid, the Console blocks these actions in the context:
+If the wallet reaches $0 or a plan renewal fails, the status badge shows **Payment attention needed**. A 24-hour grace window applies before running paid nodes pause.
+
+While the context has no remaining balance or an unresolved plan renewal, the Console blocks these actions:
 
 - Create a paid node.
 - Create a paid node from a snapshot.
@@ -103,22 +128,22 @@ While the invoice stays unpaid, the Console blocks these actions in the context:
 
 To clear the block, an `admin` does these steps:
 
-1. On the **Billing** page, select **Update card** or **Open Billing Portal**. The billing portal opens.
-2. In the billing portal, update the card.
-3. In the billing portal, pay the unpaid invoice.
+1. Open the **Billing** page.
+2. Buy a PAYG wallet pack, or select **Open Billing Portal** to update the card and complete the plan renewal.
 
-When Stripe reports the invoice as paid, the Console removes the block. The status badge shows **Billing current**.
+When the wallet balance is positive or Stripe confirms the renewal, the Console removes the block. The status badge shows **Billing current**.
 
 ## Billing managers
 
-A billing manager is an email address. The Console sends billing emails of the context to each verified billing manager. A billing manager gets no Console access, no billing portal access, no invoice access, and no role.
+A billing manager is an email address. The Console sends billing emails of the context to each verified billing manager. A billing manager gets no Console access, no billing portal access, no receipt access, and no role.
 
 Only an `admin` sees the **Billing Account Managers** card. Each context can have up to 10 billing managers.
 
 A verified billing manager gets an email for these events:
 
-- A payment of an invoice fails.
-- A payment of an invoice succeeds.
+- A plan renewal or payment fails.
+- A plan renewal or payment succeeds.
+- The context balance drops below 24 hours of active run rate.
 
 ### Add a billing manager
 

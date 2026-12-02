@@ -37,29 +37,32 @@ A `viewer` sees no action buttons. An `operator` sees **Destroy**, but the butto
 
 ## Node specs
 
-Each node has one spec. The spec sets the vCPU count, the RAM, and the disk size.
+Each node has one spec. The spec sets the vCPU count, the RAM, the base disk size, and the all-in running rate.
 
-| Spec | Label | vCPU | RAM | Disk |
-|---|---|---|---|---|
-| `n4` | 4 GB | 2 | 4 GB | 50 GB |
-| `n8` | 8 GB | 4 | 8 GB | 50 GB |
-| `n16` | 16 GB | 4 | 16 GB | 100 GB |
-| `n32` | 32 GB | 8 | 32 GB | 200 GB |
-| `n64` | 64 GB | 8 | 64 GB | 200 GB |
+| Spec | Label | vCPU | RAM | Disk | Running rate (USD/hr) |
+|---|---|---|---|---|---|
+| `n2` | 2 GB | 1 | 2 GB | 20 GB | $0.0301 |
+| `n4` | 4 GB | 2 | 4 GB | 25 GB | $0.0482 |
+| `n8` | 8 GB | 4 | 8 GB | 25 GB | $0.0754 |
+| `n16` | 16 GB | 4 | 16 GB | 25 GB | $0.1958 |
+| `n32` | 32 GB | 8 | 32 GB | 25 GB | $0.3776 |
+| `n64` | 64 GB | 8 | 64 GB | 25 GB | $0.4683 |
 
-A free node uses the `n4` spec. For the price of each spec, read [mifune.dev/pricing](https://mifune.dev/pricing).
+Each all-in running rate includes the base disk while the node status is **Running**. A free node uses the `n2` or `n4` spec. For full pricing details, read [mifune.dev/pricing](https://mifune.dev/pricing).
 
 ## Billing
 
-The Console charges a paid node by the hour. The Console charges only for the hours in which the node status is **Running**. A paused node and a destroyed node get no charge.
+The Console bills running compute by the second while a paid node status is **Running**, with a 60-second minimum. Running rates include the base disk.
+
+A paused node incurs no compute charge. Paused disk storage is free for 7 days on Pro and Team plans, and for 3 days on pay-as-you-go (PAYG). After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo. A destroyed node gets no charge. For plans and wallet packs, read [Billing](/docs/console/billing).
 
 ## Create
 
 1. On the **Nodes** page, select **Create node**.
 2. Optional: type a **Name**. If you leave the name blank, the Console shows the node ID.
 3. Optional: open **Advanced: direct SSH access (optional)** and select one or more SSH keys. A node without a key accepts no SSH connection. You can always connect in the browser.
-4. If the **Billing** choice shows, select **Free** or **Paid hourly**.
-5. For a paid node, select a spec. A free node always uses the `n4` spec.
+4. If the **Billing** choice shows, select **Free** or **Paid**.
+5. Select a spec. A free node uses the `n2` or `n4` spec.
 6. Select **Create free node** or **Create 1 node**.
 
 The node status goes from **Queued** to **Running**. The Console adds the selected SSH keys when it creates the node. A later change to the SSH keys of your context does not change the node.
@@ -78,9 +81,9 @@ Restart needs the node status **Running**. To restart the node, select **Restart
 
 ## Pause
 
-Pause stops the billing of a node. Pause saves `/home/sandbox` in a snapshot, then deletes the VM. Your repositories are in `/home/sandbox`. The new snapshot replaces the earlier snapshot of the node. Pause does not keep running processes, the data in memory, or the data in Docker volumes.
+Pause stops compute billing for a node. Pause saves `/home/sandbox` in a snapshot, then deletes the VM. Your repositories are in `/home/sandbox`. The new snapshot replaces the earlier snapshot of the node. Pause does not keep running processes, the data in memory, or the data in Docker volumes.
 
-Pause needs the node status **Running**. Pause is available on a free node and on a paid hourly node. To pause the node, select **Pause**, then select **Pause node**.
+Pause needs the node status **Running**. Pause is available on a free node and on a paid node. To pause the node, select **Pause**, then select **Pause node**.
 
 ## Resume
 
@@ -94,7 +97,7 @@ Rebuild moves the node to a new VM with a fresh operating system. Rebuild change
 
 The Console takes a snapshot when the Rebuild starts. The new VM gets the files from that snapshot. Open editor sessions and running processes stop. The Rebuild loses each change that you make after the Rebuild starts.
 
-Rebuild needs the node status **Running** and hourly billing. A free node cannot rebuild. To rebuild the node, select **Rebuild**, then select **Rebuild node**.
+Rebuild needs the node status **Running** and a paid node. A free node cannot rebuild. To rebuild the node, select **Rebuild**, then select **Rebuild node**.
 
 ## Destroy
 
