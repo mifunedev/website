@@ -6,6 +6,7 @@ export type CloudNodePlan = {
   vcpu: number;
   ramGb: number;
   diskGb: number;
+  hourlyUsd: number;
   computeHourlyUsd: number;
   storageHourlyUsd: number;
 };
@@ -19,8 +20,9 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 1,
     ramGb: 2,
     diskGb: 20,
-    computeHourlyUsd: 0.023,
-    storageHourlyUsd: 0.008,
+    hourlyUsd: 0.0301,
+    computeHourlyUsd: 0.0301,
+    storageHourlyUsd: 0,
   },
   {
     spec: "n4",
@@ -28,8 +30,9 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 2,
     ramGb: 4,
     diskGb: 25,
-    computeHourlyUsd: 0.045,
-    storageHourlyUsd: 0.009,
+    hourlyUsd: 0.0482,
+    computeHourlyUsd: 0.0482,
+    storageHourlyUsd: 0,
   },
   {
     spec: "n8",
@@ -37,8 +40,9 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 4,
     ramGb: 8,
     diskGb: 25,
-    computeHourlyUsd: 0.08,
-    storageHourlyUsd: 0.009,
+    hourlyUsd: 0.0754,
+    computeHourlyUsd: 0.0754,
+    storageHourlyUsd: 0,
   },
   {
     spec: "n16",
@@ -46,8 +50,9 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 4,
     ramGb: 16,
     diskGb: 25,
-    computeHourlyUsd: 0.21,
-    storageHourlyUsd: 0.009,
+    hourlyUsd: 0.1958,
+    computeHourlyUsd: 0.1958,
+    storageHourlyUsd: 0,
   },
   {
     spec: "n32",
@@ -55,8 +60,9 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 8,
     ramGb: 32,
     diskGb: 25,
-    computeHourlyUsd: 0.42,
-    storageHourlyUsd: 0.009,
+    hourlyUsd: 0.3776,
+    computeHourlyUsd: 0.3776,
+    storageHourlyUsd: 0,
   },
   {
     spec: "n64",
@@ -64,24 +70,32 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 8,
     ramGb: 64,
     diskGb: 25,
-    computeHourlyUsd: 0.54,
-    storageHourlyUsd: 0.009,
+    hourlyUsd: 0.4683,
+    computeHourlyUsd: 0.4683,
+    storageHourlyUsd: 0,
   },
 ];
 
 export const MINIMUM_BILLED_SECONDS = 60;
 export const PAUSED_DISK_USD_PER_GB_MONTH = 0.14;
+export const COLD_PAUSED_DISK_USD_PER_GB_MONTH = 0.05;
 export const EXTRA_DISK_USD_PER_GB_MONTH = 0.14;
 export const DISK_SIZE_STEP_GB = 10;
 export const MAX_DISK_GB = 500;
 export const DISPOSABLE_BOOT_STORAGE_HOURLY_USD = 0.003;
 export const FREE_PAUSED_DAYS = 3;
+export const PLAN_FREE_PAUSED_DAYS = 7;
+export const PRO_PLAN_MONTHLY_USD = 20;
+export const TEAM_PLAN_MONTHLY_USD = 50;
 export const FREE_TIER_NODE_COUNT = 2;
 export const FREE_TIER_PAUSED_NODE_CAP = 1;
 export const FREE_TIER_ENROLLMENT_CAP = 50;
-export const FREE_TIER_RUNNING_HOURS_PER_MONTH = 12;
+export const FREE_TIER_STARTER_HOURS = 12;
+export const FREE_TIER_RUNNING_HOURS_PER_MONTH = FREE_TIER_STARTER_HOURS;
 export const FREE_TIER_PAUSED_RETENTION_DAYS = 7;
-export const TOP_UP_AMOUNTS_USD: readonly number[] = [25, 50, 100];
+export const TOP_UP_AMOUNTS_USD: readonly number[] = [
+  10, 25, 50, 75, 100, 250, 500,
+];
 export const LOW_BALANCE_WARNING_HOURS = 24;
 export const GRACE_WINDOW_HOURS = 24;
 export const PAID_NODE_LIMIT_PER_ORG = 10;
@@ -102,12 +116,14 @@ function toTenThousandths(usd: number): number {
   return Math.round(usd * 10000);
 }
 
+export function planBySpec(spec: NodeSpec): CloudNodePlan {
+  const plan = cloudNodePlans.find((candidate) => candidate.spec === spec);
+  if (!plan) throw new Error(`Unknown node spec: ${spec}`);
+  return plan;
+}
+
 export function fullHourUsd(plan: CloudNodePlan): number {
-  return (
-    (toTenThousandths(plan.computeHourlyUsd) +
-      toTenThousandths(plan.storageHourlyUsd)) /
-    10000
-  );
+  return plan.hourlyUsd;
 }
 
 export function pausedMonthlyUsd(plan: CloudNodePlan): number {
@@ -168,6 +184,85 @@ export const monthlyHourPresets: MonthlyHourPreset[] = [
   { hours: 160, label: "Weekdays, 8 h" },
 ];
 
+export const BRAIN_PRESET_SPEC: NodeSpec = "n4";
+export const HAND_PRESET_SPEC: NodeSpec = "n4";
+export const AUTO_PAUSED_BRAIN_HOURS_PER_MONTH = 120;
+
+export type BrainPlusHandsPresetId =
+  | "auto-paused-brain"
+  | "brain-only"
+  | "brain-plus-light-hands"
+  | "brain-plus-steady-hands"
+  | "brain-plus-heavy-hands";
+
+export type BrainPlusHandsPreset = {
+  id: BrainPlusHandsPresetId;
+  label: string;
+  description: string;
+  brainSpec: NodeSpec;
+  brainHoursPerMonth: number;
+  handSpec: NodeSpec;
+  handHoursPerMonth: number;
+};
+
+export const brainPlusHandsPresets: readonly BrainPlusHandsPreset[] = [
+  {
+    id: "auto-paused-brain",
+    label: "Auto-paused brain",
+    description: "1 × 4 GB brain running 120 h/mo, auto-paused when idle",
+    brainSpec: BRAIN_PRESET_SPEC,
+    brainHoursPerMonth: AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
+    handSpec: HAND_PRESET_SPEC,
+    handHoursPerMonth: 0,
+  },
+  {
+    id: "brain-only",
+    label: "Always-on brain",
+    description: "1 × 4 GB always-on brain (730 h/mo)",
+    brainSpec: BRAIN_PRESET_SPEC,
+    brainHoursPerMonth: HOURS_PER_MONTH,
+    handSpec: HAND_PRESET_SPEC,
+    handHoursPerMonth: 0,
+  },
+  {
+    id: "brain-plus-light-hands",
+    label: "Brain + 50 h hands",
+    description: "1 × 4 GB always-on brain plus 50 h/mo of 4 GB hands",
+    brainSpec: BRAIN_PRESET_SPEC,
+    brainHoursPerMonth: HOURS_PER_MONTH,
+    handSpec: HAND_PRESET_SPEC,
+    handHoursPerMonth: 50,
+  },
+  {
+    id: "brain-plus-steady-hands",
+    label: "Brain + 150 h hands",
+    description: "1 × 4 GB always-on brain plus 150 h/mo of 4 GB hands",
+    brainSpec: BRAIN_PRESET_SPEC,
+    brainHoursPerMonth: HOURS_PER_MONTH,
+    handSpec: HAND_PRESET_SPEC,
+    handHoursPerMonth: 150,
+  },
+  {
+    id: "brain-plus-heavy-hands",
+    label: "Brain + 300 h hands",
+    description: "1 × 4 GB always-on brain plus 300 h/mo of 4 GB hands",
+    brainSpec: BRAIN_PRESET_SPEC,
+    brainHoursPerMonth: HOURS_PER_MONTH,
+    handSpec: HAND_PRESET_SPEC,
+    handHoursPerMonth: 300,
+  },
+];
+
+export function brainPlusHandsMonthlyUsd(preset: BrainPlusHandsPreset): number {
+  const brainRate = toTenThousandths(planBySpec(preset.brainSpec).hourlyUsd);
+  const handRate = toTenThousandths(planBySpec(preset.handSpec).hourlyUsd);
+  return (
+    (brainRate * preset.brainHoursPerMonth +
+      handRate * preset.handHoursPerMonth) /
+    10000
+  );
+}
+
 export type FleetQuantities = Record<NodeSpec, number>;
 
 export function emptyFleet(): FleetQuantities {
@@ -195,10 +290,7 @@ function fleetTenThousandths(
 }
 
 function fleetHourlyTenThousandths(fleet: FleetQuantities): number {
-  return (
-    fleetTenThousandths(fleet, (plan) => plan.computeHourlyUsd) +
-    fleetTenThousandths(fleet, (plan) => plan.storageHourlyUsd)
-  );
+  return fleetTenThousandths(fleet, (plan) => plan.hourlyUsd);
 }
 
 export function fleetComputeHourlyUsd(fleet: FleetQuantities): number {
