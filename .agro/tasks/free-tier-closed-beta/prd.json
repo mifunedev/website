@@ -17,8 +17,9 @@
         "`src/config/cloud-pricing.test.ts` covers all six rung rates, all seven PAYG packs, and all Brain plus Hands presets. `package.json` wires the test into `npm test`, and `npm test` exits 0."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "62a6cbf4c2c55edf5005781bd275f8d8dbff0f19",
+      "notes": "executed: NODE_OPTIONS=\"--max-old-space-size=1024\" npm test (exit 0, 106/106 pass including src/config/cloud-pricing.test.ts covering all 6 rung rates, 7 PAYG packs, plan constants, disk rates, and 5 Brain+Hands presets).",
       "dependsOn": [],
       "files": [
         "src/config/cloud-pricing.ts",
