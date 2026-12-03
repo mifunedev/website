@@ -1,6 +1,6 @@
 # PRD: Node model in the mifune.dev docs and drift rules (PR 5)
 
-Status: BLOCKED
+Status: DRAFT
 
 Contract: ADR mifunedev/agro#1710 (accepted), sections Recommendation, D4, D5, D6, and Retirement. Route: story S6.4 and stage P5a of the agro local Docker lifecycle plan.
 
@@ -28,7 +28,7 @@ Contract: ADR mifunedev/agro#1710 (accepted), sections Recommendation, D4, D5, D
 - [ ] `content/docs/glossary.md` defines **node** (`id`, `name`, `provider` `docker`, `console`, or `exedev`, `role` `brain` or `hand`), **brain**, **hand** (profile `sandbox`, the default, or `agro`), **harness folder** (`~/.agro/workspaces/harness`), **`agro shell`** (one shell verb for brains and hands, with `--provider`), and **`agro sandbox create`** (alias `agro sandbox install docker` for one release, `--docker-socket`).
 - [ ] The glossary entries **home volume** and **orchestrator** name `~/.agro/workspaces/harness`, not `/home/sandbox/harness`.
 - [ ] `content/docs/index.md` defines a node with the same words as the glossary and states that a Console node has the provider `console`.
-- [ ] `content/docs/console/connect.md` installs code-server with `agro tool install code-server`, and installs the remote desktop with `agro tool install desktop --yes` and `agro tool install tailscale --yes`, run on the node.
+- [ ] `content/docs/console/connect.md` installs code-server with `agro tool install code-server`, and installs the remote desktop with `agro tool install desktop --yes`, run on the node. That flow has no separate `agro tool install tailscale`, because the desktop tool installs Tailscale (supervisor direction).
 - [ ] `content/docs/console/getting-started.md` installs an agent with `agro harness install claude` and `agro harness install <id>` on the node, with no `--host`, and gives `git clone https://github.com/mifunedev/agro.git ~/.agro/workspaces/harness` for a node without the harness folder.
 - [ ] `git grep -nE 'agro workspace|--host|agro-hand-|agro-hands|/home/sandbox/harness' -- content/docs/glossary.md content/docs/index.md content/docs/console` prints nothing.
 - [ ] No file under `posts/` or `content/docs/agro/` changes.
