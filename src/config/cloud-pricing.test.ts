@@ -30,19 +30,63 @@ import {
   type NodeSpec,
 } from "./cloud-pricing.ts";
 
-test("all six node rungs define the all-in running hourly rate and included disk", () => {
+test("all six node rungs store catalog compute and running storage and derive the all-in rate", () => {
   const expected: Array<{
     spec: NodeSpec;
+    computeHourlyUsd: number;
+    storageHourlyUsd: number;
     hourlyUsd: number;
     formatted: string;
     diskGb: number;
   }> = [
-    { spec: "n2", hourlyUsd: 0.0301, formatted: "$0.0301", diskGb: 20 },
-    { spec: "n4", hourlyUsd: 0.0482, formatted: "$0.0482", diskGb: 25 },
-    { spec: "n8", hourlyUsd: 0.0754, formatted: "$0.0754", diskGb: 25 },
-    { spec: "n16", hourlyUsd: 0.1958, formatted: "$0.1958", diskGb: 25 },
-    { spec: "n32", hourlyUsd: 0.3776, formatted: "$0.3776", diskGb: 25 },
-    { spec: "n64", hourlyUsd: 0.4683, formatted: "$0.4683", diskGb: 25 },
+    {
+      spec: "n2",
+      computeHourlyUsd: 0.0241,
+      storageHourlyUsd: 0.006,
+      hourlyUsd: 0.0301,
+      formatted: "$0.0301",
+      diskGb: 20,
+    },
+    {
+      spec: "n4",
+      computeHourlyUsd: 0.0412,
+      storageHourlyUsd: 0.007,
+      hourlyUsd: 0.0482,
+      formatted: "$0.0482",
+      diskGb: 25,
+    },
+    {
+      spec: "n8",
+      computeHourlyUsd: 0.0684,
+      storageHourlyUsd: 0.007,
+      hourlyUsd: 0.0754,
+      formatted: "$0.0754",
+      diskGb: 25,
+    },
+    {
+      spec: "n16",
+      computeHourlyUsd: 0.1888,
+      storageHourlyUsd: 0.007,
+      hourlyUsd: 0.1958,
+      formatted: "$0.1958",
+      diskGb: 25,
+    },
+    {
+      spec: "n32",
+      computeHourlyUsd: 0.3706,
+      storageHourlyUsd: 0.007,
+      hourlyUsd: 0.3776,
+      formatted: "$0.3776",
+      diskGb: 25,
+    },
+    {
+      spec: "n64",
+      computeHourlyUsd: 0.4613,
+      storageHourlyUsd: 0.007,
+      hourlyUsd: 0.4683,
+      formatted: "$0.4683",
+      diskGb: 25,
+    },
   ];
 
   assert.equal(cloudNodePlans.length, expected.length);
@@ -53,7 +97,8 @@ test("all six node rungs define the all-in running hourly rate and included disk
     assert.equal(fullHourUsd(plan), row.hourlyUsd);
     assert.equal(formatHourlyUsd(fullHourUsd(plan)), row.formatted);
     assert.equal(plan.diskGb, row.diskGb);
-    assert.equal(plan.computeHourlyUsd + plan.storageHourlyUsd, row.hourlyUsd);
+    assert.equal(plan.computeHourlyUsd, row.computeHourlyUsd);
+    assert.equal(plan.storageHourlyUsd, row.storageHourlyUsd);
   }
 
   assert.equal(entryPlan.spec, "n2");

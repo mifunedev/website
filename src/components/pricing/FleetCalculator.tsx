@@ -17,6 +17,7 @@ import {
   formatUsdTotal,
   fullHourUsd,
   HAND_PRESET_SPEC,
+  HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
   isDefault,
   isFreeTierEligible,
@@ -394,6 +395,7 @@ export default function FleetCalculator() {
           {cloudNodePlans.map((plan) => {
             const quantity = fleet[plan.spec] ?? 0;
             const rowFleet = { ...emptyFleet(), [plan.spec]: quantity };
+            const singleNode = { ...emptyFleet(), [plan.spec]: 1 };
             const atMin = quantity <= 0;
             const atMax = quantity >= MAX_NODES_PER_SPEC;
 
@@ -434,6 +436,17 @@ export default function FleetCalculator() {
                       </p>
                       <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">
                         Billed per second · {MINIMUM_BILLED_SECONDS}s minimum
+                      </p>
+                      <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">
+                        Continuous use, estimated:{" "}
+                        {formatUsdTotal(
+                          fleetTotalUsd(singleNode, HOURS_PER_MONTH),
+                        )}{" "}
+                        for {HOURS_PER_MONTH} h ·{" "}
+                        {formatUsdTotal(
+                          fleetTotalUsd(singleNode, HOURS_PER_31_DAY_MONTH),
+                        )}{" "}
+                        for a 31-day month ({HOURS_PER_31_DAY_MONTH} h)
                       </p>
                     </div>
 
