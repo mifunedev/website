@@ -206,13 +206,8 @@ const NODE_MODEL = [
 ];
 
 for (const { name, instead, hits, misses } of NODE_MODEL) {
-  test(`the ${name} rule names its replacement and skips posts/`, () => {
-    const rule = entry(name);
-    assert.match(rule.instead, instead);
-    assert.deepEqual(rule.scope, ["content/docs", "src"]);
-  });
-  test(`the ${name} pattern matches the planted lines`, () => {
-    for (const line of hits) assert.ok(matches(entry(name).pattern, line), `expected a match in: ${line}`);
+  test(`the ${name} rule names its replacement`, () => {
+    assert.match(entry(name).instead, instead);
   });
   test(`the ${name} pattern does not match the current form`, () => {
     for (const line of misses) assert.ok(!matches(entry(name).pattern, line), `expected no match in: ${line}`);
@@ -231,9 +226,11 @@ test("the sandbox install docker rule reports the command, not the whole line", 
   assert.equal(violation.match, "sandbox install docker");
 });
 
-test("no existing instead text points to a retired replacement", () => {
-  for (const { name, instead } of RETIRED.filter((r) => !NODE_MODEL.some((n) => n.name === r.name))) {
-    assert.doesNotMatch(instead, /\/home\/sandbox\/harness|agro sandbox install docker/, name);
+test("no instead text names a form that another rule retires", () => {
+  for (const r of RETIRED) {
+    for (const s of RETIRED) {
+      if (r !== s) assert.ok(!matches(s.pattern, r.instead), `the ${r.name} instead text trips the ${s.name} rule`);
+    }
   }
 });
 

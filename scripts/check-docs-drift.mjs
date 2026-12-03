@@ -6,6 +6,7 @@ import process from "node:process";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const SCANNED = ["content/docs", "posts", "src"];
 export const SKIPPED = ["content/docs/agro"];
+export const CURRENT = ["content/docs", "src"];
 export const DATED_NOTE = /^Updated on \d{4}-\d{2}-\d{2}\. /;
 
 const OH_VERBS = [
@@ -173,38 +174,38 @@ export const RETIRED = [
     pattern: /\bagro\s+workspace\b/g,
     name: "agro workspace",
     instead: "`agro shell <name>`; the workspace is `~/.agro/workspaces/harness`",
-    scope: ["content/docs", "src"],
+    scope: CURRENT,
   },
   {
     pattern: /\bagro\s+(?:tool|harness)\s+(?:un)?install\b.*?\s--host\b/g,
     name: "a --host install",
     instead:
       "an install in the node (`agro tool install <id>` / `agro harness install <id>`); a host-only tool (`docker-engine`, `desktop`, `microsandbox`) installs on the host after a confirmation or `--yes`",
-    scope: ["content/docs", "src"],
+    scope: CURRENT,
   },
   {
     pattern: /(?<!\balias\b.*)\bsandbox install docker\b(?!.*\balias\b)/gi,
     name: "sandbox install docker",
     instead: "`agro sandbox create [name]`; name `sandbox install docker` only as its alias on the same line",
-    scope: ["content/docs", "src"],
+    scope: CURRENT,
   },
   {
     pattern: /\bagro-hand-[\w-]*/g,
     name: "an agro-hand- name",
     instead: "the hand name, which is also its container name and hostname",
-    scope: ["content/docs", "src"],
+    scope: CURRENT,
   },
   {
     pattern: /\bagro-hands\b/g,
     name: "the agro-hands network",
     instead: "the per-brain network `agro-net-<id>`",
-    scope: ["content/docs", "src"],
+    scope: CURRENT,
   },
   {
     pattern: /\/home\/sandbox\/harness\b/g,
     name: "/home/sandbox/harness",
     instead: "`~/.agro/workspaces/harness`",
-    scope: ["content/docs", "src"],
+    scope: CURRENT,
   },
 ];
 
