@@ -5,7 +5,7 @@
   "description": "PR 5 of ADR mifunedev/agro#1710: use the node model in content/docs (glossary, index, console) and add drift rules for the retired usage. No website issue: the operator forbids new issues; the PR references mifunedev/agro#1710.",
   "review": true,
   "pr": 121,
-  "blocked": "",
+  "blocked": "US-002 exceeded 2 repair rounds (/delegate cap). Rounds so far: CI STE passive (fixed), /simplify cleanup (fixed). Round 3 repairs the /code-review findings on 2a8dcdc, which are still open: (a) getting-started.md step 4: add `cd ~/.agro/workspaces/harness` before `agro harness install` [important]; (b) glossary agro shell entry: a hand's shell starts in `~`, not the harness folder (agro feat/1710-node-verbs docs/lifecycle-commands.md:229-232) [nit]; (c) getting-started.md step 7: 'AGRO workspace' should be 'harness folder' [nit]. Decision needed from the supervisor: (1) allow round 3 for US-002 to apply (a)-(c), or say which to drop; (2) connect.md runs `agro tool install tailscale --yes` as the operator facts say, but agro catalog.ts (feat/1710-node-verbs ~l.347-372) shows that `agro tool install desktop` already installs Tailscale from apt with tailscaled. The extra user-level tailscale in ~/.local/bin may shadow /usr/bin/tailscale. Keep the line (operator fact), or remove it?",
   "userStories": [
     {
       "id": "US-001",
@@ -21,9 +21,9 @@
       ],
       "priority": 1,
       "passes": true,
-      "rounds": 1,
-      "commit": "407bc80,0ef84e6",
-      "notes": "Accepted with US-002 on 634f081: an existing test runs the checker on the real repo, so npm test could only pass once the pages were fixed (plan-order gap; see Lessons). C1-C5 executed: advisor read the diff (six entries, scope [content/docs, src], instead texts name the ADR forms, seven old instead texts updated); node --test passes the 26 new tests. Planted-line proof executed: evidence/planted-lines.md, check:docs-drift exit 1 with one hit per rule on content/docs/console/zz-planted.md:4-9, no hit on current-form lines or posts/ copy. C6 executed on 634f081: npm test exit 0, 142 pass. Round 1 (/simplify): 0ef84e6 adds one exported CURRENT scope constant, drops the redundant hit test and the literal scope assertion, and replaces the hardcoded instead test with an all-pairs check (each rule pattern against every other rule's instead). The advisor read the diff. Patterns are unchanged, so the planted-line proof stands (reasoned). npm test exit 0, 136 pass.",
+      "rounds": 2,
+      "commit": "407bc80,0ef84e6,97a4f5d",
+      "notes": "Accepted with US-002 on 634f081: an existing test runs the checker on the real repo, so npm test could only pass once the pages were fixed (plan-order gap; see Lessons). C1-C5 executed: advisor read the diff (six entries, scope [content/docs, src], instead texts name the ADR forms, seven old instead texts updated); node --test passes the 26 new tests. Planted-line proof executed: evidence/planted-lines.md, check:docs-drift exit 1 with one hit per rule on content/docs/console/zz-planted.md:4-9, no hit on current-form lines or posts/ copy. C6 executed on 634f081: npm test exit 0, 142 pass. Round 1 (/simplify): 0ef84e6 adds one exported CURRENT scope constant, drops the redundant hit test and the literal scope assertion, and replaces the hardcoded instead test with an all-pairs check (each rule pattern against every other rule's instead). The advisor read the diff. Patterns are unchanged, so the planted-line proof stands (reasoned). npm test exit 0, 136 pass. Round 2 (/code-review nit): 97a4f5d ends the --host pattern with (?![\\w-]), so --host-port and --host-dir no longer match, and adds two miss tests. Advisor re-plant executed: check:docs-drift flagged 'agro tool install herdr --host.' and 'agro tool install desktop --host --yes' and did not flag 'agro tool install foo --host-port 1'. npm test 136/136, check:docs-drift PASS.",
       "dependsOn": [],
       "files": ["scripts/check-docs-drift.mjs", "scripts/check-docs-drift.test.mjs"]
     },
@@ -42,8 +42,8 @@
         "`npm run check:docs-drift` and `npm run check:ste` exit 0."
       ],
       "priority": 2,
-      "passes": true,
-      "rounds": 2,
+      "passes": false,
+      "rounds": 3,
       "commit": "634f081,33d1f48,6b47655",
       "notes": "C1-C5 reasoned from the advisor's diff read: the glossary defines node, brain, hand, harness folder, agro shell, and agro sandbox create, and home volume and orchestrator name ~/.agro/workspaces/harness. index.md uses the glossary node words and says 'A Console node has the provider console'. connect.md uses agro tool install code-server, desktop --yes, and tailscale --yes on the node. getting-started.md uses agro harness install claude/<id> with no --host, plus the git clone line. C6 executed: git grep exit 1, no output. C7 executed: git diff --name-only origin/master -- posts content/docs/agro prints 0 lines. C8 executed: check:docs-drift PASS (136 files), check:ste no findings (31 files). Also npm test 142/142 and lint exit 0. Round 1 (CI run 47026386826 check:ste: glossary.md:15 PASSIVE, which the local checker did not reproduce): 33d1f48 rewrites the brain entry in the active voice. The advisor checked '--with-hands destroys the brain and its hands' against agro feat/1710-node-verbs docs/lifecycle-commands.md:1212 ('removes the hands first'). The clone step now comes before the install in getting-started step 4. Rerun on 33d1f48: npm test 142/142, check:docs-drift PASS, check:ste no findings, lint 0, git grep exit 1. Round 2 (/simplify): 6b47655. index.md keeps the glossary's first node sentence verbatim with a link to /docs/glossary, plus the console provider sentence (C3 reasoned: same words, one owner). The glossary harness folder entry drops the agro shell sentence that the agro shell entry repeats. Rerun: npm test 136/136, check:docs-drift PASS, check:ste no findings, lint 0.",
       "dependsOn": ["US-001"],

@@ -1,6 +1,6 @@
 # PRD: Node model in the mifune.dev docs and drift rules (PR 5)
 
-Status: DRAFT
+Status: BLOCKED
 
 Contract: ADR mifunedev/agro#1710 (accepted), sections Recommendation, D4, D5, D6, and Retirement. Route: story S6.4 and stage P5a of the agro local Docker lifecycle plan.
 
@@ -106,3 +106,15 @@ None.
 - [ ] `## Lessons` is not empty.
 
 ## Lessons
+
+- Claim: the plan made US-001 unable to pass alone. Evidence: the existing test "running it directly passes" runs the checker on the real repository, so the new rules failed until US-002 fixed the pages. Outcome: fixed in this PR; the advisor accepted US-001 with US-002 on 634f081.
+- Claim: the CI `check:ste` run flagged `content/docs/glossary.md:15` as PASSIVE, and the same v0.42.0 checker did not flag it locally, under any locale. Evidence: CI run 47026386826. Outcome: fixed in this PR (33d1f48). Dropped as tooling: the cause of the local and CI difference stays unknown.
+- Claim: /simplify found six copies of one scope literal, a duplicate hit test, a hardcoded instead test, and a node definition repeated in `index.md` and the glossary. Evidence: four review agents on the a8aeade diff. Outcome: fixed in this PR (0ef84e6, 6b47655).
+- Claim: /simplify suggested moving the alias exemption into the shared `skip` path. Outcome: dropped. The contract asks for an alias note on the same line, and a wider `compatibilityLines` changes the legacy-identity rule.
+- Claim: /simplify suggested removing the verb entries from the glossary. Outcome: dropped. US-002 criterion 1 requires those entries.
+- Claim: the `--host` rule matched `--host-port` and `--host-dir` (/code-review, nit). Outcome: fixed in this PR (97a4f5d).
+- Claim: the alias exemption accepts any line with the word `alias` (/code-review, nit). Outcome: dropped. The contract defines the alias note per line, and a stricter phrase test adds rules with no failing case.
+- Claim: the per-line checker misses a command split with a `\` continuation (/code-review, nit). Outcome: dropped. No page in scope has a continued agro command.
+- Claim: the drift rules leave posts/ unflagged on purpose. Evidence: posts/ use `sandbox install docker`, `/home/sandbox/harness`, and `--host`. Each new rule has `scope: CURRENT` (`content/docs`, `src`). Outcome: fixed in this PR. Posts written after this PR are not checked for these forms.
+- Claim: a safety hook blocked a `python3 -` heredoc edit, once for the advisor and once for the US-001 worker. Outcome: dropped as tooling friction. Both used the Edit tool for the same prose change and did not retry the command in another form.
+- Claim: US-002 reached the repair-round cap with three /code-review findings still open. Outcome: blocked; see `blocked` in prd.json.
