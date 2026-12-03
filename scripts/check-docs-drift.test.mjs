@@ -173,6 +173,8 @@ const NODE_MODEL = [
       "agro tool install desktop --yes",
       "agro harness install claude",
       "agro hands create --host-port 8080",
+      "agro tool install foo --host-port 1",
+      "agro harness install claude --host-dir /x",
     ],
   },
   {

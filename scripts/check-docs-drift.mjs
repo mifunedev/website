@@ -177,7 +177,7 @@ export const RETIRED = [
     scope: CURRENT,
   },
   {
-    pattern: /\bagro\s+(?:tool|harness)\s+(?:un)?install\b.*?\s--host\b/g,
+    pattern: /\bagro\s+(?:tool|harness)\s+(?:un)?install\b.*?\s--host(?![\w-])/g,
     name: "a --host install",
     instead:
       "an install in the node (`agro tool install <id>` / `agro harness install <id>`); a host-only tool (`docker-engine`, `desktop`, `microsandbox`) installs on the host after a confirmation or `--yes`",
