@@ -5,6 +5,7 @@
   "description": "PR 5 of ADR mifunedev/agro#1710: use the node model in content/docs (glossary, index, console) and add drift rules for the retired usage. No website issue: the operator forbids new issues; the PR references mifunedev/agro#1710.",
   "review": true,
   "pr": 121,
+  "reviewed": "a0c5c7467e56a6aad37fd6d956a9f49925595797",
   "blocked": "",
   "userStories": [
     {

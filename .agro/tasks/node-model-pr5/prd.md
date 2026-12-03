@@ -1,6 +1,6 @@
 # PRD: Node model in the mifune.dev docs and drift rules (PR 5)
 
-Status: DRAFT
+Status: DONE
 
 Contract: ADR mifunedev/agro#1710 (accepted), sections Recommendation, D4, D5, D6, and Retirement. Route: story S6.4 and stage P5a of the agro local Docker lifecycle plan.
 
@@ -116,5 +116,8 @@ None.
 - Claim: the alias exemption accepts any line with the word `alias` (/code-review, nit). Outcome: dropped. The contract defines the alias note per line, and a stricter phrase test adds rules with no failing case.
 - Claim: the per-line checker misses a command split with a `\` continuation (/code-review, nit). Outcome: dropped. No page in scope has a continued agro command.
 - Claim: the drift rules leave posts/ unflagged on purpose. Evidence: posts/ use `sandbox install docker`, `/home/sandbox/harness`, and `--host`. Each new rule has `scope: CURRENT` (`content/docs`, `src`). Outcome: fixed in this PR. Posts written after this PR are not checked for these forms.
-- Claim: a safety hook blocked a `python3 -` heredoc edit, once for the advisor and once for the US-001 worker. Outcome: dropped as tooling friction. Both used the Edit tool for the same prose change and did not retry the command in another form.
-- Claim: US-002 reached the repair-round cap with three /code-review findings still open. Outcome: blocked; see `blocked` in prd.json.
+- Claim: a safety hook blocked a `python3 -` heredoc edit for the advisor, the US-001 worker, and the US-002 worker. Outcome: dropped as tooling friction. Each one used the Edit tool for the same change and did not retry the command in another form.
+- Claim: US-002 reached the repair-round cap with three /code-review findings still open. Evidence: `next.sh` printed `blocked US-002 exceeded 2 repair rounds`. The supervisor authorized round 3 and allowed no more review rounds after it. Outcome: fixed in this PR (a0c5c74). `getting-started.md` step 4 runs `cd ~/.agro/workspaces/harness` before the install [correctness]. The glossary says that a hand's shell starts in `~`. Step 7 says "harness folder".
+- Claim: `agro tool install tailscale` after `agro tool install desktop` adds a second, user-level Tailscale. Evidence: agro `feat/1710-node-verbs` `.agro/cli/src/lib/tools/catalog.ts`. The desktop tool installs Tailscale from apt and turns on tailscaled (about lines 347-372). The tailscale tool puts `tailscale` and `tailscaled` in `~/.local/bin` (about lines 171-189), and that copy can shadow `/usr/bin/tailscale`. The line came from a supervisor fact, not from an operator decision. Outcome: fixed in this PR (a0c5c74, supervisor direction). The remote desktop flow drops the line. No other page in scope installs Tailscale without the desktop.
+- Claim: `getting-started.md` step 4 says "run the command below" above a block with two commands. Evidence: US-002 round 3 worker report. Outcome: dropped. It is a wording nit, and the supervisor allowed no more repair rounds.
+- Claim: the plan's criterion for the remote desktop named `agro tool install tailscale --yes`. Outcome: fixed in this PR. The advisor amended US-002 criterion 4 to match the supervisor direction.
