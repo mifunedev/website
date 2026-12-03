@@ -42,8 +42,9 @@
       ],
       "priority": 2,
       "passes": true,
-      "commit": "634f081",
-      "notes": "C1-C5 reasoned from the advisor's diff read: the glossary defines node, brain, hand, harness folder, agro shell, and agro sandbox create, and home volume and orchestrator name ~/.agro/workspaces/harness. index.md uses the glossary node words and says 'A Console node has the provider console'. connect.md uses agro tool install code-server, desktop --yes, and tailscale --yes on the node. getting-started.md uses agro harness install claude/<id> with no --host, plus the git clone line. C6 executed: git grep exit 1, no output. C7 executed: git diff --name-only origin/master -- posts content/docs/agro prints 0 lines. C8 executed: check:docs-drift PASS (136 files), check:ste no findings (31 files). Also npm test 142/142 and lint exit 0.",
+      "rounds": 1,
+      "commit": "634f081,33d1f48",
+      "notes": "C1-C5 reasoned from the advisor's diff read: the glossary defines node, brain, hand, harness folder, agro shell, and agro sandbox create, and home volume and orchestrator name ~/.agro/workspaces/harness. index.md uses the glossary node words and says 'A Console node has the provider console'. connect.md uses agro tool install code-server, desktop --yes, and tailscale --yes on the node. getting-started.md uses agro harness install claude/<id> with no --host, plus the git clone line. C6 executed: git grep exit 1, no output. C7 executed: git diff --name-only origin/master -- posts content/docs/agro prints 0 lines. C8 executed: check:docs-drift PASS (136 files), check:ste no findings (31 files). Also npm test 142/142 and lint exit 0. Round 1 (CI run 47026386826 check:ste: glossary.md:15 PASSIVE, which the local checker did not reproduce): 33d1f48 rewrites the brain entry in the active voice. The advisor checked '--with-hands destroys the brain and its hands' against agro feat/1710-node-verbs docs/lifecycle-commands.md:1212 ('removes the hands first'). The clone step now comes before the install in getting-started step 4. Rerun on 33d1f48: npm test 142/142, check:docs-drift PASS, check:ste no findings, lint 0, git grep exit 1.",
       "dependsOn": ["US-001"],
       "files": ["content/docs/glossary.md", "content/docs/index.md", "content/docs/console/"]
     }
