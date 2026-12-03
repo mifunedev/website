@@ -24,7 +24,7 @@ This page defines the terms that the AGRO pages use. Each entry links to the pag
 
 - **hand** — A node that a brain creates and manages through `agro hands`. A hand joins only the network of its brain. The hand profile is `sandbox`, the default, or `agro`. The `sandbox` profile is bare. The `agro` profile has AGRO installed. See [Lifecycle commands](/docs/agro/lifecycle-commands).
 
-- **harness folder** — The AGRO checkout at `~/.agro/workspaces/harness`. `agro shell` starts in the harness folder. See [Lifecycle commands](/docs/agro/lifecycle-commands).
+- **harness folder** — The AGRO checkout at `~/.agro/workspaces/harness`. See [Lifecycle commands](/docs/agro/lifecycle-commands).
 
 - **Herdr** — The interactive terminal workspace for agents in the sandbox. Run `agro tool install herdr`, then run `herdr`. See [Herdr](/docs/agro/integrations/herdr).
 
