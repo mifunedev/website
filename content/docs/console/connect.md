@@ -50,12 +50,11 @@ The remote desktop is experimental. It runs over Tailscale. Port 3389 opens only
 You need a Tailscale tailnet and an RDP client.
 
 1. Open a shell on the node. Use the terminal in the browser editor, or use SSH.
-2. Install the desktop and Tailscale. Run these commands on the node:
+2. Install the desktop. The desktop tool also installs Tailscale. Run these commands on the node:
 
    ```bash
    cd ~/.agro/workspaces/harness
    agro tool install desktop --yes
-   agro tool install tailscale --yes
    ```
 
 3. Add the node to your tailnet:

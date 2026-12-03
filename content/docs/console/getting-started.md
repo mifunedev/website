@@ -88,6 +88,7 @@ Run each command in a terminal on the node. Use the terminal of the browser edit
    For example, to install Claude Code, run the command below:
 
    ```bash
+   cd ~/.agro/workspaces/harness
    agro harness install claude
    ```
 
@@ -100,7 +101,7 @@ Run each command in a terminal on the node. Use the terminal of the browser edit
    ```
 
 6. Complete the login of the agent. The login stays in your home directory after a restart.
-7. Next time, select **Connect** to open the browser editor on the AGRO workspace. The workspace folder is:
+7. Next time, select **Connect** to open the browser editor on the harness folder. The harness folder is:
 
    ```text
    /home/sandbox/.agro/workspaces/harness
