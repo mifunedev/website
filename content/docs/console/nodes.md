@@ -30,6 +30,7 @@ Your role in the current context sets the actions that you can take. The roles a
 | Restart | `operator` |
 | Pause | `operator` |
 | Resume | `operator` |
+| Fork | `operator` |
 | Destroy | `admin` |
 
 A `viewer` sees no action buttons. An `operator` sees **Destroy**, but the button stays disabled.
@@ -98,6 +99,14 @@ Resume starts a paused node again with its disk. The node gets a new IPv4 addres
 An older node without a data volume resumes on a new VM. Resume restores `/home/sandbox` from the snapshot, and the node gets a new SSH host key. If no prepared VM is ready, Resume takes more time.
 
 Resume needs the node status **Paused**. To resume the node, select **Resume**, then select **Resume node**.
+
+## Fork
+
+Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new IPv4 address, and new SSH host keys.
+
+> **Warning:** The fork copies the credentials on the disk, for example git credentials, keys, and tokens.
+
+Fork needs the node status **Running**. A disposable hand cannot fork. To fork the node, select **Fork**. In the dialog, type a **Name**, select a **Size**, and select the **SSH keys** for the fork. A size with less disk than the source node is not available. The source disk can be larger than the included disk of the size. Then the extra disk bills at $0.14 per GB-month while the fork runs. Select **Fork node**.
 
 ## Destroy
 
