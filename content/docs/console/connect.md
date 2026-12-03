@@ -13,7 +13,7 @@ You can open a node in four ways. Each way starts from the **Connect** control o
 | **SSH** | A shell from the terminal on your computer | Necessary |
 | **Remote desktop (RDP)** | A desktop over Tailscale. This item is experimental. | Not necessary |
 
-The [introduction](/docs) tells you what the Console is. The free tier is a 50-seat closed beta with closed-beta review, and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
+The [introduction](/docs) tells you what the Console is. The free tier is a reviewed closed beta, and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
 
 ## Open the Connect menu
 

@@ -1,7 +1,6 @@
 import {
   countWord,
   formatSpecList,
-  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
@@ -45,7 +44,7 @@ export const offeringPaths: OfferingPath[] = [
       "Give coding agents an isolated, persistent AGRO workspace while Mifune operates the managed environment.",
     bullets: [
       "Persistent workspace for coding agents",
-      `Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) sharing ${FREE_TIER_STARTER_HOURS} one-time starter hours, $0 paused storage up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days`,
+      `Free Beta (reviewed access): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) sharing ${FREE_TIER_STARTER_HOURS} one-time starter hours, $0 paused storage up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days`,
       ...consoleOfferingPricingBullets(monthlyPlansEnabled()),
     ],
     cta: "Open Mifune Console",

@@ -15,7 +15,6 @@ import {
   formatPausedMonthlyList,
   formatSpecList,
   formatUsdTotal,
-  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
@@ -91,7 +90,7 @@ All-in hourly rates (20%-net pricing; compute bills per second with a ${MINIMUM_
 
 ${HOURLY_RATES}
 
-A personal free tier runs as a ${FREE_TIER_ENROLLMENT_CAP}-seat closed beta with closed-beta review. It gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share a one-time ${FREE_TIER_STARTER_HOURS}-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Manual snapshots are paid-only.
+A personal free tier runs as a reviewed closed beta. It gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share a one-time ${FREE_TIER_STARTER_HOURS}-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Manual snapshots are paid-only.
 
 Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default${nodeCapNote}. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.
 

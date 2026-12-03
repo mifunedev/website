@@ -6,7 +6,6 @@ import {
   formatPausedMonthlyList,
   formatSpecList,
   FREE_PAUSED_DAYS,
-  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_RETENTION_DAYS,
@@ -34,28 +33,28 @@ export function pricingPageDescription(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
-  return `Mifune Console nodes bill per second they run on a dedicated VM, starting at ${entryHourlyLabel} with included disk. Start on Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
+  return `Mifune Console nodes bill per second they run on a dedicated VM, starting at ${entryHourlyLabel} with included disk. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
 }
 
 export function pricingHeroSummary(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo · Pro $${PRO_PLAN_MONTHLY_USD}/mo · Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`
     : `Solo devs, teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`;
-  return `Free Beta (${FREE_TIER_ENROLLMENT_CAP} seats · ${FREE_TIER_STARTER_HOURS} one-time hrs) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
+  return `Free Beta (reviewed access · ${FREE_TIER_STARTER_HOURS} one-time hrs) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
 }
 
 export function homeHeroSummary(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`
     : `Solo devs, teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`;
-  return `Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
+  return `Free Beta (reviewed access) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
 }
 
 export function homePricingSummary(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `, solo monthly plans (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or Pay-As-You-Go from $${minTopUpUsd} for small teams, agencies, and orgs`
     : ` or Pay-As-You-Go from $${minTopUpUsd} for solo developers, small teams, agencies, and orgs`;
-  return `Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats)${paths} — paid nodes from ${entryHourlyLabel}.`;
+  return `Free Beta (reviewed access)${paths} — paid nodes from ${entryHourlyLabel}.`;
 }
 
 export function consoleOfferingPricingBullets(monthlyPlans: boolean): string[] {
@@ -113,7 +112,7 @@ export type PlanCard = {
 
 const freeBetaCard: PlanCard = {
   id: "free-beta",
-  eyebrow: `Closed beta · ${FREE_TIER_ENROLLMENT_CAP} seats`,
+  eyebrow: "Closed beta · Reviewed access",
   name: "Free Beta",
   price: "$0",
   cadence: "reviewed access",

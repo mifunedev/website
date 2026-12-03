@@ -4,7 +4,7 @@ title: "Free tier"
 
 # Free tier
 
-The free tier is a 50-seat closed beta in the [Mifune Console](/docs). You do not need a credit card.
+The free tier is a reviewed closed beta in the [Mifune Console](/docs). You do not need a credit card.
 
 ## What the free tier includes
 
@@ -24,7 +24,7 @@ The free tier is available only for personal accounts, in your personal space. O
 
 You can have up to two free nodes at a time, live or paused. Paused free nodes count toward the two-node limit. If you have two free nodes, destroy a free node before you create a new free node.
 
-The 50-seat closed beta limits free-tier enrollment to 50 seats. If no free-tier seat is open, the Console shows the message "Free-tier enrollment is full."
+Free-tier access is invite-only after review. Some applicants join a waitlist. If the Console cannot admit you, it shows the message "Free-tier enrollment is full."
 
 To create a free node, follow [Getting started](/docs/console/getting-started#create-your-first-free-node).
 

@@ -39,7 +39,7 @@ All-in hourly rates (20%-net pricing; compute bills per second with a 60-second 
 - 32 GB (n32, 8 vCPU / 32 GB RAM / 25 GB SSD): $0.3776 per running hour (base disk included, billed per second)
 - 64 GB (n64, 8 vCPU / 64 GB RAM / 25 GB SSD): $0.4683 per running hour (base disk included, billed per second)
 
-A personal free tier runs as a 50-seat closed beta with closed-beta review. It gives up to two n2 or n4 nodes (at most one manually paused) that share a one-time 12-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for 7 days. Manual snapshots are paid-only.
+A personal free tier runs as a reviewed closed beta. It gives up to two n2 or n4 nodes (at most one manually paused) that share a one-time 12-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for 7 days. Manual snapshots are paid-only.
 
 Each org can run 10 paid nodes by default. To request more, email support@mifune.dev. The free-tier limits are separate.
 
