@@ -4,6 +4,7 @@
   "branchName": "docs/1710-node-model",
   "description": "PR 5 of ADR mifunedev/agro#1710: use the node model in content/docs (glossary, index, console) and add drift rules for the retired usage. No website issue: the operator forbids new issues; the PR references mifunedev/agro#1710.",
   "review": true,
+  "pr": 121,
   "blocked": "",
   "userStories": [
     {
@@ -19,8 +20,9 @@
         "`npm test` exits 0."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "407bc80",
+      "notes": "Accepted with US-002 on 634f081: an existing test runs the checker on the real repo, so npm test could only pass once the pages were fixed (plan-order gap; see Lessons). C1-C5 executed: advisor read the diff (six entries, scope [content/docs, src], instead texts name the ADR forms, seven old instead texts updated); node --test passes the 26 new tests. Planted-line proof executed: evidence/planted-lines.md, check:docs-drift exit 1 with one hit per rule on content/docs/console/zz-planted.md:4-9, no hit on current-form lines or posts/ copy. C6 executed on 634f081: npm test exit 0, 142 pass.",
       "dependsOn": [],
       "files": ["scripts/check-docs-drift.mjs", "scripts/check-docs-drift.test.mjs"]
     },
@@ -39,8 +41,9 @@
         "`npm run check:docs-drift` and `npm run check:ste` exit 0."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "634f081",
+      "notes": "C1-C5 reasoned from the advisor's diff read: the glossary defines node, brain, hand, harness folder, agro shell, and agro sandbox create, and home volume and orchestrator name ~/.agro/workspaces/harness. index.md uses the glossary node words and says 'A Console node has the provider console'. connect.md uses agro tool install code-server, desktop --yes, and tailscale --yes on the node. getting-started.md uses agro harness install claude/<id> with no --host, plus the git clone line. C6 executed: git grep exit 1, no output. C7 executed: git diff --name-only origin/master -- posts content/docs/agro prints 0 lines. C8 executed: check:docs-drift PASS (136 files), check:ste no findings (31 files). Also npm test 142/142 and lint exit 0.",
       "dependsOn": ["US-001"],
       "files": ["content/docs/glossary.md", "content/docs/index.md", "content/docs/console/"]
     }
