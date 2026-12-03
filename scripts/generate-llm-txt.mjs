@@ -21,6 +21,7 @@ import {
   FREE_TIER_PAUSED_RETENTION_DAYS,
   FREE_TIER_STARTER_HOURS,
   fullHourUsd,
+  HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
   MAX_DISK_GB,
   MINIMUM_BILLED_SECONDS,
@@ -29,7 +30,10 @@ import {
   PAUSED_DISK_USD_PER_GB_MONTH,
 } from "../src/config/cloud-pricing.ts";
 import { monthlyPlansEnabled } from "../src/config/features.ts";
-import { llmTxtBillingCopy } from "../src/config/pricing-copy.ts";
+import {
+  llmTxtBillingCopy,
+  meteringExplanation,
+} from "../src/config/pricing-copy.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,7 +42,7 @@ const rootDir = path.resolve(__dirname, "..");
 const HOURLY_RATES = cloudNodePlans
   .map(
     (plan) =>
-      `- ${plan.label} (${plan.spec}, ${plan.vcpu} vCPU / ${plan.ramGb} GB RAM / ${plan.diskGb} GB SSD): ${formatHourlyUsd(fullHourUsd(plan))} per running hour (base disk included, billed per second)`,
+      `- ${plan.label} (${plan.spec}, ${plan.vcpu} vCPU / ${plan.ramGb} GB RAM / ${plan.diskGb} GB SSD): ${formatHourlyUsd(plan.computeHourlyUsd)} compute + ${formatHourlyUsd(plan.storageHourlyUsd)} running storage = ${formatHourlyUsd(fullHourUsd(plan))} per running hour`,
   )
   .join("\n");
 
@@ -47,7 +51,12 @@ const MONTHLY_ESTIMATES = cloudNodePlans
     (plan) =>
       `- ${plan.label}: about ${formatUsdTotal(
         fleetTotalUsd({ ...emptyFleet(), [plan.spec]: 1 }, HOURS_PER_MONTH),
-      )} for ${HOURS_PER_MONTH} always-on running hours at the hourly rate`,
+      )} for ${HOURS_PER_MONTH} hours, or about ${formatUsdTotal(
+        fleetTotalUsd(
+          { ...emptyFleet(), [plan.spec]: 1 },
+          HOURS_PER_31_DAY_MONTH,
+        ),
+      )} for a 31-day month (${HOURS_PER_31_DAY_MONTH} hours)`,
   )
   .join("\n");
 
@@ -84,9 +93,9 @@ The Mifune Console gives coding agents an isolated, persistent workspace while M
 - Mifune Console: https://console.mifune.dev
 - Pricing: https://mifune.dev/pricing
 
-${funding} Compute bills per second at 20%-net all-in running rates, with a minimum of ${MINIMUM_BILLED_SECONDS} seconds for each run, and the running rate includes the base disk. Queued, building, and failed time is free. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs. ${lowBalance}, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps /home/sandbox, where the repositories live; it does not keep running processes, memory, or Docker volume data. ${freePausedWindow} After the free paused window, warm paused storage costs ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month (${formatPausedMonthlyList()} with the included disk) and cold R2 storage costs ${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for browser free nodes and required for direct SSH or the agro CLI. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
+${funding} ${meteringExplanation()} Queued, building, and failed time is free. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs. ${lowBalance}, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps its disk: files, installed packages, Docker state, system services, cron jobs, and the SSH host key. Running processes and memory do not survive a pause, and the node gets a new IP on resume. ${freePausedWindow} After the free paused days, the whole paused disk costs ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month warm (${formatPausedMonthlyList()} with the included disk), or ${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month after the Console moves it to cold storage, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for free nodes, and a paid node needs at least one SSH key. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
 
-All-in hourly rates (20%-net pricing; compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run, base disk included while running):
+All-in hourly rates (compute plus running storage for the included disk; each is an estimate for continuous use, and compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run):
 
 ${HOURLY_RATES}
 
@@ -94,7 +103,7 @@ A personal free tier runs as a reviewed closed beta. It gives up to ${countWord(
 
 Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default${nodeCapNote}. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.
 
-A node left running for a whole month (${HOURS_PER_MONTH} hours) at the all-in hourly rates above works out to:
+Estimated for continuous use at the all-in hourly rates above, a node that runs for a whole month works out to:
 
 ${MONTHLY_ESTIMATES}
 

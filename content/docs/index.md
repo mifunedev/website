@@ -17,11 +17,11 @@ The node price covers the machine and the workspace. The price does not cover AI
 Each page of this guide covers one task:
 
 - [Getting started](/docs/console/getting-started): sign in, select a context, and create your first free node.
-- [Nodes](/docs/console/nodes): create, rename, restart, pause, resume, rebuild, and destroy a node.
+- [Nodes](/docs/console/nodes): create, rename, restart, pause, resume, and destroy a node.
 - [Connect](/docs/console/connect): open a node in the browser editor, the browser terminal, the remote desktop, or SSH.
 - [Snapshots](/docs/console/snapshots): save the workspace of a node, restore it, or create a new node from it.
 - [Free tier](/docs/console/free-tier): join the reviewed closed beta with up to two free nodes (`n2` or `n4`). You get a one-time 12-hour starter allowance with no calendar expiration, $0 paused storage up to 7 days, and 2–60 minute idle auto-pause.
-- [Billing](/docs/console/billing): buy Pay-As-You-Go packs ($10–$500) for solo developers, teams, and organizations. Wallet funds never expire, and PAYG includes 3 free paused days.
+- [Billing](/docs/console/billing): buy Pay-As-You-Go packs ($10–$500) for solo developers, teams, and organizations. Wallet funds never expire, and each paid node gets 3 free paused days each UTC month. Compute bills per second, and running storage bills for each started hour.
 - [Organizations](/docs/console/organizations): share nodes with members and give each member a role.
 - [API tokens](/docs/console/api-tokens): call the Console API from a script.
 

@@ -28,29 +28,29 @@ The Mifune Console gives coding agents an isolated, persistent workspace while M
 - Mifune Console: https://console.mifune.dev
 - Pricing: https://mifune.dev/pricing
 
-Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet, each on a dedicated VM rather than shared infrastructure. PAYG is the paid path for solo developers, small teams, agencies, and orgs: wallet packs of 10, 25, 50, 75, 100, 250, or 500 USD (3 free paused days per paused node and manual snapshots, with no monthly commitment) scale across multiple brains and invited members with a shared org wallet, and prepaid wallet funds never expire. Compute bills per second at 20%-net all-in running rates, with a minimum of 60 seconds for each run, and the running rate includes the base disk. Queued, building, and failed time is free. A larger data disk comes in steps of 10 GB, up to 500 GB. Extra disk costs 0.14 USD per GB-month, billed for each started hour while the node runs. When remaining wallet funds cover less than 24 hours of spend, the org admins get an email; a negative balance starts a 24-hour grace window, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps /home/sandbox, where the repositories live; it does not keep running processes, memory, or Docker volume data. PAYG includes 3 free paused days per paused node. After the free paused window, warm paused storage costs 0.14 USD per GB-month ($2.80 a month for n2 and $3.50 a month for n4 to n64 with the included disk) and cold R2 storage costs 0.05 USD per GB-month, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about 0.003 USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for browser free nodes and required for direct SSH or the agro CLI. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
+Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet, each on a dedicated VM rather than shared infrastructure. PAYG is the paid path for solo developers, small teams, agencies, and orgs: wallet packs of 10, 25, 50, 75, 100, 250, or 500 USD (3 free paused days per node each UTC month and manual snapshots, with no monthly commitment) scale across multiple brains and invited members with a shared org wallet, and prepaid wallet funds never expire. Compute bills per second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. The all-in hourly rate is compute plus running storage, an estimate for continuous use. For example, a 10-minute 8 GB run inside one clock hour bills 600 s ÷ 3,600 s × $0.0684/hr = $0.0114 compute, plus $0.0070 storage for the started hour, $0.0184 in total. Queued, building, and failed time is free. A larger data disk comes in steps of 10 GB, up to 500 GB. Extra disk costs 0.14 USD per GB-month, billed for each started hour while the node runs. When remaining wallet funds cover less than 24 hours of spend, the org admins get an email; a negative balance starts a 24-hour grace window, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps its disk: files, installed packages, Docker state, system services, cron jobs, and the SSH host key. Running processes and memory do not survive a pause, and the node gets a new IP on resume. Each paid node gets 3 free paused days each UTC calendar month, summed across its pauses. After the free paused days, the whole paused disk costs 0.14 USD per GB-month warm ($2.80 a month for n2 and $3.50 a month for n4 to n64 with the included disk), or 0.05 USD per GB-month after the Console moves it to cold storage, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about 0.003 USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for free nodes, and a paid node needs at least one SSH key. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
 
-All-in hourly rates (20%-net pricing; compute bills per second with a 60-second minimum for each run, base disk included while running):
+All-in hourly rates (compute plus running storage for the included disk; each is an estimate for continuous use, and compute bills per second with a 60-second minimum for each run):
 
-- 2 GB (n2, 1 vCPU / 2 GB RAM / 20 GB SSD): $0.0301 per running hour (base disk included, billed per second)
-- 4 GB (n4, 2 vCPU / 4 GB RAM / 25 GB SSD): $0.0482 per running hour (base disk included, billed per second)
-- 8 GB (n8, 4 vCPU / 8 GB RAM / 25 GB SSD): $0.0754 per running hour (base disk included, billed per second)
-- 16 GB (n16, 4 vCPU / 16 GB RAM / 25 GB SSD): $0.1958 per running hour (base disk included, billed per second)
-- 32 GB (n32, 8 vCPU / 32 GB RAM / 25 GB SSD): $0.3776 per running hour (base disk included, billed per second)
-- 64 GB (n64, 8 vCPU / 64 GB RAM / 25 GB SSD): $0.4683 per running hour (base disk included, billed per second)
+- 2 GB (n2, 1 vCPU / 2 GB RAM / 20 GB SSD): $0.0241 compute + $0.0060 running storage = $0.0301 per running hour
+- 4 GB (n4, 2 vCPU / 4 GB RAM / 25 GB SSD): $0.0412 compute + $0.0070 running storage = $0.0482 per running hour
+- 8 GB (n8, 4 vCPU / 8 GB RAM / 25 GB SSD): $0.0684 compute + $0.0070 running storage = $0.0754 per running hour
+- 16 GB (n16, 4 vCPU / 16 GB RAM / 25 GB SSD): $0.1888 compute + $0.0070 running storage = $0.1958 per running hour
+- 32 GB (n32, 8 vCPU / 32 GB RAM / 25 GB SSD): $0.3706 compute + $0.0070 running storage = $0.3776 per running hour
+- 64 GB (n64, 8 vCPU / 64 GB RAM / 25 GB SSD): $0.4613 compute + $0.0070 running storage = $0.4683 per running hour
 
 A personal free tier runs as a reviewed closed beta. It gives up to two n2 or n4 nodes (at most one manually paused) that share a one-time 12-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for 7 days. Manual snapshots are paid-only.
 
 Each org can run 10 paid nodes by default. To request more, email support@mifune.dev. The free-tier limits are separate.
 
-A node left running for a whole month (730 hours) at the all-in hourly rates above works out to:
+Estimated for continuous use at the all-in hourly rates above, a node that runs for a whole month works out to:
 
-- 2 GB: about $21.97 for 730 always-on running hours at the hourly rate
-- 4 GB: about $35.19 for 730 always-on running hours at the hourly rate
-- 8 GB: about $55.04 for 730 always-on running hours at the hourly rate
-- 16 GB: about $142.93 for 730 always-on running hours at the hourly rate
-- 32 GB: about $275.65 for 730 always-on running hours at the hourly rate
-- 64 GB: about $341.86 for 730 always-on running hours at the hourly rate
+- 2 GB: about $21.97 for 730 hours, or about $22.39 for a 31-day month (744 hours)
+- 4 GB: about $35.19 for 730 hours, or about $35.86 for a 31-day month (744 hours)
+- 8 GB: about $55.04 for 730 hours, or about $56.10 for a 31-day month (744 hours)
+- 16 GB: about $142.93 for 730 hours, or about $145.68 for a 31-day month (744 hours)
+- 32 GB: about $275.65 for 730 hours, or about $280.93 for a 31-day month (744 hours)
+- 64 GB: about $341.86 for 730 hours, or about $348.42 for a 31-day month (744 hours)
 
 Those figures are arithmetic on the hourly rate for a node that never stops; a node that runs only on weekdays costs proportionally less, and usage draws from prepaid PAYG wallet packs (10, 25, 50, 75, 100, 250, or 500 USD).
 

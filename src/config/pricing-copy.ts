@@ -1,10 +1,13 @@
 import {
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
+  emptyFleet,
   entryPlan,
+  fleetTotalUsd,
   formatHourlyUsd,
   formatPausedMonthlyList,
   formatSpecList,
+  formatUsdTotal,
   FREE_PAUSED_DAYS,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
@@ -12,10 +15,14 @@ import {
   FREE_TIER_STARTER_HOURS,
   fullHourUsd,
   GRACE_WINDOW_HOURS,
+  HOURS_PER_31_DAY_MONTH,
+  HOURS_PER_MONTH,
   LOW_BALANCE_WARNING_HOURS,
   MAX_PLAN_MONTHLY_USD,
+  MINIMUM_BILLED_SECONDS,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PLAN_FREE_PAUSED_DAYS,
+  planBySpec,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
@@ -29,11 +36,56 @@ const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
 
+export const METERING_SENTENCE = `Compute bills per second, with a ${MINIMUM_BILLED_SECONDS}-second minimum per run. Running storage for the included disk bills for each started clock hour.`;
+
+export const ALL_IN_RATE_ESTIMATE_SENTENCE =
+  "The all-in hourly rate is compute plus running storage, an estimate for continuous use.";
+
+const SHORT_SESSION_SPEC = "n8";
+const SHORT_SESSION_SECONDS = 600;
+
+function formatMicros(micros: number): string {
+  return `$${(micros / 1_000_000).toFixed(4)}`;
+}
+
+export function shortSessionCharge(): {
+  computeMicros: number;
+  storageMicros: number;
+  totalMicros: number;
+} {
+  const plan = planBySpec(SHORT_SESSION_SPEC);
+  const computeMicros = Math.round(
+    (SHORT_SESSION_SECONDS * plan.computeHourlyUsd * 1_000_000) / 3600,
+  );
+  const storageMicros = Math.round(plan.storageHourlyUsd * 1_000_000);
+  return {
+    computeMicros,
+    storageMicros,
+    totalMicros: computeMicros + storageMicros,
+  };
+}
+
+export function shortSessionExample(): string {
+  const plan = planBySpec(SHORT_SESSION_SPEC);
+  const charge = shortSessionCharge();
+  return `For example, a ${SHORT_SESSION_SECONDS / 60}-minute ${plan.label} run inside one clock hour bills ${SHORT_SESSION_SECONDS} s ÷ 3,600 s × ${formatHourlyUsd(plan.computeHourlyUsd)}/hr = ${formatMicros(charge.computeMicros)} compute, plus ${formatMicros(charge.storageMicros)} storage for the started hour, ${formatMicros(charge.totalMicros)} in total.`;
+}
+
+export function meteringExplanation(): string {
+  return `${METERING_SENTENCE} ${ALL_IN_RATE_ESTIMATE_SENTENCE} ${shortSessionExample()}`;
+}
+
+export function eightGbMonthEstimate(): string {
+  const plan = planBySpec("n8");
+  const node = { ...emptyFleet(), [plan.spec]: 1 };
+  return `An ${plan.label} node that runs without a stop costs about ${formatUsdTotal(fleetTotalUsd(node, HOURS_PER_MONTH))} for ${HOURS_PER_MONTH} hours, or about ${formatUsdTotal(fleetTotalUsd(node, HOURS_PER_31_DAY_MONTH))} for a 31-day month (${HOURS_PER_31_DAY_MONTH} hours).`;
+}
+
 export function pricingPageDescription(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
-  return `Mifune Console nodes bill per second they run on a dedicated VM, starting at ${entryHourlyLabel} with included disk. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
+  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
 }
 
 export function pricingHeroSummary(monthlyPlans: boolean): string {
@@ -239,7 +291,7 @@ export function pauseBillingFact(monthlyPlans: boolean): BillingFact {
     : `After ${FREE_PAUSED_DAYS} free paused days per node each UTC month`;
   return {
     title: "Pause, snapshots, or destroy",
-    detail: `Pausing stops the running charge and keeps /home/sandbox. ${freeDays}, paused paid nodes cost $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold.`,
+    detail: `Pausing stops the running charge and keeps the node disk. ${freeDays}, the whole paused disk costs $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month warm (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month after it moves to cold storage.`,
   };
 }
 
@@ -256,16 +308,16 @@ const topUpAmountsText = `${TOP_UP_AMOUNTS_USD.slice(0, -1).join(", ")}, or ${ma
 export function llmTxtBillingCopy(monthlyPlans: boolean): LlmTxtBillingCopy {
   return monthlyPlans
     ? {
-        funding: `Paid nodes run from a solo monthly plan, a prepaid pay-as-you-go (PAYG) wallet, or both, each on a dedicated VM rather than shared infrastructure. Solo monthly plans provide predictable monthly billing: Plus at $${PLUS_PLAN_MONTHLY_USD}/mo ($${PLUS_PLAN_MONTHLY_USD} monthly credit, ~415 h n4 or ~664 h n2), Pro (recommended) at $${PRO_PLAN_MONTHLY_USD}/mo ($${PRO_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain at $35.19/mo plus ~307 h of 4 GB hands), and Max at $${MAX_PLAN_MONTHLY_USD}/mo ($${MAX_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain plus ~1,344 h of 4 GB hands, or 2 x 4 GB always-on brains plus ~614 h of 4 GB hands, plus a higher paid node cap). Each monthly plan includes ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node, manual snapshots, and priority bare metal. Pay-As-You-Go (PAYG) wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per paused node and manual snapshots, with no monthly commitment) are built for small teams, agencies, and orgs scaling across multiple brains and invited members with a shared org wallet, and automatically act as Bucket 2 Overage Wallet above monthly plans. Usage drains Bucket 1 monthly plan credits first, then Bucket 2 prepaid PAYG wallet funds; monthly plan credits reset on each billing cycle, while prepaid wallet funds never expire.`,
+        funding: `Paid nodes run from a solo monthly plan, a prepaid pay-as-you-go (PAYG) wallet, or both, each on a dedicated VM rather than shared infrastructure. Solo monthly plans provide predictable monthly billing: Plus at $${PLUS_PLAN_MONTHLY_USD}/mo ($${PLUS_PLAN_MONTHLY_USD} monthly credit, ~415 h n4 or ~664 h n2), Pro (recommended) at $${PRO_PLAN_MONTHLY_USD}/mo ($${PRO_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain at $35.19/mo plus ~307 h of 4 GB hands), and Max at $${MAX_PLAN_MONTHLY_USD}/mo ($${MAX_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain plus ~1,344 h of 4 GB hands, or 2 x 4 GB always-on brains plus ~614 h of 4 GB hands, plus a higher paid node cap). Each monthly plan includes ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month, manual snapshots, and priority bare metal. Pay-As-You-Go (PAYG) wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per node each UTC month and manual snapshots, with no monthly commitment) are built for small teams, agencies, and orgs scaling across multiple brains and invited members with a shared org wallet, and automatically act as Bucket 2 Overage Wallet above monthly plans. Usage drains Bucket 1 monthly plan credits first, then Bucket 2 prepaid PAYG wallet funds; monthly plan credits reset on each billing cycle, while prepaid wallet funds never expire.`,
         lowBalance: `When remaining plan credits and wallet funds cover less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a negative balance or failed plan renewal starts a ${GRACE_WINDOW_HOURS}-hour grace window`,
-        freePausedWindow: `Plus, Pro, and Max plans include ${PLAN_FREE_PAUSED_DAYS} free paused days per paused node, and PAYG includes ${FREE_PAUSED_DAYS} free paused days.`,
+        freePausedWindow: `Each paid node gets ${PLAN_FREE_PAUSED_DAYS} free paused days each UTC calendar month on Plus, Pro, and Max plans, and ${FREE_PAUSED_DAYS} on PAYG, summed across its pauses.`,
         nodeCapNote: " (Max includes a higher paid node cap)",
         drainNote: `, and usage drains Bucket 1 monthly Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), or Max ($${MAX_PLAN_MONTHLY_USD}/mo) plan credits before Bucket 2 prepaid PAYG wallet packs (${topUpAmountsText}).`,
       }
     : {
-        funding: `Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet, each on a dedicated VM rather than shared infrastructure. PAYG is the paid path for solo developers, small teams, agencies, and orgs: wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per paused node and manual snapshots, with no monthly commitment) scale across multiple brains and invited members with a shared org wallet, and prepaid wallet funds never expire.`,
+        funding: `Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet, each on a dedicated VM rather than shared infrastructure. PAYG is the paid path for solo developers, small teams, agencies, and orgs: wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per node each UTC month and manual snapshots, with no monthly commitment) scale across multiple brains and invited members with a shared org wallet, and prepaid wallet funds never expire.`,
         lowBalance: `When remaining wallet funds cover less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window`,
-        freePausedWindow: `PAYG includes ${FREE_PAUSED_DAYS} free paused days per paused node.`,
+        freePausedWindow: `Each paid node gets ${FREE_PAUSED_DAYS} free paused days each UTC calendar month, summed across its pauses.`,
         nodeCapNote: "",
         drainNote: `, and usage draws from prepaid PAYG wallet packs (${topUpAmountsText}).`,
       };

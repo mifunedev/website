@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   billingSourcePhrase,
   consoleOfferingPricingBullets,
+  eightGbMonthEstimate,
   homeHeroSummary,
   homePricingSummary,
   MONTHLY_PLAN_COPY,
@@ -12,8 +13,26 @@ import {
   plansSectionCopy,
   pricingHeroSummary,
   pricingPageDescription,
+  shortSessionCharge,
+  shortSessionExample,
   walletBillingFact,
 } from "./pricing-copy.ts";
+
+test("the short-session example follows the ledger rounding for compute segments and started storage hours", () => {
+  assert.deepEqual(shortSessionCharge(), {
+    computeMicros: 11400,
+    storageMicros: 7000,
+    totalMicros: 18400,
+  });
+  assert.match(shortSessionExample(), /= \$0\.0114 compute, plus \$0\.0070 storage for the started hour, \$0\.0184 in total\./);
+});
+
+test("the 8 GB estimate names 730 hours and the 31-day month of 744 hours", () => {
+  assert.equal(
+    eightGbMonthEstimate(),
+    "An 8 GB node that runs without a stop costs about $55.04 for 730 hours, or about $56.10 for a 31-day month (744 hours).",
+  );
+});
 
 function allCopy(monthlyPlans: boolean): string[] {
   return [
@@ -77,7 +96,7 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   );
   assert.equal(
     pricingPageDescription(true),
-    "Mifune Console nodes bill per second they run on a dedicated VM, starting at $0.0301/hr with included disk. Start on Free Beta (reviewed access, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Start on Free Beta (reviewed access, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
   assert.equal(
     paygCardCopy(true).bullets.at(-1),
