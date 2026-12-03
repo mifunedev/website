@@ -1,9 +1,11 @@
 import {
   cloudNodePlans,
+  COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
   DISK_SIZE_STEP_GB,
   DISPOSABLE_BOOT_STORAGE_HOURLY_USD,
   emptyFleet,
+  entryPlan,
   EXTRA_DISK_USD_PER_GB_MONTH,
   fleetTotalUsd,
   formatHourlyUsd,
@@ -17,65 +19,74 @@ import {
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
   FREE_TIER_PAUSED_RETENTION_DAYS,
-  FREE_TIER_RUNNING_HOURS_PER_MONTH,
+  FREE_TIER_STARTER_HOURS,
   fullHourUsd,
   GRACE_WINDOW_HOURS,
   HOURS_PER_MONTH,
   LOW_BALANCE_WARNING_HOURS,
   MAX_DISK_GB,
+  MAX_PLAN_MONTHLY_USD,
   MINIMUM_BILLED_SECONDS,
   NODE_LIMIT_SUPPORT_EMAIL,
   PAID_NODE_LIMIT_PER_ORG,
   PAUSED_DISK_USD_PER_GB_MONTH,
+  PLAN_FREE_PAUSED_DAYS,
+  PLUS_PLAN_MONTHLY_USD,
+  PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
-} from "@/config/cloud-pricing";
+} from "../config/cloud-pricing.ts";
+import { monthlyPlansEnabled } from "../config/features.ts";
 
 const freePausedNodeLabel =
   FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
 
-const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month`;
+const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share ${FREE_TIER_STARTER_HOURS} one-time starter hours with no calendar expiration`;
 
 export interface Faq {
   question: string;
   answer: string;
 }
 
-export const faqs: Faq[] = [
-  {
-    question: "What is AGRO?",
-    answer:
-      "AGRO, formerly Open Harness, is an Apache-2.0 licensed, isolated, persistent workspace for coding agents. It runs on a laptop, a remote VM, or a Mifune Console node; Docker is one supported runtime. It keeps one project and its toolchain in one workspace and supports Claude Code, Codex, Pi, and other opt-in agent CLIs.",
-  },
-  {
-    question: "What problem does it solve?",
-    answer:
-      "AGRO keeps project toolchains off your host and gives coding agents a workspace that persists between sessions. It can run locally or on a remote VM; remote agents can work unattended or on schedules and can be reachable over Slack. Isolated git worktrees support parallel branches and delegation.",
-  },
-  {
-    question: "What does Mifune provide?",
-    answer:
-      "Mifune maintains the open-source AGRO project, operates the Mifune Console as the managed path, and offers forward-deployed engineering support to Console customers.",
-  },
-  {
-    question: "How do the Mifune Console and open source differ?",
-    answer:
-      "With the Mifune Console, Mifune operates the managed environment. With open source, your team can inspect and adapt AGRO, then operate it locally or on a remote VM. Choose based on who should own the environment and review each destination for path-specific details.",
-  },
-  {
-    question: "When should I use engineering support?",
-    answer:
-      "Forward-deployed support is optional for Console customers who want Mifune engineers alongside their team to plan, implement, integrate, troubleshoot, or hand off a Console deployment.",
-  },
-  {
-    question: "How do I start?",
-    answer: `Open console.mifune.dev and start free with a personal account: ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, capped at ${FREE_TIER_ENROLLMENT_CAP} seats, no card, opened in your browser. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
-  },
-];
+export function buildFaqs(monthlyPlans: boolean): Faq[] {
+  return [
+    {
+      question: "What is AGRO?",
+      answer:
+        "AGRO, formerly Open Harness, is an Apache-2.0 licensed, isolated, persistent workspace for coding agents. It runs on a laptop, a remote VM, or a Mifune Console node; Docker is one supported runtime. It keeps one project and its toolchain in one workspace and supports Claude Code, Codex, Pi, and other opt-in agent CLIs.",
+    },
+    {
+      question: "What problem does it solve?",
+      answer:
+        "AGRO keeps project toolchains off your host and gives coding agents a workspace that persists between sessions. It can run locally or on a remote VM; remote agents can work unattended or on schedules and can be reachable over Slack. Isolated git worktrees support parallel branches and delegation.",
+    },
+    {
+      question: "What does Mifune provide?",
+      answer:
+        "Mifune maintains the open-source AGRO project, operates the Mifune Console as the managed path, and offers forward-deployed engineering support to Console customers.",
+    },
+    {
+      question: "How do the Mifune Console and open source differ?",
+      answer:
+        "With the Mifune Console, Mifune operates the managed environment. With open source, your team can inspect and adapt AGRO, then operate it locally or on a remote VM. Choose based on who should own the environment and review each destination for path-specific details.",
+    },
+    {
+      question: "When should I use engineering support?",
+      answer:
+        "Forward-deployed support is optional for Console customers who want Mifune engineers alongside their team to plan, implement, integrate, troubleshoot, or hand off a Console deployment.",
+    },
+    {
+      question: "How do I start?",
+      answer: `Open console.mifune.dev to request Free Beta access (${FREE_TIER_ENROLLMENT_CAP} reviewed closed-beta seats, no card): ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
+    },
+  ];
+}
+
+export const faqs: Faq[] = buildFaqs(monthlyPlansEnabled());
 
 const hourlyRateSentence = cloudNodePlans
   .map(
     (plan) =>
-      `${plan.label} (${plan.vcpu} vCPU, ${plan.ramGb} GB RAM, ${plan.diskGb} GB SSD) is ${formatHourlyUsd(plan.computeHourlyUsd)} an hour for compute plus ${formatHourlyUsd(plan.storageHourlyUsd)} for each started hour of storage, ${formatHourlyUsd(fullHourUsd(plan))} for a full running hour`,
+      `${plan.label} (${plan.vcpu} vCPU, ${plan.ramGb} GB RAM, ${plan.diskGb} GB SSD included) is ${formatHourlyUsd(fullHourUsd(plan))}/hr`,
   )
   .join("; ");
 
@@ -88,39 +99,49 @@ const monthlyEstimateList = cloudNodePlans
   )
   .join(", ");
 
-export const pricingFaqs: Faq[] = [
-  {
-    question: "How does billing work?",
-    answer: `You pay from prepaid credit for two parts while your node runs. Compute bills for each second, at the compute price for its size, with a minimum of ${MINIMUM_BILLED_SECONDS} seconds for each run. Storage for the node volumes bills for each started clock hour, at the storage price for its size. Time spent queued, building, or on a build that failed is not billed. Pause a node in the Console to stop the running charge and keep its workspace, or destroy it to delete it for good. Each paid node gets ${FREE_PAUSED_DAYS} free paused days per UTC calendar month, summed across all its pauses that month. A new pause does not restart the free days. After the free days, a paused paid node pays $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month for its whole disk until you resume or destroy the node. With the included disk, the paused price is ${formatPausedMonthlyList()}.`,
-  },
-  {
-    question: "What does a node cost?",
-    answer: `Each size has a compute price, billed per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run, and a storage price, billed for each started clock hour while the node runs: ${hourlyRateSentence}. Every node is a dedicated VM rather than shared infrastructure, and if you run more than one, each meters on its own. Left running for a full ${HOURS_PER_MONTH}-hour month that works out to roughly ${monthlyEstimateList}, which is an estimate derived from the hourly rate and not a monthly plan, because there is no monthly plan. The storage price covers the included data disk of each size. You can choose a larger data disk in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, billed for each started hour while the node runs, on every node with a data volume. On a free node, the included disk stays free, and extra disk bills from prepaid credit. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} for each started hour on top of compute. A disposable hand cannot pause or fork. The Console deletes a disposable hand at the end of the grace window or when the free allowance runs out.`,
-  },
-  {
-    question: "Is AI usage included?",
-    answer:
-      "No. The price covers the node and the AGRO workspace running on it. You sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account, and you pay that provider directly for the AI usage. Mifune holds no model credential and does not mark up tokens.",
-  },
-  {
-    question: "Do I need a card to start?",
-    answer: `No, not for the free tier. A personal account gets ${freeTierOffer}, and no card. At the limit, a paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Free tier enrollment is limited to ${FREE_TIER_ENROLLMENT_CAP} free seats. A paid node runs from prepaid credit, which you buy with a card.`,
-  },
-  {
-    question: "How does prepaid credit work?",
-    answer: `A paid node runs from your organization's prepaid credit. The Console debits compute for each second the node runs, with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run, and storage for each started clock hour. Buy credit in the Console in amounts of ${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}. Turn on automatic top-up to charge your saved card, in the same amounts, when the balance falls below a threshold that you set. When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at your current spend, each org admin and billing account manager gets an email, and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window. A top-up during the window keeps your nodes running. At the end of the window, the Console pauses each running paid node.`,
-  },
-  {
-    question: "What happens when my free hours run out?",
-    answer: `Your free nodes pause automatically, and nothing is billed. Add credit to continue now, or wait for the next UTC month. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause, and manual pauses are capped at ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel} per personal account.`,
-  },
-  {
-    question: "Do I need an SSH key?",
-    answer:
-      "No. You open every node in your browser, with a terminal and an editor. Add an SSH key only if you also want direct SSH access.",
-  },
-  {
-    question: "How many nodes can I run?",
-    answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits (up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes total, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused, capped at ${FREE_TIER_ENROLLMENT_CAP} seats) are separate.`,
-  },
-];
+export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
+  return [
+    {
+      question: "How does billing work?",
+      answer: `Running nodes bill per second, from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with disk included. Each run bills at least ${MINIMUM_BILLED_SECONDS} seconds. Queued, building, and failed-build time is free. ${monthlyPlans ? `Monthly plans (Plus $${PLUS_PLAN_MONTHLY_USD}, Pro $${PRO_PLAN_MONTHLY_USD}, Max $${MAX_PLAN_MONTHLY_USD}) include monthly credit and ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire, include ${FREE_PAUSED_DAYS} free paused days per node each UTC month, and cover overage on monthly plans.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire and include ${FREE_PAUSED_DAYS} free paused days per node each UTC month.`} After free paused days, a paused paid node costs $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold.`,
+    },
+    {
+      question: "What does a node cost?",
+      answer: `Each size has one all-in rate with disk included, billed per second with a ${MINIMUM_BILLED_SECONDS}-second minimum per run: ${hourlyRateSentence}. Each node is a dedicated VM and meters on its own. A full ${HOURS_PER_MONTH}-hour month costs about ${monthlyEstimateList}. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB. A disposable hand has no data volume and adds about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} boot storage per started hour. It cannot pause or fork, and it deletes at the end of the grace window or when starter hours run out.`,
+    },
+    {
+      question: "Is AI usage included?",
+      answer:
+        "No. The price covers the node and its AGRO workspace. Sign in to each agent CLI, such as Claude Code, Codex, Pi, OpenCode, or Hermes, with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.",
+    },
+    {
+      question: "Do I need a card to start?",
+      answer: `Not for Free Beta. Free Beta is reviewed closed-beta access with ${FREE_TIER_ENROLLMENT_CAP} seats. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+    },
+    {
+      question: "Are manual snapshots included?",
+      answer: `Yes, on ${monthlyPlans ? "Plus, Pro, Max, and Pay-As-You-Go" : "Pay-As-You-Go"}. Free Beta nodes do not include manual snapshots.`,
+    },
+    {
+      question: monthlyPlans
+        ? "How do monthly plans and Pay-As-You-Go work together?"
+        : "How does Pay-As-You-Go credit work?",
+      answer: `${monthlyPlans ? `Monthly plans hold plan credit. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold PAYG credit that never expires. Usage spends plan credit first, then PAYG credit. Teams can also run on PAYG credit alone and share it across members and brains.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold prepaid credit that never expires, with no monthly commitment. Solo developers and teams buy the same packs, and an org shares its credit across members and brains.`} When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at current spend, org admins and billing managers get an email and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; with no top-up, running paid nodes pause.`,
+    },
+    {
+      question: "What happens when my free hours run out?",
+      answer: `Your free nodes pause automatically and nothing is billed. To continue, ${monthlyPlans ? "subscribe to Plus, Pro, or Max, or buy" : "buy"} a Pay-As-You-Go pack. A paused free node keeps its workspace at $0 for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Each personal account can have at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}.`,
+    },
+    {
+      question: "Do I need an SSH key?",
+      answer:
+        "No. Free nodes open in your browser with a terminal and an editor. Add an SSH key only if you want direct SSH access.",
+    },
+    {
+      question: "How many nodes can I run?",
+      answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. ${monthlyPlans ? "Max raises that cap, and you" : "You"} can email ${NODE_LIMIT_SUPPORT_EMAIL} for more. Free Beta has separate limits: up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused.`,
+    },
+  ];
+}
+
+export const pricingFaqs: Faq[] = buildPricingFaqs(monthlyPlansEnabled());

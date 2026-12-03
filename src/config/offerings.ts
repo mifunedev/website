@@ -6,8 +6,10 @@ import {
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
   FREE_TIER_PAUSED_RETENTION_DAYS,
-  FREE_TIER_RUNNING_HOURS_PER_MONTH,
+  FREE_TIER_STARTER_HOURS,
 } from "@/config/cloud-pricing";
+import { monthlyPlansEnabled } from "@/config/features";
+import { consoleOfferingPricingBullets } from "@/config/pricing-copy";
 
 export const OFFERING_URLS = {
   cloud: "https://console.mifune.dev",
@@ -43,9 +45,8 @@ export const offeringPaths: OfferingPath[] = [
       "Give coding agents an isolated, persistent AGRO workspace while Mifune operates the managed environment.",
     bullets: [
       "Persistent workspace for coding agents",
-      `Free (capped at ${FREE_TIER_ENROLLMENT_CAP} seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused) sharing ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours per UTC month, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention`,
-      "Paid nodes: compute per second, storage per started hour, from prepaid credit",
-      "Browser terminal and editor, no SSH key",
+      `Free Beta (${FREE_TIER_ENROLLMENT_CAP} reviewed seats): up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) sharing ${FREE_TIER_STARTER_HOURS} one-time starter hours, $0 paused storage up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days`,
+      ...consoleOfferingPricingBullets(monthlyPlansEnabled()),
     ],
     cta: "Open Mifune Console",
     href: OFFERING_URLS.cloud,

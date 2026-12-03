@@ -37,7 +37,7 @@ A name has at most 80 characters.
 
 ## Create a snapshot
 
-Before you start, confirm that the node is running. You cannot create a snapshot of a free node.
+Manual snapshots are paid-only. You cannot create a manual snapshot of a free node. A free node in the 50-seat closed beta (with closed-beta review) keeps only the snapshot that Pause saves. Before you start, confirm that the paid node is running.
 
 1. Open the node page.
 2. In the **Snapshot** card, select **Create snapshot**.
@@ -108,7 +108,7 @@ A new node from a snapshot starts with the full workspace of the snapshot. The s
 The new node gets these properties:
 
 - The node copies the whole workspace, including each login and each credential in the workspace.
-- Only the SSH keys that you select can sign in over SSH. You can always connect in the browser.
+- An SSH key is optional for browser free nodes and browser access, and required for direct SSH or the `agro` CLI. Only the SSH keys that you select can sign in over SSH. You can always connect in the browser.
 - The node gets a new IP address. Read the address on the node page before you connect.
 
 ## Delete a snapshot

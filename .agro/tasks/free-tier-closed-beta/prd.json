@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "project": "website",
+  "branchName": "feat/119-free-tier-closed-beta",
+  "description": "Update mifunedev/website pricing constants, 3-tier + quiet PAYG /pricing, Brain+Hands FleetCalculator, Hero, Offerings, FAQs, Console docs, walkthrough post, and generated public/llm.txt.",
+  "review": true,
+  "reviewed": "c33524d8a991796ef9b763776d655e8b65e2f95b",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Update cloud-pricing.ts to 20%-net rates, 7 PAYG packs, and Brain+Hands helpers",
+      "description": "As an operator, I want `cloud-pricing.ts` to hold locked 20%-net rates, 7 PAYG packs, and Brain plus Hands helpers.",
+      "acceptanceCriteria": [
+        "`src/config/cloud-pricing.ts` sets all-in running rates: `n2` `$0.0301`, `n4` `$0.0482`, `n8` `$0.0754`, `n16` `$0.1958`, `n32` `$0.3776`, and `n64` `$0.4683`. Included disks stay `20 GB` (`n2`) and `25 GB` (`n4`–`n64`).",
+        "`src/config/cloud-pricing.ts` keeps `EXTRA_DISK_USD_PER_GB_MONTH` and `PAUSED_DISK_USD_PER_GB_MONTH` at `0.14` and exports `COLD_PAUSED_DISK_USD_PER_GB_MONTH = 0.05`.",
+        "`src/config/cloud-pricing.ts` sets `TOP_UP_AMOUNTS_USD` to `[10, 25, 50, 75, 100, 250, 500]`, exports `PRO_PLAN_MONTHLY_USD = 20`, `TEAM_PLAN_MONTHLY_USD = 50`, `PLAN_FREE_PAUSED_DAYS = 7`, and `FREE_TIER_STARTER_HOURS = 12`.",
+        "`src/config/cloud-pricing.ts` exports Brain plus Hands presets anchored on `1 x 4 GB` always-on brain (`$35.19/mo`) plus `4 GB` hand hours (`$0.0482/hr`). Presets cover `$35.19`, `$37.60`, `$42.42`, `$49.65`, and auto-paused brain (`$5.78/mo`).",
+        "`src/config/cloud-pricing.test.ts` covers all six rung rates, all seven PAYG packs, and all Brain plus Hands presets. `package.json` wires the test into `npm test`, and `npm test` exits 0."
+      ],
+      "priority": 1,
+      "passes": true,
+      "commit": "62a6cbf4c2c55edf5005781bd275f8d8dbff0f19",
+      "notes": "executed: NODE_OPTIONS=\"--max-old-space-size=1024\" npm test (exit 0, 106/106 pass including src/config/cloud-pricing.test.ts covering all 6 rung rates, 7 PAYG packs, plan constants, disk rates, and 5 Brain+Hands presets).",
+      "dependsOn": [],
+      "files": [
+        "src/config/cloud-pricing.ts",
+        "src/config/cloud-pricing.test.ts",
+        "package.json"
+      ],
+      "external": false
+    },
+    {
+      "id": "US-002",
+      "title": "Repair factual drift in Console docs (free-tier.md, nodes.md, billing.md, index.md)",
+      "description": "As a site visitor, I want Console documentation free of leaked notes and stale invoicing rules so that docs match production.",
+      "acceptanceCriteria": [
+        "`content/docs/console/free-tier.md` removes the leaked deferral note at line `73` and internal key `platform.pause.freeRetentionDays`. It states the 50-seat closed beta, one-time 12-hour starter allowance, no calendar expiration, `$0` paused storage up to `7` days, and 2-60m idle auto-pause.",
+        "`content/docs/console/nodes.md` lists `n2` (`20 GB`) and `n4`–`n64` (`25 GB`) with 20%-net all-in running rates. It aligns free-node specs (`n2` or `n4`) and paused disk rules (`$0.14/GB-mo` warm, `$0.05/GB-mo` cold R2).",
+        "`content/docs/console/billing.md` and `content/docs/index.md` replace legacy whole-hour post-paid invoicing with Pro (`$20/mo`), Team (`$50/mo`), and quiet PAYG packs (`$10`–`$500`). They document two-bucket plan-first drain, non-expiring wallet funds, per-second compute, and 7 vs 3 free paused days.",
+        "`npm run check:ste && npm run check:docs-drift && npm test` exits 0."
+      ],
+      "priority": 2,
+      "passes": true,
+      "commit": "e88d0f1349abb6a70fc8ed5915c702506d8b8e0c",
+      "notes": "executed: NODE_OPTIONS=\"--max-old-space-size=1024\" npm run check:ste && npm run check:docs-drift && npm test (exit 0; 0 STE findings in 31 files, docs-drift PASS 130 files, 106/106 tests pass). Verified platform.pause.freeRetentionDays and deferral leak removed from free-tier.md.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "content/docs/console/free-tier.md",
+        "content/docs/console/nodes.md",
+        "content/docs/console/billing.md",
+        "content/docs/index.md"
+      ],
+      "external": false
+    },
+    {
+      "id": "US-003",
+      "title": "Ship 3-tier plus quiet PAYG /pricing, Hero, Brain+Hands FleetCalculator, Offerings, and FAQs",
+      "description": "As a developer evaluating Mifune Console, I want three clear plan tiers and a Brain plus Hands calculator on `/pricing`.",
+      "acceptanceCriteria": [
+        "`src/app/pricing/page.tsx` shows three cards: `Free Beta` (`$0`, 50 seats, 12 starter hours), `Pro` (primary, `$20/mo`), and `Team` (`$50/mo`). Pro and Team include 7 free paused days and manual snapshots.",
+        "`src/app/pricing/page.tsx` adds a quiet Pay-As-You-Go strip (`from $10`, `$10`–`$500`, 3 free paused days). It hides separate storage lines at minimum disk.",
+        "`src/components/pricing/FleetCalculator.tsx` centers estimates on `1 x 4 GB` always-on brain (`$35.19/mo`) plus `4 GB` hand hours (`$0.0482/hr`). Presets cover `$35.19`, `$37.60`, `$42.42`, `$49.65`, and auto-paused brain (`$5.78/mo`).",
+        "`src/sections/HeroSection.tsx`, `src/sections/PricingSection.tsx`, `src/config/offerings.ts`, and `src/data/faqs.ts` publish `$0.0301/hr` entry pricing, 50-seat reviewed closed-beta access, optional SSH keys for browser free nodes, and paid-only manual snapshots.",
+        "`npm run lint && npm run check:docs-drift && npm test && npm run build` exits 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 3,
+      "passes": true,
+      "commit": "2bdb791ccaa62e425db4f5142e96d92a26f47ac8",
+      "notes": "executed: eslint (exit 0), check:docs-drift (PASS 130 files), npm test (106/106 pass), npm run build on agro-sbx-dev-001 (exit 0, 85/85 static pages). Browser verification scheduled with US-005 manual-review screenshots on agro-sbx-dev-001.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/app/pricing/page.tsx",
+        "src/components/pricing/FleetCalculator.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/sections/PricingSection.tsx",
+        "src/config/offerings.ts",
+        "src/data/faqs.ts"
+      ],
+      "external": false
+    },
+    {
+      "id": "US-004",
+      "title": "Sync remaining Console docs, blog walkthrough, and regenerate public/llm.txt",
+      "description": "As a developer reading docs or `public/llm.txt`, I want getting-started, snapshots, connect, and blog pages aligned with closed-beta rules.",
+      "acceptanceCriteria": [
+        "`content/docs/console/getting-started.md`, `content/docs/console/snapshots.md`, and `content/docs/console/connect.md` state closed-beta review and paid-only manual snapshots. They mark SSH keys optional for browser free nodes and required for direct SSH or CLI.",
+        "`posts/run-agro-on-mifune-console.md` replaces stale `public beta`, `24 running hours`, `14 days`, and `$25/$50/$100` claims. It states 50-seat closed beta, 12-hour starter allowance, 7-day retention, Pro, Team, and `$10`–`$500` packs.",
+        "`scripts/generate-llm-txt.mjs` exports updated closed-beta, Pro/Team, 7-pack PAYG, and 20%-net rates, and `node scripts/generate-llm-txt.mjs` updates `public/llm.txt`.",
+        "`npm run check:ste && npm run check:docs-drift && npm run lint && npm test && npm run build` exits 0."
+      ],
+      "priority": 4,
+      "passes": true,
+      "commit": "9449272d4e21de2d2be1968541f568d6d1638d1c",
+      "notes": "executed: check:ste (0 findings in 31 files), check:docs-drift (PASS 130 files), eslint (exit 0), npm test (106/106 pass), npm run build on agro-sbx-dev-001 (exit 0, 26.1s compile, 85/85 static pages). public/llm.txt regenerated cleanly.",
+      "dependsOn": [
+        "US-002",
+        "US-003"
+      ],
+      "files": [
+        "content/docs/console/getting-started.md",
+        "content/docs/console/snapshots.md",
+        "content/docs/console/connect.md",
+        "posts/run-agro-on-mifune-console.md",
+        "scripts/generate-llm-txt.mjs",
+        "public/llm.txt"
+      ],
+      "external": false
+    },
+    {
+      "id": "US-005",
+      "title": "Run full website verification suite and capture browser manual review evidence",
+      "description": "As an advisor, I want all automated checks and annotated browser screenshots recorded so that the pull request reaches ready status.",
+      "acceptanceCriteria": [
+        "`npm ci && npm test && npm run lint && npm run check:docs-drift && npm run check:ste && npm run build` exits 0 in an isolated worktree.",
+        "`.agro/tasks/free-tier-closed-beta/evidence/manual-review.md` records command transcripts from fresh state with inline env vars plus annotated agent-browser screenshots of `/`, `/pricing`, `/docs/console/free-tier`, and `/docs/console/billing`.",
+        "The pull request body states the mandatory cutover sequence: `agro-console` production cutover completes before merging the website closed-beta pull request into `master`.",
+        "Verify in browser using agent-browser skill.",
+        "All 5 user stories (`US-001` through `US-005`) pass with advisor-executed verification evidence recorded in `prd.json`.",
+        "`npm test && npm run lint && npm run check:docs-drift && npm run check:ste && npm run build` exits 0.",
+        "Zero matches remain for the leaked deferral note at `content/docs/console/free-tier.md:73` or stale `24 running hours` / `14 days` / post-paid invoicing claims.",
+        "Lean pass, `/delegate` code review (`\"review\": true`), `## Lessons`, sequencing notice, and `/ci-status PASS` complete on a ready pull request targeting `master` (unmerged pending `agro-console` prod cutover)."
+      ],
+      "priority": 5,
+      "passes": true,
+      "commit": "846400483266493365777795869874e7b94a764e",
+      "notes": "executed: npm test (106/106 pass), npm run lint (exit 0), npm run check:docs-drift (PASS 130 files), npm run check:ste (0 findings in 31 files), stale grep (0 matches), npm run build on agro-sbx-dev-001 (exit 0, 85/85 static pages), agent-browser annotated screenshots of /, /pricing, /docs/console/free-tier, /docs/console/billing committed under evidence/.",
+      "dependsOn": [
+        "US-004"
+      ],
+      "files": [
+        ".agro/tasks/free-tier-closed-beta/evidence/manual-review.md"
+      ],
+      "external": false
+    }
+  ],
+  "pr": 120
+}

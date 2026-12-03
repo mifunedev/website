@@ -22,34 +22,34 @@ Open [https://console.mifune.dev](https://console.mifune.dev) and select **Conti
 
 <img src="/blog/run-agro-on-mifune-console/console-sign-in.png" alt="The Mifune Console sign-in card with the Continue with GitHub button" width="560" height="330" />
 
-Mifune Console is in public beta. Expect rough edges and frequent changes.
+Mifune Console is in a 50-seat closed beta with operator review. Expect rough edges and frequent changes.
 
 The free tier belongs to your personal context. If you also belong to an organization, use the context switcher in the sidebar to select your personal context before you create a free node. In an organization context, the create form shows "The free tier is not available for this account."
 
 ## 2. Know the free-tier terms
 
-The free tier lets you try a node without a card. The terms are:
+The free tier lets you try a node without a card during the 50-seat closed beta. The terms are:
 
 - You can hold **two free nodes** at the same time. Each free node uses the `n2` spec or the `n4` spec. Both specs have the same free limits.
-- A free node needs no card and no SSH key.
-- All your free nodes share **24 running hours each UTC calendar month**. Two running free nodes use the allowance twice as fast.
-- The allowance resets at 00:00 UTC on the 1st of each month. Unused hours do not carry over.
+- A free node needs no card. An SSH key is optional for browser free nodes, and required for direct SSH or the `agro` CLI.
+- All your free nodes share a one-time **12-hour starter allowance** with no calendar expiration. Two running free nodes use the allowance twice as fast.
+- The starter allowance does not reset each month. To keep running after it ends, continue the node on paid usage.
 - Only running time counts. Queued time and build time are free.
-- When the allowance runs out, the Console pauses each running free node. A pause keeps the node's files. No process state and no memory state survive a pause.
-- A paused free node keeps its workspace for **14 days**. After 14 days without a resume, the Console deletes the files.
-- A paused node does not resume by itself after the monthly reset. You resume it.
-- A paused free node still counts toward the limit of two. Destroy a free node to free its place.
+- Manual pause allows at most one paused free node at a time. Idle auto-pause pauses an idle free node after 2 to 60 minutes.
+- When the 12-hour starter allowance runs out, cutoff pause pauses each running free node. A pause keeps the node's files. No process state and no memory state survive a pause.
+- A paused free node keeps its workspace for **7 days** at $0 paused storage. After 7 days without a resume, the Console deletes the files.
+- A paused free node still counts toward the limit of two. Destroy a free node to free its place. Manual snapshots are paid-only.
 
-Paid nodes run from prepaid credit. The Console debits compute for each running second at the compute price for the node spec, with a minimum of 60 seconds for each run. The Console also debits storage for each started clock hour while the node runs. There is no monthly plan, and destroying a node stops the charge. Top-ups are $25, $50, or $100. Each paid node gets 3 free paused days per UTC calendar month, summed across all its pauses that month. A new pause does not restart the free days. After the free days, a paused paid node pays $0.14 per GB-month for its whole disk until you resume or destroy the node. With the included disk, the paused price is $2.80 a month for n2 and $3.50 a month for n4 to n64. See [Pricing](/pricing) for the low-balance email and the grace window.
+Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet. **Pay-As-You-Go** packs (**$10, $25, $50, $75, $100, $250, or $500**) serve solo developers, small teams, agencies, and orgs, with no monthly commitment. An org scales across multiple brains and invited members with one shared wallet. PAYG uses a non-expiring wallet with 3 free paused days per paused node and manual snapshots. The Console bills running compute by the second at the all-in rate for the node spec, with a 60-second minimum. The running rate includes the base disk. Destroying a node stops the charge. After the free paused days, warm paused storage costs $0.14 per GB-month. That works out to $2.80 a month for `n2` and $3.50 a month for `n4` to `n64`. Cold R2 storage costs $0.05 per GB-month until you resume or destroy the node. See [Pricing](/pricing) for the low-balance warning and the 24-hour grace window.
 
-| Spec | vCPU | RAM | Included disk | Compute per hour, billed per second | Storage per started hour | Full running hour |
-| --- | --- | --- | --- | --- | --- | --- |
-| `n2` | 1 | 2 GB | 20 GB SSD | $0.0230 | $0.0080 | $0.0310 |
-| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0450 | $0.0090 | $0.0540 |
-| `n8` | 4 | 8 GB | 25 GB SSD | $0.0800 | $0.0090 | $0.0890 |
-| `n16` | 4 | 16 GB | 25 GB SSD | $0.2100 | $0.0090 | $0.2190 |
-| `n32` | 8 | 32 GB | 25 GB SSD | $0.4200 | $0.0090 | $0.4290 |
-| `n64` | 8 | 64 GB | 25 GB SSD | $0.5400 | $0.0090 | $0.5490 |
+| Spec | vCPU | RAM | Included disk | Running rate (USD/hr, billed per second) |
+| --- | --- | --- | --- | --- |
+| `n2` | 1 | 2 GB | 20 GB SSD | $0.0301 |
+| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0482 |
+| `n8` | 4 | 8 GB | 25 GB SSD | $0.0754 |
+| `n16` | 4 | 16 GB | 25 GB SSD | $0.1958 |
+| `n32` | 8 | 32 GB | 25 GB SSD | $0.3776 |
+| `n64` | 8 | 64 GB | 25 GB SSD | $0.4683 |
 
 You can choose a larger disk in steps of 10 GB above the included size, up to 500 GB. Extra disk costs $0.14 per GB-month, billed for each started hour while the node runs. This rule applies to every node with a data volume, free nodes included. On a free node, the included disk stays free, and extra disk bills from prepaid credit.
 
@@ -59,7 +59,7 @@ The node price covers the machine and the workspace. The price does not include 
 
 On the **Nodes** page, select **Create node**. The form has five parts:
 
-- **Billing.** The form selects **Free**. The option shows the free hours left this month, the reset date, and how many of your two free nodes are in use. At two free nodes, the form disables the free option.
+- **Billing.** The form selects **Free**. The option shows the starter hours left and how many of your two free nodes are in use. At two free nodes, the form disables the free option.
 - **Setup.** **Agro** is the default: Ubuntu with `agro` and the web terminal. **Sandbox** is Ubuntu with your SSH keys.
 - **Browser apps.** The web terminal is always available. **Browser editor (code-server)** and **T3 Code** are off by default. Each app uses memory on the node: about 70 MiB for code-server and about 175 MiB for T3 Code.
 - **Tools.** **Docker** is on by default and uses about 40 MiB.

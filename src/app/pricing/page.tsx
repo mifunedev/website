@@ -1,35 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
 import TopNavBar from "@/components/nav/TopNavBar";
 import FleetCalculator from "@/components/pricing/FleetCalculator";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import {
-  countWord,
   DISK_SIZE_STEP_GB,
+  entryPlan,
   EXTRA_DISK_USD_PER_GB_MONTH,
-  formatPausedMonthlyList,
-  formatSpecList,
-  formatTopUpAmounts,
-  FREE_PAUSED_DAYS,
-  FREE_TIER_ENROLLMENT_CAP,
-  FREE_TIER_NODE_COUNT,
-  FREE_TIER_NODE_SPECS,
-  FREE_TIER_PAUSED_NODE_CAP,
-  FREE_TIER_PAUSED_RETENTION_DAYS,
-  FREE_TIER_RUNNING_HOURS_PER_MONTH,
-  GRACE_WINDOW_HOURS,
-  LOW_BALANCE_WARNING_HOURS,
+  formatHourlyUsd,
+  fullHourUsd,
   MAX_DISK_GB,
   MINIMUM_BILLED_SECONDS,
   NODE_LIMIT_SUPPORT_EMAIL,
   PAID_NODE_LIMIT_PER_ORG,
-  PAUSED_DISK_USD_PER_GB_MONTH,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
+import {
+  pauseBillingFact,
+  paygCardCopy,
+  planCards,
+  plansSectionCopy,
+  pricingHeroSummary,
+  pricingPageDescription,
+  walletBillingFact,
+  type PlanCard,
+} from "@/config/pricing-copy";
 import { pricingFaqs } from "@/data/faqs";
 import {
   breadcrumbSchema,
@@ -41,10 +41,15 @@ import CTASection from "@/sections/CTASection";
 import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
 
+const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
+const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
+const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
+
 const title = "Mifune Console pricing";
 
-const description =
-  "Mifune Console nodes bill compute per second they run and storage for each started hour, from prepaid credit, on a dedicated VM. AI usage is not included — you sign in to each agent CLI you use, such as Claude Code, Codex, or Hermes, with your own account. Or self-host the Apache-2.0 licensed project yourself.";
+const monthlyPlans = monthlyPlansEnabled();
+
+const description = pricingPageDescription(monthlyPlans);
 
 export const metadata: Metadata = {
   title,
@@ -65,37 +70,183 @@ export const metadata: Metadata = {
   },
 };
 
-const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
-const freePausedNodeWord = countWord(FREE_TIER_PAUSED_NODE_CAP);
+const plans = planCards(monthlyPlans);
+const plansSection = plansSectionCopy(monthlyPlans);
+const payg = paygCardCopy(monthlyPlans);
 
 const billingFacts = [
   {
     title: "A dedicated VM",
     detail:
-      "One node is a dedicated virtual machine, not shared infrastructure. Its vCPU, memory, and disk are yours for as long as the node exists.",
+      "Each node is its own virtual machine, not shared infrastructure. Its vCPU, memory, and disk are yours while the node exists.",
   },
   {
-    title: "Per-second compute",
-    detail: `Compute meters for each second your node runs, at the compute price for its size. Each run pays for at least ${MINIMUM_BILLED_SECONDS} seconds of compute.`,
+    title: "Per-second running meter",
+    detail: `Nodes bill per second while they run, from ${entryHourlyLabel} with disk included. Each run bills at least ${MINIMUM_BILLED_SECONDS} seconds.`,
   },
   {
-    title: "Storage by the started hour",
-    detail: `Storage for the node volumes meters for each started clock hour while your node runs, at the storage price for its size. A full running hour costs the compute price plus the storage price. Extra disk, in steps of ${DISK_SIZE_STEP_GB} GB up to ${MAX_DISK_GB} GB, costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month on every node with a data volume, free nodes included.`,
+    title: "Included disk, no separate storage line",
+    detail: `The rate includes 20 GB of disk on 2 GB nodes and 25 GB on 4 GB and larger. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB.`,
   },
-  {
-    title: "Prepaid credit",
-    detail: `Paid nodes run from prepaid credit. Add ${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)} at a time, or turn on automatic top-up in the same amounts. When your balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, your org admins get an email. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window. If no top-up arrives in that window, the Console pauses your running paid nodes.`,
-  },
+  walletBillingFact(monthlyPlans),
   {
     title: "Queued and failed time is free",
     detail:
-      "Time spent queued, building, or on a build that failed is not billed. The meter starts when the node is running.",
+      "Queued, building, and failed-build time is not billed. The meter starts when the node runs.",
   },
-  {
-    title: "Pause or destroy to stop the running charge",
-    detail: `Pause a node to stop the running charge and keep /home/sandbox, where your repositories live. Pause does not keep running processes, memory, or Docker volume data. Each paid node gets ${FREE_PAUSED_DAYS} free paused days per UTC calendar month, summed across all its pauses that month. A new pause does not restart the free days. After the free days, a paused paid node pays $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month for its whole disk, billed per second, and each billable paused second bills once. With the included disk, the paused price is ${formatPausedMonthlyList()}. Destroy a node to delete it for good.`,
-  },
+  pauseBillingFact(monthlyPlans),
 ];
+
+const paygLayoutClasses = {
+  banner: {
+    article:
+      "border-oh-accent/40 mt-8 rounded-2xl border bg-card p-6 shadow-lg sm:p-8",
+    grid: "grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center",
+    bullets:
+      "space-y-3 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0",
+  },
+  column: {
+    article:
+      "flex min-w-0 flex-col rounded-2xl border border-green-500/50 bg-green-500/10 p-6 shadow-xl sm:p-8",
+    grid: "grid gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:items-start",
+    bullets:
+      "space-y-3 border-t border-border pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0",
+  },
+} as const;
+
+function PlanCardArticle({ plan }: { plan: PlanCard }) {
+  return (
+    <article
+      className={`flex min-w-0 flex-col justify-between rounded-2xl border p-6 sm:p-7 ${
+        plan.primary
+          ? "border-green-500/50 bg-green-500/10 shadow-xl"
+          : "border-border bg-card"
+      }`}
+    >
+      <div>
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
+          {plan.eyebrow}
+        </p>
+        <h3 className="mt-2 font-montserrat text-2xl font-semibold text-foreground">
+          {plan.name}
+        </h3>
+        <p className="mt-4 flex items-baseline gap-1.5 font-montserrat text-foreground">
+          <span className="text-4xl font-bold tabular-nums">
+            {plan.price}
+          </span>
+          <span className="font-mono text-sm text-muted-foreground">
+            {plan.cadence}
+          </span>
+        </p>
+        <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground">
+          {plan.summary}
+        </p>
+
+        <ul className="mt-6 space-y-3 border-t border-border pt-6">
+          {plan.bullets.map((bullet) => (
+            <li
+              key={bullet}
+              className="flex items-start gap-2.5 font-montserrat text-sm text-muted-foreground"
+            >
+              <Check
+                className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
+                aria-hidden="true"
+              />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a
+        href={OFFERING_URLS.cloud}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-center font-montserrat text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+          plan.primary
+            ? "bg-oh-solid text-black shadow-lg hover:bg-green-400"
+            : "border border-border bg-background text-foreground hover:border-green-500/50 hover:text-oh-accent"
+        }`}
+      >
+        {plan.cta}
+        <ExternalLink
+          className="h-4 w-4 shrink-0"
+          aria-hidden="true"
+        />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </article>
+  );
+}
+
+function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
+  return (
+    <article
+      aria-labelledby="payg-heading"
+      className={paygLayoutClasses[layout].article}
+    >
+      <div className={paygLayoutClasses[layout].grid}>
+        <div className="min-w-0">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-accent">
+            {payg.eyebrow}
+          </p>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <h3
+              id="payg-heading"
+              className="font-montserrat text-2xl font-semibold text-foreground sm:text-3xl"
+            >
+              Pay-As-You-Go
+            </h3>
+            <p className="flex items-baseline gap-1.5 font-montserrat text-foreground">
+              <span className="text-3xl font-bold tabular-nums text-oh-accent">
+                From ${minTopUpUsd}
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">
+                ${minTopUpUsd}–${maxTopUpUsd} packs
+              </span>
+            </p>
+          </div>
+          <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {payg.summary}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <a
+              href={OFFERING_URLS.cloud}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Buy Pay-As-You-Go credit
+              <ExternalLink
+                className="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <span className="font-mono text-xs text-muted-foreground">
+              Up to {PAID_NODE_LIMIT_PER_ORG} paid nodes by default (more on request)
+            </span>
+          </div>
+        </div>
+
+        <ul className={paygLayoutClasses[layout].bullets}>
+          {payg.bullets.map((bullet) => (
+            <li
+              key={bullet}
+              className="flex items-start gap-2.5 font-montserrat text-sm text-muted-foreground"
+            >
+              <Check
+                className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
+                aria-hidden="true"
+              />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
 
 export default function PricingPage() {
   return (
@@ -131,13 +282,10 @@ export default function PricingPage() {
               Pay by the second your node runs.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground">
-              A node is a dedicated cloud VM running your AGRO
-              workspace, and you pay from prepaid credit for each second of
-              compute and each started hour of storage while it runs. AI usage is not
-              included: you sign in to each agent CLI you use, such as Claude
-              Code, Codex, or Hermes, inside the workspace with your own
-              account, and pay that provider directly. Mifune holds no model
-              credential.
+              A node is a dedicated cloud VM running your AGRO workspace,
+              billed per second with disk included. AI usage is separate: sign
+              in to Claude Code, Codex, or Hermes with your own account and pay
+              that provider directly. Mifune holds no model credential.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
@@ -162,43 +310,46 @@ export default function PricingPage() {
               </a>
             </div>
 
-            <p className="mx-auto mt-7 max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
-              {`Free for personal accounts: up to ${freeNodeWord} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${freePausedNodeWord} paused) sharing ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month, no card, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention · Limited to ${FREE_TIER_ENROLLMENT_CAP} free seats · Paid nodes run from prepaid credit`}
+            <p className="mx-auto mt-7 max-w-3xl font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
+              {pricingHeroSummary(monthlyPlans)}
             </p>
           </div>
         </section>
 
-        <section className="px-4 pb-16" aria-labelledby="free-tier-heading">
-          <div className="border-oh-accent/40 mx-auto flex max-w-4xl flex-col gap-6 rounded-2xl border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="min-w-0">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
-                Free tier
+        <section className="px-4 pb-16" aria-labelledby="plans-heading">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-8 max-w-3xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                {plansSection.eyebrow}
               </p>
               <h2
-                id="free-tier-heading"
-                className="mt-2 font-montserrat text-2xl font-semibold text-foreground"
+                id="plans-heading"
+                className="mt-3 text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
               >
-                Start your free workspace
+                {plansSection.heading}
               </h2>
-              <p className="mt-3 max-w-xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-                {`Personal accounts get up to ${freeNodeWord} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${freePausedNodeWord} paused) that share ${FREE_TIER_RUNNING_HOURS_PER_MONTH} running hours each UTC month. No credit card. No SSH key. A paused free node keeps its workspace for ${FREE_TIER_PAUSED_RETENTION_DAYS} days.`}
+              <p className="mt-4 font-montserrat text-base leading-relaxed text-muted-foreground">
+                {plansSection.intro}
               </p>
             </div>
-            <div className="flex shrink-0 flex-col items-start gap-2 sm:items-center">
-              <a
-                href={OFFERING_URLS.cloud}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-base font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Create free node
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-              <p className="font-mono text-xs text-muted-foreground">
-                {`Limited to ${FREE_TIER_ENROLLMENT_CAP} free seats.`}
-              </p>
-            </div>
+
+            {monthlyPlans ? (
+              <>
+                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                  {plans.map((plan) => (
+                    <PlanCardArticle key={plan.id} plan={plan} />
+                  ))}
+                </div>
+                <PaygCard layout="banner" />
+              </>
+            ) : (
+              <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                {plans.map((plan) => (
+                  <PlanCardArticle key={plan.id} plan={plan} />
+                ))}
+                <PaygCard layout="column" />
+              </div>
+            )}
           </div>
         </section>
 
@@ -244,7 +395,7 @@ export default function PricingPage() {
           <div className="mx-auto max-w-6xl">
             <div className="max-w-3xl">
               <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                Hourly rates
+                Hourly rates &amp; estimator
               </p>
               <h2
                 id="node-pricing-heading"
@@ -253,15 +404,15 @@ export default function PricingPage() {
                 What a node costs
               </h2>
               <p className="mt-5 font-montserrat text-lg leading-relaxed text-muted-foreground">
-                Choose a size when you create the node. Run more than one and
-                each node meters on its own.
+                Estimate a Brain + Hands workflow or price a custom fleet.
               </p>
             </div>
 
             <FleetCalculator />
 
             <p className="mt-8 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-              Console customers can add hands-on help with adoption from our team:{" "}
+              Console customers can add hands-on help with adoption from our
+              team:{" "}
               <Link
                 href={OFFERING_URLS.support}
                 className="decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
@@ -298,10 +449,10 @@ export default function PricingPage() {
                   Or run it yourself.
                 </h2>
                 <p className="mt-5 max-w-2xl font-montserrat text-base leading-relaxed text-oh-muted sm:text-lg sm:leading-7">
-                  AGRO is Apache-2.0 licensed and genuinely free. Clone
-                  it, run the workspace on your own laptop or VM, and pay Mifune
-                  nothing. The Console is for teams that would rather not operate the
-                  machine.
+                  AGRO is Apache-2.0 licensed and genuinely free. Clone it, run
+                  the workspace on your own laptop or VM, and pay Mifune
+                  nothing. The Console is for teams that would rather not
+                  operate the machine.
                 </p>
                 <a
                   href={OFFERING_URLS.openSource}

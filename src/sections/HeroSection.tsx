@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, ExternalLink, Headphones } from "lucide-react";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
+import { homeHeroSummary } from "@/config/pricing-copy";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -90,7 +92,7 @@ const HeroSection = () => {
           <p className="mx-auto mb-8 max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0 lg:text-xl lg:leading-7">
             Persistent workspaces for Claude Code, Codex, Pi, or any harness:
             isolated, and still working after you disconnect. Self-host it, or
-            start free in your browser.
+            join the closed beta in your browser.
           </p>
 
           <p className="mb-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
@@ -123,7 +125,7 @@ const HeroSection = () => {
           </div>
 
           <p className="mb-5 font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
-            Free for personal accounts · No card · No SSH key
+            {homeHeroSummary(monthlyPlansEnabled())}
           </p>
 
           <a

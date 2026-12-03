@@ -13,7 +13,7 @@ You can open a node in four ways. Each way starts from the **Connect** control o
 | **SSH** | A shell from the terminal on your computer | Necessary |
 | **Remote desktop (RDP)** | A desktop over Tailscale. This item is experimental. | Not necessary |
 
-The [introduction](/docs) tells you what the Console is.
+The [introduction](/docs) tells you what the Console is. The free tier is a 50-seat closed beta with closed-beta review, and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
 
 ## Open the Connect menu
 
@@ -76,7 +76,7 @@ You need a Tailscale tailnet and an RDP client.
 
 ## SSH
 
-The SSH key is optional. You can always use the browser editor and the browser terminal without a key.
+An SSH key is optional for browser free nodes. You can always use the browser editor and the browser terminal without a key. Direct SSH and the `agro` CLI require an SSH key.
 
 A node with no SSH key accepts no SSH connection. The node does not accept a password for SSH.
 
