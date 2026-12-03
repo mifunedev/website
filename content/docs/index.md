@@ -4,7 +4,7 @@ title: "Introduction"
 
 # Mifune Console
 
-Mifune Console is a web app that gives you managed AGRO nodes. A node is a machine with an AGRO workspace. Your coding agents work in that workspace.
+Mifune Console is a web app that gives you managed AGRO nodes. A [node](/docs/glossary) is a machine where AGRO runs. A Console node has the provider `console`. Your coding agents work on that node.
 
 Mifune operates each node for you. You create, open, and control your nodes in your browser. The Console runs at [console.mifune.dev](https://console.mifune.dev).
 

@@ -33,10 +33,10 @@ If **Connect** is not available, the Console shows the cause below the button.
 
 The browser editor opens code-server in a new browser tab. You do not need an SSH key.
 
-If code-server does not run on the node, the menu item is not available. To turn on code-server, use the runtime settings of the node. You can also install code-server from a shell on the node:
+If code-server does not run on the node, the menu item is not available. To turn on code-server, use the runtime settings of the node. To install code-server, run the command below in a shell on the node:
 
 ```bash
-agro tool install code-server --host
+agro tool install code-server
 ```
 
 ## Browser terminal
@@ -50,10 +50,11 @@ The remote desktop is experimental. It runs over Tailscale. Port 3389 opens only
 You need a Tailscale tailnet and an RDP client.
 
 1. Open a shell on the node. Use the terminal in the browser editor, or use SSH.
-2. Install the desktop and Tailscale on the host:
+2. Install the desktop. The desktop tool also installs Tailscale. Run these commands on the node:
 
    ```bash
-   cd ~/.agro/workspaces/harness && agro tool install desktop --host
+   cd ~/.agro/workspaces/harness
+   agro tool install desktop --yes
    ```
 
 3. Add the node to your tailnet:

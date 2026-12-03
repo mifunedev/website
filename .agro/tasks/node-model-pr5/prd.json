@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "project": "website",
+  "branchName": "docs/1710-node-model",
+  "description": "PR 5 of ADR mifunedev/agro#1710: use the node model in content/docs (glossary, index, console) and add drift rules for the retired usage. No website issue: the operator forbids new issues; the PR references mifunedev/agro#1710.",
+  "review": true,
+  "pr": 121,
+  "reviewed": "a0c5c7467e56a6aad37fd6d956a9f49925595797",
+  "blocked": "",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add drift rules for the retired node-model usage",
+      "description": "As the operator, I want check-docs-drift.mjs to reject the usage that ADR #1710 retires. Then no docs page outside content/docs/agro names a retired verb, flag, name, network, or path again.",
+      "acceptanceCriteria": [
+        "`RETIRED` in `scripts/check-docs-drift.mjs` has one entry for each of these six forms: `agro workspace`; an `agro tool install`, `agro tool uninstall`, `agro harness install`, or `agro harness uninstall` line with `--host`; `sandbox install docker` on a line that does not contain the word `alias`; an `agro-hand-` name; the `agro-hands` network; and `/home/sandbox/harness`.",
+        "Each new entry has `scope: [\"content/docs\", \"src\"]`, so that no file under `posts/` is flagged.",
+        "The `instead` text of each new entry names the replacement from the ADR: `agro shell <name>` and `~/.agro/workspaces/harness`; an install in the node, or a host-only tool (`docker-engine`, `desktop`, `microsandbox`) on the host after a confirmation or `--yes`; `agro sandbox create [name]`; the hand name as container name and hostname; the per-brain network `agro-net-<id>`; and `~/.agro/workspaces/harness`.",
+        "Each existing `instead` text that tells the reader to use `/home/sandbox/harness` or `agro sandbox install docker` names `~/.agro/workspaces/harness` or `agro sandbox create` instead.",
+        "`scripts/check-docs-drift.test.mjs` has, for each new entry, a test that the pattern matches a planted line, a test that it does not match the current form (for example `/home/sandbox/.agro/workspaces/harness`, `agro hands create`, a `sandbox install docker` line that names the alias), and a test that `findDrift` returns no violation for the planted line under a `posts/` path.",
+        "`npm test` exits 0."
+      ],
+      "priority": 1,
+      "passes": true,
+      "rounds": 2,
+      "commit": "407bc80,0ef84e6,97a4f5d",
+      "notes": "Accepted with US-002 on 634f081: an existing test runs the checker on the real repo, so npm test could only pass once the pages were fixed (plan-order gap; see Lessons). C1-C5 executed: advisor read the diff (six entries, scope [content/docs, src], instead texts name the ADR forms, seven old instead texts updated); node --test passes the 26 new tests. Planted-line proof executed: evidence/planted-lines.md, check:docs-drift exit 1 with one hit per rule on content/docs/console/zz-planted.md:4-9, no hit on current-form lines or posts/ copy. C6 executed on 634f081: npm test exit 0, 142 pass. Round 1 (/simplify): 0ef84e6 adds one exported CURRENT scope constant, drops the redundant hit test and the literal scope assertion, and replaces the hardcoded instead test with an all-pairs check (each rule pattern against every other rule's instead). The advisor read the diff. Patterns are unchanged, so the planted-line proof stands (reasoned). npm test exit 0, 136 pass. Round 2 (/code-review nit): 97a4f5d ends the --host pattern with (?![\\w-]), so --host-port and --host-dir no longer match, and adds two miss tests. Advisor re-plant executed: check:docs-drift flagged 'agro tool install herdr --host.' and 'agro tool install desktop --host --yes' and did not flag 'agro tool install foo --host-port 1'. npm test 136/136, check:docs-drift PASS.",
+      "dependsOn": [],
+      "files": ["scripts/check-docs-drift.mjs", "scripts/check-docs-drift.test.mjs"]
+    },
+    {
+      "id": "US-002",
+      "title": "Use the node model in the glossary, index, and console pages",
+      "description": "As the operator, I want content/docs/glossary.md, content/docs/index.md, and content/docs/console/*.md to use the node model so that the console and glossary pages agree with agro.",
+      "acceptanceCriteria": [
+        "`content/docs/glossary.md` defines **node** (`id`, `name`, `provider` `docker`, `console`, or `exedev`, `role` `brain` or `hand`), **brain**, **hand** (profile `sandbox`, the default, or `agro`), **harness folder** (`~/.agro/workspaces/harness`), **`agro shell`** (one shell verb for brains and hands, with `--provider`), and **`agro sandbox create`** (alias `agro sandbox install docker` for one release, `--docker-socket`).",
+        "The glossary entries **home volume** and **orchestrator** name `~/.agro/workspaces/harness`, not `/home/sandbox/harness`.",
+        "`content/docs/index.md` defines a node with the same words as the glossary and states that a Console node has the provider `console`.",
+        "`content/docs/console/connect.md` installs code-server with `agro tool install code-server`, and installs the remote desktop with `agro tool install desktop --yes`, run on the node. That flow has no separate `agro tool install tailscale`, because the desktop tool installs Tailscale (supervisor direction).",
+        "`content/docs/console/getting-started.md` installs an agent with `agro harness install claude` and `agro harness install <id>` on the node, with no `--host`, and gives `git clone https://github.com/mifunedev/agro.git ~/.agro/workspaces/harness` for a node without the harness folder.",
+        "`git grep -nE 'agro workspace|--host|agro-hand-|agro-hands|/home/sandbox/harness' -- content/docs/glossary.md content/docs/index.md content/docs/console` prints nothing.",
+        "No file under `posts/` or `content/docs/agro/` changes.",
+        "`npm run check:docs-drift` and `npm run check:ste` exit 0."
+      ],
+      "priority": 2,
+      "passes": true,
+      "rounds": 3,
+      "commit": "634f081,33d1f48,6b47655,a0c5c74",
+      "notes": "C1-C5 reasoned from the advisor's diff read: the glossary defines node, brain, hand, harness folder, agro shell, and agro sandbox create, and home volume and orchestrator name ~/.agro/workspaces/harness. index.md uses the glossary node words and says 'A Console node has the provider console'. connect.md uses agro tool install code-server, desktop --yes, and tailscale --yes on the node. getting-started.md uses agro harness install claude/<id> with no --host, plus the git clone line. C6 executed: git grep exit 1, no output. C7 executed: git diff --name-only origin/master -- posts content/docs/agro prints 0 lines. C8 executed: check:docs-drift PASS (136 files), check:ste no findings (31 files). Also npm test 142/142 and lint exit 0. Round 1 (CI run 47026386826 check:ste: glossary.md:15 PASSIVE, which the local checker did not reproduce): 33d1f48 rewrites the brain entry in the active voice. The advisor checked '--with-hands destroys the brain and its hands' against agro feat/1710-node-verbs docs/lifecycle-commands.md:1212 ('removes the hands first'). The clone step now comes before the install in getting-started step 4. Rerun on 33d1f48: npm test 142/142, check:docs-drift PASS, check:ste no findings, lint 0, git grep exit 1. Round 2 (/simplify): 6b47655. index.md keeps the glossary's first node sentence verbatim with a link to /docs/glossary, plus the console provider sentence (C3 reasoned: same words, one owner). The glossary harness folder entry drops the agro shell sentence that the agro shell entry repeats. Rerun: npm test 136/136, check:docs-drift PASS, check:ste no findings, lint 0. Round 3 (/code-review on 2a8dcdc; supervisor authorized the round past the cap): a0c5c74. (a) getting-started step 4 runs cd ~/.agro/workspaces/harness before agro harness install. (b) In the glossary agro shell entry, a brain starts in the harness folder and a hand starts in ~. (c) Step 7 says 'harness folder'. (d) Per supervisor direction, connect.md drops agro tool install tailscale --yes, because the desktop tool installs Tailscale. C4 was amended to match. Advisor executed on a0c5c74: npm test 136/136, check:docs-drift PASS, check:ste no findings, lint 0. The C6 git grep plus 'tool install tailscale' exits 1 with no output. posts/ and content/docs/agro diff: 0 files.",
+      "dependsOn": ["US-001"],
+      "files": ["content/docs/glossary.md", "content/docs/index.md", "content/docs/console/"]
+    }
+  ]
+}
