@@ -12,7 +12,7 @@ This page defines the terms that the AGRO pages use. Each entry links to the pag
 
 - **`agro shell`** — The one shell verb for brains and hands. `agro shell [name] [--provider console|exedev|docker]` opens a login shell as `sandbox`. The shell starts in the harness folder. See [Lifecycle commands](/docs/agro/lifecycle-commands).
 
-- **brain** — The node that holds your projects and history and creates hands. Each brain owns its home volume and the network `agro-net-<id>`. While hands are attached, `agro destroy` on a brain refuses without `--with-hands`. See [Lifecycle commands](/docs/agro/lifecycle-commands).
+- **brain** — The node that holds your projects and history and creates hands. Each brain owns its home volume and the network `agro-net-<id>`. When the brain has hands, `agro destroy` refuses. `agro destroy --with-hands` destroys the brain and its hands. See [Lifecycle commands](/docs/agro/lifecycle-commands).
 
 - **coding harness** — The agent interface that runs in the sandbox, for example Claude Code, Codex, or Pi. You choose the coding harness. Run `agro harness install <id>` to install one. See [Harnesses overview](/docs/agro/harnesses/overview).
 

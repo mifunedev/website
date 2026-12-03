@@ -79,19 +79,19 @@ Run each command in a terminal on the node. Use the terminal of the browser edit
    gh auth login && gh auth setup-git
    ```
 
-4. Install an agent on the node. For example, to install Claude Code, run the command below:
+4. Install an agent on the node. If the node has no harness folder, clone the harness folder first:
+
+   ```bash
+   git clone https://github.com/mifunedev/agro.git ~/.agro/workspaces/harness
+   ```
+
+   For example, to install Claude Code, run the command below:
 
    ```bash
    agro harness install claude
    ```
 
    For a different agent, run `agro harness install <id>`. Replace `<id>` with the agent ID, for example `codex`. Docker and `gh` are already on the node.
-
-   If the node has no harness folder, clone the harness folder first:
-
-   ```bash
-   git clone https://github.com/mifunedev/agro.git ~/.agro/workspaces/harness
-   ```
 
 5. Start the agent. For Claude Code, run the command below:
 
