@@ -53,22 +53,22 @@ export const RETIRED = [
   {
     pattern: /\bprojectRoot\b|\bOH_PROJECT_ROOT\b/g,
     name: "projectRoot / OH_PROJECT_ROOT",
-    instead: "the fixed checkout path `/home/sandbox/harness`",
+    instead: "the fixed checkout path `~/.agro/workspaces/harness`",
   },
   {
     pattern: /\boh init\b|\bopenharness init\b/g,
     name: "oh init",
-    instead: "`agro vendor` to equip a checkout with .agro/ + crons/, or `agro sandbox install docker` to create a sandbox",
+    instead: "`agro vendor` to equip a checkout with .agro/ + crons/, or `agro sandbox create [name]` to create a sandbox",
   },
   {
     pattern: /\boh runtime\b/g,
     name: "oh runtime",
-    instead: "`agro sandbox --help` (catalog), `agro sandbox install docker` (provision), `agro tool install microsandbox` (msb)",
+    instead: "`agro sandbox --help` (catalog), `agro sandbox create [name]` (provision), `agro tool install microsandbox` (msb)",
   },
   {
     pattern: /\boh sandbox\b(?!\s+(?:install|list)\b|\s+--help\b|\s+<)/g,
     name: "bare `oh sandbox`",
-    instead: "`agro sandbox install docker [--name <name>] [--repo <dir>]`, or `agro sandbox list`",
+    instead: "`agro sandbox create [name]`, or `agro sandbox list`",
   },
   {
     pattern: /--persist-only\b|--no-persist\b/g,
@@ -110,7 +110,7 @@ export const RETIRED = [
   {
     pattern: /\bFlavor [AB]\b/g,
     name: "Flavor A/B",
-    instead: "`agro sandbox install docker` (published image) versus `--repo <dir>` (bind-mounted checkout)",
+    instead: "`agro sandbox create [name]` (published image) versus `--repo <dir>` (bind-mounted checkout)",
   },
   {
     pattern: /\bpre-?installed\b|\binstalled by default\b/gi,
@@ -136,7 +136,7 @@ export const RETIRED = [
   {
     pattern: /\/home\/sandbox\/project\b/g,
     name: "/home/sandbox/project",
-    instead: "the fixed checkout path `/home/sandbox/harness`",
+    instead: "the fixed checkout path `~/.agro/workspaces/harness`",
   },
   {
     pattern: /\bOH_JS_URL\b/g,
@@ -156,7 +156,7 @@ export const RETIRED = [
   {
     pattern: /\bagro start\b/g,
     name: "agro start",
-    instead: "`agro sandbox install docker` to create a sandbox, or `agro restart [name]`",
+    instead: "`agro sandbox create [name]` to create a sandbox, or `agro restart [name]`",
   },
   {
     pattern: /\boh-sbx\b/g,
@@ -168,6 +168,43 @@ export const RETIRED = [
     name: "oh <verb>",
     instead: "the same verb on `agro`; the `oh` alias is retired",
     scope: ["content/docs", "posts", "src"],
+  },
+  {
+    pattern: /\bagro\s+workspace\b/g,
+    name: "agro workspace",
+    instead: "`agro shell <name>`; the workspace is `~/.agro/workspaces/harness`",
+    scope: ["content/docs", "src"],
+  },
+  {
+    pattern: /\bagro\s+(?:tool|harness)\s+(?:un)?install\b.*?\s--host\b/g,
+    name: "a --host install",
+    instead:
+      "an install in the node (`agro tool install <id>` / `agro harness install <id>`); a host-only tool (`docker-engine`, `desktop`, `microsandbox`) installs on the host after a confirmation or `--yes`",
+    scope: ["content/docs", "src"],
+  },
+  {
+    pattern: /(?<!\balias\b.*)\bsandbox install docker\b(?!.*\balias\b)/gi,
+    name: "sandbox install docker",
+    instead: "`agro sandbox create [name]`; name `sandbox install docker` only as its alias on the same line",
+    scope: ["content/docs", "src"],
+  },
+  {
+    pattern: /\bagro-hand-[\w-]*/g,
+    name: "an agro-hand- name",
+    instead: "the hand name, which is also its container name and hostname",
+    scope: ["content/docs", "src"],
+  },
+  {
+    pattern: /\bagro-hands\b/g,
+    name: "the agro-hands network",
+    instead: "the per-brain network `agro-net-<id>`",
+    scope: ["content/docs", "src"],
+  },
+  {
+    pattern: /\/home\/sandbox\/harness\b/g,
+    name: "/home/sandbox/harness",
+    instead: "`~/.agro/workspaces/harness`",
+    scope: ["content/docs", "src"],
   },
 ];
 

@@ -152,6 +152,91 @@ for (const { name, hit, miss } of [
   });
 }
 
+const NODE_MODEL = [
+  {
+    name: "agro workspace",
+    instead: /`agro shell <name>`.*`~\/\.agro\/workspaces\/harness`/,
+    hits: ["Run `agro workspace` to open the harness folder.", "agro  workspace ls"],
+    misses: ["Run `agro shell my-box`.", "cd ~/.agro/workspaces/harness", "cd /home/sandbox/.agro/workspaces/harness"],
+  },
+  {
+    name: "a --host install",
+    instead: /in the node.*`docker-engine`, `desktop`, `microsandbox`.*confirmation or `--yes`/,
+    hits: [
+      "agro tool install code-server --host",
+      "run `agro harness install <id> --host`",
+      "agro tool uninstall --host desktop",
+      "agro harness uninstall claude --host",
+    ],
+    misses: [
+      "agro tool install code-server",
+      "agro tool install desktop --yes",
+      "agro harness install claude",
+      "agro hands create --host-port 8080",
+    ],
+  },
+  {
+    name: "sandbox install docker",
+    instead: /`agro sandbox create \[name\]`/,
+    hits: ["Run `agro sandbox install docker` on the host.", "agro sandbox install docker --name my-box"],
+    misses: [
+      "Run `agro sandbox create my-box`.",
+      "`agro sandbox install docker` is an alias for `agro sandbox create` for one release.",
+      "The alias `agro sandbox install docker` still works.",
+    ],
+  },
+  {
+    name: "an agro-hand- name",
+    instead: /hand name.*container name and hostname/,
+    hits: ["The container is `agro-hand-3f2a`.", "docker logs agro-hand-worker-1"],
+    misses: ["Run `agro hands create worker-1`.", "the `agro-hands` network", "the hand `worker-1`"],
+  },
+  {
+    name: "the agro-hands network",
+    instead: /`agro-net-<id>`/,
+    hits: ["Hands join the `agro-hands` network.", "docker network inspect agro-hands"],
+    misses: ["Hands join the per-brain network `agro-net-<id>`.", "Run `agro hands list`.", "agro-hand-3f2a"],
+  },
+  {
+    name: "/home/sandbox/harness",
+    instead: /`~\/\.agro\/workspaces\/harness`/,
+    hits: ["The orchestrator runs at `/home/sandbox/harness`.", "cd /home/sandbox/harness/projects"],
+    misses: ["cd /home/sandbox/.agro/workspaces/harness", "cd ~/.agro/workspaces/harness", "the `/home/sandbox` mount"],
+  },
+];
+
+for (const { name, instead, hits, misses } of NODE_MODEL) {
+  test(`the ${name} rule names its replacement and skips posts/`, () => {
+    const rule = entry(name);
+    assert.match(rule.instead, instead);
+    assert.deepEqual(rule.scope, ["content/docs", "src"]);
+  });
+  test(`the ${name} pattern matches the planted lines`, () => {
+    for (const line of hits) assert.ok(matches(entry(name).pattern, line), `expected a match in: ${line}`);
+  });
+  test(`the ${name} pattern does not match the current form`, () => {
+    for (const line of misses) assert.ok(!matches(entry(name).pattern, line), `expected no match in: ${line}`);
+  });
+  test(`findDrift flags the ${name} lines in content/docs and src but not in posts/`, () => {
+    for (const line of hits) {
+      assert.ok(names("content/docs/glossary.md", line).includes(name), line);
+      assert.ok(names("src/sections/HeroSection.tsx", line).includes(name), line);
+      assert.deepEqual(findDrift("posts/2026-10-01-node-model.md", line), [], line);
+    }
+  });
+}
+
+test("the sandbox install docker rule reports the command, not the whole line", () => {
+  const [violation] = findDrift("content/docs/glossary.md", "First run `agro sandbox install docker` on the host.");
+  assert.equal(violation.match, "sandbox install docker");
+});
+
+test("no existing instead text points to a retired replacement", () => {
+  for (const { name, instead } of RETIRED.filter((r) => !NODE_MODEL.some((n) => n.name === r.name))) {
+    assert.doesNotMatch(instead, /\/home\/sandbox\/harness|agro sandbox install docker/, name);
+  }
+});
+
 test("the oh <verb> rule applies to src and posts but not public", () => {
   const line = 'text: "oh sandbox install docker && oh shell"';
   assert.ok(names("src/sections/HeroSection.tsx", line).includes("oh <verb>"));
