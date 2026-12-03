@@ -22,13 +22,13 @@ Open [https://console.mifune.dev](https://console.mifune.dev) and select **Conti
 
 <img src="/blog/run-agro-on-mifune-console/console-sign-in.png" alt="The Mifune Console sign-in card with the Continue with GitHub button" width="560" height="330" />
 
-Mifune Console is in a 50-seat closed beta with operator review. Expect rough edges and frequent changes.
+Mifune Console is in a closed beta with operator review. Expect rough edges and frequent changes.
 
 The free tier belongs to your personal context. If you also belong to an organization, use the context switcher in the sidebar to select your personal context before you create a free node. In an organization context, the create form shows "The free tier is not available for this account."
 
 ## 2. Know the free-tier terms
 
-The free tier lets you try a node without a card during the 50-seat closed beta. The terms are:
+The free tier lets you try a node without a card during the closed beta. The terms are:
 
 - You can hold **two free nodes** at the same time. Each free node uses the `n2` spec or the `n4` spec. Both specs have the same free limits.
 - A free node needs no card. An SSH key is optional for browser free nodes, and required for direct SSH or the `agro` CLI.

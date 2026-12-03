@@ -47,11 +47,11 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   }
   assert.equal(
     pricingHeroSummary(false),
-    "Free Beta (50 seats · 12 one-time hrs) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
+    "Free Beta (reviewed access · 12 one-time hrs) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
   );
   assert.equal(
     homeHeroSummary(false),
-    "Free Beta (50 reviewed seats) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
+    "Free Beta (reviewed access) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
@@ -65,19 +65,19 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
   assert.equal(
     pricingHeroSummary(true),
-    "Free Beta (50 seats · 12 one-time hrs) · Solo plans: Plus $20/mo · Pro $50/mo · Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
+    "Free Beta (reviewed access · 12 one-time hrs) · Solo plans: Plus $20/mo · Pro $50/mo · Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
   );
   assert.equal(
     homeHeroSummary(true),
-    "Free Beta (50 reviewed seats) · Solo plans: Plus $20/mo, Pro $50/mo, Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
+    "Free Beta (reviewed access) · Solo plans: Plus $20/mo, Pro $50/mo, Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
   );
   assert.equal(
     homePricingSummary(true),
-    "Free Beta (50 reviewed seats), solo monthly plans (Plus $20/mo, Pro $50/mo, Max $100/mo), or Pay-As-You-Go from $10 for small teams, agencies, and orgs — paid nodes from $0.0301/hr.",
+    "Free Beta (reviewed access), solo monthly plans (Plus $20/mo, Pro $50/mo, Max $100/mo), or Pay-As-You-Go from $10 for small teams, agencies, and orgs — paid nodes from $0.0301/hr.",
   );
   assert.equal(
     pricingPageDescription(true),
-    "Mifune Console nodes bill per second they run on a dedicated VM, starting at $0.0301/hr with included disk. Start on Free Beta (50 reviewed seats, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes bill per second they run on a dedicated VM, starting at $0.0301/hr with included disk. Start on Free Beta (reviewed access, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
   assert.equal(
     paygCardCopy(true).bullets.at(-1),

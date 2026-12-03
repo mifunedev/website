@@ -14,7 +14,6 @@ import {
   formatTopUpAmounts,
   formatUsdTotal,
   FREE_PAUSED_DAYS,
-  FREE_TIER_ENROLLMENT_CAP,
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
@@ -76,7 +75,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev to request Free Beta access (${FREE_TIER_ENROLLMENT_CAP} reviewed closed-beta seats, no card): ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
+      answer: `Open console.mifune.dev to request Free Beta access (reviewed closed beta, no card): ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
     },
   ];
 }
@@ -116,7 +115,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "Do I need a card to start?",
-      answer: `Not for Free Beta. Free Beta is reviewed closed-beta access with ${FREE_TIER_ENROLLMENT_CAP} seats. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+      answer: `Not for Free Beta. Free Beta is reviewed closed-beta access. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
     },
     {
       question: "Are manual snapshots included?",
