@@ -69,7 +69,7 @@ When the 12-hour starter allowance runs out, cutoff pause pauses each running fr
 
 Do these steps one time, on each new node. The node page also shows these steps. To open the walkthrough, select **Access options** next to **Connect**. Then select **SSH**. The **SSH** dialog shows the **After you connect** walkthrough.
 
-Run each command in a terminal on the node host. Use the terminal of the browser editor or an SSH session.
+Run each command in a terminal on the node. Use the terminal of the browser editor or an SSH session.
 
 1. On the node page, select **Connect**. The browser editor opens.
 2. Open a terminal in the browser editor.
@@ -79,13 +79,19 @@ Run each command in a terminal on the node host. Use the terminal of the browser
    gh auth login && gh auth setup-git
    ```
 
-4. Install an agent on the host. For example, to install Claude Code, run the command below:
+4. Install an agent on the node. For example, to install Claude Code, run the command below:
 
    ```bash
-   agro harness install claude --host
+   agro harness install claude
    ```
 
-   For a different agent, run `agro harness install <id> --host`. Replace `<id>` with the agent ID, for example `codex`. Docker and `gh` are already on the host.
+   For a different agent, run `agro harness install <id>`. Replace `<id>` with the agent ID, for example `codex`. Docker and `gh` are already on the node.
+
+   If the node has no harness folder, clone the harness folder first:
+
+   ```bash
+   git clone https://github.com/mifunedev/agro.git ~/.agro/workspaces/harness
+   ```
 
 5. Start the agent. For Claude Code, run the command below:
 
