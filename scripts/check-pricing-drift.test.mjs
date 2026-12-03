@@ -1,0 +1,76 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  CAP_PUBLISHED,
+  checkFixture,
+  checkRepo,
+  checkText,
+  FIXTURE,
+  knownFigures,
+  loadFixture,
+  scannedFiles,
+} from "./check-pricing-drift.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const fixture = loadFixture();
+const uncapped = knownFigures({ fixture, capPublished: false });
+const capped = knownFigures({ fixture, capPublished: true });
+
+test("the repository passes the pricing drift check", () => {
+  assert.equal(CAP_PUBLISHED, false);
+  assert.deepEqual(checkRepo(), []);
+  assert.ok(scannedFiles().includes("public/llm.txt"));
+  assert.ok(scannedFiles().includes("content/docs/console/billing.md"));
+});
+
+test("a seeded wrong rate in a spec row fails with file and line", () => {
+  const text = "intro\n| `n8` | 8 GB | 4 | 8 GB | 25 GB | $0.0684 | $0.0070 | $0.0755 |";
+  assert.deepEqual(checkText("nodes.md", text, uncapped), [
+    {
+      file: "nodes.md",
+      line: 2,
+      figure: "$0.0755",
+      reason: `does not match n8 in cloud-pricing.ts or ${FIXTURE}`,
+    },
+  ]);
+});
+
+test("a correct rate on the wrong spec row fails", () => {
+  const findings = checkText("nodes.md", "| `n8` | $0.0482 |", uncapped);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].figure, "$0.0482");
+});
+
+test("a seeded wrong monthly figure without a spec fails", () => {
+  const findings = checkText("llm.txt", "- 8 GB: about $55.05 for 730 hours", uncapped);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].line, 1);
+  assert.equal(findings[0].figure, "$55.05");
+});
+
+test("the 744 h figure for n8 is $56.10 until the cap ships, then $56.00", () => {
+  const uncappedLine = "An `n8` node costs about $55.04 for 730 hours, or $56.10 for a 31-day month.";
+  const cappedLine = "An `n8` node costs about $55.04 for 730 hours, or $56.00 for a 31-day month.";
+  assert.deepEqual(checkText("x.md", uncappedLine, uncapped), []);
+  assert.equal(checkText("x.md", cappedLine, uncapped)[0].figure, "$56.00");
+  assert.deepEqual(checkText("x.md", cappedLine, capped), []);
+  assert.equal(checkText("x.md", uncappedLine, capped)[0].figure, "$56.10");
+});
+
+test("a fixture total that disagrees with the config fails with its line", () => {
+  const text = readFileSync(join(ROOT, FIXTURE), "utf8");
+  const seeded = structuredClone(fixture);
+  seeded.scenarios.find((s) => s.id === "brain-4gb-730h").expectedUsd = 35.2;
+  const findings = checkFixture(seeded, text);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].file, FIXTURE);
+  assert.equal(
+    text.split("\n")[findings[0].line - 1].includes('"brain-4gb-730h"'),
+    true,
+  );
+  assert.deepEqual(checkFixture(fixture, text), []);
+});
