@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ExternalLink } from "lucide-react";
+import { OFFERING_URLS } from "@/config/offerings";
 import {
   formatCents,
   type ComparisonRow,
   type ComparisonScenario,
 } from "@/data/competitors";
+import { checkoutUrl, trackEvent } from "@/lib/analytics-events";
 
 const DEFAULT_SCENARIO_ID = "brain-4gb-730h";
 
@@ -76,6 +78,19 @@ export default function CompareTable({
   const selected =
     scenarios.find((scenario) => scenario.id === scenarioId) ?? scenarios[0];
   const estimates = selected.rows.filter((row) => row.cost.estimate !== null);
+  const startUrl = checkoutUrl(OFFERING_URLS.cloud, selected.id);
+  const viewTracked = useRef(false);
+
+  useEffect(() => {
+    if (viewTracked.current) return;
+    viewTracked.current = true;
+    trackEvent("comparison_view", { scenario_id: scenarioId });
+  }, [scenarioId]);
+
+  const selectScenario = (id: string) => {
+    setScenarioId(id);
+    trackEvent("scenario_select", { scenario_id: id });
+  };
 
   return (
     <div className="mt-10 space-y-12">
@@ -92,7 +107,7 @@ export default function CompareTable({
                   key={scenario.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setScenarioId(scenario.id)}
+                  onClick={() => selectScenario(scenario.id)}
                   className={`flex min-h-11 items-start rounded-xl border p-4 text-left font-montserrat text-sm font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                     active
                       ? "border-oh-accent/60 bg-oh-accent/10 text-foreground"
@@ -150,6 +165,25 @@ export default function CompareTable({
               ))}
             </tbody>
           </table>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center gap-4">
+          <a
+            href={startUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("checkout_start", {
+                scenario_id: selected.id,
+                link_url: startUrl,
+              })
+            }
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            Start on Mifune
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
 
         {estimates.length > 0 ? (
