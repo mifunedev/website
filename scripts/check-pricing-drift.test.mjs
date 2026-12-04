@@ -23,7 +23,7 @@ const uncapped = knownFigures({ fixture, capPublished: false });
 const capped = knownFigures({ fixture, capPublished: true });
 
 test("the repository passes the pricing drift check", () => {
-  assert.equal(CAP_PUBLISHED, false);
+  assert.equal(CAP_PUBLISHED, true);
   assert.deepEqual(checkRepo(), []);
   assert.ok(scannedFiles().includes("public/llm.txt"));
   assert.ok(scannedFiles().includes("content/docs/console/billing.md"));
@@ -61,6 +61,15 @@ test("the 744 h figure for n8 is $56.10 until the cap ships, then $56.00", () =>
   assert.equal(checkText("x.md", cappedLine, uncapped)[0].figure, "$56.00");
   assert.deepEqual(checkText("x.md", cappedLine, capped), []);
   assert.equal(checkText("x.md", uncappedLine, capped)[0].figure, "$56.10");
+});
+
+test("with the cap published, the n8 ceiling comes from the config and any $56.10 fails", () => {
+  assert.ok(capped.bySpec.get("n8").has(56_000_000));
+  assert.ok(!capped.all.has(56_100_000));
+  assert.ok(uncapped.bySpec.get("n8").has(56_100_000));
+  const llmLine = "- 8 GB: about $55.04 for 730 hours, or about $56.10 for a 31-day month (744 hours)";
+  assert.equal(checkText("llm.txt", llmLine, capped)[0].figure, "$56.10");
+  assert.deepEqual(checkText("x.md", "Running charges for an `n8` node stop at $56 per UTC month.", capped), []);
 });
 
 test("a fixture total that disagrees with the config fails with its line", () => {

@@ -13,16 +13,19 @@ import {
   fleetHourlyUsd,
   fleetNodeCount,
   fleetTotalUsd,
+  formatCapUsd,
   formatHourlyUsd,
   formatUsdTotal,
   fullHourUsd,
   HAND_PRESET_SPEC,
   HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
+  isCappedMonth,
   isDefault,
   isFreeTierEligible,
   MINIMUM_BILLED_SECONDS,
   monthlyHourPresets,
+  monthlyRunningCapUsd,
   planBySpec,
   type BrainPlusHandsPreset,
   type FleetQuantities,
@@ -398,6 +401,7 @@ export default function FleetCalculator() {
             const singleNode = { ...emptyFleet(), [plan.spec]: 1 };
             const atMin = quantity <= 0;
             const atMax = quantity >= MAX_NODES_PER_SPEC;
+            const capUsd = monthlyRunningCapUsd(plan);
 
             return (
               <li key={plan.spec} className="py-6">
@@ -448,7 +452,16 @@ export default function FleetCalculator() {
                           fleetTotalUsd(singleNode, HOURS_PER_31_DAY_MONTH),
                         )}{" "}
                         for a 31-day month ({HOURS_PER_31_DAY_MONTH} h)
+                        {isCappedMonth(plan, HOURS_PER_31_DAY_MONTH)
+                          ? ", capped"
+                          : ""}
                       </p>
+                      {capUsd !== null ? (
+                        <p className="mt-1 font-mono text-xs font-semibold leading-relaxed text-foreground">
+                          Running charges stop at {formatCapUsd(capUsd)} per
+                          UTC month · the node keeps running
+                        </p>
+                      ) : null}
                     </div>
 
                     <div className="flex items-center gap-1">

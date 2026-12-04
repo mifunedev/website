@@ -69,7 +69,7 @@ const EXPECTED: Record<string, Record<string, Cell>> = {
   },
   "node-8gb-744h": {
     agent37: ["$9.34", "$9.34", "$0.00", true],
-    mifune: ["$56.10", "$56.10", "$0.00", true],
+    mifune: ["$56.00", "$56.00", "$0.00", false],
     "exe-dev": [null, "$35.00", "$35.00", false],
     boat: ["$26.78", "$26.80", "$20.00", true],
     digitalocean: ["$48.00", "$48.00", "$0.00", false],
@@ -128,8 +128,8 @@ test("each workload matches the shared scenario's size and total hours", () => {
 });
 
 test("every cell recomputes from the recorded unit terms", () => {
-  assert.equal(CAP_PUBLISHED, false);
-  assert.deepEqual(cellsOf(buildComparison(data, examples, false)), EXPECTED);
+  assert.equal(CAP_PUBLISHED, true);
+  assert.deepEqual(cellsOf(buildComparison(data, examples)), EXPECTED);
 });
 
 test("the 730 h 4 GB column reproduces the #926 starting comparison", () => {
@@ -170,7 +170,7 @@ test("the Mifune cells equal the published billing examples", () => {
   }
 });
 
-test("the 744 h Mifune cell shows $56.10 est. now and $56.00 once the cap ships", () => {
+test("the 744 h Mifune cell shows $56.10 est. with the cap unpublished and $56.00 with it published", () => {
   const pick = (capPublished: boolean) =>
     buildComparison(data, examples, capPublished)
       .find((scenario) => scenario.id === "node-8gb-744h")!

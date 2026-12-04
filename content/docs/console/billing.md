@@ -31,7 +31,11 @@ The all-in hourly rate of a spec is compute plus running storage. The all-in rat
 
 For example, a 10-minute `n8` run inside one clock hour bills 600 s ÷ 3,600 s × $0.0684/hr = $0.0114 compute. Storage for the started hour adds $0.0070. The run costs $0.0184 in total.
 
-An `n8` node that runs without a stop costs about $55.04 for 730 hours. A 31-day month has 744 hours, and the estimate for a 31-day month is $56.10.
+An `n8` node that runs without a stop costs $55.04 for 730 hours. A 31-day month has 744 hours. For a 31-day month, the `n8` node costs $56.00 because of the monthly ceiling.
+
+### Monthly ceiling
+
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. The node keeps running after it reaches $56. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling.
 
 ### Paused storage
 

@@ -1,4 +1,4 @@
-export const CAP_PUBLISHED = false;
+export const CAP_PUBLISHED = true;
 export const CAPPED_SCENARIO_ID = "node-8gb-744h";
 
 export type PublishedScenario = {

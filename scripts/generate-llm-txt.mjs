@@ -33,6 +33,7 @@ import { monthlyPlansEnabled } from "../src/config/features.ts";
 import {
   llmTxtBillingCopy,
   meteringExplanation,
+  monthlyCapTerms,
 } from "../src/config/pricing-copy.ts";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -59,6 +60,9 @@ const MONTHLY_ESTIMATES = cloudNodePlans
       )} for a 31-day month (${HOURS_PER_31_DAY_MONTH} hours)`,
   )
   .join("\n");
+
+const capTerms = monthlyCapTerms();
+const MONTHLY_CAP_PARAGRAPH = capTerms ? `\n\n${capTerms}` : "";
 
 const { funding, lowBalance, freePausedWindow, nodeCapNote, drainNote } =
   llmTxtBillingCopy(monthlyPlansEnabled());
@@ -105,7 +109,7 @@ Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default${nodeCapNote}.
 
 Estimated for continuous use at the all-in hourly rates above, a node that runs for a whole month works out to:
 
-${MONTHLY_ESTIMATES}
+${MONTHLY_ESTIMATES}${MONTHLY_CAP_PARAGRAPH}
 
 Those figures are arithmetic on the hourly rate for a node that never stops; a node that runs only on weekdays costs proportionally less${drainNote}
 

@@ -39,6 +39,7 @@ import {
   ALL_IN_RATE_ESTIMATE_SENTENCE,
   eightGbMonthEstimate,
   METERING_SENTENCE,
+  monthlyCapTerms,
   shortSessionExample,
 } from "../config/pricing-copy.ts";
 
@@ -104,6 +105,13 @@ const monthlyEstimateList = cloudNodePlans
   )
   .join(", ");
 
+function monthlyCapFaqs(): Faq[] {
+  const terms = monthlyCapTerms();
+  return terms
+    ? [{ question: "Is there a monthly ceiling?", answer: `Yes. ${terms}` }]
+    : [];
+}
+
 export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
   return [
     {
@@ -114,6 +122,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
       question: "What does a node cost?",
       answer: `Each size has one all-in hourly rate with the included disk: ${hourlyRateSentence}. Compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum per run, and running storage bills for each started clock hour. Each node is a dedicated VM and meters on its own. Estimated for continuous use, a ${HOURS_PER_MONTH}-hour month costs about ${monthlyEstimateList}. ${eightGbMonthEstimate()} Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, billed with running storage for each started hour, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB. A disposable hand has no data volume and adds about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} boot storage per started hour. It cannot pause or fork, and it deletes at the end of the grace window or when starter hours run out.`,
     },
+    ...monthlyCapFaqs(),
     {
       question: "Is AI usage included?",
       answer:

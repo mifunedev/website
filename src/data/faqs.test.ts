@@ -42,3 +42,13 @@ test("with monthly plans on, FAQs describe Plus, Pro, and Max", () => {
   );
   assert.equal(buildPricingFaqs(true).length, buildPricingFaqs(false).length);
 });
+
+test("the pricing FAQ states the n8 monthly ceiling terms", () => {
+  const ceiling = buildPricingFaqs(false).find(
+    (faq) => faq.question === "Is there a monthly ceiling?",
+  );
+  assert.ok(ceiling);
+  for (const term of ["8 GB", "$0.0754/hr", "$56 per UTC month", "keeps running", "$0.14/GB-month", "$0.05 cold", "Disposable nodes and other sizes have no ceiling"]) {
+    assert.ok(ceiling.answer.includes(term), term);
+  }
+});

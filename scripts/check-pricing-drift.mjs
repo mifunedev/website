@@ -9,12 +9,12 @@ import {
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   DISPOSABLE_BOOT_STORAGE_HOURLY_USD,
-  emptyFleet,
   EXTRA_DISK_USD_PER_GB_MONTH,
-  fleetTotalUsd,
   HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
   MAX_PLAN_MONTHLY_USD,
+  monthlyRunningCapUsd,
+  nodeMonthUsd,
   PAUSED_DISK_USD_PER_GB_MONTH,
   pausedMonthlyUsd,
   planBySpec,
@@ -25,7 +25,6 @@ import {
 import { shortSessionCharge } from "../src/config/pricing-copy.ts";
 import {
   CAP_PUBLISHED,
-  CAPPED_SCENARIO_ID,
   publishedScenarioUsd,
 } from "../src/config/billing-cap.ts";
 import {
@@ -35,7 +34,7 @@ import {
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-export { CAP_PUBLISHED, CAPPED_SCENARIO_ID, publishedScenarioUsd };
+export { CAP_PUBLISHED, publishedScenarioUsd };
 export const FIXTURE = "src/config/billing-examples.v1.json";
 export const COMPARISON = "src/data/competitors.v1.json";
 export const SCANNED_FILES = [
@@ -54,31 +53,23 @@ const SPEC_TOKEN = /\bn(2|4|8|16|32|64)\b/g;
 const toMicros = (usd) => Math.round(usd * 1_000_000);
 const centsMicros = (usd) => Math.round(usd * 100) * 10_000;
 
-function hoursUsd(spec, hours) {
-  return fleetTotalUsd({ ...emptyFleet(), [spec]: 1 }, hours);
-}
-
 export function loadFixture(root = ROOT) {
   return JSON.parse(readFileSync(join(root, FIXTURE), "utf8"));
 }
 
 export function knownFigures({ fixture, capPublished = CAP_PUBLISHED }) {
-  const capped = fixture.scenarios.find((s) => s.id === CAPPED_SCENARIO_ID);
   const bySpec = new Map();
   for (const plan of cloudNodePlans) {
+    const cap = monthlyRunningCapUsd(plan, capPublished);
     const figures = new Set([
       toMicros(plan.computeHourlyUsd),
       toMicros(plan.storageHourlyUsd),
       toMicros(plan.hourlyUsd),
-      centsMicros(hoursUsd(plan.spec, HOURS_PER_MONTH)),
+      centsMicros(nodeMonthUsd(plan, HOURS_PER_MONTH, capPublished)),
+      centsMicros(nodeMonthUsd(plan, HOURS_PER_31_DAY_MONTH, capPublished)),
       centsMicros(pausedMonthlyUsd(plan)),
+      ...(cap === null ? [] : [toMicros(cap)]),
     ]);
-    const longMonth = centsMicros(hoursUsd(plan.spec, HOURS_PER_31_DAY_MONTH));
-    if (capped && capPublished && plan.spec === capped.spec) {
-      figures.add(centsMicros(capped.expectedUsd));
-    } else {
-      figures.add(longMonth);
-    }
     bySpec.set(plan.spec, figures);
   }
 
@@ -152,17 +143,22 @@ export function checkFixture(fixture, fixtureText) {
   const findings = [];
   for (const scenario of fixture.scenarios) {
     const plan = planBySpec(scenario.spec);
-    const computed = centsMicros(
-      (Math.round(plan.hourlyUsd * 10000) * scenario.hours) / 10000,
-    );
-    const published = centsMicros(scenario.uncappedUsd ?? scenario.expectedUsd);
-    if (computed !== published) {
+    const expectations = [
+      [scenario.expectedUsd, nodeMonthUsd(plan, scenario.hours, true), "capped"],
+      ...(scenario.uncappedUsd === undefined
+        ? []
+        : [[scenario.uncappedUsd, nodeMonthUsd(plan, scenario.hours, false), "uncapped"]]),
+    ];
+    for (const [publishedUsd, computedUsd, kind] of expectations) {
+      const published = centsMicros(publishedUsd);
+      const computed = centsMicros(computedUsd);
+      if (computed === published) continue;
       const line = lines.findIndex((text) => text.includes(`"${scenario.id}"`));
       findings.push({
         file: FIXTURE,
         line: line + 1,
         figure: `$${(published / 1_000_000).toFixed(2)}`,
-        reason: `${scenario.id} recomputes to $${(computed / 1_000_000).toFixed(2)} from cloud-pricing.ts`,
+        reason: `${scenario.id} recomputes to $${(computed / 1_000_000).toFixed(2)} ${kind} from cloud-pricing.ts`,
       });
     }
   }
