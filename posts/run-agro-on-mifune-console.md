@@ -10,7 +10,7 @@ author:
   linkedin: https://www.linkedin.com/in/ryan-eggleston
 ---
 
-> **As of Mifune Console v1.17.0 and AGRO v0.24.0.** Both products release often. Check the linked docs when a step does not match what you see.
+> **As of Mifune Console v1.26.0 and AGRO v0.24.0.** Both products release often. Check the linked docs when a step does not match what you see.
 
 Mifune Console is the control plane for dedicated AGRO nodes. You pick a node spec, and the Console creates a dedicated cloud VM for you. The node then builds its own workspace: it installs the `agro` CLI, creates an AGRO workspace, and adds the browser apps and tools that you select.
 
@@ -40,16 +40,22 @@ The free tier lets you try a node without a card during the closed beta. The ter
 - A paused free node keeps its workspace for **7 days** at $0 paused storage. After 7 days without a resume, the Console deletes the files.
 - A paused free node still counts toward the limit of two. Destroy a free node to free its place. Manual snapshots are paid-only.
 
-Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet. **Pay-As-You-Go** packs (**$10, $25, $50, $75, $100, $250, or $500**) serve solo developers, small teams, agencies, and orgs, with no monthly commitment. An org scales across multiple brains and invited members with one shared wallet. PAYG uses a non-expiring wallet with 3 free paused days per paused node and manual snapshots. The Console bills running compute by the second at the all-in rate for the node spec, with a 60-second minimum. The running rate includes the base disk. Destroying a node stops the charge. After the free paused days, warm paused storage costs $0.14 per GB-month. That works out to $2.80 a month for `n2` and $3.50 a month for `n4` to `n64`. Cold R2 storage costs $0.05 per GB-month until you resume or destroy the node. See [Pricing](/pricing) for the low-balance warning and the 24-hour grace window.
+Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet. **Pay-As-You-Go** packs (**$10, $25, $50, $75, $100, $250, or $500**) serve solo developers, small teams, agencies, and orgs, with no monthly commitment. An org scales across multiple brains and invited members with one shared wallet. PAYG uses a non-expiring wallet with manual snapshots. Each paid node gets 3 free paused days each UTC calendar month.
 
-| Spec | vCPU | RAM | Included disk | Running rate (USD/hr, billed per second) |
-| --- | --- | --- | --- | --- |
-| `n2` | 1 | 2 GB | 20 GB SSD | $0.0301 |
-| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0482 |
-| `n8` | 4 | 8 GB | 25 GB SSD | $0.0754 |
-| `n16` | 4 | 16 GB | 25 GB SSD | $0.1958 |
-| `n32` | 8 | 32 GB | 25 GB SSD | $0.3776 |
-| `n64` | 8 | 64 GB | 25 GB SSD | $0.4683 |
+While a paid node runs, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. The all-in rate in the table is compute plus running storage, an estimate for continuous use. For example, a 10-minute `n8` run inside one clock hour bills 600 s ÷ 3,600 s × $0.0684/hr = $0.0114 compute. Storage for the started hour adds $0.0070, so the run costs $0.0184 in total. Destroying a node stops the charge.
+
+After the free paused days, the whole paused disk costs $0.14 per GB-month in warm storage. That works out to $2.80 a month for `n2` and $3.50 a month for `n4` to `n64`. After the Console moves the disk to cold storage, it costs $0.05 per GB-month until you resume or destroy the node. See [Pricing](/pricing) for the low-balance warning and the 24-hour grace window.
+
+| Spec | vCPU | RAM | Included disk | Compute (USD/hr, per second) | Running storage (USD per started hour) | All-in rate (USD/hr) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `n2` | 1 | 2 GB | 20 GB SSD | $0.0241 | $0.0060 | $0.0301 |
+| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0412 | $0.0070 | $0.0482 |
+| `n8` | 4 | 8 GB | 25 GB SSD | $0.0684 | $0.0070 | $0.0754 |
+| `n16` | 4 | 16 GB | 25 GB SSD | $0.1888 | $0.0070 | $0.1958 |
+| `n32` | 8 | 32 GB | 25 GB SSD | $0.3706 | $0.0070 | $0.3776 |
+| `n64` | 8 | 64 GB | 25 GB SSD | $0.4613 | $0.0070 | $0.4683 |
+
+An `n8` node that runs without a stop costs about $55.04 for 730 hours. A 31-day month has 744 hours, and the estimate for a 31-day month is $56.10.
 
 You can choose a larger disk in steps of 10 GB above the included size, up to 500 GB. Extra disk costs $0.14 per GB-month, billed for each started hour while the node runs. This rule applies to every node with a data volume, free nodes included. On a free node, the included disk stays free, and extra disk bills from prepaid credit.
 
@@ -57,25 +63,25 @@ The node price covers the machine and the workspace. The price does not include 
 
 ## 3. Create an `n4` node
 
-On the **Nodes** page, select **Create node**. The form has five parts:
+On the **Nodes** page, select **Create node**. The form has these parts:
 
-- **Billing.** The form selects **Free**. The option shows the starter hours left and how many of your two free nodes are in use. At two free nodes, the form disables the free option.
-- **Setup.** **Agro** is the default: Ubuntu with `agro` and the web terminal. **Sandbox** is Ubuntu with your SSH keys.
-- **Browser apps.** The web terminal is always available. **Browser editor (code-server)** and **T3 Code** are off by default. Each app uses memory on the node: about 70 MiB for code-server and about 175 MiB for T3 Code.
-- **Tools.** **Docker** is on by default and uses about 40 MiB.
-- **Node 1.** The name is optional. Without a name, the Console shows the node alias. SSH keys are optional, under **Advanced: direct SSH access**. A free node uses the `n2` size or the `n4` size. The `n2` size has 1 vCPU, 2 GB RAM, and a 20 GB disk. The `n4` size has 2 vCPU, 4 GB RAM, and a 25 GB disk.
+- **Billing.** The form selects **Free**. The option shows the starter hours left and how many of your two free nodes are in use. At two free nodes, the form disables the free option. **Paid hourly** allows each size.
+- **Role.** **Brain** is your persistent workspace with `agro`, the editor, T3, and your credentials. **Hands** is an environment for heavy work, apart from the brain.
+- **Tools.** **Agro** configures the node with `agro`. **Docker** gives containers to agents and starts on first use. **Desktop** adds a remote desktop with Chrome over your tailnet.
+- **Lifetime.** This part shows only for **Hands**. A **Disposable** hand has no data volume and cannot pause or fork.
+- **Node 1.** The name is optional. Without a name, the Console shows the node alias. On a free node, **SSH keys** is optional. A paid node needs at least one SSH key. A free node uses the `n2` size or the `n4` size. The `n2` size has 1 vCPU, 2 GB RAM, and a 20 GB disk. The `n4` size has 2 vCPU, 4 GB RAM, and a 25 GB disk.
 
-<img src="/blog/run-agro-on-mifune-console/create-form.png" alt="The free node form with Free billing, the Agro setup, code-server, Docker, and the fixed n4 size" width="712" height="1310" />
+<img src="/blog/run-agro-on-mifune-console/create-form.png" alt="The free node form with Free billing, the Brain role, the Agro and Docker tools, and the n4 size" width="712" height="1310" />
 
-For this guide, select the **Agro** setup, turn on **Browser editor (code-server)**, keep **Docker**, and name the node. Then select **Create free node**.
+For this guide, select the **Brain** role, keep **Agro** and **Docker**, select the `n4` size, and name the node. Then select **Create free node**.
 
-<video src="/blog/run-agro-on-mifune-console/create-free-node.mp4" poster="/blog/run-agro-on-mifune-console/create-free-node-poster.png" autoplay muted loop playsinline preload="none" width="1032" height="720" aria-label="Filling the free node form: code-server on, the node name, then Create free node"></video>
+<video src="/blog/run-agro-on-mifune-console/create-free-node.mp4" poster="/blog/run-agro-on-mifune-console/create-free-node-poster.png" autoplay muted loop playsinline preload="none" width="1032" height="720" aria-label="Filling the free node form: the Brain role, the node name, then Create free node"></video>
 
 The node page opens at once and shows the status. The capture node for this guide went from **Bootstrapping** to **Running** in less than a minute. A cold build can take longer.
 
-<img src="/blog/run-agro-on-mifune-console/node-running.png" alt="The node page of a running free n4 node with Restart, Pause, and Destroy buttons, and the Metadata and Billing panels. Redaction hides the IP address and owner" width="1024" height="720" />
+<img src="/blog/run-agro-on-mifune-console/node-running.png" alt="The node page of a running free n4 node with the Connect card, the Restart, Pause, and Destroy buttons, and the Billing panel. Redaction hides the IP address and owner" width="1024" height="720" />
 
-A node with the **Agro** setup runs **no sandbox container**. The AGRO workspace lives directly on the VM, at `~/.agro/workspaces/harness`. You install agents on the VM host in step 5.
+A **Brain** node runs **no sandbox container**. The AGRO workspace lives directly on the VM, at `~/.agro/workspaces/harness`. You install agents on the VM host in step 5.
 
 Two safety rules apply to every node:
 
@@ -84,14 +90,18 @@ Two safety rules apply to every node:
 
 ## 4. Connect from the browser
 
-On the node page, open the arrow next to **Connect**. The menu has four items:
+The node page shows a **Connect** card with one tile for each way in. A brain shows these tiles:
 
-- **Browser editor (code-server)**, marked **Default**. The **Connect** button opens the default item. I turned on code-server for this node in the create form.
-- **Browser terminal (Ghostty)**. The terminal runs on a persistent zmx session, so a closed tab does not end your shell.
-- **SSH**.
-- **Remote desktop (RDP)**.
+- **Terminal**: the browser terminal (Ghostty). The terminal runs on a persistent zmx session, so a closed tab does not end your shell.
+- **Editor**: the browser editor (code-server).
+- **T3**: agent chat in the browser.
+- **Mobile**: T3 on your phone, after you pair it.
+- **Desktop**: the remote desktop, after you set it up.
+- **SSH**: a connection from your own terminal.
 
-<img src="/blog/run-agro-on-mifune-console/connect-menu.png" alt="The Connect menu: Browser editor (code-server, Default), Browser terminal (Ghostty), SSH, and Remote desktop (RDP)" width="1024" height="720" />
+A hand shows only **Terminal**, **Desktop**, and **SSH**.
+
+<img src="/blog/run-agro-on-mifune-console/connect-menu.png" alt="The Connect card of a brain with the Terminal, Editor, T3, Mobile, Desktop, and SSH tiles" width="1024" height="720" />
 
 The browser terminal opens in a new tab. The node's hostname is its alias, so the prompt shows `sandbox@<alias>`. The node ships with AGRO v0.24.0:
 
@@ -135,7 +145,7 @@ The CLI uses `https://console.mifune.dev` by default. In CI, set `AGRO_CONSOLE_T
 agro node create --spec n4 --free-tier --name demo
 ```
 
-`agro node create` creates a node with the profile **`sandbox`**. In the Console, the profile is the **Sandbox** setup, and the node list marks the node with a **Sandbox** badge. The **Sandbox** setup is not the **Agro** setup from step 3, which runs no sandbox container.
+`agro node create` creates a node with the profile **`sandbox`**. In the Console, the profile is the **Hands** role, and the node list shows the node as a hand. A hand is not the **Brain** node from step 3, which runs no sandbox container.
 
 - `--free-tier` requests the free tier.
 - `--name` sets the node name.

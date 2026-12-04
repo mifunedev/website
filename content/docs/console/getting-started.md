@@ -50,8 +50,8 @@ The free tier is a reviewed closed beta. The free tier is available only in your
    ![The Create your free node page shows the Billing options with Free selected.](/docs/console/getting-started-3.png)
    Callouts: 1 is **Billing**. 2 is the **Free** option.
 
-4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the node UUID.
-5. Optional: open **Advanced: direct SSH access (optional)** and add an SSH key. An SSH key is optional for browser free nodes, because you connect in your browser. Direct SSH and the `agro` CLI require an SSH key.
+4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the node alias.
+5. Optional: open **SSH keys** and select an SSH key. A free node does not need an SSH key, because you connect in your browser. Direct SSH and the `agro` CLI need an SSH key.
 6. Select **Create free node**. The Console opens the page of the new node.
 
    ![The bottom of the Create your free node page shows the Create free node button.](/docs/console/getting-started-4.png)
@@ -67,12 +67,12 @@ When the 12-hour starter allowance runs out, cutoff pause pauses each running fr
 
 ## After you connect
 
-Do these steps one time, on each new node. The node page also shows these steps. To open the walkthrough, select **Access options** next to **Connect**. Then select **SSH**. The **SSH** dialog shows the **After you connect** walkthrough.
+Do these steps one time, on each new node.
 
 Run each command in a terminal on the node host. Use the terminal of the browser editor or an SSH session.
 
-1. On the node page, select **Connect**. The browser editor opens.
-2. Open a terminal in the browser editor.
+1. On the node page, find the **Connect** card. Select the **Editor** tile. The browser editor opens in a new tab.
+2. Open a terminal in the browser editor. You can also select the **Terminal** tile.
 3. Connect GitHub, so that your agent can clone and push. Run the command below. Follow the prompts that `gh` shows.
 
    ```bash
@@ -94,7 +94,7 @@ Run each command in a terminal on the node host. Use the terminal of the browser
    ```
 
 6. Complete the login of the agent. The login stays in your home directory after a restart.
-7. Next time, select **Connect** to open the browser editor on the AGRO workspace. The workspace folder is:
+7. Next time, select the **Editor** tile to open the browser editor on the AGRO workspace. The workspace folder is:
 
    ```text
    /home/sandbox/.agro/workspaces/harness

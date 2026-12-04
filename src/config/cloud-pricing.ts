@@ -13,16 +13,31 @@ export type CloudNodePlan = {
 
 export const DEFAULT_NODE_SPEC: NodeSpec = "n4";
 
-export const cloudNodePlans: CloudNodePlan[] = [
+function toTenThousandths(usd: number): number {
+  return Math.round(usd * 10000);
+}
+
+type NodePlanRates = Omit<CloudNodePlan, "hourlyUsd">;
+
+function withAllInRate(plan: NodePlanRates): CloudNodePlan {
+  return {
+    ...plan,
+    hourlyUsd:
+      (toTenThousandths(plan.computeHourlyUsd) +
+        toTenThousandths(plan.storageHourlyUsd)) /
+      10000,
+  };
+}
+
+const nodePlanRates: NodePlanRates[] = [
   {
     spec: "n2",
     label: "2 GB",
     vcpu: 1,
     ramGb: 2,
     diskGb: 20,
-    hourlyUsd: 0.0301,
-    computeHourlyUsd: 0.0301,
-    storageHourlyUsd: 0,
+    computeHourlyUsd: 0.0241,
+    storageHourlyUsd: 0.006,
   },
   {
     spec: "n4",
@@ -30,9 +45,8 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 2,
     ramGb: 4,
     diskGb: 25,
-    hourlyUsd: 0.0482,
-    computeHourlyUsd: 0.0482,
-    storageHourlyUsd: 0,
+    computeHourlyUsd: 0.0412,
+    storageHourlyUsd: 0.007,
   },
   {
     spec: "n8",
@@ -40,9 +54,8 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 4,
     ramGb: 8,
     diskGb: 25,
-    hourlyUsd: 0.0754,
-    computeHourlyUsd: 0.0754,
-    storageHourlyUsd: 0,
+    computeHourlyUsd: 0.0684,
+    storageHourlyUsd: 0.007,
   },
   {
     spec: "n16",
@@ -50,9 +63,8 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 4,
     ramGb: 16,
     diskGb: 25,
-    hourlyUsd: 0.1958,
-    computeHourlyUsd: 0.1958,
-    storageHourlyUsd: 0,
+    computeHourlyUsd: 0.1888,
+    storageHourlyUsd: 0.007,
   },
   {
     spec: "n32",
@@ -60,9 +72,8 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 8,
     ramGb: 32,
     diskGb: 25,
-    hourlyUsd: 0.3776,
-    computeHourlyUsd: 0.3776,
-    storageHourlyUsd: 0,
+    computeHourlyUsd: 0.3706,
+    storageHourlyUsd: 0.007,
   },
   {
     spec: "n64",
@@ -70,11 +81,13 @@ export const cloudNodePlans: CloudNodePlan[] = [
     vcpu: 8,
     ramGb: 64,
     diskGb: 25,
-    hourlyUsd: 0.4683,
-    computeHourlyUsd: 0.4683,
-    storageHourlyUsd: 0,
+    computeHourlyUsd: 0.4613,
+    storageHourlyUsd: 0.007,
   },
 ];
+
+export const cloudNodePlans: CloudNodePlan[] =
+  nodePlanRates.map(withAllInRate);
 
 export const MINIMUM_BILLED_SECONDS = 60;
 export const PAUSED_DISK_USD_PER_GB_MONTH = 0.14;
@@ -110,10 +123,6 @@ export function countWord(count: number): string {
 export function formatTopUpAmounts(amounts: readonly number[]): string {
   const dollars = amounts.map((amount) => `$${amount}`);
   return `${dollars.slice(0, -1).join(", ")}, or ${dollars[dollars.length - 1]}`;
-}
-
-function toTenThousandths(usd: number): number {
-  return Math.round(usd * 10000);
 }
 
 export function planBySpec(spec: NodeSpec): CloudNodePlan {
@@ -172,6 +181,7 @@ export const entryPlan: CloudNodePlan = cloudNodePlans.reduce(
 );
 
 export const HOURS_PER_MONTH = 730;
+export const HOURS_PER_31_DAY_MONTH = 744;
 
 export type MonthlyHourPreset = {
   hours: number;

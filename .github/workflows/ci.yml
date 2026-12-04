@@ -43,6 +43,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check published prices against the pricing config and billing examples
+        run: npm run check:pricing-drift
+
       - name: Build
         run: npm run build
         env:

@@ -35,6 +35,12 @@ import {
   TOP_UP_AMOUNTS_USD,
 } from "../config/cloud-pricing.ts";
 import { monthlyPlansEnabled } from "../config/features.ts";
+import {
+  ALL_IN_RATE_ESTIMATE_SENTENCE,
+  eightGbMonthEstimate,
+  METERING_SENTENCE,
+  shortSessionExample,
+} from "../config/pricing-copy.ts";
 
 const freePausedNodeLabel =
   FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
@@ -102,11 +108,11 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
   return [
     {
       question: "How does billing work?",
-      answer: `Running nodes bill per second, from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with disk included. Each run bills at least ${MINIMUM_BILLED_SECONDS} seconds. Queued, building, and failed-build time is free. ${monthlyPlans ? `Monthly plans (Plus $${PLUS_PLAN_MONTHLY_USD}, Pro $${PRO_PLAN_MONTHLY_USD}, Max $${MAX_PLAN_MONTHLY_USD}) include monthly credit and ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire, include ${FREE_PAUSED_DAYS} free paused days per node each UTC month, and cover overage on monthly plans.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire and include ${FREE_PAUSED_DAYS} free paused days per node each UTC month.`} After free paused days, a paused paid node costs $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month hot (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month cold.`,
+      answer: `${METERING_SENTENCE} ${ALL_IN_RATE_ESTIMATE_SENTENCE} Rates start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with the included disk. ${shortSessionExample()} Queued, building, and failed-build time is free. ${monthlyPlans ? `Monthly plans (Plus $${PLUS_PLAN_MONTHLY_USD}, Pro $${PRO_PLAN_MONTHLY_USD}, Max $${MAX_PLAN_MONTHLY_USD}) include monthly credit and ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire, include ${FREE_PAUSED_DAYS} free paused days per node each UTC month, and cover overage on monthly plans.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) never expire and include ${FREE_PAUSED_DAYS} free paused days per node each UTC month.`} After the free paused days, the whole disk of a paused paid node costs $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month warm (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month after it moves to cold storage.`,
     },
     {
       question: "What does a node cost?",
-      answer: `Each size has one all-in rate with disk included, billed per second with a ${MINIMUM_BILLED_SECONDS}-second minimum per run: ${hourlyRateSentence}. Each node is a dedicated VM and meters on its own. A full ${HOURS_PER_MONTH}-hour month costs about ${monthlyEstimateList}. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB. A disposable hand has no data volume and adds about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} boot storage per started hour. It cannot pause or fork, and it deletes at the end of the grace window or when starter hours run out.`,
+      answer: `Each size has one all-in hourly rate with the included disk: ${hourlyRateSentence}. Compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum per run, and running storage bills for each started clock hour. Each node is a dedicated VM and meters on its own. Estimated for continuous use, a ${HOURS_PER_MONTH}-hour month costs about ${monthlyEstimateList}. ${eightGbMonthEstimate()} Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, billed with running storage for each started hour, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB. A disposable hand has no data volume and adds about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} boot storage per started hour. It cannot pause or fork, and it deletes at the end of the grace window or when starter hours run out.`,
     },
     {
       question: "Is AI usage included?",

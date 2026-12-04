@@ -17,7 +17,7 @@ A role applies only in one organization. A role in one organization does not cha
 | Action | `viewer` | `operator` | `admin` |
 |---|---|---|---|
 | See the nodes, the node pages, and the snapshots | Yes | Yes | Yes |
-| Create, rename, restart, pause, resume, and rebuild a node | No | Yes | Yes |
+| Create, rename, restart, pause, resume, and fork a node | No | Yes | Yes |
 | Destroy a node | No | No | Yes |
 | Create, replace, restore, rename, tag, and delete a snapshot | No | Yes | Yes |
 | Create a node from a snapshot | No | Yes | Yes |

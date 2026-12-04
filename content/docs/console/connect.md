@@ -4,36 +4,40 @@ title: "Connect to a node"
 
 # Connect to a node
 
-You can open a node in four ways. Each way starts from the **Connect** control on the node page.
+The node page has a **Connect** card. The card has one tile for each way to open the node.
 
-| Menu item | What it opens | SSH key |
+| Tile | What it opens | SSH key |
 |---|---|---|
-| **Browser editor (code-server)** | An editor in your browser | Not necessary |
-| **Browser terminal (Ghostty)** | A terminal in your browser | Not necessary |
+| **Terminal** | A Ghostty terminal in your browser | Not necessary |
+| **Editor** | code-server in your browser. Only a brain has this tile. | Not necessary |
+| **T3** | T3 Code agent chat in your browser. Only a brain has this tile. | Not necessary |
+| **Mobile** | T3 on your phone over your tailnet. Only a brain has this tile. | Not necessary |
+| **Desktop** | A Linux desktop over RDP through your tailnet | Not necessary |
 | **SSH** | A shell from the terminal on your computer | Necessary |
-| **Remote desktop (RDP)** | A desktop over Tailscale. This item is experimental. | Not necessary |
+
+A hand shows only the **Terminal**, **Desktop**, and **SSH** tiles.
 
 The [introduction](/docs) tells you what the Console is. The free tier is a reviewed closed beta, and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
 
-## Open the Connect menu
+## Use the Connect card
 
 1. Open the node page.
-2. Confirm that the node is running. The browser editor and the browser terminal open only on a running node.
-3. To open the default way, click **Connect**.
-4. To select a different way, click the arrow next to **Connect**. The menu shows the four items.
+2. Confirm that the node is running. The browser tiles open only on a running node. On a paused node, the tiles show "resume to open".
+3. Select a tile. **Terminal**, **Editor**, and **T3** open in a new browser tab. **Mobile**, **Desktop**, and **SSH** open a dialog with the steps.
+4. To read about a tile, select the ⓘ button on the tile.
 
-![The node page of web-app shows the open Connect menu with four items.](/docs/console/connect-1.png)
-Callouts: 1 is the arrow next to **Connect**. 2 is the Connect menu.
+![The node page of web-app shows the Connect card with its tiles.](/docs/console/connect-1.png)
+Callouts: 1 is the **Connect** card. 2 is the **Terminal** tile.
 
-The default is **Browser editor (code-server)**. If the browser editor is not available, **Connect** opens the browser terminal.
+The second line of each tile shows its state. If a browser tile fails, the tile shows **Retry** and **Log**.
 
-If **Connect** is not available, the Console shows the cause below the button.
+The **Nodes** page also has a **Connect** button for each node. Its **Access options** menu has **Browser terminal (Ghostty)** and **SSH**.
 
 ## Browser editor
 
-The browser editor opens code-server in a new browser tab. You do not need an SSH key.
+The **Editor** tile opens code-server in a new browser tab. You do not need an SSH key. code-server starts with the brain and on each resume, and it stops when the node pauses.
 
-If code-server does not run on the node, the menu item is not available. To turn on code-server, use the runtime settings of the node. You can also install code-server from a shell on the node:
+If code-server does not run, install code-server from a shell on the node:
 
 ```bash
 agro tool install code-server --host
@@ -41,25 +45,34 @@ agro tool install code-server --host
 
 ## Browser terminal
 
-The browser terminal opens a Ghostty terminal in a new browser tab. You do not need an SSH key.
+The **Terminal** tile opens a Ghostty terminal in a new browser tab. You do not need an SSH key.
+
+## T3 and Mobile
+
+The **T3** tile opens T3 Code in a new browser tab. The Console pairs your browser when you open T3 for the first time.
+
+The **Mobile** tile shows the steps to use T3 on your phone. Your phone reaches the brain over your own tailnet, so the brain needs no public port. Install Tailscale on your phone, join the brain to your tailnet, then scan the pairing code with the T3 app. The pairing code is valid for 10 minutes.
 
 ## Remote desktop
 
-The remote desktop is experimental. It runs over Tailscale. Port 3389 opens only over Tailscale. The public address of the node does not expose port 3389.
+The remote desktop runs over Tailscale. Port 3389 opens only over Tailscale. The public address of the node does not expose port 3389.
+
+If you select **Desktop** in **Tools** when you create the node, the desktop is in the image of the node. Otherwise, you install the desktop one time. The **Desktop** tile shows the steps for the node.
 
 You need a Tailscale tailnet and an RDP client.
 
-1. Open a shell on the node. Use the terminal in the browser editor, or use SSH.
-2. Install the desktop and Tailscale on the host:
+1. Open a shell on the node. Use the **Terminal** tile, or use SSH.
+2. Add the node to your tailnet. On a node with the desktop in its image, run `tailscale up`. On another node, run these commands:
 
    ```bash
-   cd ~/.agro/workspaces/harness && agro tool install desktop --host
+   agro tool install tailscale --host
+   sudo tailscale up
    ```
 
-3. Add the node to your tailnet:
+3. If the desktop is not in the image of the node, install the desktop:
 
    ```bash
-   sudo tailscale up
+   agro tool install desktop --host
    ```
 
 4. Set a password for the `sandbox` user:
@@ -68,7 +81,7 @@ You need a Tailscale tailnet and an RDP client.
    sudo passwd sandbox
    ```
 
-5. In your RDP client, connect to the Tailscale IP of the node on port 3389. Sign in as `sandbox`.
+5. In your RDP client, connect to the Tailscale IP of the node on port 3389. Sign in as `sandbox`. The dialog of the **Desktop** tile can also download an `.rdp` file.
 
    ```text
    <tailscale-ip>:3389
@@ -76,7 +89,7 @@ You need a Tailscale tailnet and an RDP client.
 
 ## SSH
 
-An SSH key is optional for browser free nodes. You can always use the browser editor and the browser terminal without a key. Direct SSH and the `agro` CLI require an SSH key.
+A paid node needs at least one SSH key when you create it. A free node does not need an SSH key. You can always use the browser tiles without a key. Direct SSH and the `agro` CLI need an SSH key.
 
 A node with no SSH key accepts no SSH connection. The node does not accept a password for SSH.
 
@@ -131,25 +144,25 @@ On Windows, keep the key file in a private folder and skip the `chmod` command. 
 
 ### Add the key to a node
 
-When you create a node, open **Advanced: direct SSH access (optional)** and select your key. The node page shows the keys of a node in **Keys on this node**.
+When you create a node, select your key in **SSH keys**. On a free node, open **SSH keys** first. The node page shows the keys of a node in **Keys on this node**.
 
 ### Connect with SSH
 
 1. Open the node page.
-2. Click the arrow next to **Connect**.
-3. Click **SSH**.
-4. Copy the SSH command from the dialog. The command has this shape:
+2. On the **Connect** card, select the **SSH** tile. The **SSH** dialog opens.
+3. Copy the **SSH command**. The command has this shape:
 
    ```bash
    ssh -i ~/.ssh/<your-key-file> <user>@<node-ip>
    ```
 
-   ![The SSH dialog shows the SSH command and the host fingerprint for web-app.](/docs/console/connect-2.png)
-   Callouts: 1 is the SSH command. 2 is the host fingerprint.
+   ![The SSH dialog shows the SSH command and the Verify host key section for web-app.](/docs/console/connect-2.png)
+   Callouts: 1 is the SSH command. 2 is the **Verify host key** section.
 
-5. Replace `<your-key-file>` with your private key file. Confirm that the file has the permissions `600`.
+4. Replace `<your-key-file>` with your private key file. Confirm that the file has the permissions `600`.
+5. Optional: open **Verify host key**. Run the **known_hosts setup** command, then connect with the **Pinned SSH command**.
 6. Run the command in the terminal on your computer.
-7. Compare the host fingerprint with the fingerprint in the dialog. If the two fingerprints are different, stop and do not connect.
+7. Compare the host fingerprint with the fingerprint under **Verify host key**. If the two fingerprints are different, stop and do not connect.
 
 If the node has no IP address yet, the dialog shows no command. When the node gets an address, the dialog shows the command.
 

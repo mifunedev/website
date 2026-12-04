@@ -30,40 +30,47 @@ Your role in the current context sets the actions that you can take. The roles a
 | Restart | `operator` |
 | Pause | `operator` |
 | Resume | `operator` |
-| Rebuild | `operator` |
+| Fork | `operator` |
 | Destroy | `admin` |
 
 A `viewer` sees no action buttons. An `operator` sees **Destroy**, but the button stays disabled.
 
 ## Node specs
 
-Each node has one spec. The spec sets the vCPU count, the RAM, the base disk size, and the all-in running rate.
+Each node has one spec. The spec sets the vCPU count, the RAM, the included disk size, and the rates.
 
-| Spec | Label | vCPU | RAM | Disk | Running rate (USD/hr) |
-|---|---|---|---|---|---|
-| `n2` | 2 GB | 1 | 2 GB | 20 GB | $0.0301 |
-| `n4` | 4 GB | 2 | 4 GB | 25 GB | $0.0482 |
-| `n8` | 8 GB | 4 | 8 GB | 25 GB | $0.0754 |
-| `n16` | 16 GB | 4 | 16 GB | 25 GB | $0.1958 |
-| `n32` | 32 GB | 8 | 32 GB | 25 GB | $0.3776 |
-| `n64` | 64 GB | 8 | 64 GB | 25 GB | $0.4683 |
+| Spec | Label | vCPU | RAM | Included disk | Compute (USD/hr) | Running storage (USD per started hour) | All-in rate (USD/hr) |
+|---|---|---|---|---|---|---|---|
+| `n2` | 2 GB | 1 | 2 GB | 20 GB | $0.0241 | $0.0060 | $0.0301 |
+| `n4` | 4 GB | 2 | 4 GB | 25 GB | $0.0412 | $0.0070 | $0.0482 |
+| `n8` | 8 GB | 4 | 8 GB | 25 GB | $0.0684 | $0.0070 | $0.0754 |
+| `n16` | 16 GB | 4 | 16 GB | 25 GB | $0.1888 | $0.0070 | $0.1958 |
+| `n32` | 32 GB | 8 | 32 GB | 25 GB | $0.3706 | $0.0070 | $0.3776 |
+| `n64` | 64 GB | 8 | 64 GB | 25 GB | $0.4613 | $0.0070 | $0.4683 |
 
-Each all-in running rate includes the base disk while the node status is **Running**. A free node uses the `n2` or `n4` spec. For full pricing details, read [mifune.dev/pricing](https://mifune.dev/pricing).
+The all-in rate is compute plus running storage. The all-in rate is an estimate for continuous use. A paid node can use each spec. A free node uses the `n2` or `n4` spec. For full pricing details, read [mifune.dev/pricing](https://mifune.dev/pricing).
 
 ## Billing
 
-The Console bills running compute by the second while a paid node status is **Running**, with a 60-second minimum. Running rates include the base disk.
+While a paid node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For example, a 10-minute `n8` run inside one clock hour costs $0.0114 compute plus $0.0070 storage, $0.0184 in total.
 
-A paused node incurs no compute charge. Paused disk storage is free for 3 days on pay-as-you-go (PAYG). After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo. A destroyed node gets no charge. For wallet packs, read [Billing](/docs/console/billing).
+Extra disk costs $0.14 per GB-month, and bills with running storage for each started hour. A disposable hand has no data volume. It pays a boot storage fee of $0.003 for each started hour instead of running storage.
+
+A paused node incurs no compute charge. Each paid node gets 3 free paused days each UTC calendar month on pay-as-you-go (PAYG). After the free paused days, the whole disk bills at $0.14 per GB-month in warm storage. After the Console moves the disk to cold storage, the disk bills at $0.05 per GB-month. A destroyed node gets no charge. For the full billing rules and wallet packs, read [Billing](/docs/console/billing).
 
 ## Create
 
 1. On the **Nodes** page, select **Create node**.
-2. Optional: type a **Name**. If you leave the name blank, the Console shows the node ID.
-3. Optional: open **Advanced: direct SSH access (optional)** and select one or more SSH keys. A node without a key accepts no SSH connection. You can always connect in the browser.
-4. If the **Billing** choice shows, select **Free** or **Paid**.
-5. Select a spec. A free node uses the `n2` or `n4` spec.
-6. Select **Create free node** or **Create 1 node**.
+2. If the **Billing** choice shows, select **Free** or **Paid hourly**.
+3. In **Role**, select **Brain** or **Hands**. A brain is your persistent workspace. Hands are an environment for heavy work, apart from the brain.
+4. In **Tools**, select the tools for the node: **Agro**, **Docker**, or **Desktop**.
+5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume. It cannot pause or fork.
+6. Optional: type a **Name**. If you leave the name blank, the Console shows the node alias.
+7. In **SSH keys**, select one or more SSH keys. A paid node needs at least one SSH key. On a free node, an SSH key is optional. You can always connect in the browser.
+8. In **Size and hourly price**, select a spec. A free node shows **Size** and uses the `n2` or `n4` spec.
+9. Optional: in **Disk size**, select a larger disk. Extra disk costs $0.14 per GB-month while the node runs. The disk can grow later, but it cannot shrink.
+10. Optional: on a paid node, select **Add another node** to create more nodes with the same role and tools.
+11. Select **Create free node**, or **Create 1 node** for paid nodes.
 
 The node status goes from **Queued** to **Running**. The Console adds the selected SSH keys when it creates the node. A later change to the SSH keys of your context does not change the node.
 
@@ -81,23 +88,25 @@ Restart needs the node status **Running**. To restart the node, select **Restart
 
 ## Pause
 
-Pause stops compute billing for a node. Pause saves `/home/sandbox` in a snapshot, then deletes the VM. Your repositories are in `/home/sandbox`. The new snapshot replaces the earlier snapshot of the node. Pause does not keep running processes, the data in memory, or the data in Docker volumes.
+Pause stops compute billing for a node. The node shuts down and keeps its disk. The disk holds your files, the installed packages, the Docker state, the services, the cron jobs, and the SSH host key. Running processes stop, and the node loses the data in memory. Terminal sessions that you registered with `agro-session` start again when the node resumes.
 
-Pause needs the node status **Running**. Pause is available on a free node and on a paid node. To pause the node, select **Pause**, then select **Pause node**.
+Pause needs the node status **Running**. Pause is available on a free node and on a paid node. To pause the node, select **Pause**, then select **Pause node**. The dialog shows the paused storage price of the node. Your organization can keep only a limited number of paused nodes.
 
 ## Resume
 
-Resume starts a paused node on a new VM. Resume restores `/home/sandbox` from the snapshot. You must start your services again. The node gets a new IPv4 address. If no prepared VM is ready, Resume takes more time.
+Resume starts a paused node again with its disk. The node gets a new IPv4 address. Other processes that ran before the pause do not start again. You must start your services again.
+
+An older node without a data volume resumes on a new VM. Resume restores `/home/sandbox` from the snapshot, and the node gets a new SSH host key. If no prepared VM is ready, Resume takes more time.
 
 Resume needs the node status **Paused**. To resume the node, select **Resume**, then select **Resume node**.
 
-## Rebuild
+## Fork
 
-Rebuild moves the node to a new VM with a fresh operating system. Rebuild changes the IPv4 address of the node.
+Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new IPv4 address, and new SSH host keys.
 
-The Console takes a snapshot when the Rebuild starts. The new VM gets the files from that snapshot. Open editor sessions and running processes stop. The Rebuild loses each change that you make after the Rebuild starts.
+> **Warning:** The fork copies the credentials on the disk, for example git credentials, keys, and tokens.
 
-Rebuild needs the node status **Running** and a paid node. A free node cannot rebuild. To rebuild the node, select **Rebuild**, then select **Rebuild node**.
+Fork needs the node status **Running**. A disposable hand cannot fork. To fork the node, select **Fork**. In the dialog, type a **Name**, select a **Size**, and select the **SSH keys** for the fork. A size with less disk than the source node is not available. The source disk can be larger than the included disk of the size. Then the extra disk bills at $0.14 per GB-month while the fork runs. Select **Fork node**.
 
 ## Destroy
 
@@ -121,11 +130,11 @@ The node list and the node page show the status of each node.
 | **Waiting for boot** | The VM starts its operating system. |
 | **Bootstrapping** | The VM runs the node setup. |
 | **Starting container** | The VM starts the AGRO container. |
+| **Starting** | The Console starts the node on a prepared VM. |
 | **Running** | The node is ready. You can connect to the node. |
-| **Pausing** | The Console saves the snapshot and deletes the VM. |
-| **Paused** | The node has no VM. `/home/sandbox` stays in a snapshot. You cannot connect to the node. |
-| **Resuming** | The Console starts the node on a new VM. |
-| **Rebuilding** | The Console moves the node to a new VM. |
+| **Pausing** | The Console shuts down the node and keeps its disk. |
+| **Paused** | The node is off. The node keeps its disk. You cannot connect to the node. |
+| **Resuming** | The Console starts the node again. |
 | **Restoring snapshot** | The Console restores the node from a snapshot. |
 | **Destroy requested** | The Console accepted the Destroy. |
 | **Destroying** | The Console deletes the VM. |

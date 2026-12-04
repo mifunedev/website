@@ -13,7 +13,6 @@ import {
   formatHourlyUsd,
   fullHourUsd,
   MAX_DISK_GB,
-  MINIMUM_BILLED_SECONDS,
   NODE_LIMIT_SUPPORT_EMAIL,
   PAID_NODE_LIMIT_PER_ORG,
   TOP_UP_AMOUNTS_USD,
@@ -21,6 +20,8 @@ import {
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
+  eightGbMonthEstimate,
+  meteringExplanation,
   pauseBillingFact,
   paygCardCopy,
   planCards,
@@ -81,12 +82,16 @@ const billingFacts = [
       "Each node is its own virtual machine, not shared infrastructure. Its vCPU, memory, and disk are yours while the node exists.",
   },
   {
-    title: "Per-second running meter",
-    detail: `Nodes bill per second while they run, from ${entryHourlyLabel} with disk included. Each run bills at least ${MINIMUM_BILLED_SECONDS} seconds.`,
+    title: "Per-second compute, hourly storage",
+    detail: `Rates start at ${entryHourlyLabel}. ${meteringExplanation()}`,
   },
   {
-    title: "Included disk, no separate storage line",
-    detail: `The rate includes 20 GB of disk on 2 GB nodes and 25 GB on 4 GB and larger. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB.`,
+    title: "Included disk, extra disk by the GB",
+    detail: `The rate includes 20 GB of disk on 2 GB nodes and 25 GB on 4 GB and larger. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, billed with running storage for each started hour, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB.`,
+  },
+  {
+    title: "Continuous-use estimates",
+    detail: `${eightGbMonthEstimate()} The calculator below shows each size.`,
   },
   walletBillingFact(monthlyPlans),
   {
@@ -279,11 +284,12 @@ export default function PricingPage() {
               className="mx-auto mb-7 w-fit justify-center text-foreground"
             />
             <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none lg:text-6xl lg:leading-none">
-              Pay by the second your node runs.
+              Pay for the time your node runs.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground">
-              A node is a dedicated cloud VM running your AGRO workspace,
-              billed per second with disk included. AI usage is separate: sign
+              A node is a dedicated cloud VM running your AGRO workspace.
+              Compute bills per second, and the included disk bills for each
+              started hour while the node runs. AI usage is separate: sign
               in to Claude Code, Codex, or Hermes with your own account and pay
               that provider directly. Mifune holds no model credential.
             </p>

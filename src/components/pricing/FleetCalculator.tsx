@@ -17,6 +17,7 @@ import {
   formatUsdTotal,
   fullHourUsd,
   HAND_PRESET_SPEC,
+  HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
   isDefault,
   isFreeTierEligible,
@@ -358,10 +359,10 @@ export default function FleetCalculator() {
 
         <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground">
-            All-in running rate includes {brainPlan.diskGb} GB SSD with no
-            separate storage line at minimum disk. Billed per second (
-            {MINIMUM_BILLED_SECONDS}-second minimum per run) from{" "}
-            {billingSource}.
+            The all-in rate includes the {brainPlan.diskGb} GB SSD and is an
+            estimate for continuous use. Compute bills per second (
+            {MINIMUM_BILLED_SECONDS}-second minimum per run) and running
+            storage for each started hour, from {billingSource}.
           </p>
           <a
             href={OFFERING_URLS.cloud}
@@ -394,6 +395,7 @@ export default function FleetCalculator() {
           {cloudNodePlans.map((plan) => {
             const quantity = fleet[plan.spec] ?? 0;
             const rowFleet = { ...emptyFleet(), [plan.spec]: quantity };
+            const singleNode = { ...emptyFleet(), [plan.spec]: 1 };
             const atMin = quantity <= 0;
             const atMax = quantity >= MAX_NODES_PER_SPEC;
 
@@ -433,7 +435,19 @@ export default function FleetCalculator() {
                         </span>
                       </p>
                       <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">
-                        Billed per second · {MINIMUM_BILLED_SECONDS}s minimum
+                        Compute per second · {MINIMUM_BILLED_SECONDS}s minimum ·
+                        storage per started hour
+                      </p>
+                      <p className="mt-1 font-mono text-xs leading-relaxed text-muted-foreground">
+                        Continuous use, estimated:{" "}
+                        {formatUsdTotal(
+                          fleetTotalUsd(singleNode, HOURS_PER_MONTH),
+                        )}{" "}
+                        for {HOURS_PER_MONTH} h ·{" "}
+                        {formatUsdTotal(
+                          fleetTotalUsd(singleNode, HOURS_PER_31_DAY_MONTH),
+                        )}{" "}
+                        for a 31-day month ({HOURS_PER_31_DAY_MONTH} h)
                       </p>
                     </div>
 
@@ -544,9 +558,9 @@ export default function FleetCalculator() {
                 </span>
               </p>
               <p className="mt-2 font-mono text-xs leading-relaxed text-muted-foreground">
-                {nodeCount} {nodeCount === 1 ? "node" : "nodes"} · billed per
+                {nodeCount} {nodeCount === 1 ? "node" : "nodes"} · compute per
                 second · {MINIMUM_BILLED_SECONDS}-second minimum per run ·
-                included SSD at minimum disk
+                included SSD per started hour
               </p>
               <p className="mt-4 border-t border-border pt-4 font-montserrat text-base leading-relaxed text-muted-foreground">
                 About{" "}

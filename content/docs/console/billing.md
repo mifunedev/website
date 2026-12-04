@@ -4,7 +4,7 @@ title: "Billing"
 
 # Billing
 
-The [Mifune Console](/docs) bills paid usage from a prepaid pay-as-you-go (PAYG) wallet. Compute bills by the second while a node status is **Running**, with a 60-second minimum. For the all-in running rate of each node spec, read [Nodes](/docs/console/nodes#node-specs) or [mifune.dev/pricing](https://mifune.dev/pricing).
+The [Mifune Console](/docs) bills paid usage from a prepaid pay-as-you-go (PAYG) wallet. Compute bills by the second while a node status is **Running**, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For the rates of each node spec, read [Nodes](/docs/console/nodes#node-specs) or [mifune.dev/pricing](https://mifune.dev/pricing).
 
 AI usage is not included. Your AI provider bills you directly.
 
@@ -17,12 +17,25 @@ You fund a context with prepaid pay-as-you-go (PAYG) wallet packs. PAYG is the p
 - **Packs**: $10, $25, $50, $75, $100, $250, or $500, with no monthly commitment.
 - **Shared wallet**: an organization shares one wallet across its members and its brains.
 - **No expiry**: usage drains the wallet funds of the context. Wallet funds never expire.
-- **Included**: 3 free paused days per paused node and manual snapshots.
+- **Included**: 3 free paused days per node each UTC calendar month, and manual snapshots.
+- **Auto top-up**: an `admin` can set an amount that the Console adds when the balance falls below a threshold.
 
-### Compute and paused storage
+### Running charges
 
-- **Per-second compute**: the Console bills running compute by the second while a node status is **Running**, with a 60-second minimum. Running rates include the base disk.
-- **Paused storage**: paused nodes incur no compute charge. PAYG includes 3 free paused days. After the free paused window, warm paused storage costs $0.14/GB-mo and cold R2 storage costs $0.05/GB-mo.
+- **Per-second compute**: the Console bills compute by the second while a node status is **Running**, with a 60-second minimum per run.
+- **Running storage**: the included disk bills for each started clock hour while the node status is **Running**. The included disk is 20 GB on `n2` and 25 GB on `n4` and larger. A run across two clock hours pays storage for both clock hours.
+- **Extra disk**: each GB above the included disk costs $0.14 per GB-month. The Console adds it to running storage for each started hour.
+- **Disposable hand**: a disposable hand has no data volume. It pays a boot storage fee of $0.003 for each started hour instead of running storage.
+
+The all-in hourly rate of a spec is compute plus running storage. The all-in rate is an estimate for continuous use. The ledger rounds each charge to the nearest millionth of a dollar.
+
+For example, a 10-minute `n8` run inside one clock hour bills 600 s ÷ 3,600 s × $0.0684/hr = $0.0114 compute. Storage for the started hour adds $0.0070. The run costs $0.0184 in total.
+
+An `n8` node that runs without a stop costs about $55.04 for 730 hours. A 31-day month has 744 hours, and the estimate for a 31-day month is $56.10.
+
+### Paused storage
+
+A paused node incurs no compute charge and no running storage charge. Each paid node gets 3 free paused days each UTC calendar month. The Console adds up the paused time of all the pauses of the node in the month. After the free paused days, the whole disk of the node bills at $0.14 per GB-month (warm storage). For an `n4` node with the included 25 GB disk, warm storage costs $3.50 a month. After a delay, the Console can move the paused disk to cold storage at $0.05 per GB-month. The default delay is 24 hours. The free paused days cover warm and cold storage together.
 
 ## Billing for each context
 
@@ -37,10 +50,9 @@ To open the billing of a context, do these steps:
    ![The Billing page of Example Co shows the Billing current badge, the Payment method card, and the Invoices and history card.](/docs/console/billing-3.png)
    Callouts: 1 is the **Billing current** badge. 2 is the **Update card** button. 3 is the **Open Billing Portal** button.
 
-The status badge at the top of the **Billing** page shows one of these values:
+The status badge at the top of the **Billing** page shows **Billing current**. A context that Mifune does not charge shows **Billing exempt**.
 
-- **Billing current**: the context has a wallet balance in good standing.
-- **Payment attention needed**: the wallet balance is empty.
+The **Credit** card shows the **Total available balance** and the **Pay-As-You-Go wallet**.
 
 ## Who can manage billing
 
@@ -49,6 +61,7 @@ You must have the `admin` role in the context to manage billing. In your persona
 An `admin` can do these actions:
 
 - Buy a prepaid PAYG wallet pack ($10, $25, $50, $75, $100, $250, or $500).
+- Set auto top-up.
 - Add or update the card.
 - Open the billing portal.
 - Read the usage and spend of the context.
@@ -63,11 +76,22 @@ To manage billing, sign in to the Console in your browser. An API token cannot m
 
 A paid node needs a positive prepaid wallet balance. Before you create the first paid node of a context, buy a PAYG pack.
 
-1. On the **Billing** page, select a PAYG pack ($10, $25, $50, $75, $100, $250, or $500). The checkout page of Stripe opens.
-2. Enter the payment details and complete the checkout. The Console opens the **Billing** page again.
-3. Confirm that the **Billing** page shows the new wallet balance.
+1. On the **Billing** page, find **Buy Pay-As-You-Go credit** on the **Credit** card.
+2. In **Amount**, select a pack ($10, $25, $50, $75, $100, $250, or $500).
+3. Select **Buy $** and the amount, for example **Buy $25**. The checkout page of Stripe opens.
+4. Enter the payment details and complete the checkout. The Console opens the **Billing** page again.
+5. Confirm that the **Credit** card shows the new wallet balance.
 
 If you try to create a paid node with no wallet balance, the Console prompts you to fund the context.
+
+## Set auto top-up
+
+1. On the **Credit** card, find **Auto top-up**.
+2. In **Add**, select the amount to add.
+3. In **When the balance falls below (USD)**, type the threshold.
+4. Select **Save auto top-up**.
+
+To stop auto top-up, select **Off** in **Add**, then select **Save auto top-up**.
 
 ## Update the card
 
@@ -84,7 +108,7 @@ The billing portal is a page of Stripe. In the billing portal, you can change th
 
 ## Read your usage and spend
 
-The **Usage & spend** section shows the usage of the current context in the current UTC month. The Console meters running compute by the second (60-second minimum) and tracks paused storage after the free paused window.
+The **Usage & spend** section shows the usage of the current context in the current UTC month. The month starts at 00:00 UTC on the first day of the month. The Console meters compute by the second, with a 60-second minimum per run. The Console meters running storage for each started clock hour, and paused storage after the free paused days.
 
 Only an `admin` sees this section.
 
@@ -109,7 +133,7 @@ The section also shows these items:
 
 When remaining wallet funds drop below 24 hours of active run rate, the Console sends a low-balance warning.
 
-If the wallet balance falls below zero, the status badge shows **Payment attention needed**, and a 24-hour grace window starts. Running paid nodes pause at the end of the grace window.
+If the wallet balance falls below zero, a 24-hour grace window starts. Running paid nodes pause at the end of the grace window.
 
 While the context has no remaining balance, the Console blocks these actions:
 
@@ -122,7 +146,7 @@ To clear the block, an `admin` does these steps:
 1. Open the **Billing** page.
 2. Buy a PAYG wallet pack.
 
-When the wallet balance is positive, the Console removes the block. The status badge shows **Billing current**.
+When the wallet balance is positive, the Console removes the block.
 
 ## Billing managers
 

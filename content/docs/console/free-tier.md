@@ -34,7 +34,6 @@ To create a free node, follow [Getting started](/docs/console/getting-started#cr
 - Manual pause allows at most one paused free node per user. If you already have one paused free node, resume or destroy it before you pause another free node.
 - Idle auto-pause pauses an idle free node after your timeout of 2 to 60 minutes.
 - When the 12-hour starter allowance runs out, cutoff pause pauses both running free nodes.
-- A free node cannot rebuild.
 - You cannot create a snapshot of a free node. The Console keeps only the snapshot that Pause saves.
 - On a free node, Destroy also deletes the snapshot of the node.
 
@@ -49,14 +48,14 @@ The Console shows your remaining starter hours in these locations:
   ![The Billing card of a running free node shows the free hours left.](/docs/console/free-tier-1.png)
   Callouts: 1 is the **Billing** card with **Free hours left**.
 
-- The **Billing** page shows the **Free running hours** card with hours used and hours left.
+- The **Billing** page shows the **Free starter hours** card with **Used** and **Remaining**.
 - The **Nodes** page shows the free hours left.
 
 ## When the free hours run out
 
-When the 12-hour starter allowance runs out, cutoff pause pauses each running free node. If both free nodes run at cutoff, cutoff pause pauses both nodes. Pause saves `/home/sandbox` in a snapshot. Pause does not keep running processes, the data in memory, or the data in Docker volumes. The node status changes to **Paused**.
+When the 12-hour starter allowance runs out, cutoff pause pauses each running free node. If both free nodes run at cutoff, cutoff pause pauses both nodes. The node keeps its disk. Running processes stop, and the node loses the data in memory. The node status changes to **Paused**.
 
-The **Nodes** page shows a banner with the **Continue on paid usage** button. The node page shows the **Workspace expires** date and the **Paid rate** of the node.
+The **Nodes** page shows a banner with the **Continue on paid usage** button. The node page shows the **Free starter hours used** card with the **Files expire** date and the **Paid rate** of the node. The paid rate shows compute per hour plus storage per started hour.
 
 To keep running the node after the starter allowance ends, select **Continue on paid usage**. The node moves to paid billing.
 
@@ -72,11 +71,11 @@ To keep the workspace beyond the 7-day retention window, select **Continue on pa
 
 **Continue on paid usage** moves a free node to paid billing. These changes occur:
 
-- The node uses per-second compute billing at the rate of its spec (`n2` or `n4`). The node does not return to the free tier.
+- The node moves to hourly billing at the rates of its spec (`n2` or `n4`). The node does not return to the free tier.
 - The 7-day free-tier workspace expiry no longer applies.
 - The node stays paused. Billing starts when you resume the node.
 
-After the change, the node is a paid node. The Console bills compute by the second while the node status is **Running**, with a 60-second minimum. For the billing rules of a paid node, read [Billing](/docs/console/billing). For the price, read [mifune.dev/pricing](https://mifune.dev/pricing).
+After the change, the node is a paid node. While the node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For the billing rules of a paid node, read [Billing](/docs/console/billing). For the price, read [mifune.dev/pricing](https://mifune.dev/pricing).
 
 ### Who can continue on paid usage
 
@@ -90,7 +89,7 @@ The personal space must have prepaid wallet funds. Without a balance, buy a PAYG
 2. Select **Continue on paid usage**. A confirmation dialog opens.
 
    ![A paused free node shows the Continue on paid usage button.](/docs/console/free-tier-2.png)
-   Callouts: 1 is the **Billing** card. 2 is the **Continue on paid usage** button.
+   Callouts: 1 is the **Free starter hours used** card. 2 is the **Continue on paid usage** button.
 
-3. Select **Continue on paid usage**. The Console shows a message that the node now runs on paid usage.
+3. In the confirmation dialog, select **Continue on paid usage**. The Console shows a message that the node now runs on paid usage.
 4. To start the node, select **Resume**, then select **Resume node**.
