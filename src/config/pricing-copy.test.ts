@@ -7,6 +7,8 @@ import {
   homeHeroSummary,
   homePricingSummary,
   MONTHLY_PLAN_COPY,
+  monthlyCapBillingFacts,
+  monthlyCapTerms,
   pauseBillingFact,
   paygCardCopy,
   planCards,
@@ -27,11 +29,30 @@ test("the short-session example follows the ledger rounding for compute segments
   assert.match(shortSessionExample(), /= \$0\.0114 compute, plus \$0\.0070 storage for the started hour, \$0\.0184 in total\./);
 });
 
-test("the 8 GB estimate names 730 hours and the 31-day month of 744 hours", () => {
+test("the 8 GB estimate names $55.04 for 730 hours and the capped $56.00 for a 744-hour month", () => {
   assert.equal(
     eightGbMonthEstimate(),
-    "An 8 GB node that runs without a stop costs about $55.04 for 730 hours, or about $56.10 for a 31-day month (744 hours).",
+    "An 8 GB node that runs without a stop costs $55.04 for 730 hours and $56.00 for a 31-day month (744 hours), because running charges stop at $56 per UTC month.",
   );
+});
+
+test("the monthly ceiling terms name the eligible size, the rate, the ceiling, and the separate charges", () => {
+  assert.equal(
+    monthlyCapTerms(),
+    "A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. The node keeps running after it reaches $56. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.",
+  );
+  for (const monthlyPlans of [false, true]) {
+    const card = paygCardCopy(monthlyPlans);
+    assert.ok(
+      card.bullets.includes(
+        "8 GB nodes: $0.0754/hr, up to $56 per UTC month for running charges, and the node keeps running",
+      ),
+    );
+    assert.match(card.capNote, /^Extra disk \(\$0\.14\/GB-month\) and paused storage/);
+  }
+  assert.deepEqual(monthlyCapBillingFacts(), [
+    { title: "Monthly ceiling on 8 GB nodes", detail: monthlyCapTerms() },
+  ]);
 });
 
 function allCopy(monthlyPlans: boolean): string[] {
@@ -53,6 +74,7 @@ function allCopy(monthlyPlans: boolean): string[] {
     ...Object.values(paygCardCopy(monthlyPlans)).flat(),
     ...Object.values(walletBillingFact(monthlyPlans)),
     ...Object.values(pauseBillingFact(monthlyPlans)),
+    ...monthlyCapBillingFacts().flatMap((fact) => Object.values(fact)),
   ];
 }
 

@@ -22,6 +22,7 @@ import { OFFERING_URLS } from "@/config/offerings";
 import {
   eightGbMonthEstimate,
   meteringExplanation,
+  monthlyCapBillingFacts,
   pauseBillingFact,
   paygCardCopy,
   planCards,
@@ -93,6 +94,7 @@ const billingFacts = [
     title: "Continuous-use estimates",
     detail: `${eightGbMonthEstimate()} The calculator below shows each size.`,
   },
+  ...monthlyCapBillingFacts(),
   walletBillingFact(monthlyPlans),
   {
     title: "Queued and failed time is free",
@@ -247,6 +249,11 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
               <span>{bullet}</span>
             </li>
           ))}
+          {payg.capNote ? (
+            <li className="font-mono text-xs leading-relaxed text-muted-foreground">
+              {payg.capNote}
+            </li>
+          ) : null}
         </ul>
       </div>
     </article>

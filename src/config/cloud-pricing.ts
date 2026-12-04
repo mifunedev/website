@@ -1,3 +1,5 @@
+import { CAP_PUBLISHED } from "./billing-cap.ts";
+
 export type NodeSpec = "n2" | "n4" | "n8" | "n16" | "n32" | "n64";
 
 export type CloudNodePlan = {
@@ -9,6 +11,7 @@ export type CloudNodePlan = {
   hourlyUsd: number;
   computeHourlyUsd: number;
   storageHourlyUsd: number;
+  monthlyRunningCapUsd?: number;
 };
 
 export const DEFAULT_NODE_SPEC: NodeSpec = "n4";
@@ -56,6 +59,7 @@ const nodePlanRates: NodePlanRates[] = [
     diskGb: 25,
     computeHourlyUsd: 0.0684,
     storageHourlyUsd: 0.007,
+    monthlyRunningCapUsd: 56,
   },
   {
     spec: "n16",
@@ -333,8 +337,51 @@ export function fleetHourlyUsd(fleet: FleetQuantities): number {
   return fleetHourlyTenThousandths(fleet) / 10000;
 }
 
+export function monthlyRunningCapUsd(
+  plan: CloudNodePlan,
+  capPublished: boolean = CAP_PUBLISHED,
+): number | null {
+  return capPublished ? (plan.monthlyRunningCapUsd ?? null) : null;
+}
+
+export const cappedPlans: CloudNodePlan[] = cloudNodePlans.filter(
+  (plan) => monthlyRunningCapUsd(plan) !== null,
+);
+
+function nodeMonthTenThousandths(
+  plan: CloudNodePlan,
+  hours: number,
+  capPublished: boolean = CAP_PUBLISHED,
+): number {
+  const uncapped = toTenThousandths(plan.hourlyUsd) * hours;
+  const cap = monthlyRunningCapUsd(plan, capPublished);
+  return cap === null ? uncapped : Math.min(uncapped, toTenThousandths(cap));
+}
+
+export function nodeMonthUsd(
+  plan: CloudNodePlan,
+  hours: number,
+  capPublished: boolean = CAP_PUBLISHED,
+): number {
+  return nodeMonthTenThousandths(plan, hours, capPublished) / 10000;
+}
+
+export function isCappedMonth(plan: CloudNodePlan, hours: number): boolean {
+  return nodeMonthTenThousandths(plan, hours) < toTenThousandths(plan.hourlyUsd) * hours;
+}
+
 export function fleetTotalUsd(fleet: FleetQuantities, hours: number): number {
-  return (fleetHourlyTenThousandths(fleet) * hours) / 10000;
+  return (
+    cloudNodePlans.reduce(
+      (total, plan) =>
+        total + nodeMonthTenThousandths(plan, hours) * (fleet[plan.spec] ?? 0),
+      0,
+    ) / 10000
+  );
+}
+
+export function formatCapUsd(usd: number): string {
+  return Number.isInteger(usd) ? `$${usd}` : `$${usd.toFixed(2)}`;
 }
 
 export function formatUsdTotal(usd: number): string {

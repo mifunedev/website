@@ -1,9 +1,12 @@
 import {
+  cappedPlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
   emptyFleet,
   entryPlan,
+  EXTRA_DISK_USD_PER_GB_MONTH,
   fleetTotalUsd,
+  formatCapUsd,
   formatHourlyUsd,
   formatPausedMonthlyList,
   formatSpecList,
@@ -17,15 +20,18 @@ import {
   GRACE_WINDOW_HOURS,
   HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
+  isCappedMonth,
   LOW_BALANCE_WARNING_HOURS,
   MAX_PLAN_MONTHLY_USD,
   MINIMUM_BILLED_SECONDS,
+  monthlyRunningCapUsd,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PLAN_FREE_PAUSED_DAYS,
   planBySpec,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
+  type CloudNodePlan,
 } from "./cloud-pricing.ts";
 
 export const MONTHLY_PLAN_COPY =
@@ -78,7 +84,45 @@ export function meteringExplanation(): string {
 export function eightGbMonthEstimate(): string {
   const plan = planBySpec("n8");
   const node = { ...emptyFleet(), [plan.spec]: 1 };
-  return `An ${plan.label} node that runs without a stop costs about ${formatUsdTotal(fleetTotalUsd(node, HOURS_PER_MONTH))} for ${HOURS_PER_MONTH} hours, or about ${formatUsdTotal(fleetTotalUsd(node, HOURS_PER_31_DAY_MONTH))} for a 31-day month (${HOURS_PER_31_DAY_MONTH} hours).`;
+  const month = formatUsdTotal(fleetTotalUsd(node, HOURS_PER_MONTH));
+  const longMonth = formatUsdTotal(fleetTotalUsd(node, HOURS_PER_31_DAY_MONTH));
+  const cap = monthlyRunningCapUsd(plan);
+  if (cap !== null && isCappedMonth(plan, HOURS_PER_31_DAY_MONTH)) {
+    return `An ${plan.label} node that runs without a stop costs ${month} for ${HOURS_PER_MONTH} hours and ${longMonth} for a 31-day month (${HOURS_PER_31_DAY_MONTH} hours), because running charges stop at ${formatCapUsd(cap)} per UTC month.`;
+  }
+  return `An ${plan.label} node that runs without a stop costs about ${month} for ${HOURS_PER_MONTH} hours, or about ${longMonth} for a 31-day month (${HOURS_PER_31_DAY_MONTH} hours).`;
+}
+
+type CappedPlan = { plan: CloudNodePlan; cap: string };
+
+function cappedPlanTerms(): CappedPlan[] {
+  return cappedPlans.flatMap((plan) => {
+    const cap = monthlyRunningCapUsd(plan);
+    return cap === null ? [] : [{ plan, cap: formatCapUsd(cap) }];
+  });
+}
+
+const OUTSIDE_CAP_SENTENCE = `Extra disk ($${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month) and paused storage ($${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month warm, $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} cold) bill separately. Disposable nodes and other sizes have no ceiling.`;
+
+export function monthlyCapTerms(): string {
+  const terms = cappedPlanTerms();
+  if (terms.length === 0) return "";
+  const sentences = terms.map(
+    ({ plan, cap }) =>
+      `A persistent ${plan.label} node (${plan.vcpu} vCPU) bills ${formatHourlyUsd(fullHourUsd(plan))}/hr, up to ${cap} per UTC month for running charges: compute plus the included ${plan.diskGb} GB disk. The node keeps running after it reaches ${cap}.`,
+  );
+  return `${sentences.join(" ")} ${OUTSIDE_CAP_SENTENCE}`;
+}
+
+export function monthlyCapBullets(): string[] {
+  return cappedPlanTerms().map(
+    ({ plan, cap }) =>
+      `${plan.label} nodes: ${formatHourlyUsd(fullHourUsd(plan))}/hr, up to ${cap} per UTC month for running charges, and the node keeps running`,
+  );
+}
+
+function monthlyCapNote(): string {
+  return cappedPlanTerms().length === 0 ? "" : OUTSIDE_CAP_SENTENCE;
 }
 
 export function pricingPageDescription(monthlyPlans: boolean): string {
@@ -243,6 +287,7 @@ export type PaygCardCopy = {
   eyebrow: string;
   summary: string;
   bullets: string[];
+  capNote: string;
 };
 
 export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
@@ -251,6 +296,7 @@ export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
     "Share across members and multiple brains",
     `${FREE_PAUSED_DAYS} free paused days per node`,
     "Manual snapshots",
+    ...monthlyCapBullets(),
   ];
   return monthlyPlans
     ? {
@@ -258,12 +304,14 @@ export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
         summary:
           "Prepay shared credit for your org. No monthly commitment, and credit never expires.",
         bullets: [...sharedBullets, "Also covers overage on any monthly plan"],
+        capNote: monthlyCapNote(),
       }
     : {
         eyebrow: "Recommended · Solo devs, teams, agencies & orgs",
         summary:
           "Prepay credit that scales from one brain to a whole org fleet. Share it across members, with no monthly commitment, and credit never expires.",
         bullets: [...sharedBullets, `All sizes from ${entryHourlyLabel}`],
+        capNote: monthlyCapNote(),
       };
 }
 
@@ -283,6 +331,13 @@ export function walletBillingFact(monthlyPlans: boolean): BillingFact {
         title: "Pay-As-You-Go wallet",
         detail: `Usage spends prepaid PAYG credit, which never expires. ${warning}`,
       };
+}
+
+export function monthlyCapBillingFacts(): BillingFact[] {
+  const terms = cappedPlanTerms();
+  if (terms.length === 0) return [];
+  const labels = terms.map(({ plan }) => plan.label).join(" and ");
+  return [{ title: `Monthly ceiling on ${labels} nodes`, detail: monthlyCapTerms() }];
 }
 
 export function pauseBillingFact(monthlyPlans: boolean): BillingFact {

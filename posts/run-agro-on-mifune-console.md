@@ -55,7 +55,9 @@ After the free paused days, the whole paused disk costs $0.14 per GB-month in wa
 | `n32` | 8 | 32 GB | 25 GB SSD | $0.3706 | $0.0070 | $0.3776 |
 | `n64` | 8 | 64 GB | 25 GB SSD | $0.4613 | $0.0070 | $0.4683 |
 
-An `n8` node that runs without a stop costs about $55.04 for 730 hours. A 31-day month has 744 hours, and the estimate for a 31-day month is $56.10.
+An `n8` node that runs without a stop costs $55.04 for 730 hours. A 31-day month has 744 hours. For a 31-day month, the `n8` node costs $56.00 because of the monthly ceiling.
+
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. The node keeps running after it reaches $56. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling.
 
 You can choose a larger disk in steps of 10 GB above the included size, up to 500 GB. Extra disk costs $0.14 per GB-month, billed for each started hour while the node runs. This rule applies to every node with a data volume, free nodes included. On a free node, the included disk stays free, and extra disk bills from prepaid credit.
 

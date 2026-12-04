@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
+  nodeMonthUsd,
   planBySpec,
   type NodeSpec,
 } from "./cloud-pricing.ts";
@@ -74,12 +75,15 @@ test("the 8 GB node publishes $55.04 for 730 h and the uncapped $56.10 for a 744
   assert.equal(allInCents("n8", HOURS_PER_31_DAY_MONTH), 5610);
 });
 
-test("the 744 h expectedUsd of $56.00 is the post-enforcement figure and stays out of the site config", () => {
+test("the 744 h expectedUsd of $56.00 equals the n8 monthly running cap in the site config", () => {
   const month744 = scenario("node-8gb-744h");
+  const plan = planBySpec(month744.spec);
   assert.equal(month744.expectedUsd, 56);
+  assert.equal(plan.monthlyRunningCapUsd, month744.expectedUsd);
+  assert.equal(nodeMonthUsd(plan, month744.hours), month744.expectedUsd);
+  assert.equal(Math.round(nodeMonthUsd(plan, HOURS_PER_MONTH) * 100), Math.round(scenario("node-8gb-730h").expectedUsd * 100));
   assert.ok(month744.expectedUsd < (month744.uncappedUsd ?? 0));
-  assert.notEqual(
-    allInCents(month744.spec, month744.hours),
-    Math.round(month744.expectedUsd * 100),
-  );
+  for (const other of ["n2", "n4", "n16", "n32", "n64"] as const) {
+    assert.equal(planBySpec(other).monthlyRunningCapUsd, undefined, other);
+  }
 });
