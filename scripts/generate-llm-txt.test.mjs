@@ -22,3 +22,13 @@ test("llm.txt follows the monthly plans flag", () => {
   assert.match(committed, /prepaid pay-as-you-go \(PAYG\) wallet/);
   assert.match(committed, /a negative balance starts a 24-hour grace window/);
 });
+
+test("llm.txt does not disclose the internal margin target", () => {
+  for (const [label, content] of [
+    ["LLM_TXT_CONTENT", LLM_TXT_CONTENT],
+    ["public/llm.txt", committed],
+  ]) {
+    assert.doesNotMatch(content, /\d+\s*%-net/i, `${label} contains a %-net margin target`);
+    assert.doesNotMatch(content, /net pricing/i, `${label} contains net pricing copy`);
+  }
+});
