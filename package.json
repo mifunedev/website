@@ -14,7 +14,7 @@
     "check:docs-drift": "node scripts/check-docs-drift.mjs",
     "check:ste": "node scripts/check-ste.mjs",
     "check:pricing-drift": "node scripts/check-pricing-drift.mjs",
-    "test": "node --test src/config/cloud-pricing.test.ts src/config/billing-examples.test.ts src/config/features.test.ts src/config/monthly-plans-guard.test.ts src/config/pricing-copy.test.ts src/data/faqs.test.ts src/lib/analytics-consent.test.ts scripts/oh-source.test.mjs scripts/sync-agro-docs.test.mjs scripts/sync-external-scripts.test.mjs scripts/build-oh-cli.test.mjs scripts/prebuild.test.mjs scripts/check-docs-drift.test.mjs scripts/check-ste.test.mjs scripts/generate-llm-txt.test.mjs scripts/check-pricing-drift.test.mjs"
+    "test": "node --test src/config/cloud-pricing.test.ts src/config/billing-examples.test.ts src/config/features.test.ts src/config/monthly-plans-guard.test.ts src/config/pricing-copy.test.ts src/data/faqs.test.ts src/data/competitors.test.ts src/lib/analytics-consent.test.ts scripts/oh-source.test.mjs scripts/sync-agro-docs.test.mjs scripts/sync-external-scripts.test.mjs scripts/build-oh-cli.test.mjs scripts/prebuild.test.mjs scripts/check-docs-drift.test.mjs scripts/check-ste.test.mjs scripts/generate-llm-txt.test.mjs scripts/check-pricing-drift.test.mjs"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.5",

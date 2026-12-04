@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 
 import {
   CAP_PUBLISHED,
+  checkComparison,
   checkFixture,
+  COMPARISON,
   checkRepo,
   checkText,
   FIXTURE,
@@ -73,4 +75,16 @@ test("a fixture total that disagrees with the config fails with its line", () =>
     true,
   );
   assert.deepEqual(checkFixture(fixture, text), []);
+});
+
+test("the comparison's Mifune cells match the fixture, and a drifted fixture fails", () => {
+  const competitors = JSON.parse(readFileSync(join(ROOT, COMPARISON), "utf8"));
+  assert.deepEqual(checkComparison(competitors, fixture, false), []);
+  assert.deepEqual(checkComparison(competitors, fixture, true), []);
+  const seeded = structuredClone(fixture);
+  seeded.scenarios.find((s) => s.id === "brain-4gb-730h").expectedUsd = 35.2;
+  const findings = checkComparison(competitors, seeded, false);
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].file, COMPARISON);
+  assert.equal(findings[0].figure, "$35.19");
 });

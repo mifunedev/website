@@ -412,6 +412,13 @@ export default function PricingPage() {
               <p className="mt-5 font-montserrat text-lg leading-relaxed text-muted-foreground">
                 Estimate a Brain + Hands workflow or price a custom fleet.
               </p>
+              <Link
+                href="/pricing/compare"
+                className="decoration-oh-accent/40 mt-3 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+              >
+                Compare these workloads with other providers{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
 
             <FleetCalculator />

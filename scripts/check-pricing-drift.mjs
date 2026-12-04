@@ -23,12 +23,21 @@ import {
   TOP_UP_AMOUNTS_USD,
 } from "../src/config/cloud-pricing.ts";
 import { shortSessionCharge } from "../src/config/pricing-copy.ts";
+import {
+  CAP_PUBLISHED,
+  CAPPED_SCENARIO_ID,
+  publishedScenarioUsd,
+} from "../src/config/billing-cap.ts";
+import {
+  buildComparison,
+  MIFUNE_PROVIDER_ID,
+} from "../src/data/competitors.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-export const CAP_PUBLISHED = false;
-export const CAPPED_SCENARIO_ID = "node-8gb-744h";
+export { CAP_PUBLISHED, CAPPED_SCENARIO_ID, publishedScenarioUsd };
 export const FIXTURE = "src/config/billing-examples.v1.json";
+export const COMPARISON = "src/data/competitors.v1.json";
 export const SCANNED_FILES = [
   "content/docs/index.md",
   "posts/run-agro-on-mifune-console.md",
@@ -51,13 +60,6 @@ function hoursUsd(spec, hours) {
 
 export function loadFixture(root = ROOT) {
   return JSON.parse(readFileSync(join(root, FIXTURE), "utf8"));
-}
-
-export function publishedScenarioUsd(scenario, capPublished = CAP_PUBLISHED) {
-  if (scenario.id === CAPPED_SCENARIO_ID && !capPublished) {
-    return scenario.uncappedUsd;
-  }
-  return scenario.expectedUsd;
 }
 
 export function knownFigures({ fixture, capPublished = CAP_PUBLISHED }) {
@@ -167,6 +169,24 @@ export function checkFixture(fixture, fixtureText) {
   return findings;
 }
 
+export function checkComparison(competitors, fixture, capPublished = CAP_PUBLISHED) {
+  const findings = [];
+  for (const scenario of buildComparison(competitors, fixture, capPublished)) {
+    const example = fixture.scenarios.find((s) => s.id === scenario.id);
+    const mifune = scenario.rows.find((row) => row.provider.id === MIFUNE_PROVIDER_ID);
+    const published = Math.round(publishedScenarioUsd(example, capPublished) * 100);
+    if (!mifune || mifune.cost.creditCents !== published) {
+      findings.push({
+        file: COMPARISON,
+        line: 0,
+        figure: mifune ? `$${(mifune.cost.creditCents / 100).toFixed(2)}` : "missing",
+        reason: `Mifune ${scenario.id} does not match ${FIXTURE}`,
+      });
+    }
+  }
+  return findings;
+}
+
 export function scannedFiles(root = ROOT) {
   const fromDirs = SCANNED_DIRS.flatMap((dir) =>
     readdirSync(join(root, dir))
@@ -180,8 +200,10 @@ export function checkRepo(root = ROOT, capPublished = CAP_PUBLISHED) {
   const fixtureText = readFileSync(join(root, FIXTURE), "utf8");
   const fixture = JSON.parse(fixtureText);
   const figures = knownFigures({ fixture, capPublished });
+  const competitors = JSON.parse(readFileSync(join(root, COMPARISON), "utf8"));
   return [
     ...checkFixture(fixture, fixtureText),
+    ...checkComparison(competitors, fixture, capPublished),
     ...scannedFiles(root).flatMap((file) =>
       checkText(file, readFileSync(join(root, file), "utf8"), figures),
     ),
@@ -203,6 +225,6 @@ if (invokedDirectly) {
     process.exit(1);
   }
   console.log(
-    `[pricing-drift] PASS — ${files} file(s) and ${FIXTURE} match cloud-pricing.ts (CAP_PUBLISHED=${CAP_PUBLISHED})`,
+    `[pricing-drift] PASS — ${files} file(s) and ${FIXTURE} match cloud-pricing.ts, and the ${COMPARISON} Mifune cells match the fixture (CAP_PUBLISHED=${CAP_PUBLISHED})`,
   );
 }
