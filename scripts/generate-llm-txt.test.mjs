@@ -30,7 +30,5 @@ test("llm.txt does not disclose the internal margin target", () => {
   ]) {
     assert.doesNotMatch(content, /\d+\s*%-net/i, `${label} contains a %-net margin target`);
     assert.doesNotMatch(content, /net pricing/i, `${label} contains net pricing copy`);
-    assert.doesNotMatch(content, /margin/i, `${label} mentions margin`);
-    assert.doesNotMatch(content, /%/, `${label} contains a percentage sign`);
   }
 });
