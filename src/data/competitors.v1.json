@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-03",
+  "scope": "One operator. Prices exclude model usage and tax. Each provider has different guarantees and disk allowances.",
+  "workloads": {
+    "hand-4gb-50h": {
+      "nodes": [{ "memoryGb": 4, "hours": 50 }],
+      "peakMemoryGb": 4,
+      "assumption": "You delete the hand after use, so its disk exists for 50 hours only."
+    },
+    "brain-4gb-730h": {
+      "nodes": [{ "memoryGb": 4, "hours": 730 }],
+      "peakMemoryGb": 4,
+      "assumption": "The brain runs for the full 730-hour month."
+    },
+    "brain-4gb-730h-plus-hands-150h": {
+      "nodes": [
+        { "memoryGb": 4, "hours": 730 },
+        { "memoryGb": 4, "hours": 150 }
+      ],
+      "peakMemoryGb": 8,
+      "assumption": "One 4 GB hand runs at a time, alongside the brain, for 150 hours in total."
+    },
+    "node-8gb-730h": {
+      "nodes": [{ "memoryGb": 8, "hours": 730 }],
+      "peakMemoryGb": 8,
+      "assumption": "The node runs for the full 730-hour month."
+    },
+    "node-8gb-744h": {
+      "nodes": [{ "memoryGb": 8, "hours": 744 }],
+      "peakMemoryGb": 8,
+      "assumption": "The node runs for a full 31-day month (744 hours)."
+    }
+  },
+  "providers": [
+    {
+      "id": "agent37",
+      "name": "Agent 37 Cloud",
+      "sourceUrl": "https://www.agent37.com/cloud",
+      "verifiedOn": "2026-12-03",
+      "pricing": {
+        "model": "component",
+        "vcpuHourUsd": 0.0011,
+        "memoryGbHourUsd": 0.00096,
+        "diskGbHourUsd": 0.00012,
+        "freeDiskGb": 0,
+        "minimumPaymentUsd": 0,
+        "sizes": {
+          "4": { "vcpu": 2, "memoryGb": 4, "diskGb": 4 },
+          "8": { "vcpu": 4, "memoryGb": 8, "diskGb": 4 }
+        },
+        "estimateReason": "The provider does not publish a disk size. The 4 GB disk is the size that reproduces the provider's own $4.76 monthly figure."
+      },
+      "terms": {
+        "vcpu": "2 (4 GB size), 4 (8 GB size)",
+        "memory": "4 GB or 8 GB",
+        "disk": "4 GB est. (hard quota, size unknown)",
+        "cpuClass": "unknown",
+        "isolation": "User-space kernel sandbox with its own filesystem and a hard disk quota",
+        "seats": "unknown",
+        "credits": "$5 one-time credit when a card is on file",
+        "minimumPayment": "None (prepaid balance)",
+        "storage": "Disk bills from creation until deletion, awake or asleep."
+      },
+      "operator": "Agent 37 operates the sandbox platform. You build and operate the agent that runs in it.",
+      "capacity": "Each sandbox meters on its own. One prepaid balance pays for all sandboxes.",
+      "pause": "A stopped or sleeping sandbox keeps its disk. Compute stops and the disk continues to bill.",
+      "betterFit": "When you want a low-cost, always-on agent sandbox for each of your customers and do not need a managed AGRO workspace, choose Agent 37."
+    },
+    {
+      "id": "mifune",
+      "name": "Mifune Console",
+      "sourceUrl": "https://mifune.dev/pricing",
+      "verifiedOn": "2026-12-03",
+      "pricing": { "model": "mifune-catalog" },
+      "terms": {
+        "cpuClass": "unknown",
+        "isolation": "Dedicated VM for each node",
+        "seats": "No per-seat fee. Org members share one wallet.",
+        "credits": "Free Beta starter hours (reviewed access)",
+        "storage": "Included disk bills with the running rate. Paused disk bills separately after the free paused days."
+      },
+      "operator": "Mifune operates the managed AGRO workspace. You operate your agents and repositories.",
+      "capacity": "Each node is a dedicated VM. Org members and brains share one prepaid wallet.",
+      "pause": "A paused node keeps its disk. The running charge stops, and paused storage bills after the free paused days.",
+      "betterFit": "Choose Mifune for a managed AGRO workspace for coding agents, with included disk and a workspace that you can move to self-hosted AGRO."
+    },
+    {
+      "id": "exe-dev",
+      "name": "exe.dev Personal",
+      "sourceUrl": "https://exe.dev/docs/billing/personal",
+      "verifiedOn": "2026-12-03",
+      "pricing": {
+        "model": "reserved-capacity",
+        "tiers": [
+          { "memoryGb": 4, "vcpu": 2, "diskGb": 100, "monthlyUsd": 15 },
+          { "memoryGb": 8, "vcpu": 4, "diskGb": 200, "monthlyUsd": 35 }
+        ],
+        "multiNodeEstimateReason": "All VMs share one capacity. This estimate assumes that a hand that runs alongside the brain needs the next capacity tier."
+      },
+      "terms": {
+        "vcpu": "2 or 4 (capacity tier)",
+        "memory": "4 GB or 8 GB (capacity tier)",
+        "disk": "100 GB or 200 GB, shared across VMs",
+        "cpuClass": "unknown",
+        "isolation": "VM",
+        "seats": "One person (Personal plan)",
+        "credits": "None included",
+        "minimumPayment": "Smallest capacity tier each month",
+        "storage": "All VMs share one disk allowance."
+      },
+      "operator": "exe.dev operates the VMs. You operate the software that runs in them.",
+      "capacity": "You reserve one capacity, and up to 50 VMs share it.",
+      "pause": "unknown. The pricing page does not say.",
+      "betterFit": "When one person runs up to 50 VMs inside one fixed monthly capacity for a flat monthly fee, choose exe.dev Personal."
+    },
+    {
+      "id": "boat",
+      "name": "boat",
+      "sourceUrl": "https://docs.boat.dev/pricing",
+      "verifiedOn": "2026-12-03",
+      "pricing": {
+        "model": "seat-allowance",
+        "seatMonthlyUsd": 20,
+        "includedDefaultHours": 555,
+        "defaultHourUsd": 0.036,
+        "sizes": {
+          "4": { "vcpu": 2, "memoryGb": 4, "diskGb": 51, "hourUsd": 0.018 },
+          "8": { "vcpu": 4, "memoryGb": 8, "diskGb": 51, "hourUsd": 0.036 }
+        },
+        "overageEstimateReason": "This estimate assumes that usage above the seat allowance bills from the wallet at the published hourly rate."
+      },
+      "terms": {
+        "vcpu": "2 (small), 4 (default)",
+        "memory": "4 GB or 8 GB",
+        "disk": "51 GB",
+        "cpuClass": "Shared vCPUs, AMD Ryzen hosts, no CPU model promised",
+        "isolation": "Full VM for each sandbox",
+        "seats": "Plan price for each seat",
+        "credits": "Each seat includes 555 h of the default size",
+        "minimumPayment": "One seat each month",
+        "storage": "A stopped sandbox keeps its disk for at least 14 days. Extra saved snapshots bill per day."
+      },
+      "operator": "boat operates the sandboxes. You operate the software that runs in them.",
+      "capacity": "Each seat adds the plan's included usage. unknown: whether seats pool their allowance.",
+      "pause": "A stopped sandbox keeps its disk for at least 14 days. Saved snapshots continue to bill.",
+      "betterFit": "When you buy seats anyway and the seat allowance can fund sandbox work, choose boat. For three teammates, three seats include usage across those seats."
+    },
+    {
+      "id": "digitalocean",
+      "name": "DigitalOcean Basic with self-hosted AGRO",
+      "sourceUrl": "https://www.digitalocean.com/pricing/droplets",
+      "verifiedOn": "2026-12-03",
+      "pricing": {
+        "model": "hourly-capped",
+        "sizes": {
+          "4": { "vcpu": 2, "memoryGb": 4, "diskGb": 80, "hourUsd": 0.03571, "monthlyCapUsd": 24 },
+          "8": { "vcpu": 4, "memoryGb": 8, "diskGb": 160, "hourUsd": 0.07143, "monthlyCapUsd": 48 }
+        }
+      },
+      "terms": {
+        "vcpu": "2 or 4",
+        "memory": "4 GiB or 8 GiB",
+        "disk": "80 GiB or 160 GiB SSD",
+        "cpuClass": "Shared CPU (Basic)",
+        "isolation": "VM (Droplet)",
+        "seats": "unknown",
+        "credits": "unknown",
+        "minimumPayment": "None. Per-second billing with a 60-second minimum.",
+        "storage": "Disk included. Billing for a powered-off Droplet: unknown."
+      },
+      "operator": "You operate the VM and the AGRO workspace.",
+      "capacity": "Each Droplet is one VM with shared CPU. The monthly cap limits the charge for each Droplet.",
+      "pause": "A powered-off Droplet keeps its disk. Billing while powered off: unknown.",
+      "betterFit": "When your team wants to own and operate the VM and needs a larger disk at a flat monthly cap, choose DigitalOcean with self-hosted AGRO."
+    },
+    {
+      "id": "daytona",
+      "name": "Daytona",
+      "sourceUrl": "https://www.daytona.io/pricing",
+      "verifiedOn": "2026-12-03",
+      "pricing": {
+        "model": "component",
+        "vcpuHourUsd": 0.0504,
+        "memoryGbHourUsd": 0.0162,
+        "diskGbHourUsd": 0.000108,
+        "freeDiskGb": 5,
+        "minimumPaymentUsd": 0,
+        "sizes": {
+          "4": { "vcpu": 2, "memoryGb": 4, "diskGb": 25 },
+          "8": { "vcpu": 4, "memoryGb": 8, "diskGb": 25 }
+        },
+        "estimateReason": "The provider publishes component rates, not sizes. This estimate uses 25 GiB of disk and applies the 5 free GiB to each sandbox."
+      },
+      "terms": {
+        "vcpu": "2 or 4",
+        "memory": "4 GiB or 8 GiB",
+        "disk": "25 GiB est. (5 GiB free)",
+        "cpuClass": "unknown",
+        "isolation": "unknown",
+        "seats": "unknown",
+        "credits": "$200 free compute (one-time or recurring: unknown)",
+        "minimumPayment": "unknown",
+        "storage": "Storage bills per GiB-hour after the first 5 GiB."
+      },
+      "operator": "Daytona operates the sandbox platform. You operate the software that runs in it.",
+      "capacity": "Each sandbox meters vCPU, memory, and storage on its own.",
+      "pause": "unknown. The pricing page does not say.",
+      "betterFit": "Choose Daytona for short sandboxes that run AI-generated code, with usage billing and a large starting credit. Always-on use costs more at its component rates."
+    }
+  ]
+}
