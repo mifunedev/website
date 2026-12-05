@@ -24,13 +24,13 @@ Containers max out the second axis. Full VMs max out the first axis. The microVM
 ```mermaid
 flowchart TB
     subgraph vm["Full VM"]
-        vmA[/"Agent"/] --> vmK["Own guest kernel"] --> vmD["Emulated BIOS · PCI<br/>disks · NICs"]
+        vmA[/"Agent"/] --> vmK["Own guest<br/>kernel"] --> vmD["Emulated<br/>BIOS · PCI<br/>disks · NICs"]
     end
     subgraph mv["microVM"]
-        mvA[/"Agent"/] --> mvK["Own minimal kernel"] --> mvD["virtio only<br/>net · block · vsock"]
+        mvA[/"Agent"/] --> mvK["Own minimal<br/>kernel"] --> mvD["virtio only<br/>net · block<br/>vsock"]
     end
     subgraph ct["Container"]
-        ctA[/"Agent"/] --> ctF["namespaces · cgroups<br/>seccomp"]
+        ctA[/"Agent"/] --> ctF["namespaces<br/>cgroups<br/>seccomp"]
     end
     HK["<b>Host kernel</b>"]
     HW[("Hardware")]
