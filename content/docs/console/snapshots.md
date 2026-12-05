@@ -108,7 +108,7 @@ A new node from a snapshot starts with the full workspace of the snapshot. The s
 The new node gets these properties:
 
 - The node copies the whole workspace, including each login and each credential in the workspace.
-- An SSH key is optional for browser free nodes and browser access, and required for direct SSH or the `agro` CLI. Only the SSH keys that you select can sign in over SSH. You can always connect in the browser.
+- An SSH key is optional for browser free nodes and browser access, and required for direct SSH to the public address of the node. `agro hands` can reach a hand over [Tailscale SSH](/docs/console/connect#connect-over-tailscale) with no key. Only the SSH keys that you select can sign in over SSH on the public address. You can always connect in the browser.
 - The node gets a new IP address. Read the address on the node page before you connect.
 
 ## Delete a snapshot

@@ -4,7 +4,7 @@ title: "Getting started"
 
 # Getting started
 
-This guide takes you from sign-in to a running free node. You need a GitHub account. The free tier is a reviewed closed beta. You do not need a credit card. An SSH key is optional for browser free nodes, and required for direct SSH or the `agro` CLI.
+This guide takes you from sign-in to a running free node. You need a GitHub account. The free tier is a reviewed closed beta. You do not need a credit card. An SSH key is optional for browser free nodes, and required for direct SSH to the public address of a node. `agro hands` on a brain in the same tailnet reaches a console hand over Tailscale SSH with no key.
 
 ## Sign in with GitHub
 
@@ -51,7 +51,7 @@ The free tier is a reviewed closed beta. The free tier is available only in your
    Callouts: 1 is **Billing**. 2 is the **Free** option.
 
 4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the node alias.
-5. Optional: open **SSH keys** and select an SSH key. A free node does not need an SSH key, because you connect in your browser. Direct SSH and the `agro` CLI need an SSH key.
+5. Optional: open **SSH keys** and select an SSH key. A free node does not need an SSH key, because you connect in your browser. Direct SSH to the public address of the node needs an SSH key. To reach a hand over Tailscale SSH with no key, read [Connect over Tailscale](/docs/console/connect#connect-over-tailscale).
 6. Select **Create free node**. The Console opens the page of the new node.
 
    ![The bottom of the Create your free node page shows the Create free node button.](/docs/console/getting-started-4.png)
