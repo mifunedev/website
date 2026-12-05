@@ -68,7 +68,7 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 4. In **Tools**, select the tools for the node: **Agro**, **Docker**, or **Desktop**.
 5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume. It cannot pause or fork.
 6. Optional: type a **Name**. If you leave the name blank, the Console shows the node alias.
-7. In **SSH keys**, select one or more SSH keys. A paid node needs at least one SSH key. On a free node, an SSH key is optional. You can always connect in the browser.
+7. In **SSH keys**, select one or more SSH keys. A paid node needs at least one SSH key. On a free node, an SSH key is optional. You can always connect in the browser. Direct SSH to the public address needs an SSH key. A brain in the same tailnet can reach a hand over [Tailscale SSH](/docs/console/connect#connect-over-tailscale) with no key.
 8. In **Size and hourly price**, select a spec. A free node shows **Size** and uses the `n2` or `n4` spec.
 9. Optional: in **Disk size**, select a larger disk. Extra disk costs $0.14 per GB-month while the node runs. The disk can grow later, but it cannot shrink.
 10. Optional: on a paid node, select **Add another node** to create more nodes with the same role and tools.

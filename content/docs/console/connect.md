@@ -89,9 +89,9 @@ You need a Tailscale tailnet and an RDP client.
 
 ## SSH
 
-A paid node needs at least one SSH key when you create it. A free node does not need an SSH key. You can always use the browser tiles without a key. Direct SSH and the `agro` CLI need an SSH key.
+A paid node needs at least one SSH key when you create it. A free node does not need an SSH key. You can always use the browser tiles without a key. Direct SSH to the public address of the node needs an SSH key. `agro hands` can also reach a hand over Tailscale SSH with no key. Read [Connect over Tailscale](#connect-over-tailscale).
 
-A node with no SSH key accepts no SSH connection. The node does not accept a password for SSH.
+A node with no SSH key accepts no SSH connection on its public address. The node does not accept a password for SSH.
 
 The Console adds your SSH keys to a node only when you create the node. A key that you add later does not change an existing node. To use SSH on a node, add the key before you create the node.
 
@@ -167,3 +167,12 @@ When you create a node, select your key in **SSH keys**. On a free node, open **
 If the node has no IP address yet, the dialog shows no command. When the node gets an address, the dialog shows the command.
 
 To use a short host name, open **Add to ~/.ssh/config** in the dialog. Copy the entry into your `~/.ssh/config` file.
+
+### Connect over Tailscale
+
+A brain can connect to its console hands over Tailscale SSH. The brain must be in the same tailnet as the hand.
+
+- From the brain, `agro hands` connects to a console hand at `sandbox@<alias>` over Tailscale SSH.
+- The alias is the tailnet name of the hand.
+- This path needs no SSH key in the Console.
+- The first connection can ask for a one-time Tailscale SSH check in a browser. SSH waits in the terminal until the check completes.
