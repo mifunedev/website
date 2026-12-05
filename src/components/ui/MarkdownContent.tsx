@@ -13,6 +13,19 @@ interface MarkdownContentProps {
 
 export function MarkdownContent({ content }: MarkdownContentProps) {
   const components: Partial<Components> = {
+    pre({ node, children, ...props }) {
+      const child = node?.children[0];
+      const isMermaid =
+        child?.type === "element" &&
+        child.tagName === "code" &&
+        String(child.properties?.className ?? "").includes("language-mermaid");
+
+      if (isMermaid) {
+        return <>{children}</>;
+      }
+
+      return <pre {...props}>{children}</pre>;
+    },
     code({ className, children, ...props }) {
       const match = /language-(\w+)/.exec(className || "");
       const language = match ? match[1] : "";
