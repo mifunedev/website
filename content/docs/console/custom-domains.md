@@ -78,9 +78,9 @@ After you detach a subdomain, each organization can attach it again.
 |---|---|
 | [Unpublish](/docs/console/apps#unpublish-the-app) | The custom domain returns `404 unknown_host`. The custom domain stays attached. When you publish the app again, the custom domain serves the app again. |
 | [Takedown](/docs/console/apps#limits-and-abuse) | The custom domain returns `404 unknown_host`. You cannot attach a new custom domain to a taken-down app. |
-| [Remove the app](/docs/console/apps#remove-the-app) | Within one minute, Mifune detaches each custom domain of the app. |
+| [Remove the app](/docs/console/apps#remove-the-app) | Mifune detaches each custom domain of the app at once. The custom domain returns `404 unknown_host`. |
 | [Fork](/docs/console/nodes#fork) | The custom domains stay with the app of the source node. The fork gets no custom domain. |
-| [Destroy](/docs/console/nodes#destroy) | Within one minute, Mifune detaches each custom domain of the app. |
+| [Destroy](/docs/console/nodes#destroy) | Mifune detaches each custom domain of the app at once. The custom domain returns `404 unknown_host`. |
 
 ## Limits
 
