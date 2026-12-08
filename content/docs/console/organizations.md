@@ -26,6 +26,7 @@ A role applies only in one organization. A role in one organization does not cha
 | Unpublish the app of a node | No | Yes | Yes |
 | Change the port of a published or taken-down app, or edit the alias of its node | No | No | Yes |
 | Remove the app of a node | No | No | Yes |
+| Promote the app of a node to a fork | No | No | Yes |
 | Attach, verify, and detach a custom domain | No | No | Yes |
 | Create, replace, restore, rename, tag, and delete a snapshot | No | Yes | Yes |
 | Create a node from a snapshot | No | Yes | Yes |

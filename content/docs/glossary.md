@@ -38,6 +38,8 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **platform admin** — A Mifune administrator of the Console platform. A platform admin acts across all organizations. A platform admin can take down an app. The `admin` role of an organization is a different role. See [Limits and abuse](/docs/console/apps#limits-and-abuse).
 
+- **promotion** — The Console action that moves the app of a node to a fork of the node. The app URL and each custom domain of the app then serve the fork. Each tool hostname and the SSH name stay on the source node. An `admin` promotes an app. See [Promote a fork](/docs/console/nodes#promote-a-fork).
+
 - **publish** — The Console action that makes an app URL public. An `admin` publishes an app. Publish opens no port of the VM. See [Publish the app](/docs/console/apps#publish-the-app).
 
 - **published app** — An app that each visitor can open without a Console sign-in. The **Apps** card shows the **Public** badge. An `operator` or an `admin` can unpublish the app. See [Publish the app](/docs/console/apps#publish-the-app).
