@@ -14,7 +14,7 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **app domain** — The domain of the app URLs: `mifune.app`. The Console, each tool hostname, and each SSH name stay on `mifune.dev`. See [Apps](/docs/console/apps).
 
-- **app URL** — The private web address of the app of a node: `https://<alias>.mifune.app`. Only the operators and the admins of the organization of the node can open the app URL. See [Apps](/docs/console/apps).
+- **app URL** — The web address of the app of a node: `https://<alias>.mifune.app`. The app URL is private until an `admin` publishes the app. Only the operators and the admins of the organization of the node can open a private app URL. See [Apps](/docs/console/apps).
 
 - **control plane** — The `.agro/` directory. The control plane holds the `agro` CLI package, the lifecycle scripts, the skills, the hooks, and the task plans. See [`.agro/` directory layout](/docs/agro/agro-directory-layout).
 
@@ -34,6 +34,12 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **orchestrator** — The agent in the first Herdr pane at `/home/sandbox/harness`. The orchestrator manages git, the sandbox lifecycle, and the shared agent setup. See [Introduction](/docs/agro/intro).
 
+- **platform admin** — A Mifune administrator of the Console platform. A platform admin acts across all organizations. A platform admin can take down an app. The `admin` role of an organization is a different role. See [Limits and abuse](/docs/console/apps#limits-and-abuse).
+
+- **publish** — The Console action that makes an app URL public. An `admin` publishes an app. Publish opens no port of the VM. See [Publish the app](/docs/console/apps#publish-the-app).
+
+- **published app** — An app that each visitor can open without a Console sign-in. The **Apps** card shows the **Public** badge. An `operator` or an `admin` can unpublish the app. See [Publish the app](/docs/console/apps#publish-the-app).
+
 - **registry entry** — The host directory `${AGRO_HOME:-~/.agro}/sandboxes/<name>/`. The registry entry holds the settings, the secrets, and the generated Compose files of one sandbox. See [`.agro/` directory layout](/docs/agro/agro-directory-layout).
 
 - **retired alias** — An alias that a rename replaced. A retired alias stops working for good, and no one can claim it again. See [Edit alias](/docs/console/nodes#edit-alias).
@@ -41,6 +47,8 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 - **sandbox** — The Docker container where the agent works. The sandbox keeps the agent, its tools, and its logins off your host. See [Introduction](/docs/agro/intro).
 
 - **skill** — A shared procedure in `.agro/skills/`. Each coding harness reads the same skills through provider links, for example `.claude/skills` and `.agents/skills`. See [`.agro/` directory layout](/docs/agro/agro-directory-layout).
+
+- **taken-down app** — An app that a platform admin took down for abuse. A taken-down app is not public, and no one can publish it until a platform admin clears the takedown. See [Limits and abuse](/docs/console/apps#limits-and-abuse).
 
 - **task plan** — The files of one task in `.agro/tasks/`. `prd.md` holds the plan, and `prd.json` holds the story state. See [`.agro/` directory layout](/docs/agro/agro-directory-layout).
 
