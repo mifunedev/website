@@ -39,15 +39,17 @@ The port must be from 1 to 65535. The node tools use the ports 22, 3389, 8080, 3
 
 The URL is a link only when the status is **Ready**. To copy the URL, select the copy button next to the URL.
 
-Each request to the app URL gets one of these results:
+Each request to the app URL gets one of these results. The **Custom domain** column shows the result for an active [custom domain](/docs/console/custom-domains) of the app.
 
-| Who opens the URL | Private app | Published app |
-|---|---|---|
-| An `operator` or an `admin` of the organization of the node | The app opens. | The app opens. |
-| A `viewer` of the organization of the node | `403 forbidden` | The app opens. |
-| A user of a different organization | `403 forbidden` | The app opens. |
-| A signed-out browser | The Console sign-in page opens. | The app opens. |
-| An anonymous API request or WebSocket | Refused | The app answers. |
+| Who opens the URL | Private app | Published app | Custom domain |
+|---|---|---|---|
+| An `operator` or an `admin` of the organization of the node | The app opens. | The app opens. | Published app: the app opens. Private app: `404 unknown_host`. |
+| A `viewer` of the organization of the node | `403 forbidden` | The app opens. | Published app: the app opens. Private app: `404 unknown_host`. |
+| A user of a different organization | `403 forbidden` | The app opens. | Published app: the app opens. Private app: `404 unknown_host`. |
+| A signed-out browser | The Console sign-in page opens. | The app opens. | Published app: the app opens. Private app: `404 unknown_host`. |
+| An anonymous API request or WebSocket | Refused | The app answers. | Published app: the app answers. Private app: `404 unknown_host`. |
+
+A custom domain uses no Console sign-in. A member of the organization gets the same result as each other visitor.
 
 Publish changes only the app URL. A [tool hostname](/docs/console/connect) is never public. To open the terminal, the editor, or T3, use **Connect** in the Console.
 
@@ -95,6 +97,8 @@ Callouts: 1 is the confirmation text. 2 is the **Publish app** button.
 
 The **Apps** card shows the **Public** badge next to the status.
 
+To serve the published app at a subdomain that you own, read [Custom domains](/docs/console/custom-domains).
+
 If a platform admin took the app down, the Console refuses the publish with `APP_TAKEN_DOWN`. For takedowns, read [Limits and abuse](#limits-and-abuse).
 
 ## Unpublish the app
@@ -106,7 +110,7 @@ You must have the `operator` role.
 1. On the **Apps** card, select the actions button of the app.
 2. Select **Unpublish**.
 
-The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL.
+The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL. Each [custom domain](/docs/console/custom-domains) of the app returns `404 unknown_host`.
 
 ## Limits and abuse
 
@@ -145,7 +149,7 @@ You must have the `admin` role.
 2. Select **Remove…**.
 3. Select **Remove app**.
 
-The app URL stops working. If the node has a custom alias, the removal also retires the custom alias for good. For retired aliases, read [Edit alias](/docs/console/nodes#edit-alias).
+The app URL stops working. Mifune detaches each [custom domain](/docs/console/custom-domains) of the app. If the node has a custom alias, the removal also retires the custom alias for good. For retired aliases, read [Edit alias](/docs/console/nodes#edit-alias).
 
 ## Sign out and app access
 
