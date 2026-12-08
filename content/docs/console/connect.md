@@ -57,6 +57,8 @@ The **Mobile** tile shows the steps to use T3 on your phone. Your phone reaches 
 
 The remote desktop runs over Tailscale. Port 3389 opens only over Tailscale. The public address of the node does not expose port 3389.
 
+A device can connect only if your tailnet policy grants the device TCP port 3389 on the node. The policy is the same in every access mode of the node. The desktop grant is separate from the SSH grant. The desktop has no public fallback. Port 3389 accepts connections only from the node itself and over Tailscale. Port 3389 resets every other connection. Publishing an app or attaching a domain never exposes the desktop.
+
 If you select **Desktop** in **Tools** when you create the node, the desktop is in the image of the node. Otherwise, you install the desktop one time. The **Desktop** tile shows the steps for the node.
 
 You need a Tailscale tailnet and an RDP client.
@@ -81,11 +83,23 @@ You need a Tailscale tailnet and an RDP client.
    sudo passwd sandbox
    ```
 
-5. In your RDP client, connect to the Tailscale IP of the node on port 3389. Sign in as `sandbox`. The dialog of the **Desktop** tile can also download an `.rdp` file.
+5. In your tailnet policy, grant your device TCP port 3389 on the node. Grant port 3389 only to the devices you use for the desktop. The grant has this shape:
+
+   ```json
+   "grants": [
+     { "src": ["<your-device-ip>"], "dst": ["<tailscale-ip>"], "ip": ["tcp:3389"] }
+   ]
+   ```
+
+6. In your RDP client, connect to the Tailscale IP of the node on port 3389. Sign in as `sandbox`. The dialog of the **Desktop** tile can also download an `.rdp` file.
 
    ```text
    <tailscale-ip>:3389
    ```
+
+If the node is not on your tailnet, RDP does not connect. Open the **Terminal** tile and do step 2 again.
+
+After a **Repair** in the dialog of the **Desktop** tile, a resume, or a fork, connect again to check the connection.
 
 ## SSH
 
