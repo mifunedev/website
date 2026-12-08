@@ -182,16 +182,19 @@ Promote changes only the app. The terminal, the editor, T3, and the SSH name sta
 Before you promote the app, check these conditions:
 
 - You have the `admin` role.
-- The target node is a fork of the source node, and the fork is running.
-- The fork has its own copy of the app. Fork makes this private copy. Start the app on the fork on the same port as the app of the source node.
-- Nobody published the copy on the fork, attached a custom domain to the copy, or claimed a custom alias for the fork.
+- The target node is a [fork](#fork) of the source node in the same organization. A node that you create from a snapshot is not a fork.
+- The fork has its own copy of the app. Fork makes this private copy. An app that you create on the fork is not a copy.
+- The copy is private. Nobody ever published the copy. An unpublish does not make a published copy eligible again.
+- The copy has no custom domain, and the fork has no custom alias.
+- The app runs on the fork on the same port as the app of the source node.
 - The app of the source node is not taken down. You cannot promote a [taken-down app](/docs/console/apps#limits-and-abuse).
+- To promote the default app, the source node has no named apps. Promote or remove each named app first.
 
 To promote the app:
 
 1. Open the node page of the source node.
 2. On the **Apps** card, select the actions button of the app.
-3. Select **Promote…**. The item shows only when a fork of the node has a copy of the app.
+3. Select **Promote…**. The item shows only when a fork of the node has a private app of the same name, and you did not destroy the fork.
 4. In **Fork**, select the fork.
 5. Select **Promote**.
 
@@ -206,11 +209,19 @@ The Console checks that the fork is ready to serve the app. The dialog shows the
 | The fork has a live node key | Mifune can connect to the fork. |
 | The fork's app uses the same port | The copy on the fork uses the port of the app of the source node. |
 | The fork acknowledged the port | The fork confirmed the app port. |
-| The fork's app answers its readiness check | The copy on the fork answered a new check. |
+| The fork's app answers its readiness check | The copy on the fork passed a check in the last 30 seconds. |
 
-While the app on the fork gets its new check, the dialog shows **Checking** and tries again for up to 20 seconds. When each check passes, the Console promotes the app and closes the dialog.
+The Console runs the readiness check of the app only when the first four checks pass. If one of the first four checks fails, the readiness check shows **Not checked**.
 
-If a check fails, the dialog shows **Failed** next to the check. The Console changes nothing, and the app URL continues to serve the source node. Correct the problem on the fork, then select **Promote** again. If the app on the fork does not answer within 20 seconds, the dialog shows this message:
+If the copy on the fork has no recent check, the Console starts a new check. The dialog shows **Checking** and tries again every 2 seconds for up to 20 seconds. When each check passes, the Console promotes the app and closes the dialog.
+
+If a check fails, the dialog shows **Failed** next to the check and this message:
+
+```text
+The target node is not ready to serve this app.
+```
+
+The Console changes nothing, and the app URL continues to serve the source node. Correct the problem on the fork, then select **Promote** again. If the readiness check shows **Checking** for 20 seconds, the dialog shows this message:
 
 ```text
 The fork's app did not pass its readiness check within 20 seconds. Start the app on the fork, then try again.
@@ -222,15 +233,26 @@ If the copy on the fork fails a copy condition in the list above, the Console re
 The target node's app of this name was published, has a custom domain or a custom alias, or was not created by the fork.
 ```
 
+If you promote the default app while the source node has named apps, the Console refuses the promotion with this message:
+
+```text
+Delete the named apps before the default app.
+```
+
+Promote or remove each named app of the source node, then promote the default app again.
+
 After the promotion:
 
 - The app URL and each custom domain of the app serve the fork within a few seconds. The app URL keeps its alias.
-- The Console removes the copy of the app on the fork. The app URL of the copy returns `404 unknown_host`.
+- The Console removes the copy of the app on the fork. The private access to the copy ends.
+- For the default app, the app URL with the alias of the fork does not serve the app. The app serves only at the app URL of the source node.
+- For a named app, the app URL of the copy returns `404 unknown_host`.
 - An open stream to the source node, for example a WebSocket, closes within 6 seconds.
 - The private access to the app ends. To use a private app, an `operator` or an `admin` opens the app URL again.
 - Each tool hostname and the SSH name of the source node continue to open the source node.
-- The source node has no app. You cannot promote the app back to the source node.
-- If you destroy the source node, the app continues to serve the fork.
+- The source node no longer has the app. You cannot promote the app back to the source node.
+- After a promotion of the default app, a destroy of the source node does not change the app. The app URL and each custom domain of the app continue to serve the fork.
+- If you destroy the fork, the Console deletes the app. Each custom domain of the app returns `404 unknown_host`. For the default app, the source node keeps its alias. To serve an app at the alias again, create a new app on the source node.
 
 ## Destroy
 
@@ -244,7 +266,7 @@ Destroy is the recovery action for a node with the status **Failed**.
 
 After Destroy, the [app URL](/docs/console/apps) returns `404 unknown_host`. The alias of the node stays held. No other organization can claim the alias.
 
-If you [promoted](#promote-a-fork) the app of the node to a fork, Destroy does not change the app. The app URL and each custom domain of the app continue to serve the fork. Each tool hostname of the node stays held.
+If you [promoted](#promote-a-fork) the default app of the node to a fork, Destroy does not change the app. The app URL and each custom domain of the app continue to serve the fork. Each tool hostname of the node stays held.
 
 ## Node statuses
 
