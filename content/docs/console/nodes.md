@@ -251,8 +251,8 @@ After the promotion:
 - The private access to the app ends. To use a private app, an `operator` or an `admin` opens the app URL again.
 - Each tool hostname and the SSH name of the source node continue to open the source node.
 - The source node no longer has the app. You cannot promote the app back to the source node.
-- After a promotion of the default app, a destroy of the source node does not change the app. The app URL and each custom domain of the app continue to serve the fork.
-- If you destroy the fork, the Console deletes the app. Each custom domain of the app returns `404 unknown_host`. For the default app, the source node keeps its alias. To serve an app at the alias again, create a new app on the source node.
+- A destroy of the source node does not change the promoted app. The app URL and each custom domain of the app continue to serve the fork.
+- If you destroy the fork, the Console deletes the app. Each custom domain of the app returns `404 unknown_host`. The source node keeps its alias. To serve the app URL again, create a new app with the same name on the source node.
 
 ## Destroy
 
@@ -266,7 +266,7 @@ Destroy is the recovery action for a node with the status **Failed**.
 
 After Destroy, the [app URL](/docs/console/apps) returns `404 unknown_host`. The alias of the node stays held. No other organization can claim the alias.
 
-If you [promoted](#promote-a-fork) the default app of the node to a fork, Destroy does not change the app. The app URL and each custom domain of the app continue to serve the fork. Each tool hostname of the node stays held.
+If you [promoted](#promote-a-fork) an app of the node to a fork, Destroy does not change the promoted app. The app URL and each custom domain of the app continue to serve the fork. Each tool hostname of the node stays held.
 
 ## Node statuses
 
