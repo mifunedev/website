@@ -83,7 +83,7 @@ You need a Tailscale tailnet and an RDP client.
    sudo passwd sandbox
    ```
 
-5. In your tailnet policy, grant your device TCP port 3389 on the node. Grant port 3389 only to the devices you use for the desktop. The grant has this shape:
+5. In your tailnet policy, grant your device TCP port 3389 on the node. Grant port 3389 only to the devices you use for the desktop. The default policy of a new tailnet lets every device reach every port. To limit the desktop to your granted devices, replace the default rule. The grant has this shape:
 
    ```json
    "grants": [
