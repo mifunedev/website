@@ -50,7 +50,7 @@ The free tier is a reviewed closed beta. The free tier is available only in your
    ![The Create your free node page shows the Billing options with Free selected.](/docs/console/getting-started-3.png)
    Callouts: 1 is **Billing**. 2 is the **Free** option.
 
-4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the node alias.
+4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the [generated alias](/docs/glossary). To set a short name later, read [Edit alias](/docs/console/nodes#edit-alias).
 5. Optional: open **SSH keys** and select an SSH key. A free node does not need an SSH key, because you connect in your browser. Direct SSH to the public address of the node needs an SSH key. To reach a hand over Tailscale SSH with no key, read [Connect over Tailscale](/docs/console/connect#connect-over-tailscale).
 6. Select **Create free node**. The Console opens the page of the new node.
 

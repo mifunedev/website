@@ -6,14 +6,16 @@ title: "Connect to a node"
 
 The node page has a **Connect** card. The card has one tile for each way to open the node.
 
-| Tile | What it opens | SSH key |
-|---|---|---|
-| **Terminal** | A Ghostty terminal in your browser | Not necessary |
-| **Editor** | code-server in your browser. Only a brain has this tile. | Not necessary |
-| **T3** | T3 Code agent chat in your browser. Only a brain has this tile. | Not necessary |
-| **Mobile** | T3 on your phone over your tailnet. Only a brain has this tile. | Not necessary |
-| **Desktop** | A Linux desktop over RDP through your tailnet | Not necessary |
-| **SSH** | A shell from the terminal on your computer | Necessary |
+| Tile | What it opens | Hostname | SSH key |
+|---|---|---|---|
+| **Terminal** | A Ghostty terminal in your browser | `<alias>-terminal.mifune.dev` | Not necessary |
+| **Editor** | code-server in your browser. Only a brain has this tile. | `<alias>-editor.mifune.dev` | Not necessary |
+| **T3** | T3 Code agent chat in your browser. Only a brain has this tile. | `<alias>-t3.mifune.dev` | Not necessary |
+| **Mobile** | T3 on your phone over your tailnet. Only a brain has this tile. | — | Not necessary |
+| **Desktop** | A Linux desktop over RDP through your tailnet | — | Not necessary |
+| **SSH** | A shell from the terminal on your computer | — | Necessary |
+
+`<alias>` is the alias of the node. To change the alias, read [Edit alias](/docs/console/nodes#edit-alias). Each [tool hostname](/docs/glossary) stays on `mifune.dev`. The [app URL](/docs/console/apps) of the node is on `mifune.app`. A tool hostname always needs a Console sign-in. Open a tool hostname from the **Connect** card. Saved links to the older `term-`, `cs-`, and `t3-` hostnames keep working.
 
 A hand shows only the **Terminal**, **Desktop**, and **SSH** tiles.
 
@@ -23,8 +25,8 @@ The [introduction](/docs) tells you what the Console is. The free tier is a revi
 
 1. Open the node page.
 2. Confirm that the node is running. The browser tiles open only on a running node. On a paused node, the tiles show "resume to open".
-3. Select a tile. **Terminal**, **Editor**, and **T3** open in a new browser tab. **Mobile**, **Desktop**, and **SSH** open a dialog with the steps.
-4. To read about a tile, select the ⓘ button on the tile.
+3. Select a tile. **Terminal**, **Editor**, and **T3** open their tool hostname in a new browser tab, for example `<alias>-terminal.mifune.dev`. **Mobile**, **Desktop**, and **SSH** open a dialog with the steps.
+4. To read about a tile, select the ⓘ button on the tile. For **Terminal**, **Editor**, and **T3**, the details show the **Hostname**.
 
 ![The node page of web-app shows the Connect card with its tiles.](/docs/console/connect-1.png)
 Callouts: 1 is the **Connect** card. 2 is the **Terminal** tile.
