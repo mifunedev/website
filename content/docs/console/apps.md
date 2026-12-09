@@ -4,6 +4,8 @@ title: "Apps"
 
 # Apps
 
+> **Preview:** Apps and app URLs are not yet available in production Console.
+
 An app serves one port of a node at a private web address. Each node can have one app. The app URL has this shape:
 
 ```text
@@ -15,9 +17,6 @@ https://<alias>.mifune.app
 Apps use the app domain `mifune.app`. The Console, each tool hostname, and each SSH name stay on `mifune.dev`. For tool hostnames, read [Connect to a node](/docs/console/connect).
 
 A new app is private. Only the operators and the admins of the organization of the node can open the app URL. An `admin` can [publish](#publish-the-app) the app. Then each visitor can open the app URL without a sign-in.
-
-![The Apps card of web-app shows the app URL, the port, and the Ready status.](/docs/console/apps-1.png)
-Callouts: 1 is the app URL. 2 is the port. 3 is the status.
 
 ## Create the app
 

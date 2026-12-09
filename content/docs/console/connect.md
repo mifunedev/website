@@ -15,6 +15,8 @@ The node page has a **Connect** card. The card has one tile for each way to open
 | **Desktop** | A Linux desktop over RDP through your tailnet | — | Not necessary |
 | **SSH** | A shell from the terminal on your computer | — | Necessary |
 
+> **Preview:** Alias tool hostnames are not yet available in production Console.
+
 `<alias>` is the alias of the node. To change the alias, read [Edit alias](/docs/console/nodes#edit-alias). Each [tool hostname](/docs/glossary) stays on `mifune.dev`. The [app URL](/docs/console/apps) of the node is on `mifune.app`. A tool hostname always needs a Console sign-in. Open a tool hostname from the **Connect** card. Saved links to the older `term-`, `cs-`, and `t3-` hostnames keep working.
 
 A hand shows only the **Terminal**, **Desktop**, and **SSH** tiles.
