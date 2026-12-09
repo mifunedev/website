@@ -186,7 +186,59 @@ When you create a node, select your key in **SSH keys**. On a free node, open **
 
 If the node has no IP address yet, the dialog shows no command. When the node gets an address, the dialog shows the command.
 
-To use a short host name, open **Add to ~/.ssh/config** in the dialog. Copy the entry into your `~/.ssh/config` file.
+To use a short host name, open **Add to ~/.ssh/config** in the dialog. Copy the entry into your `~/.ssh/config` file. This entry is the direct option. Its `HostName` is the SSH name `ssh-<node-name>.mifune.dev`, a DNS record that points to the address of the node. The entry has this shape:
+
+```text
+Host <node-name>
+  HostName ssh-<node-name>.mifune.dev
+  User <user>
+  IdentityFile ~/.ssh/<your-key-file>
+```
+
+When Console shows the managed entry, the dialog does not show **Add to ~/.ssh/config**. Console shows the managed entry in its place. Read [Connect by node name](#connect-by-node-name). With the managed option on, direct DNS is opt-in. A new node gets an SSH name only if you request direct DNS. A saved entry with an existing `ssh-<node-name>.mifune.dev` name keeps working.
+
+### Connect by node name
+
+> **Preview:** Connecting by node name is not yet available in production Console.
+
+The managed entry lets you connect with `ssh <node-name>`. `<node-name>` is the alias of the node. The node needs no DNS record. Console finds the current address of the node each time you connect. The pinned host key still protects the connection.
+
+1. Create a personal API token. Read [API tokens](/docs/console/api-tokens). Export the token as `MIFUNE_TOKEN` in your shell:
+
+   ```bash
+   export MIFUNE_TOKEN=<your token>
+   ```
+
+2. Open the **SSH** dialog of the node. Run the **Managed known_hosts setup** command first. The command pins the host key under the node name. If you ran the known_hosts setup before this option appeared, run the command again. An older file does not pin the node name.
+3. Copy the **Managed SSH config entry** into your `~/.ssh/config` file. Replace `<your-key-file>` with your private key file. The entry has this shape:
+
+   ```text
+   Host <node-name>
+     User <user>
+     IdentityFile ~/.ssh/<your-key-file>
+     IdentitiesOnly yes
+     StrictHostKeyChecking yes
+     UserKnownHostsFile ~/.ssh/agro/<node-id>.known_hosts
+     GlobalKnownHostsFile /dev/null
+     KnownHostsCommand none
+     VerifyHostKeyDNS no
+     UpdateHostKeys no
+     HostKeyAlgorithms ssh-ed25519
+     HostKeyAlias <node-name>
+     ProxyCommand sh -c 'a=$(printf "Authorization: Bearer %s\n" "$MIFUNE_TOKEN" | curl -fsS -H @- https://console.mifune.io/api/nodes/resolve/<node-name>) || exit 1; exec nc $a'
+   ```
+
+4. Run the **Managed client command**:
+
+   ```bash
+   ssh <node-name>
+   ```
+
+The managed entry has these limits:
+
+- The entry needs `sh`, `curl`, and `nc` on your computer. The entry does not work in native Windows.
+- The token carries the role of its owner. A request with the token can do all that your role can do.
+- Keep the token in your environment. Never paste the token into your `~/.ssh/config` file.
 
 ### Connect over Tailscale
 
