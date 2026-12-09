@@ -4,14 +4,13 @@ title: "Custom domains"
 
 # Custom domains
 
+> **Preview:** Custom domains are not yet available in production Console.
+
 A custom domain serves the app of a node at a subdomain that you own, for example `app.example.com`. The custom domain shows the same app as the [app URL](/docs/console/apps). The app URL continues to work.
 
 A custom domain serves only a [published app](/docs/console/apps#publish-the-app). Each visitor opens the custom domain without a Console sign-in. If the app is private or taken down, the custom domain returns `404 unknown_host`. You can attach a custom domain to a private app. The custom domain serves the app after you publish the app.
 
 The node page has a **Custom domain** card below the **Apps** card. The card shows each custom domain of the app with its status, its CNAME record, and its TXT record. Each member of the organization can see the card. Only an `admin` can attach, verify, and detach a custom domain.
-
-![The Custom domain card of web-app shows app.example.com with its status, its CNAME record, and its TXT record.](/docs/console/custom-domains-1.png)
-Callouts: 1 is the status. 2 is the CNAME record. 3 is the TXT record.
 
 ## Before you start
 
