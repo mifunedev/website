@@ -35,6 +35,7 @@ Your role in the current context sets the actions that you can take. The roles a
 | Pause | `operator` |
 | Resume | `operator` |
 | Fork | `operator` |
+| Change the lifecycle settings | `operator` |
 | Publish the app | `admin` |
 | Change the port of a published or taken-down app | `admin` |
 | Edit alias of a node with a published or taken-down app | `admin` |
@@ -265,6 +266,74 @@ Destroy is the recovery action for a node with the status **Failed**.
 After Destroy, the [app URL](/docs/console/apps) returns `404 unknown_host`. The alias of the node stays held. No other organization can claim the alias.
 
 If you [promoted](#promote-a-fork) an app of the node to a fork, Destroy does not change the promoted app. The app URL and each custom domain of the app continue to serve the fork. Each tool hostname of the node stays held.
+
+## Metrics
+
+The **Metrics** card on the node page shows the latest resource report of the node. A running node sends a report every 30 seconds.
+
+| Metric | Value |
+|---|---|
+| **CPU** | The CPU use in percent. |
+| **Load (1m)** | The 1-minute load average. The bar compares the load with the vCPU count of the spec. |
+| **Memory** | The used RAM and the total RAM, in GB. |
+| **Disk** | The used disk and the total disk, in GB. |
+| **Reported** | The age of the latest report, for example `30s ago`. |
+
+Each metric except **Reported** has a bar that shows the percent of use. The Console counts 1 GB as 1,024³ bytes.
+
+The card shows the **Stale** badge when the node status is not **Running**, or when the latest report is older than 2 minutes. The stale values show dimmed. If the node sent no report, the card shows `No metrics reported yet`.
+
+The node page refreshes itself every 60 seconds. While a status is in progress, the node page refreshes every 2 seconds. The node page does not refresh while the browser tab is hidden. The node page refreshes when you open the tab again.
+
+## Events
+
+The **Events** card on the node page lists the events of the node, newest first. Each event shows its age, its type, and an optional summary. For example, the summary of a status change shows the old status and the new status. The summary of a failure shows the error message. To see more events, scroll the list.
+
+## Lifecycle
+
+The **Lifecycle** card on the node page sets when the Console pauses the node, moves its disk to cold storage, and deletes its workspace. Each setting shows its current value, the allowed range, and the default.
+
+| Setting | Free node | Paid node |
+|---|---|---|
+| **Auto-pause when idle** | 2 to 60 minutes. Default 30 minutes. | 5 to 1,440 minutes, or off. Default 30 minutes. |
+| **Cold storage after pause** | 1 to 168 hours. Default 24 hours. | 1 to 720 hours. Default 24 hours. |
+| **Delete after pause** | 1 to 7 days. Default 7 days. | 1 to 365 days. Default off. |
+| **Pause at node age** | 1 to 8,760 hours. Default off. | 1 to 8,760 hours. Default off. |
+| **Wake on request** | Default off. | Default off. |
+
+- **Auto-pause when idle** pauses the node after the node stays idle for the timeout. An idle node has no SSH session, no agent process, and a CPU use below the CPU threshold. A browser terminal counts as an SSH session. The agent processes are `claude`, `codex`, `pi`, `aider`, `gemini`, and `opencode`. Only a paid node can turn auto-pause off.
+- **Cold storage after pause** sets the hours of warm storage before the Console moves the paused disk to cold storage. For the storage prices, read [Paused storage](/docs/console/billing#paused-storage).
+- **Delete after pause** sets the days after a pause before the Console deletes the workspace of the paused node. For the limits of a free node, read [Limits of a free node](/docs/console/free-tier#limits-of-a-free-node).
+- **Pause at node age** pauses the node one time when the node reaches this age in hours. The node pauses even if the node is active.
+- **Wake on request** lets you wake a paused node from its terminal address. A signed-in visit to the terminal address of the paused node opens a page where an `operator` can wake the node. You cannot wake a node whose disk is in cold storage.
+
+Auto-pause and **Pause at node age** do not apply to a disposable hand or to a node with monthly billing. On these nodes, the two settings show **Off**.
+
+While the node runs, the card shows the auto-pause status of the node:
+
+| Status | Meaning |
+|---|---|
+| `Pauses in ~<minutes> min` | The node is idle. The Console pauses the node after the remaining minutes. |
+| `Kept awake: <reasons>` | An SSH session, an agent process, or the CPU use keeps the node active. |
+| `Not pausing: <reason>` | The Console does not pause the node, for example because auto-pause is off. |
+| `Pausing now` | The node reached the idle timeout or the node age. The Console pauses the node. |
+
+The card also shows the time of the last auto-pause.
+
+To change the lifecycle settings, you must have the `operator` role:
+
+1. On the node page, find the **Lifecycle** card.
+2. Type a new value for each setting that you want to change. To use the default, clear the value.
+3. Optional: on a paid node, select **Off** next to **Auto-pause when idle** to turn auto-pause off.
+4. Select **Save lifecycle settings**.
+
+If a value is outside the allowed range, the card shows this message:
+
+```text
+A lifecycle setting is outside the range for this node tier, or this node tier cannot turn auto-pause off
+```
+
+To change **Wake on request**, select the switch. The Console saves the change immediately.
 
 ## Node statuses
 
