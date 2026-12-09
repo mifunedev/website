@@ -174,6 +174,8 @@ To move the app URL of the source node to the fork, read [Promote a fork](#promo
 
 ## Promote a fork
 
+> **Preview:** Promote a fork is not yet available in production Console.
+
 Promote moves the app of a node to a fork of the node. After the promotion, the [app URL](/docs/console/apps) and each [custom domain](/docs/console/custom-domains) of the app serve the fork. The app keeps its visibility. A published app stays published, and a private app stays private.
 
 Promote changes only the app. The terminal, the editor, T3, and the SSH name stay on the source node.
@@ -196,9 +198,6 @@ To promote the app:
 3. Select **Promote…**. The item shows only when a fork of the node has a private app of the same name, and you did not destroy the fork.
 4. In **Fork**, select the fork.
 5. Select **Promote**.
-
-![The Promote dialog of web-app shows the fork and the result of each readiness check.](/docs/console/nodes-promote.png)
-Callouts: 1 is the fork. 2 is the readiness checks. 3 is the **Promote** button.
 
 The Console checks that the fork is ready to serve the app. The dialog shows the result of each check.
 
