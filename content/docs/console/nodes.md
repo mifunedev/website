@@ -95,6 +95,8 @@ Rename changes only the display name. Rename does not change the app URL or a to
 
 ## Edit alias
 
+> **Preview:** Edit alias is not yet available in production Console.
+
 The alias names the addresses of the node. Each node starts with its generated alias, for example `quiet-cedar-p4m8xk`. You can claim one custom alias for a node. The alias sets these addresses:
 
 | Address | Shape |
@@ -109,9 +111,6 @@ You must have the `operator` role. If the app of the node has the **Public** or 
 1. Next to the node name, select the **Edit alias** button.
 2. In **Alias**, type the new alias. The dialog shows the new addresses before you save.
 3. Select **Save alias**.
-
-![The Edit alias dialog shows the new app address and the new tool addresses before save.](/docs/console/nodes-edit-alias.png)
-Callouts: 1 is the **Alias** field. 2 is the address preview. 3 is the **Save alias** button.
 
 An alias must obey these rules:
 
