@@ -37,6 +37,7 @@ Your role in the current context sets the actions that you can take. The roles a
 | Fork | `operator` |
 | Change the lifecycle settings | `operator` |
 | Publish the app | `admin` |
+| Change restricted access | `admin` |
 | Change the port of a published or taken-down app | `admin` |
 | Edit alias of a node with a published or taken-down app | `admin` |
 | Remove the app | `admin` |
