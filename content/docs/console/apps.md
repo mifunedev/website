@@ -78,6 +78,8 @@ The app URL does not change. The status shows **Starting** until the app answers
 
 ## Publish the app
 
+> **Preview:** Publish is not yet available in production Console.
+
 Publish makes the app URL public. Each visitor can then open the app URL, call its API, and open its WebSockets without a Console sign-in. Your app can keep its own login. Mifune adds no sign-in in front of a published app.
 
 Publish opens no port of the VM. Mifune serves the published app through the app URL only.
@@ -89,14 +91,13 @@ You must have the `admin` role. The app must be private.
 3. Read the confirmation: `Anonymous visitors will reach <app URL> without signing in. Unpublish the app to make it private again.`
 4. Select **Publish app**.
 
-![The Publish dialog of web-app shows the confirmation text and the Publish app button.](/docs/console/apps-publish.png)
-Callouts: 1 is the confirmation text. 2 is the **Publish app** button.
-
 The **Apps** card shows the **Public** badge next to the status.
 
 If a platform admin took the app down, the Console refuses the publish with `APP_TAKEN_DOWN`. For takedowns, read [Limits and abuse](#limits-and-abuse).
 
 ## Unpublish the app
+
+> **Preview:** Unpublish is not yet available in production Console.
 
 Unpublish makes a published app private again.
 
@@ -108,6 +109,8 @@ You must have the `operator` role.
 The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL.
 
 ## Limits and abuse
+
+> **Preview:** App connection limits and takedown are not yet available in production Console.
 
 ### Connection limits
 
