@@ -4,6 +4,8 @@ title: "Apps"
 
 # Apps
 
+> **Preview:** Apps and app URLs are not yet available in production Console.
+
 An app serves one port of a node at a private web address. Each node can have one app. The app URL has this shape:
 
 ```text
@@ -15,9 +17,6 @@ https://<alias>.mifune.app
 Apps use the app domain `mifune.app`. The Console, each tool hostname, and each SSH name stay on `mifune.dev`. For tool hostnames, read [Connect to a node](/docs/console/connect).
 
 A new app is private. Only the operators and the admins of the organization of the node can open the app URL. An `admin` can [publish](#publish-the-app) the app. Then each visitor can open the app URL without a sign-in.
-
-![The Apps card of web-app shows the app URL, the port, and the Ready status.](/docs/console/apps-1.png)
-Callouts: 1 is the app URL. 2 is the port. 3 is the status.
 
 ## Create the app
 
@@ -81,6 +80,8 @@ The app URL does not change. The status shows **Starting** until the app answers
 
 ## Publish the app
 
+> **Preview:** Publish is not yet available in production Console.
+
 Publish makes the app URL public. Each visitor can then open the app URL, call its API, and open its WebSockets without a Console sign-in. Your app can keep its own login. Mifune adds no sign-in in front of a published app.
 
 Publish opens no port of the VM. Mifune serves the published app through the app URL only.
@@ -92,9 +93,6 @@ You must have the `admin` role. The app must be private.
 3. Read the confirmation: `Anonymous visitors will reach <app URL> without signing in. Unpublish the app to make it private again.`
 4. Select **Publish app**.
 
-![The Publish dialog of web-app shows the confirmation text and the Publish app button.](/docs/console/apps-publish.png)
-Callouts: 1 is the confirmation text. 2 is the **Publish app** button.
-
 The **Apps** card shows the **Public** badge next to the status.
 
 To serve the published app at a subdomain that you own, read [Custom domains](/docs/console/custom-domains).
@@ -102,6 +100,8 @@ To serve the published app at a subdomain that you own, read [Custom domains](/d
 If a platform admin took the app down, the Console refuses the publish with `APP_TAKEN_DOWN`. For takedowns, read [Limits and abuse](#limits-and-abuse).
 
 ## Unpublish the app
+
+> **Preview:** Unpublish is not yet available in production Console.
 
 Unpublish makes a published app private again.
 
@@ -113,6 +113,8 @@ You must have the `operator` role.
 The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL. Each [custom domain](/docs/console/custom-domains) of the app returns `404 unknown_host`.
 
 ## Limits and abuse
+
+> **Preview:** App connection limits and takedown are not yet available in production Console.
 
 ### Connection limits
 
