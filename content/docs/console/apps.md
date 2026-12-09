@@ -16,7 +16,7 @@ https://<alias>.mifune.app
 
 Apps use the app domain `mifune.app`. The Console, each tool hostname, and each SSH name stay on `mifune.dev`. For tool hostnames, read [Connect to a node](/docs/console/connect).
 
-The app is private. Only the operators and the admins of the organization of the node can open the app URL.
+A new app is private. Only the operators and the admins of the organization of the node can open the app URL. An `admin` can [publish](#publish-the-app) the app. Then each visitor can open the app URL without a sign-in.
 
 ## Create the app
 
@@ -40,12 +40,15 @@ The URL is a link only when the status is **Ready**. To copy the URL, select the
 
 Each request to the app URL gets one of these results:
 
-| Who opens the URL | Result |
-|---|---|
-| An `operator` or an `admin` of the organization of the node | The app opens. |
-| A `viewer` of the organization of the node | `403 forbidden` |
-| A user of a different organization | `403 forbidden` |
-| A signed-out browser | The Console sign-in page opens. |
+| Who opens the URL | Private app | Published app |
+|---|---|---|
+| An `operator` or an `admin` of the organization of the node | The app opens. | The app opens. |
+| A `viewer` of the organization of the node | `403 forbidden` | The app opens. |
+| A user of a different organization | `403 forbidden` | The app opens. |
+| A signed-out browser | The Console sign-in page opens. | The app opens. |
+| An anonymous API request or WebSocket | Refused | The app answers. |
+
+Publish changes only the app URL. A [tool hostname](/docs/console/connect) is never public. To open the terminal, the editor, or T3, use **Connect** in the Console.
 
 ## App statuses
 
@@ -64,7 +67,7 @@ An **Unavailable** app shows one of these reasons:
 
 ## Change the port
 
-You must have the `operator` role.
+You must have the `operator` role. If the app has the **Public** or the **Taken down** badge, you must have the `admin` role.
 
 1. On the **Apps** card, select the actions button of the app.
 2. Select **Change port…**.
@@ -72,6 +75,69 @@ You must have the `operator` role.
 4. Select **Save**.
 
 The app URL does not change. The status shows **Starting** until the app answers on the new port.
+
+## Publish the app
+
+> **Preview:** Publish is not yet available in production Console.
+
+Publish makes the app URL public. Each visitor can then open the app URL, call its API, and open its WebSockets without a Console sign-in. Your app can keep its own login. Mifune adds no sign-in in front of a published app.
+
+Publish opens no port of the VM. Mifune serves the published app through the app URL only.
+
+You must have the `admin` role. The app must be private.
+
+1. On the **Apps** card, select the actions button of the app.
+2. Select **Publish…**.
+3. Read the confirmation: `Anonymous visitors will reach <app URL> without signing in. Unpublish the app to make it private again.`
+4. Select **Publish app**.
+
+The **Apps** card shows the **Public** badge next to the status.
+
+If a platform admin took the app down, the Console refuses the publish with `APP_TAKEN_DOWN`. For takedowns, read [Limits and abuse](#limits-and-abuse).
+
+## Unpublish the app
+
+> **Preview:** Unpublish is not yet available in production Console.
+
+Unpublish makes a published app private again.
+
+You must have the `operator` role.
+
+1. On the **Apps** card, select the actions button of the app.
+2. Select **Unpublish**.
+
+The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL.
+
+## Limits and abuse
+
+> **Preview:** App connection limits and takedown are not yet available in production Console.
+
+### Connection limits
+
+| Limit | Value |
+|---|---|
+| Open connections to one app | 200 |
+| Open connections to all apps of one organization | 1,000 |
+
+A connection above a limit gets `429 app_connection_limit`. The limits keep one app from slowing the apps of other organizations.
+
+Shared caches do not keep app responses. Each request goes to your app.
+
+### Abuse
+
+Do not use a published app for phishing, malware, or other abuse. Mifune checks each published app against a safe-browsing list. A platform admin can take down an app that serves abuse. A platform admin can also unpublish all published apps at one time.
+
+A taken-down app is not public. A new anonymous request fails within 3 seconds. An open anonymous stream closes within 6 seconds. The **Apps** card shows the **Taken down** badge.
+
+You cannot publish a taken-down app. The Console refuses the publish with this message:
+
+```text
+A platform admin took this app down. It stays private until a platform admin clears the takedown.
+```
+
+Only a platform admin can clear a takedown.
+
+To report abuse on an app URL, send an email to [abuse@mifune.app](mailto:abuse@mifune.app). Include the app URL.
 
 ## Remove the app
 
@@ -91,7 +157,7 @@ When you sign out of the Console, your app access ends. A new request to the app
 
 | Node action | Result for the app URL |
 |---|---|
-| [Pause](/docs/console/nodes#pause) | The URL stays. An `operator` or an `admin` who opens the URL goes to the wake page of the node. |
+| [Pause](/docs/console/nodes#pause) | The URL stays. An `operator` or an `admin` who opens the URL goes to the wake page of the node. For a published app, each other visitor gets `503 app_paused` with a `Retry-After` header. That visit does not resume the node. |
 | [Resume](/docs/console/nodes#resume) | The URL returns `503 app_starting` until the app passes its check. If the check fails, the **Apps** card shows the reason. |
-| [Fork](/docs/console/nodes#fork) | The fork gets its own private app URL. The source URL continues to serve the source node. |
+| [Fork](/docs/console/nodes#fork) | The fork gets its own private app URL. The app of the fork is not published. The source URL continues to serve the source node. |
 | [Destroy](/docs/console/nodes#destroy) | The URL returns `404 unknown_host`. The alias stays held. |

@@ -6,7 +6,7 @@ title: "Nodes"
 
 A node is one AGRO workspace on its own virtual machine (VM). The [Mifune Console](/docs) creates, starts, stops, and deletes each node for you.
 
-> **Warning:** A node is not a sandbox for untrusted code. Each node is a dedicated VM that Mifune operates. A port that a container publishes is open to the internet. No firewall rule closes the port by default. The SSH user has `sudo`. Do not use a node to run untrusted code.
+> **Warning:** A node is not a sandbox for untrusted code. Each node is a dedicated VM that Mifune operates. A port that a container publishes is open to the internet. No firewall rule closes the port by default. **Publish** in the Console makes the [app URL](/docs/console/apps#publish-the-app) public through Mifune. Publish opens no port of the VM. The SSH user has `sudo`. Do not use a node to run untrusted code.
 
 The **Nodes** page lists the nodes of your current context. Select a node name to open the node page.
 
@@ -30,10 +30,14 @@ Your role in the current context sets the actions that you can take. The roles a
 | Edit alias | `operator` |
 | Create the app and change its port | `operator` |
 | Open a private app URL | `operator` |
+| Unpublish the app | `operator` |
 | Restart | `operator` |
 | Pause | `operator` |
 | Resume | `operator` |
 | Fork | `operator` |
+| Publish the app | `admin` |
+| Change the port of a published or taken-down app | `admin` |
+| Edit alias of a node with a published or taken-down app | `admin` |
 | Remove the app | `admin` |
 | Destroy | `admin` |
 
@@ -101,7 +105,7 @@ The alias names the addresses of the node. Each node starts with its generated a
 | Editor | `<alias>-editor.mifune.dev` |
 | T3 | `<alias>-t3.mifune.dev` |
 
-You must have the `operator` role.
+You must have the `operator` role. If the app of the node has the **Public** or the **Taken down** badge, you must have the `admin` role.
 
 1. Next to the node name, select the **Edit alias** button.
 2. In **Alias**, type the new alias. The dialog shows the new addresses before you save.
@@ -143,7 +147,7 @@ Restart needs the node status **Running**. To restart the node, select **Restart
 
 Pause stops compute billing for a node. The node shuts down and keeps its disk. The disk holds your files, the installed packages, the Docker state, the services, the cron jobs, and the SSH host key. Running processes stop, and the node loses the data in memory. Terminal sessions that you registered with `agro-session` start again when the node resumes.
 
-The [app URL](/docs/console/apps) stays the same. An `operator` or an `admin` who opens the app URL of a paused node goes to the wake page of the node.
+The [app URL](/docs/console/apps) stays the same. An `operator` or an `admin` who opens the app URL of a paused node goes to the wake page of the node. An anonymous visit to a paused [published app](/docs/console/apps#publish-the-app) gets `503 app_paused` with a `Retry-After` header. The visit does not resume the node.
 
 Pause needs the node status **Running**. Pause is available on a free node and on a paid node. To pause the node, select **Pause**, then select **Pause node**. The dialog shows the paused storage price of the node. Your organization can keep only a limited number of paused nodes.
 
