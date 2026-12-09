@@ -57,6 +57,8 @@ The **Mobile** tile shows the steps to use T3 on your phone. Your phone reaches 
 
 The remote desktop runs over Tailscale. Port 3389 opens only over Tailscale. The public address of the node does not expose port 3389.
 
+> **Preview:** The tailnet policy rule for port 3389 is not yet available in production Console.
+
 A device can connect only if your tailnet policy grants the device TCP port 3389 on the node. The policy is the same in every access mode of the node. The desktop grant is separate from the SSH grant. The desktop has no public fallback. Port 3389 accepts connections only from the node itself and over Tailscale. Port 3389 resets every other connection. Publishing an app or attaching a domain never exposes the desktop.
 
 If you select **Desktop** in **Tools** when you create the node, the desktop is in the image of the node. Otherwise, you install the desktop one time. The **Desktop** tile shows the steps for the node.
