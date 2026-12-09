@@ -22,6 +22,8 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **cron runtime** — The service that reads `crons/*.md` and fires each cron on its schedule. In the sandbox, systemd runs the cron runtime as `agro-cron.service`. See [Introduction](/docs/agro/intro).
 
+- **custom domain** — A subdomain that you own, for example `app.example.com`, that serves the published app of a node. An `admin` attaches the custom domain and proves ownership with a TXT record. A CNAME record sends the traffic to `fallback.mifune.app`. See [Custom domains](/docs/console/custom-domains).
+
 - **generated alias** — The alias that the Console gives each new node, for example `quiet-cedar-p4m8xk`. The generated alias keeps working after you claim a custom alias. See [Edit alias](/docs/console/nodes#edit-alias).
 
 - **held alias** — The alias of a destroyed node. The app URL of a held alias returns `404 unknown_host`, and no other organization can claim the alias. See [Destroy](/docs/console/nodes#destroy).

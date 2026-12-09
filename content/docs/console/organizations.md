@@ -26,6 +26,7 @@ A role applies only in one organization. A role in one organization does not cha
 | Unpublish the app of a node | No | Yes | Yes |
 | Change the port of a published or taken-down app, or edit the alias of its node | No | No | Yes |
 | Remove the app of a node | No | No | Yes |
+| Attach, verify, and detach a custom domain | No | No | Yes |
 | Create, replace, restore, rename, tag, and delete a snapshot | No | Yes | Yes |
 | Create a node from a snapshot | No | Yes | Yes |
 | See the SSH keys | Yes | Yes | Yes |
@@ -39,7 +40,7 @@ A role applies only in one organization. A role in one organization does not cha
 | Invite, add, and remove members, and change roles | No | No | Yes |
 | Rename and delete the organization | No | No | Yes |
 
-For the node actions, read [Nodes](/docs/console/nodes). For the app actions, read [Apps](/docs/console/apps). For the snapshot actions, read [Snapshots](/docs/console/snapshots). For API tokens, read [API tokens](/docs/console/api-tokens).
+For the node actions, read [Nodes](/docs/console/nodes). For the app actions, read [Apps](/docs/console/apps). For custom domains, read [Custom domains](/docs/console/custom-domains). For the snapshot actions, read [Snapshots](/docs/console/snapshots). For API tokens, read [API tokens](/docs/console/api-tokens).
 
 ## Create an organization
 
