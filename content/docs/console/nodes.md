@@ -27,10 +27,14 @@ Your role in the current context sets the actions that you can take. The roles a
 | View the node list and the node page | `viewer` |
 | Create | `operator` |
 | Rename | `operator` |
+| Edit alias | `operator` |
+| Create the app and change its port | `operator` |
+| Open a private app URL | `operator` |
 | Restart | `operator` |
 | Pause | `operator` |
 | Resume | `operator` |
 | Fork | `operator` |
+| Remove the app | `admin` |
 | Destroy | `admin` |
 
 A `viewer` sees no action buttons. An `operator` sees **Destroy**, but the button stays disabled.
@@ -67,7 +71,7 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 3. In **Role**, select **Brain** or **Hands**. A brain is your persistent workspace. Hands are an environment for heavy work, apart from the brain.
 4. In **Tools**, select the tools for the node: **Agro**, **Docker**, or **Desktop**.
 5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume. It cannot pause or fork.
-6. Optional: type a **Name**. If you leave the name blank, the Console shows the node alias.
+6. Optional: type a **Name**. If you leave the name blank, the Console shows the [generated alias](/docs/glossary). To set a short name later, read [Edit alias](#edit-alias).
 7. In **SSH keys**, select one or more SSH keys. A paid node needs at least one SSH key. On a free node, an SSH key is optional. You can always connect in the browser. Direct SSH to the public address needs an SSH key. A brain in the same tailnet can reach a hand over [Tailscale SSH](/docs/console/connect#connect-over-tailscale) with no key.
 8. In **Size and hourly price**, select a spec. A free node shows **Size** and uses the `n2` or `n4` spec.
 9. Optional: in **Disk size**, select a larger disk. Extra disk costs $0.14 per GB-month while the node runs. The disk can grow later, but it cannot shrink.
@@ -82,6 +86,53 @@ The node status goes from **Queued** to **Running**. The Console adds the select
 2. In **Display name**, type the new name. The name has a limit of 120 characters.
 3. Select **Save name**.
 
+Rename changes only the display name. Rename does not change the app URL or a tool hostname. To change those addresses, edit the alias.
+
+## Edit alias
+
+> **Preview:** Edit alias is not yet available in production Console.
+
+The alias names the addresses of the node. Each node starts with its generated alias, for example `quiet-cedar-p4m8xk`. You can claim one custom alias for a node. The alias sets these addresses:
+
+| Address | Shape |
+|---|---|
+| App URL | `https://<alias>.mifune.app` |
+| Terminal | `<alias>-terminal.mifune.dev` |
+| Editor | `<alias>-editor.mifune.dev` |
+| T3 | `<alias>-t3.mifune.dev` |
+
+You must have the `operator` role.
+
+1. Next to the node name, select the **Edit alias** button.
+2. In **Alias**, type the new alias. The dialog shows the new addresses before you save.
+3. Select **Save alias**.
+
+An alias must obey these rules:
+
+- The alias has 4 to 54 characters.
+- The alias uses lowercase letters, digits, and single hyphens.
+- The alias starts with a letter. The alias ends with a letter or a digit.
+- The alias is not a reserved name, for example `console` or `billing`.
+- The alias does not start with a legacy prefix: `term-`, `cs-`, `t3-`, or `ssh-`.
+- The alias does not end with a tool suffix: `-terminal`, `-editor`, or `-t3`.
+- The alias does not have the shape of a generated alias.
+
+The Console changes uppercase letters to lowercase letters. If the Console refuses the alias, the dialog shows one of these messages:
+
+| Code | Message |
+|---|---|
+| `ALIAS_LENGTH` | `Use 4 to 54 characters.` |
+| `ALIAS_INVALID` | `Use lowercase letters, digits and single hyphens. Start with a letter and end with a letter or digit.` |
+| `ALIAS_RESERVED` | `This name is reserved. Choose another alias.` |
+| `ALIAS_TAKEN` | `Alias taken.` |
+| `ALIAS_RATE_LIMITED` | `You changed this alias recently. Try again after <time>.` |
+
+You can rename an alias one time in 7 days. An organization can claim at most 5 aliases in one day.
+
+> **Warning:** A rename retires the old alias for good. The app URL and each tool hostname of the old alias stop working. No one can claim the old alias again.
+
+The generated alias keeps working after you claim a custom alias.
+
 ## Restart
 
 Restart reboots the VM of the node. The node keeps its IPv4 address. The workspace stays on the disk. Each running process stops. The Restart loses the data in memory.
@@ -91,6 +142,8 @@ Restart needs the node status **Running**. To restart the node, select **Restart
 ## Pause
 
 Pause stops compute billing for a node. The node shuts down and keeps its disk. The disk holds your files, the installed packages, the Docker state, the services, the cron jobs, and the SSH host key. Running processes stop, and the node loses the data in memory. Terminal sessions that you registered with `agro-session` start again when the node resumes.
+
+The [app URL](/docs/console/apps) stays the same. An `operator` or an `admin` who opens the app URL of a paused node goes to the wake page of the node.
 
 Pause needs the node status **Running**. Pause is available on a free node and on a paid node. To pause the node, select **Pause**, then select **Pause node**. The dialog shows the paused storage price of the node. Your organization can keep only a limited number of paused nodes.
 
@@ -102,9 +155,11 @@ An older node without a data volume resumes on a new VM. Resume restores `/home/
 
 Resume needs the node status **Paused**. To resume the node, select **Resume**, then select **Resume node**.
 
+After Resume, the [app URL](/docs/console/apps) returns `503 app_starting` until the app passes its check. Start your app on the node again. If the check fails, the **Apps** card shows the reason.
+
 ## Fork
 
-Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new IPv4 address, and new SSH host keys.
+Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new generated alias, a new IPv4 address, and new SSH host keys. The fork gets its own private [app URL](/docs/console/apps). The app URL of the source node continues to serve the source node.
 
 > **Warning:** The fork copies the credentials on the disk, for example git credentials, keys, and tokens.
 
@@ -119,6 +174,8 @@ Destroy stops the billing of a node. On a paid node, the Console keeps the lates
 You must have the `admin` role. To destroy the node, select **Destroy**, then select **Destroy node**.
 
 Destroy is the recovery action for a node with the status **Failed**.
+
+After Destroy, the [app URL](/docs/console/apps) returns `404 unknown_host`. The alias of the node stays held. No other organization can claim the alias.
 
 ## Node statuses
 
