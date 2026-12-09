@@ -99,6 +99,8 @@ To serve the published app at a subdomain that you own, read [Custom domains](/d
 
 If a platform admin took the app down, the Console refuses the publish with `APP_TAKEN_DOWN`. For takedowns, read [Limits and abuse](#limits-and-abuse).
 
+If the node has restricted access, the Console refuses the publish with `NODE_RESTRICTED`. Read [Restricted access](#restricted-access).
+
 ## Unpublish the app
 
 > **Preview:** Unpublish is not yet available in production Console.
@@ -111,6 +113,44 @@ You must have the `operator` role.
 2. Select **Unpublish**.
 
 The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL. Each [custom domain](/docs/console/custom-domains) of the app returns `404 unknown_host`.
+
+## Restricted access
+
+> **Preview:** Restricted access is not yet available in production Console.
+
+Restricted access is a setting of the node. A restricted node serves no public app. The app of a restricted node stays private. Only the operators and the admins of the organization of the node can open the app URL. The **Restricted access** card on the node page shows the setting.
+
+| Setting | Meaning |
+|---|---|
+| **Off** | The default. An `admin` can publish the app of the node. |
+| **On** | The node serves no public app. The Console refuses each publish. |
+
+An `admin` sees a switch on the card. Each other member sees **On** or **Off**.
+
+### Turn on restricted access
+
+You must have the `admin` role. The node must have no published app.
+
+1. Open the node page.
+2. If the app has the **Public** badge, [unpublish the app](#unpublish-the-app).
+3. On the **Restricted access** card, select the switch.
+
+The Console shows the message `Restricted access is on.`
+
+While the node has a published app, you cannot select the switch. The card shows the message `Unpublish these apps before you turn on restricted access:` and the name of each published app. The default app shows as **Default app**.
+
+To turn off restricted access, select the switch again. The Console shows the message `Restricted access is off.` You can turn off restricted access at any time.
+
+### Results of restricted access
+
+| Action or visit | Result |
+|---|---|
+| Open the app URL | The rows for a private app in [Open the app](#open-the-app) apply. |
+| Open a [custom domain](/docs/console/custom-domains) of the app | `404 unknown_host`. A custom domain serves only a published app. |
+| Publish the app | The Console refuses the publish with `NODE_RESTRICTED`: `This node uses restricted access. A restricted node serves no public app.` |
+| [Promote](/docs/console/nodes#promote-a-fork) a published app to a restricted fork | The Console refuses the promotion with `NODE_RESTRICTED`. A private app can move to a restricted fork. |
+
+Restricted access changes only the app URL and its custom domains. A [tool hostname](/docs/console/connect) is never public.
 
 ## Limits and abuse
 
