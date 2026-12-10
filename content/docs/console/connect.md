@@ -57,7 +57,7 @@ The **T3** tile opens a menu with **Web** and **Mobile**. The ⓘ button on the 
 
 **Web** opens T3 Code in a new browser tab. The Console pairs your browser when you open T3 for the first time.
 
-**Mobile** shows whether your phone is paired and the steps to use T3 on your phone. Your phone reaches the brain over your own tailnet, so the brain needs no public port. Install Tailscale on your phone, join the brain to your tailnet, then scan the pairing code with the T3 app. The pairing code is valid for 10 minutes.
+**Mobile** shows the pairing state of your phone and the steps to use T3 on your phone. Your phone reaches the brain over your own tailnet, so the brain needs no public port. Install Tailscale on your phone, join the brain to your tailnet, then scan the pairing code with the T3 app. The pairing code is valid for 10 minutes.
 
 ## Remote desktop
 
@@ -194,10 +194,10 @@ On Windows, run these steps in WSL.
 
 ### Connect with VS Code
 
-You need VS Code with the Remote - SSH extension on your computer. VS Code offers to install the extension if it is missing.
+You need VS Code with the Remote - SSH extension on your computer. If the extension is missing, VS Code offers to install the extension.
 
 1. On the **Connect** card, select the **VS Code** tile. You can also select **VS Code** in the **Access options** menu on the **Nodes** page. The **VS Code** dialog opens.
-2. Select the tab for the system that runs VS Code: **macOS / Linux** or **Windows**.
+2. Select the tab for the computer that runs VS Code: **macOS / Linux** or **Windows**.
 3. Copy the entry into your SSH config file. Replace `<your-key-file>`, and on Windows `<you>`. The entry has this shape:
 
    ```text
