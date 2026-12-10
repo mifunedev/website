@@ -10,16 +10,16 @@ The node page has a **Connect** card. The card has one tile for each way to open
 |---|---|---|---|
 | **Terminal** | A Ghostty terminal in your browser | `<alias>-terminal.mifune.dev` | Not necessary |
 | **Editor** | code-server in your browser. Only a brain has this tile. | `<alias>-editor.mifune.dev` | Not necessary |
-| **T3** | T3 Code agent chat in your browser. Only a brain has this tile. | `<alias>-t3.mifune.dev` | Not necessary |
-| **Mobile** | T3 on your phone over your tailnet. Only a brain has this tile. | — | Not necessary |
+| **T3** | A menu with **Web** (T3 Code agent chat in your browser) and **Mobile** (T3 on your phone over your tailnet). Only a brain has this tile. | `<alias>-t3.mifune.dev` | Not necessary |
 | **Desktop** | A Linux desktop over RDP through your tailnet | — | Not necessary |
-| **SSH** | A shell from the terminal on your computer | — | Necessary |
+| **SSH** | A shell from the terminal on your computer | `<node-name>.ssh.mifune.dev` | Necessary |
+| **VS Code** | VS Code on your computer, connected to the node over SSH | `<node-name>.ssh.mifune.dev` | Necessary |
 
 > **Preview:** Alias tool hostnames are not yet available in production Console.
 
 `<alias>` is the alias of the node. To change the alias, read [Edit alias](/docs/console/nodes#edit-alias). Each [tool hostname](/docs/glossary) stays on `mifune.dev`. The [app URL](/docs/console/apps) of the node is on `mifune.app`. A tool hostname always needs a Console sign-in. Open a tool hostname from the **Connect** card. Saved links to the older `term-`, `cs-`, and `t3-` hostnames keep working.
 
-A hand shows only the **Terminal**, **Desktop**, and **SSH** tiles.
+A hand shows the **Terminal**, **Editor**, **Desktop**, **SSH**, and **VS Code** tiles.
 
 The [introduction](/docs) tells you what the Console is. The free tier is a reviewed closed beta, and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
 
@@ -27,7 +27,7 @@ The [introduction](/docs) tells you what the Console is. The free tier is a revi
 
 1. Open the node page.
 2. Confirm that the node is running. The browser tiles open only on a running node. On a paused node, the tiles show "resume to open".
-3. Select a tile. **Terminal**, **Editor**, and **T3** open their tool hostname in a new browser tab, for example `<alias>-terminal.mifune.dev`. **Mobile**, **Desktop**, and **SSH** open a dialog with the steps.
+3. Select a tile. **Terminal** and **Editor** open their tool hostname in a new browser tab, for example `<alias>-terminal.mifune.dev`. **T3** opens a menu with **Web** and **Mobile**. **Desktop**, **SSH**, and **VS Code** open a dialog with the steps.
 4. To read about a tile, select the ⓘ button on the tile. For **Terminal**, **Editor**, and **T3**, the details show the **Hostname**.
 
 ![The node page of web-app shows the Connect card with its tiles.](/docs/console/connect-1.png)
@@ -35,7 +35,7 @@ Callouts: 1 is the **Connect** card. 2 is the **Terminal** tile.
 
 The second line of each tile shows its state. If a browser tile fails, the tile shows **Retry** and **Log**.
 
-The **Nodes** page also has a **Connect** button for each node. Its **Access options** menu has **Browser terminal (Ghostty)** and **SSH**.
+The **Nodes** page also has a **Connect** button for each node. Its **Access options** menu has **Browser terminal (Ghostty)**, **SSH**, and **VS Code**.
 
 ## Browser editor
 
@@ -51,11 +51,13 @@ agro tool install code-server --host
 
 The **Terminal** tile opens a Ghostty terminal in a new browser tab. You do not need an SSH key.
 
-## T3 and Mobile
+## T3
 
-The **T3** tile opens T3 Code in a new browser tab. The Console pairs your browser when you open T3 for the first time.
+The **T3** tile opens a menu with **Web** and **Mobile**. The ⓘ button on the tile shows the T3 details.
 
-The **Mobile** tile shows the steps to use T3 on your phone. Your phone reaches the brain over your own tailnet, so the brain needs no public port. Install Tailscale on your phone, join the brain to your tailnet, then scan the pairing code with the T3 app. The pairing code is valid for 10 minutes.
+**Web** opens T3 Code in a new browser tab. The Console pairs your browser when you open T3 for the first time.
+
+**Mobile** shows whether your phone is paired and the steps to use T3 on your phone. Your phone reaches the brain over your own tailnet, so the brain needs no public port. Install Tailscale on your phone, join the brain to your tailnet, then scan the pairing code with the T3 app. The pairing code is valid for 10 minutes.
 
 ## Remote desktop
 
@@ -168,77 +170,51 @@ When you create a node, select your key in **SSH keys**. On a free node, open **
 
 ### Connect with SSH
 
+> **Preview:** The `<node-name>.ssh.mifune.dev` SSH name and the **VS Code** option are not yet available in production Console.
+
+Each node has an SSH name, `<node-name>.ssh.mifune.dev`. `<node-name>` is the name in the title of the **SSH** dialog. The SSH name is a DNS record that points to the address of the node. Console updates the record when the address of the node changes, for example after a resume.
+
 1. Open the node page.
-2. On the **Connect** card, select the **SSH** tile. The **SSH** dialog opens.
-3. Copy the **SSH command**. The command has this shape:
+2. On the **Connect** card, select the **SSH** tile. The **SSH** dialog opens with one option, **SSH with your key**.
+3. Copy the SSH command. The command has this shape:
 
    ```bash
-   ssh -i ~/.ssh/<your-key-file> <user>@<node-ip>
+   ssh -i ~/.ssh/<your-key-file> <user>@<node-name>.ssh.mifune.dev
    ```
 
-   ![The SSH dialog shows the SSH command and the Verify host key section for web-app.](/docs/console/connect-2.png)
-   Callouts: 1 is the SSH command. 2 is the **Verify host key** section.
+   The dialog shows each part that you replace, such as `<your-key-file>`, in an accent color. The copied command is plain text.
 
 4. Replace `<your-key-file>` with your private key file. Confirm that the file has the permissions `600`.
-5. Optional: open **Verify host key**. Run the **known_hosts setup** command, then connect with the **Pinned SSH command**.
-6. Run the command in the terminal on your computer.
-7. Compare the host fingerprint with the fingerprint under **Verify host key**. If the two fingerprints are different, stop and do not connect.
+5. Run the command in the terminal on your computer.
+6. On the first connection, compare the host fingerprint that `ssh` shows with the fingerprint in the dialog. If the two fingerprints are different, stop and do not connect.
 
-If the node has no IP address yet, the dialog shows no command. When the node gets an address, the dialog shows the command.
+If the node has no address yet, the dialog shows no command. When the node gets an address, the dialog shows the command. After a resume, the SSH name can point to the old address for up to 60 seconds. Wait, then try again. If `ssh` warns that the host key changed, compare the fingerprint with the dialog. If it matches, run the `ssh-keygen -R` command from the dialog and connect again.
 
-To use a short host name, open **Add to ~/.ssh/config** in the dialog. Copy the entry into your `~/.ssh/config` file. This entry is the direct option. Its `HostName` is the SSH name `ssh-<node-name>.mifune.dev`, a DNS record that points to the address of the node. The entry has this shape:
+On Windows, run these steps in WSL.
 
-```text
-Host <node-name>
-  HostName ssh-<node-name>.mifune.dev
-  User <user>
-  IdentityFile ~/.ssh/<your-key-file>
-```
+### Connect with VS Code
 
-When Console shows the managed entry, the dialog does not show **Add to ~/.ssh/config**. Console shows the managed entry in its place. Read [Connect by node name](#connect-by-node-name). With the managed option on, direct DNS is opt-in. A new node gets an SSH name only if you request direct DNS. A saved entry with an existing `ssh-<node-name>.mifune.dev` name keeps working.
+You need VS Code with the Remote - SSH extension on your computer. VS Code offers to install the extension if it is missing.
 
-### Connect by node name
-
-> **Preview:** Connecting by node name is not yet available in production Console.
-
-The managed entry lets you connect with `ssh <node-name>`. `<node-name>` is the alias of the node. The node needs no DNS record. Console finds the current address of the node each time you connect. The pinned host key still protects the connection.
-
-1. Create a personal API token. Read [API tokens](/docs/console/api-tokens). Export the token as `MIFUNE_TOKEN` in your shell:
-
-   ```bash
-   export MIFUNE_TOKEN=<your token>
-   ```
-
-2. Open the **SSH** dialog of the node. Run the **Managed known_hosts setup** command first. The command pins the host key under the node name. If you ran the known_hosts setup before this option appeared, run the command again. An older file does not pin the node name.
-3. Copy the **Managed SSH config entry** into your `~/.ssh/config` file. Replace `<your-key-file>` with your private key file. The entry has this shape:
+1. On the **Connect** card, select the **VS Code** tile. You can also select **VS Code** in the **Access options** menu on the **Nodes** page. The **VS Code** dialog opens.
+2. Select the tab for the system that runs VS Code: **macOS / Linux** or **Windows**.
+3. Copy the entry into your SSH config file. Replace `<your-key-file>`, and on Windows `<you>`. The entry has this shape:
 
    ```text
-   Host <node-name>
+   Host <node-name>.ssh.mifune.dev
      User <user>
      IdentityFile ~/.ssh/<your-key-file>
      IdentitiesOnly yes
-     StrictHostKeyChecking yes
-     UserKnownHostsFile ~/.ssh/agro/<node-id>.known_hosts
-     GlobalKnownHostsFile /dev/null
-     KnownHostsCommand none
-     VerifyHostKeyDNS no
-     UpdateHostKeys no
-     HostKeyAlgorithms ssh-ed25519
-     HostKeyAlias <node-name>
-     ProxyCommand sh -c 'a=$(printf "Authorization: Bearer %s\n" "$MIFUNE_TOKEN" | curl -fsS -H @- https://console.mifune.io/api/nodes/resolve/<node-name>) || exit 1; exec nc $a'
    ```
 
-4. Run the **Managed client command**:
+   - **macOS / Linux:** the file is `~/.ssh/config`.
+   - **Windows:** the file is `C:\Users\<you>\.ssh\config`, and `IdentityFile` is `C:\Users\<you>\.ssh\<your-key-file>`. VS Code on Windows uses Windows OpenSSH, also when your shell is WSL. If you made the key in WSL, copy the key file to `C:\Users\<you>\.ssh\`.
 
-   ```bash
-   ssh <node-name>
-   ```
+4. Select **Open in VS Code**. VS Code connects to the node and opens the home folder of `<user>`.
 
-The managed entry has these limits:
+You do not need an SSH agent. The entry tells VS Code which key to use.
 
-- The entry needs `sh`, `curl`, and `nc` on your computer. The entry does not work in native Windows.
-- The token carries the role of its owner. A request with the token can do all that your role can do.
-- Keep the token in your environment. Never paste the token into your `~/.ssh/config` file.
+To use the same entry in your terminal, run `ssh <node-name>.ssh.mifune.dev`.
 
 ### Connect over Tailscale
 
