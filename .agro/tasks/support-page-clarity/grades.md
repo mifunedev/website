@@ -113,3 +113,34 @@ Rejected findings:
 - Offering-fit labels, figure badge and final CTA eyebrow have no own §7 row (R2-G1, R2-G5, R2-G7): §7 covers the section cut and the figure cut as wholes (D4, D19); gap, not a defect.
 - The question order is inference with no visitor data (C3, 5/10): the operator supplied no visitor data; this is the recorded limitation.
 Decision: stop: STOP-CONVERGED. Correctness channel: X1-X4 go to GRADE-R3; the rounds cap (3) allows one more round, so Round 3 grades the fix.
+
+## Round 3 (rubric v1)
+
+Artifact: `.agro/tasks/support-page-clarity/redesign.md@f49f524` (full SHA in the grader briefs). Rubric: v1 at `b6279ee27e03cbfc71dde95dd76b7408ee96ef5c`.
+Edits since the previous round: GRADE-R3 correctness fix of X1-X4 (f49f524; 4 lines).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.923 |
+| R3-G2 | 1 | 0.937 |
+| R3-G3 | 1 | 0.922 |
+| R3-G4 | 1 | 0.932 |
+| R3-G5 | 1 | 0.943 |
+| R3-G6 | 2 | 0.937 |
+| R3-G7 | 2 | 0.911 |
+| R3-G8 | 2 | 0.936 |
+| R3-G9 | 2 | 0.938 |
+| R3-G10 | 2 | 0.929 |
+
+n: 10 · mean: 0.931 · min: 0.911 · max: 0.943 · sd: 0.010 · mean_prev: 0.935 · sd_prev: 0.010 · spread: 0.010 · delta: -0.004 · decision: stop
+
+Arithmetic check: all ok (reports.mjs). No outlier (median 0.9365, all within 0.050).
+Mean per criterion: C1 0.950 · C2 0.938 · C3 0.919 · C4 0.925 · C5 0.942 · C6 0.939 · C7 0.914 · C8 0.962 · C9 0.845 · C10 0.943 · C11 0.946
+First-gap counts: C3 7/10, C4 3/10
+Top gaps: C3 (0.011), C4 (0.011), C9 (0.008), C5 (0.007), C7 (0.007), C2 (0.006), C6 (0.006)
+Verified findings: none (every grader reports no citation error).
+Rejected findings:
+- The 390x844 fold is an estimate; the proposed H1 may wrap to 4 lines (R3-G4): an estimate, not a false claim. S3 measures the fold on the build; the build story must meet S3 or adjust the hero.
+- Pre-#143 `CTASection` copy (116 words, "optional" intro) is untrimmed (R3-G6, R3-G8): `CTASection` is a non-goal; #143 shortens it; §5 counts both versions.
+- Question order is inference (C3): the operator supplied no visitor data; recorded as the PR limitation.
+Decision: stop: STOP-CONVERGED (rubric v1, rounds cap 3 reached). Final mean 0.931.

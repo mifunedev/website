@@ -1,0 +1,18 @@
+grader: R3-G1
+score: 0.923
+C1: 0.930 — Goal, in-scope sections, order change and explicit non-goals (rates, home, /pricing, CTASection, llm.txt, JSON-LD) are all stated. The free-to-paid goal appears only indirectly, as "the account route".
+C2: 0.920 — Current-state claims cite 54a8df5 file:line or name the live method (agent-browser, `main > section`, whitespace rule). I checked 25+ citations and all were accurate, and the 74-word hero copy recount matches. The live pixel positions (y 4,619, y 5,734) cannot be reproduced from the repo.
+C3: 0.900 — The audience is cited to schema.ts, offerings.ts and faqs.ts. Q1–Q8 each give the hesitation, the current defect and the proposed element, and the free-to-paid path line is sourced. The artifact itself labels the question order and the hesitations as inference, because it has no visitor data.
+C4: 0.930 — Exact hero copy is given. My recount confirms 66 words under a 70-word budget with a stated counting rule, and there is a layout per breakpoint. A kept/cut table gives reasons through D-refs, and S3 makes the fold binary. The 390×844 fold is an estimate (CTA ≈613, path line ≈749) and is not measured.
+C5: 0.940 — Every section below the hero is kept, cut or replaced and tied to a Q, with exact copy for coverage (46) and engagement (45). The 474 → 202/273 total checks out (116 and 45 sum correctly). The contact section reuses the shared component's copy and changes none of it.
+C6: 0.950 — Every number and fact traces to a constant or line: FREE_TIER_STARTER_HOURS=12 at cloud-pricing.ts:L68, minTopUpUsd at pricing-copy.ts:L40, freeBetaCard at L209-225, and the 24 hours at CTASection L124/L150. Support price and SLA are flagged as having no source (D6, D7).
+C7: 0.870 — There is a thorough destination table, and the pins are named (cloud-pricing.test.ts:L114, the pricing-copy.test.ts guard, generate-llm-txt.test.mjs:L10). Three pieces of removed copy have no explicit destination: the offering-fit H2 (L321-322), the "Primary managed path"/"Self-hosted path" labels, and the final-CTA H2 (L457).
+C8: 0.960 — Twelve binary checks on a local production render cover word counts, fold, text, metadata, JSON-LD, axe contrast in light and dark, keyboard and font size. The tests and checks touched are named, with package.json lines.
+C9: 0.850 — The spec is dense and each decision sits in §13, but fact sources appear in both §2 and §6, and word counts in both §3 and §5. Heavy shorthand (D/Q codes, bare line refs) slows reading.
+C10: 0.940 — D1–D24 each give a recommendation, an alternative and a trade-off. I found no silent operator-level choice, although a few trade-offs are terse.
+C11: 0.950 — Title, meta, H1, JSON-LD, llm.txt, sitemap, keywords and OG are cited, with exact new text (meta at 155 chars, which I confirmed). Crawlable hero facts are named, and S6/S7 are binary structured-data checks.
+top_gaps:
+1. C3 — The question order and hesitations are labelled inference, with no visitor data or other grounding behind the sequence. Weight × missing = 0.014.
+2. C7 — Removed headings and labels have no named destination: the offering-fit H2 (page.tsx:L321-322), the path labels (L335, L356) and the final-CTA H2 (L457). Weight × missing = 0.0104.
+3. C4 — The mobile fold rests on an estimate built from class sizes, not a measured render of the proposed hero, and the 3-line H1 at 390 is assumed. Weight × missing = 0.0098.
+citation_errors: none

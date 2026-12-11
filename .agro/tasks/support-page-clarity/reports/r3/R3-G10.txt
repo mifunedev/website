@@ -1,0 +1,18 @@
+grader: R3-G10
+score: 0.929
+C1: 0.950 — States the goal, the in-scope sections, the order change (the offering-fit section is cut, D4) and explicit non-goals (rates, home, /pricing, CTASection, llm.txt, JSON-LD); the goal names the account route only implicitly as free-to-paid clarity.
+C2: 0.950 — The current-state table cites 54a8df5 lines or names the live measurement and its method (agent-browser, counting rule); about 30 spot checks were all accurate; the live y-positions and px heights cannot be re-checked from the repo.
+C3: 0.920 — The audience is cited from schema, layout, offerings, faqs and CTASection; Q1–Q8 each have a hesitation, a page defect and a proposed answer, and the free-to-paid path line is given; question order and hesitations are labeled inference and grounded in no visitor data.
+C4: 0.930 — Exact hero copy, a ≤70 budget with a stated counting rule (66 verified), a layout per breakpoint, a 390×844 fold estimate and a kept/cut table; the fold claim is an arithmetic estimate, and each reason sits in §13 rather than next to its item.
+C5: 0.930 — Every below-hero section is accounted for with its Q, exact copy and counted budgets (46 and 45 verified), and the totals 474→202/273 are correct; the contact section reuses shared copy, and its heading is left to D24.
+C6: 0.950 — Every fact in the proposed copy is traced to a constant or file (FREE_TIER_STARTER_HOURS=12, minTopUpUsd from TOP_UP_AMOUNTS_USD[0]=10, freeBetaCard cta/eyebrow/summary); price and SLA are explicitly marked "No source"; nothing is invented.
+C7: 0.900 — The destination table covers removed facts line by line, and pinned tests are named (cloud-pricing.test L114, allCopy guard L86-88, generate-llm-txt.test L10, PRICING_SOURCES, knownFigures); some destinations are loose mappings (for example "Operational workflow guidance" → "agreed operating plan").
+C8: 0.950 — S1–S12 are binary checks on a production render: word counts, fold rects at 390 and 1280, JSON-LD types, axe contrast in light and dark, keyboard path and font-size floor; the named tests and npm scripts check out against package.json.
+C9: 0.820 — Dense with little padding, but terse and cross-reference-heavy (D-codes everywhere) at the cost of readability; §13 restates choices already shown in §4 and §5, and the facts behind the path line appear in §2, §4 and §6.
+C10: 0.930 — Twenty-four decisions, each with a recommendation, an alternative and a trade-off; the 768 left-align versus 390 centered choice and the new pricing-copy helper are made without a listed decision.
+C11: 0.950 — Title, meta, H1, OG/Twitter, OG image, JSON-LD, llm.txt, sitemap and keywords are all cited; the new meta text is exact (155 chars verified) and S6/S7 give binary structured-data checks; "forward-deployed" leaves the visible copy (D16).
+top_gaps:
+1. C3 — Question order and visitor hesitations rest on inference only; no visitor or analytics evidence orders Q1–Q8.
+2. C4 — The 390×844 fold claim is a hand estimate (≈613/≈749) and not a measured render of the proposed hero; reasons for cuts sit in §13 and not inline.
+3. C9 — Heavy D-code cross-referencing and repeated path-line facts across §2, §4, §6 and §13 make a reader jump between sections to find one decision.
+citation_errors: none

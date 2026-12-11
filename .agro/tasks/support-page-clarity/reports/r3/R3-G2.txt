@@ -1,0 +1,18 @@
+grader: R3-G2
+score: 0.937
+C1: 0.950 — Goal, in-scope sections, order change and explicit non-goals (rates, home, /pricing, CTASection, llm.txt, JSON-LD) are stated in §1. Free-to-paid clarity is stated as "the account route", not as a goal in its own right.
+C2: 0.950 — Each decision-bearing current-state claim cites 54a8df5 file:line or names the live measurement and its method (agent-browser, `main > section`, counting rule). I checked more than 20 citations and all were accurate. The live pixel and word figures cannot be checked from the repo.
+C3: 0.930 — Audience is cited from schema.ts, offerings.ts, faqs.ts and layout.tsx. Q1–Q8 each have a hesitation, the current page defect at a y position, and the answering element. The free-to-paid path line is sourced. The question order and the hesitations are inferred, and the artifact labels them that way.
+C4: 0.930 — Gives exact hero copy (66 words, which I recounted and confirmed, against a stated ≤70 budget and rule), a layout for 1280/768/390, and a reason for every cut current item via D-refs. The 390×844 fold claim is an arithmetic estimate, not a measurement, and no fold estimate is given for 1280.
+C5: 0.950 — Coverage, offering fit, engagement and final CTA are each kept, cut or replaced, with a Q link and exact copy. Recounted budgets are 46 and 45. CTASection counts at 116 before #143 and 45 after are verified, giving page totals 474→202 or 273.
+C6: 0.950 — §6 traces every price, limit and product fact to a constant or line (FREE_TIER_STARTER_HOURS, minTopUpUsd/TOP_UP_AMOUNTS_USD, freeBetaCard, faqs). Support price and response time are explicitly marked "No source". A helper avoids literals.
+C7: 0.920 — §7 maps nearly every removed fact to a destination. It names the pinned facts: cloud-pricing.test L114, pricing-copy.test guard L86-88, generate-llm-txt.test L10, and a grep showing no /services test. A few cut labels have no destination, for example "Primary managed path" and the "Mifune-led engineering support" H3.
+C8: 0.970 — Has twelve binary checks on a local production render: word counts, fold rects at 390 and 1280, title/meta/JSON-LD, axe contrast in light and dark, keyboard path, minimum font size, and the npm scripts from package.json L13-18.
+C9: 0.820 — Each decision lives in §13 and other sections refer to it by ID. The text is very dense, with heavy D/Q/L cross-referencing, which slows reading. Cut reasons are split between the §4 table and §13.
+C10: 0.950 — Lists 24 decisions, each with a recommendation, an alternative and a trade-off. Section cut, CTA, headline, meta, brand bar, eyebrows and Console-only scope are all covered. I found no silent operator-level choice.
+C11: 0.950 — Title, meta description (exact new text, 155 characters, which I verified), H1, OG image, JSON-LD, llm.txt, sitemap and keywords are covered with citations and stated effects. Crawlable facts are named, and S6/S7 give binary structured-data checks.
+top_gaps:
+1. C4 — The mobile fold claim is a pixel estimate (≈613/749) built from assumed line heights, not a render, and there is no fold estimate for 1280×800 beyond check S4.
+2. C3 — The question order and the visitor hesitations are inference with no visitor data. The artifact says so, but nothing grounds or validates them.
+3. C9 — The heavy D/Q/L cross-referencing and compressed tables make the spec costly to read. Cut reasons are split between §4 and §13.
+citation_errors: none
