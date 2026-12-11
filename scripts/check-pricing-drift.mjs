@@ -4,8 +4,6 @@ import { fileURLToPath } from "node:url";
 import process from "node:process";
 
 import {
-  brainPlusHandsMonthlyUsd,
-  brainPlusHandsPresets,
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   DISPOSABLE_BOOT_STORAGE_HOURLY_USD,
@@ -86,9 +84,6 @@ export function knownFigures({
     toMicros(PRO_PLAN_MONTHLY_USD),
     toMicros(MAX_PLAN_MONTHLY_USD),
     ...TOP_UP_AMOUNTS_USD.map(toMicros),
-    ...brainPlusHandsPresets.map((preset) =>
-      centsMicros(brainPlusHandsMonthlyUsd(preset)),
-    ),
     ...examples.scenarios.map((s) =>
       centsMicros(publishedScenarioUsd(s, capPublished)),
     ),

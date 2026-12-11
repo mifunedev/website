@@ -2,16 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { RATES_V1 } from "@mifunedev/pricing";
 import {
-  AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
-  BRAIN_PRESET_SPEC,
-  brainPlusHandsMonthlyUsd,
-  brainPlusHandsPresets,
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   emptyFleet,
   entryPlan,
   EXTRA_DISK_USD_PER_GB_MONTH,
-  fleetHourlyUsd,
   fleetTotalUsd,
   formatHourlyUsd,
   formatTopUpAmounts,
@@ -19,7 +14,6 @@ import {
   FREE_PAUSED_DAYS,
   FREE_TIER_STARTER_HOURS,
   fullHourUsd,
-  HAND_PRESET_SPEC,
   HOURS_PER_MONTH,
   MAX_PLAN_MONTHLY_USD,
   MINIMUM_BILLED_SECONDS,
@@ -128,81 +122,8 @@ test("all seven PAYG top-up packs and plan constants match the pricing contract"
   assert.equal(FREE_TIER_STARTER_HOURS, 12);
 });
 
-test("Brain plus Hands presets anchor on 4 GB brain and hand hours and match monthly totals", () => {
-  assert.equal(BRAIN_PRESET_SPEC, "n4");
-  assert.equal(HAND_PRESET_SPEC, "n4");
-  assert.equal(planBySpec(BRAIN_PRESET_SPEC).hourlyUsd, 0.0482);
-  assert.equal(planBySpec(HAND_PRESET_SPEC).hourlyUsd, 0.0482);
-  assert.equal(HOURS_PER_MONTH, 730);
-  assert.equal(AUTO_PAUSED_BRAIN_HOURS_PER_MONTH, 120);
-
-  const expectedPresets = [
-    {
-      id: "auto-paused-brain",
-      brainCount: 1,
-      brainHoursPerMonth: 120,
-      handHoursPerMonth: 0,
-      formattedMonthly: "$5.78",
-    },
-    {
-      id: "brain-only",
-      brainCount: 1,
-      brainHoursPerMonth: 730,
-      handHoursPerMonth: 0,
-      formattedMonthly: "$35.19",
-    },
-    {
-      id: "brain-plus-light-hands",
-      brainCount: 1,
-      brainHoursPerMonth: 730,
-      handHoursPerMonth: 50,
-      formattedMonthly: "$37.60",
-    },
-    {
-      id: "brain-plus-steady-hands",
-      brainCount: 1,
-      brainHoursPerMonth: 730,
-      handHoursPerMonth: 150,
-      formattedMonthly: "$42.42",
-    },
-    {
-      id: "brain-plus-heavy-hands",
-      brainCount: 1,
-      brainHoursPerMonth: 730,
-      handHoursPerMonth: 300,
-      formattedMonthly: "$49.65",
-    },
-    {
-      id: "two-brains-plus-hands",
-      brainCount: 2,
-      brainHoursPerMonth: 730,
-      handHoursPerMonth: 600,
-      formattedMonthly: "$99.29",
-    },
-  ] as const;
-
-  assert.equal(brainPlusHandsPresets.length, expectedPresets.length);
-
-  for (const expected of expectedPresets) {
-    const preset = brainPlusHandsPresets.find(
-      (candidate) => candidate.id === expected.id,
-    );
-    assert.ok(preset, `missing preset ${expected.id}`);
-    assert.equal(preset.brainCount ?? 1, expected.brainCount);
-    assert.equal(preset.brainSpec, "n4");
-    assert.equal(preset.handSpec, "n4");
-    assert.equal(preset.brainHoursPerMonth, expected.brainHoursPerMonth);
-    assert.equal(preset.handHoursPerMonth, expected.handHoursPerMonth);
-    assert.equal(
-      formatUsdTotal(brainPlusHandsMonthlyUsd(preset)),
-      expected.formattedMonthly,
-    );
-  }
-});
-
 test("fleet totals use the updated all-in running rates", () => {
   const alwaysOnBrain = { ...emptyFleet(), n4: 1 };
-  assert.equal(fleetHourlyUsd(alwaysOnBrain), 0.0482);
   assert.equal(
     formatUsdTotal(fleetTotalUsd(alwaysOnBrain, HOURS_PER_MONTH)),
     "$35.19",
