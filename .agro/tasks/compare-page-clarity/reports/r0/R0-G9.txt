@@ -1,0 +1,18 @@
+grader: R0-G9
+score: 0.914
+C1: 0.950 — States the goal, including free-to-paid order and fairness. Lists in-scope files and lines, the new section order, and explicit non-goals: no rate, `v1.json`, formula, `/pricing`, home, `/services` or analytics change.
+C2: 0.930 — Current-state table names the live measurement method (agent-browser, innerText split, getBoundingClientRect). Every one of more than 25 file:line citations I checked at 47e0f03 is accurate. The only weak support is `v1.json:L151` for the "three groups" audience claim.
+C3: 0.900 — Gives the audience with repository citations, eight ordered questions with an objection each, today's defect and the answering element, and a cited free-to-paid path. The order is labelled as inference because no visitor data exists.
+C4: 0.900 — Gives exact eyebrow, H1 and subline, a counting rule, budget 30 against 25 proposed, layouts at 1280, 768 and 390, and fold arithmetic at 390x844 and 1280x800. Each cut is named with a reason through D1/D2/§7. The fold figures are estimates, and the hero has no CTA, so the selector is the first action.
+C5: 0.880 — An element table accounts for every block below the hero with outcome, question and new word count. Gives exact copy for the cost tool, §5.2 and §5.3, the 390 table layout (table-fixed, 46/28/26) and the page total 1,157 → 523. The sums check. §5.3 copy is templated from data rather than written out.
+C6: 0.920 — The fact table traces each price, limit and claim to a constant, helper or data line. I verified k = 3,4,4,4,4, cheaper-everywhere (Agent 37 and DigitalOcean) and the larger-disk set against `competitors.test.ts` and `v1.json`. Fairness is explicit: the verdict on the first screen and the "Look elsewhere for" list.
+C7: 0.920 — Gives a destination for every removed item (brand bar, definitions, Credit column, terms, fit cards, footer, Mifune betterFit). Pinned facts are named with test file and lines (competitors, analytics-events, pricing-copy, pricing drift, llm.txt), with how each stays true.
+C8: 0.930 — Fourteen binary checks on a local production render cover word counts, fold, no sideways scroll, server HTML figures, JSON-LD, axe contrast in light and dark, keyboard and font size. Names the tests and package scripts affected. Keyboard checks cover the selector and CTA, not navigation through the table.
+C9: 0.850 — Dense and decision-indexed. Some facts repeat across §5, §7 and §12 (for example the Credit column change and the `<details>` moves), but no two statements conflict.
+C10: 0.950 — Lists twenty decisions (D1–D20), each with a recommendation, the alternative and a trade-off. Section, CTA, headline, column, SEO and guard choices are all surfaced, none made silently.
+C11: 0.950 — Gives the cited title, description, H1, JSON-LD and llm.txt state, with the exact new description (159 characters, verified), H1 and llm.txt line. Server-renders all five tables for crawlability and adds binary checks S6, S8 and S9.
+top_gaps:
+1. C5 — §5.3 gives no exact copy or per-element word basis for the five betterFit lines and the `<details>` contents. The 120-word figure cannot be checked from the artifact.
+2. C3 — The question order and objections are inference with no visitor or search data. The audience-segment citation (`v1.json:L151`) only weakly supports the three-group split.
+3. C4 — The 390x844 fold result rests on an arithmetic estimate, not a measured or computed layout. The 768 breakpoint gives no fold position.
+citation_errors: none
