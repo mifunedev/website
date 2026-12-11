@@ -77,7 +77,7 @@ export function cloudServiceSchema(): Record<string, unknown> {
     serviceType: "Managed coding-agent workspace",
     category: "Coding agent workspace",
     description:
-      "A managed path to an isolated, persistent AGRO workspace for coding agents, with Mifune operating the environment.",
+      "A managed AGRO workspace for coding agents: a brain plans, hands run the work, idle nodes auto-pause.",
     url: OFFERING_URLS.cloud,
     provider: { "@id": ORG_ID },
     subjectOf: {

@@ -20,7 +20,7 @@ const supportAreas = [
     icon: Waypoints,
     title: "Deployment planning",
     description:
-      "Turn your workflow, constraints, and access needs into a Console deployment plan.",
+      "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget.",
   },
   {
     icon: Code2,

@@ -16,6 +16,7 @@ import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
 import HeroSection from "@/sections/HeroSection";
 import AgroValueSection from "@/sections/AgroValueSection";
+import ConsoleFactorySection from "@/sections/ConsoleFactorySection";
 import OpenSourceSection from "@/sections/OpenSourceSection";
 
 const HOME_TITLE = "AGRO by Mifune: a portable home for autonomous coding agents";
@@ -52,6 +53,7 @@ export default function Home() {
         <HeroSection />
         <AgentPickerSection />
         <AgroValueSection />
+        <ConsoleFactorySection />
         <OpenSourceSection />
         <FAQSection
           faqs={faqs}
