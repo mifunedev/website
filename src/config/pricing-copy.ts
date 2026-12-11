@@ -10,7 +10,6 @@ import {
   fleetTotalUsd,
   formatCapUsd,
   formatHourlyUsd,
-  formatPausedMonthlyList,
   formatSpecList,
   formatUsdTotal,
   FREE_PAUSED_DAYS,
@@ -134,13 +133,6 @@ export function pricingPageDescription(monthlyPlans: boolean): string {
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
   return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
-}
-
-export function pricingHeroSummary(monthlyPlans: boolean): string {
-  const paths = monthlyPlans
-    ? `Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo · Pro $${PRO_PLAN_MONTHLY_USD}/mo · Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`
-    : `Solo devs, teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`;
-  return `Free Beta (reviewed access · ${FREE_TIER_STARTER_HOURS} one-time hrs) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
 }
 
 export type HeroStat = {
@@ -398,41 +390,6 @@ export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
         bullets: [...sharedBullets, `All sizes from ${entryHourlyLabel}`],
         capNote: monthlyCapNote(),
       };
-}
-
-export type BillingFact = {
-  title: string;
-  detail: string;
-};
-
-export function walletBillingFact(monthlyPlans: boolean): BillingFact {
-  const warning = `Below ${LOW_BALANCE_WARNING_HOURS} hours of balance, admins get an email; a negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window before paid nodes pause.`;
-  return monthlyPlans
-    ? {
-        title: "Monthly plans & PAYG wallet",
-        detail: `Usage spends plan credit first, then PAYG credit. ${warning}`,
-      }
-    : {
-        title: "Pay-As-You-Go wallet",
-        detail: `Usage spends prepaid PAYG credit, which never expires. ${warning}`,
-      };
-}
-
-export function monthlyCapBillingFacts(): BillingFact[] {
-  const terms = cappedPlanTerms();
-  if (terms.length === 0) return [];
-  const labels = terms.map(({ plan }) => plan.label).join(" and ");
-  return [{ title: `Monthly ceiling on ${labels} nodes`, detail: monthlyCapTerms() }];
-}
-
-export function pauseBillingFact(monthlyPlans: boolean): BillingFact {
-  const freeDays = monthlyPlans
-    ? `After free paused days (${PLAN_FREE_PAUSED_DAYS} per node each UTC month on plans, ${FREE_PAUSED_DAYS} on PAYG)`
-    : `After ${FREE_PAUSED_DAYS} free paused days per node each UTC month`;
-  return {
-    title: "Pause, snapshots, or destroy",
-    detail: `Pausing stops the running charge and keeps the node disk. ${freeDays}, the whole paused disk costs $${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month warm (${formatPausedMonthlyList()} at included disk) or $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month after it moves to cold storage.`,
-  };
 }
 
 export type LlmTxtBillingCopy = {

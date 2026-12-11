@@ -1,35 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, ExternalLink } from "lucide-react";
+import { ArrowDown, Check, ExternalLink } from "lucide-react";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
 import TopNavBar from "@/components/nav/TopNavBar";
 import FleetCalculator from "@/components/pricing/FleetCalculator";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import {
-  DISK_SIZE_STEP_GB,
-  entryPlan,
-  EXTRA_DISK_USD_PER_GB_MONTH,
-  formatHourlyUsd,
-  fullHourUsd,
-  MAX_DISK_GB,
-  NODE_LIMIT_SUPPORT_EMAIL,
   PAID_NODE_LIMIT_PER_ORG,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
-  eightGbMonthEstimate,
-  meteringExplanation,
-  monthlyCapBillingFacts,
-  pauseBillingFact,
+  billingLimits,
+  billingMeter,
   paygCardCopy,
   planCards,
   plansSectionCopy,
-  pricingHeroSummary,
+  pricingHeroStats,
   pricingPageDescription,
-  walletBillingFact,
   type PlanCard,
 } from "@/config/pricing-copy";
 import { pricingFaqs } from "@/data/faqs";
@@ -45,7 +35,6 @@ import FooterSection from "@/sections/FooterSection";
 
 const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
 const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
-const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
 
 const title = "Mifune Console pricing";
 
@@ -75,34 +64,9 @@ export const metadata: Metadata = {
 const plans = planCards(monthlyPlans);
 const plansSection = plansSectionCopy(monthlyPlans);
 const payg = paygCardCopy(monthlyPlans);
-
-const billingFacts = [
-  {
-    title: "A dedicated VM",
-    detail:
-      "Each node is its own virtual machine, not shared infrastructure. Its vCPU, memory, and disk are yours while the node exists.",
-  },
-  {
-    title: "Per-second compute, hourly storage",
-    detail: `Rates start at ${entryHourlyLabel}. ${meteringExplanation()}`,
-  },
-  {
-    title: "Included disk, extra disk by the GB",
-    detail: `The rate includes 20 GB of disk on 2 GB nodes and 25 GB on 4 GB and larger. Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, billed with running storage for each started hour, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB.`,
-  },
-  {
-    title: "Continuous-use estimates",
-    detail: `${eightGbMonthEstimate()} The calculator below shows each size.`,
-  },
-  ...monthlyCapBillingFacts(),
-  walletBillingFact(monthlyPlans),
-  {
-    title: "Queued and failed time is free",
-    detail:
-      "Queued, building, and failed-build time is not billed. The meter starts when the node runs.",
-  },
-  pauseBillingFact(monthlyPlans),
-];
+const heroStats = pricingHeroStats(monthlyPlans);
+const meter = billingMeter(monthlyPlans);
+const limits = billingLimits();
 
 const paygLayoutClasses = {
   banner: {
@@ -280,52 +244,57 @@ export default function PricingPage() {
         tabIndex={-1}
         className="scroll-mt-20 bg-background"
       >
-        <section className="relative overflow-hidden px-4 pb-16 pt-32">
+        <section className="relative overflow-hidden px-4 pb-16 pt-24">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_85%_60%_at_50%_0%,#000_65%,transparent_100%)]" />
           <div className="absolute left-1/2 top-1/4 h-100 w-[min(44rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green-500/15 blur-[120px]" />
 
           <div className="relative mx-auto max-w-4xl text-center">
-            <AgroBrandBar
-              density="hero"
-              status="Console pricing by Mifune"
-              className="mx-auto mb-7 w-fit justify-center text-foreground"
-            />
-            <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none lg:text-6xl lg:leading-none">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+              Mifune Console pricing
+            </p>
+            <h1 className="mt-4 text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none lg:text-6xl lg:leading-none">
               Pay for the time your node runs.
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground">
-              A node is a dedicated cloud VM running your AGRO workspace.
-              Compute bills per second, and the included disk bills for each
-              started hour while the node runs. AI usage is separate: sign
-              in to Claude Code, Codex, or Hermes with your own account and pay
-              that provider directly. Mifune holds no model credential.
+            <p className="mx-auto mt-5 max-w-2xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
+              A dedicated VM for your coding agents. Bring your own AI account;
+              no token markup.
             </p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+            <dl className="mx-auto mt-8 grid max-w-3xl divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
+              {heroStats.map((stat) => (
+                <div
+                  key={stat.value}
+                  className="flex items-baseline gap-4 py-3 text-left md:flex-col md:items-center md:gap-1 md:px-4 md:py-5 md:text-center"
+                >
+                  <dt className="w-28 shrink-0 font-montserrat text-2xl font-bold tabular-nums text-foreground md:w-auto md:text-4xl">
+                    {stat.value}
+                  </dt>
+                  <dd className="font-montserrat text-sm text-muted-foreground">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
               <a
                 href={OFFERING_URLS.cloud}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-oh-solid px-7 py-3 text-center font-montserrat text-base font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                Open the Console
+                Request Free Beta
                 <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <a
-                href={`mailto:${NODE_LIMIT_SUPPORT_EMAIL}`}
-                className="decoration-oh-accent/40 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md px-1 font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                href="#node-pricing-heading"
+                className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-7 py-3 text-center font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <span>
-                  {`Need more than ${PAID_NODE_LIMIT_PER_ORG} paid nodes? Email ${NODE_LIMIT_SUPPORT_EMAIL}`}{" "}
-                  <span aria-hidden="true">→</span>
-                </span>
+                Estimate your month
+                <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
-
-            <p className="mx-auto mt-7 max-w-3xl font-mono text-xs leading-relaxed text-muted-foreground sm:text-sm sm:leading-5">
-              {pricingHeroSummary(monthlyPlans)}
-            </p>
           </div>
         </section>
 
@@ -367,41 +336,6 @@ export default function PricingPage() {
         </section>
 
         <section
-          className="border-y border-border bg-card/40 px-4 py-16 sm:py-20"
-          aria-labelledby="billing-mechanics-heading"
-        >
-          <div className="mx-auto max-w-6xl">
-            <div className="max-w-3xl">
-              <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                Billing mechanic
-              </p>
-              <h2
-                id="billing-mechanics-heading"
-                className="text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
-              >
-                How billing works
-              </h2>
-            </div>
-
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {billingFacts.map((fact) => (
-                <li
-                  key={fact.title}
-                  className="min-w-0 rounded-2xl border border-border bg-card p-6"
-                >
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
-                    {fact.title}
-                  </p>
-                  <p className="mt-3 font-montserrat text-sm leading-relaxed text-muted-foreground">
-                    {fact.detail}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section
           className="px-4 py-16 sm:py-20"
           aria-labelledby="node-pricing-heading"
         >
@@ -412,7 +346,7 @@ export default function PricingPage() {
               </p>
               <h2
                 id="node-pricing-heading"
-                className="text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
+                className="scroll-mt-24 text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
               >
                 What a node costs
               </h2>
@@ -440,6 +374,62 @@ export default function PricingPage() {
                 Mifune engineering support <span aria-hidden="true">→</span>
               </Link>
             </p>
+          </div>
+        </section>
+
+        <section
+          className="border-y border-border bg-card/40 px-4 py-16 sm:py-20"
+          aria-labelledby="billing-mechanics-heading"
+        >
+          <div className="mx-auto max-w-6xl">
+            <h2
+              id="billing-mechanics-heading"
+              className="text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
+            >
+              How billing works
+            </h2>
+
+            <ol className="mt-10 grid list-decimal gap-8 marker:font-mono marker:text-sm marker:font-semibold marker:text-oh-accent md:grid-cols-3">
+              {meter.map((step) => (
+                <li key={step.term} className="ml-6 min-w-0 pl-1">
+                  <p className="font-montserrat text-base font-semibold text-foreground">
+                    {step.term}
+                  </p>
+                  <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-oh-accent">
+                    {step.value}
+                  </p>
+                  {step.note ? (
+                    <p className="mt-2 font-montserrat text-sm leading-relaxed text-muted-foreground">
+                      {step.note}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+
+            <dl className="mt-10 grid gap-5 lg:grid-cols-3">
+              {limits.map((limit) => (
+                <div
+                  key={limit.term}
+                  className="min-w-0 rounded-2xl border border-border bg-card p-6"
+                >
+                  <dt className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent">
+                    {limit.term}
+                  </dt>
+                  <dd className="mt-3 font-montserrat text-sm leading-relaxed text-muted-foreground">
+                    {limit.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <a
+              href="#faq"
+              className="decoration-oh-accent/40 mt-8 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            >
+              Rules and worked examples
+              <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
           </div>
         </section>
 
