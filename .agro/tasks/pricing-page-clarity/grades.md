@@ -122,3 +122,35 @@ Rejected findings:
 - `pkg:Ln` citations to an uncommitted dist file: the spec labels them secondary; primary citations are at 54a8df5.
 - "$35.19/mo drops 'about'" (R2-G10): the stat now states "730 hours" as its basis (W3); not a false claim.
 Decision: stop: STOP-CONVERGED (correctness fix X1, X2 next; the cap allows round 3 to grade it).
+
+## Round 3 (rubric v1)
+
+Artifact: `.agro/tasks/pricing-page-clarity/redesign.md@9a33f1ae1a7cdd6b708ac47e03e56d57ea82a924`. Rubric: v1 at `f6f2e95db95f4b9bedff3b7f5345b16502ff057a`.
+Edits since the previous round: correctness fix GRADE-X1 — X1 step 3 "3 free days (Free Beta: 7)", "Per paid node"; X2 Ceiling "Persistent 8 GB"; billing kept at 90 by trims ("60s", "24h", "steps to", link "Rules and worked examples").
+Grader brief: v2. Models: all ten the session default model.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.917 |
+| R3-G2 | 1 | 0.901 |
+| R3-G3 | 1 | 0.926 |
+| R3-G4 | 1 | 0.935 |
+| R3-G5 | 1 | 0.934 |
+| R3-G6 | 2 | 0.908 |
+| R3-G7 | 2 | 0.928 |
+| R3-G8 | 2 | 0.952 |
+| R3-G9 | 2 | 0.930 |
+| R3-G10 | 2 | 0.933 |
+
+n: 10 · mean: 0.926 · min: 0.901 · max: 0.952 · sd: 0.015 · mean_prev: 0.929 · sd_prev: 0.009 · spread: 0.015 · delta: -0.003 · decision: stop
+
+Arithmetic check: all ten ok. No outlier (median 0.929; R3-G2 0.901 and R3-G8 0.952 within 0.050).
+Mean per criterion: C1 0.983 · C2 0.947 · C3 0.891 · C4 0.941 · C5 0.934 · C6 0.930 · C7 0.909 · C8 0.950 · C9 0.885 · C10 0.896
+First-gap counts: C3 7/10, C10 2/10, C4 1/10
+Top gaps: C3 (0.015), C10 (0.007), C6 (0.008), C4 (0.008), C5 (0.009), C7 (0.009)
+Verified findings (correctness, for the post-final edit; cap reached):
+- Y1 Step 3 "3 free days (Free Beta: 7)" sets the paid per-UTC-month allowance beside Free Beta's up-to-7-days-after-each-pause retention as one quantity (R3-G1, G2, G6, G7) — redesign.md §5; `src/data/faqs.ts:L133`, `L147`.
+- Y2 The plans-on step 3 variant ("7 free days on plans, 3 on Pay-As-You-Go (Free Beta: 7)", redesign.md L96) adds 5 words and breaks the ≤ 90 budget without saying so (R3-G2, G3).
+Verified findings (completeness, not fixed): no D entry for cutting the dedicated-VM card, the continuous-use estimate card, snapshots and the wallet spend order; Q6 cites home FAQ L84 without the "home only" label.
+Rejected findings: C3 visitor-behavior evidence (needs operator data); C4 fold measurement (needs a render on agro-sbx-dev-001); `pkg:Ln` secondary citations (labeled secondary).
+Decision: stop: STOP-CONVERGED (delta -0.003 ≤ spread 0.015). Rounds cap 3 reached; Y1, Y2 go to one ungraded post-final correctness edit.

@@ -1,0 +1,17 @@
+grader: R3-G7
+score: 0.928
+C1: 0.970 — The goal states the operator's scalar. In-scope surfaces include section order (D1). Non-goals are explicit: rates, calculator, FAQ, cards, llm.txt and JSON-LD.
+C2: 0.950 — §3 cites file and line for each claim, and the word counts name their method (agent-browser, `innerText` split). Spot checks of page.tsx L283-330, L79-105, L392, FAQSection L23-28/L40-46/L72, FleetCalculator L139 and fleet-estimate L37-41 are all accurate.
+C3: 0.880 — The audience is cited (HeroSection, pricing-copy L131/L190-193). Six ordered questions each have an FAQ objection and a page element. The funnel order and "the objection stops the visitor" are labeled inference with no source. Q1 rests on a home-page FAQ only.
+C4: 0.950 — Exact hero copy is given. A recount confirms 55 words against a budget of 55. There is a layout per breakpoint, a fold estimate at 390x844 with an S3 measurement, and every current hero item is named with an outcome and reason. The 1280 layout details are uncited proposals.
+C5: 0.950 — An `ol` meter plus a 3-row `dl` is given with exact copy. A recount confirms 90 words against 358 today. All 8 cards are accounted for with line refs and mapped to Q1-Q5.
+C6: 0.920 — Every number traces to a constant or helper, and the cited lines and test pins check out. "3 free days (Free Beta: 7)" merges the per-UTC-month paid allowance with Free Beta's 7-day-per-pause retention (faqs L133/L147). A visitor could misread it.
+C7: 0.900 — The §8 table gives a destination for each removed fact, with the test or drift-check pins and a reason it stays true. Several rows (snapshots, wallet order, AI harness list) have no pin. The "Destroying deletes" pin is only the indirect llm.txt generator test.
+C8: 0.950 — Ten binary checks are measurable on a local render (word counts, fold rects, font size, axe contrast in light and dark, keyboard, FAQPage count, DOM strings, npm test and drift check). Touched tests are named by line.
+C9: 0.900 — The spec is tight and each section has one job. Some facts appear in both §4/§5 outcome tables, §8 and §12, but by reference without conflict.
+C10: 0.920 — Twelve decisions each carry a recommendation and a trade-off. Some cuts appear only in the §5 and §8 tables without a D-entry: the "Continuous-use estimates" card and the "dedicated VM" card.
+top_gaps:
+1. C3 — The decision order and "the objection stops here" are inference from FAQ questions, with no analytics or user-research source. Q1 rests on a home-page FAQ, not a pricing-page FAQ.
+2. C6 — The step 3 value "3 free days (Free Beta: 7)" sits under "per paid node each UTC month". This mixes two different rules (paid monthly allowance and Free Beta per-pause retention), and a visitor could misread it.
+3. C7 — Several relocated facts have no test pin (snapshots, wallet spend order, AI harness list, "destroying deletes"). "Stays true" for them rests only on "FAQ unchanged" or "generator unchanged".
+citation_errors: none
