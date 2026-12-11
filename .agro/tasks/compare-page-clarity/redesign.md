@@ -14,9 +14,11 @@ Live measurement: agent-browser on `https://mifune.dev/pricing/compare`, 2026-12
 
 ## 2. Audience and decision path
 
-**Audience:** developers who run Claude Code, Codex, Pi or another harness (`src/sections/HeroSection.tsx:L88-89`), from solo developers to teams, agencies and orgs (`pricing-copy.ts:L389`, `L417`). They price an always-on brain and short hands (`billing-scenarios.ts:L30-58`). They arrive from the `/pricing` link (`src/app/pricing/page.tsx:L356-362`) or from search (`src/app/sitemap.ts:L23-28`). Three groups: Console prospects, sandbox or VM buyers, and self-hosted AGRO users (`v1.json:L151`).
+**Audience:** developers who run Claude Code, Codex, Pi or another harness (`src/sections/HeroSection.tsx:L88-89`), from solo developers to teams, agencies and orgs (`pricing-copy.ts:L389`, `L417`). They price an always-on brain and short hands (`billing-scenarios.ts:L30-58`). They arrive from the `/pricing` link (`src/app/pricing/page.tsx:L356-362`) or from search (`src/app/sitemap.ts:L23-28`). The rows suggest three groups (inference). Console prospects: `v1.json:L72`. Hosted sandbox or VM buyers: `L65`, `L112`, `L144`, `L206`. Self-hosted AGRO users: `L151`, `L172`.
 
 The operator supplied no visitor data. This page sends the only custom events (`CompareTable.tsx:L87`, `L92`, `L176`), after consent (`src/app/layout.tsx:L114-116`). The order and the hesitations are **inference**.
+
+**Order check after launch:** compare `scenario_select` and `checkout_start` per `comparison_view` (`src/lib/analytics-events.ts:L10-14`), 28 days before and after. If a rate falls, review the order.
 
 | # | Question | Hesitation | Defect today | Answer after |
 | --- | --- | --- | --- | --- |
@@ -27,9 +29,9 @@ The operator supplied no visitor data. This page sends the only custom events (`
 | Q5 | Can I trust the figures? | "Does a vendor page hide the rivals?" | Dates sit in a 1,152 px table (`CompareTable.tsx:L209`) | Source link per row; date and scope line |
 | Q6 | Does another provider fit better? | "Is this the wrong tool?" | `betterFit` inside six tall cards | §5.3, one line each |
 | Q7 | How do I start; what does paid cost? | "Do I need a card?" | "Start on Mifune" names no free path or price (`CompareTable.tsx:L183`) | "Request Free Beta" and path line |
-| Q8 | I self-host AGRO. Why pay? | "DigitalOcean plus AGRO is cheaper." | Only one fit text answers it (`v1.json:L172-175`) | §5.2: managed workspace, way back to self-hosted |
+| Q8 | I self-host AGRO. Why pay? | "DigitalOcean plus AGRO is cheaper." | Two fit cards touch it, inside 450 words (`v1.json:L86`, `L175`) | §5.2: managed workspace, way back to self-hosted |
 
-**Free-to-paid path:** "Request Free Beta" (reviewed closed beta, no card, 12 one-time starter hours), then Pay-As-You-Go, top-ups from $10, and a `/pricing` link. The button keeps `checkoutUrl` with `src=compare` and the scenario id (`CompareTable.tsx:L81`; `analytics-events.ts:L61-68`).
+**Free-to-paid path:** "Request Free Beta", then Pay-As-You-Go (§5.1 path line). The button keeps `checkoutUrl` with `src=compare` and the scenario id (`CompareTable.tsx:L81`; `analytics-events.ts:L61-68`).
 
 ## 3. Current state
 
@@ -66,11 +68,11 @@ The operator supplied no visitor data. This page sends the only custom events (`
 | 768 | Same; H1 two lines |
 | 390 | Left-aligned, `px-4`. H1 `text-4xl`, three lines. Subline `text-base` |
 
-**Fold at 390×844, no scroll (estimate):** 112 top + 28 eyebrow + 117 H1 + 16 + 78 subline + 24 = 375. Legend 32 and five chips 252 (5 × 44 + 4 × 8) end ≈ 659. Assumption ends ≈ 711; verdict (3 lines) ≈ 805. The button (≈ 865) and the table fall below.
+**Fold at 390×844, no scroll (estimate):** 112 top + 28 eyebrow + 117 H1 + 16 + 78 subline + 24 = 375. Legend 32 and five chips 252 (5 × 44 + 4 × 8) end ≈ 659. Assumption ends ≈ 711; verdict ≈ 805 (3 lines; 4 lines ≈ 836). Chips `min-h-11 px-4 py-2.5 text-sm` are 44 px (today ≈ 52, `CompareTable.tsx:L111`). The button (≈ 865) and the table fall below.
 
 **Fold at 1280×800 (estimate):** H1 ≈ 188, subline ≈ 262, chips ≈ 418. Verdict and button ≈ 520, Mifune row ≈ 650.
 
-**Hero items today:** grid background (`page.tsx:L60`) and brand bar (`L62-66`) go (D1). D2 rewrites the H1 (`L67-69`). Subline sentences 1-2 (`L71-72`) shrink into the new one. Sentence 3 (`L72-74`) and the fact line (`L76-80`) move below the table (§7).
+**Hero items today:** grid (`page.tsx:L60`) goes: no fact (D1). Brand bar (`L62-66`) goes: the eyebrow says it (D1). H1 (`L67-69`): no product name (D2). Subline sentences 1-2 (`L71-72`) merge into the new subline. Sentence 3 (`L72-74`) and fact line (`L76-80`) answer Q5, not Q1, so they move below the table (§7).
 
 ## 5. Below the hero
 
@@ -78,15 +80,15 @@ The operator supplied no visitor data. This page sends the only custom events (`
 | --- | --- | --- | --- |
 | Eyebrow, H2, definitions (53) | Eyebrow cut; sr-only H2; column note | Q3 | 3 + 36 |
 | Selector (40), assumption (8) | Keep; short labels (D4) | Q1 | 34 + 8 |
-| — | Verdict line (D5) | Q2, Q4 | 21 |
+| — | Verdict line (D5, D24) | Q2, Q4 | 22 |
 | CTA (7) | Button and path line beside the verdict (D8) | Q7 | 25 |
-| Cost table (89) | Two figure columns, Mifune first (D6, D7) | Q2, Q5 | 66 |
+| Cost table (89) | Two figure columns, Mifune first (D6, D7, D21) | Q2, Q5 | 66 |
 | Hero fact line (33) | Scope line | Q5 | 19 |
 | Estimates (52) | Closed `<details>` (D11) | Q5 | 3 |
-| Terms (361), fit cards (450) | §5.2, §5.3, closed `<details>` (D10) | Q4, Q6, Q8 | 283 |
-| Footer link (14) | Path line link | Q7 | 0 |
+| Terms (361), fit cards (450) | §5.2, §5.3, closed `<details>` (D10, D22) | Q4, Q6, Q8 | 274 |
+| Footer link (14) | Path line link (D23) | Q7 | 0 |
 
-**Page total: 1,157 → 523** (default scenario): hero 25, cost tool 215, §5.2 140, §5.3 143.
+**Page total: 1,157 → 515** (default scenario): hero 25, cost tool 216, §5.2 131, §5.3 143.
 
 ### 5.1 Cost tool (`CompareTable.tsx`)
 
@@ -96,7 +98,7 @@ The operator supplied no visitor data. This page sends the only custom events (`
 [chips]       4 GB hand, 50 h, deleted after use | 4 GB brain, always on | 4 GB brain + 150 h of hands |
               8 GB node, 730 h month | 8 GB node, 31-day month
 [p]           {workload.assumption}
-[p verdict]   Mifune Console: {newCash} this month, no fixed fee. {k} of {n} alternatives cost less; with each, you operate the workspace software.
+[p verdict]   Mifune Console: {newCash} this month, no fixed fee. {k} of {n} alternatives cost less, estimates included; none is a managed AGRO workspace.
 [a primary]   Request Free Beta   (sr: "(opens in a new tab)")
 [p]           Reviewed closed beta, no card: 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10. See Console pricing →
 [table]       sr caption: Monthly cost by provider for: {label}
@@ -110,9 +112,10 @@ The operator supplied no visitor data. This page sends the only custom events (`
 
 - **Verdict:** new helper `mifuneVerdict(scenario)` returns the Mifune `newCashCents` and `k`, the count of rows with lower `newCashCents`. If `k = 0`: "No alternative costs less this month." k by scenario: 3, 4, 4, 4, 4.
 - **Plans on:** "Then a monthly plan or Pay-As-You-Go, top-ups from $10." (+4 words).
-- **390:** chips in one column. Table `table-fixed w-full`, no `min-w`, columns 46/28/26 %, names wrap, no sideways scroll. Card padding `p-0 sm:p-6`.
+- **390:** chips in one column, `gap-2`. Table `table-fixed w-full`, no `min-w`, columns 46/28/26 %, names wrap, no sideways scroll. Card padding `p-0 sm:p-6`.
+- **768:** chips in two columns; verdict and button stack; table as at 390.
 - **1280:** chips in three columns. Verdict (`max-w-2xl`) and button share one flex row. Table `max-w-4xl`.
-- **Words:** 3 + 2 + 32 + 8 + 21 + 8 + 17 + 66 + 36 + 19 + 3 = 215. Table: caption 10, headers 6, names 14, sr "(source, new tab)" 18, figures 12, "est." 2, second lines 4.
+- **Words:** 3 + 2 + 32 + 8 + 22 + 8 + 17 + 66 + 36 + 19 + 3 = 216. Table: caption 10, headers 6, names 14, sr "(source, new tab)" 18, figures 12, "est." 2, second lines 4.
 
 ### 5.2 Wins and losses (new section)
 
@@ -129,10 +132,9 @@ The operator supplied no visitor data. This page sends the only custom events (`
       A short job under $10: the smallest prepaid pack is $10; unused credit stays in your wallet.
       More disk: {largerDisk} include more than 25 GB.
       A published CPU class: Mifune does not publish one.
-      Instant sign-up: Free Beta is a reviewed closed beta.
 ```
 
-Two columns at `lg`, one at 390. Words: 9 + 4 + 54 + 3 + 70 = 140.
+Two columns at `lg`, one below. Words: 9 + 4 + 54 + 3 + 61 = 131. No sign-up line: `v1.json` has no rival sign-up terms.
 
 ### 5.3 Other fits
 
@@ -143,7 +145,7 @@ Two columns at `lg`, one at 390. Words: 9 + 4 + 54 + 3 + 70 = 140.
              one <dl> per provider: source link, verifiedOn, 9 terms, operator, capacity, pause
 ```
 
-Words: 5 + 12 + 120 + 6 = 143. The `<dl>` grid has 1 column at 390 and 3 at `xl`, so nothing scrolls sideways.
+Words: 5 + 12 + 120 + 6 = 143; `betterFit` 24, 21, 25, 25, 25 in data order (`v1.json:L68-209`). Open, the `<details>` data values add 507: Mifune 84, the others 104, 72, 103, 78, 66. The `<dl>` grid has 1 column at 390, 2 at `md`, 3 at `xl`: no sideways scroll.
 
 ## 6. Fact sources and fairness
 
@@ -167,24 +169,18 @@ Words: 5 + 12 + 120 + 6 = 143. The `<dl>` grid has 1 column at 390 and 3 at `xl`
 
 A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the path line. The page holds no `$` digit literal.
 
-**Fairness:** Mifune needs more new cash than 3 or 4 of 5 alternatives in every scenario. The verdict says so on the first screen. "Look elsewhere for" names the cheaper providers, the $10 minimum, the smaller disk, the unknown CPU class and the reviewed access. §5.3 keeps each rival's own `betterFit`. Each row links its source; date, scope and estimate reasons stay. The sort is code in the component; the data gets no score or rank (`competitors.test.ts:L208-210`).
+**Fairness:** Mifune needs more new cash than 3 or 4 of 5 alternatives in every scenario; the verdict says so on the first screen. §5.2 names the cheaper providers, the $10 minimum, the smaller disk and the unknown CPU class; the path line names the reviewed access. §5.3 keeps each rival's `betterFit`. Each row links its source. The sort is code; the data gets no score or rank (`competitors.test.ts:L208-210`).
 
 ## 7. Removed detail destinations
 
 | Fact | Destination |
 | --- | --- |
-| Brand bar text (`page.tsx:L62-66`) | Eyebrow |
 | "different guarantees, disk sizes, and operators" (`page.tsx:L72-74`) | Scope line; §5.2; `<details>` |
-| Fact line: scope, date (`page.tsx:L76-77`) | Scope line |
 | "unknown" legend (`page.tsx:L78-79`) | `<details>` cells show "unknown" |
-| Eyebrow "Cost by scenario" (`page.tsx:L90-92`) | Deleted: it repeats the H2 |
-| Definitions (`page.tsx:L99-105`) | Column note |
 | Credit consumed column (`CompareTable.tsx:L135`, `L149-154`) | "metered" second line when it differs |
 | "Start on Mifune" (`CompareTable.tsx:L183`) | "Request Free Beta", same URL and event |
-| Estimate list (`L189-201`) | "How we estimate" `<details>` |
 | Terms table (`L204-246`), fit card `dl` (`L264-281`) | §5.3 `<details>` |
 | Mifune `betterFit` (`v1.json:L86`) | §5.2 first list (D16) |
-| Footer link (`page.tsx:L110-118`) | Path line link |
 
 **Pinned facts:**
 
@@ -202,7 +198,7 @@ A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the pa
 | Surface | Today | Effect |
 | --- | --- | --- |
 | Title | "Compare Mifune Console by workload \| Mifune" (`page.tsx:L14`; `src/app/layout.tsx:L24`) | Unchanged |
-| Description (meta, OG, Twitter) | `page.tsx:L16-17`, `L25-35` | D13: "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates." (159 characters) |
+| Description (meta, OG, Twitter) | `page.tsx:L16-17`, `L25-35` | Same text in all three (`L27`, `L34`). D13: "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates." (159 characters) |
 | H1 | `page.tsx:L67-69` | "Compare Mifune Console by workload." (D2) |
 | JSON-LD | Three blocks (§3) | Add `cloudServiceSchema()` (`src/lib/schema.ts:L71-89`), as `/pricing` does (`src/app/pricing/page.tsx:L230`) (D14) |
 | `llm.txt` | No link (§3) | "- Workload comparison: https://mifune.dev/pricing/compare" after `generate-llm-txt.mjs:L98` and `L133` (D15) |
@@ -220,11 +216,11 @@ A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the pa
 - **`pricing-copy.ts`, `pricing-copy.test.ts`:** add `compareStartPath`; assert both strings.
 - **`src/config/monthly-plans-guard.test.ts:L21-26`:** add `page.tsx` and `CompareTable.tsx` to `PRICING_SOURCES` (D17).
 - **`generate-llm-txt.mjs`, `public/llm.txt`:** D15.
-- **Run** on a hand, not this host: `npm test`, `check:pricing-drift`, `check:docs-drift`, `check:ste`, `lint` (`package.json:L13-18`), then a production render for §11.
+- **Run** S14 on a hand, not this host (`package.json:L13-18`), then a production render for §11.
 
 ## 10. Accessibility
 
-Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table keeps `caption` and `th scope`. The Mifune highlight adds weight and a border, not color only. `<details>` works by keyboard. All text is 12 px or larger. Hidden tables carry `hidden`, so screen readers skip them.
+Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table keeps `caption` and `th scope`. The Mifune highlight adds weight and a border, not color only. Hidden tables carry `hidden`, so screen readers skip them.
 
 ## 11. Success checks (local production render)
 
@@ -240,7 +236,7 @@ Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table kee
 | S8 | Title and `meta[name=description]` equal §8; one `h1` |
 | S9 | JSON-LD parses as Organization, WebSite, Service, BreadcrumbList |
 | S10 | axe: 0 `color-contrast` violations in `main`, light and dark |
-| S11 | Keyboard: Tab reaches each chip, then "Request Free Beta", with a visible ring. Space on a chip changes the verdict |
+| S11 | Keyboard: Tab reaches each chip, "Request Free Beta", each table source link and each `<summary>`, with a visible ring. Space on a chip changes the verdict. Enter on a `<summary>` opens it |
 | S12 | No `main` text has `font-size` < 12 px |
 | S13 | `main` has one link that starts with "Request Free Beta" |
 | S14 | `npm test`, `check:pricing-drift`, `check:docs-drift`, `check:ste`, `lint` exit 0 |
@@ -250,18 +246,18 @@ Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table kee
 | ID | Recommended decision (alternative) | Trade-off |
 | --- | --- | --- |
 | D1 | Cut brand bar and grid; text eyebrow (keep both) | Selector moves up ≈ 80 px. Less brand rhythm |
-| D2 | H1 "Compare Mifune Console by workload." (keep today's) | Matches the title and search intent. The subline keeps "same workload" |
+| D2 | H1 "Compare Mifune Console by workload." (keep today's) | Matches the title and search intent |
 | D3 | Selector right under the hero; sr-only H2 (keep eyebrow, H2, definitions first) | Q1 on the first screen. No visible tool heading |
 | D4 | Short scenario labels (keep labels) | One-line chips at 390. "standard node" goes; the assumption keeps detail |
-| D5 | Computed verdict "k of n cost less" (no verdict) | Answers Q2 and Q4 and admits the gap. Counts estimates as figures |
+| D5 | Computed verdict "k of n cost less" (no verdict) | Answers Q2 and Q4 and admits the gap |
 | D6 | Mifune row first, others by new cash (data order) | Mifune is easy to find. Order changes per workload |
-| D7 | Columns New cash (with "metered" line) and Fixed monthly fee (keep three columns and scroll) | No scroll at 390. "Credit consumed" stops being a column |
-| D8 | "Request Free Beta" and path line beside the verdict (keep "Start on Mifune" under the table) | Names the free path and paid price, as home and `/pricing` do. Paid buyers see a beta label |
-| D9 | §5.2 wins and losses (none) | Fair and fast. Ten lines to keep true; helpers pin two |
+| D7 | Two figure columns, "metered" line (keep three and scroll) | No scroll at 390. "Credit consumed" stops being a column |
+| D8 | "Request Free Beta" and path line beside the verdict (keep "Start on Mifune" under the table) | Names the free path and paid price. Paid buyers see a beta label |
+| D9 | §5.2 wins and losses (none) | Fair and fast. Nine lines to keep true; helpers pin two |
 | D10 | Terms, operator, capacity, pause in one closed `<details>` (keep table and cards open) | 811 fewer words in view. One click to full terms |
 | D11 | Estimate reasons in `<details>` (keep open) | 52 fewer words. "est." stays beside each figure |
 | D12 | Server-render all five tables, four `hidden` (default only) | Every figure crawlable. About 4 KB more HTML |
-| D13 | §8 description with six provider names (keep today's) | Matches rival-name queries. Near the snippet limit |
+| D13 | §8 description; "Agent 37", as rivals drop plan words (keep today's) | Matches rival-name queries. 159 characters; "Agent 37 Cloud" makes 165 |
 | D14 | Add `cloudServiceSchema()` (no block) | Ties the page to the Console entity. One more block |
 | D15 | Compare link in `llm.txt` (no link) | Answer engines find the page. No figures, no drift risk |
 | D16 | Hide the Mifune `betterFit`; keep the field (show it) | No repeat of §5.2. The field has no reader here |
@@ -269,3 +265,7 @@ Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table kee
 | D18 | Raise sub-12 px text to 12 px (keep sizes) | Readable labels. Taller headers |
 | D19 | Left-aligned hero (keep centered) | One reading edge with the table. Differs from `/services` |
 | D20 | List "no published CPU class" (omit) | Honest about an unknown. A weak negative |
+| D21 | Rename to "New cash", "Fixed monthly fee" (keep `CompareTable.tsx:L136-137`) | Fits 390. Old terms go |
+| D22 | §5.3 heading "When another provider fits better" (keep `L250`) | True without a Mifune row. One more string |
+| D23 | Footer link into the path line (keep `page.tsx:L110-118`) | One link. Drops "included disk, and pause billing" |
+| D24 | k counts estimates; verdict says so (published figures only) | k matches the table. Else Agent 37 Cloud, always an estimate (`competitors.ts:L174`), drops out |
