@@ -47,6 +47,27 @@
       "rounds": 1,
       "notes": "executed: W1-W8 fixed, none skipped (W1 now 'operator supplied no visitor data', cites layout.tsx:L115 verified; W3 adds D23 Console-only + D24 CTASection heading; W4 D17-D22); wc -w 3398 (<=3,400); ste-check no findings; reasoned: hero unchanged 66/70. Graded in round 2.",
       "commit": "6b6d12d"
+    },
+    {
+      "id": "GRADE-R3",
+      "title": "Correctness fix: verified defects X1-X4 of round 2",
+      "priority": 3,
+      "dependsOn": [
+        "GRADE-R2"
+      ],
+      "files": [
+        ".agro/tasks/support-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of X1-X4 in grades.md Round 2 is fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,400",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: X1-X4 fixed, none skipped (diff 6b6d12d..f49f524: 4 lines in 1 file; X1 cites knownFigures L54; X2 test L10 syncs llm.txt with generator; X3 plans-on sentence is new copy on features.ts:L6; X4 offerings.ts:L79 until #143, faqs.ts #143 L80 verified); wc -w 3400 (<=3,400); ste-check no findings. Graded in round 3.",
+      "commit": "f49f524"
     }
   ]
 }
