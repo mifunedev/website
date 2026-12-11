@@ -10,15 +10,18 @@
       "title": "Grade fix round 1: verified findings V1-V7 of round 0",
       "priority": 1,
       "dependsOn": [],
-      "files": [".agro/tasks/pricing-page-clarity/redesign.md"],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/redesign.md"
+      ],
       "acceptanceCriteria": [
         "Each of V1-V7 in grades.md Round 0 is fixed at the source or reported as false with the reason",
         "redesign.md word count does not grow by more than 10%",
         "No new fact without a 54a8df5 citation or a named package path and version"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: V1-V7 applied, none skipped; reasoned: file 2868 words (+9.8%, within +10%); hero 54, billing 88 under stated rule. Graded in round 1.",
+      "commit": "ad1562c"
     }
   ]
 }
