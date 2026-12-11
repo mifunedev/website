@@ -1,0 +1,18 @@
+grader: R2-G6
+score: 0.952
+C1: 0.950 — The goal, in-scope sections, order change and explicit non-goals (no rate, home, /pricing, CTASection or llm.txt change) are all in §1. The free-to-paid aim appears only as "the account route".
+C2: 0.970 — Every decision-bearing current-state claim cites a 54a8df5 line range or names the live measurement and its method. More than 20 spot checks were accurate, and I recounted the hero sub-counts (H1 10, subline 27, fact line 13, CTAs 4+9): they match.
+C3: 0.950 — The audience cites schema.ts, offerings.ts, faqs.ts and CTASection. Q1–Q8 each have a hesitation, a page defect with y-position and an answering element, and the free-to-paid path line is given. The order and hesitations are labeled inference because there is no visitor data.
+C4: 0.950 — It gives the exact hero copy, a counting rule, budget 70 against 66 proposed (I recounted 66; plans-on gives 70), a layout for 1280/768/390, and an outcome with a decision ID for each current item. The 390×844 fold claim is an arithmetic estimate, not a render.
+C5: 0.950 — Every section below the hero is shortened, cut or replaced and tied to a Q. Exact copy and budgets are given (46 and 45 verified), and the totals 474 → 202/273 add up. The contact section takes the shared CTASection copy as is, with a heading that does not say "support" (left to D24).
+C6: 0.960 — Each fact in §6 traces to a constant or line (FREE_TIER_STARTER_HOURS L68, minTopUpUsd L40, freeBetaCard L211-223, TOP_UP_AMOUNTS_USD pinned in the test at L114). Support price and response time are marked "No source", and a helper keeps `$` literals out of the page.
+C7: 0.930 — §7 gives a destination for each removed fact, down to single bullets. The pinned-fact handling names the cloud-pricing test, the llm.txt test and the empty test grep. But generate-llm-txt.test.mjs:L10 only checks that the committed file matches the generator; it does not pin specific strings as the artifact says.
+C8: 0.970 — Twelve binary checks (S1–S12) run on a production render and cover word counts, the fold, keyboard focus, and axe contrast in light and dark. The affected tests and npm scripts are named with line ranges.
+C9: 0.900 — The spec is dense with no padding, and each decision lives in one place in §13. Heavy cross-reference shorthand (D/Q/S IDs, "Q6, Q8 move to the hero") slows a first read.
+C10: 0.950 — 24 decisions, each with a recommendation, an alternative and a trade-off. Nothing operator-level is chosen silently, including the Free Beta audience (D11) and the shared-component heading (D24).
+C11: 0.970 — It cites the title with its template, meta description, OG/Twitter fields, OG image, H1, JSON-LD (both layout and page), llm.txt, sitemap and keywords. It gives the exact new text (155 chars, verified), keeps the quotable facts in the server-rendered hero, and S7 is a binary JSON-LD check.
+top_gaps:
+1. C3 — The question order and visitor hesitations are inferred, not evidenced. No analytics or visitor input backs them, and the artifact proposes no way to validate them.
+2. C4 — The 390×844 fold result (CTA ≈ 613, path line ≈ 749) is a hand estimate from Tailwind spacing. No prototype render or screenshot confirms it; only S3 checks it after the build.
+3. C5 — The contact section copy comes from the shared CTASection unchanged. The heading "Discuss your AGRO deployment." does not name support, and the page-specific edit is left open (D24) rather than specified.
+citation_errors: none. One overstatement: generate-llm-txt.test.mjs:L10 checks that the committed llm.txt matches the generator, but it does not freeze the three destination strings, so it does not "pin" them as §7 says.

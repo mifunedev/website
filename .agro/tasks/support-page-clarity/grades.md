@@ -78,3 +78,38 @@ Verified findings (at 54a8df5 and 55318ea):
 - W8 C5: the contact section copy is counted but not quoted.
 Rejected findings: "No deployment needed first" drops "established" (R1-G4, R1-G6) — same meaning as `page.tsx:L74`, `L147`; not a defect.
 Decision: continue
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/support-page-clarity/redesign.md@6b6d12dac6c13c36dd582692efe71135ab71757d`. Rubric: v1 at `b6279ee27e03cbfc71dde95dd76b7408ee96ef5c`.
+Edits since the previous round: GRADE-R2 fixed W1-W8 (6b6d12d).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.933 |
+| R2-G2 | 1 | 0.938 |
+| R2-G3 | 1 | 0.937 |
+| R2-G4 | 1 | 0.942 |
+| R2-G5 | 1 | 0.933 |
+| R2-G6 | 2 | 0.952 |
+| R2-G7 | 2 | 0.943 |
+| R2-G8 | 2 | 0.915 |
+| R2-G9 | 2 | 0.938 |
+| R2-G10 | 2 | 0.923 |
+
+n: 10 · mean: 0.935 · min: 0.915 · max: 0.952 · sd: 0.010 · mean_prev: 0.925 · sd_prev: 0.011 · spread: 0.011 · delta: 0.010 · decision: stop
+
+Arithmetic check: all ok (reports.mjs). No outlier (median 0.938, all within 0.050).
+Mean per criterion: C1 0.952 · C2 0.939 · C3 0.931 · C4 0.942 · C5 0.946 · C6 0.934 · C7 0.909 · C8 0.961 · C9 0.855 · C10 0.942 · C11 0.948
+First-gap counts: C3 5/10, C7 2/10, C9 2/10, C6 1/10
+Top gaps: C3 (0.010), C4 (0.008), C9 (0.007), C7 (0.007), C6 (0.007), C5 (0.006), C2 (0.006)
+Verified findings (defects, at 54a8df5 and 6b6d12d):
+- X1 C2: §10 cites `scripts/check-pricing-drift.mjs:L38-45` for "`$10` is a known figure"; L38-45 is `SCANNED_FILES`. `knownFigures` is at L54 (R2-G2, R2-G3, R2-G8).
+- X2 C7: §7 says `scripts/generate-llm-txt.test.mjs:L10` "pins the three `llm.txt` destinations"; the test asserts only that the committed `llm.txt` equals the generator output (R2-G5..G10).
+- X3 C6: §4 calls "Then a monthly plan or Pay-As-You-Go" "the wording of the plans-on branches `pricing-copy.ts:L130`, `L151`"; those branches say "solo-developer monthly plan" and "solo monthly plans" (R2-G3).
+- X4 C7: §7 names `offerings.ts:L79` as a place where "Optional" stays; PR #143 deletes `supportOffering` (L79), as §9 states (R2-G4).
+Rejected findings:
+- Before #143, the shared `CTASection` intro says "optional hands-on deployment support" (`CTASection.tsx:L96-98`), against D19 (R2-G10): `CTASection` is a non-goal, #143 removes that intro, and §5 counts both versions. Not a contradiction in the artifact.
+- Offering-fit labels, figure badge and final CTA eyebrow have no own §7 row (R2-G1, R2-G5, R2-G7): §7 covers the section cut and the figure cut as wholes (D4, D19); gap, not a defect.
+- The question order is inference with no visitor data (C3, 5/10): the operator supplied no visitor data; this is the recorded limitation.
+Decision: stop: STOP-CONVERGED. Correctness channel: X1-X4 go to GRADE-R3; the rounds cap (3) allows one more round, so Round 3 grades the fix.

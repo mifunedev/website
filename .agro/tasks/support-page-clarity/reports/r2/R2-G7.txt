@@ -1,0 +1,18 @@
+grader: R2-G7
+score: 0.943
+C1: 0.950 — Goal, in-scope sections, order change and explicit non-goals are given (§1). The goal line implies the free-to-paid route ("the account route") but does not name it as a goal.
+C2: 0.950 — Live measurements name their method and counting rule. I spot-checked 20+ citations at 54a8df5 and all were accurate. One minor overstatement is in §7: generate-llm-txt.test.mjs:L10 pins the whole generator output, not "the three destinations" as such.
+C3: 0.950 — Audience is cited from schema.ts:L120-123, offerings.ts and faqs.ts. Q1–Q8 each carry a hesitation, a current defect with a citation and a proposed element, and the free-to-paid path line is sourced. The question order and the hesitations are openly labelled as inference.
+C4: 0.950 — Exact hero copy is given, and my recount confirms 66 words against a budget of 70 (4+7+15+3+4+7+3+20+3). Layout is given per breakpoint, each cut is tied to a decision, and the 390×844 fold claim is estimated arithmetically. The fold is not measured but S3 makes it binary.
+C5: 0.950 — Every section below the hero is accounted for, with exact copy and recounted budgets (46, 45, 45). Totals 474→202, or 273 before PR #143, are given. CTASection counts check out (116 before #143).
+C6: 0.950 — Every number traces to a constant or helper (FREE_TIER_STARTER_HOURS=12, TOP_UP_AMOUNTS_USD[0]=10 pinned at cloud-pricing.test.ts:L114, freeBetaCard). Support price and response time are explicitly marked as having no source. The scope sentence traces to page copy, not a constant.
+C7: 0.900 — §7 gives a destination for each removed fact, and the pinned tests and drift checks are named. The figure's "Optional" badge and its footer label are covered only indirectly through the figure cut and D19.
+C8: 0.970 — S1–S12 are binary checks on a production render. They cover word counts, fold at 390×844 and 1280×800, axe contrast in light and dark, keyboard focus, font size, JSON-LD, and the npm test and check scripts.
+C9: 0.850 — No repetition or conflicts, and each decision lives in one place (§13). But the heavy use of codes and line-number cross-references (D-numbers, Q-numbers, §-numbers) slows a reader.
+C10: 0.950 — 24 decisions, each with a recommendation, an alternative and a trade-off. I found no operator-level choice made silently. D24 even flags the shared heading that does not say "support".
+C11: 0.950 — Title, meta description, H1, OG, JSON-LD, llm.txt, sitemap and keywords are each cited. The new text is exact (my recount confirms the 155-character meta description). S7 checks the structured data, and the quotable facts stay in the server-rendered hero.
+top_gaps:
+1. C9 — Dense codes and cross-references (D1–D24, Q1–Q8, §-numbers) make a reader jump around to follow one decision. That costs readability, though nothing is lost.
+2. C7 — The hero figure's "Optional" badge (page.tsx:L182) and its "YOUR TEAM + MIFUNE ENGINEERING" label (L236) have no explicit destination row in §7. The llm-txt test is described as pinning specific destinations, but it pins the whole file.
+3. C4 — The mobile fold claim is an estimate (CTA ≈613, path line ≈749), not a measurement of the proposed render. It rests on S3 alone.
+citation_errors: none materially wrong. Slightly overstated: scripts/generate-llm-txt.test.mjs:L10 asserts the committed llm.txt equals the generator output; it does not pin the specific destinations.

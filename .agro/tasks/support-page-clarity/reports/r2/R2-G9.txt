@@ -1,0 +1,18 @@
+grader: R2-G9
+score: 0.938
+C1: 0.950 — The goal, in-scope surfaces, order change and explicit non-goals are all stated (§1). Free-to-paid clarity appears in the goal only by implication ("the account route").
+C2: 0.950 — Every decision-bearing current-state claim has a 54a8df5 file:line citation or a named live measurement with its method. More than 20 spot checks were accurate. One cite is loose: §7 says generate-llm-txt.test.mjs:L10 "pins the three destinations", but it pins the whole file to the generator output.
+C3: 0.930 — The audience is cited from schema.ts:L120-123, offerings.ts and faqs.ts. Q1–Q8 are ordered, each with a hesitation, a cited page defect and the element that answers it, and the free-to-paid path line is sourced. The order and hesitations are openly labelled inference with no visitor data, and Q5 cost stays deferred to D6.
+C4: 0.950 — It gives exact hero copy, a stated counting rule, a ≤70 budget met at 66 (I recounted and it is correct), a layout for 1280/768/390, a 390×844 fold claim and a per-item keep/cut table with reasons. The fold position is an estimate, not a measurement.
+C5: 0.950 — All four sections below the hero are accounted for with their Q links, exact copy and counted budgets (46/45/45, recounted correctly). It gives page totals of 474 → 202, or 273 before #143. The CTASection breakdowns match both branches' source.
+C6: 0.950 — Every fact in the proposed copy is traced in §6 to a constant, helper or line (FREE_TIER_STARTER_HOURS, minTopUpUsd/TOP_UP_AMOUNTS_USD, freeBetaCard, faqs L85). The support price and SLA are marked as having no source. "top-ups from $10" rewords the source's "packs from $10".
+C7: 0.900 — §7 gives a destination for each removed fact. Pinned facts are named with test files (cloud-pricing.test.ts:L114, the pricing-copy.test guard, generate-llm-txt.test.mjs), and §3 shows that no test pins /services copy. The description of how the llm.txt test pins its facts is imprecise.
+C8: 0.950 — There are 12 binary checks on a local production render (word counts, fold rects, JSON-LD, axe contrast in light and dark, keyboard, font size). The affected tests and npm scripts are named with package.json lines.
+C9: 0.850 — Each decision sits in one place, with cross-references to D-IDs. The text is very dense and heavy with abbreviations, and the reasons are split across the §4 table, §7 and §13, which makes it harder to read.
+C10: 0.950 — It lists 24 decisions, each with a recommendation, an alternative and a trade-off. I found no silent operator-level choice.
+C11: 0.950 — The title, meta description, H1, JSON-LD, llm.txt, sitemap and OG image are cited. It gives exact new meta text (155 characters, verified), the new H1 and OG lines, states that the hero is server-rendered, and gives binary check S7 for the JSON-LD.
+top_gaps:
+1. C3 — The question order and visitor hesitations are inference with no visitor data, and the cost question (Q5) gets "agree on scope" plus D6 rather than a price model.
+2. C9 — The dense, abbreviation-heavy form and reasons split across §4, §7 and §13 slow a first read.
+3. C7 — It is imprecise about how generate-llm-txt.test.mjs:L10 keeps the three llm.txt destinations true. That test pins the generated file as a whole, not the destinations.
+citation_errors: none (generate-llm-txt.test.mjs:L10 is accurate but its paraphrase is loose)
