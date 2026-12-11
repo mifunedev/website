@@ -58,13 +58,14 @@
         "`npm test` and `npm run check:pricing-drift` exit 0."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted on the brain at 03a2c58. Executed: npm test exit 0 (164 pass, 0 fail); npm run check:pricing-drift exit 0; node import of both helpers printed the exact prd strings for both flag states. Reasoned: numbers come from FREE_TIER_STARTER_HOURS, minTopUpUsd, entryHourlyLabel, PLUS_PLAN_MONTHLY_USD; allCopy() includes both helpers; worker reported the TDD red run (1 fail) before the implementation.",
       "dependsOn": [],
       "files": [
         "src/config/pricing-copy.ts",
         "src/config/pricing-copy.test.ts"
-      ]
+      ],
+      "commit": "03a2c58"
     },
     {
       "id": "US-002",
