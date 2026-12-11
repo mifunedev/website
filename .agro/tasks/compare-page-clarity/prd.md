@@ -113,3 +113,12 @@ Rates, packs and the free tier. Any `v1.json` change. `buildComparison` and `sce
 - [ ] The operator approves the merge to master.
 
 ## Lessons
+
+- L1. The first hand render failed S10 in light: the Mifune row fee cell was 4.22:1, because `bodyCell` carried `text-muted-foreground` and it overrode the cell's `text-foreground` in CSS order. Evidence: axe on 3146, `evidence/manual-review.md`. Outcome: fixed in this PR (05a06e7, no cell carries two color utilities; 0 violations in 10 axe runs).
+- L2. Code review: `mifuneVerdict` said "estimates included" with no check of the data and never marked a Mifune estimate. Today's strings were true, but a data change could make them false. Evidence: `src/data/competitors.ts` before b07c9ba. Outcome: fixed in this PR (b07c9ba; tests pin today's five strings and both new branches).
+- L3. Code review: the short chip labels drop "standard node", and "deleted after use" can read as a disposable hand. Evidence: `src/config/billing-scenarios.ts:L30`. Outcome: dropped, because D4 approved the short labels with this trade-off, and the assumption line under the chips keeps the detail.
+- L4. Code review: "Agent 37 Cloud ... cost less for every workload" counts estimated figures. Evidence: `cheaperInEveryWorkload`. Outcome: dropped, because D24 approved counting estimates, the table marks each estimate "est.", and the gap is large ($0.33 to $9.34 against $10.00 to $56.00).
+- L5. `compareStartPath` and `supportStartPath` now share the private `starterHoursThenPaid` in `pricing-copy.ts`, so the hours and the top-up figure have one source. Evidence: a361687; support strings unchanged (tests pass). Outcome: fixed in this PR.
+- L6. A worker chose two strings the spec does not fix: the k = 0 verdict "No alternative costs less this month." and the `<details>` field labels. Evidence: a361687, f1b7a8d. Outcome: dropped, because no current scenario has k = 0 and the labels repeat the old terms-table labels.
+- L7. Open limitation: the operator supplied no visitor data, so the question order in `redesign.md` §2 is an inference. Outcome: dropped, because only post-launch events can test it (`redesign.md` §2).
+- L8. Process: the supervisor refused a python heredoc edit of a source file. Standing rule: edit source files with the Edit tool. Outcome: dropped, because the rule is a process observation; every later brief carried the rule.
