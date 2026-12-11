@@ -71,6 +71,27 @@
       "rounds": 1,
       "notes": "executed: X1-X6 fixed (X5 path is apps/web/, not packages/web/). C7 per-surface repeat reasons, home seat repeat removed; C4 A13 free-hours row; hosted-agent contrast Mifune-side only; C10 repeats to ID refs, evidence key spells ID prefixes. wc -w 3800; ste-check no findings; advisor checked A2 CHANGELOG L83 clause and 5 null monthlyRunningCapUsd in rates.v1.json.",
       "commit": "92e0904"
+    },
+    {
+      "id": "GRADE-C",
+      "title": "Correctness channel after STOP-CONVERGED: defects Z1-Z4",
+      "priority": 4,
+      "dependsOn": [
+        "GRADE-R3"
+      ],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of Z1-Z4 in grades.md Round 3 is fixed at the source or reported as false with the reason",
+        "No other edit",
+        "message-spec.md word count (wc -w) is at most 3,830",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": null
     }
   ]
 }

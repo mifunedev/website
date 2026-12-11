@@ -141,3 +141,48 @@ Rejected findings:
 - `AC README.md:L24-31` ends past the table (R2-G8) — the table runs L23-L30 at 51b0738; the range holds it.
 - Q4 cites `AC README.md:L17`, which "states monthly hours" (R2-G10) — L17 is cited for no card and 2 nodes; the monthly wording is at L18-19 and is already L2.
 Decision: continue (fix round GRADE-R3, the last under the --rounds cap of 3)
+
+## Round 3 (rubric v1)
+
+Artifact: `.agro/tasks/message-architecture/message-spec.md`@92e0904255062904897d166d5968e6e7d77c40cb. Rubric: v1 at `888868db32ccf61c0785df762cf448684b880ecf`.
+Edits since the previous round: GRADE-R3 (92e0904): X1-X6 fixed; per-surface repeat reasons, A13 free-hours row, hosted-agent contrast Mifune-side only, repeats cut to ID references.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.918 |
+| R3-G2 | 1 | 0.929 |
+| R3-G3 | 1 | 0.916 |
+| R3-G4 | 1 | 0.922 |
+| R3-G5 | 1 | 0.936 |
+| R3-G6 | 2 | 0.934 |
+| R3-G7 | 2 | 0.926 |
+| R3-G8 | 2 | 0.932 |
+| R3-G9 | 2 | 0.928 |
+| R3-G10 | 2 | 0.936 |
+
+```text
+n: 10
+mean: 0.928
+min: 0.916
+max: 0.936
+sd: 0.007
+mean_prev: 0.932
+sd_prev: 0.009
+spread: 0.009
+delta: -0.004
+decision: stop
+```
+
+Arithmetic check: all ok (reports.mjs). No outlier (median 0.929; all totals within 0.050).
+Mean per criterion: C1 0.968 · C2 0.909 · C3 0.936 · C4 0.953 · C5 0.929 · C6 0.930 · C7 0.909 · C8 0.910 · C9 0.947 · C10 0.854 · C11 0.949
+First-gap counts: C2 7/10, C7 3/10
+Top gaps: C2 (0.13 × 0.091 = 0.012), C7 (0.11 × 0.091 = 0.010), C5 (0.12 × 0.071 = 0.009), C6 (0.12 × 0.070 = 0.008), C3 (0.12 × 0.064 = 0.008), C8 (0.08 × 0.090 = 0.007), C10 (0.04 × 0.146 = 0.006)
+Verified findings (defects, for the correctness channel):
+- Z1 §6 result "+$20 on boat" and §7.3 copy "boat seat fees alone cost $60" omit that each boat seat includes 555 h (`v1.json:L139-141`, `L147`); the per-member comparison is not like-for-like (R3-G1, R3-G2, R3-G4, R3-G10).
+- Z2 §7.3 carries the seat line and the team example without the D4 closed-beta footnote; each member needs approval (`AC docs/access-control.md:L74-75`, L5) (R3-G2, R3-G5).
+- Z3 F8 lists "Apps" as a flag; `AC config.yaml:L7-14` has `appAliases`, `publicApps`, `customDomains`, `appPromotion`, `multiApps`, no "apps" flag (R3-G1, R3-G10).
+- Z4 Q7 and D11 label dogfooding "operator statement" only; `AC docs/principles.md:L144-145` states that the operator runs brains, hands and CI runners on the Console (R3-G4, R3-G6, R3-G10).
+Rejected findings:
+- A8 "keeps running" has no agro-console proof (several) — already disclosed as L9; not a new defect.
+- Home section is 68 words, not 69 (R3-G9) — count method (link arrows); within budget either way.
+Decision: stop: STOP-CONVERGED. Final mean 0.928 under rubric v1 after 3 improvement rounds. Correctness channel: Z1-Z4 fixed as an ungraded post-final edit (the --rounds cap of 3 allows no further graded round).
