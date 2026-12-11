@@ -55,8 +55,9 @@
         "package.json"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "executed: fleet-estimate.test.ts 8/8 in npm test 163 pass; CI run 48734004177 on 05ad239 Build success (npm run build); browser on hand dev server: presets Brain + hands/Brain only/Custom, PricingCalculator estimate $42.42, dl gridTemplateColumns two columns (grid-cols-[1fr_auto] generated via @source). reasoned: built-CSS grep not run locally (no build on brain by operator rule); the computed style proves the rule.",
+      "commit": "92011df"
     },
     {
       "id": "US-003",
@@ -94,8 +95,9 @@
         ".agro/tasks/website-pricing-package/evidence/"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "executed: agent-browser screenshots light/dark at 1280 and 390 from the hand dev server, annotated; manual-review.md.",
+      "commit": "HEAD"
     }
   ],
   "pr": 139
