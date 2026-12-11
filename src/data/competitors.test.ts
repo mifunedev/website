@@ -215,13 +215,43 @@ test("the verdict counts every cheaper alternative, estimates included", () => {
     comparison.map((scenario) => mifuneVerdict(scenario).cheaperCount),
     [3, 4, 4, 4, 4],
   );
-  assert.equal(
-    mifuneVerdict(comparison[0]).text,
-    "Mifune Console: $10.00 this month, no fixed fee. 3 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+  assert.deepEqual(
+    comparison.map((scenario) => mifuneVerdict(scenario).text),
+    [
+      "Mifune Console: $10.00 this month, no fixed fee. 3 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+      "Mifune Console: $35.19 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+      "Mifune Console: $42.42 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+      "Mifune Console: $55.04 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+      "Mifune Console: $56.00 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+    ],
   );
+});
+
+test("the verdict drops the estimates clause when no cheaper row is an estimate", () => {
+  const scenario = buildComparison(data, examples)[1];
+  const withoutAgent37 = {
+    ...scenario,
+    rows: scenario.rows.filter((row) => row.provider.id !== "agent37"),
+  };
   assert.equal(
-    mifuneVerdict(comparison[1]).text,
-    "Mifune Console: $35.19 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+    mifuneVerdict(withoutAgent37).text,
+    "Mifune Console: $35.19 this month, no fixed fee. 3 of 4 alternatives cost less; none is a managed AGRO workspace.",
+  );
+});
+
+test("the verdict marks the Mifune figure as an estimate when its cost is one", () => {
+  const scenario = buildComparison(data, examples)[1];
+  const estimatedMifune = {
+    ...scenario,
+    rows: scenario.rows.map((row) =>
+      row.provider.id === MIFUNE_PROVIDER_ID
+        ? { ...row, cost: { ...row.cost, estimate: "Uncapped estimate." } }
+        : row,
+    ),
+  };
+  assert.equal(
+    mifuneVerdict(estimatedMifune).text,
+    "Mifune Console: $35.19 est. this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
   );
 });
 

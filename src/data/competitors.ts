@@ -294,22 +294,27 @@ export type MifuneVerdict = {
 };
 
 export function mifuneVerdict(scenario: ComparisonScenario): MifuneVerdict {
-  const newCashCents = mifuneRow(scenario).cost.newCashCents;
+  const mifuneCost = mifuneRow(scenario).cost;
+  const newCashCents = mifuneCost.newCashCents;
   const alternatives = scenario.rows.filter(
     (row) => row.provider.id !== MIFUNE_PROVIDER_ID,
   );
-  const cheaperCount = alternatives.filter(
+  const cheaper = alternatives.filter(
     (row) => row.cost.newCashCents < newCashCents,
-  ).length;
+  );
+  const estimatesClause = cheaper.some((row) => row.cost.estimate !== null)
+    ? ", estimates included"
+    : "";
   const comparison =
-    cheaperCount === 0
+    cheaper.length === 0
       ? "No alternative costs less this month."
-      : `${cheaperCount} of ${alternatives.length} alternatives cost less, estimates included; none is a managed AGRO workspace.`;
+      : `${cheaper.length} of ${alternatives.length} alternatives cost less${estimatesClause}; none is a managed AGRO workspace.`;
+  const figure = `${formatCents(newCashCents)}${mifuneCost.estimate === null ? "" : " est."}`;
   return {
     newCashCents,
-    cheaperCount,
+    cheaperCount: cheaper.length,
     alternativeCount: alternatives.length,
-    text: `Mifune Console: ${formatCents(newCashCents)} this month, no fixed fee. ${comparison}`,
+    text: `Mifune Console: ${figure} this month, no fixed fee. ${comparison}`,
   };
 }
 
