@@ -1,119 +1,77 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaStar } from "react-icons/fa";
+import { OFFERING_URLS } from "@/config/offerings";
 import { GITHUB_ORG_URL, type FlagshipRepo } from "@/lib/github";
+
+const AGRO_REPO = "mifunedev/agro";
+
+const linkClassName =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-6 py-3 font-montserrat text-sm font-medium text-foreground transition-colors hover:border-green-500/40 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function OpenSourceShowcase({
   repos,
 }: {
   repos: FlagshipRepo[];
 }) {
-  const shouldReduceMotion = useReducedMotion();
+  const agroRepo = repos.find((repo) => repo.fullName === AGRO_REPO);
+  const starCount = agroRepo?.starsVerified
+    ? agroRepo.stars.toLocaleString("en-US")
+    : "Count unavailable";
 
   return (
-    <section id="open-source" className="relative scroll-mt-20 px-4 py-24">
-      <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 0.5, ease: "easeOut" }
-          }
-          className="mb-16 text-center"
+    <section
+      id="open-source"
+      aria-labelledby="open-source-heading"
+      className="relative scroll-mt-20 px-4 py-20 sm:py-24"
+    >
+      <div className="mx-auto flex max-w-5xl flex-col items-center text-center">
+        <h2
+          id="open-source-heading"
+          className="text-balance font-montserrat text-3xl font-bold text-foreground md:text-4xl"
         >
-          <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-            MIFUNE OPEN SOURCE
-          </p>
-          <h2 className="text-balance font-montserrat text-3xl font-bold text-foreground md:text-4xl">
-            Open infrastructure, built in public.
-          </h2>
-          <p className="mx-auto mt-4 max-w-3xl font-montserrat text-lg leading-relaxed text-muted-foreground">
-            Explore AGRO and related Mifune agent projects on GitHub.
-            Read the code, inspect how the pieces work, and evaluate the
-            projects for your workflow.
-          </p>
-        </motion.div>
+          Built in public.
+        </h2>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {repos.map((repo, index) => (
-            <motion.a
-              key={repo.fullName}
-              href={repo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={
-                shouldReduceMotion
-                  ? { duration: 0 }
-                  : {
-                      duration: 0.4,
-                      delay: index * 0.08,
-                      ease: "easeOut",
-                    }
-              }
-              className="group flex min-h-11 flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-green-500/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-500/30 bg-green-500/10">
-                  <FaGithub
-                    className="h-5 w-5 text-green-500"
-                    aria-hidden="true"
-                  />
-                </div>
-                <ExternalLink
-                  className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-oh-accent"
-                  aria-hidden="true"
-                />
-              </div>
-              <h3 className="font-montserrat text-base font-semibold text-foreground transition-colors group-hover:text-oh-accent">
-                {repo.name}
-              </h3>
-              <p className="mb-3 font-mono text-xs text-muted-foreground">
-                {repo.fullName}
-              </p>
-              <p className="font-montserrat text-sm leading-relaxed text-muted-foreground">
-                {repo.tagline}
-              </p>
-              {repo.language && (
-                <span className="mt-4 inline-flex w-fit items-center rounded-full border border-border px-3 py-1 font-montserrat text-xs text-muted-foreground">
-                  {repo.language}
-                </span>
-              )}
-              <span className="sr-only">(opens in a new tab)</span>
-            </motion.a>
-          ))}
+        <div className="mt-8 flex min-w-0 flex-col items-center rounded-2xl border border-border bg-card px-8 py-5 shadow-xs">
+          <p className="flex min-w-0 items-center gap-2 font-montserrat text-4xl font-bold tracking-tight text-foreground">
+            <FaStar
+              className="h-7 w-7 shrink-0 text-green-500"
+              aria-hidden="true"
+            />
+            <span className="min-w-0 wrap-break-word">{starCount}</span>
+          </p>
+          <p className="mt-2 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+            GitHub stars
+          </p>
+          <p className="mt-1 break-all font-mono text-xs text-muted-foreground">
+            {AGRO_REPO}
+          </p>
         </div>
 
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 0.4, delay: 0.25, ease: "easeOut" }
-          }
-          className="mt-12 text-center"
-        >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            href={OFFERING_URLS.openSource}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClassName}
+          >
+            <FaStar className="h-4 w-4" aria-hidden="true" />
+            Star on GitHub
+            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
           <a
             href={GITHUB_ORG_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-6 py-3 font-montserrat text-sm font-medium text-foreground transition-colors hover:border-green-500/40 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className={linkClassName}
           >
             <FaGithub className="h-4 w-4" aria-hidden="true" />
-            Explore all our projects on GitHub
+            All Mifune projects
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only">(opens in a new tab)</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

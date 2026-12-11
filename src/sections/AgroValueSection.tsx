@@ -1,24 +1,20 @@
 import { Box, GitBranch, Laptop } from "lucide-react";
-import AgroBrandBar from "@/components/brand/AgroBrandBar";
 
 const outcomes = [
   {
     icon: Box,
-    title: "Isolation by default",
-    description:
-      "Keep one project and its toolchain in one isolated workspace instead of installing project dependencies on your host.",
+    title: "Isolated",
+    description: "project toolchains stay off your host.",
   },
   {
     icon: Laptop,
     title: "Local or remote",
-    description:
-      "Use the same persistent workspace locally or on a remote VM, with your preferred coding agent inside it.",
+    description: "the same workspace on a laptop or a VM.",
   },
   {
     icon: GitBranch,
-    title: "Worktrees for parallel work",
-    description:
-      "Use isolated git worktrees for parallel branches and delegated work without mixing their working directories.",
+    title: "Parallel",
+    description: "git worktrees keep branches apart.",
   },
 ];
 
@@ -30,51 +26,34 @@ export default function AgroValueSection() {
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--oh-rule)_1px,transparent_1px),linear-gradient(to_bottom,var(--oh-rule)_1px,transparent_1px)] bg-size-[32px_32px] opacity-20" />
       <div className="relative mx-auto max-w-6xl">
-        <AgroBrandBar
-          density="card"
-          context="OPEN SOURCE"
-          className="mb-12 border-b border-oh-rule pb-5 text-oh-ink"
-        />
+        <h2
+          id="agro-value-heading"
+          className="max-w-3xl text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"
+        >
+          One repo. One workspace.
+        </h2>
 
-        <div className="max-w-3xl">
-          <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-            PORTABLE AGENT HARNESS
-          </p>
-          <h2
-            id="agro-value-heading"
-            className="text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"
-          >
-            One repo. One workspace.
-          </h2>
-          <p className="mt-5 font-montserrat text-lg leading-relaxed text-oh-muted">
-            AGRO is the portable layer between your repository and your
-            coding agent. The repository defines one isolated, persistent
-            workspace, so the agent gets a consistent environment and your
-            machine stays clean.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <ul className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3">
           {outcomes.map((outcome) => {
             const Icon = outcome.icon;
             return (
-              <article
+              <li
                 key={outcome.title}
-                className="rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink"
+                className="flex items-start gap-4 rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-oh-rule bg-oh-paper">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-oh-rule bg-oh-paper">
                   <Icon className="h-5 w-5 text-oh-accent" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-montserrat text-xl font-semibold text-oh-ink">
-                  {outcome.title}
-                </h3>
-                <p className="mt-3 font-montserrat text-sm leading-relaxed text-oh-muted">
+                </span>
+                <p className="font-montserrat text-base leading-relaxed text-oh-muted">
+                  <strong className="font-semibold text-oh-ink">
+                    {outcome.title}:
+                  </strong>{" "}
                   {outcome.description}
                 </p>
-              </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -2,12 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   billingSourcePhrase,
-  consoleOfferingPricingBullets,
   eightGbMonthEstimate,
   homeConsoleCard,
-  homeHeroSummary,
   homeMetaDescription,
-  homePricingSummary,
   MONTHLY_PLAN_COPY,
   monthlyCapBillingFacts,
   monthlyCapTerms,
@@ -61,11 +58,8 @@ function allCopy(monthlyPlans: boolean): string[] {
   return [
     pricingPageDescription(monthlyPlans),
     pricingHeroSummary(monthlyPlans),
-    homeHeroSummary(monthlyPlans),
-    homePricingSummary(monthlyPlans),
     ...Object.values(homeConsoleCard(monthlyPlans)),
     homeMetaDescription(monthlyPlans),
-    ...consoleOfferingPricingBullets(monthlyPlans),
     billingSourcePhrase(monthlyPlans),
     ...Object.values(plansSectionCopy(monthlyPlans)),
     ...planCards(monthlyPlans).flatMap((card) => [
@@ -94,10 +88,6 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
     pricingHeroSummary(false),
     "Free Beta (reviewed access · 12 one-time hrs) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
   );
-  assert.equal(
-    homeHeroSummary(false),
-    "Free Beta (reviewed access) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
   assert.deepEqual(homeConsoleCard(false), {
     summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
     price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
@@ -119,14 +109,6 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   assert.equal(
     pricingHeroSummary(true),
     "Free Beta (reviewed access · 12 one-time hrs) · Solo plans: Plus $20/mo · Pro $50/mo · Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
-  assert.equal(
-    homeHeroSummary(true),
-    "Free Beta (reviewed access) · Solo plans: Plus $20/mo, Pro $50/mo, Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
-  assert.equal(
-    homePricingSummary(true),
-    "Free Beta (reviewed access), solo monthly plans (Plus $20/mo, Pro $50/mo, Max $100/mo), or Pay-As-You-Go from $10 for small teams, agencies, and orgs — paid nodes from $0.0301/hr.",
   );
   assert.deepEqual(homeConsoleCard(true), {
     summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",

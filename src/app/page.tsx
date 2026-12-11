@@ -1,5 +1,9 @@
+import type { Metadata } from "next";
 import TopNavBar from "@/components/nav/TopNavBar";
 import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/config/app";
+import { monthlyPlansEnabled } from "@/config/features";
+import { homeMetaDescription } from "@/config/pricing-copy";
 import { faqs } from "@/data/faqs";
 import {
   cloudServiceSchema,
@@ -13,7 +17,27 @@ import FooterSection from "@/sections/FooterSection";
 import HeroSection from "@/sections/HeroSection";
 import AgroValueSection from "@/sections/AgroValueSection";
 import OpenSourceSection from "@/sections/OpenSourceSection";
-import PricingSection from "@/sections/PricingSection";
+
+const HOME_TITLE = "AGRO by Mifune: a portable home for autonomous coding agents";
+const HOME_DESCRIPTION = homeMetaDescription(monthlyPlansEnabled());
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: "Mifune",
+    url: SITE_URL,
+    locale: "en_US",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+  },
+};
 
 export default function Home() {
   return (
@@ -28,16 +52,15 @@ export default function Home() {
         <HeroSection />
         <AgentPickerSection />
         <AgroValueSection />
-        <PricingSection />
+        <OpenSourceSection />
         <FAQSection
           faqs={faqs}
           eyebrow="Common questions"
           heading="AGRO, clearly explained."
-          subheading="What the workspace does, who operates it, and how Mifune can help."
+          subheading=""
           idPrefix="homepage-faq"
         />
         <CTASection />
-        <OpenSourceSection />
       </main>
       <FooterSection />
     </>

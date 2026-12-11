@@ -139,20 +139,6 @@ export function pricingHeroSummary(monthlyPlans: boolean): string {
   return `Free Beta (reviewed access · ${FREE_TIER_STARTER_HOURS} one-time hrs) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
 }
 
-export function homeHeroSummary(monthlyPlans: boolean): string {
-  const paths = monthlyPlans
-    ? `Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`
-    : `Solo devs, teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`;
-  return `Free Beta (reviewed access) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
-}
-
-export function homePricingSummary(monthlyPlans: boolean): string {
-  const paths = monthlyPlans
-    ? `, solo monthly plans (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or Pay-As-You-Go from $${minTopUpUsd} for small teams, agencies, and orgs`
-    : ` or Pay-As-You-Go from $${minTopUpUsd} for solo developers, small teams, agencies, and orgs`;
-  return `Free Beta (reviewed access)${paths} — paid nodes from ${entryHourlyLabel}.`;
-}
-
 function homePaidPaths(monthlyPlans: boolean): string {
   const payg = `Pay-As-You-Go from $${minTopUpUsd}`;
   return monthlyPlans
@@ -172,18 +158,6 @@ export function homeConsoleCard(monthlyPlans: boolean): {
 
 export function homeMetaDescription(monthlyPlans: boolean): string {
   return `Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then ${homePaidPaths(monthlyPlans)}.`;
-}
-
-export function consoleOfferingPricingBullets(monthlyPlans: boolean): string[] {
-  return monthlyPlans
-    ? [
-        `Solo monthly plans — Plus ($${PLUS_PLAN_MONTHLY_USD}/mo), Pro ($${PRO_PLAN_MONTHLY_USD}/mo), Max ($${MAX_PLAN_MONTHLY_USD}/mo) — or Pay-As-You-Go from $${minTopUpUsd} for small teams, agencies, and orgs (paid nodes from ${entryHourlyLabel} with included disk)`,
-        "Browser terminal and editor on free nodes (SSH keys optional); manual snapshots on paid plans and Pay-As-You-Go",
-      ]
-    : [
-        `Pay-As-You-Go from $${minTopUpUsd} for solo developers, small teams, agencies, and orgs, with shared org credit and no monthly commitment (paid nodes from ${entryHourlyLabel} with included disk)`,
-        "Browser terminal and editor on free nodes (SSH keys optional); manual snapshots on Pay-As-You-Go",
-      ];
 }
 
 export function billingSourcePhrase(monthlyPlans: boolean): string {
