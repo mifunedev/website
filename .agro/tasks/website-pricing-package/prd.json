@@ -30,7 +30,7 @@
       ],
       "priority": 1,
       "passes": true,
-      "notes": "executed: npm test 162 pass on rc.23 pin; cloud-pricing.test rates == RATES_V1; billing-examples.test pins 2.41/35.19/42.42/55.04/56.00/56.10 via estimate(); fixture deleted; check:pricing-drift PASS from package; lint 0. red: node --test billing-examples.test.ts check-pricing-drift.test.mjs exit 1 before the change (fixture-gone assertion; knownFigures needed fixture). reasoned: DISPOSABLE_BOOT_STORAGE_HOURLY_USD 0.003 kept, not in the package.",
+      "notes": "executed: npm test 162 pass on rc.23 pin; cloud-pricing.test rates == RATES_V1; billing-examples.test pins 2.41/35.19/42.42/55.04/56.00/56.10 via estimate(); fixture deleted; check:pricing-drift PASS from package; lint 0. red: node --test billing-examples.test.ts check-pricing-drift.test.mjs exit 1 before the change (fixture-gone assertion; knownFigures needed fixture). reasoned: DISPOSABLE_BOOT_STORAGE_HOURLY_USD 0.003 kept, not in the package. Review repair c938824: nodeMonthUsd/fleetTotalUsd/isCappedMonth via estimate(); red: cloud-pricing.test exit 1 (n2 730 h 21.973 vs 21.97); llm.txt n32 744 h $280.94; npm test 164 pass, lint 0, drift PASS.",
       "commit": "56cf85f"
     },
     {
@@ -77,7 +77,7 @@
       ],
       "priority": 3,
       "passes": true,
-      "notes": "executed: check-pricing-package.test.mjs 7/7 (rc.22<rc.23, rc.9<rc.10, rc.30<1.28.0, equal fresh, exit 1 stale / 0 fresh via fake npm on PATH). reasoned: ci.yml packages: read + NODE_AUTH_TOKEN on npm ci and the check; live run pending package Actions access (CI).",
+      "notes": "executed: check-pricing-package.test.mjs 7/7 (rc.22<rc.23, rc.9<rc.10, rc.30<1.28.0, equal fresh, exit 1 stale / 0 fresh via fake npm on PATH). reasoned: ci.yml packages: read + NODE_AUTH_TOKEN on npm ci and the check; live run pending package Actions access (CI). Repair 05ad239: query @mifunedev/pricing@<pin> (CI empty-output crash; red 2 fails on old script). Review repair cf1de1c: step after Build. CI 48734004177 pin check success.",
       "commit": "3de9c27"
     },
     {
@@ -97,8 +97,9 @@
       "priority": 4,
       "passes": true,
       "notes": "executed: agent-browser screenshots light/dark at 1280 and 390 from the hand dev server, annotated; manual-review.md.",
-      "commit": "HEAD"
+      "commit": "5e1ab9f"
     }
   ],
-  "pr": 139
+  "pr": 139,
+  "reviewed": "b52c8a9"
 }
