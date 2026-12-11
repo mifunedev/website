@@ -56,7 +56,7 @@ The operator supplied no visitor data to this task. The site loads Google Analyt
            starter hours. Then Pay-As-You-Go, top-ups from $10. See Console pricing →   (to /pricing)
 ```
 
-Plans on (`features.ts:L6` true): "Then a monthly plan or Pay-As-You-Go, top-ups from $10." (+4 words, 70), the wording of the plans-on branches `pricing-copy.ts:L130`, `L151`. `MONTHLY_PLAN_COPY` (`pricing-copy.ts:L37-38`) matches "monthly plan", so the plans-off guard (§10) rejects it. The check marks and `→` are `aria-hidden` icons.
+Plans on (`features.ts:L6` true): "Then a monthly plan or Pay-As-You-Go, top-ups from $10." (+4 words, 70): new copy on that flag. `MONTHLY_PLAN_COPY` (`pricing-copy.ts:L37-38`) matches "monthly plan", so the plans-off guard (§10) rejects it. The check marks and `→` are `aria-hidden` icons.
 
 **Counting rule** (every section): whitespace split of rendered `innerText`. A hyphen compound and `$10` are 1 word; sr-only text counts; `aria-hidden` icons add none. A rendered `|` or `·` is a word; no proposed copy renders one. In §5.2, `—` splits two elements and is not rendered.
 
@@ -156,13 +156,13 @@ The path line comes from a new helper `supportStartPath(monthlyPlans)` in `prici
 | Step descriptions (L62, L68, L74) | Step 01 and §5.1 line 1; subline verbs; hero fact 2 |
 | Console description (L340-343) | Home FAQ (`faqs.ts:L74-76`); `schema.ts:L79-80`; `llm.txt` (`generate-llm-txt.mjs:L95`) |
 | Open-source description (L361-365) | Home FAQ (`faqs.ts:L76`); `llm.txt` (`generate-llm-txt.mjs:L118`); nav "Open Source" (`TopNavBar.tsx:L18-21`) |
-| "Optional for Console customers", aside (L377-387) | Fact 1; subline. "Optional" (D19) stays in `faqs.ts:L81`, `offerings.ts:L79`, `generate-llm-txt.mjs:L123` |
+| "Optional for Console customers", aside (L377-387) | Fact 1; subline. "Optional" (D19) stays in `faqs.ts:L81` (#143: L80), `generate-llm-txt.mjs:L123`; `offerings.ts:L79` until #143 |
 | Console and GitHub CTAs (L134-143, L392-411) | Path line to `/pricing`; nav "Open Source" |
 | Docs link (L148-153) | Nav "Docs" (D17) |
 | Final CTA box and `mailto:` (L451-472) | `CTASection` form; error fallback email (`CTASection.tsx:L161-167`); footer `mailto:` (`FooterSection.tsx:L104-110`) |
 | `ServiceSection.tsx`, `bot.ts` (unused) | Deleted (D10) |
 
-`scripts/generate-llm-txt.test.mjs:L10` pins the three `llm.txt` destinations. No test pins a removed string (§3).
+`generate-llm-txt.test.mjs:L10` syncs `llm.txt` with its generator. No test pins a removed string (§3).
 
 ## 8. Search and AI-engine optimization
 
@@ -188,7 +188,7 @@ The title stays "Mifune Console engineering support \| Mifune" (`layout.tsx:L8`;
 - **`src/config/pricing-copy.ts`:** add `supportStartPath(monthlyPlans)`.
 - **`src/config/pricing-copy.test.ts`:** add it to `allCopy()` (L58-79), so the plans-off guard (L86-88) covers it; assert the exact plans-off and plans-on strings.
 - **Delete:** `src/sections/ServiceSection.tsx`, `src/config/bot.ts` (D10).
-- **No edit:** `src/config/monthly-plans-guard.test.ts` (`PRICING_SOURCES`, L21-27, omits the page); `scripts/check-pricing-drift.mjs` (L38-45; `$10` is a known figure); `scripts/generate-llm-txt.test.mjs`.
+- **No edit:** `src/config/monthly-plans-guard.test.ts` (`PRICING_SOURCES`, L21-27, omits the page); `scripts/check-pricing-drift.mjs` (L38-45 omit it; L54 `knownFigures` has `$10`); `scripts/generate-llm-txt.test.mjs`.
 - **Run** on a hand, never on the brain: `npm test`, `npm run check:pricing-drift`, `npm run check:docs-drift`, `npm run check:ste`, `npm run lint` (`package.json:L13-18`), then a production render for §12.
 
 ## 11. Accessibility
