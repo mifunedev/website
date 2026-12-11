@@ -110,9 +110,9 @@
         "`npm test` and `npm run check:pricing-drift` exit 0 on the hand."
       ],
       "passes": true,
-      "rounds": 1,
-      "notes": "executed (brain, after operator npm ci): npm test 172/172 exit 0; check:pricing-drift PASS exit 0. reasoned: mifuneVerdict/cheaperInEveryWorkload/largerDiskAt4Gb/joinNames added after formatCents, buildComparison and scenarioCost unchanged (diff adds only); k=[3,4,4,4,4], cheaper ids agent37+digitalocean, larger-disk exe-dev+boat+digitalocean asserted in competitors.test.ts; compareStartPath shares private starterHoursThenPaid with supportStartPath (support strings unchanged, tests pass), no number literal, both flag strings pinned, in allCopy(). Worker-chosen copy for k=0: 'No alternative costs less this month.' (Lessons).",
-      "commit": "a361687ae8dbc48107e12c413b0531e3dfe107db"
+      "rounds": 2,
+      "notes": "executed (brain, after operator npm ci): npm test 172/172 exit 0; check:pricing-drift PASS exit 0. reasoned: mifuneVerdict/cheaperInEveryWorkload/largerDiskAt4Gb/joinNames added after formatCents, buildComparison and scenarioCost unchanged (diff adds only); k=[3,4,4,4,4], cheaper ids agent37+digitalocean, larger-disk exe-dev+boat+digitalocean asserted in competitors.test.ts; compareStartPath shares private starterHoursThenPaid with supportStartPath (support strings unchanged, tests pass), no number literal, both flag strings pinned, in allCopy(). Worker-chosen copy for k=0: 'No alternative costs less this month.' (Lessons). Round 2 (code review #147): mifuneVerdict adds ', estimates included' only when a cheaper row is estimated and marks Mifune 'est.' when its row is estimated; executed npm test 174/174, check:pricing-drift PASS, eslint exit 0 on both files; five current verdict strings asserted byte-identical (hand render S7 unchanged).",
+      "commit": "b07c9bacd217685d80e01a8d38449c348d1ef86f"
     },
     {
       "id": "US-002",
