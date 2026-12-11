@@ -141,10 +141,10 @@
         "`npm test`, `npm run lint`, `npm run check:pricing-drift`, `npm run check:docs-drift` and `npm run check:ste` exit 0 on the hand (S14).",
         "Verify in browser using agent-browser skill."
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": ""
+      "passes": true,
+      "rounds": 2,
+      "notes": "executed: npm test 172/172 (brain), check:pricing-drift/docs-drift/ste exit 0 (brain), npm run lint exit 0 and npm run build exit 0 on hand agro-sbx-dev-001 (05a06e7); git grep text-[10/11px] empty; grep '$[0-9]' empty in page.tsx/CompareTable.tsx; agent-browser on next start 3146: hero 22, main 512, 5 tables 4 hidden, description \u00a78, JSON-LD incl Service, 1 h1. Round 2 repair 05a06e7: axe light color-contrast on Mifune fee cell (bodyCell text-muted-foreground overrode text-foreground) fixed at root; est. mark on Mifune row uses text-oh-accent-raised. reasoned: labels equal \u00a75.1 (rendered chips match), guard lists both files, llm.txt link at both positions (llm.txt test passes). Worker-chosen copy: details labels, sr text '(source, new tab)', 'Request Free Beta' literal (freeBetaCard not exported).",
+      "commit": "05a06e75e8eb08ff21bee85eb2f7e49cffe2e500"
     },
     {
       "id": "US-003",
@@ -163,9 +163,9 @@
         "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
         "Verify in browser using agent-browser skill."
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: S1-S14 on hand production render 05a06e7 port 3146 recorded in evidence/manual-review.md (S3 verdict 784 px at 390x844; S4 CTA 502 / Mifune row 723 at 1280x800; S10 0 violations x 5 scenarios x light/dark); 8 annotated shots; 3146 free before boot; cleanup done (server, guard, worktree verify-cmp147, branch, bundles, logs, forward, browser); 3005 untouched.",
       "commit": ""
     }
   ]
