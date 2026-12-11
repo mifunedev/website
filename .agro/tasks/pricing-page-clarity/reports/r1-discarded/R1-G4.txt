@@ -1,0 +1,17 @@
+grader: R1-G4
+score: 0.953
+C1: 1.000 — Goal, in-scope surfaces including section order D1, and explicit non-goals (rates, calculator, FAQ, JSON-LD) are all stated in §1.
+C2: 0.950 — I checked 10 citations at 54a8df5 and all were accurate. The one weak point is the 105/358-word counts, which come from a stated live measurement method (agent-browser innerText count), not a file citation.
+C3: 0.900 — The audience is cited to `HeroSection.tsx:L89-95` and `pricing-copy.ts`. Q1–Q6 are ordered and each maps to a page element and a FAQ-recorded objection. The artifact labels the funnel order and the claim that an objection stops the visitor as inference, not evidence.
+C4: 0.950 — It gives exact copy, a counted 54-word budget (I recounted 54), a per-breakpoint layout and a per-sentence keep/cut table with reasons. The 390x844 fold is only an estimate (about 512 px), and the artifact says the render check S3 is deferred.
+C5: 0.980 — It gives exact copy in an `ol`/`dl` format with an 88-word budget (I recounted 88, against 358 today). All 8 cards are accounted for and mapped to Q1–Q5. No "Destroyed" step exists, and the artifact states this as D7.
+C6: 0.960 — §7 traces nearly every number to a constant or helper, with pinning tests. "3 free days" as a literal is traced to `FREE_PAUSED_DAYS`. The derived $35.19 and $0.0301 values are shown from the rates; I did not recompute them.
+C7: 0.960 — §8 gives a destination, the pinning test file and a "stays true because" for each removed fact. Some rows (wallet order, AI harness list) have no pinning test, which is acceptable because the FAQ is unchanged.
+C8: 0.960 — S1–S10 are binary and measurable. §9 names the affected tests and files, and §10 covers accessibility, contrast in light and dark, and SEO/JSON-LD. Keyboard checks for the disclosure are thin, since no new disclosure is added.
+C9: 0.900 — Little repetition. §4 and §5 both hold some facts that reappear in the §7 and §8 tables, and the §6 section order restates D1.
+C10: 0.980 — D1–D9 each carry a recommendation and a trade-off. The hero budget and the removal of the mailto are surfaced, not made silently.
+top_gaps:
+1. C3 — The visitor's objection at each step comes from FAQ questions, and the artifact itself labels this inference. There is no direct evidence of what stops a visitor.
+2. C4 — The mobile fold at 390x844 is an estimate (about 512 px) and not a measurement. S3 is deferred to implementation.
+3. C9 — The same facts appear in several places (§4/§5 copy, the §7 tables and the §8 tables). Section order is stated in both §6 and D1.
+citation_errors: none (checked `page.tsx:L283-330`, `L79-105`; `features.ts:L5-7`; `package.json:L18`, `L23`; `cloud-pricing.ts:L54-73`, `L165-167`; `faqs.ts:L108-158`; `billing-cap.ts:L1`; `HeroSection.tsx:L89-95`; `FleetCalculator.tsx:L139`; `pricing-copy.ts:L324`)

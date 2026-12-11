@@ -1,0 +1,17 @@
+grader: R1-G8
+score: 0.934
+C1: 0.980 — Goal, in-scope surfaces and explicit non-goals are all stated; the one small gap is that the section order change is listed as in scope only via D1.
+C2: 0.930 — The page.tsx, features.ts, package.json, FAQSection.tsx, FleetCalculator.tsx and pricing-copy.ts citations all check out, and the word counts name their measurement method. I did not independently re-run the live measurement.
+C3: 0.880 — The audience is cited, and there is an ordered Q1–Q6 table with objections taken from FAQ lines and a mapped page element for each. The objections and the stopping order are labelled as inference, and one citation was not checked (`HeroSection.tsx:L89-95`).
+C4: 0.900 — It gives exact copy, a budget, a per-breakpoint layout, a cut/keep table with reasons and a mobile fold claim. The counts are slightly off: the stats come to 17 words, not the stated 18, and the sr-only text is 4 words, not 5, so the total is about 52, not 54. The fold claim is only an estimate, deferred to check S3.
+C5: 0.940 — It gives exact copy in an `ol`/`dl` format, 88 counted words against 358, and all 8 cards are accounted for with a Q mapping. Step 3's note is 16 words, not 15, so the total is about 89. That is still under the 90 budget.
+C6: 0.950 — Each number maps to a constant or helper, with pinning tests named. "No token markup" is traced only to a FAQ line, and "3 free days" is traced to a helper rather than a value.
+C7: 0.940 — The removed-detail table gives destinations, pinning tests and why each stays true. Some rows list no pinning test ("—").
+C8: 0.950 — S1–S10 are binary and cover word counts, fold, font size, axe contrast, keyboard use, JSON-LD and tests. A separate dark-mode contrast check is folded into S6.
+C9: 0.900 — The sections are tight. The hero facts appear in §4 and §7, and the cards and cuts in §5 and §8, but each repeat has a purpose.
+C10: 0.960 — D1–D9 each have a recommendation and a trade-off. The 12-hour and CTA wording choices are covered by D6, so I found no silent operator-level choice.
+top_gaps:
+1. C3 — The visitor's objection at each step is inferred from FAQ questions, not shown to stop visitors, and the order of steps is asserted.
+2. C4 — The word counts are slightly off (the stats are 17 words, not 18; sr-only text is 4, not 5), and the mobile fold is an estimate that is not measured.
+3. C2 — The hero and billing word counts depend on one live agent-browser measurement, and the artifact does not commit or cite a reproducible measurement script.
+citation_errors: none

@@ -40,3 +40,9 @@ Rejected findings:
 - `faqs.ts:L123` does not support "Dedicated VM" (R0-G1): L123 contains "dedicated VM and meters on its own".
 - FAQ has 17 questions, not 10 (R0-G10, rejected report): 17 counts `faqs` + `pricingFaqs`; the pricing FAQPage uses `pricingFaqs`, 10 entries with the ceiling.
 Decision: continue
+
+## Discarded dispatch — round 1 (rubric v1)
+
+Change: grader brief amended to compute the total with a command (arithmetic only; rubric, anchors, weights and scale unchanged). Reason: 7 of the 10 round 1 reports failed `reports.mjs` on the stated total (R1-G1, G5, G6, G7, G8, G9, G10, diffs 0.003–0.009); replacements under the same brief were likely to fail and force BLOCKED.
+Graders stopped: none running. Reports received before the stop: 10 (3 ok, 7 rejected), kept under `reports/r1-discarded/`.
+Action: dispatched round 1 again under rubric v1 with the amended brief. No discarded score enters a statistic.

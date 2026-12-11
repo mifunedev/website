@@ -1,0 +1,17 @@
+grader: R1-G1
+score: 0.936
+C1: 1.000 — Goal, in-scope surfaces (including section order D1) and explicit non-goals (no rate, calculator, FAQ or JSON-LD change) are all stated.
+C2: 0.950 — The sampled citations all match 54a8df5. The one gap is that the 105, 358 and other word counts come from a browser measurement that names its method but cannot be checked from the repo.
+C3: 0.900 — Audience is cited (HeroSection L89-95) and Q1-Q6 map to FAQ objections and page elements. The ordering and the claim that an objection stops the visitor at each step are labelled inference, so they are not grounded.
+C4: 0.930 — Exact copy, a counted budget, per-breakpoint layout, a 390x844 fold claim and a per-item keep/cut table are all given. The stats count is 17, not the stated 18, so the total is 53, not 54. The fold claim is an estimate (about 512 px) that is only measured at implementation.
+C5: 0.960 — Exact copy, a numbered meter plus a 3-item limits list, and an 88-word budget I recounted exactly (against 358). All 8 cards are accounted for with Q mapping. Layout is described only briefly (row at 1280, column at 390).
+C6: 0.950 — Nearly every fact names its constant, helper or test, and I found no contradictions. The `$35.19` and `$56` figures rely on derived rates in an uncommitted package, cited only as pkg:Ln, which I did not check.
+C7: 0.960 — A table gives each removed fact's destination, the pinned test and file, and why it stays true. The "wallet spend order, banner" and "AI harness list" rows pin no test, which is a minor gap.
+C8: 0.950 — Ten binary checks (S1-S10) on a local render, plus affected tests, keyboard use, contrast in light and dark, and JSON-LD. The axe contrast check and the FAQ-based disclosure are measurable but not very detailed.
+C9: 0.900 — Mostly non-repeating. The hero cut table and fact sources overlap somewhat, and the document is long for a spec.
+C10: 0.980 — D1-D9 each carry a recommendation and a trade-off. I found no silent operator-level choice. Retiring the helpers is covered by D5.
+top_gaps:
+1. C3 — The visitor's ordered questions and where each objection stops them are inference. Each objection is an FAQ question, not evidence that it blocks a decision.
+2. C4 — The hero stats are counted as 18 but are 17 words, so the total is 53, not 54. The mobile fold claim is an estimate with no measurement.
+3. C9 — Some facts appear in more than one section (hero cut table, §7 fact sources and §8 destinations), so the document is long for a spec.
+citation_errors: none. I checked package.json:23, features.ts:5-7, HeroSection.tsx:89-95, faqs.ts:74, 84, 111, 118, 122, 127, 132, 146 and 155-156, page.tsx:283-523 section starts, 326-328, 392 and 97, cloud-pricing.ts:54-73 and 134-231, pricing-copy.ts:135-140 and FleetCalculator.tsx:139. All support their claims.

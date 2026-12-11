@@ -1,0 +1,17 @@
+grader: R1-G7
+score: 0.925
+C1: 1.000 — Goal, in-scope surfaces including section order D1, and explicit non-goals are all stated in §1.
+C2: 0.900 — The 12 citations I checked at 54a8df5 are accurate. Page-section word counts rest on a stated agent-browser measurement that I could not re-verify. The ±1 hero count drift (see C4) is minor.
+C3: 0.800 — The audience is cited to repository lines, and the question table maps each step to a page element and a FAQ objection. The objection-stops-visitor link and the funnel order are openly labeled inference. Q1 and Q3 map to the hero and the calculator only loosely.
+C4: 0.900 — It gives exact copy, a counted budget, a per-breakpoint layout, and a per-item cut table with reasons. I count 53 words, not the claimed 54: the stats come to 17, not 18. The mobile fold claim is stated, but the ~512 px figure is only an estimate and is deferred to measurement check S3.
+C5: 0.950 — It gives exact copy in an ol/dl format, an itemized 88-word budget against 358 words, and accounts for all 8 cards against Q-numbers. Step 2 and the other counts check out.
+C6: 0.950 — The §7 table traces nearly every number to a constant or helper. "Always on" for a 730 h figure and the $0 "no card" wording are loosely sourced.
+C7: 0.950 — §8 names a destination, the pinning test file and test name, and why each fact stays true. Two rows have no pinning test, but both say the FAQ is unchanged.
+C8: 0.950 — S1–S10 are binary, and the section names the affected tests, a keyboard check, an axe contrast check and JSON-LD impact. It adds no new disclosure, so keyboard coverage rests on the existing FAQ.
+C9: 0.900 — Sections are mostly distinct. Hero facts repeat in §4, §7 and §8 by design, with some overlap between D-rows and in-section notes.
+C10: 0.950 — D1–D9 each carry a recommendation and a trade-off, and the choices I could see are surfaced. The numbers 55 and 40 in D9 are not explained in the artifact.
+top_gaps:
+1. C3 — The step-to-objection link is inferred from the FAQ and not evidenced. Q1 and Q3 map only loosely to page elements.
+2. C4 — The mobile fold at 390x844 is an estimate with no measurement. The hero count is 53, not 54 (stats 17, not 18).
+3. C2 — The per-section word counts rest on an agent-browser measurement the repository does not commit, so a reader cannot re-verify them.
+citation_errors: none (checked package.json:23, features.ts:5-7, HeroSection.tsx:89-95, pricing/page.tsx:79-105, 232-235, 295-330, 386-400, cloud-pricing.ts:54-73, 143-146, 165-167, faqs.ts:111, 118-132, 146, 156, pricing-copy.ts:131-140, 211-215, 324, 349, fleet-estimate.test.ts:75-77, FAQSection.tsx:23-28)

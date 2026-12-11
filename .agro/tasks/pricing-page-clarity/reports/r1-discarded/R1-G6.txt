@@ -1,0 +1,17 @@
+grader: R1-G6
+score: 0.953
+C1: 1.000 — Goal, in-scope surfaces (including section order D1) and explicit non-goals are stated in §1.
+C2: 0.950 — I checked 10 citations at 54a8df5 and all supported their claims. Several decision-bearing figures rest on a browser measurement, which the artifact names with its method and date. I did not re-run the measurement.
+C3: 0.900 — The audience is cited to repo lines. The ordered Q1–Q6 table gives objections from FAQ lines and maps each step to a page element. The artifact itself says the objections are "inference". The funnel order is also inference.
+C4: 0.950 — Exact copy, a counted budget and a layout per breakpoint are given. I recounted 3+7+15+18+6+5 = 54 and it matches. The artifact makes the 390×844 fold claim but backs it only with an estimate, and it defers measurement to S3. Every current hero item is named with a keep, cut or shorten outcome and a reason.
+C5: 0.950 — The artifact gives exact copy, an ol/dl meter, and an 88-word budget with a per-element table. That is far below the current 358. All 8 cards map to outcomes and to Q numbers. Cards 3 and 6 combine more than one fact.
+C6: 0.950 — The §7 table traces nearly every number to a constant or helper. The $35.19 and $0.0301 values come from derived arithmetic, which the artifact states with the rate sources. I found no contradictions. The "never expires" source cites only a pricing-copy line.
+C7: 0.950 — §8 names a destination, the pinning tests and why each fact stays true. Three rows have no pinning test ("—"). They are justified as "FAQ unchanged", which is a weaker guarantee.
+C8: 0.950 — S1–S10 are binary and measurable. §9 and §10 cover the affected tests, accessibility and SEO/JSON-LD. Contrast is checked via axe only. The keyboard check S7 covers the CTAs, not the FAQ disclosures.
+C9: 0.950 — The structure is tight. The hero and billing sections are each stated once. §4, §5 and §7 overlap slightly on the sources.
+C10: 1.000 — D1–D9 each have a recommendation and a trade-off. I found no silent operator-level choice.
+top_gaps:
+1. C3 — The visitor's objection at each step is inferred from FAQ questions, not shown to stop visitors, and the funnel order is also labelled inference.
+2. C4 — The mobile fold claim for 390×844 is an estimate (about 512 px). It is not measured and is deferred to S3.
+3. C7 — Three removed facts (wallet spend order, AI harness list, 10-node mailto) have no pinning test. The "stays true" reason is only "FAQ unchanged".
+citation_errors: none (10 checked at 54a8df5: page.tsx L79-105, L283-330, L369-402 and L234; cloud-pricing.ts L54-73 and L158-167; features.ts L5-7; faqs.ts L118-158; package.json L16-23; FAQSection.tsx L23-46)
