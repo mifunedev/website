@@ -78,8 +78,10 @@
         "Billing <= 90 words in both the plans-off and plans-on variants, with tallies matching; hero <= 55",
         "redesign.md word count stays at or below 2,870 words"
       ],
-      "passes": false,
-      "rounds": 0
+      "passes": true,
+      "rounds": 1,
+      "commit": "c2eeb96",
+      "notes": "executed: Y1, Y2 verified at 54a8df5 (cloud-pricing L61-62, L70; faqs L133, L147; pricing-copy L219) and fixed; wc -w 2870; diff touches no hero line. reasoned: billing 87 plans off, 89 plans on per spec tally; Free Beta retention stays on the Free Beta card (pricing-copy L219), recorded in section 8. Ungraded post-final edit."
     }
   ]
 }

@@ -154,3 +154,8 @@ Verified findings (correctness, for the post-final edit; cap reached):
 Verified findings (completeness, not fixed): no D entry for cutting the dedicated-VM card, the continuous-use estimate card, snapshots and the wallet spend order; Q6 cites home FAQ L84 without the "home only" label.
 Rejected findings: C3 visitor-behavior evidence (needs operator data); C4 fold measurement (needs a render on agro-sbx-dev-001); `pkg:Ln` secondary citations (labeled secondary).
 Decision: stop: STOP-CONVERGED (delta -0.003 ≤ spread 0.015). Rounds cap 3 reached; Y1, Y2 go to one ungraded post-final correctness edit.
+
+## Post-final edit (ungraded)
+
+Revision: c2eeb96. Defect: Y1, step 3 "3 free days (Free Beta: 7)" set the paid per-UTC-month allowance (`src/config/cloud-pricing.ts:L61-62`) beside the Free Beta per-pause retention (`L70`; `src/data/faqs.ts:L133`, `L147`) as one quantity. Y2, the plans-on step 3 variant made billing 95 words, over the 90 budget. Fix: step 3 shows only the paid allowance ("3 free days"; plans on "7 free days (Pay-As-You-Go: 3)"). The Free Beta card keeps the retention (`src/config/pricing-copy.ts:L219`). Billing is 87 words with plans off and 89 with plans on.
+Reason for no graded round: the rounds cap of 3 under rubric v1 is reached.
