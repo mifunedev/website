@@ -109,7 +109,7 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 11,
-      "passes": false,
+      "passes": true,
       "dependsOn": [
         "US-001"
       ],
@@ -122,7 +122,9 @@
         "src/config/bot.ts",
         ".agro/tasks/support-page-clarity/evidence/manual-review.md"
       ],
-      "rounds": 0
+      "rounds": 1,
+      "commit": "d60a1dc",
+      "notes": "Executed on the brain at d60a1dc: npm test 165/0; both git grep criteria print nothing; ServiceSection.tsx and bot.ts absent; layout description equals §8; OG L41/L53; mailto subject D12. Executed on the hand at d60a1dc: npm test exit 0 (165/0), npm run lint exit 0, check:pricing-drift exit 0, check:docs-drift exit 0, check:ste exit 0, npm run build exit 0. Browser (agent-browser, production render on port 3144): hero copy, order hero/coverage/engagement/contact, S3 bottoms 302/443/635/767 px at 390x844, per evidence/manual-review.md. The hero needed no repair. Reasoned: no comment added in the diff."
     },
     {
       "id": "US-003",
@@ -136,14 +138,16 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 12,
-      "passes": false,
+      "passes": true,
       "dependsOn": [
         "US-002"
       ],
       "files": [
         ".agro/tasks/support-page-clarity/evidence/"
       ],
-      "rounds": 0
+      "rounds": 1,
+      "commit": "8c6eb32",
+      "notes": "Executed on hand render d60a1dc, port 3144 (free on the hand and the brain before the boot): S1-S12 of redesign.md §12 pass, values in evidence/manual-review.md; 8 annotated shots (hero and full page x 1280/390 x light/dark) via agent-browser. Cleanup executed: hand server, guard, worktree verify-sup145, branch verify/sup145, bundle, forward and browser session removed; hand 3144 free; 3005 untouched."
     }
   ],
   "issue": 144,
