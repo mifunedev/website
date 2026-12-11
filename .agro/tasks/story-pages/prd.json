@@ -71,8 +71,8 @@
         "Verify in browser using agent-browser skill"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "Accepted at integrated 8323e41 (worker 341f178 cherry-picked as 9819301). Executed: npm test 184 pass; eslint changed files exit 0; check:pricing-drift/docs-drift/ste exit 0; S6+L9 grep on diff vs 0b1cd3b no match; worker tsc only 2 baseline .source errors. C1 ConsoleFactorySection after AgroValueSection, 68 words (<=80), server component, anchors #create and #billing-mechanics-heading exist (reasoned+grep). C2 services text exact. C3 schema description exact; JSON-LD via JSON.stringify (reasoned). C4 S1 render path reasoned (HeroSection L102). C5 browser deferred to US-005. | Reopened round 1: review: home Brain and hands docs link targets #create, should be #brain-and-hands",
+      "passes": true,
+      "notes": "Accepted at integrated 8323e41 (worker 341f178 cherry-picked as 9819301). Executed: npm test 184 pass; eslint changed files exit 0; check:pricing-drift/docs-drift/ste exit 0; S6+L9 grep on diff vs 0b1cd3b no match; worker tsc only 2 baseline .source errors. C1 ConsoleFactorySection after AgroValueSection, 68 words (<=80), server component, anchors #create and #billing-mechanics-heading exist (reasoned+grep). C2 services text exact. C3 schema description exact; JSON-LD via JSON.stringify (reasoned). C4 S1 render path reasoned (HeroSection L102). C5 browser deferred to US-005. | Reopened round 1: review: home Brain and hands docs link targets #create, should be #brain-and-hands | Round 1 accepted a07da26: link -> /docs/console/nodes#brain-and-hands (nodes.md L90 heading); eslint, npm test 184 exit 0.",
       "dependsOn": [
         "US-001"
       ],
@@ -82,7 +82,7 @@
         "src/app/services/page.tsx",
         "src/lib/schema.ts"
       ],
-      "commit": "9819301",
+      "commit": "a07da260f1ee8a13347c5983e2b556a903be1f98",
       "rounds": 1
     },
     {
@@ -95,8 +95,8 @@
         "`npm run check:docs-drift` and `npm run check:ste` exit 0."
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "Accepted at integrated 8323e41 (worker 27c3328). Executed: generate-llm-txt.test.mjs red then green; npm test 184 pass; check:docs-drift/ste/pricing-drift exit 0; S6 grep no match; node scripts/generate-llm-txt.mjs regenerated public/llm.txt L34-35 (S7). C1 nodes.md Brain and hands after Create, 96 words wc (spec counts 104) <=120, citations stripped, #create kept. | Reopened round 1: review: nodes.md steps use removed agro node (harness CHANGELOG 0.40.0 L130 Remove agro node); use agro hands create/destroy",
+      "passes": true,
+      "notes": "Accepted at integrated 8323e41 (worker 27c3328). Executed: generate-llm-txt.test.mjs red then green; npm test 184 pass; check:docs-drift/ste/pricing-drift exit 0; S6 grep no match; node scripts/generate-llm-txt.mjs regenerated public/llm.txt L34-35 (S7). C1 nodes.md Brain and hands after Create, 96 words wc (spec counts 104) <=120, citations stripped, #create kept. | Reopened round 1: review: nodes.md steps use removed agro node (harness CHANGELOG 0.40.0 L130 Remove agro node); use agro hands create/destroy | Round 1 accepted b07d3f2: steps use agro hands create/exec/destroy (deliberate spec §7.5 deviation; agro node removed 0.40.0); 101 words; grep agro node none; docs-drift, ste, npm test 184 exit 0.",
       "dependsOn": [
         "US-001"
       ],
@@ -106,7 +106,7 @@
         "scripts/generate-llm-txt.test.mjs",
         "public/llm.txt"
       ],
-      "commit": "8323e41",
+      "commit": "b07d3f26144544d1c98a0bc9577b814b4521202e",
       "rounds": 1
     },
     {
