@@ -1,0 +1,26 @@
+grader: R0-G8
+score: 0.817
+C1: 0.800 — Nearly all of §7.1–§7.5 and §8 is in place word for word (card, factory section, subline, Free Beta, seat bullet, D4 footnote, three terms, D2 example, compare wins, team example, descriptions, F-1 to F-3, llm.txt). The docs steps, the home anchor and the /pricing word budget all changed, and each change is named. But the §7.4 /services proof links (F2, A2) are missing and not named, and on /pricing/compare the D4 footnote sits only under the team example, not under the seat win.
+C2: 0.600 — Every new claim I checked matches the source. The banned-phrase list is clean in the diff. But /pricing still shows "Ceiling: Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running." (`src/config/pricing-copy.ts:210`) in the same limits list the new terms extend. The FleetCalculator (`L243`) and llm.txt (`L59`) say the same, against the approved L9. The PR checks L9 only by grepping the diff, so it misses this.
+C3: 0.900 — /pricing states the outcome first in the subline ("Idle nodes pause, and compute stops."). It then gives the auto-pause default and range, who can wake a node, the stop-and-email behaviour of the top-up limit, the $35.19→$8.36 example with docs links, and on /pricing/compare a line on idle auto-pause. The example sits at the bottom of the limits block, next to the conflicting Ceiling "keeps running" line.
+C4: 0.900 — The home section says Brain/Hands/You in 68 plain words and links to the docs and the budget controls. /services, the JSON-LD and llm.txt use "brain"/"hands". The docs give 3 runnable `agro hands` steps and mention no flagged apps or domains. Small wording drift: the home page says "Hands do the work", the schema and description say "hands run the work". Nothing beyond the spec's placement states the difference from a VPS.
+C5: 0.950 — "Try before you buy…No card needed", the seat line with its D4 footnote, and the team example ($42.42 for 880 h vs at least $60 for 1,665 h) are all computed from the scenario and competitor data in `teamExample()`. The "look elsewhere" stance is kept, so the pages claim no price leadership.
+C6: 0.650 — The new constants, `autoPausedBrainExample()` from `estimate()`, the drift-check entries in `knownFigures`, and the FAQ, llm.txt and estimator pins are all solid. But the home factory section hard-codes "4 GB" and "2 GB to 64 GB" in the JSX. No unit test pins the factory section, the /pricing subline, the /services text, the compare-wins text and team-example sentence, or the schema description; only the manual S1–S4 checks touch them.
+C7: 0.950 — The home, /pricing and /pricing/compare descriptions, the cloudServiceSchema description, F-1/F-2/F-3 and both llm.txt lines match §8. Titles and canonicals are unchanged. JSON-LD parses on / and /pricing (S8 records the command and output).
+C8: 0.900 — S1–S11 each have a command and trimmed output from a production build on the hand at 827f5bb, which has the same site files as the pinned head (empty site diff). There are 44 annotated screenshots covering 11 areas × 1280/390 px × light/dark, and the PR body summarizes them. S5 is recorded as FAIL for /pricing (94 > 90 words) and named, not passed.
+C9: 0.950 — The new parts reuse the oh-* tokens, the existing link styling, and the min-h-11 tap targets. The h2 is labelled. All 9 new links were clicked and fetched (HTTP 200, anchor ids present). The 390 px code wrap and the near-duplicate compare leads are named.
+C10: 0.600 — Divergences, lessons, the missing visitor data and the stale agro-console page are listed. But D1–D11 are not listed one by one. The L4 limit (A2/A5 not seen working in the live Console) and the L9 proof step are not stated. The /services links omission is not named. The open questions carry no explicit recommendation.
+top_gaps:
+1. C2 — L9 is not applied. /pricing limits ("node keeps running."), the FleetCalculator and llm.txt still say the n8 node keeps running at the ceiling, and the PR's diff-only L9 grep hides this.
+2. C6 — The new factory-section figures are JSX literals. The factory section, /pricing subline, /services text, compare wins and team-example sentence, and schema description have no unit test.
+3. C1 — The §7.4 /services proof links (F2 → nodes#brain-and-hands or #create, A2 → nodes#lifecycle) are missing and not named as a deviation. The D4 footnote is not attached to the compare seat win.
+citation_errors: none in the new copy. I checked these against agro-console 51b0738 and found each correct:
+- 30 min default, paid 5–1,440 or off, at most 3 paused nodes per org (`config.yaml:L81`, `L90`, `L110-112`)
+- An agent process keeps a node awake (`docs/architecture.md:L2054-2055`)
+- Wake on request is opt-in, needs the operator role, and refuses a cold node (`docs/architecture.md:L2508-2535`)
+- At the top-up limit, top-ups stop and admins get an email (`docs/cost.md:L555-563`)
+- 12 h = 43,200 s (`free-tier.ts:L6`)
+- n4 0.0412+0.0070 gives $35.19, $8.36 ($5.78 + $2.58) and $42.42 (`README.md`)
+- A brain is n4 or larger, a hand can be n2, a disposable hand cannot pause or fork (`docs/use-cases/brain-and-hands.md:L16-32`)
+
+Wrong against the approved L9: the pre-existing "node keeps running" text still renders on /pricing.
