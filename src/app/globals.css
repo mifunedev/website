@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@source "../../node_modules/@mifunedev/pricing/dist";
+
 @plugin '@tailwindcss/typography';
 
 @import 'fumadocs-ui/css/neutral.css';

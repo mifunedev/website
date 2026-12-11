@@ -1,26 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
   CAP_PUBLISHED,
   checkComparison,
-  checkFixture,
   COMPARISON,
   checkRepo,
   checkText,
-  FIXTURE,
   knownFigures,
-  loadFixture,
   scannedFiles,
 } from "./check-pricing-drift.mjs";
+import {
+  billingExamples,
+  billingScenarios,
+  scenarioConfig,
+  UNCAPPED_RATES,
+} from "../src/config/billing-scenarios.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const fixture = loadFixture();
-const uncapped = knownFigures({ fixture, capPublished: false });
-const capped = knownFigures({ fixture, capPublished: true });
+const uncapped = knownFigures({ capPublished: false });
+const capped = knownFigures({ capPublished: true });
+const centsMicros = (usd) => Math.round(usd * 100) * 10_000;
 
 test("the repository passes the pricing drift check", () => {
   assert.equal(CAP_PUBLISHED, true);
@@ -36,7 +40,7 @@ test("a seeded wrong rate in a spec row fails with file and line", () => {
       file: "nodes.md",
       line: 2,
       figure: "$0.0755",
-      reason: `does not match n8 in cloud-pricing.ts or ${FIXTURE}`,
+      reason: "does not match n8 in cloud-pricing.ts or the package estimate()",
     },
   ]);
 });
@@ -72,25 +76,26 @@ test("with the cap published, the n8 ceiling comes from the config and any $56.1
   assert.deepEqual(checkText("x.md", "Running charges for an `n8` node stop at $56 per UTC month.", capped), []);
 });
 
-test("a fixture total that disagrees with the config fails with its line", () => {
-  const text = readFileSync(join(ROOT, FIXTURE), "utf8");
-  const seeded = structuredClone(fixture);
-  seeded.scenarios.find((s) => s.id === "brain-4gb-730h").expectedUsd = 35.2;
-  const findings = checkFixture(seeded, text);
-  assert.equal(findings.length, 1);
-  assert.equal(findings[0].file, FIXTURE);
-  assert.equal(
-    text.split("\n")[findings[0].line - 1].includes('"brain-4gb-730h"'),
-    true,
-  );
-  assert.deepEqual(checkFixture(fixture, text), []);
+test("the scenario figures come from estimate() of the package, not a fixture", () => {
+  assert.equal(existsSync(join(ROOT, "src/config/billing-examples.v1.json")), false);
+  for (const scenario of billingScenarios) {
+    const config = scenarioConfig(scenario);
+    assert.ok(
+      capped.generic.has(centsMicros(estimate(config, RATES_V1).totalUsd)),
+      scenario.id,
+    );
+    assert.ok(
+      uncapped.generic.has(centsMicros(estimate(config, UNCAPPED_RATES).totalUsd)),
+      scenario.id,
+    );
+  }
 });
 
-test("the comparison's Mifune cells match the fixture, and a drifted fixture fails", () => {
+test("the comparison's Mifune cells match the package figures, and a drifted figure fails", () => {
   const competitors = JSON.parse(readFileSync(join(ROOT, COMPARISON), "utf8"));
-  assert.deepEqual(checkComparison(competitors, fixture, false), []);
-  assert.deepEqual(checkComparison(competitors, fixture, true), []);
-  const seeded = structuredClone(fixture);
+  assert.deepEqual(checkComparison(competitors, billingExamples, false), []);
+  assert.deepEqual(checkComparison(competitors, billingExamples, true), []);
+  const seeded = structuredClone(billingExamples);
   seeded.scenarios.find((s) => s.id === "brain-4gb-730h").expectedUsd = 35.2;
   const findings = checkComparison(competitors, seeded, false);
   assert.equal(findings.length, 1);

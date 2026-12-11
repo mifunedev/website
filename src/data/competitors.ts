@@ -9,16 +9,12 @@ import {
   publishedScenarioUsd,
 } from "../config/billing-cap.ts";
 
-export type BillingScenario = {
-  id: string;
-  label: string;
-  spec: NodeSpec;
-  hours: number;
-  expectedUsd: number;
-  uncappedUsd?: number;
-};
+import type {
+  BillingExamples,
+  BillingScenario,
+} from "../config/billing-scenarios.ts";
 
-export type BillingExamples = { version: number; scenarios: BillingScenario[] };
+export type { BillingExamples, BillingScenario };
 
 export type WorkloadNode = { memoryGb: number; hours: number };
 
