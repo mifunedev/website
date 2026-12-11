@@ -1,0 +1,24 @@
+{
+  "project": "mifunedev/website",
+  "branchName": "feat/pricing-page-clarity",
+  "description": "Pricing page clarity redesign spec, improved in /grade rounds (rubric v1).",
+  "review": false,
+  "blocked": null,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V7 of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [".agro/tasks/pricing-page-clarity/redesign.md"],
+      "acceptanceCriteria": [
+        "Each of V1-V7 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "redesign.md word count does not grow by more than 10%",
+        "No new fact without a 54a8df5 citation or a named package path and version"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": ""
+    }
+  ]
+}
