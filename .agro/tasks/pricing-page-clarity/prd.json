@@ -88,7 +88,7 @@
       "title": "Copy helpers for the hero stats, the billing meter and the billing limits",
       "description": "As a pricing page visitor, I want short, computed facts in the hero and the billing section. Then I read the price, the risk and the rules in fewer words.",
       "acceptanceCriteria": [
-        "`src/config/pricing-copy.ts` exports `pricingHeroStats(monthlyPlans)`, `billingMeter(monthlyPlans)` and `billingLimits()` with the strings of `redesign.md` \u00a74 and \u00a75, built from the \u00a77 symbols, with no number literal.",
+        "`src/config/pricing-copy.ts` exports `pricingHeroStats(monthlyPlans)`, `billingMeter(monthlyPlans)` and `billingLimits()` with the strings of `redesign.md` §4 and §5, built from the §7 symbols, with no number literal.",
         "`git grep` finds no use of `pricingHeroSummary`, `walletBillingFact`, `pauseBillingFact` or `monthlyCapBillingFacts`, because US-001 deletes them.",
         "`src/config/pricing-copy.test.ts` asserts the exact `pricingHeroStats(false)` strings, the `billingMeter(true)` step 3 value \"7 free days (Pay-As-You-Go: 3)\", and the `billingLimits()` Ceiling row, and `allCopy()` covers the new helpers.",
         "`npm test` and `npm run check:pricing-drift` exit 0."
@@ -131,7 +131,7 @@
       "title": "Manual review on the hand agro-sbx-dev-001",
       "description": "As the operator, I want screenshots and measured checks from a production render on the hand so that I approve the merge on evidence.",
       "acceptanceCriteria": [
-        "Checks S1 to S9 of `redesign.md` \u00a711 pass and `evidence/manual-review.md` records each measured value.",
+        "Checks S1 to S9 of `redesign.md` §11 pass and `evidence/manual-review.md` records each measured value.",
         "Annotated screenshots of the hero and the billing section exist at 1280 and 390, in light and dark.",
         "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
         "Verify in browser using agent-browser skill."
@@ -150,5 +150,5 @@
   ],
   "schemaVersion": 1,
   "pr": 141,
-  "reviewed": "edf0170"
+  "reviewed": "56fe27985d106b8708a00155f11b56598f0cbc0e"
 }
