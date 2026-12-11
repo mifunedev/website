@@ -1,0 +1,17 @@
+grader: R3-G8
+score: 0.952
+C1: 1.000 — Section 1 states the goal (the operator's scalar), the in-scope surfaces including the section order (D1), and explicit non-goals: no rate, pack, cap or free-tier change, no calculator math or preset change, and no FAQ, llm.txt, metadata or JSON-LD change.
+C2: 0.970 — Every current-state claim in the section 3 table has a 54a8df5 file:line citation or a named live measurement and method. All 10+ spot-checked citations are accurate. One small issue: the live word counts come from a browser measurement that cannot be reproduced from the repository.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131/L190-193). Six ordered questions each have a recorded FAQ objection and a page element. The funnel order is labeled inference and given little justification. The Q1 and Q6 objections come only from the home FAQ (L74, L84), and the Q6 row does not say so.
+C4: 0.970 — The hero copy is exact, and the 55-word budget checks out (3+7+15+19+6+5). The spec gives a layout for 1280, 768 and 390, and a cut or keep reason for each current item. The 390x844 fold claim is an arithmetic estimate, with a measurement deferred to check S3.
+C5: 0.970 — The section is redesigned as an ol meter plus a dl of limits, with exact copy. The 90-word count checks out against the current 358. All 8 cards are accounted for, each mapped to a question from C3.
+C6: 0.950 — Each proposed number is traced in section 7 to a constant or helper and the test that pins it. I checked $0.0301, $35.19, $0.14/$0.05, $56, 24h, 10/500 GB and 3/7 days: none is invented. Some values rest on a secondary citation (pkg:Ln) of the package's uncommitted dist file.
+C7: 0.930 — Section 8 gives a destination for each removed fact, with the pinning test file and test name and the reason it stays true. A few rows have no pinning test ("—"). "Destroying deletes the node" survives only in llm.txt, not on the page; D7 records this.
+C8: 0.970 — There are ten binary checks (S1-S10): word counts, getBoundingClientRect fold checks at 390x844 and 1280x800, font-size, axe contrast in light and dark, keyboard order, FAQPage JSON-LD count, and fact presence in the FAQ DOM. The spec names the affected tests and line edits in section 9.
+C9: 0.920 — The artifact is dense and each decision sits in one place. There is light overlap: the section 4 and section 5 outcome tables and section 8 restate the same cut reasons, and the D-rows restate them again.
+C10: 0.950 — Twelve decisions each have a recommendation and a trade-off. Some smaller removals, such as cutting the "A dedicated VM" card and the continuous-use estimates card, are made in the tables and are not raised as decisions.
+top_gaps:
+1. C3 — The funnel order is asserted as inference with no supporting evidence. The Q1 and Q6 objections come only from the home FAQ, so they are not recorded pricing-page objections, and the Q6 row does not label this.
+2. C7 — Several removed facts (snapshots, wallet spend order, harness list, 10-node mailto) have no pinning test that would keep them on the page. Destroy semantics leave the page entirely and survive only in llm.txt.
+3. C6 — Some traced values (the n4 and n2 rates, the $56 cap, 730 h) rely on pkg:Ln citations of an uncommitted package dist file, not on source that can be checked at 54a8df5.
+citation_errors: none

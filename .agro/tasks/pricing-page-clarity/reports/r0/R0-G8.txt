@@ -1,0 +1,17 @@
+grader: R0-G8
+score: 0.902
+C1: 0.970 — The goal, in-scope surfaces including section order (D1), and explicit non-goals are all stated.
+C2: 0.900 — I checked about 14 citations at 54a8df5 and found none wrong. The live word counts name their method. Two small defects: some paths are shortened (`FleetCalculator.tsx`, `fleet-estimate.ts` are really under `src/components/pricing/`), and the pre-redesign `$0.0184` figure is cited only indirectly.
+C3: 0.850 — It gives an audience cited to the repo, six ordered questions (Q1-Q6), an objection for each, and the page element that answers each. The objections are the artifact's own inference, not sourced. The audience is cited to one hero line plus `pricing-copy.ts`.
+C4: 0.930 — It gives exact copy, a counted budget (54 against a cap of 55, which I re-counted and confirmed), a layout per breakpoint, and a keep/cut reason for each hero item. The 390x844 fold claim rests on a pixel estimate (about 512 px) that nobody has measured, though check S3 would measure it.
+C5: 0.880 — It gives exact copy, a meter plus limits format, and a budget of 90 against the current 358. All 8 cards are mapped to a Q. My word count came to about 88 without the h2, so the budget is tight and may be exceeded if the h2 counts.
+C6: 0.920 — Nearly every number names its constant or helper (e.g. `cloud-pricing.ts:L68`, `L71`, `L72`, `L73`, `L158-163`). The `rates.v1.json` lines come from an external package, and I did not check them.
+C7: 0.900 — There is a destination table with pinned tests named by file and test name, and a "stays true because" column. Several rows have no pinning test, which is acceptable.
+C8: 0.920 — It lists ten binary checks (S1-S10) and covers keyboard use, axe contrast in light and dark, and JSON-LD. It names the tests it touches and the `check:pricing-drift` script.
+C9: 0.850 — Most facts appear once. The hero stats and the section 7 fact table partly repeat each other, and the section 3 claims overlap with the section 4 and 5 tables.
+C10: 0.930 — D1-D9 each carry a recommendation and a trade-off. The 55-word budget (D9) and the label choices are surfaced rather than made silently.
+top_gaps:
+1. C3 — The visitor objections and the audience's decision order are the artifact's own inference, not sourced or validated. The audience cite is a single hero line.
+2. C5 — The 90-word budget has no counting breakdown like the hero's. My count of about 88 leaves almost no margin if the h2 counts. The section 5 copy as a whole is dense for a "least reading" goal.
+3. C4 — The 390x844 fold claim is an estimated pixel sum, not measured. The cut of the 10-node mailto path in D3 gives up an existing way for large teams to reach sales.
+citation_errors: none found. Checked: `package.json:L16`, `L18`, `L23`; `features.ts:L5-7`; `HeroSection.tsx:L89-95`; `page.tsx:L79-105`, `L283-330`, `L326-328`, `L386-400`; `cloud-pricing.ts:L54-73`, `L158-167`; `pricing-copy.ts:L131-140`, `L211-215`, `L312`, `L324`; `faqs.ts:L119`, `L123`, `L156`; `FAQSection.tsx:L23-28`; `pricing-copy.test.ts:L128-131`. Not verified: `rates.v1.json`, `FleetCalculator.tsx:L139`, and `fleet-estimate.ts:L37-41`. The last two are shortened paths; the real files exist under `src/components/pricing/`.

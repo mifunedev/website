@@ -1,0 +1,154 @@
+{
+  "project": "mifunedev/website",
+  "branchName": "feat/140-pricing-page-clarity",
+  "description": "Pricing page hero and How billing works clarity (issue #140), from the graded redesign.md.",
+  "review": true,
+  "blocked": null,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V7 of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of V1-V7 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "redesign.md word count does not grow by more than 10%",
+        "No new fact without a 54a8df5 citation or a named package path and version"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: V1-V7 applied, none skipped; reasoned: file 2868 words (+9.8%, within +10%); hero 54, billing 88 under stated rule. Graded in round 1.",
+      "commit": "ad1562c"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Grade fix round 2: verified findings W1-W8 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W8 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "redesign.md word count stays at or below 2,870 words",
+        "No new fact without a 54a8df5 citation or a named package path and version"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "commit": "ce2c187",
+      "notes": "executed: W1-W8 applied, none skipped (W3 Admins partly true: faqs L143 names admins and billing managers); citations L100, L127, L143 spot-checked at 54a8df5a8; wc -w 2870 (<=2870). reasoned: hero 55/55, billing 90/90 per spec tally. Graded in round 2."
+    },
+    {
+      "id": "GRADE-X1",
+      "title": "Correctness fix after convergence: X1-X2 of round 2",
+      "priority": 3,
+      "dependsOn": [
+        "GRADE-R2"
+      ],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "X1 and X2 in grades.md Round 2 are fixed at the source or reported as false with the reason",
+        "Hero stays <= 55 and billing <= 90 words by the spec's counting rule, and the spec's tallies match",
+        "redesign.md word count stays at or below 2,870 words"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "commit": "9a33f1a",
+      "notes": "executed: X1, X2 fixed at source (cloud-pricing L70, faqs L133/L147, pricing-copy L105); wc -w 2870. reasoned: billing 90/90 per spec tally, hero 55 unchanged. Free Beta case drops 'after each pause' to fit the budget. Graded in round 3."
+    },
+    {
+      "id": "GRADE-Y1",
+      "title": "Post-final correctness edit: Y1-Y2 of round 3 (ungraded)",
+      "priority": 4,
+      "dependsOn": [
+        "GRADE-X1"
+      ],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Y1 and Y2 in grades.md Round 3 are fixed at the source or reported as false with the reason",
+        "Billing <= 90 words in both the plans-off and plans-on variants, with tallies matching; hero <= 55",
+        "redesign.md word count stays at or below 2,870 words"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "commit": "c2eeb96",
+      "notes": "executed: Y1, Y2 verified at 54a8df5 (cloud-pricing L61-62, L70; faqs L133, L147; pricing-copy L219) and fixed; wc -w 2870; diff touches no hero line. reasoned: billing 87 plans off, 89 plans on per spec tally; Free Beta retention stays on the Free Beta card (pricing-copy L219), recorded in section 8. Ungraded post-final edit."
+    },
+    {
+      "id": "US-001",
+      "title": "Copy helpers for the hero stats, the billing meter and the billing limits",
+      "description": "As a pricing page visitor, I want short, computed facts in the hero and the billing section. Then I read the price, the risk and the rules in fewer words.",
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `pricingHeroStats(monthlyPlans)`, `billingMeter(monthlyPlans)` and `billingLimits()` with the strings of `redesign.md` §4 and §5, built from the §7 symbols, with no number literal.",
+        "`git grep` finds no use of `pricingHeroSummary`, `walletBillingFact`, `pauseBillingFact` or `monthlyCapBillingFacts`, because US-001 deletes them.",
+        "`src/config/pricing-copy.test.ts` asserts the exact `pricingHeroStats(false)` strings, the `billingMeter(true)` step 3 value \"7 free days (Pay-As-You-Go: 3)\", and the `billingLimits()` Ceiling row, and `allCopy()` covers the new helpers.",
+        "`npm test` and `npm run check:pricing-drift` exit 0."
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "executed: npm test 165/165 exit 0; check:pricing-drift PASS; tests written first (red: missing exports). reasoned: helper deletion landed in 6b1ea9c (US-002) so each commit stays green; git grep for the 4 old helpers empty at 6b1ea9c. Number literals only formatCapUsd(0) and toFixed(2).",
+      "dependsOn": [],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ],
+      "commit": "8d041d8"
+    },
+    {
+      "id": "US-002",
+      "title": "Pricing page hero, billing section and section order",
+      "description": "As a pricing page visitor, I want a 55-word hero with the price above the fold. I also want an 87-word billing section after the calculator. Then I decide faster.",
+      "acceptanceCriteria": [
+        "`git diff master` shows no change to the JSON-LD blocks, the metadata, the FAQ data or `llm.txt`.",
+        "The section order is hero, plans, calculator, How billing works, self-host, FAQ, CTA.",
+        "The JSON-LD blocks, the metadata, the FAQ data and `llm.txt` have no diff.",
+        "`npm test`, `npm run lint` and `npm run check:pricing-drift` exit 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "executed: npm test 165/165, lint 0, check:pricing-drift PASS; git diff origin/master -- src/data public/llm.txt empty; section order read from page.tsx. reasoned: word counts hero 55 (plans on 54), billing 87 (plans on 89) from helper output; browser check runs in US-003 on the hand. Repair round 1 (439ef12): 390 px stat overflow found on the hand render; fixed and re-rendered; npm test 165/165, lint 0.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/app/pricing/page.tsx"
+      ],
+      "commit": "439ef12",
+      "rounds": 1
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "description": "As the operator, I want screenshots and measured checks from a production render on the hand so that I approve the merge on evidence.",
+      "acceptanceCriteria": [
+        "Checks S1 to S9 of `redesign.md` §11 pass and `evidence/manual-review.md` records each measured value.",
+        "Annotated screenshots of the hero and the billing section exist at 1280 and 390, in light and dark.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "executed: bundle to hand, npm run build exit 0 (guarded), next start 3140 (port checked free), S1-S10 measured with agent-browser (evidence/manual-review.md), 8 annotated shots 1280/390 light/dark; cleanup verified (3140 free, worktree+branch removed, tmux gone). reasoned: node_modules copied from the brain install (identical lockfile) instead of a token install on the hand.",
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/evidence/"
+      ],
+      "commit": "439ef12"
+    }
+  ],
+  "schemaVersion": 1,
+  "pr": 141,
+  "reviewed": "56fe27985d106b8708a00155f11b56598f0cbc0e"
+}

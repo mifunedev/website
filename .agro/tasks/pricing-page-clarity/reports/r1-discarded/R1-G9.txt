@@ -1,0 +1,29 @@
+grader: R1-G9
+score: 0.911
+C1: 0.97 — Goal, in-scope surfaces (including section order D1) and explicit non-goals are stated in §1.
+C2: 0.93 — Every spot-checked citation held; the live word counts name their method. Two small gaps: the 4-word sr-only text is counted as 5, and the mobile-fold px figures are labelled as estimates.
+C3: 0.85 — The audience is cited, but to the home hero, not a pricing source. The Q1-Q6 order, FAQ objections with line cites, and element mapping are all present. The objections are admitted inference, and Q4's "Hero subline" no longer carries the meter or ceiling content.
+C4: 0.90 — Exact copy, a counted budget, a breakpoint table, and per-sentence keep/cut reasons are given. The 54 total is slightly off: the stats count 17 not 18, and sr-only is 4 not 5. The 390x844 fold claim rests on an estimate, with measurement deferred to S3.
+C5: 0.95 — Exact `ol`/`dl` copy, an 88-word budget with a per-element table (versus 358), and all 8 cards mapped to outcomes and Q numbers. A small miscount: the step 3 note is 16 words, not 15.
+C6: 0.93 — §7 traces each fact to a constant or helper, with pinning tests and package lines. The $35.19 figure checks out (730 × 0.0489 = 35.186). It uses rendered values with no literals, as the artifact states.
+C7: 0.93 — §8 gives destinations, pinning tests and "stays true because" for most facts. Several rows have no pin ("—"), such as the wallet spend order and the AI harness list.
+C8: 0.93 — Ten binary checks (S1-S10), the tests and drift check named, keyboard and contrast covered, and SEO/JSON-LD impact stated. The S8 and S9 counts and strings were not verified.
+C9: 0.88 — Little repetition. The §7 and §8 tables overlap somewhat, and the §1 plans-off note is repeated in §4 and §5.
+C10: 0.95 — D1-D9 each have a recommendation and a trade-off. The hero anchor, section order, CTA relabel and mailto removal are all surfaced.
+top_gaps:
+1. C3 — Objections are inferred from FAQ questions, the audience cite is the home hero, and Q4 maps to a hero subline that no longer carries the meter or ceiling content.
+2. C4 — The mobile fold is an estimate, not a measurement, and the 54-word count is off by about two (stats 17 not 18, sr-only 4 not 5).
+3. C7 — Several removed facts (wallet order, AI harness list, mailto) have no pinning test, so the claim that they stay true rests only on "FAQ unchanged".
+citation_errors: none. I checked 12 citations at 54a8df5 and all matched:
+- `src/app/pricing/page.tsx:L79-105`
+- `src/app/pricing/page.tsx:L283-330`
+- `src/app/pricing/page.tsx:L392`
+- `src/config/features.ts:L5-7`
+- `package.json:L16,L18,L23`
+- `src/config/cloud-pricing.ts:L54-59`
+- `src/config/cloud-pricing.ts:L61-62`
+- `src/config/cloud-pricing.ts:L68`
+- `src/config/cloud-pricing.ts:L72-73`
+- `src/data/faqs.ts:L108-113,L118,L123`
+- `src/components/pricing/FleetCalculator.tsx:L139`
+- `src/config/pricing-copy.ts:L324`

@@ -1,0 +1,17 @@
+grader: R3-G10
+score: 0.933
+C1: 1.000 — §1 states the goal, the in-scope surfaces (hero, How billing works, section order D1, helpers and tests) and explicit non-goals (rates, packs, cap, free tier, calculator math, FAQ text, llm.txt, metadata, JSON-LD).
+C2: 0.950 — §3 cites a file and line range for each current-state claim, or names how the live measurement was taken. Over 15 citations checked at 54a8df5 are accurate, and the subline count of 54 checks out. The 1,087-word main count and the pixel heights rest on one browser measurement that the evidence base cannot confirm.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131, L190-193). Q1–Q6 are ordered, each has an FAQ objection with a line cite, and each maps to a page element. Q1's objection comes only from the home FAQ, not the pricing FAQ, and the artifact admits the funnel order is inference.
+C4: 0.930 — Exact hero copy (eyebrow, H1, subline, 3 stats, 2 CTA labels with sr-only text) counts to 55 words, which meets the budget of 55; I verified the count. Layout is given for 1280, 768 and 390, and each current hero item has an outcome and a reason. The 390×844 fold claim is an arithmetic estimate (≈512 px) that S3 will verify later, not a measurement.
+C5: 0.950 — Exact copy is given as an ol meter, a 3-item dl of limits and one link. The 90-word total (I verified it) is well under 358, each element has its own count, and all 8 cards are accounted for with a mapping to Q1–Q5.
+C6: 0.930 — The §7 table traces each price, limit and billing fact to a constant or helper with lines and pinning tests; I checked TOP_UP L71, FREE_PAUSED_DAYS L61-62, disk L55-59, L72-73, and the n4 0.0412+0.007 → 35.186 calculation. "4 GB node" (RAM from the n4 spec) and "Per paid node" are only covered by the broad L36-52 cite.
+C7: 0.920 — §8 gives a destination, a pinning test and a "stays true because" reason for each removed fact. It names the tests by title rather than file:line, and three rows have no pinning test.
+C8: 0.950 — S1–S10 are binary local-render checks. They cover word counts, the 390×844 and 1280×800 fold, a minimum font size, axe contrast in light and dark, a keyboard path, a FAQPage JSON-LD count and a FAQ DOM fact check. §9 names the affected tests and line numbers, and npm test plus check:pricing-drift.
+C9: 0.900 — Sections are mostly distinct and each decision sits in one place. §7 restates the values from §4 and §5, and §8 and §12 overlap slightly on the mailto and credential moves.
+C10: 0.920 — D1–D12 each give a recommendation and a trade-off and cover order, brand bar, mailto, anchor, CTA label, eyebrow and dropped facts. Smaller copy choices are made without a decision entry: the "#faq" link target and cutting "AGRO workspace" from the subline.
+top_gaps:
+1. C3 — The funnel order is inference, and Q1's objection comes from the home FAQ, not from a pricing-page source.
+2. C4 — The mobile fold claim is a summed height estimate, not a measured render, and depends on S3.
+3. C6 — Some rendered labels ("4 GB node", "Per paid node") only have the broad RATES_V1.specs range as their source, not a named field.
+citation_errors: none

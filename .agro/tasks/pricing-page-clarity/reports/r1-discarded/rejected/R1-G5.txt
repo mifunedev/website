@@ -1,0 +1,17 @@
+grader: R1-G5
+score: 0.930
+C1: 0.950 — Goal, in-scope surfaces and explicit non-goals are stated in §1. The scalar is paraphrased.
+C2: 0.950 — I checked 16 citations at 54a8df5 and all supported their claims. The word counts are labelled as a live measurement with a stated method. The "L89-95" hero quote starts a few lines off, and the HeroSection subline quote only loosely fits.
+C3: 0.880 — The audience is cited to HeroSection and pricing-copy. Q1-Q6 are ordered, each tied to an FAQ objection with line numbers, and mapped to page elements. The objection-stops-visitor link and the order are labelled inference, not sourced.
+C4: 0.900 — The hero copy is exact, the budget is 54 against a limit of 55, and layouts are given for 1280 and 390. Every current hero item is kept or cut with a reason. The mobile fold is an estimate (about 512 px), not a measurement. The stats sum to 17 words, not 18, so the real total is 53, not 54.
+C5: 0.950 — The copy is exact in an `ol`/`dl` format. The budget is 88 against 358, and the table sums correctly. All 8 current cards are mapped to a Q and an outcome.
+C6: 0.930 — §7 traces nearly every number to a constant or helper with tests. "Prepaid credit, never expires" and "always on" rest on the FAQ and pricing-copy L312 only loosely. The $35.19 figure is derived and pinned by tests.
+C7: 0.930 — §8 gives each removed fact a destination, a pinning test, and why it stays true. Several rows have no test, and "Reviewed access" and the 10-node mailto are only partly pinned.
+C8: 0.950 — S1-S10 are binary, and the affected tests are named in §9. Accessibility is covered by the S6 contrast check and S7 keyboard check, and SEO and JSON-LD by S8 and S9. No contrast check separates light and dark except through axe in both.
+C9: 0.900 — The sections are distinct. The §7 and §8 tables and the §5 card table overlap somewhat.
+C10: 0.930 — D1-D9 each carry a recommendation and a trade-off. The §9 helper deletions are made silently, but they follow from D5. Choosing plans-off as the baseline is stated.
+top_gaps:
+1. C3 — The objection that stops the visitor at each step is inference, not sourced, and the funnel order is not evidenced.
+2. C4 — The mobile fold is an estimate, not a measurement. The hero word count is off by one (53, not 54).
+3. C6 — "Always on" and "prepaid credit" are loosely sourced, and the $35.19 figure is derived and then traced to tests.
+citation_errors: none. Minor imprecision: `src/sections/HeroSection.tsx:L89-95` starts mid-h1. The "isolated, and still working after you disconnect" text is at about L93-95.

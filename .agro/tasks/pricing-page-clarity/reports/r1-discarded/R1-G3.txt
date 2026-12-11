@@ -1,0 +1,17 @@
+grader: R1-G3
+score: 0.924
+C1: 1.000 — The artifact states the goal and in-scope surfaces, and lists explicit non-goals (no rate, calculator, FAQ or JSON-LD change).
+C2: 0.930 — Every current-state claim has a file:line citation or a named measurement method. I checked 12 citations at 54a8df5 and all were accurate. The "8 cards" claim at `page.tsx` L79-105 matches `billingFacts`. The remaining weakness is that the 105, 358 and 712 px figures come from a browser measurement I could not verify.
+C3: 0.850 — The audience is cited to `HeroSection.tsx` and `pricing-copy.ts`. The Q1-Q6 table is ordered, maps each step to a page element, and sources each objection to an FAQ question whose line I checked. The artifact itself labels the order and the "stops the visitor" claim as inference.
+C4: 0.920 — It gives exact copy, a layout per breakpoint, a mobile fold claim with an estimate, a cut/keep table with reasons, and a counted budget. My recount is 52 words, not 54. The stats are 17 words, not 18, and the sr-only text is 4 words, not 5. The copy still meets the 55 budget. The fold figure is only an estimate until S3 is measured.
+C5: 0.950 — It gives exact copy, an `ol` meter plus a `dl` of limits, and an 88-word count. I recounted every row and the 88 total is correct. All 8 current cards are accounted for with outcome and Q mapping.
+C6: 0.920 — Nearly every number names its constant or helper, for example `FREE_TIER_STARTER_HOURS` at `cloud-pricing.ts` L68, `LOW_BALANCE_WARNING_HOURS` and `GRACE_WINDOW_HOURS`, and `monthlyRunningCapUsd`. The `$35.19`, `$0.0301` and `$56` values are derived from `RATES_V1`, which is not committed, so they rely on secondary `pkg:` citations that I could not verify.
+C7: 0.930 — The removed-detail table gives each fact a destination, the pinning test and why it stays true. A few rows show "—" for the pin, but they are FAQ-only facts.
+C8: 0.950 — It gives ten binary checks (S1-S10), names the tests and the drift script, and covers keyboard use, contrast in light and dark, 12 px minimum text, and JSON-LD and FAQ DOM impact.
+C9: 0.880 — Sections are mostly distinct. The Q-table and the card-mapping table are somewhat redundant. The §3 and §7 fact lists overlap slightly with the §4 and §5 reasons.
+C10: 0.950 — D1-D9 each carry a recommendation and a trade-off. The 55-word budget and the omitted Destroyed step are surfaced as decisions.
+top_gaps:
+1. C3 — The "stops the visitor at each step" objections are inferred from FAQ questions, not shown to be real objections. The step order is labeled an inference.
+2. C4 — The hero word total is stated as 54 but recounts to 52. The mobile fold claim rests on an estimated 512 px and is not measured.
+3. C6 — The `$35.19`, `$0.0301` and `$56` values depend on `RATES_V1` in an uncommitted package, so they rest on `pkg:` citations that cannot be checked in the repository.
+citation_errors: none found. 12 citations were checked and all support their claims. These were `features.ts` L5-7, `package.json` L16, L18 and L23, `page.tsx` L79-105, L283-330, L386-400 and L232-236, `faqs.ts` L74, L84, L111 and L118-123, `cloud-pricing.ts` L54-73, L134-141, L158-167 and L227-231, `FAQSection.tsx` L23-28, `FleetCalculator.tsx` L139, and `pricing-copy.test.ts` L128-131. The `HeroSection.tsx` L89-95 range spans the h1 and the subline but is slightly loose, and the `pricing-copy.ts` L131 and L190-193 citations were not verified separately.

@@ -1,0 +1,17 @@
+grader: R1-G3
+score: 0.944
+C1: 1.000 — Goal, in-scope surfaces including section order, and explicit non-goals are all stated in §1.
+C2: 0.900 — Citations checked at 54a8df5 are accurate: page.tsx L79-105, L283-330, L386-400, L234, features.ts L5-7, package.json L23, FAQSection L23-28, FleetCalculator L139, cloud-pricing L165-167. FAQ L129 is off by one (the "no model credential" string is at about L128). The word counts cite a measurement and its method.
+C3: 0.900 — Gives audience with repo citations, six ordered questions, FAQ-sourced objections and a mapping to page elements. Per-step objections are labelled inference, and the funnel order is not grounded.
+C4: 0.960 — Gives exact copy, a counted budget (hero total of 54), per-breakpoint layout and per-item keep/cut reasons. The 390x844 fold claim is only an estimate of about 512 px, measured later by S3. My recount of the stats is 17, not 18.
+C5: 0.980 — Gives exact copy in ol/dl format with a counted 88-word budget, an element-level count table, and a table accounting for all 8 current cards with Q mapping.
+C6: 0.960 — Every number maps to a constant or helper with a line cite and a pinning test. The derived $35.19 and $0.0301 are shown with their arithmetic, and the "4 GB node" label is not separately traced.
+C7: 0.960 — §8 gives a destination, a pinning test and a "stays true because" for each removed fact. Several rows have no pinning test ("—"), but the FAQ stays unchanged for them.
+C8: 0.960 — Ten binary checks (S1-S10) cover word counts, fold, font size, axe contrast in light and dark, keyboard, JSON-LD and FAQ DOM. §9 and §11 name the affected tests and scripts. The checks are not yet run.
+C9: 0.900 — Sections are mostly distinct. Some facts repeat across §3, §4, §7 and §8, though each decision stays findable.
+C10: 0.950 — D1-D9 each carry a recommendation and a trade-off. The 12 px minimum text size, the removal of the 10 px titles and the "no token markup" claim are made silently.
+top_gaps:
+1. C3 — Per-step objections and the funnel order are inferred from FAQ questions, not shown by evidence.
+2. C2 — The FAQ line cites (L129, L127) are off by one, and the mobile fold is an unmeasured estimate.
+3. C4 — The 390x844 fold claim is unmeasured, and the stats count of 18 is really 17.
+citation_errors: src/data/faqs.ts:L129 ("own AI account, no markup") — the string sits at about L128, so the cite is off by one; the content is correct. No other citation errors found.

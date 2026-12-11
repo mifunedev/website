@@ -1,0 +1,17 @@
+grader: R0-G10
+score: 0.919
+C1: 0.97 — Goal, in-scope surfaces, and explicit non-goals are stated in §1; only the goal wording is slightly thin.
+C2: 0.85 — 16 citations spot-checked at 54a8df5 and the line contents match, but the bare `faqs.ts:L…` cites resolve to `src/data/faqs.ts`, and the section word counts are a stated measurement rather than a file cite.
+C3: 0.88 — Audience cites HeroSection and pricing-copy lines; the Q1-Q6 table has objections and page elements, but audience is inferred from homepage copy and the order of Q1-Q6 is asserted rather than sourced.
+C4: 0.95 — Exact copy, a counted 54-word budget (my recount also gives 54), per-breakpoint layout, a mobile fold claim, and a per-sentence cut table are all present; the fold height is only an estimate backed by check S3.
+C5: 0.90 — Exact copy, a meter/dl format, and a table accounting for all 8 cards mapped to Q; the 90-word budget sits at the limit (my count of the body is 89, before the h2 and any other markup), and per-element Q mapping is only partly shown for the meter steps.
+C6: 0.95 — The §7 table traces nearly every number to a constant or helper with lines (checked 12 and they match); the plans-on `$20/mo` and 10-node/support figures are traced only via a helper name.
+C7: 0.93 — The §8 table gives a destination, a pinning test, and why it stays true for each removed fact; a few "Pinned by" cells are "—" and the test names are not all verified.
+C8: 0.92 — 10 binary checks (S1-S10) with tests, a11y, contrast in light and dark, and SEO/JSON-LD; the S8 "10 questions" count is unverified (faqs.ts has 17 `question:` entries).
+C9: 0.88 — Little repetition; D-decisions are cross-referenced consistently, but the hero and billing facts repeat across §4, §5, §7 and §8.
+C10: 0.93 — D1-D9 each have a recommendation and a trade-off; the hero stat anchor and the CTA relabel are covered, and the $20 plan stat is not itself a decision.
+top_gaps:
+1. C2/C3 — The audience and the order of Q1-Q6 are inferred from homepage and pricing copy, with no source that ranks the questions; the word-count measurement is not reproducible from a file cite.
+2. C5 — The billing budget is exactly at the cap (89 body words by my count, before the h2 and other markup), and meter-step to Q mapping is not shown per element.
+3. C9/C8 — Facts repeat across §4, §5, §7 and §8, and the S8 "10 questions" figure is not tied to a source line.
+citation_errors: none factually wrong; `faqs.ts:L…` cites omit the path and resolve to `src/data/faqs.ts` (lines match there).
