@@ -5,13 +5,9 @@ import TopNavBar from "@/components/nav/TopNavBar";
 import CompareTable from "@/components/pricing/CompareTable";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
-import billingExamples from "@/config/billing-examples.v1.json";
+import { billingExamples } from "@/config/billing-scenarios";
 import competitorData from "@/data/competitors.v1.json";
-import {
-  buildComparison,
-  type BillingExamples,
-  type CompetitorData,
-} from "@/data/competitors";
+import { buildComparison, type CompetitorData } from "@/data/competitors";
 import { breadcrumbSchema } from "@/lib/schema";
 import FooterSection from "@/sections/FooterSection";
 
@@ -40,10 +36,7 @@ export const metadata: Metadata = {
 };
 
 const data = competitorData as unknown as CompetitorData;
-const scenarios = buildComparison(
-  data,
-  billingExamples as unknown as BillingExamples,
-);
+const scenarios = buildComparison(data, billingExamples);
 
 export default function ComparePage() {
   return (

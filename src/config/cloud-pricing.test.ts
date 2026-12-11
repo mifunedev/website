@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { RATES_V1 } from "@mifunedev/pricing";
 import {
   AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
   BRAIN_PRESET_SPEC,
@@ -21,6 +22,7 @@ import {
   HAND_PRESET_SPEC,
   HOURS_PER_MONTH,
   MAX_PLAN_MONTHLY_USD,
+  MINIMUM_BILLED_SECONDS,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PLAN_FREE_PAUSED_DAYS,
   planBySpec,
@@ -205,4 +207,28 @@ test("fleet totals use the updated all-in running rates", () => {
     formatUsdTotal(fleetTotalUsd(alwaysOnBrain, HOURS_PER_MONTH)),
     "$35.19",
   );
+});
+
+test("every rate equals RATES_V1 of @mifunedev/pricing", () => {
+  assert.deepEqual(
+    cloudNodePlans.map((plan) => plan.spec),
+    Object.keys(RATES_V1.specs),
+  );
+  for (const plan of cloudNodePlans) {
+    const rate = RATES_V1.specs[plan.spec];
+    assert.equal(plan.label, rate.label, plan.spec);
+    assert.equal(plan.vcpu, rate.vcpu, plan.spec);
+    assert.equal(plan.ramGb, rate.ramGb, plan.spec);
+    assert.equal(plan.diskGb, rate.diskGb, plan.spec);
+    assert.equal(plan.computeHourlyUsd, rate.computeUsdPerHour, plan.spec);
+    assert.equal(plan.storageHourlyUsd, rate.storageUsdPerHour, plan.spec);
+    assert.equal(plan.monthlyRunningCapUsd ?? null, rate.monthlyRunningCapUsd, plan.spec);
+  }
+  assert.equal(PAUSED_DISK_USD_PER_GB_MONTH, RATES_V1.disk.pausedUsdPerGbMonth);
+  assert.equal(COLD_PAUSED_DISK_USD_PER_GB_MONTH, RATES_V1.disk.coldUsdPerGbMonth);
+  assert.equal(EXTRA_DISK_USD_PER_GB_MONTH, RATES_V1.disk.extraUsdPerGbMonth);
+  assert.equal(FREE_PAUSED_DAYS, RATES_V1.disk.freePausedDays);
+  assert.deepEqual(TOP_UP_AMOUNTS_USD, RATES_V1.topUpAmountsUsd);
+  assert.equal(MINIMUM_BILLED_SECONDS, RATES_V1.minimumBilledSeconds);
+  assert.equal(HOURS_PER_MONTH, RATES_V1.hoursPerBillingMonth);
 });

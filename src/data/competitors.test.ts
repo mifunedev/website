@@ -2,12 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { CAP_PUBLISHED } from "../config/billing-cap.ts";
+import { billingExamples } from "../config/billing-scenarios.ts";
 import {
   buildComparison,
   formatCents,
   MIFUNE_PROVIDER_ID,
   SCENARIO_ID_PATTERN,
-  type BillingExamples,
   type CompetitorData,
 } from "./competitors.ts";
 
@@ -16,12 +16,7 @@ const dataText = readFileSync(
   "utf8",
 );
 const data = JSON.parse(dataText) as CompetitorData;
-const examples = JSON.parse(
-  readFileSync(
-    new URL("../config/billing-examples.v1.json", import.meta.url),
-    "utf8",
-  ),
-) as BillingExamples;
+const examples = billingExamples;
 
 const PROVIDER_IDS = [
   "agent37",

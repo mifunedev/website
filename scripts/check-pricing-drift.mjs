@@ -17,7 +17,6 @@ import {
   nodeMonthUsd,
   PAUSED_DISK_USD_PER_GB_MONTH,
   pausedMonthlyUsd,
-  planBySpec,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
@@ -27,6 +26,7 @@ import {
   CAP_PUBLISHED,
   publishedScenarioUsd,
 } from "../src/config/billing-cap.ts";
+import { billingExamples } from "../src/config/billing-scenarios.ts";
 import {
   buildComparison,
   MIFUNE_PROVIDER_ID,
@@ -35,7 +35,7 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 export { CAP_PUBLISHED, publishedScenarioUsd };
-export const FIXTURE = "src/config/billing-examples.v1.json";
+export const SCENARIOS = "src/config/billing-scenarios.ts";
 export const COMPARISON = "src/data/competitors.v1.json";
 export const SCANNED_FILES = [
   "content/docs/index.md",
@@ -53,11 +53,10 @@ const SPEC_TOKEN = /\bn(2|4|8|16|32|64)\b/g;
 const toMicros = (usd) => Math.round(usd * 1_000_000);
 const centsMicros = (usd) => Math.round(usd * 100) * 10_000;
 
-export function loadFixture(root = ROOT) {
-  return JSON.parse(readFileSync(join(root, FIXTURE), "utf8"));
-}
-
-export function knownFigures({ fixture, capPublished = CAP_PUBLISHED }) {
+export function knownFigures({
+  examples = billingExamples,
+  capPublished = CAP_PUBLISHED,
+} = {}) {
   const bySpec = new Map();
   for (const plan of cloudNodePlans) {
     const cap = monthlyRunningCapUsd(plan, capPublished);
@@ -90,7 +89,7 @@ export function knownFigures({ fixture, capPublished = CAP_PUBLISHED }) {
     ...brainPlusHandsPresets.map((preset) =>
       centsMicros(brainPlusHandsMonthlyUsd(preset)),
     ),
-    ...fixture.scenarios.map((s) =>
+    ...examples.scenarios.map((s) =>
       centsMicros(publishedScenarioUsd(s, capPublished)),
     ),
   ]);
@@ -129,8 +128,8 @@ export function checkText(file, text, figures) {
           line: index + 1,
           figure: dollar.text,
           reason: only
-            ? `does not match ${only} in cloud-pricing.ts or ${FIXTURE}`
-            : `does not match cloud-pricing.ts or ${FIXTURE}`,
+            ? `does not match ${only} in cloud-pricing.ts or the package estimate()`
+            : "does not match cloud-pricing.ts or the package estimate()",
         });
       }
     }
@@ -138,37 +137,14 @@ export function checkText(file, text, figures) {
   return findings;
 }
 
-export function checkFixture(fixture, fixtureText) {
-  const lines = fixtureText.split("\n");
+export function checkComparison(
+  competitors,
+  examples = billingExamples,
+  capPublished = CAP_PUBLISHED,
+) {
   const findings = [];
-  for (const scenario of fixture.scenarios) {
-    const plan = planBySpec(scenario.spec);
-    const expectations = [
-      [scenario.expectedUsd, nodeMonthUsd(plan, scenario.hours, true), "capped"],
-      ...(scenario.uncappedUsd === undefined
-        ? []
-        : [[scenario.uncappedUsd, nodeMonthUsd(plan, scenario.hours, false), "uncapped"]]),
-    ];
-    for (const [publishedUsd, computedUsd, kind] of expectations) {
-      const published = centsMicros(publishedUsd);
-      const computed = centsMicros(computedUsd);
-      if (computed === published) continue;
-      const line = lines.findIndex((text) => text.includes(`"${scenario.id}"`));
-      findings.push({
-        file: FIXTURE,
-        line: line + 1,
-        figure: `$${(published / 1_000_000).toFixed(2)}`,
-        reason: `${scenario.id} recomputes to $${(computed / 1_000_000).toFixed(2)} ${kind} from cloud-pricing.ts`,
-      });
-    }
-  }
-  return findings;
-}
-
-export function checkComparison(competitors, fixture, capPublished = CAP_PUBLISHED) {
-  const findings = [];
-  for (const scenario of buildComparison(competitors, fixture, capPublished)) {
-    const example = fixture.scenarios.find((s) => s.id === scenario.id);
+  for (const scenario of buildComparison(competitors, examples, capPublished)) {
+    const example = examples.scenarios.find((s) => s.id === scenario.id);
     const mifune = scenario.rows.find((row) => row.provider.id === MIFUNE_PROVIDER_ID);
     const published = Math.round(publishedScenarioUsd(example, capPublished) * 100);
     if (!mifune || mifune.cost.creditCents !== published) {
@@ -176,7 +152,7 @@ export function checkComparison(competitors, fixture, capPublished = CAP_PUBLISH
         file: COMPARISON,
         line: 0,
         figure: mifune ? `$${(mifune.cost.creditCents / 100).toFixed(2)}` : "missing",
-        reason: `Mifune ${scenario.id} does not match ${FIXTURE}`,
+        reason: `Mifune ${scenario.id} does not match the package estimate() of ${SCENARIOS}`,
       });
     }
   }
@@ -193,13 +169,10 @@ export function scannedFiles(root = ROOT) {
 }
 
 export function checkRepo(root = ROOT, capPublished = CAP_PUBLISHED) {
-  const fixtureText = readFileSync(join(root, FIXTURE), "utf8");
-  const fixture = JSON.parse(fixtureText);
-  const figures = knownFigures({ fixture, capPublished });
+  const figures = knownFigures({ capPublished });
   const competitors = JSON.parse(readFileSync(join(root, COMPARISON), "utf8"));
   return [
-    ...checkFixture(fixture, fixtureText),
-    ...checkComparison(competitors, fixture, capPublished),
+    ...checkComparison(competitors, billingExamples, capPublished),
     ...scannedFiles(root).flatMap((file) =>
       checkText(file, readFileSync(join(root, file), "utf8"), figures),
     ),
@@ -221,6 +194,6 @@ if (invokedDirectly) {
     process.exit(1);
   }
   console.log(
-    `[pricing-drift] PASS — ${files} file(s) and ${FIXTURE} match cloud-pricing.ts, and the ${COMPARISON} Mifune cells match the fixture (CAP_PUBLISHED=${CAP_PUBLISHED})`,
+    `[pricing-drift] PASS — ${files} file(s) match cloud-pricing.ts and the @mifunedev/pricing estimate() of ${SCENARIOS}, and the ${COMPARISON} Mifune cells match it (CAP_PUBLISHED=${CAP_PUBLISHED})`,
   );
 }
