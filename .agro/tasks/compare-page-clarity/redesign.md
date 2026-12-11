@@ -2,7 +2,7 @@
 
 Evidence: `mifunedev/website` at `47e0f03` (`origin/master`). Monthly plans are off (`src/config/features.ts:L5-7`). Short names: `page.tsx` = `src/app/pricing/compare/page.tsx`; `CompareTable.tsx` = `src/components/pricing/CompareTable.tsx`; `v1.json` = `src/data/competitors.v1.json`. `competitors.ts` and its test are in `src/data/`; `pricing-copy.ts` and `cloud-pricing.ts` are in `src/config/`.
 
-Live measurement: agent-browser on `https://mifune.dev/pricing/compare`, 2026-12-11, read-only, at 1280×800 and 390×844. Words: whitespace split of `innerText` per `main > section`. Positions: `getBoundingClientRect()` plus `scrollY`. The live title and description equal `page.tsx:L14-17`, so production serves `47e0f03`. Shots (scratchpad, not the repo): `fold-1280.png`, `fold-390.png`, `full-390.png`.
+Live measurement: agent-browser on `https://mifune.dev/pricing/compare`, 2026-12-11, read-only, at 1280×800 and 390×844. Words: whitespace split of `innerText` per `main > section`. Positions: `getBoundingClientRect()` plus `scrollY`. The live title and description equal `page.tsx:L14-17`, so production serves `47e0f03`. Shots (scratchpad): `fold-1280.png`, `fold-390.png`, `full-390.png`.
 
 ## 1. Goal and scope
 
@@ -16,7 +16,7 @@ Live measurement: agent-browser on `https://mifune.dev/pricing/compare`, 2026-12
 
 **Audience:** developers who run Claude Code, Codex, Pi or another harness (`src/sections/HeroSection.tsx:L88-89`), from solo developers to teams, agencies and orgs (`pricing-copy.ts:L389`, `L417`). They price an always-on brain and short hands (`billing-scenarios.ts:L30-58`). They arrive from the `/pricing` link (`src/app/pricing/page.tsx:L356-362`) or from search (`src/app/sitemap.ts:L23-28`). The rows suggest three groups (inference). Console prospects: `v1.json:L72`. Hosted sandbox or VM buyers: `L65`, `L112`, `L144`, `L206`. Self-hosted AGRO users: `L151`, `L172`.
 
-The operator supplied no visitor data. This page sends the only custom events (`CompareTable.tsx:L87`, `L92`, `L176`), after consent (`src/app/layout.tsx:L114-116`). The order and the hesitations are **inference**.
+The operator supplied no visitor data. This page sends the only custom events (`CompareTable.tsx:L87`, `L92`, `L176`), after consent (`src/lib/analytics-events.ts:L54`). The order and the hesitations are **inference**.
 
 **Order check after launch:** compare `scenario_select` and `checkout_start` per `comparison_view` (`src/lib/analytics-events.ts:L10-14`), 28 days before and after. If a rate falls, review the order.
 
@@ -134,7 +134,7 @@ The operator supplied no visitor data. This page sends the only custom events (`
       A published CPU class: Mifune does not publish one.
 ```
 
-Two columns at `lg`, one below. Words: 9 + 4 + 55 + 3 + 61 = 132. No sign-up line: `v1.json` has no rival sign-up terms.
+Two columns at `lg`, one below. Words (names joined "A, B and C"): 9 + 4 + 55 + 3 + 61 = 132. No sign-up line: `v1.json` has no rival sign-up terms.
 
 ### 5.3 Other fits
 
@@ -145,7 +145,7 @@ Two columns at `lg`, one below. Words: 9 + 4 + 55 + 3 + 61 = 132. No sign-up lin
              one <dl> per provider: source link, verifiedOn, 9 terms, operator, capacity, pause
 ```
 
-Words: 5 + 12 + 120 + 6 = 143; `betterFit` 24, 21, 25, 25, 25 in data order (`v1.json:L68-209`). Open, the `<details>` data values add 507: Mifune 84, the others 104, 72, 103, 78, 66. The `<dl>` grid has 1 column at 390, 2 at `md`, 3 at `xl`: no sideways scroll.
+Words: 5 + 12 + 120 + 6 = 143; `betterFit` 24, 21, 25, 25, 25 in data order (`v1.json:L68-209`). Open, the `<details>` data values add 507: Mifune 84, others 104, 72, 103, 78, 66. The `<dl>` grid has 1 column at 390, 2 at `md`, 3 at `xl`: no sideways scroll.
 
 ## 6. Fact sources and fairness
 
@@ -167,7 +167,7 @@ Words: 5 + 12 + 120 + 6 = 143; `betterFit` 24, 21, 25, 25, 25 in data order (`v1
 | Reviewed closed beta, no card, 12 hours | `freeBetaCard` (`pricing-copy.ts:L281-297`); `FREE_TIER_STARTER_HOURS` (`cloud-pricing.ts:L68`) |
 | Top-ups from $10 | `minTopUpUsd` (`pricing-copy.ts:L43`); `cloud-pricing.ts:L71` |
 
-A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the path line. The page holds no `$` digit literal.
+New helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the path line. The page holds no `$` digit literal.
 
 **Fairness:** Mifune needs more new cash than 3 or 4 of 5 alternatives in every scenario; the verdict says so on the first screen. §5.2 names the cheaper providers, the $10 minimum, the smaller disk and the unknown CPU class; the path line names the reviewed access. §5.3 keeps each rival's `betterFit`. Each row links its source. The sort is code; the data gets no score or rank (`competitors.test.ts:L208-210`).
 
@@ -185,8 +185,8 @@ A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the pa
 **Pinned facts:**
 
 - `competitors.test.ts:L21-28`, `L103-106` pin the row order of `buildComparison`. The sort lives in `CompareTable.tsx` only.
-- `competitors.test.ts:L32-73`, `L130-177` pin every cell. No data or formula changes.
-- `competitors.test.ts:L179-206` require each term and fit text. All stay in `<details>`.
+- `competitors.test.ts:L125-128` pins every cell. No data or formula changes.
+- `competitors.test.ts:L179-206` require each term and fit text. Mifune `betterFit` moves to §5.2; others stay in `<details>`.
 - `competitors.test.ts:L208-210` forbid score or rank in data. The verdict is code.
 - `scripts/check-pricing-drift.mjs:L135-155` checks Mifune cells. No change.
 - `src/lib/analytics-events.test.ts:L64-75` pins `checkoutUrl`. No change.
@@ -220,7 +220,7 @@ A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the pa
 
 ## 10. Accessibility
 
-Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table keeps `caption` and `th scope`. The Mifune highlight adds weight and a border, not color only. Hidden tables carry `hidden`, so screen readers skip them.
+Chips stay native buttons with `aria-pressed` and `ring-oh-focus`. The table keeps `caption` and `th scope`. The Mifune highlight adds weight and a border, not color only. Screen readers skip `hidden` tables.
 
 ## 11. Success checks (local production render)
 
