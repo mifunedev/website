@@ -1,7 +1,7 @@
 {
   "project": "mifunedev/website",
-  "branchName": "feat/support-page-clarity",
-  "description": "Support page (/services) clarity redesign spec, graded with /grade (rubric v1 b6279ee).",
+  "branchName": "feat/144-support-page-clarity",
+  "description": "Support page clarity: /services hero, shorter sections and metadata from redesign.md@f49f524 (graded, STOP-CONVERGED 0.931).",
   "review": true,
   "blocked": null,
   "schemaVersion": 1,
@@ -68,6 +68,81 @@
       "rounds": 1,
       "notes": "executed: X1-X4 fixed, none skipped (diff 6b6d12d..f49f524: 4 lines in 1 file; X1 cites knownFigures L54; X2 test L10 syncs llm.txt with generator; X3 plans-on sentence is new copy on features.ts:L6; X4 offerings.ts:L79 until #143, faqs.ts #143 L80 verified); wc -w 3400 (<=3,400); ste-check no findings. Graded in round 3.",
       "commit": "f49f524"
+    },
+    {
+      "id": "US-001",
+      "title": "Support start-path helper",
+      "description": "As a support page visitor with no Console account, I want a start path from the pricing constants, so that each number matches `/pricing`.",
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `supportStartPath(monthlyPlans)`. The helper reads `freeBetaCard.cta`, `FREE_TIER_STARTER_HOURS` and `minTopUpUsd` (`redesign.md` §6) and holds no number literal.",
+        "`supportStartPath(false)` equals \"No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.\"",
+        "`supportStartPath(true)` equals \"No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.\"",
+        "`allCopy()` in `src/config/pricing-copy.test.ts` includes `supportStartPath(monthlyPlans)`, and the test file asserts the exact string for both flag states.",
+        "`npm test` and `npm run check:pricing-drift` exit 0."
+      ],
+      "priority": 10,
+      "passes": false,
+      "dependsOn": [],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ],
+      "rounds": 0
+    },
+    {
+      "id": "US-002",
+      "title": "Support page hero, sections and metadata",
+      "description": "As a support page visitor, I want a 66-word hero with the buyer, the coverage and the start, so that I decide fast.",
+      "acceptanceCriteria": [
+        "`src/app/services/page.tsx` renders the `redesign.md` §4 hero copy: eyebrow, H1, subline and three facts. The \"Discuss your deployment\" link goes to `#deploy`. The path line renders `supportStartPath(monthlyPlansEnabled())` and the \"See Console pricing\" link to `/pricing`.",
+        "The page order is hero, coverage, engagement, contact. The coverage and engagement copy equals `redesign.md` §5.1 and §5.2, and the contact section is `<CTASection referrer=\"support-page-deployment-form\" />`.",
+        "`git grep -n -e AgroBrandBar -e OFFERING_URLS -e 'text-\\[1[01]px\\]' -- src/app/services/page.tsx` prints nothing.",
+        "`src/sections/ServiceSection.tsx` and `src/config/bot.ts` do not exist, and `git grep -n -e ServiceSection -e botScript -- src scripts` prints nothing.",
+        "`src/app/services/layout.tsx` sets `description` to the `redesign.md` §8 meta description, and the title and the keywords do not change.",
+        "`src/app/services/opengraph-image.tsx` L41 reads \"Mifune Console engineering support\", and L53 reads the new H1.",
+        "`OFFERING_URLS.supportContact` in `src/config/offerings.ts` has the subject `Discuss%20a%20Mifune%20Console%20deployment` (D12).",
+        "At 390x844 on the hand render, the H1, the subline, \"Discuss your deployment\" and the path line end above y 844 (S3). If the H1 wraps and S3 fails, the worker shortens the hero copy within the `redesign.md` §4 budget and keeps each S5 phrase. The worker records the change and the measured values in `evidence/manual-review.md`.",
+        "The worker adds no explanatory comment to tracked code.",
+        "`npm test`, `npm run lint`, `npm run check:pricing-drift`, `npm run check:docs-drift` and `npm run check:ste` exit 0 on the hand.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 11,
+      "passes": false,
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/app/services/page.tsx",
+        "src/app/services/layout.tsx",
+        "src/app/services/opengraph-image.tsx",
+        "src/config/offerings.ts",
+        "src/sections/ServiceSection.tsx",
+        "src/config/bot.ts",
+        ".agro/tasks/support-page-clarity/evidence/manual-review.md"
+      ],
+      "rounds": 0
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "description": "As the operator, I want measured checks and screenshots from a production render on the hand, so that I approve the merge on evidence.",
+      "acceptanceCriteria": [
+        "Checks S1 to S12 of `redesign.md` §12 pass, and `evidence/manual-review.md` records each measured value, the S3 fold at 390x844 included.",
+        "Annotated screenshots of the hero and the full page exist at 1280 and 390, in light and dark.",
+        "The server uses a port other than 3005 and 8766, and the port is free before the boot.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 12,
+      "passes": false,
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/support-page-clarity/evidence/"
+      ],
+      "rounds": 0
     }
-  ]
+  ],
+  "issue": 144
 }
