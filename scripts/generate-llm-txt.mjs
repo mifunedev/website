@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import {
+  AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
@@ -26,8 +27,10 @@ import {
   MAX_DISK_GB,
   MINIMUM_BILLED_SECONDS,
   NODE_LIMIT_SUPPORT_EMAIL,
+  PAID_IDLE_MINUTES_MAX,
   PAID_NODE_LIMIT_PER_ORG,
   PAUSED_DISK_USD_PER_GB_MONTH,
+  PAUSED_NODE_CAP_PER_ORG,
 } from "../src/config/cloud-pricing.ts";
 import { monthlyPlansEnabled } from "../src/config/features.ts";
 import {
@@ -99,6 +102,9 @@ The Mifune Console gives coding agents an isolated, persistent workspace while M
 - Workload comparison: https://mifune.dev/pricing/compare
 
 ${funding} ${meteringExplanation()} Queued, building, and failed time is free. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs. ${lowBalance}, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps its disk: files, installed packages, Docker state, system services, cron jobs, and the SSH host key. Running processes and memory do not survive a pause, and the node gets a new IP on resume. ${freePausedWindow} After the free paused days, the whole paused disk costs ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month warm (${formatPausedMonthlyList()} with the included disk), or ${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month after the Console moves it to cold storage, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for free nodes, and a paid node needs at least one SSH key. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
+
+Auto-pause is on by default: an idle node pauses after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes; paid nodes set up to ${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} minutes or off; an org holds at most ${PAUSED_NODE_CAP_PER_ORG} paused nodes. Wake on request is opt-in per node. The monthly budget field sends no alert.
+Brain and hands: a brain node runs the orchestrator agent and creates disposable or persistent hand nodes with a scoped token. No per-seat fee: invite your whole team free, one shared wallet.
 
 All-in hourly rates (compute plus running storage for the included disk; each is an estimate for continuous use, and compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run):
 

@@ -87,6 +87,17 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 
 The node status goes from **Queued** to **Running**. The Console adds the selected SSH keys when it creates the node. A later change to the SSH keys of your context does not change the node.
 
+## Brain and hands
+
+A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands: disposable for one task, or persistent for one repository.
+
+1. On the brain, run `agro auth login`.
+2. Run `agro node create --spec n4`, or `--spec n2` for a light task.
+3. Give the hand one task over SSH and check the result.
+4. Run `agro node delete <id> --yes`.
+
+A disposable hand cannot pause or fork. Keep a persistent hand running: a pause stops each process. The brain token acts only on your hands.
+
 ## Rename
 
 1. Next to the node name, select the **Edit name** button.

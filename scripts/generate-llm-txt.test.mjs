@@ -2,6 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { LLM_TXT_CONTENT, LLM_TXT_PATH } from "./generate-llm-txt.mjs";
+import {
+  AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
+  PAID_IDLE_MINUTES_MAX,
+  PAUSED_NODE_CAP_PER_ORG,
+} from "../src/config/cloud-pricing.ts";
 import { monthlyPlansEnabled } from "../src/config/features.ts";
 import { MONTHLY_PLAN_COPY } from "../src/config/pricing-copy.ts";
 
@@ -21,6 +26,22 @@ test("llm.txt follows the monthly plans flag", () => {
   assert.equal(match, null, `public/llm.txt contains monthly plan copy: ${match?.[0]}`);
   assert.match(committed, /prepaid pay-as-you-go \(PAYG\) wallet/);
   assert.match(committed, /a negative balance starts a 24-hour grace window/);
+});
+
+test("llm.txt states auto-pause and brain and hands", () => {
+  const autoPause = `Auto-pause is on by default: an idle node pauses after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes; paid nodes set up to ${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} minutes or off; an org holds at most ${PAUSED_NODE_CAP_PER_ORG} paused nodes. Wake on request is opt-in per node. The monthly budget field sends no alert.`;
+  const brainAndHands =
+    "Brain and hands: a brain node runs the orchestrator agent and creates disposable or persistent hand nodes with a scoped token. No per-seat fee: invite your whole team free, one shared wallet.";
+  assert.equal(
+    autoPause,
+    "Auto-pause is on by default: an idle node pauses after 30 minutes; paid nodes set up to 1,440 minutes or off; an org holds at most 3 paused nodes. Wake on request is opt-in per node. The monthly budget field sends no alert.",
+  );
+  for (const [label, content] of [
+    ["LLM_TXT_CONTENT", LLM_TXT_CONTENT],
+    ["public/llm.txt", committed],
+  ]) {
+    assert.ok(content.includes(`\n${autoPause}\n${brainAndHands}\n`), `${label} lacks the auto-pause and brain and hands lines`);
+  }
 });
 
 test("llm.txt does not disclose the internal margin target", () => {
