@@ -1,0 +1,98 @@
+# PRD: Website pricing uses @mifunedev/pricing
+
+Status: APPROVED (agro-console console-cost-breakdown US-010, operator brief 2026-12-11)
+
+## User Stories
+
+### US-001: Rates come from the package
+
+**Description:** As a maintainer, I want the website to read every rate from `@mifunedev/pricing` so that the website and the console never disagree.
+
+**Acceptance Criteria:**
+
+- [ ] `src/config/cloud-pricing.ts` contains no rate literal. Spec rates, disk rates, the running cap, top-up amounts, the minimum billed seconds, and the hours per billing month come from `RATES_V1`.
+- [ ] `src/config/billing-examples.v1.json` is deleted. The scenarios keep their ids, labels, specs, and hours in website code, and their dollar figures come from `estimate()` of the package.
+- [ ] `npm run check:pricing-drift` reads its figures from the package and passes.
+- [ ] Red first: a test that compares a website figure with `estimate()` fails before the change and passes after it.
+
+### US-002: The pricing page renders the package calculator
+
+**Description:** As a new user on mifune.dev/pricing, I want a short calculator that uses the console's real rates.
+
+**Acceptance Criteria:**
+
+- [ ] `/pricing` renders `<PricingCalculator mode="estimate">` from the package with the presets Brain + hands, Brain only, and Custom.
+- [ ] `src/app/globals.css` adds an `@source` for the package `dist`, and the built CSS has the rule for `grid-cols-[1fr_auto]`.
+- [ ] A unit test covers the preset-to-config mapping.
+- [ ] Verify in browser using agent-browser skill.
+
+### US-003: CI fails on a stale package pin
+
+**Description:** As a maintainer, I want CI to fail when the pinned package is older than the latest published version so that the website does not fall behind.
+
+**Acceptance Criteria:**
+
+- [ ] `npm run check:pricing-package` exits 1 when a newer version than the pinned one is published, and exits 0 otherwise. Pre-release versions compare by SemVer.
+- [ ] `.github/workflows/ci.yml` installs with `NODE_AUTH_TOKEN` from `GITHUB_TOKEN`, grants `packages: read`, and runs the check.
+- [ ] A unit test covers the version comparison.
+
+### US-004: Manual review evidence
+
+**Description:** As the operator, I want screenshots of the new calculator so that I can review the page without running it.
+
+**Acceptance Criteria:**
+
+- [ ] agent-browser screenshots of the `/pricing` calculator at 1280 in light and dark, from a local `npm run dev`.
+
+## Summary
+
+The package is on GitHub Packages. The repository `.npmrc` maps `@mifunedev` to that registry and reads `NODE_AUTH_TOKEN`.
+
+## Key Integration Points
+
+| File | Function(s) / Symbol(s) | Role |
+|---|---|---|
+| `src/config/cloud-pricing.ts` | `cloudNodePlans`, disk constants | Rates from `RATES_V1` |
+| `src/components/pricing/FleetCalculator.tsx` | `FleetCalculator` | Presets and `PricingCalculator` |
+| `scripts/check-pricing-drift.mjs` | `knownFigures`, `checkFixture` | Figures from the package |
+| `.github/workflows/ci.yml` | `check` job | Registry access and the pin check |
+
+## Interface Integration Points
+
+| Surface | Change Type | Description |
+|---|---|---|
+| `/pricing` | UI | The calculator uses the package |
+
+## Storage
+
+N/A. The change is stateless.
+
+## Architectural Decisions
+
+`@mifunedev/pricing` is the one rate source (D10). Plan prices (Plus, Pro, Max) are not rates in the package and stay in website code.
+
+## Test Plan (TDD)
+
+| Test File | Case(s) | Validates |
+|---|---|---|
+| `src/config/cloud-pricing.test.ts` | rates equal `RATES_V1` | US-001 |
+| `scripts/check-pricing-drift.test.mjs` | figures from the package | US-001 |
+| `scripts/check-pricing-package.test.mjs` | version comparison | US-003 |
+
+## Design Principles
+
+No explanatory comments in code. Keep the existing page style.
+
+## Out of Scope
+
+No website deploy. The package itself does not change.
+
+## Open Questions
+
+None.
+
+## Acceptance Criteria
+
+- [ ] `npm test`, `npm run lint`, `npm run check:pricing-drift`, and `npm run build` exit 0.
+
+## Lessons

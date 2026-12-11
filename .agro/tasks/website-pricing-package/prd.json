@@ -1,0 +1,99 @@
+{
+  "project": "website",
+  "branchName": "feat/138-pricing-package",
+  "issue": 138,
+  "review": true,
+  "description": "Website pricing uses @mifunedev/pricing (agro-console US-010).",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Rates come from the package",
+      "description": "As a maintainer, I want the website to read every rate from `@mifunedev/pricing` so that the website and the console never disagree.",
+      "acceptanceCriteria": [
+        "`src/config/cloud-pricing.ts` contains no rate literal. Spec rates, disk rates, the running cap, top-up amounts, the minimum billed seconds, and the hours per billing month come from `RATES_V1`.",
+        "`src/config/billing-examples.v1.json` is deleted. The scenarios keep their ids, labels, specs, and hours in website code, and their dollar figures come from `estimate()` of the package.",
+        "`npm run check:pricing-drift` reads its figures from the package and passes.",
+        "Red first: a test that compares a website figure with `estimate()` fails before the change and passes after it."
+      ],
+      "dependsOn": [],
+      "files": [
+        "src/config/cloud-pricing.ts",
+        "src/config/cloud-pricing.test.ts",
+        "src/config/billing-examples.test.ts",
+        "src/config/billing-examples.v1.json",
+        "src/config/billing-scenarios.ts",
+        "scripts/check-pricing-drift.mjs",
+        "scripts/check-pricing-drift.test.mjs",
+        "src/data/competitors.test.ts",
+        "src/config/monthly-plans-guard.test.ts",
+        "package.json"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "The pricing page renders the package calculator",
+      "description": "As a new user on mifune.dev/pricing, I want a short calculator that uses the console's real rates.",
+      "acceptanceCriteria": [
+        "`/pricing` renders `<PricingCalculator mode=\"estimate\">` from the package with the presets Brain + hands, Brain only, and Custom.",
+        "`src/app/globals.css` adds an `@source` for the package `dist`, and the built CSS has the rule for `grid-cols-[1fr_auto]`.",
+        "A unit test covers the preset-to-config mapping.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/components/pricing/FleetCalculator.tsx",
+        "src/components/pricing/fleet-estimate.ts",
+        "src/components/pricing/fleet-estimate.test.ts",
+        "src/app/globals.css",
+        "src/app/pricing/page.tsx",
+        "package.json"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "CI fails on a stale package pin",
+      "description": "As a maintainer, I want CI to fail when the pinned package is older than the latest published version so that the website does not fall behind.",
+      "acceptanceCriteria": [
+        "`npm run check:pricing-package` exits 1 when a newer version than the pinned one is published, and exits 0 otherwise. Pre-release versions compare by SemVer.",
+        "`.github/workflows/ci.yml` installs with `NODE_AUTH_TOKEN` from `GITHUB_TOKEN`, grants `packages: read`, and runs the check.",
+        "A unit test covers the version comparison."
+      ],
+      "dependsOn": [],
+      "files": [
+        "scripts/check-pricing-package.mjs",
+        "scripts/check-pricing-package.test.mjs",
+        ".github/workflows/ci.yml",
+        "package.json"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Manual review evidence",
+      "description": "As the operator, I want screenshots of the new calculator so that I can review the page without running it.",
+      "acceptanceCriteria": [
+        "agent-browser screenshots of the `/pricing` calculator at 1280 in light and dark, from a local `npm run dev`.",
+        "`npm test`, `npm run lint`, `npm run check:pricing-drift`, and `npm run build` exit 0."
+      ],
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/website-pricing-package/evidence/"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
