@@ -1,7 +1,7 @@
 {
   "project": "mifunedev/website",
-  "branchName": "feat/home-page-clarity",
-  "description": "Home page clarity redesign spec, graded with /grade (rubric v1 24315e6).",
+  "branchName": "feat/142-home-page-clarity",
+  "description": "Home page clarity: two-card hero, shorter sections and home metadata from redesign.md@5d059d5 (graded, STOP-CONVERGED 0.923).",
   "review": true,
   "blocked": null,
   "schemaVersion": 1,
@@ -44,6 +44,86 @@
       "rounds": 1,
       "notes": "executed: git diff 2d54a12..5d059d5 shows W1-W3 only (4 lines); wc -w 3400. Graded in round 2.",
       "commit": "5d059d5"
+    },
+    {
+      "id": "US-001",
+      "title": "Home copy helpers",
+      "description": "As a home page visitor, I want the Console card price and the meta description built from the pricing constants. Then each number stays in step with `/pricing`.",
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `homeConsoleCard(monthlyPlans)` that returns `{ summary, price }` and `homeMetaDescription(monthlyPlans)`, built from the `redesign.md` \u00a76 symbols, with no number literal.",
+        "`homeConsoleCard(false)` returns summary \"Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.\" and price \"Then Pay-As-You-Go from $10, nodes from $0.0301/hr.\"",
+        "`homeConsoleCard(true).price` equals \"Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.\"",
+        "`homeMetaDescription(false)` equals the `redesign.md` \u00a78 meta description. `homeMetaDescription(true)` replaces \"Pay-As-You-Go from $10\" with \"plans from $20/mo or Pay-As-You-Go from $10\".",
+        "`src/config/pricing-copy.test.ts` asserts the exact strings for both flag states, and `allCopy()` includes both new helpers.",
+        "`npm test` and `npm run check:pricing-drift` exit 0."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Home page sections, order and metadata",
+      "description": "As a home page visitor, I want a 100-word hero with the managed and self-hosted paths side by side. Then I choose a path without reading 1,023 words.",
+      "acceptanceCriteria": [
+        "The `redesign.md` \u00a74, \u00a75 and \u00a79 edits are in place. The page order is hero, agents, value, open source, FAQ, contact.",
+        "`git grep` finds no `homeHeroSummary`, `homePricingSummary`, `consoleOfferingPricingBullets`, `PricingSection` or `OpenSourceSignalSection` in `src/`, and `src/config/pricing.ts` does not exist.",
+        "`src/app/page.tsx` exports `metadata` with the `redesign.md` \u00a78 title and description, and `openGraph` and `twitter` repeat the root fields of `src/app/layout.tsx`.",
+        "`src/data/faqs.ts` changes only the two answers of `redesign.md` \u00a75.4.",
+        "`src/config/monthly-plans-guard.test.ts` no longer lists `src/sections/PricingSection.tsx`.",
+        "The worker adds no explanatory comment to tracked code.",
+        "`npm test`, `npm run lint`, `npm run check:pricing-drift` and `npm run check:docs-drift` exit 0 on the hand.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/config/offerings.ts",
+        "src/config/pricing.ts",
+        "src/config/monthly-plans-guard.test.ts",
+        "src/sections/HeroSection.tsx",
+        "src/sections/AgentPickerSection.tsx",
+        "src/sections/AgroValueSection.tsx",
+        "src/sections/OpenSourceShowcase.tsx",
+        "src/sections/OpenSourceSection.tsx",
+        "src/sections/OpenSourceSignalSection.tsx",
+        "src/sections/PricingSection.tsx",
+        "src/sections/CTASection.tsx",
+        "src/data/faqs.ts",
+        "src/app/page.tsx"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "description": "As the operator, I want measured checks and screenshots from a production render on the hand, so that I approve the merge on evidence.",
+      "acceptanceCriteria": [
+        "Checks S1 to S11 of `redesign.md` \u00a711 pass, and `evidence/manual-review.md` records each measured value, the S3 fold at 390x844 included.",
+        "Annotated screenshots of the hero and the full page exist at 1280 and 390, in light and dark.",
+        "The server uses a port other than 3005 and 8766, and the port is free before the boot.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/home-page-clarity/evidence/"
+      ]
     }
   ]
 }
