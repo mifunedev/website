@@ -31,6 +31,7 @@ import {
   faqPageSchema,
   agroSoftwareSchema,
 } from "@/lib/schema";
+import { cn } from "@/lib/utils";
 import CTASection from "@/sections/CTASection";
 import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
@@ -91,6 +92,20 @@ const billingDocsLinks: DocsLink[] = [
   { href: "/docs/console/billing#set-auto-top-up", label: "Auto top-up docs" },
 ];
 
+function DocsLinkAnchor({
+  link,
+  className,
+}: {
+  link: DocsLink;
+  className?: string;
+}) {
+  return (
+    <Link href={link.href} className={cn(className, docsLinkClassName)}>
+      {link.label} <span aria-hidden="true">→</span>
+    </Link>
+  );
+}
+
 const paygLayoutClasses = {
   banner: {
     article:
@@ -137,9 +152,7 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
           {plan.summary}
         </p>
         {docsLink ? (
-          <Link href={docsLink.href} className={`mt-2 ${docsLinkClassName}`}>
-            {docsLink.label} <span aria-hidden="true">→</span>
-          </Link>
+          <DocsLinkAnchor link={docsLink} className="mt-2" />
         ) : null}
 
         <ul className="mt-6 space-y-3 border-t border-border pt-6">
@@ -246,13 +259,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
                     <span className="mt-1 block font-mono text-xs leading-relaxed">
                       {MEMBER_REVIEW_FOOTNOTE}
                     </span>
-                    <Link
-                      href={memberInviteDocsLink.href}
-                      className={docsLinkClassName}
-                    >
-                      {memberInviteDocsLink.label}{" "}
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                    <DocsLinkAnchor link={memberInviteDocsLink} />
                   </>
                 ) : null}
               </span>
@@ -473,13 +480,7 @@ export default function PricingPage() {
             </p>
             <div className="mt-2 flex flex-wrap gap-x-6">
               {billingDocsLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={docsLinkClassName}
-                >
-                  {link.label} <span aria-hidden="true">→</span>
-                </Link>
+                <DocsLinkAnchor key={link.href} link={link} />
               ))}
             </div>
 
