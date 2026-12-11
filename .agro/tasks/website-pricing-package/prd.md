@@ -96,3 +96,5 @@ None.
 - [ ] `npm test`, `npm run lint`, `npm run check:pricing-drift`, and `npm run build` exit 0.
 
 ## Lessons
+
+1. **The production Vercel build cannot install `@mifunedev/pricing` without a registry token.** Evidence: the package is private on GitHub Packages. CI run 48730699019 failed with `403 read_package` before the operator gave the website repository read access. Outcome: fixed outside this PR. The operator set `NODE_AUTH_TOKEN` (classic, `read:packages`) in the Vercel project for Production. Vercel previews are not in use.
