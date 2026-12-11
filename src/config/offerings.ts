@@ -18,7 +18,7 @@ export const OFFERING_URLS = {
   support: "/services",
   supportEmail: "hello@mifune.dev",
   supportContact:
-    "mailto:hello@mifune.dev?subject=Discuss%20a%20Mifune%20Cloud%20Console%20deployment",
+    "mailto:hello@mifune.dev?subject=Discuss%20a%20Mifune%20Console%20deployment",
 } as const;
 
 export type OfferingPath = {

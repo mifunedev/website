@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/config/app";
 
 const description =
-  "Mifune engineering support for Mifune Console customers who want help planning, implementing, integrating, troubleshooting, or handing off a deployment.";
+  "Mifune engineers help Console customers plan, implement, integrate, troubleshoot, and hand off a deployment. We agree on scope first. No deployment needed.";
 
 export const metadata: Metadata = {
   title: "Mifune Console engineering support",

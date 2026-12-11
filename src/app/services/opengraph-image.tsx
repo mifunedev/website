@@ -38,7 +38,7 @@ export default function ServicesOGImage() {
             marginBottom: "24px",
           }}
         >
-          Mifune Engineering | Mifune Console
+          Mifune Console engineering support
         </div>
         <div
           style={{
@@ -50,7 +50,7 @@ export default function ServicesOGImage() {
             color: "#f4f4f5",
           }}
         >
-          Adopt the Mifune Console with our engineers alongside your team.
+          Hands-on Mifune engineering for your Console deployment.
         </div>
         <div
           style={{
