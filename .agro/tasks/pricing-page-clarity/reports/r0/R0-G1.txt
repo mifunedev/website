@@ -1,0 +1,17 @@
+grader: R0-G1
+score: 0.890
+C1: 0.950 — Goal, in-scope surfaces and explicit non-goals are all stated; the "in scope" line also names the helpers and tests.
+C2: 0.850 — Spot checks of features.ts L5-7, package.json L23, page.tsx L283-330, L326-328, L392 and L79-105, FAQSection L23-28 and L72, and the cloud-pricing constants all held. Two problems: `faqs.ts` is cited without its path, and the file is `src/data/faqs.ts`, not `src/config/`. Also the "54-word subline" counts about 52 words at page.tsx L297-301.
+C3: 0.800 — The six questions each have an objection and an answering page element. The audience citation is the homepage HeroSection (L89-95), not a pricing-page source. The order of the questions is asserted, not argued.
+C4: 0.930 — Exact copy, a counted 54-word budget (I recounted it as 54), per-breakpoint layout, a mobile fold claim with a pixel estimate, and a keep/cut reason for each hero item. The fold is estimated, not measured.
+C5: 0.900 — Exact copy, a meter plus three limits, and all 8 cards accounted for with a decision question each. I count about 86 words plus the h2, so the 90 budget is tight but plausible.
+C6: 0.880 — Almost every fact names its helper or constant, and the cloud-pricing.ts and pricing-copy.ts values I checked match. `rates.v1.json` lines (in `@mifunedev/pricing`) could not be verified at 54a8df5. `faqs.ts:L123` is cited for "Dedicated VM" and the 8 GB month, but that line is the hourlyRateSentence answer.
+C7: 0.900 — Section 8 gives a destination, a pinning test and a "stays true" reason for each removed fact. Several test names and `generate-llm-txt.mjs` lines were not checked.
+C8: 0.930 — Ten binary checks (S1-S10) cover word counts, the fold, contrast, keyboard use, JSON-LD and tests. The accessibility checks are present. The pricing-copy.test.ts and drift-check changes are named.
+C9: 0.900 — The sections are distinct. Section 3 repeats a little of what sections 4 and 5 say.
+C10: 0.930 — D1-D9 each have a recommendation and a trade-off. The hero word budget (D9) and the removal of the "Destroyed" step (D7) are surfaced, not made silently.
+top_gaps:
+1. C3 — The audience is sourced from the homepage hero, not the pricing page. The order of the questions is not justified, and Q2 and Q5 rest on an assumed objection.
+2. C2/C6 — `faqs.ts` is cited without its path, so a reader would look in `src/config/` instead of `src/data/`. The `faqs.ts:L123` cites do not match their stated claims. The `rates.v1.json` line cites cannot be checked from the repository.
+3. C4/C5 — The fold check is an estimate, not a measurement. The billing budget sits exactly at its cap, and the h2 is not shown in the counted copy.
+citation_errors: `src/config/faqs.ts` (the file is at `src/data/faqs.ts`); `faqs.ts:L123` is cited for "Dedicated VM" and the 8 GB month but holds the hourly-rate sentence; "54-word subline" at `page.tsx:L297-301` counts about 52; `rates.v1.json:Ln` not verifiable at 54a8df5.

@@ -1,0 +1,17 @@
+grader: R0-G7
+score: 0.888
+C1: 0.950 — Goal, in-scope surfaces and explicit non-goals are all stated in §1. The section-order change is flagged as D1.
+C2: 0.850 — I checked 20 or more citations at 54a8df5 and nearly all hold. Examples are package.json:23, features.ts:5-7, page.tsx:283-330, 79-105 and 326-328, pricing-copy.ts:135-140, and the cloud-pricing.ts constants. The word counts name their method, a browser measurement dated 2026-12-11. One flaw: `fleet-estimate.ts:L37-41` is cited without its real path, `src/components/pricing/`, and there is no `src/config/fleet-estimate.ts`. The audience quote cites the home-page `HeroSection`, not the pricing page.
+C3: 0.850 — The artifact gives an audience with citations, six ordered questions Q1-Q6, an objection for each, and the answering element. The ordering and objections are the artifact's own inference, not sourced. The audience line is grounded in home-page copy.
+C4: 0.880 — It gives exact copy, a layout per breakpoint, a counting rule, a per-item keep/cut table with reasons, and a mobile-fold estimate with check S3. My count of the hero parts is 53 words (3+7+15+18+6+4), but the artifact says 54 and counts sr-only as 5. The "opens in a new tab" text is 4 words. The fold claim is an estimate, not a measurement.
+C5: 0.880 — It gives a meter, a limits list, exact copy, a budget of 90 against the current 358, and a table covering all 8 cards, each mapped to a question. My own count of the copy is about 88 words before the h2 and roughly 91 with it, so the stated "90" is borderline.
+C6: 0.900 — Every number is traced to a symbol or constant, and the n4 and n2 rate arithmetic is shown. The $35.19 figure uses `HOURS_PER_MONTH` and `BRAIN_PRESET_SPEC`, which I confirmed at cloud-pricing.ts:143-146. I did not check the `rates.v1.json` line numbers against the package. The plans-on copy is flagged as a variant.
+C7: 0.920 — §8 gives a destination for each removed fact, the pinned test names, and why each stays true. Some FAQ destinations are cited by line only and I did not open the tests.
+C8: 0.920 — There are ten binary checks, S1-S10. They cover word counts, the 390x844 fold, font size, axe contrast in light and dark, keyboard operation, and the JSON-LD question count. §9 names the affected tests and the drift check.
+C9: 0.850 — The sections are mostly distinct. Facts recur across §4, §7 and §8, but each decision still sits in one place.
+C10: 0.920 — D1-D9 each have a recommendation and a trade-off. A few small choices are implicit, such as dropping "Reviewed access" and the 12 px minimum text size.
+top_gaps:
+1. C2 — A wrong or ambiguous path for `fleet-estimate.ts`, and an audience cite that points at the home-page hero. These are the only citation weaknesses.
+2. C4 — The hero word count is off by one (53 by my count against the stated 54). The mobile fold is an estimate with no measurement.
+3. C5 — The billing budget of exactly 90 is borderline by my count, and the section's h2 and the step numbers are not counted explicitly. The Q mapping for each kept fact is given only at card level.
+citation_errors: `fleet-estimate.ts:L37-41` (§3) is cited without a path, and `src/config/fleet-estimate.ts` does not exist at 54a8df5. The file is at `src/components/pricing/fleet-estimate.ts`. I found no other wrong citations.
