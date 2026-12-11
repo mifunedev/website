@@ -91,10 +91,9 @@ The node status goes from **Queued** to **Running**. The Console adds the select
 
 A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands: disposable for one task, or persistent for one repository.
 
-1. On the brain, run `agro auth login`.
-2. Run `agro hands create --spec n4`, or `--spec n2` for a light task.
-3. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result.
-4. Run `agro hands destroy <hand> --yes`.
+1. On the brain, run `agro hands create --spec n4`, or `--spec n2` for a light task.
+2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result.
+3. Run `agro hands destroy <hand> --yes`.
 
 A disposable hand cannot pause or fork. Keep a persistent hand running: a pause stops each process. The brain token acts only on your hands.
 
