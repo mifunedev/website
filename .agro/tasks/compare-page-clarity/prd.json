@@ -166,7 +166,7 @@
       "passes": true,
       "rounds": 1,
       "notes": "executed: S1-S14 on hand production render 05a06e7 port 3146 recorded in evidence/manual-review.md (S3 verdict 784 px at 390x844; S4 CTA 502 / Mifune row 723 at 1280x800; S10 0 violations x 5 scenarios x light/dark); 8 annotated shots; 3146 free before boot; cleanup done (server, guard, worktree verify-cmp147, branch, bundles, logs, forward, browser); 3005 untouched.",
-      "commit": ""
+      "commit": "ad6c14abe8a95d68fcd5beef4c322b3ce393aec4"
     }
   ]
 }
