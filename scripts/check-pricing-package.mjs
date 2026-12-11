@@ -63,12 +63,17 @@ export function pinnedVersion(manifest) {
   return pin;
 }
 
-export function publishedVersions(root = ROOT) {
-  const output = execFileSync("npm", ["view", PACKAGE, "versions", "--json"], {
-    cwd: root,
-    encoding: "utf8",
-  });
-  const versions = JSON.parse(output);
+export function publishedVersions(pinned, root = ROOT) {
+  const args = ["view", `${PACKAGE}@${pinned}`, "versions", "--json"];
+  const command = `npm ${args.join(" ")}`;
+  const output = execFileSync("npm", args, { cwd: root, encoding: "utf8" });
+  if (!output.trim()) throw new Error(`${command} printed no output`);
+  let versions;
+  try {
+    versions = JSON.parse(output);
+  } catch {
+    throw new Error(`${command} printed output that is not JSON: ${output.slice(0, 200)}`);
+  }
   return Array.isArray(versions) ? versions : [versions];
 }
 
@@ -80,7 +85,14 @@ if (invokedDirectly) {
   const pinned = pinnedVersion(
     JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")),
   );
-  const newer = newerVersions(pinned, publishedVersions());
+  let published;
+  try {
+    published = publishedVersions(pinned);
+  } catch (error) {
+    console.error(`[pricing-package] FAIL — ${error.message}`);
+    process.exit(1);
+  }
+  const newer = newerVersions(pinned, published);
   if (newer.length > 0) {
     console.error(
       `[pricing-package] FAIL — ${PACKAGE} is pinned to ${pinned}, but the registry has ${newer.join(", ")}`,

@@ -72,7 +72,11 @@ function runWithPublished(versions) {
   const bin = mkdtempSync(join(tmpdir(), "pricing-package-"));
   try {
     const npm = join(bin, "npm");
-    writeFileSync(npm, `#!/bin/sh\nprintf '%s' '${JSON.stringify(versions)}'\n`);
+    const output = versions === null ? "" : JSON.stringify(versions);
+    writeFileSync(
+      npm,
+      `#!/bin/sh\nfor arg in "$@"; do\n  if [ "$arg" = "${PACKAGE}@${PINNED}" ]; then\n    printf '%s' '${output}'\n  fi\ndone\n`,
+    );
     chmodSync(npm, 0o755);
     return spawnSync(process.execPath, [SCRIPT], {
       encoding: "utf8",
@@ -89,4 +93,14 @@ test("the check exits 1 when the registry has a newer version and 0 otherwise", 
   assert.match(stale.stderr, /99\.0\.0-rc\.1/);
   const fresh = runWithPublished(["0.0.1", PINNED]);
   assert.equal(fresh.status, 0, fresh.stderr);
+});
+
+test("empty registry output fails with a message that names the command", () => {
+  const empty = runWithPublished(null);
+  assert.equal(empty.status, 1, empty.stderr);
+  assert.ok(
+    empty.stderr.includes(`npm view ${PACKAGE}@${PINNED} versions --json`),
+    empty.stderr,
+  );
+  assert.doesNotMatch(empty.stderr, /SyntaxError/);
 });
