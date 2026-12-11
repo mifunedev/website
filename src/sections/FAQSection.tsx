@@ -56,7 +56,7 @@ type FAQSectionProps = {
   faqs: Faq[];
   eyebrow: string;
   heading: string;
-  subheading: string;
+  subheading?: string;
   idPrefix: string;
 };
 
@@ -80,9 +80,11 @@ export default function FAQSection({
           <h2 className="text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
             {heading}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl font-montserrat text-lg text-muted-foreground">
-            {subheading}
-          </p>
+          {subheading ? (
+            <p className="mx-auto mt-5 max-w-2xl font-montserrat text-lg text-muted-foreground">
+              {subheading}
+            </p>
+          ) : null}
         </div>
 
         <div className="rounded-2xl border border-border bg-card px-5 sm:px-8">

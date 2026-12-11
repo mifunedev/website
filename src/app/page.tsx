@@ -57,7 +57,6 @@ export default function Home() {
           faqs={faqs}
           eyebrow="Common questions"
           heading="AGRO, clearly explained."
-          subheading=""
           idPrefix="homepage-faq"
         />
         <CTASection />
