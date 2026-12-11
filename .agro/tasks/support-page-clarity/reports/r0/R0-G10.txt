@@ -1,0 +1,42 @@
+grader: R0-G10
+score: 0.911
+C1: 0.970 — It states the goal, including free-to-paid clarity and the entry price above the fold, the in-scope surfaces, the new section order (offering fit is cut, D4) and explicit non-goals (no rate change, no home, /pricing, CTASection, llm.txt or nav change).
+C2: 0.900 — It names the live measurement method (agent-browser, whitespace split of innerText per section), and every page.tsx, layout.tsx, schema, offerings, test and script citation I sampled is accurate. One input to the page total is not grounded at 54a8df5: "CTASection is 116 words" and "45 words per the #143 spec §5.5" come from outside the evidence base and have no stated measurement.
+C3: 0.920 — The audience is cited (schema.ts:L120-123, offerings.ts:L79, L93-94). It gives Q1–Q7 in order, each with today's objection, a live y position and a mapped element, and a concrete free-to-paid path line. It honestly labels the order and objections as inference. It does not say that Free Beta is reviewed closed-beta access when it routes non-customers there.
+C4: 0.930 — It gives exact eyebrow, H1, subline, facts, CTA and path line. I re-counted the budget: 68 words, under the cap of 70, with a stated counting rule. It gives a layout for 1280, 768 and 390, a reason for each kept or cut item, and a fold estimate at 390×844 backed by binary check S3. The 768 layout is thin, and the fold is only an estimate.
+C5: 0.920 — It accounts for every section below the hero, each tied to a question. It gives exact coverage (46) and engagement (45) copy, which I re-counted, and before and after totals for both merge orders of PR #143. The shared CTASection copy is adopted unchanged and never written out.
+C6: 0.880 — It traces every proposed number and fact to a constant or line: FREE_TIER_STARTER_HOURS, minTopUpUsd/TOP_UP_AMOUNTS_USD pinned at cloud-pricing.test.ts:L114, pricing-copy.ts:L215/L217/L223, and a $-free helper. "Start on Free Beta" softens the source's "Closed beta · Reviewed access" (pricing-copy.ts:L211) and "Request Free Beta". "free hours" paraphrases "starter hours".
+C7: 0.870 — The destination table covers brand bars, figure, bullets, Console and open-source descriptions, CTAs, docs link and mailto, and names the pinning tests (generate-llm-txt.test.mjs:L10, cloud-pricing.test.ts:L114, the pricing-copy.test allCopy guard). Three coverage bullets go with no named destination: "Implementation sequence", "Operational workflow guidance" and part of "Environment and access planning". The longer step descriptions also lose detail without a destination.
+C8: 0.940 — It gives 12 binary checks on a local production render: word caps, fold rects at 390 and 1280, required strings, title and meta, JSON-LD types, axe contrast in light and dark, keyboard focus order, a 12 px minimum font size and a single CTA. It names the tests and scripts it touches and the ones it does not. It omits the repository's `check:ste` script (package.json:L15) from the run list.
+C9: 0.880 — It is dense and table-driven, and each decision sits in one place. Some facts repeat across sections: the fold appears in §2, §4 and S3, D-row trade-offs restate §4 and §5 reasons, and the brand-bar 64 px figure appears twice.
+C10: 0.880 — It lists D1–D12, each with a recommendation, an alternative and a trade-off. Some operator-visible choices are made silently: the hero "Read the AGRO docs" link is cut without a D, the engagement step titles are renamed, and the eyebrow wording is changed.
+C11: 0.920 — It cites the title, meta description, OG/Twitter, OG image, H1, all 4 JSON-LD blocks, llm.txt §3, sitemap and keywords, with each effect and the exact new text, plus checks S6 and S7. It does not weigh the SERP truncation risk of the 164-character description; it notes only "Longer than today".
+top_gaps:
+1. C3 — The free-to-paid path line sends non-customers to "Start on Free Beta" but does not say Free Beta is reviewed closed-beta access, so the decision path omits a real gate on the paid path.
+2. C6 — "Start on Free Beta" and "free hours" paraphrase the source ("Request Free Beta", "Closed beta · Reviewed access", "one-time starter hours"). Neither paraphrase is flagged as a deviation in §6 or tested against the source.
+3. C7 — Several shortened coverage bullets and the longer engagement step descriptions have no named destination. Only a blanket "§5.1 lines" merge is claimed.
+citation_errors: none. These 25+ citations were checked at 54a8df5 and are accurate:
+- features.ts:L5-7
+- layout.tsx:L4-8, L13-19, L20-30
+- page.tsx:L17, L21-55, L57-76, L99, L104-154, L157-244, L177, L181, L235, L251-264, L308-414, L340-343, L361-365, L370-374, L377-411, L416-449, L451-472
+- schema.ts:L79-80, L117, L120-123
+- offerings.ts:L20-21, L79, L82, L93-94
+- pricing-copy.ts:L40, L211-223
+- cloud-pricing.ts:L68, L71
+- cloud-pricing.test.ts:L114
+- CTASection.tsx:L75, L124, L150, L161-167
+- faqs.ts:L74-85, L133
+- generate-llm-txt.mjs:L95, L118, L123-128
+- generate-llm-txt.test.mjs:L10
+- TopNavBar.tsx:L18-34
+- FooterSection.tsx:L99-110
+- analytics-events.ts:L10-14
+- pricing/page.tsx:L433-441, L523
+- opengraph-image.tsx:L41, L53, L63
+- src/app/layout.tsx:L24, L104-105
+- pricing-copy.test.ts:L58-88
+- monthly-plans-guard.test.ts:L21-27
+- check-pricing-drift.mjs:L38-45
+- package.json:L13-18
+- sitemap.ts:L29-34
+- both `git grep` claims
