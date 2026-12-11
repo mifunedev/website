@@ -1,0 +1,90 @@
+Closes #152
+
+## Stories
+
+- [x] US-001: Pricing data, copy helpers and drift pins
+- [x] US-002: Pricing, compare and FAQ copy
+- [x] US-003: Home factory section, services and structured data
+- [x] US-004: Docs section and llm.txt lines
+- [x] US-005: Manual review on the hand agro-sbx-dev-001
+
+## What the issue asked for
+
+Build the two stories of the approved message spec (`.agro/tasks/message-architecture/message-spec.md` §7–§9, merged in #151) on the site: budget control (auto-pause, wake on request, the auto top-up limit, a worked dollar example) and the software factory (a brain plans, hands do the work, you review). Mifune cannot yet win on price alone, so the pages frame the 12 one-time free hours as "try before you buy" and carry "No per-seat fee: invite your whole team free, one shared wallet". The operator approved decisions D1–D11 as recommended, and L9: no copy says the n8 node keeps running at the ceiling.
+
+## What was built
+
+- **Config (US-001):** `src/config/cloud-pricing.ts` exports `AUTO_PAUSE_DEFAULT_IDLE_MINUTES` (30), `PAID_IDLE_MINUTES_MIN` (5), `PAID_IDLE_MINUTES_MAX` (1,440), `PAUSED_NODE_CAP_PER_ORG` (3). `src/config/pricing-copy.ts` updates the home console card ("Try it on your own work first: 12 one-time free hours, no card."), the home and `/pricing` descriptions, the Free Beta summary ("Try before you buy: prove the value on your own work. No card needed."), the PAYG seat bullet, the D4 footnote ("Each member joins through closed-beta review."), three new budget terms (Auto-pause, Wake on request, Auto top-up limit) and `autoPausedBrainExample()`: a 4 GB brain costs $35.19 always on and $8.36 with auto-pause and 120 running hours ($5.78 running plus $2.58 paused disk). The figures come from `estimate()`, and the drift check knows them. The estimator's brain now counts its idle hours as paused, so "Auto-paused" shows $8.36 (D3).
+- **`/pricing` and `/pricing/compare` (US-002):** the subline adds "Idle nodes pause, and compute stops."; the three terms and the example render after the limits; docs proof links go to the node lifecycle, auto top-up, free tier and member invite pages. The compare wins add "No fixed monthly fee.", the seat line, a team example ("three teammates on one 4 GB brain and 150 h of hands pay $42.42 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h.") computed from the comparison code and `src/data/competitors.v1.json`, the D4 footnote, and "Idle auto-pause: a paused node stops compute and keeps its disk." FAQ F-1 (home) and F-2, F-3 (`/pricing`) are added and pinned in `src/data/faqs.test.ts`.
+- **Home, `/services`, schema (US-003):** a new server-rendered section after the AGRO value section: "Mifune Console" / "One brain plans. Hands do the work." with Brain, Hands and You items and links to the brain-and-hands docs and the budget controls (68 words). `/services` "Deployment planning" reads "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget." The cloud service JSON-LD uses the spec §8 description.
+- **Docs and `llm.txt` (US-004):** `content/docs/console/nodes.md` adds "Brain and hands" after Create, with three steps on the brain: `agro hands create --spec n4`, `agro hands exec <hand> -- <command>`, `agro hands destroy <hand> --yes`. `public/llm.txt` adds the two §8 lines, built from the constants.
+- **Evidence (US-005):** a production build on the hand, S1–S11, 44 annotated screenshots. See Manual review.
+
+## Where it diverged
+
+1. **Docs steps use `agro hands`, not `agro node`.** Spec §7.5 copied `agro node create` / `agro node delete` from agro-console `docs/use-cases/brain-and-hands.md` at `51b0738`. AGRO removed `agro node` in 0.40.0 (`CHANGELOG.md`). `/code-review` found it; fixed in `b07d3f2`. The spec step 1 `agro auth login` is also removed (`d96fc72`): on a brain, `agro hands` uses the brain token first, and the login would leave operator credentials on a node where agents run (AGRO `docs/lifecycle-commands.md` L512-527).
+2. **The home docs link targets `#brain-and-hands`, not `#create`.** The spec named `#create` before the new section existed; fixed in `a07da26`.
+3. **S5 `/pricing` word budget: 94 words against a budget of 90.** The approved §7.2 copy is used word for word and itself counts 94 words (101 with the term labels). The copy wins over the budget.
+4. **The team example links to the compare table heading (`#compare-heading`), not to its row.** `CompareTable` is a client component with no anchor for each row, and it is outside this change.
+5. **The estimator counts every unrun brain hour as paused,** not only for the "Auto-paused" button, and keeps a brain at 0 running hours (`565e4a5`). A brain node exists all month, so a 500 h brain now also shows paused disk for its 230 idle hours, after the 3 free paused days.
+
+## Manual review
+
+Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on port 3010) at `827f5bb`, the final site code (full run at `a4b9439`, re-runs at `169d592` and `827f5bb`). Full transcript: `.agro/tasks/story-pages/evidence/manual-review.md`. Screenshots: `.agro/tasks/story-pages/evidence/screenshots/` (11 changed areas × 1280/390 px × light/dark, annotated).
+
+| ID | Check | Result |
+| --- | --- | --- |
+| S1 | `/` holds "One brain plans. Hands do the work." and "12 one-time free hours" | PASS |
+| S2 | `/pricing` holds "Wake on request", "invite your whole team free", "$8.36", "Try before you buy" | PASS |
+| S3 | `/pricing/compare` has "$42.42" and "$60" in one list item | PASS |
+| S4 | `/services` holds "auto-pause settings" | PASS |
+| S5 | Home section 68 ≤ 80; docs section ≤ 120; `/pricing` terms plus example 94 > 90 | Home, docs PASS; `/pricing` over budget (divergence 3) |
+| S6 | Banned-phrase grep on `src` and `public` | PASS (no output) |
+| S7 | `public/llm.txt` holds both §8 lines | PASS |
+| S8 | JSON-LD on `/` and `/pricing` parses; FAQPage holds F-1, F-2, F-3 | PASS |
+| S9 | Estimator "Auto-paused" brain shows $8.36 | PASS (browser and `fleet-estimate.test.ts`); a brain at 0 h shows $3.15 paused disk |
+| S10 | No sideways scroll at 1280 and 390 px | PASS (20/20) |
+| S11 | `npm test`, `lint`, `check:pricing-drift`, `check:docs-drift`, `check:ste`, `build` | PASS (all exit 0) |
+
+Each new link returns HTTP 200 and its anchor id exists. Visual observations (cosmetic, not fixed): the inline code `agro hands create --spec n4` and `agro hands exec <hand> -- <command>` wrap at 390 px on `/docs/console/nodes`; "No fixed monthly fee." and "No per-seat fee:" are two similar short leads next to each other on `/pricing/compare`.
+
+## What remains unverified
+
+- Resonance with real visitors: no visitor data exists. The copy answers the audience objections that spec §2 infers from source.
+- The agro-console source page `docs/use-cases/brain-and-hands.md` still shows `agro node`. It is outside this repository: the operator decides whether to raise it on `mifunedev/agro-console`.
+
+## Verification
+
+- Brain, per story and at the integrated head: `npm test` (184 pass, 0 fail), `npm run check:pricing-drift`, `npm run check:docs-drift`, `npm run check:ste`, `npx eslint` on the changed files — all exit 0. The banned-phrase and L9 grep on the site diff prints nothing.
+- Hand: the S11 commands and `npm run build` (88/88 pages) exit 0.
+- CI "Test, lint, check, and build": green.
+- `/code-review` high: 2 findings, both fixed (divergences 1 and 2). `/code-review` medium: 3 findings; 2 fixed (the estimator dropped a fully paused brain; the operator sign-in step), 1 dropped (Lesson 10). `/code-review` low at `e0651d6`: no findings. `/simplify`: one local docs-link component on `/pricing`; the re-shot screenshots are byte-identical.
+
+## Grade
+
+Pending: the `/grade` result for this PR goes here.
+
+## Lessons
+
+1. The spec copied a removed command from a stale source page: fixed in this PR (`b07d3f2`); the agro-console page is an operator decision.
+2. The home link pointed at the wrong anchor: fixed in this PR (`a07da26`).
+3. The spec's `/pricing` word budget is smaller than its own copy: dropped; the approved copy stays word for word.
+4. A worker brief left out the spec proof links: fixed in this PR (`119e5a4`).
+5. The estimator adds paused hours to every brain schedule: fixed in this PR (`7b904aa`), as D3 intends.
+6. The drift check does not scan `/pricing/compare`: dropped; the page has no literal figure.
+7. Minor visual items: dropped; cosmetic.
+8. The estimator dropped a fully paused brain: fixed in this PR (`565e4a5`).
+9. The docs told users to sign in as operator on the brain: fixed in this PR (`d96fc72`).
+10. A reviewer read the $8.36 example as misleading, because a brain that runs its agent never idles: dropped. The example states "120 running hours", the Auto-pause term says "An agent process keeps a node awake", and the operator approved the copy as D2. Operator: say if you want the example reworded.
+11. No visitor data: dropped; recorded as a limitation.
+
+## Checklist
+
+- [x] Title is `FROM <source-branch> TO <target-branch>`
+- [x] Base branch is the repository's integration branch
+- [x] Closing keyword links every issue this PR completes
+- [x] Every acceptance criterion in the linked issue is met (S5 `/pricing` budget: see divergence 3)
+- [x] Tests written **before** implementation (TDD)
+- [x] The repository's lint, typecheck, test, and build commands pass
+- [x] No new dependencies, or each one is justified above
+- [x] Changelog and user-facing documentation updated, or this is a pure chore (no CHANGELOG.md in this repository; docs updated)
