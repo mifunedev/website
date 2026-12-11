@@ -116,3 +116,9 @@ Rates, packs, the cap and the free tier. A support price or a response-time prom
 - [ ] The operator approves the merge to master.
 
 ## Lessons
+
+- L1: `/code-review` medium on PR #145 at d92a608 reported no finding. Outcome: dropped, because there is nothing to fix.
+- L2: CI fails only at `check:pricing-package`. The branch pins `@mifunedev/pricing` 1.28.0-rc.23, and the registry has rc.25. Test, lint, the drift checks and the build pass in the same run. Outcome: fixed in this PR with the rc.25 bump after the operator installs it, as for PR #141 and PR #143.
+- L3: The H1 wraps to 4 lines at 390, as the graders predicted. The path line still ends at 767 px, above the 844 px fold. Outcome: dropped, because S3 passes and the hero needed no repair.
+- L4: The operator supplied no visitor data. The visitor question order in `redesign.md` §2 is an inference, and the PR does not measure conversion. Outcome: dropped as an open limitation in the PR body.
+- L5: PR #143 also edits `allCopy()` in `src/config/pricing-copy.test.ts`, `src/config/offerings.ts` and `faqs.ts`. Outcome: dropped; the second PR to merge rebases on the first.
