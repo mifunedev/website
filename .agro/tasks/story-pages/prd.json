@@ -46,7 +46,7 @@
       ],
       "priority": 2,
       "passes": false,
-      "notes": "",
+      "notes": "Round 1 commit 87025e6 (cherry-picked as e08c21c): criteria met; reopened for spec §7.2/§7.3 proof links (§7.5 anchors; team example link to compare table) missing.",
       "dependsOn": [
         "US-001"
       ],
@@ -55,7 +55,8 @@
         "src/app/pricing/compare/page.tsx",
         "src/data/faqs.ts",
         "src/data/faqs.test.ts"
-      ]
+      ],
+      "rounds": 1
     },
     {
       "id": "US-003",
@@ -69,8 +70,8 @@
         "Verify in browser using agent-browser skill"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted at integrated 8323e41 (worker 341f178 cherry-picked as 9819301). Executed: npm test 184 pass; eslint changed files exit 0; check:pricing-drift/docs-drift/ste exit 0; S6+L9 grep on diff vs 0b1cd3b no match; worker tsc only 2 baseline .source errors. C1 ConsoleFactorySection after AgroValueSection, 68 words (<=80), server component, anchors #create and #billing-mechanics-heading exist (reasoned+grep). C2 services text exact. C3 schema description exact; JSON-LD via JSON.stringify (reasoned). C4 S1 render path reasoned (HeroSection L102). C5 browser deferred to US-005.",
       "dependsOn": [
         "US-001"
       ],
@@ -79,7 +80,8 @@
         "src/sections/ConsoleFactorySection.tsx",
         "src/app/services/page.tsx",
         "src/lib/schema.ts"
-      ]
+      ],
+      "commit": "9819301"
     },
     {
       "id": "US-004",
@@ -91,8 +93,8 @@
         "`npm run check:docs-drift` and `npm run check:ste` exit 0."
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted at integrated 8323e41 (worker 27c3328). Executed: generate-llm-txt.test.mjs red then green; npm test 184 pass; check:docs-drift/ste/pricing-drift exit 0; S6 grep no match; node scripts/generate-llm-txt.mjs regenerated public/llm.txt L34-35 (S7). C1 nodes.md Brain and hands after Create, 96 words wc (spec counts 104) <=120, citations stripped, #create kept.",
       "dependsOn": [
         "US-001"
       ],
@@ -101,7 +103,8 @@
         "scripts/generate-llm-txt.mjs",
         "scripts/generate-llm-txt.test.mjs",
         "public/llm.txt"
-      ]
+      ],
+      "commit": "8323e41"
     },
     {
       "id": "US-005",
