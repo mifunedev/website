@@ -45,8 +45,8 @@
         "Verify in browser using agent-browser skill"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "Round 1 commit 87025e6 (cherry-picked as e08c21c): criteria met; reopened for spec §7.2/§7.3 proof links (§7.5 anchors; team example link to compare table) missing.",
+      "passes": true,
+      "notes": "Accepted at 119e5a4 (round 1: e08c21c copy + 119e5a4 proof links). Executed: npm test 184 pass (faqs.test.ts red then green, F-1/F-2/F-3 pinned with plans on/off); eslint src/app/pricing exit 0; check:pricing-drift/docs-drift/ste exit 0; S6+L9 grep on site diff (src scripts content public) vs 0b1cd3b no match (prd.md quotes L9 rule, excluded as non-site). C1 subline + D2 example + footnote in seat bullet; billingLimits terms render via existing list (reasoned). C2 S2/S3 server render reasoned (no use client; team example is a page list item); executed in US-005. C3 FAQ executed. C4 compare wins, team example from comparison code + competitors.v1.json, footnote, auto-pause win, description executed. Proof links: free-tier (O1), organizations#invite-a-member-by-email (O2), nodes#lifecycle (A2/A5), billing#set-auto-top-up (A10), team example -> #compare-heading (CompareTable has no row anchor). C5 browser deferred to US-005.",
       "dependsOn": [
         "US-001"
       ],
@@ -56,7 +56,8 @@
         "src/data/faqs.ts",
         "src/data/faqs.test.ts"
       ],
-      "rounds": 1
+      "rounds": 1,
+      "commit": "119e5a4ab7fd140b28b15e9360295787093d5245"
     },
     {
       "id": "US-003",
