@@ -43,10 +43,10 @@
         "No new fact without a 54a8df5 citation",
         "ste-check reports no findings"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: W1-W8 fixed, none skipped (W1 now 'operator supplied no visitor data', cites layout.tsx:L115 verified; W3 adds D23 Console-only + D24 CTASection heading; W4 D17-D22); wc -w 3398 (<=3,400); ste-check no findings; reasoned: hero unchanged 66/70. Graded in round 2.",
+      "commit": "6b6d12d"
     }
   ]
 }
