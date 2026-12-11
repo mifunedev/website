@@ -153,3 +153,8 @@ Rejected findings:
 - "Fold is an estimate", "hero has no CTA" — rejected in rounds 0 to 2; S3 measures the fold on the build.
 - "compareStartPath duplicates supportStartPath" (R3-G8, R3-G9) — recorded non-defect for Lessons; the build story decides reuse (`prd.md` Architectural Decisions).
 Decision: stop: STOP-CONVERGED (delta 0.005 <= spread 0.010). The cap (3 improvement rounds) is reached. Correctness channel: GRADE-R4 for Y1 to Y4 as an ungraded post-final edit.
+
+## Post-final edit (ungraded)
+
+Revision: `3f19fdd46b4becb0777cedc9ef8477e153a1a9b8`. Defect: Y1 to Y4 of Round 3 — L189 "All stay in `<details>`" against D16 (`v1.json:L86` Mifune `betterFit` moves to §5.2); §5.2 count 61 without a stated join (61 with "A, B and C", 59 with commas); L188 every-cell pin cited `competitors.test.ts:L130-177`, actual `L125-128`; L19 consent cited `src/app/layout.tsx:L114-116`, gate at `src/lib/analytics-events.ts:L54`.
+Reason for no graded round: the `--rounds` cap (3 improvement rounds under rubric v1) is reached. Final outcome: STOP-CONVERGED, final mean 0.926 (Round 3).
