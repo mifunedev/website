@@ -94,3 +94,50 @@ Verified findings:
 Rejected findings:
 - $8.36 example rests on the warm price vs cold-by-default (R1-G3) — already an open decision (D6, L3), not a new defect.
 Decision: continue (fix round GRADE-R2)
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/message-architecture/message-spec.md`@cb987348682d6c7bb0aed527ee310c60efb63cd4. Rubric: v1 at `888868db32ccf61c0785df762cf448684b880ecf`.
+Edits since the previous round: GRADE-R2 (cb98734): W1-W7 fixed; W8 fixed with three new named constants (premise partly false: no constant existed). New L8, L9. Q-table file:line proofs, flow F-refs, D8 exact copy, anchors cited, title-keep reasons, plain D cells; §6 team table to prose.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.925 |
+| R2-G2 | 1 | 0.940 |
+| R2-G3 | 1 | 0.943 |
+| R2-G4 | 1 | 0.936 |
+| R2-G5 | 1 | 0.932 |
+| R2-G6 | 2 | 0.913 |
+| R2-G7 | 2 | 0.939 |
+| R2-G8 | 2 | 0.930 |
+| R2-G9 | 2 | 0.933 |
+| R2-G10 | 2 | 0.925 |
+
+```text
+n: 10
+mean: 0.932
+min: 0.913
+max: 0.943
+sd: 0.009
+mean_prev: 0.922
+sd_prev: 0.007
+spread: 0.009
+delta: 0.010
+decision: continue
+```
+
+Arithmetic check: all ok (reports.mjs). No outlier (median 0.932; all totals within 0.050).
+Mean per criterion: C1 0.988 · C2 0.910 · C3 0.941 · C4 0.936 · C5 0.940 · C6 0.947 · C7 0.901 · C8 0.932 · C9 0.944 · C10 0.863 · C11 0.946
+First-gap counts: C2 6/10, C7 4/10
+Top gaps: C2 (0.13 × 0.090 = 0.012), C7 (0.11 × 0.099 = 0.011), C4 (0.12 × 0.064 = 0.008), C3 (0.12 × 0.059 = 0.007), C5 (0.12 × 0.060 = 0.007), C6 (0.12 × 0.053 = 0.006), C10 (0.04 × 0.137 = 0.005)
+Verified findings:
+- X1 §0 live check "Wake on request 0 everywhere" is false for docs: `content/docs/console/nodes.md:L303` shows a "Wake on request" row (R2-G2, R2-G8).
+- X2 §7.1 home section copy carries "Mifune runs its own development on this setup." while D11 recommends omitting the dogfood line (R2-G4, R2-G10).
+- X3 Visitor order puts Q1 and Q4 on the "home hero", which gets no edit; Q4 sits on the Console card and Q1's existing home is `src/sections/AgentPickerSection.tsx:L197-204` (R2-G7).
+- X4 The D8 docs section copy (§7.5) has no word budget (R2-G1, R2-G2, R2-G7, R2-G9).
+- X5 A12 NOT SHIPPED cites only "A11", no source of its own (R2-G1).
+- X6 `AC CHANGELOG.md:L83` qualifies auto-pause for nodes on an older node agent; the copy does not (R2-G8; worker verifies).
+Rejected findings:
+- `AC README.md:L24-31` ends past the table (R2-G8) — the table runs L23-L30 at 51b0738; the range holds it.
+- Q4 cites `AC README.md:L17`, which "states monthly hours" (R2-G10) — L17 is cited for no card and 2 nodes; the monthly wording is at L18-19 and is already L2.
+Decision: continue (fix round GRADE-R3, the last under the --rounds cap of 3)

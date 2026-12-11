@@ -49,6 +49,28 @@
       "rounds": 1,
       "notes": "executed: W1-W7 fixed; W8 premise partly false (no src/config constant for idle/paused figures): template names three new constants from AC config.yaml L81/L90/L111. New L8 (plans 7 days hidden), L9 (n8 keeps running: site-only claim). Q-table file:line proofs, flow F-refs, D8 exact copy, anchors cited, title-keep reasons, plain D cells. Trims: §6 team table to prose, §4 free-start line removed. wc -w 3800; ste-check no findings; advisor checked config.yaml L81/L90/L111 and cloud-pricing.ts.",
       "commit": "cb98734"
+    },
+    {
+      "id": "GRADE-R3",
+      "title": "Grade fix round 3: verified findings X1-X6 and top gaps of round 2",
+      "priority": 3,
+      "dependsOn": [
+        "GRADE-R2"
+      ],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of X1-X6 in grades.md Round 2 is fixed at the source or reported as false with the reason",
+        "Top gaps addressed: per-surface repeat reasons (C7), free-hours A-row (C4), hosted-agent contrast cited or Mifune-side only (C2/C5), repeats cut (C10)",
+        "message-spec.md word count (wc -w) is at most 3,800",
+        "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": null
     }
   ]
 }

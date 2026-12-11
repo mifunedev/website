@@ -1,0 +1,18 @@
+grader: R2-G7
+score: 0.939
+C1: 1.000 — §1 states the goal through both stories, names the in-scope surfaces including docs links, and lists explicit non-goals: no rate change, no page build, nothing FLAGGED or NOT SHIPPED shown as available, no internal sources.
+C2: 0.950 — I spot-checked about 30 citations across both repositories and all were accurate, each claim carries a status, and the Live check names its method. A8's "keeps running" claim rests on the website, not on agro-console (the spec admits this in L9). "Versus a hosted coding agent" is described mostly from principles, not from cited alternatives.
+C3: 0.950 — The audience is cited (`AC docs/principles.md:L154`), the Q1–Q8 questions are ordered, each objection has a message in the audience's terms with proof and status, and the objections are labeled as inferences (L1).
+C4: 0.930 — The claims cover per-second billing, the auto-pause idle rule, defaults and ranges, opt-in wake and who can wake, pause allowances, the exact scope of the n8 ceiling, the low-balance and top-up alerts, and the display-only budget. The worked example ($35.19 → $8.36) is correct. The 12 free hours sit in Q4 and §6, not in Story A.
+C5: 0.950 — It has a one-line message, a five-step flow built only from shipped parts, and F1–F9 with proof and status. F8 is labeled FLAGGED with default off, and the story still holds without it (D10). It gives the contrast with a VPS and with a hosted agent.
+C6: 0.950 — It says plainly that Mifune does not win on price, citing `ctest:L215-226` and `L273-279`. It frames the free hours as try before you buy, carries the seat line, and computes the team example ($42.42 against boat at $60 or more) from `v1.json` and `ctest` with each input sourced. It names where cheaper alternatives fit better.
+C7: 0.900 — All five surfaces have current state cited, edits, word budgets and a visitor order. However, the visitor order puts Q1 and Q4 on the "home hero", which gets no edit, and Q1 ("keep every harness") has no placed copy. The docs-section copy has no word budget.
+C8: 0.930 — It gives queries per story with answering pages, keeps titles and canonicals (cited), proposes descriptions, JSON-LD and FAQ F-1 to F-3, and `llm.txt` template lines, and fixes one set of terms. The two terms "one-time free hours" and "one-time starter hours" stay in use (D7).
+C9: 0.950 — S1–S11 are binary checks covering strings, word counts, a banned-phrase `git grep`, JSON-LD parsing, and screenshots at 1280 and 390 px. The pinned-fact test files are named with line ranges.
+C10: 0.850 — The text is dense and each decision has one home. Some facts repeat across the Q table, O1/O2, §4/§6 and the FAQ copy (seat line, free hours, auto-pause defaults).
+C11: 0.950 — D1–D11 each give a recommendation, an alternative and a trade-off. O1–O3 record decisions already made. L1–L9 state limitations, including source conflicts (monthly vs one-time hours, cold price, the CHANGELOG ranges), each with its effect.
+top_gaps:
+1. C7 — The visitor order assigns Q1 and Q4 to the home hero, but the hero has no proposed edit and no surface carries the Q1 harness message. The new docs section has no word budget.
+2. C4 — Story A's claim table omits the 12 one-time free hours, which appear only in Q4 and §6. The cold-tier paused price is left out by decision (D6), not stated as a limit within the story.
+3. C2 — The "keeps running" part of A8 has no agro-console proof (only the website test and component). The hosted-coding-agent contrast is not backed by a cited competitor source.
+citation_errors: none
