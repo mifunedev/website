@@ -1,4 +1,6 @@
 import {
+  AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
+  cappedPlans,
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
@@ -75,6 +77,11 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
       answer: `With the Mifune Console, Mifune runs a dedicated VM for your AGRO workspace. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours, no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. With open source, your team inspects, adapts, and operates the Apache-2.0 licensed AGRO on a laptop or a remote VM, free. With either path, you sign in to each agent CLI with your own AI account. See mifune.dev/pricing for rates.`,
     },
     {
+      question: "What is a brain and hands setup?",
+      answer:
+        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps one repository. Its token acts only on your hands.",
+    },
+    {
       question: "When should I use engineering support?",
       answer:
         "Forward-deployed support is optional for Console customers who want Mifune engineers alongside their team to plan, implement, integrate, troubleshoot, or hand off a Console deployment.",
@@ -111,6 +118,11 @@ function monthlyCapFaqs(): Faq[] {
     : [];
 }
 
+const ceilingScopeSentence =
+  cappedPlans.length === 0
+    ? ""
+    : ` Only a persistent ${cappedPlans.map((plan) => plan.label).join(" or ")} node has a monthly ceiling.`;
+
 export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
   return [
     {
@@ -123,6 +135,10 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     ...monthlyCapFaqs(),
     {
+      question: "How do I control spend?",
+      answer: `Credit is prepaid. Idle nodes auto-pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes by default. Admins get an email below ${LOW_BALANCE_WARNING_HOURS} hours of balance. Auto top-up takes a monthly limit. The budget field sends no alert.${ceilingScopeSentence}`,
+    },
+    {
       question: "Is AI usage included?",
       answer:
         "No. The price covers the node and its AGRO workspace. Sign in to each agent CLI, such as Claude Code, Codex, Pi, OpenCode, or Hermes, with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.",
@@ -130,6 +146,11 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "Do I need a card to start?",
       answer: `Not for Free Beta. Free Beta is reviewed closed-beta access. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+    },
+    {
+      question: "Can my team try it first?",
+      answer:
+        "One member tries the free hours in a personal space. Then your org pays per node, with no per-seat fee.",
     },
     {
       question: "Are manual snapshots included?",

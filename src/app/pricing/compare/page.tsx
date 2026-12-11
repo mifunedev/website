@@ -16,18 +16,20 @@ import competitorData from "@/data/competitors.v1.json";
 import {
   buildComparison,
   cheaperInEveryWorkload,
+  formatCents,
   joinNames,
   largerDiskAt4Gb,
   MIFUNE_PROVIDER_ID,
   type CompetitorData,
 } from "@/data/competitors";
+import { MEMBER_REVIEW_FOOTNOTE } from "@/config/pricing-copy";
 import { breadcrumbSchema, cloudServiceSchema } from "@/lib/schema";
 import FooterSection from "@/sections/FooterSection";
 
 const title = "Compare Mifune Console by workload";
 
 const description =
-  "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates.";
+  "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates. No per-seat fee.";
 
 export const metadata: Metadata = {
   title,
@@ -60,21 +62,52 @@ const largerDisk = largerDiskAt4Gb(data);
 const includedDiskSizes = cloudNodePlans.map((plan) => plan.diskGb);
 const smallestPackUsd = TOP_UP_AMOUNTS_USD[0];
 
-type FitLine = { lead: string; detail: string };
+type FitLine = { lead: string; detail: string; note?: string };
+
+const TEAM_SIZE = 3;
+const TEAM_SCENARIO_ID = "brain-4gb-730h-plus-hands-150h";
+const SEAT_PROVIDER_ID = "boat";
+
+function teamExample(): string {
+  const scenario = scenarios.find(({ id }) => id === TEAM_SCENARIO_ID);
+  const mifune = scenario?.rows.find(
+    ({ provider }) => provider.id === MIFUNE_PROVIDER_ID,
+  );
+  const seatProvider = alternatives.find(({ id }) => id === SEAT_PROVIDER_ID);
+  if (!scenario || !mifune || seatProvider?.pricing.model !== "seat-allowance") {
+    throw new Error(`No team example for ${TEAM_SCENARIO_ID}`);
+  }
+  const [brain, ...hands] = scenario.workload.nodes;
+  const handHours = hands.reduce((total, node) => total + node.hours, 0);
+  const teamWord = countWord(TEAM_SIZE);
+  const seatUsd = TEAM_SIZE * seatProvider.pricing.seatMonthlyUsd;
+  const seatHours = TEAM_SIZE * seatProvider.pricing.includedDefaultHours;
+  return `${teamWord} teammates on one ${brain.memoryGb} GB brain and ${handHours} h of hands pay ${formatCents(mifune.cost.newCashCents)} for ${brain.hours + handHours} h on Mifune Console, no per-seat fee. ${teamWord.charAt(0).toUpperCase()}${teamWord.slice(1)} ${seatProvider.name} seats cost at least $${seatUsd} and include ${seatHours.toLocaleString("en-US")} h.`;
+}
 
 const mifuneWins: FitLine[] = [
   {
     lead: "A managed AGRO workspace",
     detail: "Mifune operates it, and you operate your agents and repositories.",
   },
+  { lead: "No fixed monthly fee", detail: "" },
   {
-    lead: "No fixed monthly fee and no per-seat fee",
-    detail: "org members share one prepaid wallet.",
+    lead: "No per-seat fee",
+    detail: "invite your whole team free, one shared wallet.",
+  },
+  {
+    lead: "Team example",
+    detail: teamExample(),
+    note: MEMBER_REVIEW_FOOTNOTE,
   },
   { lead: "Prepaid credit that never expires", detail: "" },
   {
     lead: "A dedicated VM for each node",
     detail: `with ${Math.min(...includedDiskSizes)} to ${Math.max(...includedDiskSizes)} GB of disk.`,
+  },
+  {
+    lead: "Idle auto-pause",
+    detail: "a paused node stops compute and keeps its disk.",
   },
   {
     lead: "A way out",
@@ -186,6 +219,11 @@ export default function ComparePage() {
                           {line.detail ? ":" : "."}
                         </span>
                         {line.detail ? ` ${line.detail}` : null}
+                        {line.note ? (
+                          <span className="mt-1 block font-mono text-xs leading-relaxed">
+                            {line.note}
+                          </span>
+                        ) : null}
                       </li>
                     ))}
                   </ul>

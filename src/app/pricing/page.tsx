@@ -13,8 +13,10 @@ import {
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
+  autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
+  MEMBER_REVIEW_FOOTNOTE,
   paygCardCopy,
   planCards,
   plansSectionCopy,
@@ -64,9 +66,11 @@ export const metadata: Metadata = {
 const plans = planCards(monthlyPlans);
 const plansSection = plansSectionCopy(monthlyPlans);
 const payg = paygCardCopy(monthlyPlans);
+const seatBullet = payg.bullets[1];
 const heroStats = pricingHeroStats(monthlyPlans);
 const meter = billingMeter(monthlyPlans);
 const limits = billingLimits();
+const autoPausedBrainExample = autoPausedBrainExampleSentence();
 
 const paygLayoutClasses = {
   banner: {
@@ -210,7 +214,14 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
                 className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
                 aria-hidden="true"
               />
-              <span>{bullet}</span>
+              <span>
+                {bullet}
+                {bullet === seatBullet ? (
+                  <span className="mt-1 block font-mono text-xs leading-relaxed">
+                    {MEMBER_REVIEW_FOOTNOTE}
+                  </span>
+                ) : null}
+              </span>
             </li>
           ))}
           {payg.capNote ? (
@@ -256,8 +267,8 @@ export default function PricingPage() {
               Pay for the time your node runs.
             </h1>
             <p className="mx-auto mt-5 max-w-2xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
-              A dedicated VM for your coding agents. Bring your own AI account;
-              no token markup.
+              A dedicated VM for your coding agents. Idle nodes pause, and
+              compute stops. Bring your own AI account; no token markup.
             </p>
 
             <dl className="mx-auto mt-8 grid max-w-3xl divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -422,6 +433,10 @@ export default function PricingPage() {
                 </div>
               ))}
             </dl>
+
+            <p className="mt-6 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
+              {autoPausedBrainExample}
+            </p>
 
             <a
               href="#faq"
