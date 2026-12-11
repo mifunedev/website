@@ -1,20 +1,33 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import AgroBrandBar from "@/components/brand/AgroBrandBar";
 import TopNavBar from "@/components/nav/TopNavBar";
-import CompareTable from "@/components/pricing/CompareTable";
+import CompareTable, {
+  PublishedTerms,
+} from "@/components/pricing/CompareTable";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { billingExamples } from "@/config/billing-scenarios";
+import {
+  cloudNodePlans,
+  countWord,
+  planBySpec,
+  TOP_UP_AMOUNTS_USD,
+} from "@/config/cloud-pricing";
 import competitorData from "@/data/competitors.v1.json";
-import { buildComparison, type CompetitorData } from "@/data/competitors";
-import { breadcrumbSchema } from "@/lib/schema";
+import {
+  buildComparison,
+  cheaperInEveryWorkload,
+  joinNames,
+  largerDiskAt4Gb,
+  MIFUNE_PROVIDER_ID,
+  type CompetitorData,
+} from "@/data/competitors";
+import { breadcrumbSchema, cloudServiceSchema } from "@/lib/schema";
 import FooterSection from "@/sections/FooterSection";
 
 const title = "Compare Mifune Console by workload";
 
 const description =
-  "Compare the monthly cost of six agent workspace and sandbox providers for the same workload. See credit consumed, new cash required, recurring commitment, sources, and verification dates.";
+  "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates.";
 
 export const metadata: Metadata = {
   title,
@@ -37,10 +50,69 @@ export const metadata: Metadata = {
 
 const data = competitorData as unknown as CompetitorData;
 const scenarios = buildComparison(data, billingExamples);
+const alternatives = data.providers.filter(
+  (provider) => provider.id !== MIFUNE_PROVIDER_ID,
+);
+const providerNames = (providers: { name: string }[]) =>
+  joinNames(providers.map((provider) => provider.name));
+const cheaperEverywhere = cheaperInEveryWorkload(scenarios);
+const largerDisk = largerDiskAt4Gb(data);
+const includedDiskSizes = cloudNodePlans.map((plan) => plan.diskGb);
+const smallestPackUsd = TOP_UP_AMOUNTS_USD[0];
+
+type FitLine = { lead: string; detail: string };
+
+const mifuneWins: FitLine[] = [
+  {
+    lead: "A managed AGRO workspace",
+    detail: "Mifune operates it, and you operate your agents and repositories.",
+  },
+  {
+    lead: "No fixed monthly fee and no per-seat fee",
+    detail: "org members share one prepaid wallet.",
+  },
+  { lead: "Prepaid credit that never expires", detail: "" },
+  {
+    lead: "A dedicated VM for each node",
+    detail: `with ${Math.min(...includedDiskSizes)} to ${Math.max(...includedDiskSizes)} GB of disk.`,
+  },
+  {
+    lead: "A way out",
+    detail: "move the workspace to self-hosted AGRO.",
+  },
+];
+
+const lookElsewhere: FitLine[] = [
+  ...(cheaperEverywhere.length > 0
+    ? [
+        {
+          lead: "The lowest cash cost",
+          detail: `${providerNames(cheaperEverywhere)} cost less for every workload above.`,
+        },
+      ]
+    : []),
+  {
+    lead: `A short job under $${smallestPackUsd}`,
+    detail: `the smallest prepaid pack is $${smallestPackUsd}; unused credit stays in your wallet.`,
+  },
+  ...(largerDisk.length > 0
+    ? [
+        {
+          lead: "More disk",
+          detail: `${providerNames(largerDisk)} include more than ${planBySpec("n4").diskGb} GB.`,
+        },
+      ]
+    : []),
+  {
+    lead: "A published CPU class",
+    detail: "Mifune does not publish one.",
+  },
+];
 
 export default function ComparePage() {
   return (
     <>
+      <JsonLd data={cloudServiceSchema()} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Mifune", url: SITE_URL },
@@ -56,66 +128,95 @@ export default function ComparePage() {
         tabIndex={-1}
         className="scroll-mt-20 bg-background"
       >
-        <section className="relative overflow-hidden px-4 pb-12 pt-32">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_85%_60%_at_50%_0%,#000_65%,transparent_100%)]" />
-          <div className="relative mx-auto max-w-4xl text-center">
-            <AgroBrandBar
-              density="hero"
-              status="Workload comparison by Mifune"
-              className="mx-auto mb-7 w-fit justify-center text-foreground"
-            />
-            <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none">
-              Compare the cost of the same workload.
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground">
-              Select a workload. The table shows what each provider charges
-              for it, from the published unit prices. These offers have
-              different guarantees, disk sizes, and operators, so read the
-              terms and the fit notes with the price.
+        <section className="px-4 pb-6 pt-28">
+          <div className="mx-auto max-w-6xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+              Workload cost comparison
             </p>
-            <p className="mx-auto mt-6 max-w-3xl font-mono text-xs leading-relaxed text-muted-foreground">
-              {data.scope} Sources reviewed {data.reviewedOn}. “est.” marks an
-              estimate. “unknown” marks a term that the provider does not
-              publish.
+            <h1 className="mt-3 text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none">
+              Compare Mifune Console by workload.
+            </h1>
+            <p className="mt-4 max-w-3xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
+              Pick a workload to see this month&apos;s cost on Mifune Console
+              and {countWord(alternatives.length)} alternatives.
             </p>
           </div>
         </section>
 
-        <section
-          className="px-4 pb-16 sm:pb-20"
-          aria-labelledby="compare-heading"
-        >
+        <section className="px-4 pb-16" aria-labelledby="compare-heading">
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-3xl">
-              <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                Cost by scenario
-              </p>
-              <h2
-                id="compare-heading"
-                className="text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
-              >
-                What each provider charges
-              </h2>
-              <p className="mt-5 font-montserrat text-base leading-relaxed text-muted-foreground">
-                Credit consumed is the metered value of the workload. New cash
-                required is what you pay for the month, including any minimum
-                payment, seat fee, or plan fee, and excluding one-time sign-up
-                credits. Recurring commitment is the fixed monthly fee that you
-                pay at zero use.
-              </p>
+            <h2 id="compare-heading" className="sr-only">
+              Cost by workload
+            </h2>
+            <CompareTable
+              scenarios={scenarios}
+              scope={data.scope}
+              reviewedOn={data.reviewedOn}
+            />
+          </div>
+        </section>
+
+        <section className="px-4 pb-16" aria-labelledby="fit-heading">
+          <div className="mx-auto max-w-6xl">
+            <h2
+              id="fit-heading"
+              className="max-w-3xl text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
+            >
+              Where Mifune Console wins, and where it costs more
+            </h2>
+            <div className="mt-8 grid gap-8 lg:grid-cols-2">
+              {(
+                [
+                  ["Choose Mifune Console for", mifuneWins],
+                  ["Look elsewhere for", lookElsewhere],
+                ] as const
+              ).map(([heading, lines]) => (
+                <div key={heading}>
+                  <h3 className="font-montserrat text-xl font-semibold text-foreground">
+                    {heading}
+                  </h3>
+                  <ul className="mt-4 space-y-3">
+                    {lines.map((line) => (
+                      <li
+                        key={line.lead}
+                        className="font-montserrat text-base leading-relaxed text-muted-foreground"
+                      >
+                        <span className="font-semibold text-foreground">
+                          {line.lead}
+                          {line.detail ? ":" : "."}
+                        </span>
+                        {line.detail ? ` ${line.detail}` : null}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
+          </div>
+        </section>
 
-            <CompareTable scenarios={scenarios} />
-
-            <p className="mt-10 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-              Mifune Console rates, included disk, and pause billing are on the{" "}
-              <Link
-                href="/pricing"
-                className="decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
-              >
-                pricing page <span aria-hidden="true">→</span>
-              </Link>
-            </p>
+        <section className="px-4 pb-16 sm:pb-20" aria-labelledby="other-fits-heading">
+          <div className="mx-auto max-w-6xl">
+            <h2
+              id="other-fits-heading"
+              className="text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
+            >
+              When another provider fits better
+            </h2>
+            <ul className="mt-6 max-w-4xl space-y-3">
+              {alternatives.map((provider) => (
+                <li
+                  key={provider.id}
+                  className="font-montserrat text-base leading-relaxed text-muted-foreground"
+                >
+                  <span className="font-semibold text-foreground">
+                    {provider.name}:
+                  </span>{" "}
+                  {provider.betterFit}
+                </li>
+              ))}
+            </ul>
+            <PublishedTerms rows={scenarios[0].rows} />
           </div>
         </section>
       </main>
