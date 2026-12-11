@@ -20,10 +20,10 @@
         "Hero stays at most 100 words under the stated counting rule",
         "No new fact without a 54a8df5 citation"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: V1-V10 applied, none skipped (grep: no pricing.ts:L2-4 claim, OpenSourceSection.tsx named L131/L222); wc -w 3400 (<=3,400); reasoned: hero 98 at 1280, 100 at 390 under stated rule. Graded in round 1.",
+      "commit": "2d54a12"
     }
   ]
 }
