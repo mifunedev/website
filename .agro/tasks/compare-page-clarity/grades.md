@@ -46,4 +46,5 @@ Rejected findings:
 - "The hero has no CTA" (C4) — the rubric C4 anchor accepts the workload selector as the first actionable element.
 - "D13 hard-codes provider names" (C6) — meta text is static by design; the names trace to `v1.json` provider `name` fields.
 - C9 repetition across §5, §7, §12 — no defect; handled by the growth limit in the fix brief.
+- V6 (skipped by the GRADE-R1 worker) — false: the scope line is 16 words (`v1.json:L4`) plus "Sources verified 2026-12-03." (3) = 19, as the spec says.
 Decision: continue
