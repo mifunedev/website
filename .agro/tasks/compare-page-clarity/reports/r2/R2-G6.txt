@@ -1,0 +1,18 @@
+grader: R2-G6
+score: 0.919
+C1: 0.970 — Goal, scope, new section order and explicit non-goals are all stated. The relabel in billing-scenarios.ts is in scope and does not reach /pricing: the labels render only on the compare page.
+C2: 0.930 — Every decision-bearing current-state claim has a 47e0f03 file:line citation or a named live method. I checked about 15 citations and all were accurate, plus the word counts 37, 46 and 53. Live pixel figures cannot be checked from git.
+C3: 0.920 — The audience is cited (HeroSection.tsx:L88-89, pricing-copy.ts:L389/L417). Q1-Q8 are in order, each with an objection, the defect today and the element that answers it. The free-to-paid path is named and cited. The order and the objections are labeled as inference, with a check after launch.
+C4: 0.900 — It gives exact eyebrow, H1 and subline. The 22 words against a budget of 30 match my count under the stated counting rule. Layout is given for 1280/768/390 and each hero item has a reason. The 390x844 fold claim is a pixel estimate backed by check S3, not shown. The hero has no CTA of its own; the selector is the first action.
+C5: 0.900 — Every element below the hero is accounted for, with its Q, a word budget, exact copy and the 390 table layout. Totals go from 1,157 to 512, and 22+216+131+143=512 checks out. The §5.3 body is data-driven ({betterFit}), not literal copy. The §5.2 word counts are asserted, not shown.
+C6: 0.930 — Each fact has its constant, helper or data line. I checked k=3,4,4,4,4, the two providers that cost less in every workload and the three with larger disks against competitors.test.ts:L32-73 and v1.json; all are correct. Fairness is explicit: the verdict, the §5.2 losses, betterFit per provider and source links.
+C7: 0.920 — There is a destination table for removed detail. Each pinned fact is named with its test file and lines and how it stays true. The footer's "included disk, and pause billing" drop is admitted in D23. Merged hero sentences 1-2 are covered only in §4.
+C8: 0.950 — S1-S14 are binary checks on a local production render. They cover word counts, the fold, no sideways scroll, server HTML figures, JSON-LD, axe contrast in light and dark, keyboard use, and the npm test and check suites.
+C9: 0.850 — Dense and without repeats, with decisions gathered as D1-D24. The heavy shorthand (D-ids, Q-ids, pixel math) makes some sections cryptic for a first read.
+C10: 0.900 — 24 decisions, each with a recommendation, an alternative and a trade-off. Small choices go unlisted: "Sources reviewed" becomes "verified", the "unknown" legend goes, and the scope line moves to sit under the table.
+C11: 0.950 — Title, description, H1, JSON-LD and llm.txt are cited, and each has exact new text or is marked unchanged. The description is 159 characters, which I verified. All five tables are server-rendered, and S6/S9 are binary checks. The drift-scan reasoning for giving llm.txt a link and no figures is cited.
+top_gaps:
+1. C4 — The 390x844 fold is a pixel-arithmetic estimate, not a measured render. The verdict at about 805 px, or about 836 at 4 lines, leaves almost no margin, and the hero itself has no CTA.
+2. C5 — §5.3 copy and §5.2 word counts are asserted from data, not written out, so the 274 word figure can't be checked from the artifact alone.
+3. C10 — Small wording and placement changes are made without a decision entry: "Sources reviewed" becomes "verified", the "unknown" legend goes, and the scope line moves.
+citation_errors: none

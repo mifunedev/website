@@ -84,3 +84,35 @@ Rejected findings:
 - "The fold is an estimate" — the layout does not exist yet; S3 measures it on the build.
 - "D13 hard-codes provider names" — static meta text; names trace to `v1.json` `name` fields (rejected in round 0).
 Decision: stop: STOP-CONVERGED (delta 0.006 <= spread 0.010). Correctness channel: dispatch GRADE-R2 for W1-W3; the cap (3) allows a graded round 2.
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/compare-page-clarity/redesign.md@a992c1bd35bae029f7d72dc336946243c3b8ca6c`. Rubric: v1 at `2d5533713ee98b9b9673c22d2632ae92ead600e9`.
+Edits since the previous round: GRADE-R2 correctness fix W1-W3 (S14 citation scoped to scripts and hand rule stated as an operator rule; "from published prices" removed, hero 22 words, page 512; metered example labelled "(boat)").
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.924 |
+| R2-G2 | 1 | 0.911 |
+| R2-G3 | 1 | 0.918 |
+| R2-G4 | 1 | 0.922 |
+| R2-G5 | 1 | 0.906 |
+| R2-G6 | 2 | 0.919 |
+| R2-G7 | 2 | 0.927 |
+| R2-G8 | 2 | 0.921 |
+| R2-G9 | 2 | 0.927 |
+| R2-G10 | 2 | 0.931 |
+
+n: 10 · mean: 0.921 · min: 0.906 · max: 0.931 · sd: 0.008 · mean_prev: 0.925 · sd_prev: 0.008 · spread: 0.008 · delta: -0.004 · decision: stop
+
+Arithmetic check: all ok (reports.mjs). No outlier (median 0.921, all within 0.050).
+Mean per criterion: C1 0.962 · C2 0.935 · C3 0.918 · C4 0.910 · C5 0.908 · C6 0.920 · C7 0.906 · C8 0.954 · C9 0.842 · C10 0.920 · C11 0.954
+First-gap counts: C4 4/10, C3 3/10, C5 1/10, C6 1/10, C9 1/10
+Top gaps: C4 (0.013), C3 (0.011), C5 (0.011), C6 (0.008), C9 (0.008), C7 (0.008)
+Verified findings (at 47e0f03), correctness channel:
+- X1 C6: §5.2 "A dedicated VM for each node, with 25 GB of disk included" (redesign L128) is false for the 2 GB node: n2 has 20 GB SSD (`public/llm.txt:L35`); n4 and n8 have 25 GB (`L36-37`). The §6 row (L162) cites only n4.
+Rejected findings:
+- "Chip labels total 31 words" (R2-G7) — false: 32 under the whitespace rule (rejected in round 1).
+- "The fold is an estimate", "the hero has no CTA" — rejected in rounds 0 and 1; S3 measures the fold on the build.
+- Small wording choices without D rows ("Sources reviewed" to "verified", legend text, scope line position) — judgment, no operator-level choice; the build story records them.
+Decision: stop: STOP-CONVERGED (delta -0.004 <= spread 0.008). Correctness channel: GRADE-R3 for X1; the cap (3) allows a graded round 3.

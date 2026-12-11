@@ -1,0 +1,18 @@
+grader: R2-G4
+score: 0.922
+C1: 0.950 — Gives the goal (decision information, free-to-paid path, fairness, search coverage), the in-scope files and lines, the order change, and non-goals with citations (no rate, no v1.json, no buildComparison or scenarioCost change, no /pricing, home or /services change, no new event).
+C2: 0.950 — Every decision-bearing current-state claim cites 47e0f03 or names its live method (agent-browser, innerText split, getBoundingClientRect, curl). All 20+ spot-checked citations are accurate. The live numbers cannot be re-checked from the repository.
+C3: 0.920 — Audience cites HeroSection:L88-89 and pricing-copy:L389/L417. Q1–Q8 come in order, each with its hesitation, its defect today and the element that answers it. The free-to-paid path is named. The question order and hesitations are labeled inference, with a check after launch.
+C4: 0.920 — Exact eyebrow, H1 and subline (22 words, my recount matches) under a stated counting rule. A layout is given for 1280, 768 and 390, and each hero cut has a reason. The fold at 390×844 is only an arithmetic estimate, backed by check S3. The hero has no CTA of its own; the selector is the first action.
+C5: 0.920 — The element table maps each current element to an outcome, a question and a word count. Exact §5.1–§5.3 copy recounts correctly (216, 131, 54). The 390 table is specified (table-fixed, 46/28/26 %). Page total 1,157 → 512. betterFit and details word counts depend on the data.
+C6: 0.930 — Each figure and fact maps to a constant, helper or data line, and all check out (k = 3, 4, 4, 4, 4; cheaper and larger-disk sets; $10; 12 h; 25 GB). Fairness is stated explicitly. "Dedicated VM … with 25 GB" applies to n4 and n8 only; n2 has 20 GB (llm.txt:L35), which is acceptable here.
+C7: 0.900 — Each removed fact has a destination, and pinned facts are named with test file and line ranges plus how each stays true. D23 drops the footer's "included disk, and pause billing" wording, and the artifact admits it, but no other page is named for it.
+C8: 0.950 — S1–S14 are binary checks on a local production render. They cover word counts, fold, overflow, server HTML, JSON-LD, axe contrast in light and dark, keyboard use and the test suite. The test files to change are named.
+C9: 0.800 — Dense and mostly free of repetition, but heavy shorthand (D-ids, Q-ids, pixel figures) slows reading. k values and fact sources are repeated across §5.1, §6, §9 and §11.
+C10: 0.930 — 24 decisions, each with a recommendation, an alternative and a trade-off. I found no silent operator-level choice.
+C11: 0.930 — Title, description, H1, JSON-LD and llm.txt are each cited with their current state and the exact new text. The new description is 159 characters, which I checked. All-scenario server rendering keeps the figures crawlable, and S6, S8 and S9 are binary checks.
+top_gaps:
+1. C3 — The question order and hesitations are inferred, not taken from visitor data. Validation waits until after launch.
+2. C4 — The fold claim at 390×844 is a pixel estimate, not a measured mock. The hero has no CTA of its own, so paid intent waits for the verdict row.
+3. C5 — The §5.3 and details word counts depend on live data strings, so the 512 total holds only while v1.json text stays unchanged. There is no budget guard for future data edits.
+citation_errors: none

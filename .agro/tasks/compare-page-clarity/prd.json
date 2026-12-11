@@ -49,6 +49,26 @@
       "rounds": 1,
       "notes": "executed: W1-W3 fixed (diff a992c1b: 1 file, 5 hunks: L56 subline phrase removed, L63/L91 totals 22 and 512, L107 \"(boat)\", L219 citation scoped to S14 scripts + hand rule as operator rule); wc -w 3499; hero 22 words; ste-check no findings.",
       "commit": "a992c1bd35bae029f7d72dc336946243c3b8ca6c"
+    },
+    {
+      "id": "GRADE-R3",
+      "title": "Correctness fix: verified defect X1 of round 2",
+      "priority": 3,
+      "dependsOn": [
+        "GRADE-R2"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "X1 in grades.md Round 2 is fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": ""
     }
   ]
 }
