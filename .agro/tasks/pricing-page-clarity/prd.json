@@ -58,8 +58,10 @@
         "Hero stays <= 55 and billing <= 90 words by the spec's counting rule, and the spec's tallies match",
         "redesign.md word count stays at or below 2,870 words"
       ],
-      "passes": false,
-      "rounds": 0
+      "passes": true,
+      "rounds": 1,
+      "commit": "9a33f1a",
+      "notes": "executed: X1, X2 fixed at source (cloud-pricing L70, faqs L133/L147, pricing-copy L105); wc -w 2870. reasoned: billing 90/90 per spec tally, hero 55 unchanged. Free Beta case drops 'after each pause' to fit the budget. Graded in round 3."
     }
   ]
 }
