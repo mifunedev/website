@@ -1,0 +1,18 @@
+grader: R2-G6
+score: 0.913
+C1: 1.000 — §1 states the goal through the two stories, the in-scope surfaces (/, /pricing, /pricing/compare, /services, docs links) and explicit non-goals (no rate change, no page build, no flagged or unshipped feature, no internal source).
+C2: 0.900 — Nearly every claim has a file:line citation and a status, and the 30+ citations I spot-checked in both repos were accurate. Two framings have no citation: Q7's "documented limits" and the characterization of a hosted coding agent as "a task API". A8's "keeps running" rests only on site copy, which L9 admits.
+C3: 0.920 — The audience is cited (AC principles.md:L154). Q1–Q8 are ordered, each with an objection, a message in the audience's terms and a proof with status. The objections are labeled inferences (L1). The order is a hypothesis with a measurement plan, not a justified sequence.
+C4: 0.950 — The one-line message and A1–A12 cover per-second billing, auto-pause rules, defaults and ranges, opt-in wake and who can wake, the paused-node caps, the n8-only ceiling, the alerts that exist, and the display-only budget marked as no alert. The worked example ($35.19 → $8.36) reproduces from AC rates.v1.json. The 12 free hours sit in §6 rather than in the story table.
+C5: 0.900 — A five-step flow, F1–F9 with status, and F8 (apps, domains) labeled FLAGGED, default off. The story holds on shipped parts (D10). The comparison with a single VPS is cited; the comparison with a hosted coding agent is only partly cited.
+C6: 0.930 — Says plainly that Mifune does not win on price, with cited compare tests. Frames try-before-you-buy as one-time, no card, reviewed beta. Uses the exact seat line. The three-member team example ($42.42 vs boat ≥ $60) traces every input to v1.json or ctest. Names when a cheaper alternative fits better. The boat comparison under-weights boat's 555 included hours per seat in the copy line "boat seat fees alone cost $60".
+C7: 0.880 — Every surface has a cited current state, a precise edit and a word budget, and a visitor order is given. /services gets only one line and no proof link on the page. The docs-links surface gives anchors plus one new section, but the visitor order is compressed into one line.
+C8: 0.880 — Gives queries per story, the page that answers each, keep-titles and canonical rationale with citations, descriptions, schema and FAQ entries, an llm.txt template and a term list. The target queries come with no search-volume evidence. /pricing/compare and /services get no FAQ or structured-data entries.
+C9: 0.920 — S1–S11 are binary, with a git-grep ban list, word caps and 1280/390 px screenshots. The pinned-fact test files are named with line ranges. S6 greps only the diff, so banned terms that already exist on the site are not caught.
+C10: 0.800 — Dense and non-redundant in its decisions. The auto-pause, seat and free-hour facts repeat across §4, §7.2, §8 F-2/F-3 and llm.txt. Heavy short-name and ID shorthand (A/F/O/D/L/Q) makes it slow to read.
+C11: 0.950 — O1–O3 are recorded as decisions already made. D1–D11 each give a recommendation, an alternative and a trade-off. L1–L9 list limitations, including the source conflicts (monthly vs one-time hours, free idle range, cold pause), each with its effect.
+top_gaps:
+1. C2 — Two framings have no citation (Q7 "documented limits"; hosted coding agent as "a task API"), and A8's "node keeps running" has no agro-console proof.
+2. C7 — /services gets one line with no on-page proof link, and the docs-links surface has no visitor-order position or word budget for the new D8 section.
+3. C8 — The target queries are asserted with no search evidence, and /pricing/compare and /services get no FAQ or structured-data entries.
+citation_errors: none

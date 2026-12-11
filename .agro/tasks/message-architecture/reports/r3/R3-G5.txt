@@ -1,0 +1,18 @@
+grader: R3-G5
+score: 0.936
+C1: 1.000 — §1 states the goal, which ties to both stories, the in-scope surfaces including the docs links, and explicit non-goals: no rate change, the page build goes to a later PR, nothing flagged or unshipped is shown as available, and no internal sources are used.
+C2: 0.930 — Nearly every claim has a file:line citation and a status, and 20+ spot checks across both repositories were accurate. Small weak points: the Q7 dogfood claim depends on an operator statement, and L9 admits that agro-console has no source for "n8 keeps running".
+C3: 0.950 — The audience is cited (AC principles.md:L154). Q1–Q8 are ordered and give the objection, a message in audience terms and the proof with status for each, and the objections are labeled inferences (L1). The Q-order is only a hypothesis.
+C4: 0.950 — Story A covers per-second billing, auto-pause defaults and ranges, opt-in wake and who can wake, the pause caps and free days, the narrow n8 ceiling, the low-balance and top-up alerts, the display-only budget and the 12 free hours. The worked example ($35.19 → $8.36) is sourced and the math checks.
+C5: 0.930 — Story B has a one-line message, a 5-step flow built from shipped parts only, F1–F9 with proof and status, F8 marked flagged and off by default, and a states-without-F8 note. The contrast with a hosted coding agent states only the Mifune side.
+C6: 0.950 — The plain stance that Mifune does not win on price cites ctest:L215-226 and L273-279. The free hours are framed as "try before you buy" with no card and a 50-seat reviewed beta, and the seat line is carried. The three-member team example ($42.42 vs $60) uses v1.json and ctest inputs, and the look-elsewhere list is sourced.
+C7: 0.900 — All five surfaces are mapped with a cited current state, exact copy, word budgets, the visitor order and proof anchors. /services gets only one thin edit. The team example on /pricing/compare carries no closed-beta caveat there; the D4 footnote is on /pricing only.
+C8: 0.920 — The spec gives queries per story, the page that answers each, kept titles and canonicals with citations, new descriptions, FAQ entries F-1 to F-3, a schema description, an llm.txt template and a term list. D7 knowingly keeps two terms ("free hours" and "starter hours").
+C9: 0.950 — S1–S11 are binary and per page: HTML strings, word caps, a git-grep for banned phrases, screenshots at 1280 and 390 px, and test and drift commands. Pinned-fact test files are named, mostly with line ranges.
+C10: 0.850 — The text is dense and each decision has one home. The seat line repeats across Q5, O2, §6, §7 and §8, and the heavy ID and abbreviation scheme makes reading slower.
+C11: 0.950 — O1–O3 record decisions already made. D1–D11 each give a recommendation, an alternative and the trade-off, and L1–L9 give limitations with their effect on the spec, including conflicting or stale docs (L2, L3, L7, L8).
+top_gaps:
+1. C7 — /services gets a single 14-word edit and no proof link beyond anchors. The team example on /pricing/compare lacks the closed-beta caveat that D4 puts only on /pricing.
+2. C2 — Two claims rest on non-source proof: Q7 dogfooding (operator statement) and n8 "keeps running" (website only, L9). Neither is fully grounded in agro-console at 51b0738.
+3. C10 — The seat message and the auto-pause facts repeat across five sections, and the dense IDs and abbreviations make it harder to find a decision quickly.
+citation_errors: none

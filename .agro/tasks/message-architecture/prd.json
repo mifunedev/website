@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "task/150-message-architecture",
+  "description": "Message architecture spec for budget control and the software factory, graded with /grade (rubric v1).",
+  "review": true,
+  "issue": 150,
+  "pr": 151,
+  "blocked": null,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V12 and top gaps of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of V1-V12 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "Top gaps C7 (proof link per new claim; docs surface copy and word budget; reason for repeating the seat line) and C8 (descriptions for /pricing/compare and /services; queries for free trial, vs VPS and brain and hands) are addressed",
+        "message-spec.md word count (wc -w) is at most 3,600",
+        "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: V1-V12 fixed (V12 partly false: freePausedDays at L72, plans at L74; cited L70 and L72). C7 proof links, D8 docs section spec (<=120 words), seat repeat reason; C8 compare description, vs-VPS and try-first queries, FAQ F-3; C4 free-start line. IDs renumbered (F9/F10->F8/F9, O4->O3, D10-D12->D9-D11; old D9, F8, O3 removed). wc -w 3599; ste-check no findings; advisor spot-checked A5 cold tier, use-cases README L57, README L16-17, rates L68-L72.",
+      "commit": "ed257170"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Grade fix round 2: verified findings W1-W8 and top gaps of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W8 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "Top gaps addressed: Q-table proofs as file:line (C2/C3), flow steps 1-4 referenced (C5), D8 exact copy, /services in visitor order and anchor citations (C7), title keep reasons (C8), plain trade-off cells (C10/C11)",
+        "message-spec.md word count (wc -w) is at most 3,800",
+        "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: W1-W7 fixed; W8 premise partly false (no src/config constant for idle/paused figures): template names three new constants from AC config.yaml L81/L90/L111. New L8 (plans 7 days hidden), L9 (n8 keeps running: site-only claim). Q-table file:line proofs, flow F-refs, D8 exact copy, anchors cited, title-keep reasons, plain D cells. Trims: §6 team table to prose, §4 free-start line removed. wc -w 3800; ste-check no findings; advisor checked config.yaml L81/L90/L111 and cloud-pricing.ts.",
+      "commit": "cb98734"
+    },
+    {
+      "id": "GRADE-R3",
+      "title": "Grade fix round 3: verified findings X1-X6 and top gaps of round 2",
+      "priority": 3,
+      "dependsOn": [
+        "GRADE-R2"
+      ],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of X1-X6 in grades.md Round 2 is fixed at the source or reported as false with the reason",
+        "Top gaps addressed: per-surface repeat reasons (C7), free-hours A-row (C4), hosted-agent contrast cited or Mifune-side only (C2/C5), repeats cut (C10)",
+        "message-spec.md word count (wc -w) is at most 3,800",
+        "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: X1-X6 fixed (X5 path is apps/web/, not packages/web/). C7 per-surface repeat reasons, home seat repeat removed; C4 A13 free-hours row; hosted-agent contrast Mifune-side only; C10 repeats to ID refs, evidence key spells ID prefixes. wc -w 3800; ste-check no findings; advisor checked A2 CHANGELOG L83 clause and 5 null monthlyRunningCapUsd in rates.v1.json.",
+      "commit": "92e0904"
+    },
+    {
+      "id": "GRADE-C",
+      "title": "Correctness channel after STOP-CONVERGED: defects Z1-Z4",
+      "priority": 4,
+      "dependsOn": [
+        "GRADE-R3"
+      ],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of Z1-Z4 in grades.md Round 3 is fixed at the source or reported as false with the reason",
+        "No other edit",
+        "message-spec.md word count (wc -w) is at most 3,830",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: Z1-Z4 fixed; wc -w 3830; ste-check no findings. Worker deviation: first replacements via a Python string replace in Bash (brief said Edit only); advisor reviewed the full diff (7+/6-) and it matches the brief.",
+      "commit": "cfaa80f"
+    }
+  ]
+}

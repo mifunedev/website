@@ -1,0 +1,18 @@
+grader: R0-G5
+score: 0.902
+C1: 1.000 — §1 states the goal (both stories), the in-scope surfaces including docs links, and explicit non-goals (no rate change, no page build, no FLAGGED or NOT SHIPPED feature presented as available, no internal docs).
+C2: 0.800 — Nearly every claim has a file:line citation and a status, and 20+ spot checks were accurate, but A4 cites `public/llm.txt:L32`, which is about the PAYG wallet and paused days, not "processes and RAM stop", and A4 drops the older-node caveat (only `/home/sandbox` survives) in `AC docs/principles.md:L47-49`.
+C3: 0.950 — The audience is cited (`AC docs/principles.md:L154`, verified), Q1–Q8 are ordered with an objection, a message in the audience's terms and proof for each, and the order is labeled an inference from source.
+C4: 0.880 — Strong on per-second billing, auto-pause defaults and ranges, opt-in wake and who can wake, paused days, the n8-only ceiling, display-only budget and a worked example that recomputes to $8.36 / $35.19 from rates.v1.json; but the 12 free hours sit in §6, not in the story, and wake on request leaves out that a cold-tier node refuses to wake (`AC docs/architecture.md:L2530`).
+C5: 0.950 — The one-line message, a 5-step flow using only shipped parts, F1–F10 with proof and status, apps and domains marked FLAGGED with defaults off, the story still holding without F9, and contrasts with both a VPS and a hosted agent.
+C6: 0.920 — States plainly that Mifune does not win on price and cites ctest:L215-226 and L273-279 (verified). Frames the free hours as try before you buy: one-time, no card, reviewed beta. The seat line has a team example whose inputs trace to `v1.json` and `ctest:L55`. A look-elsewhere list is given; the claim that boat has no pooling is correctly marked unknown.
+C7: 0.850 — Every surface has a cited current state, edits, word budgets and a visitor order, but proof links are named only for home and docs, not for the new `/pricing` limits or the `/pricing/compare` wins, and `/services` gets a single edit.
+C8: 0.880 — Gives target queries per story, answering pages, the titles and canonicals it keeps (cited), home and `/pricing` descriptions, schema and FAQ entries, two `llm.txt` lines and a fixed term list; no descriptions are proposed for `/pricing/compare` or `/services`.
+C9: 0.950 — S1–S11 are binary checks covering server HTML strings, word caps, a banned-phrase grep, screenshots at 1280 and 390 px, and the test and drift commands, and the pinned test files are named with line ranges.
+C10: 0.900 — Compact tables and each decision lives in one place; the auto-pause facts repeat across A2, the §7.2 terms, F-2 and `llm.txt`, but that is copy, not conflict.
+C11: 0.950 — Decisions already made (O1–O4) are recorded; D1–D12 each give a recommendation, an alternative and a trade-off; L1–L7 state limitations and their effect, including the conflict between docs saying monthly and code saying one-time, and the cold-price conflict.
+top_gaps:
+1. C2 — The A4 proof citation `public/llm.txt:L32` does not support the claim, and "a pause keeps the disk" leaves out the older-node limit at `AC docs/principles.md:L47-49`.
+2. C7 — The new `/pricing` budget terms and the `/pricing/compare` wins name no proof link (docs anchor) next to the claim.
+3. C4 — The budget story does not include the 12 one-time free hours (they are in §6 only), and A5 and the proposed wake copy omit that a paused node in cold storage cannot wake on request.
+citation_errors: `public/llm.txt:L32` (cited for A4, "a pause keeps the disk; processes and RAM stop") — the line is about the PAYG wallet, packs and free paused days, not pause semantics.

@@ -1,0 +1,18 @@
+grader: R2-G1
+score: 0.925
+C1: 0.970 — §1 states the goal (two stories carry the choice), the in-scope surfaces including docs links, and explicit non-goals (no rate or data change, no page build, no flagged or unshipped feature, no internal docs).
+C2: 0.900 — All 30+ spot-checked citations in both repositories are accurate, every claim has a status and the live check names its method. A8 "keeps running" has no agro-console source (it rests on site claims, disclosed in L9). A12 NOT SHIPPED has no citation, only a cross-reference to A11.
+C3: 0.930 — Audience is cited (AC principles.md:L154, copy.ts:L397). Q1–Q8 are ordered, each with an objection, a message and proof with status, and are labeled as inferences (L1). Some messages are still feature-phrased, for example Q7 "Per-node rates, prepaid credit, documented limits".
+C4: 0.920 — One line plus A1–A12, covering per-second billing, the idle rule, defaults and ranges, opt-in wake and who can wake, the paused-node cap, the narrow n8 ceiling, existing alerts, the display-only budget, and NOT SHIPPED alerts. The worked example ($35.19 to $8.36) uses cited public rates and recomputes correctly. The 12 free hours sit in Q4 and §6, not in the budget story itself.
+C5: 0.950 — One-line message, a five-step shipped-only flow, F1–F9 with proof and status, F8 marked FLAGGED and default off, an explicit statement that the story holds without F8, and contrasts with a VPS and a hosted coding agent.
+C6: 0.950 — Plainly states that Mifune does not win on price (ctest:L215-226, L273-279). Gives the "try before you buy" frame (no card, 50-seat reviewed beta) and the seat line. The 3-teammate example uses inputs from v1.json and ctest ($42.42 against at least $60), and the look-elsewhere list names better fits. All numbers trace to a source.
+C7: 0.900 — Each surface has a cited current state, exact copy, word budgets and a visitor order, and docs anchors are verified at 8db8e26. The docs "Brain and hands" section (D8) has no word budget. Duplication across surfaces is only asserted as "one linked line", not shown per message.
+C8: 0.920 — Gives queries per story, the answering pages, kept titles and canonicals with citations, new descriptions, a cloudServiceSchema edit, FAQ entries F-1 to F-3, and llm.txt template lines with constants. D7 keeps two terms ("one-time free hours" and "one-time starter hours"), which weakens term consistency.
+C9: 0.950 — S1–S11 are binary (HTML strings, word caps, a git grep for banned phrases, JSON-LD parse, 1280 and 390 px screenshots, drift and test commands). Pinned-fact test files are named, but some have no line ranges.
+C10: 0.850 — Dense, with little padding. Auto-pause figures recur in A2, §7.2, F-2 and llm.txt, and the team example appears in both §6 and §7.3. Heavy shorthand (AC, ctest, D/L/O codes) slows reading.
+C11: 0.920 — D1–D11 each give a recommendation, an alternative and a trade-off, O1–O3 are recorded as made, and L1–L9 give limitations with effects. Some trade-off cells do not say which option each side of the trade-off belongs to.
+top_gaps:
+1. C2 — The A8 "node keeps running at the ceiling" claim has no agro-console citation, and A12 (NOT SHIPPED) has no source citation of its own.
+2. C7 — The docs surface (D8 section) has no word budget, and the per-message rule against repeats is asserted globally, not shown per surface.
+3. C10 — Auto-pause facts and the team example repeat across sections, and the heavy shorthand makes it harder to find decisions.
+citation_errors: none

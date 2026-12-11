@@ -1,0 +1,18 @@
+grader: R1-G1
+score: 0.912
+C1: 0.950 — §1 states the goal through the two stories, the in-scope surfaces including the docs links, and explicit non-goals: no rate change, no page build, no flagged or unshipped feature, no internal source.
+C2: 0.800 — Nearly every claim has a file:line citation and a status, and 20+ spot checks were accurate. Two cited ranges do not hold their full claim: A8 "the node keeps running" and §6 "up to 2 free nodes".
+C3: 0.950 — The audience is cited (AC principles.md:L154). Eight ordered questions each have an objection, an outcome-worded message and a proof, and the order is labeled an inference from source.
+C4: 0.950 — Per-second billing, the idle rule with defaults and ranges, opt-in wake and who can wake, pause allowances, the narrow n8 ceiling, the display-only budget and real alerts all carry status. The worked example ($35.19 → $8.36) recomputes correctly from rates.v1.json.
+C5: 0.930 — Has a one-line message, a 5-step flow from shipped parts only, and an F1–F9 table with proof and status. F8 is flagged default off, D10 says the story holds without it, and there are VPS and hosted-agent contrasts. Flow steps 1–4 do not cite proof inline.
+C6: 0.930 — The stance cites ctest:L215-226 and L273-279, and try-before-you-buy is framed with no card and reviewed beta. The seat line and the 3-teammate example use v1.json/ctest inputs with every source shown, plus look-elsewhere fits. The example reuses a one-operator workload, which the spec flags.
+C7: 0.880 — Each surface has a cited current state, exact copy with word budgets, a visitor order and proof anchors. The docs surface gets only a D8 section outline (≤120 words, no exact copy), and /services gets one edit.
+C8: 0.920 — Has queries per story, answering pages, kept titles and canonicals cited, new descriptions, a cloudServiceSchema change, FAQ entries F-1–F-3, exact llm.txt lines and a fixed term list. Titles are kept rather than proposed per page.
+C9: 0.930 — S1–S11 are mostly binary: HTML strings, word counts, a banned-phrase git grep, 1280/390 px screenshots, and drift and test commands. The pinned-fact test files are named. S10 "no sideways scroll" needs judgment.
+C10: 0.880 — Dense and non-repetitive, with justified repeats (seat line). Heavy shorthand (AC, ctest, copy.ts, D/L/O IDs) slows reading, and A2 and L7 split one range fact across two places.
+C11: 0.950 — D1–D11 each give a recommendation, an alternative and a trade-off. O1–O3 are recorded as made, and L1–L7 state limitations (no visitor data, stale monthly-hours docs, cold-price conflict) with their effect.
+top_gaps:
+1. C2 — A8's "node keeps running" is not in the cited AC monthly-cap.ts:L12-14 or rates.v1.json:L27-35; it is in website copy.ts:L202. The "up to 2 free nodes" cited at AC access-control.md:L74-75, free-tier.ts:L6 and cost.md:L763-769 is not in those lines; AC README.md:L16-17 and config.yaml:L77 hold it.
+2. C7 — The docs-links surface gets only a planned D8 section (≤120 words) with no exact copy. /services carries one 14-word edit and no proof of the factory or budget story beyond links.
+3. C10 — The heavy shorthand and ID cross-references (Dn/Ln/On/An/Fn, AC-prefixed paths) make each decision traceable but slow a first read, and free-node idle ranges appear in both A2 and L7.
+citation_errors: AC packages/shared/src/models/monthly-cap.ts:L12-14 and AC rates.v1.json:L27-35 do not support "the node keeps running" (A8). AC docs/access-control.md:L74-75, AC free-tier.ts:L6 and AC docs/cost.md:L763-769 do not state "up to 2 free nodes" (§6).

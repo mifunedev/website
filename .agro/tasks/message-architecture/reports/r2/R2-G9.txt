@@ -1,0 +1,18 @@
+grader: R2-G9
+score: 0.933
+C1: 0.970 — §1 states the goal, the in-scope surfaces including docs links, and explicit non-goals (no rate change, no page build, no flagged or unshipped feature, no internal source). "One helper and one estimator fix" are in scope and sit a little uneasily beside "no page build here".
+C2: 0.900 — Every claim I sampled is cited and carries a status, and 30+ spot checks across both repositories were accurate. One product claim (A8, the n8 node "keeps running" at the ceiling) has no agro-console proof: it rests on site copy, which the spec admits in L9. A4 also leans partly on site `llm.txt` as product proof.
+C3: 0.950 — The audience is cited (`AC docs/principles.md:L154`). The table gives ordered questions Q1–Q8, each with an objection, a message in the reader's terms, proof and status. The objections are labeled as inferences (L1).
+C4: 0.930 — Has the one-line message, A1–A12 with proof and status, exact cap scope, alerts that exist, the budget stated as display-only, and absent features marked NOT SHIPPED. The worked example from rate-table numbers is verified ($35.19 to $8.36). The 12 free hours are covered in Q4 and §6 but are missing from the budget story's own claim table.
+C5: 0.950 — Has the one-line message, a 5-step flow using only shipped parts, F1–F9 with proof and status, and F8 labeled FLAGGED with default off. The story is stated to hold without F8, with contrasts against a single VPS and a hosted coding agent.
+C6: 0.950 — States plainly that Mifune does not win on price (`ctest:L215-226`, `L273-279`). Free hours are framed as "try before you buy" with no card and a reviewed beta. The seat line is carried with a three-person example from public `v1.json` and test figures ($42.42 vs at least $60). A "Look elsewhere" list is given.
+C7: 0.900 — Each surface has today's state cited, edits with word budgets, proof links, and a visitor order. The D8 docs-section copy has no word budget, and the "one home per message" rule is loose for "no per-seat fee", which appears on three surfaces.
+C8: 0.950 — Has target queries per story with answering pages, descriptions, the schema description, FAQ entries F-1 to F-3, a template for the `llm.txt` lines, a fixed term list with banned variants, and titles and canonicals kept with citations.
+C9: 0.950 — S1–S11 are binary per-page checks: strings in server HTML, word caps, a banned-phrase `git diff` grep, and screenshots at 1280 and 390 px. Pinned test files are named, with line ranges for most.
+C10: 0.850 — Dense and mostly free of repeats. Free hours and the $8.36 example reappear across §2, §3, §4, §6 and §7, and the heavy short-name abbreviations slow reading.
+C11: 0.950 — Made decisions O1–O3 are recorded. D1–D11 give a recommendation, an alternative and a trade-off. L1–L9 state each limitation (no visitor data, stale monthly-hours docs, conflicting docs on cold storage, the ceiling proof) with its effect.
+top_gaps:
+1. C2 — A8's "node keeps running" at the n8 ceiling has no agro-console source; it rests on site copy (L9), and A4 partly cites the site's `llm.txt` as product proof.
+2. C7 — The D8 docs-section copy has no word budget, and "no per-seat fee" repeats across home, `/pricing` and `/pricing/compare` without a stated reason for each repeat.
+3. C10 — Facts repeat across sections (free hours, the $8.36/$35.19 example), and dense abbreviations reduce readability.
+citation_errors: none
