@@ -29,8 +29,9 @@
         "package.json"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "executed: npm test 162 pass on rc.23 pin; cloud-pricing.test rates == RATES_V1; billing-examples.test pins 2.41/35.19/42.42/55.04/56.00/56.10 via estimate(); fixture deleted; check:pricing-drift PASS from package; lint 0. red: node --test billing-examples.test.ts check-pricing-drift.test.mjs exit 1 before the change (fixture-gone assertion; knownFigures needed fixture). reasoned: DISPOSABLE_BOOT_STORAGE_HOURLY_USD 0.003 kept, not in the package.",
+      "commit": "56cf85f"
     },
     {
       "id": "US-002",
@@ -74,8 +75,9 @@
         "package.json"
       ],
       "priority": 3,
-      "passes": false,
-      "notes": ""
+      "passes": true,
+      "notes": "executed: check-pricing-package.test.mjs 7/7 (rc.22<rc.23, rc.9<rc.10, rc.30<1.28.0, equal fresh, exit 1 stale / 0 fresh via fake npm on PATH). reasoned: ci.yml packages: read + NODE_AUTH_TOKEN on npm ci and the check; live run pending package Actions access (CI).",
+      "commit": "3de9c27"
     },
     {
       "id": "US-004",
