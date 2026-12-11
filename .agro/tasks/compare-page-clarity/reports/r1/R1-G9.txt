@@ -1,0 +1,18 @@
+grader: R1-G9
+score: 0.922
+C1: 0.970 — States the goal, with free-to-paid clarity and fairness, the in-scope files and lines, the new section order, and explicit non-goals: no rate, data, formula, page or analytics change.
+C2: 0.930 — Current-state claims cite `47e0f03` lines, or name the live measurement and its method. About 20 spot checks were accurate. The live pixel and word figures are not reproducible from the repo, and `package.json:L13-18` does not support "run on a hand".
+C3: 0.900 — The audience is cited in the repo (`HeroSection.tsx:L88-89`, `pricing-copy.ts:L389`, `L417`). Q1–Q8 each have a hesitation, today's defect and the element that answers it, and the free-to-paid path is named. The order is admitted inference, and some mappings only point to a section (§5.2).
+C4: 0.920 — Gives exact hero copy (25 words, recounted as correct), a stated counting rule, a layout for 1280/768/390, and a reason for each kept or cut hero item. The 390×844 fold claim is an arithmetic estimate, checked later by S3, with the verdict close to the fold edge.
+C5: 0.940 — Every element below the hero is accounted for, with its question, exact copy and counted words (216, 131 and 143 recounted as correct). The 390 table layout is specified, and the page total goes from 1,157 to 515.
+C6: 0.900 — Each figure is traced to a constant, helper or data line. k = 3,4,4,4,4, cheaperEverywhere and largerDisk all check against the test values and the JSON. The losses are shown on the first screen. The D13 description hard-codes provider names with no helper, and each provider's `verifiedOn` moves into a closed `<details>`.
+C7: 0.900 — A destinations table and eight pinned facts with test files and lines are given. Some smaller removals have no stated destination: the "Recurring commitment" wording, "reviewed" changing to "verified", and the hero sentence merge.
+C8: 0.960 — 14 binary checks on a local production render (S1–S14), covering word counts, fold position, crawlable figures, JSON-LD, axe contrast in light and dark, and keyboard use. The affected tests are named.
+C9: 0.850 — Dense and short, and each decision lives once in §12. §7 pinned facts and §9 surfaces overlap, and the heavy shorthand (D-ids, line refs) slows a first read.
+C10: 0.920 — 24 decisions, each with a recommendation, an alternative and a trade-off. A few minor copy changes are made silently: the sr text "(source, new tab)", "Sources reviewed" changing to "verified", and the §5.3 order.
+C11: 0.950 — Title, description, H1, JSON-LD and `llm.txt` are cited, with exact new text (159 characters, verified) and an effect for each. All five tables are server-rendered, and S6 and S9 give binary checks.
+top_gaps:
+1. C3 — The question order and hesitations are inference with no visitor data, and some steps map to a whole section instead of a specific element.
+2. C4 — The 390×844 fold placement of the chips and verdict is an arithmetic estimate, not a measurement, and the verdict sits near the 844 px edge.
+3. C6 — The D13 meta description hard-codes provider names outside the data and helpers, and each provider's `verifiedOn` date leaves the visible view for a closed `<details>`.
+citation_errors: none (minor: `package.json:L13-18` lists scripts but does not support "run on a hand, not this host")

@@ -1,0 +1,18 @@
+grader: R1-G4
+score: 0.924
+C1: 0.970 — Goal, in-scope files and lines, the order change and explicit non-goals (no rate change, no v1.json change, no buildComparison or scenarioCost change, no change to /pricing, home or /services, no new event) are all stated in §1.
+C2: 0.930 — §3 cites each claim at 47e0f03 or names the live measurement and its method. Twelve sampled citations were accurate. The live word counts and pixel positions cannot be checked from the repo, and the fold figures are estimates.
+C3: 0.920 — The audience is cited (HeroSection L88-89, pricing-copy L389/L417). Q1–Q8 are in order, each with its hesitation, today's defect and the element that answers it, and the free-to-paid path is named. The audience groups and the question order are labeled inference, with no visitor data.
+C4: 0.920 — Exact eyebrow, H1 and subline are given: 25 words against a budget of 30, counted with a stated rule (verified 3+5+17). Layout is given for 1280, 768 and 390, and each cut is given a reason. The 390×844 fold claim is an arithmetic estimate, not a measurement. The hero has no CTA of its own; the selector is the first action.
+C5: 0.930 — Every element below the hero has an outcome, a Q link and a word count. The exact §5.1–5.3 copy matches its counts (verdict 22, column note 36, path line 17, scope 19 all verified), and the 390 table layout and the 1,157 → 515 total are given.
+C6: 0.900 — §6 traces every fact to a constant, helper or data line. k=3,4,4,4,4, cheaperEverywhere (Agent 37, DigitalOcean) and largerDisk (exe.dev, boat, DigitalOcean) all check out against the test EXPECTED and v1.json. Fairness is stated explicitly. The hero subline says "from published prices" although several figures are estimates.
+C7: 0.900 — §7 gives a destination for each removed fact and lists the pinned tests and checks with file:line and how each stays true. The definitions paragraph's move to the column note appears only in the §5 table, not in §7.
+C8: 0.950 — Fourteen binary checks (S1–S14) on a local production render cover word counts, the fold, overflow, server HTML, JSON-LD, axe contrast in light and dark, keyboard use and font size. The affected tests are named in §9.
+C9: 0.850 — Each decision lives in one place, with little repetition. It is very compressed: D-codes, "the table edge" and pixel shorthand make the reader cross-reference to follow it.
+C10: 0.950 — D1–D24 each give a recommendation, the alternative and the trade-off, and they cover the H1, CTA, column, section-cut, label, SEO and guard choices. No silent operator choice was found.
+C11: 0.950 — The title, description, H1, JSON-LD and llm.txt are each cited, and the exact new text is given for the description (159 chars, verified) and for the llm.txt line. D12 makes all five scenario tables server-rendered. S6, S8 and S9 are binary checks.
+top_gaps:
+1. C6 — The hero subline says "from published prices", but the verdict counts estimated rows (Agent 37, Daytona, some boat and exe.dev cells), so the hero overstates how firm the figures are.
+2. C4 — The 390×844 and 1280×800 fold positions are hand arithmetic ("estimate"), not measured. The fold claim rests on S3 passing after the build.
+3. C3 — The audience segments and question order are inference with no visitor data. The only validation is a post-launch 28-day event comparison, with no threshold for "a rate falls".
+citation_errors: none

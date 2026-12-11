@@ -1,0 +1,18 @@
+grader: R1-G3
+score: 0.910
+C1: 0.950 — Goal (the operator's scalar, free-to-paid path), in-scope files and line ranges, the order change and explicit non-goals (no rate, data, `buildComparison`, `/pricing`, home, services or analytics change) are all stated in §1.
+C2: 0.920 — Every current-state claim cites `47e0f03` lines or a named live measurement with its method. I checked 20+ citations and all are accurate. Live word counts and pixel positions can't be checked from the repo, but the method is stated.
+C3: 0.920 — The audience is cited (`HeroSection.tsx:L88-89`, `pricing-copy.ts:L389`, `L417`). Q1-Q8 each have a hesitation, a current defect and a mapped element, and the free-to-paid path is named. Order and hesitations are honestly labeled inference, with only a post-launch analytics check behind them.
+C4: 0.900 — Exact eyebrow, H1 and subline, a counting rule, 25 words against a 30-word budget (verified), layouts at 1280/768/390, and a reason for each cut item. The 390×844 fold is only an arithmetic estimate, deferred to S3, and the primary CTA falls below the fold.
+C5: 0.900 — Every element below the hero has an outcome, a C3 question and a word count (I verified 216, 36, 22, 19 and 32). The 390 table layout is specified and the 1,157 → 515 total is given. The `<details>` contents and the `<dl>` labels have no exact copy, and the Mifune mock's "metered $13.14" example (a boat value) is confusing.
+C6: 0.900 — Each fact traces to a constant, helper or data line. I checked k = 3,4,4,4,4, the two "cheaper in every workload" providers and the three larger-disk providers against `competitors.test.ts:L32-73` and `v1.json`, and all are correct. Fairness is explicit (verdict, §5.2 losses, source per row, verified dates). The new helper outputs exist only as a proposal.
+C7: 0.900 — §7 gives a destination for each removed fact, and 8 pinned checks are named by file and line with how each stays true. The dropped footer phrase is only noted in D23. The S14 run is deferred to a hand.
+C8: 0.950 — S1-S14 are binary and measurable on a production render. They cover word budgets, both folds, no sideways scroll, crawlable figures, JSON-LD, axe contrast in light and dark, keyboard use, and the named test and check suites.
+C9: 0.820 — Dense and each decision sits in §12, but k values, fairness points and D-references repeat across §5.1, §6, §9, §11 and §12. The D-number shorthand makes the text hard to read straight through.
+C10: 0.900 — 24 decisions, each with a recommendation, an alternative and a trade-off. A few choices are made only in the body: the verdict's "none is a managed AGRO workspace" clause, dropping the "unknown" legend, and the exact §5.2 bullets.
+C11: 0.930 — Title, description, H1, JSON-LD and `llm.txt` are each cited with an exact effect. The new description is given in full (I verified 159 characters). D12 server-renders all five tables. S6, S8 and S9 are binary checks. The OG image effect is stated only as unchanged.
+top_gaps:
+1. C4 — The 390×844 fold claim is an arithmetic estimate, not a measurement, and the primary CTA ("Request Free Beta") sits below the mobile fold (≈865 px).
+2. C5 — The `<details>` blocks (terms, estimates) and the §5.3 `<dl>` labels have no exact copy, and the Mifune row mock shows a rival's metered value.
+3. C3 — The question order and hesitations rest on inference only. No visitor evidence is cited, and validation waits for a 28-day post-launch analytics comparison.
+citation_errors: none

@@ -27,6 +27,27 @@
       "rounds": 1,
       "notes": "executed: 13 of V1-V14 fixed; V6 skipped as false (scope line recount 16+3=19, v1.json:L4). wc -w 3498 (<=3,500); hero 25 words unchanged; ste-check no findings; diff 07d34ce: 1 file. reasoned: new facts cite 47e0f03 (v1.json operator L65/L83/L112/L144/L172/L206 checked by advisor).",
       "commit": "07d34ce33f6cbc0b21de45c9ae5af77c2a88f0c6"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Correctness fix: verified defects W1-W3 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W3 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "Hero stays at most 30 words under the stated counting rule",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": ""
     }
   ]
 }
