@@ -16,7 +16,6 @@ Status: DRAFT
 - [ ] A helper `autoPausedBrainExample()` (D2) returns the §7.2 example figures ($35.19, $8.36, $5.78, $2.58), and `knownFigures` in `scripts/check-pricing-drift.mjs` includes them.
 - [ ] The estimator "Auto-paused" brain in `src/components/pricing/fleet-estimate.ts` passes `pausedHours = 610` (D3) and shows $8.36.
 - [ ] `npm test` and `npm run check:pricing-drift` exit 0. New cases are in `src/config/pricing-copy.test.ts`, `src/components/pricing/fleet-estimate.test.ts` and `scripts/check-pricing-drift.test.mjs`.
-- [ ] `npm test` and `npm run check:pricing-drift` exit 0, with new cases in `src/config/pricing-copy.test.ts`, `src/components/pricing/fleet-estimate.test.ts` and `scripts/check-pricing-drift.test.mjs`.
 
 ### US-002: Pricing, compare and FAQ copy
 
@@ -27,7 +26,7 @@ Status: DRAFT
 - [ ] `src/app/pricing/page.tsx` adds "Idle nodes pause, and compute stops." to the subline and renders the D2 example after the limits.
 - [ ] `/pricing` server HTML holds "Wake on request", "invite your whole team free", "$8.36" and "Try before you buy" (S2). `/pricing/compare` holds "$42.42" and "$60" in one list item (S3).
 - [ ] `src/data/faqs.ts` adds F-1 to the home FAQ and F-2 and F-3 to the pricing FAQ with the spec §8 text, and `src/data/faqs.test.ts` pins them.
-- [ ] `/pricing` server HTML holds "Wake on request", "invite your whole team free", "$8.36" and "Try before you buy" (S2). `/pricing/compare` holds "$42.42" and "$60" in one list item (S3).
+- [ ] `src/app/pricing/compare/page.tsx` adds the §7.3 seat win, team example, D4 footnote and auto-pause win, and appends "No per-seat fee." to its description.
 - [ ] Verify in browser using agent-browser skill.
 
 ### US-003: Home factory section, services and structured data
