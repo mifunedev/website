@@ -153,6 +153,27 @@ export function homePricingSummary(monthlyPlans: boolean): string {
   return `Free Beta (reviewed access)${paths} — paid nodes from ${entryHourlyLabel}.`;
 }
 
+function homePaidPaths(monthlyPlans: boolean): string {
+  const payg = `Pay-As-You-Go from $${minTopUpUsd}`;
+  return monthlyPlans
+    ? `plans from $${PLUS_PLAN_MONTHLY_USD}/mo or ${payg}`
+    : payg;
+}
+
+export function homeConsoleCard(monthlyPlans: boolean): {
+  summary: string;
+  price: string;
+} {
+  return {
+    summary: `Mifune runs your dedicated VM. Start with ${FREE_TIER_STARTER_HOURS} one-time free hours, no card.`,
+    price: `Then ${homePaidPaths(monthlyPlans)}, nodes from ${entryHourlyLabel}.`,
+  };
+}
+
+export function homeMetaDescription(monthlyPlans: boolean): string {
+  return `Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then ${homePaidPaths(monthlyPlans)}.`;
+}
+
 export function consoleOfferingPricingBullets(monthlyPlans: boolean): string[] {
   return monthlyPlans
     ? [

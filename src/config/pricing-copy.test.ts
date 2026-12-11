@@ -4,7 +4,9 @@ import {
   billingSourcePhrase,
   consoleOfferingPricingBullets,
   eightGbMonthEstimate,
+  homeConsoleCard,
   homeHeroSummary,
+  homeMetaDescription,
   homePricingSummary,
   MONTHLY_PLAN_COPY,
   monthlyCapBillingFacts,
@@ -61,6 +63,8 @@ function allCopy(monthlyPlans: boolean): string[] {
     pricingHeroSummary(monthlyPlans),
     homeHeroSummary(monthlyPlans),
     homePricingSummary(monthlyPlans),
+    ...Object.values(homeConsoleCard(monthlyPlans)),
+    homeMetaDescription(monthlyPlans),
     ...consoleOfferingPricingBullets(monthlyPlans),
     billingSourcePhrase(monthlyPlans),
     ...Object.values(plansSectionCopy(monthlyPlans)),
@@ -94,6 +98,14 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
     homeHeroSummary(false),
     "Free Beta (reviewed access) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
   );
+  assert.deepEqual(homeConsoleCard(false), {
+    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+  });
+  assert.equal(
+    homeMetaDescription(false),
+    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
+  );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
 });
@@ -115,6 +127,14 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   assert.equal(
     homePricingSummary(true),
     "Free Beta (reviewed access), solo monthly plans (Plus $20/mo, Pro $50/mo, Max $100/mo), or Pay-As-You-Go from $10 for small teams, agencies, and orgs — paid nodes from $0.0301/hr.",
+  );
+  assert.deepEqual(homeConsoleCard(true), {
+    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+  });
+  assert.equal(
+    homeMetaDescription(true),
+    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then plans from $20/mo or Pay-As-You-Go from $10.",
   );
   assert.equal(
     pricingPageDescription(true),
