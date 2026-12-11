@@ -1,0 +1,17 @@
+grader: R1-G2
+score: 0.929
+C1: 0.97 — Goal, in-scope surfaces including section order D1, and explicit non-goals (rates, calculator, FAQ, JSON-LD) are stated.
+C2: 0.95 — Eleven or more citations spot-checked at 54a8df5 are accurate. The word counts name their measurement method. The "pricing-copy.ts L190-193" audience cite was not checked.
+C3: 0.88 — The audience is cited. The six-step Q1-Q6 path maps to FAQ objections and to page elements. It says the "stops the visitor" link and the step order are inference, so they are only partly grounded.
+C4: 0.93 — Exact copy, a counted budget (54, which I recounted), a layout per breakpoint, and a keep/cut table with reasons are all given. The 390x844 fold claim rests on a ~512 px estimate, with measurement deferred to S3.
+C5: 0.96 — Exact copy in a meter plus limits format. The 88-word budget recounts correctly against the current 358. All 8 cards are accounted for and mapped to Q1-Q5.
+C6: 0.93 — Nearly every number names a constant or helper with file and line. The derived $35.19 and $0.0301 are traced to the rate table and test pins. Two items, "Dedicated VM" and "Own AI account, no markup", show only an FAQ source and no value.
+C7: 0.94 — The §8 table gives each removed fact a destination, the pinning test file and test name, and why it stays true. Three rows (wallet spend order, AI harness list, 10-node mailto) have no pinning test, which may be correct.
+C8: 0.91 — Ten binary checks (S1-S10) cover word counts, fold, font size, axe contrast in light and dark, keyboard, JSON-LD, and the FAQ panel DOM. They name the affected tests. Mobile fold and contrast are checks only and have not been run.
+C9: 0.88 — Each section carries distinct content. Hero facts recur across §2, §4, §7 and §8, and D4 and D9 partly restate earlier text.
+C10: 0.95 — D1-D9 each list a recommendation and a trade-off. I found no silent operator-level choice.
+top_gaps:
+1. C3 — The "this objection stops the visitor at this step" link and the step order are inference from the FAQ, not grounded evidence.
+2. C4 — The 390x844 fold claim is an estimate (~512 px), not a measurement, so the hero's central promise is unproven.
+3. C9 — Facts are restated across §2, §4, §7 and §8, which adds reading cost.
+citation_errors: none (checked page.tsx L79-105, L283-330, L369-402; features.ts L5-7; package.json L16-18, L23; cloud-pricing.ts L54-74, L134-167; faqs.ts L74, L84, L108-158; HeroSection L89-95; FAQSection L23-28, L40-46, L72; pricing-copy.ts L45, L131-140, L213-215, L312, L324, L349; FleetCalculator L139; fleet-estimate.test.ts L75-77)

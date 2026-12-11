@@ -1,0 +1,17 @@
+grader: R1-G4
+score: 0.923
+C1: 0.97 — Goal, in-scope surfaces including section order (D1), and explicit non-goals are all stated in §1.
+C2: 0.93 — Spot checks of about 25 citations at 54a8df5 all held. The hero/billing line ranges, section-order lines, features.ts L5-7 and package.json L23 are accurate. The 358/105 word counts name their measurement method. The 54-word subline claim cites a range rather than a line.
+C3: 0.82 — The audience is cited (HeroSection L89-95, pricing-copy L131). The ordered Q1-Q6 table has FAQ-recorded objections and a mapped page element for each step. The artifact labels the order and the "stops the visitor" link as inference. Q4's mapped element, the "hero subline", does not mention the ceiling.
+C4: 0.92 — It gives exact copy, a per-breakpoint layout, a counted 54-word budget (recount matches), and a per-item keep/cut table with reasons. The 390x844 fold claim is only an estimate (≈512 px); S3 is deferred to implementation.
+C5: 0.93 — It gives an ol/dl format with exact copy and a per-element word table. The total is 88 against a 358 baseline. All 8 cards are mapped to outcomes and Q numbers. The Ceiling row counts 12 words in the detail, not 13, so the total is off by one, which is immaterial.
+C6: 0.93 — §7 traces each number to a constant, helper or test. I verified the constants in cloud-pricing.ts L55-73 (including L68 free hours, L71 top-ups, and L72-73 low-balance and grace) and pricing-copy L324. The $35.19 and $0.0301 figures are derived values that I checked only by citation, not by recomputing them.
+C7: 0.93 — §8 gives a destination, pinning test and "stays true" reason for each removed fact. The "—" entries (wallet spend order, harness list, 10-node mailto) name no pinning test.
+C8: 0.93 — S1-S10 are binary and cover word counts, fold, font size, axe contrast in light and dark, keyboard use, and JSON-LD/FAQ DOM. §9 names the tests and §10 covers accessibility and SEO. Dark-mode contrast gets only a single check line.
+C9: 0.85 — Sections carry distinct content. The stats and facts show up in §4, §5 and §7 by design, with some overlap between §3 and §4 or §5.
+C10: 0.95 — D1-D9 each have a recommendation and a trade-off. Operator-level choices are surfaced, including the cut of the mailto CTA, the relabelled CTA, the section order and the $35.19 anchor.
+top_gaps:
+1. C3 — Q4 (surprise bill) maps to the hero subline, which carries no ceiling fact. The visitor-stopping objections are inferred from FAQ questions, not shown to be real.
+2. C4 — The mobile fold claim at 390x844 is an estimated stack of heights, not measured.
+3. C5 — The Ceiling word count is off by one (13 stated, 12 counted). Q-mapping is by card, not per kept fact.
+citation_errors: none

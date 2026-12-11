@@ -1,0 +1,17 @@
+grader: R1-G1
+score: 0.927
+C1: 1.000 — Goal, in-scope surfaces including section order D1, and explicit non-goals are all stated in §1.
+C2: 0.950 — The 8 or more citations I checked at 54a8df5 are accurate: page.tsx L79-105, L283-330 and L386-400; features.ts L5-7; package.json L23; cloud-pricing.ts L54-75; faqs.ts L105-158; FAQSection L23-46. The 1280 px word counts rest on a named browser measurement that I could not re-run.
+C3: 0.850 — Audience is cited to HeroSection L89-95 and pricing-copy, and a six-step Q/objection/element table is given. The artifact labels the objection and order as inference. The Q1 and Q4 element mappings ("hero subline", "billing meter and limits") are loose.
+C4: 0.930 — Exact copy, a counted 54-word budget (I recounted it as 54), a per-breakpoint layout and a per-item keep/cut table with reasons are given. The 390x844 fold is only an estimate (about 512 px) and is deferred to measurement check S3.
+C5: 0.950 — Exact copy, an ol/dl format, an 88-word budget (my recount matches) and all 8 current cards accounted for with a Q mapping. The mapping is mostly to Q4, so it is somewhat coarse.
+C6: 0.950 — The §7 table traces each value to a constant or helper with a test pin. Examples: FREE_TIER_STARTER_HOURS at L68, 24 h at L72-73, and 7 paused days at L62. The $35.19 and $0.0301 values are derived from helpers, but I did not recompute them from rates.
+C7: 0.920 — §8 gives a destination, a pinning test file and a "stays true" reason for each removed fact. Several rows have no pinning test ("—"), and the §4 and §5 tables spread this across sections.
+C8: 0.930 — S1-S10 are binary and measurable, and the tests to run are named. Accessibility is covered by S6, S7 and the 12 px minimum, and SEO by the JSON-LD count in S8. Contrast is checked with axe, but the dark-mode method is not specified.
+C9: 0.850 — Each decision is easy to find. Some facts repeat across §4, §5, §7 and §8, and the document is long for its purpose.
+C10: 0.950 — D1-D9 each carry a recommendation and a trade-off. Section order, CTA, mailto cut and the hero anchor are all surfaced.
+top_gaps:
+1. C3 — Objections are inferred from FAQ questions, and the Q1 and Q4 element mappings are loose.
+2. C9 — Facts repeat across the hero table, §7, §8 and the card table, so the document runs long.
+3. C4 — The mobile fold at 390x844 is an unmeasured estimate, not a verified claim.
+citation_errors: none

@@ -1,0 +1,17 @@
+grader: R0-G2
+score: 0.923
+C1: 1.000 — Goal, in-scope surfaces (including section order) and explicit non-goals are all stated in §1.
+C2: 0.920 — Spot checks found the citations accurate. Two minor flaws: `FleetCalculator.tsx:L139` and `fleet-estimate.ts` omit their directories, and I did not verify the `rates.v1.json` lines.
+C3: 0.850 — The audience is cited, and the Q1–Q6 table gives objections and page elements. The step order is not justified. The objections are asserted, not sourced.
+C4: 0.950 — Exact copy, a counted 54-word budget (I recounted it), a per-breakpoint layout and a per-sentence keep/cut table with reasons. The 390x844 fold claim is only an estimate (about 512 px), with check S3 left to verify it.
+C5: 0.900 — Exact copy, a scannable meter plus a limits list, and all 8 cards mapped to decision questions. The 90-word budget has no itemized count, but my recount gives about 86 words plus the heading.
+C6: 0.930 — The §7 table traces nearly every number to a constant or helper (`FREE_TIER_STARTER_HOURS`, `LOW_BALANCE_WARNING_HOURS`, `GRACE_WINDOW_HOURS`, `PLAN_FREE_PAUSED_DAYS`). None contradicts the source. A few traces rest on `rates.v1.json` lines I could not check.
+C7: 0.930 — §8 gives a destination, the pinning test and a "stays true because" note for each removed fact. Four entries (wallet order, AI harness list, 10-node mailto, "Reviewed access") have no pinning test, and some test names were not verified.
+C8: 0.950 — S1–S10 are binary and cover word counts, fold, font size, axe contrast, keyboard use, FAQ JSON-LD and the test commands. The FAQPage count of 10 matches what I counted in `faqs.ts`. Accessibility is covered.
+C9: 0.880 — Sections are mostly distinct, but §4 and §7 restate some facts. The table-heavy format is dense.
+C10: 0.970 — D1–D9 each carry a recommendation and a trade-off. Only the S3 estimate is left implicit.
+top_gaps:
+1. C3 — The decision-path order and the objections are not sourced from the repository (weight 0.14). Q1–Q6 is asserted without evidence that it matches visitor behavior.
+2. C5 — The 90-word billing budget has no itemized count, so "Proposed: 90" cannot be verified from the artifact (weight 0.14). The fold estimate is also approximate, not measured.
+3. C2 and C7 — Some citations lack directory paths, and several §8 rows have no pinning test (weight 0.10 each).
+citation_errors: none found. Verified: `package.json:23`, `features.ts:5-7`, `HeroSection.tsx:89-95`, `page.tsx:79-105`, `page.tsx:283-330`, `page.tsx:386-400`, `cloud-pricing.ts:54-62`, `cloud-pricing.ts:68`, `cloud-pricing.ts:71-73`, `cloud-pricing.ts:158-167`, `FAQSection.tsx:23-28`, `pricing-copy.ts:213-215`, `pricing-copy.ts:324`, `FleetCalculator.tsx:139`, `fleet-estimate.test.ts:75-77`, `page.tsx:266-274`.

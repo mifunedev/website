@@ -1,0 +1,17 @@
+grader: R0-G9
+score: 0.908
+C1: 1.000 — Goal, in-scope surfaces (including section order D1) and explicit non-goals are all stated in §1.
+C2: 0.900 — I checked 10 or more citations at 54a8df5 and all were accurate, including the 54-word subline, `page.tsx:L283-330`, `L79-105`, `L386-400` and `features.ts:L5-7`. Live word counts name their method. Bare `faqs.ts` and `rates.v1.json` have no directory, and the rates file ships inside the package, so it can't be checked at 54a8df5.
+C3: 0.850 — Audience is cited from `HeroSection.tsx:L89-95` and `pricing-copy.ts`. Six ordered questions each have an objection and a page element. The objections are asserted, not sourced.
+C4: 0.950 — Exact copy, a counted budget (54 against a cap of 55, which I re-counted as 54), per-breakpoint layout, a 390x844 fold estimate with check S3, and a keep/cut reason for each hero item. The fold figure is an estimate, not a measurement.
+C5: 0.880 — Exact copy in a meter, a limits list and a link, with all 8 cards accounted for and mapped to Q1–Q5. The stated budget is 90 against 358. My count of the section copy plus the 3-word h2 is about 92, so the budget is slightly understated.
+C6: 0.900 — §7 traces nearly every figure to a constant or helper, and `$35.19` and `$0.0301` are derived from rates. The rates lines come from the npm package rather than the repo, and some lines are cited without a path.
+C7: 0.920 — §8 gives a destination, a pinning test and a reason each fact stays true. `pricingHeroSummary` is deleted with its test lines named. Two rows have no pinning test.
+C8: 0.920 — S1–S10 are binary and measurable, with axe contrast in light and dark, keyboard checks, the JSON-LD question count, and the tests to run. S9 FAQ content checks cover the SEO side.
+C9: 0.850 — Each decision sits in one place. §7 and §8 overlap with the §4 and §5 reason tables, and D4 and the §3 calculator note repeat the $42.42 and $35.19 comparison.
+C10: 0.950 — D1–D9 each have a recommendation and a trade-off. The only silent choice I found is the copy-helper rename, which is an implementation matter.
+top_gaps:
+1. C3 — The visitor objections are asserted and not tied to a repository source or evidence, and the question order is not justified.
+2. C5 — The billing word budget of 90 is probably 92 when the h2 is counted under the artifact's own counting rule, and the counts for each part are not shown.
+3. C2/C6 — Several citations are bare filenames (`faqs.ts`, `rates.v1.json`), and the rates lines can't be verified at 54a8df5 because the file lives in node_modules.
+citation_errors: none

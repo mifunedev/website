@@ -1,0 +1,17 @@
+grader: R1-G7
+score: 0.907
+C1: 0.950 — The goal, the in-scope surfaces (hero, billing section, order via D1, helpers and tests) and explicit non-goals are all stated. One small conflict: the non-goal "no change to the PAYG cards" clashes with D3's optional edit to the PAYG limit line (page.tsx:L234).
+C2: 0.930 — Every current-state claim cites a file and line or names the live measurement method (agent-browser, innerText per section). More than 12 spot checks were accurate, including the 54-word subline, 10 px titles at L392, section order lines, the $42.42 default and the FAQSection hidden/aria-expanded lines. The 390 px state is not measured.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131, L190-193). Six ordered questions each have an FAQ-sourced objection and a mapped page element. Both the objection-to-step link and the order are honestly labeled inference, so they are weakly grounded.
+C4: 0.900 — The exact copy is given and the budget is counted (54 ≤ 55; I recounted and confirmed). Layouts are given for 1280 and 390, and every current hero item has a keep or cut reason. The mobile fold claim is an arithmetic estimate deferred to S3, and no intermediate (md) breakpoint is given.
+C5: 0.910 — The exact copy uses an ol meter, a dl of limits and a link. The count of 88 checked out against the stated rule, well under 358. All 8 cards are accounted for with question tags. The mapping is per card, not per new element.
+C6: 0.900 — Section 7 traces every number to a constant or helper with values and pinning tests, and all checked lines are accurate. The pkg:Ln citations cannot be verified in the repository. "Admins emailed" narrows the source's "org admins and billing managers". "12 hours" silently drops "one-time".
+C7: 0.900 — The destination table names the pinning test for each fact, and every test name checked exists. §9 handles most pricingHeroSummary assertions but misses the pricing-copy.test.ts L127 walletBillingFact(true).title assertion, which breaks when that helper is deleted.
+C8: 0.930 — There are ten binary checks: word counts, the 390×844 and 1280×800 folds, minimum font size, axe contrast in light and dark, keyboard order, FAQPage JSON-LD count (verified: 9 + 1), FAQ DOM strings, and npm test plus the drift check. Affected tests and the SEO impact are named.
+C9: 0.880 — The spec is dense and each decision has one home. Rationale for the cuts is partly restated across §4, §8 and the D table, for example the mailto and the summary.
+C10: 0.880 — Nine decisions each carry a recommendation and a trade-off. A few choices are made silently: the new CTA 2 "Estimate your month", dropping "one-time" and "reviewed access" from the hero stat, and the "no token markup" wording swap (only its word cost appears in D9).
+top_gaps:
+1. C4 — The mobile fold is only an estimated pixel sum (≈512 px) with no measured 390×844 render, and no md breakpoint layout is given.
+2. C3 — The question order and the objection-to-step link are inference and are not grounded in repository evidence beyond the FAQ wording.
+3. C6 — Some proposed wording quietly narrows the source ("Admins" without billing managers, "12 hours" without "one-time"), and the package line citations (pkg:Ln) cannot be checked in the repository.
+citation_errors: none

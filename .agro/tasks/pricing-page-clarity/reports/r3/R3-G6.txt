@@ -1,0 +1,17 @@
+grader: R3-G6
+score: 0.908
+C1: 0.950 — The goal states the operator's scalar. In-scope surfaces are listed, including the D1 section order and helpers/tests. Explicit non-goals cover rates, calculator, FAQ, llm.txt, metadata and JSON-LD.
+C2: 0.950 — Each current-state claim has a 54a8df5 file:line citation or a named measurement method (agent-browser innerText per section). About 25 spot checks were accurate, including the 54-word subline (recounted), 10 px titles at L392, the section order lines and the $42.42 default.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131/L190-193). It lists six ordered questions with FAQ-recorded objections and maps each to a page element. The funnel order and the "stops the visitor" link are labeled inference, not grounded. The Q1 objection comes only from the home FAQ.
+C4: 0.920 — It gives exact hero copy, a 55-word budget (recounted: 55), a layout per breakpoint and a per-item keep/cut table with reasons. The 390x844 fold claim is an arithmetic estimate of about 512 px, deferred to measurement in S3.
+C5: 0.930 — It gives exact meter and limits copy in a scannable ol/dl format, a 90-word budget (recounted: 90, down from 358) and an outcome plus question for each of the 8 cards. Kept facts map to questions at card level, not line by line.
+C6: 0.900 — The §7 table traces each rendered number to a constant or helper with test pins, and every one checked matches the source. "3 free days (Free Beta: 7)" mixes two rules: a per-UTC-month allowance for paid nodes and a 7-day after-each-pause retention for free nodes. The compressed wording can mislead.
+C7: 0.900 — §8 gives each removed fact a destination, a named pinning test or drift check, and the reason it stays true. Several rows have no pin ("—"), which is justified as FAQ unchanged. Destroy goes only to llm.txt.
+C8: 0.930 — It defines ten binary checks on a local render: word counts, the fold at 390x844 and 1280x800, a 12 px minimum font size, axe contrast in light and dark, keyboard order, the 10 FAQPage JSON-LD questions and detail strings present in the DOM. It names the tests to edit and the npm test and pricing-drift runs.
+C9: 0.850 — The spec is dense and each decision is easy to find. The §4 cut table, §5 card table, §8 destinations and §12 decisions overlap partly on the same cuts.
+C10: 0.800 — It lists twelve decisions, each with a recommendation and a trade-off. Some fact drops are not raised as decisions: the "A dedicated VM" card, the continuous-use estimate card, snapshots, and "AGRO workspace" in the hero.
+top_gaps:
+1. C10 — Several page-level fact removals are made in §5 or §4 without a D-entry. These are the dedicated-VM card, the continuous-use estimates, snapshots and the AGRO workspace mention.
+2. C3 — The decision order and the claim that each objection stops the visitor are self-labeled inference. No repository source such as analytics or research ordering grounds them.
+3. C4 — The mobile fold claim is a pixel-sum estimate, not a measured render. It holds only if S3 passes.
+citation_errors: none

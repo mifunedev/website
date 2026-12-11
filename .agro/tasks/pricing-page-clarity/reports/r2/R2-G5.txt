@@ -1,0 +1,17 @@
+grader: R2-G5
+score: 0.944
+C1: 1.000 — The artifact states the goal as the operator's scalar, names the in-scope surfaces (hero, How billing works, section order through D1, helpers and tests), and lists explicit non-goals (no change to rates, calculator math, FAQ, llm.txt or JSON-LD).
+C2: 0.970 — Every decision-bearing current-state claim has a 54a8df5 file:line citation, and the live word counts name their method (agent-browser innerText per section). About 30 spot checks were accurate, including that the subline is 54 words. Some claims are only partly shown by the cited lines.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131/L190-193). Q1-Q6 are ordered, each has an objection taken from an FAQ question, and each maps to a page element. The order and the claim that each objection stops the visitor are labelled inference, not grounded. The Q1 objection comes from the home FAQ only.
+C4: 0.960 — The hero copy is exact and the 55-word budget is met (I recounted it at 55). There is a layout for each breakpoint, the 390x844 fold claim comes with a pixel estimate and is checked by S3, and every current hero item has an outcome and a reason. The fold claim is an estimate, not a measurement.
+C5: 0.950 — The new format is an ol meter, a dl of limits and one link. The copy is exact and the counted budget is 90 against 358 today (I recounted it at 90). All 8 cards are accounted for and mapped to Q numbers. The mapping is per card, not per kept fact.
+C6: 0.950 — §7 traces every rendered number to a constant or helper with tests that pin it. None contradicts the source. One fact is incomplete: the meter's paused-days rule is not scoped to paid nodes, while Free Beta paused nodes cost $0 for 7 days (faqs.ts L133).
+C7: 0.940 — §8 gives each removed fact a destination plus the test or drift check that pins it and why it stays true. A few facts are listed as unpinned ("—"). Dropping card 1 relies on the hero, with no §8 row.
+C8: 0.970 — It gives 10 binary checks on a local render (word counts, fold at 390x844 and at 1280x800, font size, axe contrast in light and dark, keyboard, FAQPage count, DOM presence, npm test and drift check). It also names the test edits and covers SEO/JSON-LD.
+C9: 0.880 — The text is dense and each decision appears in one place. The reasons in the §4 hero table and the §8 destinations are partly repeated in the §12 trade-offs (D3, D5, D7, D12).
+C10: 0.920 — There are 12 decisions, each with a recommendation and a trade-off. Some operator-visible removals are made only through §5 and §8 rows, with no D entry: the continuous-use estimates card ($55.04) and the included 20/25 GB disk.
+top_gaps:
+1. C3 — The order of the decision path and the claim that each objection stops the visitor are inference with no source in the repository (for example analytics or interviews). The Q1 objection comes from the home FAQ, not the pricing FAQ.
+2. C10 — Removing the continuous-use estimate card ($55.04/$56) and the included-disk GB figures from the billing section is an operator-level choice made with no D entry.
+3. C6 — The meter's paused-days line ("3 free days … then $0.14/GB-month") does not say it applies to paid nodes only, while Free Beta paused nodes cost $0 for up to 7 days (faqs.ts L133, L147).
+citation_errors: none

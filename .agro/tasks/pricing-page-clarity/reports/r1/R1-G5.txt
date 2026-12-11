@@ -1,0 +1,17 @@
+grader: R1-G5
+score: 0.918
+C1: 1.000 — Goal, in-scope surfaces including the D1 section order, and explicit non-goals (rates, calculator, FAQ, JSON-LD) are all stated.
+C2: 0.950 — I spot-checked 12 citations at 54a8df5 and all were accurate (page.tsx L79-105, L283-330, L386-393, L234; features.ts L5-7; package.json L23; FAQSection L23-28; FleetCalculator L139; pricing-copy L135-140, L324; faqs.ts L118-158). The artifact does not label the hero 105-word and billing 358-word counts as measured at 54a8df5; it gives method and date, and the counts match the brief.
+C3: 0.850 — Six ordered questions, each with an FAQ-recorded objection and the page element that answers it. The audience cites HeroSection L89-95, which is the homepage hero rather than a dedicated audience statement. The artifact itself says the order and the "stops the visitor" link are inference.
+C4: 0.900 — It gives exact copy, a counted budget (my count of the 54 words matches), per-breakpoint layout, and every current hero item kept or cut with a reason. The 390x844 fold claim rests on an estimate of about 512 px, with measurement deferred to S3.
+C5: 0.920 — It gives exact copy in a meter, limits and link format, with an 88-word counted table against 358 words, and maps all 8 cards to outcomes and Qs. Only Q-level mapping is given for some facts, such as the 60 s minimum.
+C6: 0.930 — A §7 table traces nearly every number to a constant, helper or FAQ line with its pinning test. Some values go through package line references (pkg:Ln) that cannot be verified from the repository. "4 GB node" and "$56" are derived values, and the derivation is cited.
+C7: 0.930 — A §8 table gives a destination, pinning test and stays-true reason per removed fact. A few rows have no pinned test ("—"), such as the wallet spend order and the harness list. Each of those cites the FAQ as its destination.
+C8: 0.920 — S1-S10 are binary and measurable. Tests, the drift check, accessibility (keyboard, axe contrast in light and dark, 12 px minimum) and JSON-LD/SEO are all covered. S3 depends on an implementation-time measurement.
+C9: 0.880 — Mostly non-repeating. The hero copy block, the §7 table and the §8 table overlap somewhat on fact lists, and §3 and §4 repeat some hero facts.
+C10: 0.950 — D1-D9 each have a recommendation and a trade-off. The content cuts are routed through D-numbers, and few choices are silent. The "4 GB node" stat framing and the removal of the "Mifune holds no model credential" statement are not separate decisions.
+top_gaps:
+1. C3 — The audience source is the homepage hero. The order of the steps and the claim that each objection stops the visitor are explicitly inferred, not grounded.
+2. C4 — The mobile fold at 390x844 is an estimate (about 512 px), not a measurement, so the "visible without scroll" requirement is asserted but unproven.
+3. C5 — Some kept facts, such as the 60 s minimum and "per started hour", are mapped to Q3/Q4 in the card table only. The per-fact mapping to decision questions is not explicit.
+citation_errors: none

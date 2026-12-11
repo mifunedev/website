@@ -1,0 +1,17 @@
+grader: R0-G4
+score: 0.893
+C1: 0.950 — Goal, in-scope surfaces including section order, and explicit non-goals are stated. Test and helper changes are covered under "copy helpers and tests".
+C2: 0.900 — Citations I spot-checked match 54a8df5: features.ts L5-7, package.json L23, page.tsx L79-105, L283-330, L386-400, L392, cloud-pricing.ts L54-73 and L143-167, FAQSection L23-28, and fleet-estimate.test L75-77. The rates.v1.json line cites sit in an npm package that is not in the repo, so I could not verify them. Word counts name their method (agent-browser innerText, 2026-12-11).
+C3: 0.800 — The six-step table gives questions, objections and page elements in order. The audience is cited only to hero and pricing-copy lines, with no audience document. The objections are the artifact's own inference and are not sourced.
+C4: 0.920 — Exact copy, counted budget (I recount 54), layout per breakpoint, and per-item keep/cut reasons are all given. The 390x844 fold claim is a pixel-sum estimate with a check (S3), not a measurement.
+C5: 0.850 — Meter, limits and link give a scannable format. All 8 cards are accounted for and mapped to Q. The budget of 90 is claimed "proposed: 90", but my recount of the block is about 88 to 91, depending on whether the h2 and the arrow count. The count is not itemized as the hero's is.
+C6: 0.920 — Section 7 traces nearly every fact to a symbol and line. I recomputed $35.19 (0.0412+0.007=0.0482 × 730 = 35.186) and $0.0301, and both are correct. The rate values rest on an uninspectable package file.
+C7: 0.930 — The destination table names the FAQ, llm.txt and the pinning test names. A few rows show "—" for pinned-by, which is reasonable where no test pins the fact.
+C8: 0.920 — S1-S10 are binary and measurable. The artifact lists the affected tests, a11y (keyboard, contrast in light and dark, minimum font size) and the JSON-LD/SEO impact.
+C9: 0.850 — Sections are mostly distinct. Some facts repeat across the §5 card table, §7 and §8, though each decision is still easy to find.
+C10: 0.920 — D1-D9 each carry a recommendation and a trade-off. A few small choices are made without a listed decision, such as the 10-node email moving to the PAYG line and the "Estimate your month" CTA 2 label.
+top_gaps:
+1. C3 — The audience source is thin and the objections are not grounded in repository evidence such as customer or beta-request data.
+2. C5 — The 90-word budget is not itemized and may be exceeded (I count about 91 with the h2), which leaves almost no margin against S2.
+3. C2 — The rates.v1.json line cites cannot be verified at 54a8df5, because the file is in an npm package. The mobile fold is an estimate, not a measurement.
+citation_errors: none found among about 30 checked. The rates.v1.json:Ln cites were unverifiable and are not counted as wrong.

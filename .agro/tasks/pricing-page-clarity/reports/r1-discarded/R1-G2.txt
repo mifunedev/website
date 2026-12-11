@@ -1,0 +1,17 @@
+grader: R1-G2
+score: 0.940
+C1: 1.000 — Goal, in-scope surfaces (including the section order change, D1) and explicit non-goals (rates, calculator, FAQ, JSON-LD) are all stated in §1.
+C2: 0.950 — Spot checks all matched at 54a8df5: `page.tsx:L79-105`, `L283-330`, `L392`, `features.ts:L5-7`, `package.json:L23`, `FAQSection.tsx:L23-28`, `L72`. The word counts cite a live agent-browser measurement with its method. Two small weaknesses: the hero-stat "$35.19/mo" derivation is not shown in §3, and the audience source is cited to `HeroSection.tsx`, the home hero, not a pricing-specific source.
+C3: 0.900 — A six-step Q1..Q6 table maps each question to an FAQ-recorded objection (line numbers match `faqs.ts`) and to a page element. The artifact labels the order and the "stops the visitor" claim as inference. The audience is sourced from `HeroSection.tsx:L89-95`, not from a pricing source.
+C4: 0.930 — Gives exact copy, a counted budget of 54 (my recount gives 54 and matches the artifact), a layout table for 1280 and 390, and a per-item keep/cut table with reasons. The 390x844 fold claim is an arithmetic estimate (about 512 px), with measurement deferred to S3.
+C5: 0.950 — Gives exact copy as an ol meter plus dl limits, with an 88-word budget (current 358) and a per-element word table. All 8 current cards are mapped to outcomes and to Q numbers. My recount of the step 2 note is 10 words, not 11, which is immaterial.
+C6: 0.950 — The §7 table traces each fact to a constant, helper, test pin and package line. All values I checked match (`LOW_BALANCE_WARNING_HOURS` and `GRACE_WINDOW_HOURS` 24, `FREE_TIER_STARTER_HOURS` 12, `DISK_SIZE_STEP_GB` 10, `MAX_DISK_GB` 500, `PLAN_FREE_PAUSED_DAYS` 7). I did not verify the `RATES_V1` derived numbers ($35.19, $0.0301, $56), which come from the uncommitted package, and the artifact says so.
+C7: 0.930 — §8 gives each removed fact a destination, a pinning test file with test name, and the reason it stays true. A few rows have no pin ("—"), such as the wallet spend order and the AI harness list. I did not verify the test names against the repository.
+C8: 0.950 — S1..S10 are binary and measurable. The artifact names the affected tests and `npm run check:pricing-drift`, and covers keyboard use, contrast in light and dark (axe), the 12 px minimum, and the JSON-LD question count.
+C9: 0.900 — The sections are largely non-overlapping. The §4 cut table, the §5 card table and the §8 destinations table partly restate each other, and the audience Q-table partly repeats the hero elements.
+C10: 0.970 — D1..D9 each have a recommendation and a trade-off. D4 (hero anchor) and D6 (CTA label) are surfaced. I found no silent operator-level choice.
+top_gaps:
+1. C4 — The mobile fold at 390x844 is an estimate (about 512 px), not a measurement, and the word count rests on the artifact's counting rule.
+2. C3 — The audience source is the home hero, not a pricing-specific repository source, and the objection order is inference.
+3. C9 — The cut/outcome tables in §4, §5 and §8 plus the Q-table overlap in what they say.
+citation_errors: none (checked `page.tsx:L79-105`, `L283-330`, `L386-400`, `L392`; `features.ts:L5-7`; `package.json:L16`, `L18`, `L23`; `faqs.ts:L74`, `L108-113`, `L118-158`; `cloud-pricing.ts:L54-75`, `L165-167`; `FAQSection.tsx:L23-28`, `L72`; `HeroSection.tsx:L89-95`)
