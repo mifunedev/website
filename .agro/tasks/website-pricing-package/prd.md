@@ -11,7 +11,7 @@ Status: APPROVED (agro-console console-cost-breakdown US-010, operator brief 202
 **Acceptance Criteria:**
 
 - [ ] `src/config/cloud-pricing.ts` contains no rate literal. Spec rates, disk rates, the running cap, top-up amounts, the minimum billed seconds, and the hours per billing month come from `RATES_V1`.
-- [ ] `src/config/billing-examples.v1.json` is deleted. The scenarios keep their ids, labels, specs, and hours in website code, and their dollar figures come from `estimate()` of the package.
+- [ ] The file `src/config/billing-examples.v1.json` no longer exists. Website code keeps the scenario ids, labels, specs, and hours. `estimate()` of the package gives their dollar figures.
 - [ ] `npm run check:pricing-drift` reads its figures from the package and passes.
 - [ ] Red first: a test that compares a website figure with `estimate()` fails before the change and passes after it.
 
@@ -28,11 +28,11 @@ Status: APPROVED (agro-console console-cost-breakdown US-010, operator brief 202
 
 ### US-003: CI fails on a stale package pin
 
-**Description:** As a maintainer, I want CI to fail when the pinned package is older than the latest published version so that the website does not fall behind.
+**Description:** As a maintainer, I want CI to fail when the pinned package is older than the latest published version. Then the website does not fall behind.
 
 **Acceptance Criteria:**
 
-- [ ] `npm run check:pricing-package` exits 1 when a newer version than the pinned one is published, and exits 0 otherwise. Pre-release versions compare by SemVer.
+- [ ] `npm run check:pricing-package` exits 1 when the registry has a version newer than the pin. Otherwise it exits 0. The check compares pre-release versions by SemVer.
 - [ ] `.github/workflows/ci.yml` installs with `NODE_AUTH_TOKEN` from `GITHUB_TOKEN`, grants `packages: read`, and runs the check.
 - [ ] A unit test covers the version comparison.
 
