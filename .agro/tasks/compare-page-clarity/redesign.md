@@ -85,10 +85,10 @@ The operator supplied no visitor data. This page sends the only custom events (`
 | Cost table (89) | Two figure columns, Mifune first (D6, D7, D21) | Q2, Q5 | 66 |
 | Hero fact line (33) | Scope line | Q5 | 19 |
 | Estimates (52) | Closed `<details>` (D11) | Q5 | 3 |
-| Terms (361), fit cards (450) | §5.2, §5.3, closed `<details>` (D10, D22) | Q4, Q6, Q8 | 274 |
+| Terms (361), fit cards (450) | §5.2, §5.3, closed `<details>` (D10, D22) | Q4, Q6, Q8 | 275 |
 | Footer link (14) | Path line link (D23) | Q7 | 0 |
 
-**Page total: 1,157 → 512** (default scenario): hero 22, cost tool 216, §5.2 131, §5.3 143.
+**Page total: 1,157 → 513** (default scenario): hero 22, cost tool 216, §5.2 132, §5.3 143.
 
 ### 5.1 Cost tool (`CompareTable.tsx`)
 
@@ -125,7 +125,7 @@ The operator supplied no visitor data. This page sends the only custom events (`
 [ul]  A managed AGRO workspace: Mifune operates it, and you operate your agents and repositories.
       No fixed monthly fee and no per-seat fee: org members share one prepaid wallet.
       Prepaid credit that never expires.
-      A dedicated VM for each node, with 25 GB of disk included.
+      A dedicated VM for each node, with 20 to 25 GB of disk.
       A way out: move the workspace to self-hosted AGRO.
 [h3]  Look elsewhere for
 [ul]  The lowest cash cost: {cheaperEverywhere} cost less for every workload above.
@@ -134,7 +134,7 @@ The operator supplied no visitor data. This page sends the only custom events (`
       A published CPU class: Mifune does not publish one.
 ```
 
-Two columns at `lg`, one below. Words: 9 + 4 + 54 + 3 + 61 = 131. No sign-up line: `v1.json` has no rival sign-up terms.
+Two columns at `lg`, one below. Words: 9 + 4 + 55 + 3 + 61 = 132. No sign-up line: `v1.json` has no rival sign-up terms.
 
 ### 5.3 Other fits
 
@@ -159,7 +159,7 @@ Words: 5 + 12 + 120 + 6 = 143; `betterFit` 24, 21, 25, 25, 25 in data order (`v1
 | Who operates what | Mifune `v1.json:L83`; others `L65`, `L112`, `L144`, `L172`, `L206` |
 | No fixed or seat fee, shared wallet | `commitmentCents: 0` (`competitors.ts:L183`); `v1.json:L79` |
 | Credit never expires | `competitors.ts:L246` |
-| Dedicated VM; 25 GB disk | `v1.json:L78`; `planBySpec("n4").diskGb` (`competitors.ts:L240-245`), 25 GB in `public/llm.txt:L36` |
+| Dedicated VM; 20 to 25 GB disk | `v1.json:L78`; `planBySpec` (`competitors.ts:L240-245`); `public/llm.txt:L35-37` |
 | Move to self-hosted AGRO | `v1.json:L86` |
 | `{cheaperEverywhere}`: Agent 37 Cloud, DigitalOcean Basic with self-hosted AGRO | New helper `cheaperInEveryWorkload`; values in `competitors.test.ts:L32-73` |
 | `{largerDisk}`: exe.dev Personal, boat, DigitalOcean Basic with self-hosted AGRO | New helper `largerDiskAt4Gb` over `v1.json:L49`, `L96`, `L128`, `L157`, `L190`; estimated sizes excluded |
