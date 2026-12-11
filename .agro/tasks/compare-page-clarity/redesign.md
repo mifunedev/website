@@ -53,14 +53,14 @@ The operator supplied no visitor data. This page sends the only custom events (`
 ```
 [p eyebrow]  Workload cost comparison
 [h1]         Compare Mifune Console by workload.
-[p]          Pick a workload to see this month's cost on Mifune Console and five alternatives, from published prices.
+[p]          Pick a workload to see this month's cost on Mifune Console and five alternatives.
 ```
 
 `countWord(data.providers.length - 1)` gives "five" (`cloud-pricing.ts:L77-81`; `v1.json:L35-211`). The selector under the hero is the first action.
 
 **Counting rule** (all sections): whitespace split of rendered `innerText`. `$35.19`, `+` and hyphen compounds are one word. sr-only text counts. `aria-hidden` icons and closed `<details>` content add none.
 
-**Budget ≤ 30; proposed 25:** eyebrow 3, H1 5, subline 17.
+**Budget ≤ 30; proposed 22:** eyebrow 3, H1 5, subline 14.
 
 | Breakpoint | Layout |
 | --- | --- |
@@ -88,7 +88,7 @@ The operator supplied no visitor data. This page sends the only custom events (`
 | Terms (361), fit cards (450) | §5.2, §5.3, closed `<details>` (D10, D22) | Q4, Q6, Q8 | 274 |
 | Footer link (14) | Path line link (D23) | Q7 | 0 |
 
-**Page total: 1,157 → 515** (default scenario): hero 25, cost tool 216, §5.2 131, §5.3 143.
+**Page total: 1,157 → 512** (default scenario): hero 22, cost tool 216, §5.2 131, §5.3 143.
 
 ### 5.1 Cost tool (`CompareTable.tsx`)
 
@@ -104,7 +104,7 @@ The operator supplied no visitor data. This page sends the only custom events (`
 [table]       sr caption: Monthly cost by provider for: {label}
               Provider | New cash | Fixed monthly fee
               Mifune Console ↗ | $35.19 | $0.00    (highlighted)
-              other rows by new cash, lowest first; second line "metered $13.14" or "not metered" when it differs
+              other rows by new cash, lowest first; second line when it differs: "metered $13.14" (boat) or "not metered"
 [p]           New cash: what you pay this month, with any minimum pack, seat or plan fee, and no one-time credits. Fixed monthly fee: what you pay at zero use. Metered: the usage value. "est." marks an estimate.
 [p]           {data.scope} Sources verified {data.reviewedOn}.
 [details]     How we estimate → "{provider}: {cost.estimate}" per estimated row
@@ -216,7 +216,7 @@ A new helper `compareStartPath(monthlyPlans)` in `pricing-copy.ts` builds the pa
 - **`pricing-copy.ts`, `pricing-copy.test.ts`:** add `compareStartPath`; assert both strings.
 - **`src/config/monthly-plans-guard.test.ts:L21-26`:** add `page.tsx` and `CompareTable.tsx` to `PRICING_SOURCES` (D17).
 - **`generate-llm-txt.mjs`, `public/llm.txt`:** D15.
-- **Run** S14 on a hand, not this host (`package.json:L13-18`), then a production render for §11.
+- **Run** S14 (`package.json:L13-18`) on hand `agro-sbx-dev-001`, not the brain host (operator rule), then a production render for §11.
 
 ## 10. Accessibility
 
