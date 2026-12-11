@@ -101,3 +101,10 @@ Rates, packs, the cap and the free tier. Calculator math. FAQ text, plan and PAY
 - [ ] The operator approves the merge to master.
 
 ## Lessons
+
+- L1: `/code-review` medium on PR #141 reported no finding. Outcome: dropped, because there is nothing to fix.
+- L2: CI failed only at `check:pricing-package`, because the pin 1.28.0-rc.23 trailed the registry (rc.25). Test, lint and the build passed in the same run (48746921208). Outcome: fixed in this PR (56fe279, rc.25 pin). The tests that pin `$35.19`, `$0.0301` and `$0.0184` pass on rc.25, so the hand render stands.
+- L3: At 390 px the `$35.19/mo` stat overflowed into its label. Evidence: the hand render of 6b1ea9c. Outcome: fixed in this PR (439ef12, `min-w-28 whitespace-nowrap`).
+- L4: axe reports 10 light-theme `color-contrast` nodes in the Pay-As-You-Go card of the plans section. Evidence: `evidence/manual-review.md` S6. Outcome: dropped, because this PR does not change that card.
+- L5: The operator supplied no visitor data. The visitor objections in `redesign.md` §2 are an inference from the FAQ. Outcome: dropped as an open limitation in the PR body.
+- L6: PR #143 and PR #145 also edit `allCopy()` in `src/config/pricing-copy.test.ts`. Outcome: dropped; the second PR to merge rebases on the first.
