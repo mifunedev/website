@@ -45,10 +45,10 @@
         "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
         "ste-check reports no findings"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": null
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: W1-W7 fixed; W8 premise partly false (no src/config constant for idle/paused figures): template names three new constants from AC config.yaml L81/L90/L111. New L8 (plans 7 days hidden), L9 (n8 keeps running: site-only claim). Q-table file:line proofs, flow F-refs, D8 exact copy, anchors cited, title-keep reasons, plain D cells. Trims: §6 team table to prose, §4 free-start line removed. wc -w 3800; ste-check no findings; advisor checked config.yaml L81/L90/L111 and cloud-pricing.ts.",
+      "commit": "cb98734"
     }
   ]
 }
