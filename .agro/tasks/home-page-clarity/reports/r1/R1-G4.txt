@@ -1,0 +1,20 @@
+grader: R1-G4
+score: 0.928
+C1: 0.950 — §1 states the goal (the operator's scalar, the free-to-paid path in the hero, search and answer-engine coverage), the scope including section order, and explicit non-goals (no rate, pack, cap or free-tier change, no /pricing, llm.txt, nav or footer change); the one exception (D8) is named.
+C2: 0.950 — Live measurements name their method (agent-browser, innerText whitespace count per section). Spot-checked citations are accurate (features.ts L5-7, HeroSection L82/L86/L88-95/L111/L127-129/L167, layout.tsx L23-26/L104-105, page.tsx L21-40, CTASection L124/L173/L281-282, monthly-plans-guard L24, OpenSourceSignalSection L38). The pixel and y-position figures cannot be re-checked from source.
+C3: 0.900 — The audience is cited (HeroSection L93-95, pricing-copy L131, offerings L55-56/L74-75). Q1–Q7 each have an objection and a page element, and the free-to-paid path is explicit. The question order and the objections are inference from faqs.ts; the artifact says so, but no visitor data supports them.
+C4: 0.950 — Exact hero copy for both cards, a stated counting rule, a budget of ≤100 that the copy meets (I recounted 98/100), a layout per breakpoint, and a reason for every kept or cut hero item. The 390×844 fold claim is an arithmetic estimate, backed by the binary check S3 rather than a render.
+C5: 0.930 — Every section below the hero has an outcome tied to a Q, exact copy and a counted budget (recounted correctly), and the page total goes from 1,023 to 269. The rewritten FAQ answer has no word count because the panel is collapsed. The star stat count assumes a numeric starCount; the "Count unavailable" fallback adds a word.
+C6: 0.950 — §6 traces every number to a constant or helper (FREE_TIER_STARTER_HOURS L68, TOP_UP_AMOUNTS_USD L71, entryPlan L138-141, minTopUpUsd/entryHourlyLabel L40/L42, the 35.19 scenario at billing-examples.test L59). The plans-on line names "$20/mo" without naming the helper that renders it.
+C7: 0.900 — §7 names a destination for each removed fact, the pinned tests with line numbers (pricing-copy.test L62-63/L93-96/L111-118, the llm.txt generator test, monthly-plans-guard L24) and why each stays true. Several rows show "—" for the pin without saying explicitly that no test pins them.
+C8: 0.950 — S1–S11 are binary checks on a production render, covering hero and page word counts, the fold, h1 and metadata, JSON-LD, axe contrast in light and dark, keyboard order and minimum font size. §9 names the affected tests. It does not mention the existing `check:ste` script (package.json L15) for the prose changes.
+C9: 0.850 — Dense and mostly non-repeating, but the D-table restates the §4/§5 trims (D15, D16). D2's "(alternative)" lists a different H1 than the one §4 keeps, which can read as a conflict.
+C10: 0.900 — D1–D17 each give a recommendation and a trade-off. The question order, chosen by inference, is not raised as an operator decision. The D2 alternative is ambiguous.
+C11: 0.950 — §8 gives the current title, description, H1, JSON-LD blocks and llm.txt word count (1,278 verified), all cited. It states the exact new title and description and how openGraph/twitter are handled, and S6 and S7 check the result as binary checks.
+top_gaps:
+1. C3 — The question order and the objections are inferred from FAQ text with no visitor data or ranking evidence, so the decision path is not grounded.
+2. C5 — The rewritten FAQ answer has no word count, and the star stat count does not cover the "Count unavailable" fallback.
+3. C7 — Several removed facts show "—" for the pin without saying whether no test or drift check guards them.
+citation_errors: none
+
+I spot-checked about 30 citations at 54a8df5. All supported their claims, including the claims that no "AI"/"token" string appears in the home section files and that only PricingSection.tsx and the unused pricing.ts consume cloudOptions/supportOffering. I recounted the hero and section word budgets and they match.

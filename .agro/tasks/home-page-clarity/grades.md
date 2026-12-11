@@ -41,3 +41,37 @@ Rejected findings:
 - C3 question order is inference with no visitor data (R0-G6, R0-G9, R0-G10): no visitor data exists to supply; operator directive 2026-12-11 records the inferred objections as an open limitation. Only the wording fix V5 applies.
 - Mobile fold is an estimate, not a measurement (R0-G2, R0-G4, R0-G6, R0-G8): no build on the brain; S3 measures it on the hand after implementation. Not fixable in the spec.
 Decision: continue (baseline; fix round 1).
+
+## Round 1 (rubric v1)
+
+Artifact: `.agro/tasks/home-page-clarity/redesign.md@2d54a124259009590f111842239ec82233162e23`. Rubric: v1 at `24315e65ce1716541dff9cd7c69276eb6d7c7e17`.
+Edits since the previous round: V1-V10 fixed (GRADE-R1, 2d54a12): dead exports after PricingSection deletion decided, OpenSourceSection wrapper named, test pins corrected, analytics statement cited, §6 facts added, D8 exception stated, D16-D17 added, counts itemized, removed-item destinations; recommendation column and repeated word deltas cut (file 3,400 words).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.902 |
+| R1-G2 | 1 | 0.903 |
+| R1-G3 | 1 | 0.939 |
+| R1-G4 | 1 | 0.928 |
+| R1-G5 | 1 | 0.898 |
+| R1-G6 | 2 | 0.903 |
+| R1-G7 | 2 | 0.916 |
+| R1-G8 | 2 | 0.942 |
+| R1-G9 | 2 | 0.894 |
+| R1-G10 | 2 | 0.932 |
+
+n: 10 · mean: 0.916 · min: 0.894 · max: 0.942 · sd: 0.018 · mean_prev: 0.915 · sd_prev: 0.014 · spread: 0.018 · delta: 0.001 · decision: stop
+
+Arithmetic check: all ok. No outlier (median 0.910; all within 0.050).
+Mean per criterion: C1 0.961 · C2 0.910 · C3 0.893 · C4 0.934 · C5 0.931 · C6 0.938 · C7 0.913 · C8 0.951 · C9 0.738 · C10 0.891 · C11 0.954
+First-gap counts: C3 6/10, C9 3/10, C2 1/10
+Top gaps: C3 (0.015), C9 (0.013), C4 (0.009), C2 (0.009), C5 (0.008), C10 (0.008), C7 (0.007)
+Verified findings:
+- W1 (defect, introduced in 2d54a12) D2 reads "Keep the H1 ("Persistent workspaces for your coding agents.")". The current and kept H1 is "A portable home for autonomous coding agents." (`HeroSection.tsx:L89`, redesign §4 L47). At 3e37764 the row read "keep it, or <alternative>"; dropping the recommendation column garbled it — redesign.md L253.
+- W2 (false citation) §6 traces the star-count fallback to `github.ts:L28` (`fallbackStars: 21`, repo grid). The rendered fallback is "Count unavailable" (`OpenSourceSignalSection.tsx:L9-11`), two words the stat's budget omits — redesign.md L182, §5.3.
+- W3 (contradiction) "the new code has no number literal" (L166) while the kept contact copy keeps the literal "24 hours" (`CTASection.tsx:L124`).
+Rejected findings:
+- Q4 cites pricing-FAQ lines `faqs.ts:L132`, `L146` (R1-G10): §2 sources the questions from `src/data/faqs.ts`, which holds both sets; the citation is accurate.
+- "nodes from $0.0301/hr" drops "paid" (R1-G10): the line follows "Then Pay-As-You-Go from $10", so it describes paid nodes.
+- C3 order is inference; mobile fold is an estimate: as in Round 0 (operator: open limitation; S3 measures on the hand).
+Decision: stop: STOP-CONVERGED. Correctness channel: W1-W3 go to fix story GRADE-R2; the --rounds cap (3, 1 used) allows a graded round 2.

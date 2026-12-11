@@ -24,6 +24,26 @@
       "rounds": 1,
       "notes": "executed: V1-V10 applied, none skipped (grep: no pricing.ts:L2-4 claim, OpenSourceSection.tsx named L131/L222); wc -w 3400 (<=3,400); reasoned: hero 98 at 1280, 100 at 390 under stated rule. Graded in round 1.",
       "commit": "2d54a12"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Correctness fix: W1-W3 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/home-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W3 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "redesign.md word count (wc -w) is at most 3,400",
+        "No other change"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
     }
   ]
 }

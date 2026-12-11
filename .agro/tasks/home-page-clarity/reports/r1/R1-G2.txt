@@ -1,0 +1,18 @@
+grader: R1-G2
+score: 0.903
+C1: 0.950 — The goal, the in-scope list (sections, order, metadata, two FAQ answers, helpers and tests) and explicit non-goals (rates, /pricing, llm.txt generator, nav and footer) are stated. The D8 exception is named.
+C2: 0.900 — Current-state claims cite 54a8df5 or name the live agent-browser method. All 20+ citations I spot-checked are accurate. The live y-positions and word counts cannot be reproduced from the repository, and the claim "no AI/token string in home files" names no method.
+C3: 0.880 — The audience is cited (HeroSection L93-95, pricing-copy L131, offerings L55-56/L74-75). Questions Q1-Q7 are tied to FAQ lines, each with an objection, a page element and the free-to-paid path. The question order and the objections are labeled inference with no visitor data.
+C4: 0.900 — Exact hero copy is given, with a stated counting rule and a budget table. My recount confirms 98 words. A layout is given per breakpoint, and every hero item is listed as kept or cut with a reason. The 390x844 fold is an arithmetic estimate, with S3 as the check.
+C5: 0.900 — Every section below the hero has an outcome, a Q tie, exact copy and a counted budget. The totals reconcile (1,023 → 269 = 98+38+29+36+45+23). The new FAQ answer text is not word-counted, which is acceptable because the panels are hidden.
+C6: 0.920 — §6 traces every price and product fact to a constant, helper or line, with test pins (FREE_TIER_STARTER_HOURS L68, TOP_UP_AMOUNTS_USD, entryPlan, 0.0301 pin). The new meta-description wording "Isolated, persistent workspaces" is not traced row by row.
+C7: 0.900 — §7 names a destination for each removed fact, the pinning test files and lines, and why each fact stays true. Several rows mark the pinning test as "—" without saying whether any test covers that fact.
+C8: 0.900 — There are 11 binary checks on a production render (word counts, fold rects, strings, JSON-LD, axe contrast in light and dark, keyboard order, font size) plus the named test and guard edits. The run list omits `check:ste` from package.json.
+C9: 0.850 — The spec is dense, and each decision sits in one D-row. The notation is terse to the point of being cryptic in places, the D2 alternative in parentheses is easy to misread as the H1, and some prices repeat across §2, §4, §5.4 and §8.
+C10: 0.900 — §12 lists D1-D17, each with a recommendation and a trade-off. Explicit alternatives are mostly absent. Minor copy choices (card naming "AGRO open source", eyebrow wording) are bundled into D15 and D16 rather than set out on their own.
+C11: 0.950 — Title, meta description, H1, five JSON-LD blocks and llm.txt (1,278 words, verified) are cited, each with its effect and exact new text. Crawlability of quoted facts is addressed, and S6 and S7 give binary checks.
+top_gaps:
+1. C3 — The question order and the objection at each step are inference with no visitor data or analytics to ground them, and no plan to validate them.
+2. C4 — The 390x844 fold claim rests on an additive pixel estimate, not a measured mock, so "CTA above the fold" stays unproven until S3 runs.
+3. C2 — The live y-positions and word counts are unreproducible snapshots, and "no AI/token string in home files" states no search method.
+citation_errors: none
