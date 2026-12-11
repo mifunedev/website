@@ -1,0 +1,92 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { delimiter, dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+import {
+  compareSemver,
+  newerVersions,
+  PACKAGE,
+  pinnedVersion,
+} from "./check-pricing-package.mjs";
+
+test("prerelease numbers compare numerically", () => {
+  assert.equal(compareSemver("1.28.0-rc.22", "1.28.0-rc.23"), -1);
+  assert.equal(compareSemver("1.28.0-rc.9", "1.28.0-rc.10"), -1);
+  assert.equal(compareSemver("1.28.0-rc.10", "1.28.0-rc.9"), 1);
+});
+
+test("a release outranks its prereleases", () => {
+  assert.equal(compareSemver("1.28.0-rc.30", "1.28.0"), -1);
+  assert.equal(compareSemver("1.28.0", "1.28.0-rc.30"), 1);
+  assert.equal(compareSemver("1.28.0", "1.28.1-rc.1"), -1);
+});
+
+test("SemVer 2 prerelease precedence rules hold", () => {
+  const ordered = [
+    "1.0.0-alpha",
+    "1.0.0-alpha.1",
+    "1.0.0-alpha.beta",
+    "1.0.0-beta",
+    "1.0.0-beta.2",
+    "1.0.0-beta.11",
+    "1.0.0-rc.1",
+    "1.0.0",
+    "1.0.1",
+    "1.1.0",
+    "2.0.0",
+  ];
+  for (let i = 0; i < ordered.length - 1; i += 1) {
+    assert.equal(compareSemver(ordered[i], ordered[i + 1]), -1, ordered[i]);
+  }
+  assert.equal(compareSemver("1.0.0+build.1", "1.0.0+build.2"), 0);
+});
+
+test("equal versions are fresh", () => {
+  assert.equal(compareSemver("1.28.0-rc.22", "1.28.0-rc.22"), 0);
+  assert.deepEqual(newerVersions("1.28.0-rc.22", ["1.28.0-rc.21", "1.28.0-rc.22"]), []);
+});
+
+test("newer published versions are listed", () => {
+  assert.deepEqual(
+    newerVersions("1.28.0-rc.22", ["1.27.0", "1.28.0-rc.22", "1.28.0-rc.23", "1.28.0"]),
+    ["1.28.0-rc.23", "1.28.0"],
+  );
+});
+
+test("the pin is read from package.json as an exact version", () => {
+  assert.equal(pinnedVersion({ dependencies: { [PACKAGE]: "1.28.0-rc.22" } }), "1.28.0-rc.22");
+  assert.throws(() => pinnedVersion({ dependencies: { [PACKAGE]: "^1.28.0" } }));
+  assert.throws(() => pinnedVersion({ dependencies: {} }));
+});
+
+const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "check-pricing-package.mjs");
+const PINNED = pinnedVersion(
+  JSON.parse(readFileSync(join(dirname(SCRIPT), "..", "package.json"), "utf8")),
+);
+
+function runWithPublished(versions) {
+  const bin = mkdtempSync(join(tmpdir(), "pricing-package-"));
+  try {
+    const npm = join(bin, "npm");
+    writeFileSync(npm, `#!/bin/sh\nprintf '%s' '${JSON.stringify(versions)}'\n`);
+    chmodSync(npm, 0o755);
+    return spawnSync(process.execPath, [SCRIPT], {
+      encoding: "utf8",
+      env: { PATH: [bin, "/usr/bin", "/bin"].join(delimiter) },
+    });
+  } finally {
+    rmSync(bin, { recursive: true, force: true });
+  }
+}
+
+test("the check exits 1 when the registry has a newer version and 0 otherwise", () => {
+  const stale = runWithPublished([PINNED, "99.0.0-rc.1"]);
+  assert.equal(stale.status, 1, stale.stderr);
+  assert.match(stale.stderr, /99\.0\.0-rc\.1/);
+  const fresh = runWithPublished(["0.0.1", PINNED]);
+  assert.equal(fresh.status, 0, fresh.stderr);
+});
