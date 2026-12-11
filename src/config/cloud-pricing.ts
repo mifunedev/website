@@ -1,4 +1,4 @@
-import { RATES_V1 } from "@mifunedev/pricing";
+import { estimate, RATES_V1, type RatesV1 } from "@mifunedev/pricing";
 import { CAP_PUBLISHED } from "./billing-cap.ts";
 
 export type NodeSpec = "n2" | "n4" | "n8" | "n16" | "n32" | "n64";
@@ -166,14 +166,42 @@ export const cappedPlans: CloudNodePlan[] = cloudNodePlans.filter(
   (plan) => monthlyRunningCapUsd(plan) !== null,
 );
 
-function nodeMonthTenThousandths(
-  plan: CloudNodePlan,
+export function withoutRunningCaps(rates: RatesV1): RatesV1 {
+  return {
+    ...rates,
+    specs: Object.fromEntries(
+      Object.entries(rates.specs).map(([spec, rate]) => [
+        spec,
+        { ...rate, monthlyRunningCapUsd: null },
+      ]),
+    ),
+  };
+}
+
+export function pricingRates(capPublished: boolean = CAP_PUBLISHED): RatesV1 {
+  return capPublished ? RATES_V1 : withoutRunningCaps(RATES_V1);
+}
+
+function fleetMonth(
+  fleet: Partial<FleetQuantities>,
   hours: number,
   capPublished: boolean = CAP_PUBLISHED,
-): number {
-  const uncapped = toTenThousandths(plan.hourlyUsd) * hours;
-  const cap = monthlyRunningCapUsd(plan, capPublished);
-  return cap === null ? uncapped : Math.min(uncapped, toTenThousandths(cap));
+) {
+  return estimate(
+    {
+      nodes: cloudNodePlans
+        .filter((plan) => (fleet[plan.spec] ?? 0) > 0)
+        .map((plan) => ({
+          spec: plan.spec,
+          count: fleet[plan.spec] ?? 0,
+          hoursPerMonth: hours,
+          mode: "hourly",
+          extraDiskGb: 0,
+          pausedHours: 0,
+        })),
+    },
+    pricingRates(capPublished),
+  );
 }
 
 export function nodeMonthUsd(
@@ -181,21 +209,15 @@ export function nodeMonthUsd(
   hours: number,
   capPublished: boolean = CAP_PUBLISHED,
 ): number {
-  return nodeMonthTenThousandths(plan, hours, capPublished) / 10000;
+  return fleetMonth({ [plan.spec]: 1 }, hours, capPublished).totalUsd;
 }
 
 export function isCappedMonth(plan: CloudNodePlan, hours: number): boolean {
-  return nodeMonthTenThousandths(plan, hours) < toTenThousandths(plan.hourlyUsd) * hours;
+  return fleetMonth({ [plan.spec]: 1 }, hours).capAppliedUsd > 0;
 }
 
 export function fleetTotalUsd(fleet: FleetQuantities, hours: number): number {
-  return (
-    cloudNodePlans.reduce(
-      (total, plan) =>
-        total + nodeMonthTenThousandths(plan, hours) * (fleet[plan.spec] ?? 0),
-      0,
-    ) / 10000
-  );
+  return fleetMonth(fleet, hours).totalUsd;
 }
 
 export function formatCapUsd(usd: number): string {

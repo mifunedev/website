@@ -16,6 +16,7 @@ import {
   MINIMUM_BILLED_SECONDS,
   monthlyRunningCapUsd,
   planBySpec,
+  pricingRates,
   type NodeSpec,
 } from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
@@ -23,7 +24,6 @@ import { OFFERING_URLS } from "@/config/offerings";
 import { billingSourcePhrase } from "@/config/pricing-copy";
 import {
   brainSchedules,
-  calculatorRates,
   clampCount,
   clampHours,
   defaultFleetInputs,
@@ -36,7 +36,7 @@ import {
 } from "./fleet-estimate";
 
 const billingSource = billingSourcePhrase(monthlyPlansEnabled());
-const rates = calculatorRates();
+const rates = pricingRates();
 const brainPlan = planBySpec(BRAIN_PRESET_SPEC);
 const handPlan = planBySpec(HAND_PRESET_SPEC);
 

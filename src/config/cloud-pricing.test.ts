@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { RATES_V1 } from "@mifunedev/pricing";
+import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
@@ -8,6 +8,9 @@ import {
   entryPlan,
   EXTRA_DISK_USD_PER_GB_MONTH,
   fleetTotalUsd,
+  HOURS_PER_31_DAY_MONTH,
+  isCappedMonth,
+  nodeMonthUsd,
   formatHourlyUsd,
   formatTopUpAmounts,
   formatUsdTotal,
@@ -152,4 +155,26 @@ test("every rate equals RATES_V1 of @mifunedev/pricing", () => {
   assert.deepEqual(TOP_UP_AMOUNTS_USD, RATES_V1.topUpAmountsUsd);
   assert.equal(MINIMUM_BILLED_SECONDS, RATES_V1.minimumBilledSeconds);
   assert.equal(HOURS_PER_MONTH, RATES_V1.hoursPerBillingMonth);
+});
+
+test("every spec's month at 730 h and 744 h equals estimate() of the package", () => {
+  for (const plan of cloudNodePlans) {
+    for (const hours of [HOURS_PER_MONTH, HOURS_PER_31_DAY_MONTH]) {
+      const node = {
+        spec: plan.spec,
+        count: 1,
+        hoursPerMonth: hours,
+        mode: "hourly" as const,
+        extraDiskGb: 0,
+        pausedHours: 0,
+      };
+      const expected = estimate({ nodes: [node] }, RATES_V1);
+      const label = `${plan.spec} ${hours} h`;
+      assert.equal(nodeMonthUsd(plan, hours, true), expected.totalUsd, label);
+      assert.equal(fleetTotalUsd({ ...emptyFleet(), [plan.spec]: 1 }, hours), expected.totalUsd, label);
+      assert.equal(isCappedMonth(plan, hours), expected.capAppliedUsd > 0, label);
+    }
+  }
+  assert.equal(nodeMonthUsd(planBySpec("n32"), HOURS_PER_31_DAY_MONTH), 280.94);
+  assert.equal(nodeMonthUsd(planBySpec("n8"), HOURS_PER_31_DAY_MONTH, false), 56.1);
 });

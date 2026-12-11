@@ -1,11 +1,4 @@
-import {
-  RATES_V1,
-  type EstimateConfig,
-  type EstimateNode,
-  type RatesV1,
-} from "@mifunedev/pricing";
-import { CAP_PUBLISHED } from "../../config/billing-cap.ts";
-import { withoutRunningCaps } from "../../config/billing-scenarios.ts";
+import type { EstimateConfig, EstimateNode } from "@mifunedev/pricing";
 import {
   AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
   BRAIN_PRESET_SPEC,
@@ -100,8 +93,4 @@ export function fleetEstimateConfig(
       (node) => node.count > 0 && node.hoursPerMonth > 0,
     ),
   };
-}
-
-export function calculatorRates(capPublished: boolean = CAP_PUBLISHED): RatesV1 {
-  return capPublished ? RATES_V1 : withoutRunningCaps(RATES_V1);
 }

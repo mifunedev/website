@@ -4,7 +4,7 @@ import {
   type EstimateConfig,
   type RatesV1,
 } from "@mifunedev/pricing";
-import type { NodeSpec } from "./cloud-pricing.ts";
+import { type NodeSpec, withoutRunningCaps } from "./cloud-pricing.ts";
 
 export type BillingScenarioDefinition = {
   id: string;
@@ -61,18 +61,6 @@ export const billingScenarios: readonly BillingScenarioDefinition[] = [
     disposable: false,
   },
 ];
-
-export function withoutRunningCaps(rates: RatesV1): RatesV1 {
-  return {
-    ...rates,
-    specs: Object.fromEntries(
-      Object.entries(rates.specs).map(([spec, rate]) => [
-        spec,
-        { ...rate, monthlyRunningCapUsd: null },
-      ]),
-    ),
-  };
-}
 
 export const UNCAPPED_RATES: RatesV1 = withoutRunningCaps(RATES_V1);
 

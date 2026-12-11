@@ -2,7 +2,6 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
-  calculatorRates,
   clampCount,
   clampHours,
   defaultFleetInputs,
@@ -10,6 +9,7 @@ import {
   fleetPresets,
   type FleetInputs,
 } from "./fleet-estimate.ts";
+import { pricingRates } from "../../config/cloud-pricing.ts";
 
 const hourly = { mode: "hourly", extraDiskGb: 0, pausedHours: 0 } as const;
 
@@ -74,15 +74,15 @@ test("counts and hours are clamped to whole numbers in range", () => {
 
 test("the default brain plus hands estimate matches the published $42.42 scenario", () => {
   const config = fleetEstimateConfig("brain-plus-hands", defaultFleetInputs);
-  assert.equal(estimate(config, calculatorRates()).totalUsd, 42.42);
+  assert.equal(estimate(config, pricingRates()).totalUsd, 42.42);
 });
 
 test("with the cap unpublished the rates carry no running cap", () => {
-  assert.equal(calculatorRates(true), RATES_V1);
-  const uncapped = calculatorRates(false);
+  assert.equal(pricingRates(true), RATES_V1);
+  const uncapped = pricingRates(false);
   assert.equal(uncapped.specs.n8.monthlyRunningCapUsd, null);
   const n8 = {
     nodes: [{ spec: "n8", count: 1, hoursPerMonth: 730, ...hourly }],
   };
-  assert.equal(estimate(n8, calculatorRates(true)).totalUsd, 55.04);
+  assert.equal(estimate(n8, pricingRates(true)).totalUsd, 55.04);
 });
