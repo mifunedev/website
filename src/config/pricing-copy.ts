@@ -1,7 +1,9 @@
 import {
+  BRAIN_PRESET_SPEC,
   cappedPlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
+  DISK_SIZE_STEP_GB,
   emptyFleet,
   entryPlan,
   EXTRA_DISK_USD_PER_GB_MONTH,
@@ -22,9 +24,11 @@ import {
   HOURS_PER_MONTH,
   isCappedMonth,
   LOW_BALANCE_WARNING_HOURS,
+  MAX_DISK_GB,
   MAX_PLAN_MONTHLY_USD,
   MINIMUM_BILLED_SECONDS,
   monthlyRunningCapUsd,
+  nodeMonthUsd,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PLAN_FREE_PAUSED_DAYS,
   planBySpec,
@@ -137,6 +141,87 @@ export function pricingHeroSummary(monthlyPlans: boolean): string {
     ? `Solo plans: Plus $${PLUS_PLAN_MONTHLY_USD}/mo · Pro $${PRO_PLAN_MONTHLY_USD}/mo · Max $${MAX_PLAN_MONTHLY_USD}/mo · Teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`
     : `Solo devs, teams & orgs: Pay-As-You-Go from $${minTopUpUsd}`;
   return `Free Beta (reviewed access · ${FREE_TIER_STARTER_HOURS} one-time hrs) · ${paths} · Paid nodes from ${entryHourlyLabel}`;
+}
+
+export type HeroStat = {
+  value: string;
+  label: string;
+};
+
+export function pricingHeroStats(monthlyPlans: boolean): HeroStat[] {
+  const brainPlan = planBySpec(BRAIN_PRESET_SPEC);
+  const credit: HeroStat = monthlyPlans
+    ? { value: `$${PLUS_PLAN_MONTHLY_USD}/mo`, label: "Plus plan credit" }
+    : { value: `$${minTopUpUsd}`, label: "Prepaid credit, never expires" };
+  return [
+    {
+      value: freeBetaCard.price,
+      label: `${freeBetaCard.name}, ${FREE_TIER_STARTER_HOURS} one-time hours, no card`,
+    },
+    {
+      value: `${formatUsdTotal(nodeMonthUsd(brainPlan, HOURS_PER_MONTH))}/mo`,
+      label: `${brainPlan.label} node, ${HOURS_PER_MONTH} hours`,
+    },
+    credit,
+  ];
+}
+
+export type MeterStep = {
+  term: string;
+  value: string;
+  note?: string;
+};
+
+const pausedDiskRates = `$${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month warm, $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} cold`;
+
+export function billingMeter(monthlyPlans: boolean): MeterStep[] {
+  const freeDays = monthlyPlans
+    ? `${PLAN_FREE_PAUSED_DAYS} free days (Pay-As-You-Go: ${FREE_PAUSED_DAYS})`
+    : `${FREE_PAUSED_DAYS} free days`;
+  return [
+    { term: "Queued, building, failed", value: formatCapUsd(0) },
+    {
+      term: "Running",
+      value: `from ${entryHourlyLabel}`,
+      note: `Compute per second, ${MINIMUM_BILLED_SECONDS}s minimum. Included disk per started hour.`,
+    },
+    {
+      term: "Paused",
+      value: freeDays,
+      note: `Running charge stops; disk kept. Per paid node each UTC month, then ${pausedDiskRates}.`,
+    },
+  ];
+}
+
+export type BillingLimit = {
+  term: string;
+  detail: string;
+};
+
+function ceilingLimits(): BillingLimit[] {
+  const terms = cappedPlanTerms();
+  if (terms.length === 0) return [];
+  const ceilings = terms
+    .map(
+      ({ plan, cap }) =>
+        `Persistent ${plan.label}: running charges stop at ${cap} per UTC month`,
+    )
+    .join("; ");
+  return [{ term: "Ceiling", detail: `${ceilings}; node keeps running.` }];
+}
+
+export function billingLimits(): BillingLimit[] {
+  return [
+    ...ceilingLimits(),
+    {
+      term: "Low balance",
+      detail: `Admins and billing managers emailed below ${LOW_BALANCE_WARNING_HOURS}h of balance. Below zero: ${GRACE_WINDOW_HOURS}h grace, then paid nodes pause.`,
+    },
+    {
+      term: "Extra disk",
+      detail: `$${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month, ${DISK_SIZE_STEP_GB} GB steps to ${MAX_DISK_GB} GB.`,
+    },
+  ];
 }
 
 export function homeHeroSummary(monthlyPlans: boolean): string {
