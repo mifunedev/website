@@ -1,18 +1,11 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { Check } from "lucide-react";
 import { OFFERING_URLS } from "@/config/offerings";
 import type { Contact } from "@/types";
 import { apiClient } from "@/utils/client";
 
 type Status = "idle" | "loading" | "success" | "error";
-
-const deploymentBenefits = [
-  "A persistent, isolated workspace for your coding agents",
-  "The Mifune Console as a managed option",
-  "Optional hands-on deployment support for Console customers",
-];
 
 const fieldClassName =
   "min-h-11 w-full min-w-0 rounded-xl border border-(--oh-control-border) bg-oh-paper px-4 py-3 font-montserrat text-base text-oh-ink placeholder:text-oh-muted focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus disabled:cursor-not-allowed disabled:opacity-60";
@@ -83,68 +76,26 @@ export default function CTASection({
 
       <div className="relative mx-auto grid min-w-0 max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-14">
         <div className="min-w-0 lg:py-4">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-            CONSOLE · DEPLOYMENT
-          </p>
           <h2
             id="deployment-heading"
-            className="mt-4 text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"
+            className="text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"
           >
             Discuss your AGRO deployment.
           </h2>
           <p className="mt-6 max-w-2xl font-montserrat text-base leading-relaxed text-oh-muted sm:text-lg sm:leading-7">
-            Tell us how your team plans to run coding agents. We’ll use the
-            details to discuss the Mifune Console and, for Console customers,
-            optional hands-on deployment support.
+            Tell us how your team plans to run coding agents. We reply within
+            24 hours.
           </p>
-
-          <ul className="mt-8 space-y-4">
-            {deploymentBenefits.map((benefit) => (
-              <li
-                key={benefit}
-                className="flex min-w-0 items-start gap-3 font-montserrat text-sm leading-relaxed text-oh-ink sm:text-base sm:leading-6"
-              >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-green-500/40 bg-green-500/10">
-                  <Check
-                    className="h-3.5 w-3.5 text-oh-accent"
-                    strokeWidth={3}
-                    aria-hidden="true"
-                  />
-                </span>
-                <span className="min-w-0">{benefit}</span>
-              </li>
-            ))}
-          </ul>
-
-          <aside className="mt-10 rounded-2xl border border-oh-rule bg-oh-raised p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent-raised">
-              What happens next
-            </p>
-            <p className="mt-3 font-montserrat text-sm leading-relaxed text-oh-ink sm:text-base sm:leading-6">
-              We’ll review your request and reply within 24 hours with a
-              practical next step.
-            </p>
-          </aside>
         </div>
 
-        <div className="min-w-0 rounded-3xl border border-oh-rule bg-oh-raised p-5 shadow-xl shadow-black/5 sm:p-8 lg:p-10">
-          <h3
-            id="deployment-form-heading"
-            className="font-montserrat text-2xl font-bold text-oh-ink"
-          >
-            Tell us about your deployment
-          </h3>
-          <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-muted">
-            Share enough context for a useful first reply.
-          </p>
-
+        <div className="min-w-0 rounded-3xl border border-oh-rule bg-oh-raised p-5 shadow-xl shadow-black/5 sm:p-8 space-y-6 lg:p-10">
           {status === "success" ? (
             <div
               ref={resultRef}
               role="status"
               aria-live="polite"
               tabIndex={-1}
-              className="mt-6 wrap-break-word rounded-xl border border-green-500/40 bg-green-500/10 px-4 py-4 font-montserrat text-sm leading-relaxed text-(--oh-success-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+              className="wrap-break-word rounded-xl border border-green-500/40 bg-green-500/10 px-4 py-4 font-montserrat text-sm leading-relaxed text-(--oh-success-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
             >
               Thanks — we received your deployment request. We’ll reply to{" "}
               {Email} within 24 hours.
@@ -156,7 +107,7 @@ export default function CTASection({
               ref={resultRef}
               role="alert"
               tabIndex={-1}
-              className="mt-6 wrap-break-word rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-4 font-montserrat text-sm leading-relaxed text-red-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus dark:text-red-300"
+              className="wrap-break-word rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-4 font-montserrat text-sm leading-relaxed text-red-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus dark:text-red-300"
             >
               Something went wrong. Please try again, or email{" "}
               <a
@@ -170,10 +121,10 @@ export default function CTASection({
           ) : null}
 
           <form
-            aria-labelledby="deployment-form-heading"
+            aria-labelledby="deployment-heading"
             aria-busy={loading}
             onSubmit={handleSubmit}
-            className="mt-8 space-y-5"
+            className="space-y-5"
           >
             <span className="sr-only" role="status" aria-live="polite">
               {loading ? "Sending your deployment request." : ""}
@@ -278,8 +229,7 @@ export default function CTASection({
             </button>
 
             <p className="text-center font-montserrat text-xs leading-relaxed text-oh-muted">
-              No spam. We’ll use your details only to respond to this deployment
-              request.
+              No spam. We use your details only to reply.
             </p>
           </form>
         </div>

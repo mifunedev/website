@@ -4,10 +4,9 @@ import {
   billingLimits,
   billingMeter,
   billingSourcePhrase,
-  consoleOfferingPricingBullets,
   eightGbMonthEstimate,
-  homeHeroSummary,
-  homePricingSummary,
+  homeConsoleCard,
+  homeMetaDescription,
   MONTHLY_PLAN_COPY,
   monthlyCapTerms,
   paygCardCopy,
@@ -92,9 +91,8 @@ function allCopy(monthlyPlans: boolean): string[] {
   return [
     pricingPageDescription(monthlyPlans),
     ...pricingHeroStats(monthlyPlans).flatMap((stat) => [stat.value, stat.label]),
-    homeHeroSummary(monthlyPlans),
-    homePricingSummary(monthlyPlans),
-    ...consoleOfferingPricingBullets(monthlyPlans),
+    ...Object.values(homeConsoleCard(monthlyPlans)),
+    homeMetaDescription(monthlyPlans),
     billingSourcePhrase(monthlyPlans),
     ...Object.values(plansSectionCopy(monthlyPlans)),
     ...planCards(monthlyPlans).flatMap((card) => [
@@ -118,14 +116,18 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   for (const line of allCopy(false)) {
     assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);
   }
+  assert.deepEqual(homeConsoleCard(false), {
+    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+  });
   assert.deepEqual(pricingHeroStats(false), [
     { value: "$0", label: "Free Beta, 12 one-time hours, no card" },
     { value: "$35.19/mo", label: "4 GB node, 730 hours" },
     { value: "$10", label: "Prepaid credit, never expires" },
   ]);
   assert.equal(
-    homeHeroSummary(false),
-    "Free Beta (reviewed access) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
+    homeMetaDescription(false),
+    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
@@ -137,17 +139,17 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
     ["free-beta", "plus", "pro", "max"],
   );
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
+  assert.deepEqual(homeConsoleCard(true), {
+    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+  });
   assert.deepEqual(pricingHeroStats(true).at(-1), {
     value: "$20/mo",
     label: "Plus plan credit",
   });
   assert.equal(
-    homeHeroSummary(true),
-    "Free Beta (reviewed access) · Solo plans: Plus $20/mo, Pro $50/mo, Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
-  assert.equal(
-    homePricingSummary(true),
-    "Free Beta (reviewed access), solo monthly plans (Plus $20/mo, Pro $50/mo, Max $100/mo), or Pay-As-You-Go from $10 for small teams, agencies, and orgs — paid nodes from $0.0301/hr.",
+    homeMetaDescription(true),
+    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then plans from $20/mo or Pay-As-You-Go from $10.",
   );
   assert.equal(
     pricingPageDescription(true),

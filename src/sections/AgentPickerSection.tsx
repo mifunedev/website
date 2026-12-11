@@ -4,8 +4,7 @@ const DOCS_BASE_URL = "/docs/agro";
 
 type Agent = {
   name: string;
-  description: string;
-  docsPath?: string;
+  docsPath: string;
   logo:
     | "claude-code"
     | "codex"
@@ -24,73 +23,61 @@ type Agent = {
 const agents: Agent[] = [
   {
     name: "Claude Code",
-    description: "Anthropic's terminal coding agent.",
     docsPath: "/harnesses/claude-code",
     logo: "claude-code",
   },
   {
     name: "Codex",
-    description: "OpenAI's CLI coding agent.",
     docsPath: "/harnesses/codex",
     logo: "codex",
   },
   {
     name: "OpenCode",
-    description: "Terminal agent with OpenAI OAuth support.",
     docsPath: "/harnesses/opencode",
     logo: "opencode",
   },
   {
     name: "Pi",
-    description: "A lightweight, customizable agent.",
     docsPath: "/harnesses/pi",
     logo: "pi",
   },
   {
     name: "Hermes",
-    description: "Nous Research's self-improving agent CLI.",
     docsPath: "/harnesses/hermes",
     logo: "hermes",
   },
   {
     name: "OpenClaw",
-    description: "Gateway-first personal agent runtime.",
     docsPath: "/harnesses/openclaw",
     logo: "openclaw",
   },
   {
     name: "Grok Build",
-    description: "xAI's terminal coding agent and CLI.",
     docsPath: "/harnesses/grok-build",
     logo: "grok-build",
   },
   {
     name: "Muse Code",
-    description: "Meta's terminal coding agent.",
     docsPath: "/harnesses/muse-code",
     logo: "muse-code",
   },
   {
     name: "Antigravity CLI",
-    description: "Google's terminal coding agent.",
     docsPath: "/harnesses/antigravity-cli",
     logo: "antigravity-cli",
   },
   {
     name: "fx",
-    description: "Vercel Labs' native coding agent (experimental).",
     docsPath: "/harnesses/fx",
     logo: "fx",
   },
   {
     name: "Prime Agent",
-    description: "Prime Intellect's coding agent.",
     docsPath: "/harnesses/prime-agent",
     logo: "prime-agent",
   },
   {
     name: "T3 Code",
-    description: "Browser UI over Claude/Codex/OpenCode (port 3773).",
     docsPath: "/harnesses/t3code",
     logo: "t3-code",
   },
@@ -203,9 +190,6 @@ export default function AgentPickerSection() {
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[32px_32px]" />
       <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto mb-10 max-w-4xl text-center">
-          <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-            SUPPORTED HARNESSES
-          </p>
           <h2
             id="pick-your-agent-heading"
             className="text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl"
@@ -213,66 +197,34 @@ export default function AgentPickerSection() {
             Pick your agent.
           </h2>
           <p className="mx-auto mt-4 font-montserrat text-base leading-relaxed text-muted-foreground sm:text-lg sm:leading-7">
-            The workspace starts with no agent. Run{" "}
+            The workspace starts with no agent. Add one with{" "}
             <code className="font-mono text-sm text-foreground">
               agro harness install &lt;id&gt;
-            </code>{" "}
-            to add Claude Code, Codex, Pi, or another harness, then switch
-            between them inside the workspace.
+            </code>
+            , then switch between them.
           </p>
         </div>
 
         <ul
-          className="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-4"
+          className="grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 xl:grid-cols-6"
           aria-labelledby="pick-your-agent-heading"
         >
           {agents.map((agent) => (
             <li key={agent.name} className="min-w-0">
-              {agent.docsPath ? (
-                <a
-                  href={`${DOCS_BASE_URL}${agent.docsPath}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex h-full min-h-28 min-w-0 items-start gap-3 rounded-xl border border-border bg-card p-4 text-foreground transition-colors hover:border-green-500/50 hover:bg-green-500/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              <a
+                href={`${DOCS_BASE_URL}${agent.docsPath}`}
+                className="group flex h-full min-h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 text-foreground transition-colors hover:border-green-500/50 hover:bg-green-500/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <span
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-green-500"
+                  aria-hidden="true"
                 >
-                  <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-background/70 text-green-500"
-                    aria-hidden="true"
-                  >
-                    <AgentLogo logo={agent.logo} />
-                  </span>
-                  <span className="min-w-0 pt-0.5">
-                    <h3 className="wrap-break-word font-montserrat text-sm font-semibold text-current transition-colors group-hover:text-oh-accent">
-                      {agent.name}
-                    </h3>
-                    <p className="mt-1 wrap-break-word font-montserrat text-xs leading-relaxed text-muted-foreground">
-                      {agent.description}
-                    </p>
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </span>
-                </a>
-              ) : (
-                // eslint-disable-next-line jsx-a11y/role-supports-aria-props
-                <article
-                  aria-disabled="true"
-                  className="flex h-full min-h-28 min-w-0 cursor-default items-start gap-3 rounded-xl border border-border/60 bg-card/60 p-4 text-muted-foreground opacity-60"
-                >
-                  <span
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-background/60"
-                    aria-hidden="true"
-                  >
-                    <AgentLogo logo={agent.logo} />
-                  </span>
-                  <span className="min-w-0 pt-0.5">
-                    <h3 className="wrap-break-word font-montserrat text-sm font-semibold text-current">
-                      {agent.name}
-                    </h3>
-                    <p className="mt-1 wrap-break-word font-montserrat text-xs leading-relaxed text-muted-foreground">
-                      {agent.description}
-                    </p>
-                  </span>
-                </article>
-              )}
+                  <AgentLogo logo={agent.logo} />
+                </span>
+                <h3 className="min-w-0 wrap-break-word font-montserrat text-sm font-semibold text-current transition-colors group-hover:text-oh-accent">
+                  {agent.name}
+                </h3>
+              </a>
             </li>
           ))}
         </ul>

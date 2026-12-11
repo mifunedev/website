@@ -1,0 +1,136 @@
+{
+  "project": "mifunedev/website",
+  "branchName": "feat/142-home-page-clarity",
+  "description": "Home page clarity: two-card hero, shorter sections and home metadata from redesign.md@5d059d5 (graded, STOP-CONVERGED 0.923).",
+  "review": true,
+  "blocked": null,
+  "schemaVersion": 1,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V10 of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        ".agro/tasks/home-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of V1-V10 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "redesign.md word count (wc -w) is at most 3,400",
+        "Hero stays at most 100 words under the stated counting rule",
+        "No new fact without a 54a8df5 citation"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: V1-V10 applied, none skipped (grep: no pricing.ts:L2-4 claim, OpenSourceSection.tsx named L131/L222); wc -w 3400 (<=3,400); reasoned: hero 98 at 1280, 100 at 390 under stated rule. Graded in round 1.",
+      "commit": "2d54a12"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Correctness fix: W1-W3 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/home-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W3 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "redesign.md word count (wc -w) is at most 3,400",
+        "No other change"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: git diff 2d54a12..5d059d5 shows W1-W3 only (4 lines); wc -w 3400. Graded in round 2.",
+      "commit": "5d059d5"
+    },
+    {
+      "id": "US-001",
+      "title": "Home copy helpers",
+      "description": "As a home page visitor, I want the Console card price and the meta description built from the pricing constants. Then each number stays in step with `/pricing`.",
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `homeConsoleCard(monthlyPlans)` that returns `{ summary, price }` and `homeMetaDescription(monthlyPlans)`, built from the `redesign.md` §6 symbols, with no number literal.",
+        "`homeConsoleCard(false)` returns summary \"Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.\" and price \"Then Pay-As-You-Go from $10, nodes from $0.0301/hr.\"",
+        "`homeConsoleCard(true).price` equals \"Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.\"",
+        "`homeMetaDescription(false)` equals the `redesign.md` §8 meta description. `homeMetaDescription(true)` replaces \"Pay-As-You-Go from $10\" with \"plans from $20/mo or Pay-As-You-Go from $10\".",
+        "`src/config/pricing-copy.test.ts` asserts the exact strings for both flag states, and `allCopy()` includes both new helpers.",
+        "`npm test` and `npm run check:pricing-drift` exit 0."
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Accepted on the brain at 03a2c58. Executed: npm test exit 0 (164 pass, 0 fail); npm run check:pricing-drift exit 0; node import of both helpers printed the exact prd strings for both flag states. Reasoned: numbers come from FREE_TIER_STARTER_HOURS, minTopUpUsd, entryHourlyLabel, PLUS_PLAN_MONTHLY_USD; allCopy() includes both helpers; worker reported the TDD red run (1 fail) before the implementation.",
+      "dependsOn": [],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ],
+      "commit": "03a2c58"
+    },
+    {
+      "id": "US-002",
+      "title": "Home page sections, order and metadata",
+      "description": "As a home page visitor, I want a 100-word hero with the managed and self-hosted paths side by side. Then I choose a path without reading 1,023 words.",
+      "acceptanceCriteria": [
+        "The `redesign.md` §4, §5 and §9 edits are in place. The page order is hero, agents, value, open source, FAQ, contact.",
+        "`git grep` finds no `homeHeroSummary`, `homePricingSummary`, `consoleOfferingPricingBullets`, `PricingSection` or `OpenSourceSignalSection` in `src/`, and `src/config/pricing.ts` does not exist.",
+        "`src/app/page.tsx` exports `metadata` with the `redesign.md` §8 title and description, and `openGraph` and `twitter` repeat the root fields of `src/app/layout.tsx`.",
+        "`src/data/faqs.ts` changes only the two answers of `redesign.md` §5.4.",
+        "`src/config/monthly-plans-guard.test.ts` no longer lists `src/sections/PricingSection.tsx`.",
+        "The worker adds no explanatory comment to tracked code.",
+        "`npm test`, `npm run lint`, `npm run check:pricing-drift` and `npm run check:docs-drift` exit 0 on the hand.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Accepted at 28447a1 + repair e83377c (optional FAQ subheading; FAQSection.tsx added to files). Executed on the brain: npm test 164/0; git grep of removed symbols empty; src/config/pricing.ts absent. Executed on the hand at e83377c: npm test exit 0 (164/0), npm run lint exit 0, check:pricing-drift exit 0, check:docs-drift exit 0, npm run build exit 0. Browser (agent-browser, production render): order, metadata, word counts per evidence/manual-review.md. Reasoned: faqs.ts diff touches only the L61/L76 answers; guard test drops PricingSection.tsx; no comments added.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/config/offerings.ts",
+        "src/config/pricing.ts",
+        "src/config/monthly-plans-guard.test.ts",
+        "src/sections/HeroSection.tsx",
+        "src/sections/AgentPickerSection.tsx",
+        "src/sections/AgroValueSection.tsx",
+        "src/sections/OpenSourceShowcase.tsx",
+        "src/sections/OpenSourceSection.tsx",
+        "src/sections/OpenSourceSignalSection.tsx",
+        "src/sections/PricingSection.tsx",
+        "src/sections/CTASection.tsx",
+        "src/data/faqs.ts",
+        "src/app/page.tsx",
+        "src/sections/FAQSection.tsx"
+      ],
+      "commit": "e83377c",
+      "rounds": 1
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "description": "As the operator, I want measured checks and screenshots from a production render on the hand, so that I approve the merge on evidence.",
+      "acceptanceCriteria": [
+        "Checks S1 to S11 of `redesign.md` §11 pass, and `evidence/manual-review.md` records each measured value, the S3 fold at 390x844 included.",
+        "Annotated screenshots of the hero and the full page exist at 1280 and 390, in light and dark.",
+        "The server uses a port other than 3005 and 8766, and the port is free before the boot.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Executed on hand render e83377c, port 3143 (free before boot): S1-S11 all pass, values in evidence/manual-review.md (S3 fold 390x844: CTA bottom 731 px). 8 shots (hero annotated, full page) at 1280/390 light/dark. Cleanup executed: hand tmux h143-web/h143-guard killed, worktree verify-home143 + branch removed, 3143 free, brain forward + browser closed; 3005 untouched.",
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/home-page-clarity/evidence/"
+      ],
+      "commit": "dc96a13"
+    }
+  ],
+  "pr": 143,
+  "reviewed": "f47bc5399f58c75964a206ec4a225d71c38d3bf7"
+}

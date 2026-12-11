@@ -1,0 +1,18 @@
+grader: R0-G3
+score: 0.911
+C1: 0.970 — It states the goal, the free-to-paid aim, the in-scope sections, the new section order (D7), and explicit non-goals (no rate, `/pricing`, `llm.txt` generator, or nav change).
+C2: 0.750 — Most claims cite file:line or name the live measurement method, and most spot checks hold. One claim that a decision depends on is wrong: "/pricing reads offeringPaths (src/config/pricing.ts:L2-4)". Also, `faqs.test.ts:L39-42` only implicitly pins "How do I start?" as the last FAQ.
+C3: 0.950 — The audience is cited (`HeroSection.tsx:L93-95`, `pricing-copy.ts:L131`, `offerings.ts:L55-56`). Q1-Q7 come from FAQ sources, each with its objection, y-position evidence and the element that answers it. The free-to-paid path is explicit. Order and objections are honestly labeled inference.
+C4: 0.950 — It gives the exact hero copy, a stated counting rule, and a per-element budget that I recounted and found exact (98/100). It gives a layout at 1280, 768 and 390, and a kept-or-cut table with reasons. The 390x844 fold claim is an estimate, not a measurement, but S3 tests it.
+C5: 0.920 — Every section is accounted for and tied to a question, with exact copy, budgets and totals (1,023→269, which I verified). The contact form ("labels and button unchanged", 14 words) and the FAQ question words (31) have counts but no shown text.
+C6: 0.920 — The §6 table traces every price and limit to a constant, helper or test (`FREE_TIER_STARTER_HOURS`, `TOP_UP_AMOUNTS_USD`, `entryPlan`, `PLUS_PLAN_MONTHLY_USD`), and all checked values match. The agents and contact copy is reused from source but is not listed in the table.
+C7: 0.820 — The destinations table names pinned tests and files. But the "stays true because" reason for `consoleOfferingPricingBullets` rests on a wrong citation. `/pricing` does not import `offeringPaths` or `cloudOptions`, so once `PricingSection` is deleted their only remaining use is unaddressed.
+C8: 0.950 — S1-S11 are binary and measurable on a local production render. They cover word counts, the fold, structured data, axe contrast in light and dark, keyboard order and the test commands. Affected tests are named, including the `PRICING_SOURCES` break at `monthly-plans-guard.test.ts:L24`.
+C9: 0.880 — It is dense and each decision sits in §12. The price line and word deltas repeat across §2, §4, §5 and §12, with no conflicts.
+C10: 0.950 — D1-D15 each have a recommendation and a trade-off. They cover the CTA, H1, title, section cuts, merges and eyebrows. No significant silent choice found.
+C11: 0.950 — Title, meta description, H1, JSON-LD (5 blocks) and `llm.txt` are each cited with their effect and exact new text. It keeps quoted facts crawlable and S6/S7 give binary checks. The `llm.txt` word count has no stated method.
+top_gaps:
+1. C2 — One decision-bearing citation is wrong (`pricing.ts:L2-4` as proof that `/pricing` reads `offeringPaths`). The faqs.test pin for the last FAQ position is only implicit.
+2. C7 — Nothing says what happens to `offeringPaths`, `cloudOptions` and `consoleOfferingPricingBullets` once their only consumer (`PricingSection`) is deleted. They may become dead code, or their test pins may stop meaning anything.
+3. C5 — The contact form text and FAQ question words have budgets but no exact text, and the mobile fold rests on an estimate rather than a measured mock.
+citation_errors: src/config/pricing.ts:L2-4 ("/pricing reads offeringPaths"): this is only an unused re-export, and `src/app/pricing/page.tsx` imports only `OFFERING_URLS` from offerings. Minor: src/data/faqs.test.ts:L39-42 checks the last FAQ's answer text for plans-on, not that "How do I start?" stays last.

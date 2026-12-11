@@ -1,0 +1,18 @@
+grader: R0-G5
+score: 0.910
+C1: 0.970 — §1 states the goal, the in-scope sections and their order, and explicit non-goals (no rate change, no /pricing change, no llm.txt, nav or footer change). The order change itself is in §5 (D7), not §1.
+C2: 0.900 — I checked about 30 citations at 54a8df5 and all are accurate. The live word and pixel measurements name their method but cannot be re-checked from source. The Q5 "no AI/token string" claim has no line citation.
+C3: 0.900 — The audience is cited (HeroSection L93-95, pricing-copy L131, offerings L55-56/L74-75). Q1–Q7 are ordered and tied to FAQ lines, each with an objection and the page element that answers it, and the free-to-paid path ends above the fold. The order and objections are openly labelled inference because there are no analytics, and the Q7 objection is thin.
+C4: 0.920 — The hero copy is exact and the stated counting rule holds: I recounted 27+41+30=98. Layout is given for 1280/768/390, and every current hero item is kept or cut with a reason. The 390×844 fold claim is an arithmetic estimate, backed only by check S3.
+C5: 0.880 — Every section is accounted for, with exact copy, a counted budget and a C3 question. Before and after totals check out (1,023→269). The agent-tile and FAQ-question counts are not itemised. The plan merges signal into showcase but never names the OpenSourceSection.tsx wrapper that page.tsx L40 renders.
+C6: 0.920 — The §6 table traces every price and limit to a constant, helper or test, and none contradicts the source. The kept "agro harness install <id>" fact and the "no agent at start" claim are not traced in §6.
+C7: 0.850 — The destination table names the test files and lines that pin facts and says how each stays true. Several rows give no pin ("—"). The options section's "operator" and "bestFor" lines and the hero phrase "Solo devs, teams & orgs" have no named destination.
+C8: 0.950 — S1–S11 are binary checks on a production render. The tests touched are named (pricing-copy.test, monthly-plans-guard L24, faqs.test). Keyboard order and axe contrast in light and dark are covered.
+C9: 0.900 — Dense, with tables; each decision is in one place. Some trade-off figures in §12 repeat the §4 and §5 numbers.
+C10: 0.920 — D1–D15 each carry a recommendation and a trade-off. Smaller design choices, such as dropping min-h-svh, the card naming and the grid columns, are made silently.
+C11: 0.930 — Title, meta description, H1, JSON-LD (all 5 blocks) and llm.txt are cited, and new title and description text is exact. Quoted facts stay crawlable, and S6 and S7 are binary. The OpenGraph and Twitter text is not spelled out, and the 1,278-word llm.txt count has no stated method.
+top_gaps:
+1. C5 — Implementation leaves out the src/sections/OpenSourceSection.tsx wrapper that page.tsx L40 renders, and the agent-tile and FAQ-question word budgets are asserted, not itemised.
+2. C3 — The question order and objections are inference with no data, and the Q7 objection ("CTAs compete") has no measured or cited basis.
+3. C7 — The options-section "operator" and "bestFor" lines and the hero phrase "Solo devs, teams & orgs" are removed with no stated destination, and several removed facts have no pinned test.
+citation_errors: none
