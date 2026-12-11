@@ -21,10 +21,10 @@
         "No new fact without a 54a8df5 citation",
         "ste-check reports no findings"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: V1-V13 fixed, none skipped (V10 claim corrected to /pricing/compare, CompareTable.tsx L87/L92/L176 verified by git grep); wc -w 3395 (<=3,400); ste-check no findings; reasoned: hero 66 (plans off) / 70 (plans on) under stated rule. Graded in round 1.",
+      "commit": "55318ea"
     }
   ]
 }
