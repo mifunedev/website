@@ -4,7 +4,7 @@ Evidence: `mifunedev/website` at `54a8df5`. `src/config/cloud-pricing.ts` loads 
 
 ## 1. Goal and scope
 
-**Goal:** give the most decision-relevant information for the least reading, so that the target audience can choose Mifune Console quickly.
+**Goal:** give the most decision-relevant information for the least reading, so the target audience can choose Mifune Console quickly.
 
 - **In scope:** hero copy and layout, How billing works copy and format, section order (D1), and the copy helpers and tests that serve them.
 - **Non-goals:** no change to rates, packs, the cap or the free tier. No calculator math or preset change. No change to the FAQ text, the plan or PAYG cards, `llm.txt`, metadata or JSON-LD.
@@ -84,33 +84,31 @@ Keep the `h2`. Drop the eyebrow (D8). Use an `ol` meter (a row from `md:`, a col
 ```
 [ol] 1  Queued, building, failed   $0
      2  Running                    from $0.0301/hr
-        Compute per second, 60 s minimum. Included disk per started hour.
-     3  Paused                     3 free days
-        Running charge stops; disk kept. Per node each UTC month, then $0.14/GB-month warm, $0.05 cold.
-[dl] Ceiling      8 GB: running charges stop at $56 per UTC month; node keeps running.
-     Low balance  Admins and billing managers emailed below 24 h of balance. Below zero: 24 h grace, then paid nodes pause.
-     Extra disk   $0.14/GB-month, 10 GB steps up to 500 GB.
-[a]  Every rule, with worked examples   (→ #faq)
+        Compute per second, 60s minimum. Included disk per started hour.
+     3  Paused                     3 free days (Free Beta: 7)
+        Running charge stops; disk kept. Per paid node each UTC month, then $0.14/GB-month warm, $0.05 cold.
+[dl] Ceiling      Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.
+     Low balance  Admins and billing managers emailed below 24h of balance. Below zero: 24h grace, then paid nodes pause.
+     Extra disk   $0.14/GB-month, 10 GB steps to 500 GB.
+[a]  Rules and worked examples   (→ #faq)
 ```
 
-- Plans on: the step 3 value becomes "7 free days on plans, 3 on Pay-As-You-Go".
+- Plans on: the step 3 value becomes "7 free days on plans, 3 on Pay-As-You-Go (Free Beta: 7)".
 - The Ceiling row renders only when `cappedPlans` is non-empty (`src/config/cloud-pricing.ts:L165-167`, `src/config/billing-cap.ts:L1`).
 
-**Budget ≤ 90. Proposed: 90** (current 358), by the hero counting rule. The `h2` counts. The `ol` step numbers are CSS markers outside `innerText`, so they do not count.
+**Budget ≤ 90. Proposed: 90** (current 358), by the hero counting rule. The `h2` counts. `ol` step numbers are CSS markers outside `innerText` and do not count.
 
 | Element | Words |
 | --- | --- |
 | h2 "How billing works" | 3 |
 | Step 1 term + value | 3 + 1 |
-| Step 2 term + value + note | 1 + 2 + 11 |
-| Step 3 term + value + note | 1 + 3 + 15 |
-| Ceiling | 1 + 13 |
-| Low balance | 2 + 19 |
-| Extra disk | 2 + 8 |
-| Link | 5 |
+| Step 2 term + value + note | 1 + 2 + 10 |
+| Step 3 term + value + note | 1 + 6 + 16 |
+| Ceiling | 1 + 14 |
+| Low balance | 2 + 17 |
+| Extra disk | 2 + 7 |
+| Link | 4 |
 | **Total** | **90** |
-
-There is no "Destroyed $0" step (D7).
 
 | # | Current card (`src/app/pricing/page.tsx`) | Outcome | Q |
 | --- | --- | --- | --- |
@@ -129,7 +127,7 @@ Hero, plans, **calculator, How billing works**, self-host, FAQ, CTA (D1).
 
 ## 7. Fact sources
 
-§4 and §5 show rendered values. Helpers compute each at runtime from the symbols below, so the code has no number literal.
+§4 and §5 show rendered values. Helpers compute each at runtime from the symbols below; the code has no number literal.
 
 | Fact | Source at `54a8df5` | Value |
 | --- | --- | --- |
@@ -141,13 +139,13 @@ Hero, plans, **calculator, How billing works**, self-host, FAQ, CTA (D1).
 | Own AI account, no markup | `src/data/faqs.ts:L129` | — |
 | Queued, building, failed $0 | `src/app/pricing/page.tsx:L100-102`; `src/data/faqs.ts:L119` | — |
 | from $0.0301/hr | `formatHourlyUsd(fullHourUsd(entryPlan))`, `src/config/cloud-pricing.ts:L134-141`. n2 0.0241 + 0.006 via `src/config/cloud-pricing.ts:L36-52`, pinned by `src/config/cloud-pricing.test.ts:L41-48`, `L103-104` (pkg:L12-13) | $0.0301 |
-| 60 s, per started hour | `MINIMUM_BILLED_SECONDS`, `src/config/cloud-pricing.ts:L54` (pkg:L5); `METERING_SENTENCE`, `src/config/pricing-copy.ts:L45` | 60 |
-| 3 paused days per node per UTC month (plans: 7) | `FREE_PAUSED_DAYS`, `PLAN_FREE_PAUSED_DAYS`, `src/config/cloud-pricing.ts:L61-62` (pkg:L72); pinned `src/config/cloud-pricing.test.ts:L123-124` | 3 (7) |
+| 60s, per started hour | `MINIMUM_BILLED_SECONDS`, `src/config/cloud-pricing.ts:L54` (pkg:L5); `METERING_SENTENCE`, `src/config/pricing-copy.ts:L45` | 60 |
+| 3 paused days per paid node per UTC month (plans: 7); Free Beta 7 | `FREE_PAUSED_DAYS`, `PLAN_FREE_PAUSED_DAYS`, `src/config/cloud-pricing.ts:L61-62` (pkg:L72); pinned `src/config/cloud-pricing.test.ts:L123-124`; `FREE_TIER_PAUSED_RETENTION_DAYS`, `L70`, `src/data/faqs.ts:L133`, `L147` | 3 (7); 7 |
 | Pause stops the charge, disk kept | `src/config/pricing-copy.ts:L349` | — |
 | $0.14 warm, $0.05 cold | `src/config/cloud-pricing.ts:L55-56` (pkg:L70-71); pinned `src/config/cloud-pricing.test.ts:L107-111` | 0.14, 0.05 |
-| 8 GB, $56 per UTC month, keeps running | `monthlyRunningCapUsd`, `src/config/cloud-pricing.ts:L36-52`, `L158-163` (pkg:L34); pinned `src/config/billing-examples.test.ts:L62`, `L75`; wording `src/config/pricing-copy.ts:L91`, `L112` | 56 |
-| Admins and billing managers emailed below 24 h | `LOW_BALANCE_WARNING_HOURS`, `src/config/cloud-pricing.ts:L72`; recipients `src/data/faqs.ts:L143` | 24 |
-| Below zero: 24 h grace, then pause | `GRACE_WINDOW_HOURS`, `src/config/cloud-pricing.ts:L73`; `src/config/pricing-copy.ts:L324` | 24 |
+| Persistent 8 GB, $56 per UTC month, keeps running | `monthlyRunningCapUsd`, `src/config/cloud-pricing.ts:L36-52`, `L158-163` (pkg:L34); pinned `src/config/billing-examples.test.ts:L62`, `L75`; wording `src/config/pricing-copy.ts:L91`, `L105`, `L112` | 56 |
+| Admins and billing managers emailed below 24h | `LOW_BALANCE_WARNING_HOURS`, `src/config/cloud-pricing.ts:L72`; recipients `src/data/faqs.ts:L143` | 24 |
+| Below zero: 24h grace, then pause | `GRACE_WINDOW_HOURS`, `src/config/cloud-pricing.ts:L73`; `src/config/pricing-copy.ts:L324` | 24 |
 | Extra disk $0.14, 10 GB steps, 500 GB | `src/config/cloud-pricing.ts:L57-59` | 0.14, 10, 500 |
 
 ## 8. Removed detail destinations
