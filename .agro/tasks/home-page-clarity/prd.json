@@ -1,0 +1,29 @@
+{
+  "project": "mifunedev/website",
+  "branchName": "feat/home-page-clarity",
+  "description": "Home page clarity redesign spec, graded with /grade (rubric v1 24315e6).",
+  "review": true,
+  "blocked": null,
+  "schemaVersion": 1,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V10 of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        ".agro/tasks/home-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of V1-V10 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "redesign.md word count (wc -w) is at most 3,400",
+        "Hero stays at most 100 words under the stated counting rule",
+        "No new fact without a 54a8df5 citation"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
+    }
+  ]
+}
