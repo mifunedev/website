@@ -85,7 +85,7 @@ Keep the `h2`. Drop the eyebrow (D8). Use an `ol` meter (a row from `md:`, a col
 [ol] 1  Queued, building, failed   $0
      2  Running                    from $0.0301/hr
         Compute per second, 60s minimum. Included disk per started hour.
-     3  Paused                     3 free days (Free Beta: 7)
+     3  Paused                     3 free days
         Running charge stops; disk kept. Per paid node each UTC month, then $0.14/GB-month warm, $0.05 cold.
 [dl] Ceiling      Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.
      Low balance  Admins and billing managers emailed below 24h of balance. Below zero: 24h grace, then paid nodes pause.
@@ -93,22 +93,22 @@ Keep the `h2`. Drop the eyebrow (D8). Use an `ol` meter (a row from `md:`, a col
 [a]  Rules and worked examples   (→ #faq)
 ```
 
-- Plans on: the step 3 value becomes "7 free days on plans, 3 on Pay-As-You-Go (Free Beta: 7)".
+- Plans on: step 3 value "7 free days (Pay-As-You-Go: 3)".
 - The Ceiling row renders only when `cappedPlans` is non-empty (`src/config/cloud-pricing.ts:L165-167`, `src/config/billing-cap.ts:L1`).
 
-**Budget ≤ 90. Proposed: 90** (current 358), by the hero counting rule. The `h2` counts. `ol` step numbers are CSS markers outside `innerText` and do not count.
+**Budget ≤ 90. Proposed: 87, plans on 89** (current 358), by the hero counting rule. The `h2` counts. `ol` step numbers are CSS markers outside `innerText` and do not count.
 
 | Element | Words |
 | --- | --- |
 | h2 "How billing works" | 3 |
 | Step 1 term + value | 3 + 1 |
 | Step 2 term + value + note | 1 + 2 + 10 |
-| Step 3 term + value + note | 1 + 6 + 16 |
+| Step 3 term + value + note | 1 + 3 (plans on 5) + 16 |
 | Ceiling | 1 + 14 |
 | Low balance | 2 + 17 |
 | Extra disk | 2 + 7 |
 | Link | 4 |
-| **Total** | **90** |
+| **Total** | **87 (plans on 89)** |
 
 | # | Current card (`src/app/pricing/page.tsx`) | Outcome | Q |
 | --- | --- | --- | --- |
@@ -140,7 +140,7 @@ Hero, plans, **calculator, How billing works**, self-host, FAQ, CTA (D1).
 | Queued, building, failed $0 | `src/app/pricing/page.tsx:L100-102`; `src/data/faqs.ts:L119` | — |
 | from $0.0301/hr | `formatHourlyUsd(fullHourUsd(entryPlan))`, `src/config/cloud-pricing.ts:L134-141`. n2 0.0241 + 0.006 via `src/config/cloud-pricing.ts:L36-52`, pinned by `src/config/cloud-pricing.test.ts:L41-48`, `L103-104` (pkg:L12-13) | $0.0301 |
 | 60s, per started hour | `MINIMUM_BILLED_SECONDS`, `src/config/cloud-pricing.ts:L54` (pkg:L5); `METERING_SENTENCE`, `src/config/pricing-copy.ts:L45` | 60 |
-| 3 paused days per paid node per UTC month (plans: 7); Free Beta 7 | `FREE_PAUSED_DAYS`, `PLAN_FREE_PAUSED_DAYS`, `src/config/cloud-pricing.ts:L61-62` (pkg:L72); pinned `src/config/cloud-pricing.test.ts:L123-124`; `FREE_TIER_PAUSED_RETENTION_DAYS`, `L70`, `src/data/faqs.ts:L133`, `L147` | 3 (7); 7 |
+| 3 paused days per paid node per UTC month (plans: 7) | `FREE_PAUSED_DAYS`, `PLAN_FREE_PAUSED_DAYS`, `src/config/cloud-pricing.ts:L61-62` (pkg:L72); pinned `src/config/cloud-pricing.test.ts:L123-124` | 3 (7) |
 | Pause stops the charge, disk kept | `src/config/pricing-copy.ts:L349` | — |
 | $0.14 warm, $0.05 cold | `src/config/cloud-pricing.ts:L55-56` (pkg:L70-71); pinned `src/config/cloud-pricing.test.ts:L107-111` | 0.14, 0.05 |
 | Persistent 8 GB, $56 per UTC month, keeps running | `monthlyRunningCapUsd`, `src/config/cloud-pricing.ts:L36-52`, `L158-163` (pkg:L34); pinned `src/config/billing-examples.test.ts:L62`, `L75`; wording `src/config/pricing-copy.ts:L91`, `L105`, `L112` | 56 |
@@ -162,7 +162,7 @@ Hero, plans, **calculator, How billing works**, self-host, FAQ, CTA (D1).
 | Wallet spend order, banner | FAQ PAYG answer (`src/data/faqs.ts:L139-144`) | — | FAQ unchanged |
 | AI harness list, no model credential | FAQ (`src/data/faqs.ts:L127-129`) | — | FAQ unchanged |
 | 10-node mailto | FAQ with the email (`src/data/faqs.ts:L156`); PAYG limit without the email (`src/app/pricing/page.tsx:L234`); `llm.txt` (`scripts/generate-llm-txt.mjs:L108`) | — | See D3 |
-| "Reviewed access" | Free Beta card (`src/config/pricing-copy.ts:L211`, `L214`) | `src/config/pricing-copy.test.ts` "with monthly plans off…" (allCopy guard) | Card unchanged |
+| "Reviewed access"; $0 paused up to 7 days after each pause | Free Beta card (`src/config/pricing-copy.ts:L211`, `L214`, `L219`); FAQ (`src/data/faqs.ts:L133`, `L147`) | `src/config/pricing-copy.test.ts` "with monthly plans off…" (allCopy guard) | Card unchanged |
 | `pricingHeroSummary` | Hero stats, cards, meter | `src/config/pricing-copy.test.ts` L61, L89-92, L107-110 | Delete the helper and these assertions (D5) |
 
 ## 9. Implementation surfaces and tests
@@ -174,7 +174,7 @@ Hero, plans, **calculator, How billing works**, self-host, FAQ, CTA (D1).
 - **`src/config/pricing-copy.test.ts`:**
   - Point `allCopy()` (L58-79) at the new helpers, so that the `MONTHLY_PLAN_COPY` guard covers them.
   - Assert the exact `pricingHeroStats(false)` strings.
-  - Move the `/7 per node … 3 on PAYG/` check (L128-131) to `billingMeter(true)`.
+  - Point the plans-on check (L128-131) at `billingMeter(true)` step 3.
   - Replace L53-55 with a check of the `billingLimits()` Ceiling row.
   - Delete L127 (`walletBillingFact(true).title`). The title goes with the card.
 - **No edits:** `src/config/monthly-plans-guard.test.ts` (L52-61) still guards the page. `scripts/check-pricing-drift.mjs` scans the page and `src/config/pricing-copy.ts` (L38-45) for unknown `$` literals (L108-133). The new code has none.
@@ -212,7 +212,7 @@ Hero, plans, **calculator, How billing works**, self-host, FAQ, CTA (D1).
 | D4 | Hero anchor: `$35.19/mo` (brain only) or `$42.42/mo` (the calculator default) | `$35.19/mo` | A simpler one-node claim. It does not match the first calculator figure |
 | D5 | Delete `pricingHeroSummary` | Yes | Less code. The one-line summary of all paths goes |
 | D6 | CTA label: "Request Free Beta", "Open the Console" or "Start free" | "Request Free Beta" | Honest about reviewed access, but paid users see a beta label. "Start free" implies instant access |
-| D7 | A "Destroyed" meter step | Omit | `scripts/generate-llm-txt.mjs:L100` states it (§8), but 2 more words exceed the 90 budget. "How do I stop paying?" stays implicit |
+| D7 | A "Destroyed" meter step | Omit | `scripts/generate-llm-txt.mjs:L100` states it (§8), but 2 more words make plans-on billing 91. "How do I stop paying?" stays implicit |
 | D8 | Drop the "Billing mechanic" eyebrow | Yes | 2 fewer words. Less consistency across sections |
 | D9 | Hero budget of 55 words, above the designer's 40 | Yes | "No token markup" and sr-only text answer real needs |
 | D10 | CTA 2 label "Estimate your month" | Yes | Names the Q3 task. Hides that the target also lists hourly rates |
