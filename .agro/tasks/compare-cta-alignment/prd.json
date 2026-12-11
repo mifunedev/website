@@ -23,9 +23,10 @@
         "No explanatory comment is added to tracked code.",
         "npm test, npm run lint and npm run build exit 0 on the hand."
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: wrapper flex-col items-start, self-start dropped (redundant). Hand: npm test 174/174, lint 0, build 0; button left = verdict left (89 at 1280, 16 at 390); button right 294 <= table right 985.",
+      "commit": "d00f0f16c8bdfa30f9a48200374a9af9113407bc"
     },
     {
       "id": "US-002",
@@ -43,9 +44,9 @@
         "The server uses a free port other than 3005 and 8766.",
         "Hand server, forward, hand worktree and bundle are removed after the capture."
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: evidence/manual-review.md + 5 annotated shots (before live 1280 dark; after 1280/390 light/dark). Port 3149; hand server, guard, worktree verify-cta149, branch, bundles removed; 3005 untouched."
     }
   ]
 }
