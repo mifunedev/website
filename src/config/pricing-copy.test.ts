@@ -4,6 +4,7 @@ import {
   billingLimits,
   billingMeter,
   billingSourcePhrase,
+  compareStartPath,
   eightGbMonthEstimate,
   homeConsoleCard,
   homeMetaDescription,
@@ -107,6 +108,7 @@ function allCopy(monthlyPlans: boolean): string[] {
     ...billingMeter(monthlyPlans).flatMap((step) => Object.values(step)),
     ...billingLimits().flatMap((limit) => Object.values(limit)),
     supportStartPath(monthlyPlans),
+    compareStartPath(monthlyPlans),
   ];
 }
 
@@ -118,6 +120,17 @@ test("the support start path names Free Beta, the starter hours, and the minimum
   assert.equal(
     supportStartPath(true),
     "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+  );
+});
+
+test("the compare start path names reviewed access, the starter hours, and the minimum top-up for both flag states", () => {
+  assert.equal(
+    compareStartPath(false),
+    "Reviewed closed beta, no card: 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.",
+  );
+  assert.equal(
+    compareStartPath(true),
+    "Reviewed closed beta, no card: 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
   );
 });
 

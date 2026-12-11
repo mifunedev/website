@@ -1,0 +1,18 @@
+grader: R0-G10
+score: 0.932
+C1: 1.000 — The goal, including free-to-paid clarity, is stated. The in-scope files, the order change and explicit non-goals (no rate, data, formula, /pricing, home or /services change) are listed.
+C2: 0.950 — Every decision-bearing current-state claim has a 47e0f03 citation or a live measurement with a stated method. I spot-checked 15 or more citations and all are accurate. The live numbers (word counts, positions, "38 text leaves") cannot be checked from the repository.
+C3: 0.950 — The audience is cited (HeroSection L88-89, pricing-copy L389/L417, v1.json L151). There are 8 ordered questions, each with a hesitation, today's defect and the element that answers it, and the free-to-paid path is named. The order is labeled as inference, not grounded in visitor data.
+C4: 0.920 — The exact eyebrow, H1 and subline are given. The budget is 30 or fewer words and the copy uses 25, counted with a stated rule. Layout is given for 1280, 768 and 390, and selector chips and the verdict are claimed above the 390x844 fold. The fold is only an arithmetic estimate, and the reasons for cutting hero items are terse or left to D1.
+C5: 0.900 — Every element below the hero has an outcome, a question link and a word budget, and the exact cost-tool, §5.2 and §5.3 copy is given. The 390 table layout is specified, and the page total goes from 1,157 to 523. The §5.3 betterFit text is counted as a 120-word estimate, not per item.
+C6: 0.900 — Every fact traces to a constant, helper or data line. I verified k=3,4,4,4,4, cheaperEverywhere (Agent 37, DigitalOcean) and largerDisk (exe.dev, boat, DigitalOcean) against competitors.test.ts:L32-73 and v1.json. Fairness is explicit. "Instant sign-up" as a reason to look elsewhere implies that rivals offer it, with no source.
+C7: 0.920 — Each removed fact has a destination table. Pinned tests are named with file and lines (competitors.test, check-pricing-drift, analytics-events.test, pricing-copy.test, generate-llm-txt.test), each with how it stays true.
+C8: 0.950 — There are 14 binary checks on a local production render, covering the fold, word counts, scroll width, server HTML figures, JSON-LD, axe contrast in light and dark, keyboard use and the test commands. Keyboard checks cover the selector and CTA but not the table or the `<details>`.
+C9: 0.850 — The spec is dense and each decision lives in one place. Some facts repeat across §5, §7 and §12 (for example Credit consumed, the footer link and `<details>`), and abbreviations make it harder to read.
+C10: 0.950 — 20 decisions (D1-D20) each have a recommendation, an alternative and a trade-off. The verdict wording and the inclusion of estimated rows in k are folded into D5, not raised as separate decisions.
+C11: 0.970 — The title, description, H1, JSON-LD and llm.txt are cited. Each has its effect and exact new text, including a 159-character description (I confirmed the length). All five tables are server-rendered (D12), and S6, S8 and S9 are binary checks. The drift-scan reason for adding no figures to llm.txt is cited.
+top_gaps:
+1. C4 — The 390x844 fold claim is an arithmetic estimate, not a measurement, and the reasons for each hero cut are left to D1/§7 and not stated inline.
+2. C5 — The §5.3 betterFit block is budgeted as an approximate 120 words, not counted per item. The 768 layout for the cost tool and the §5.2/§5.3 sections is not specified.
+3. C3 — The ordered questions and hesitations are labeled inference, with no visitor or analytics data behind the order.
+citation_errors: none

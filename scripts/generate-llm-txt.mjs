@@ -96,6 +96,7 @@ The Mifune Console gives coding agents an isolated, persistent workspace while M
 
 - Mifune Console: https://console.mifune.dev
 - Pricing: https://mifune.dev/pricing
+- Workload comparison: https://mifune.dev/pricing/compare
 
 ${funding} ${meteringExplanation()} Queued, building, and failed time is free. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs. ${lowBalance}, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps its disk: files, installed packages, Docker state, system services, cron jobs, and the SSH host key. Running processes and memory do not survive a pause, and the node gets a new IP on resume. ${freePausedWindow} After the free paused days, the whole paused disk costs ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month warm (${formatPausedMonthlyList()} with the included disk), or ${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month after the Console moves it to cold storage, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for free nodes, and a paid node needs at least one SSH key. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
 
@@ -131,6 +132,7 @@ Mifune engineers can work alongside a Console customer's team to plan, implement
 
 - Homepage: https://mifune.dev
 - Pricing: https://mifune.dev/pricing
+- Workload comparison: https://mifune.dev/pricing/compare
 - Documentation: https://mifune.dev/docs
 - AGRO documentation: https://mifune.dev/docs/agro/intro
 - Blog: https://mifune.dev/blog

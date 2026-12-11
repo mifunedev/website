@@ -1,0 +1,173 @@
+{
+  "project": "mifunedev/website",
+  "branchName": "feat/146-compare-page-clarity",
+  "description": "Compare page clarity: /pricing/compare hero, cost tool, wins and losses, and metadata from redesign.md@3f19fdd (graded, STOP-CONVERGED 0.926).",
+  "review": true,
+  "blocked": null,
+  "schemaVersion": 1,
+  "issue": 146,
+  "pr": 147,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V14 of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of V1-V14 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "Hero stays at most 30 words under the stated counting rule",
+        "No new fact without a 47e0f03 citation",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: 13 of V1-V14 fixed; V6 skipped as false (scope line recount 16+3=19, v1.json:L4). wc -w 3498 (<=3,500); hero 25 words unchanged; ste-check no findings; diff 07d34ce: 1 file. reasoned: new facts cite 47e0f03 (v1.json operator L65/L83/L112/L144/L172/L206 checked by advisor).",
+      "commit": "07d34ce33f6cbc0b21de45c9ae5af77c2a88f0c6"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Correctness fix: verified defects W1-W3 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W3 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "Hero stays at most 30 words under the stated counting rule",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: W1-W3 fixed (diff a992c1b: 1 file, 5 hunks: L56 subline phrase removed, L63/L91 totals 22 and 512, L107 \"(boat)\", L219 citation scoped to S14 scripts + hand rule as operator rule); wc -w 3499; hero 22 words; ste-check no findings.",
+      "commit": "a992c1bd35bae029f7d72dc336946243c3b8ca6c"
+    },
+    {
+      "id": "GRADE-R3",
+      "title": "Correctness fix: verified defect X1 of round 2",
+      "priority": 3,
+      "dependsOn": [
+        "GRADE-R2"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "X1 in grades.md Round 2 is fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: X1 fixed (L128 \"with 20 to 25 GB of disk.\"; L162 cites public/llm.txt:L35-37; counts 132/275/513 updated); diff 1 file 5 hunks; wc -w 3499; ste-check no findings.",
+      "commit": "d90c83a3b6654d9f43bc9e165f1f36a5b5f75723"
+    },
+    {
+      "id": "GRADE-R4",
+      "title": "Correctness fix: verified defects Y1-Y4 of round 3 (post-final, ungraded)",
+      "priority": 4,
+      "dependsOn": [
+        "GRADE-R3"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Y1-Y4 in grades.md Round 3 are each fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "ste-check reports no findings"
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: Y1-Y4 fixed (L189 Mifune betterFit to \u00a75.2, others in <details>; L137 join \"A, B and C\"; L188 competitors.test.ts:L125-128; L19 analytics-events.ts:L54); 14 words trimmed in L5/L148/L170/L223 without meaning change; diff 1 file 8+/8-; wc -w 3500; ste-check no findings. Worker note: L154 cites competitors.test.ts:L32-73 (EXPECTED data) for pinned cells, accurate as the pinned values; left.",
+      "commit": "3f19fdd46b4becb0777cedc9ef8477e153a1a9b8"
+    },
+    {
+      "id": "US-001",
+      "title": "Compare helpers and start path",
+      "priority": 5,
+      "dependsOn": [],
+      "files": [
+        "src/data/competitors.ts",
+        "src/data/competitors.test.ts",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "`src/data/competitors.ts` exports `mifuneVerdict`, `cheaperInEveryWorkload` and `largerDiskAt4Gb` as `redesign.md` \u00a75.1, \u00a75.2 and \u00a79 name them. `buildComparison` and `scenarioCost` do not change.",
+        "`src/data/competitors.test.ts` asserts k = 3, 4, 4, 4, 4 for the five scenarios, the two ids of `cheaperInEveryWorkload` and the three ids of `largerDiskAt4Gb`. Estimated rows count in k (D24).",
+        "`src/config/pricing-copy.ts` exports `compareStartPath(monthlyPlans)`. The helper holds no number literal, and `src/config/pricing-copy.test.ts` asserts the exact string for both flag states and adds it to `allCopy()`.",
+        "`npm test` and `npm run check:pricing-drift` exit 0 on the hand."
+      ],
+      "passes": true,
+      "rounds": 2,
+      "notes": "executed (brain, after operator npm ci): npm test 172/172 exit 0; check:pricing-drift PASS exit 0. reasoned: mifuneVerdict/cheaperInEveryWorkload/largerDiskAt4Gb/joinNames added after formatCents, buildComparison and scenarioCost unchanged (diff adds only); k=[3,4,4,4,4], cheaper ids agent37+digitalocean, larger-disk exe-dev+boat+digitalocean asserted in competitors.test.ts; compareStartPath shares private starterHoursThenPaid with supportStartPath (support strings unchanged, tests pass), no number literal, both flag strings pinned, in allCopy(). Worker-chosen copy for k=0: 'No alternative costs less this month.' (Lessons). Round 2 (code review #147): mifuneVerdict adds ', estimates included' only when a cheaper row is estimated and marks Mifune 'est.' when its row is estimated; executed npm test 174/174, check:pricing-drift PASS, eslint exit 0 on both files; five current verdict strings asserted byte-identical (hand render S7 unchanged).",
+      "commit": "b07c9bacd217685d80e01a8d38449c348d1ef86f"
+    },
+    {
+      "id": "US-002",
+      "title": "Compare page hero, cost tool, sections and metadata",
+      "priority": 6,
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/app/pricing/compare/page.tsx",
+        "src/components/pricing/CompareTable.tsx",
+        "src/config/billing-scenarios.ts",
+        "src/config/monthly-plans-guard.test.ts",
+        "scripts/generate-llm-txt.mjs",
+        "public/llm.txt"
+      ],
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `compareStartPath(monthlyPlans)`. The helper holds no number literal. `src/config/pricing-copy.test.ts` asserts the exact string for both flag states and adds it to `allCopy()`.",
+        "`src/app/pricing/compare/page.tsx` renders the `redesign.md` \u00a74 hero (eyebrow, H1, subline), \u00a75.2 and \u00a75.3 in the \u00a71 order. The copy at `page.tsx:L84-118` and its unused imports are gone.",
+        "The five labels in `src/config/billing-scenarios.ts:L30-58` equal \u00a75.1 (D4).",
+        "The description in `page.tsx` equals the \u00a78 text in meta, OG and Twitter (D13). `page.tsx` adds `cloudServiceSchema()` (D14).",
+        "`src/config/monthly-plans-guard.test.ts` lists `page.tsx` and `CompareTable.tsx` in `PRICING_SOURCES` (D17).",
+        "`scripts/generate-llm-txt.mjs` and `public/llm.txt` add \"- Workload comparison: https://mifune.dev/pricing/compare\" (D15).",
+        "`git grep -n 'text-\\[1[01]px\\]' -- src/app/pricing/compare src/components/pricing/CompareTable.tsx` prints nothing (D18).",
+        "The worker adds no explanatory comment to tracked code.",
+        "`npm test`, `npm run lint`, `npm run check:pricing-drift`, `npm run check:docs-drift` and `npm run check:ste` exit 0 on the hand (S14).",
+        "Verify in browser using agent-browser skill."
+      ],
+      "passes": true,
+      "rounds": 2,
+      "notes": "executed: npm test 172/172 (brain), check:pricing-drift/docs-drift/ste exit 0 (brain), npm run lint exit 0 and npm run build exit 0 on hand agro-sbx-dev-001 (05a06e7); git grep text-[10/11px] empty; grep '$[0-9]' empty in page.tsx/CompareTable.tsx; agent-browser on next start 3146: hero 22, main 512, 5 tables 4 hidden, description \u00a78, JSON-LD incl Service, 1 h1. Round 2 repair 05a06e7: axe light color-contrast on Mifune fee cell (bodyCell text-muted-foreground overrode text-foreground) fixed at root; est. mark on Mifune row uses text-oh-accent-raised. reasoned: labels equal \u00a75.1 (rendered chips match), guard lists both files, llm.txt link at both positions (llm.txt test passes). Worker-chosen copy: details labels, sr text '(source, new tab)', 'Request Free Beta' literal (freeBetaCard not exported).",
+      "commit": "05a06e75e8eb08ff21bee85eb2f7e49cffe2e500"
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "priority": 7,
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/evidence/"
+      ],
+      "acceptanceCriteria": [
+        "Checks S1 to S14 of `redesign.md` \u00a711 pass, and `evidence/manual-review.md` records each measured value.",
+        "Annotated screenshots of the hero and the full page exist at 1280 and 390, in light and dark.",
+        "The server uses port 3146, not 3005 or 8766, and the port is free before the boot.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: S1-S14 on hand production render 05a06e7 port 3146 recorded in evidence/manual-review.md (S3 verdict 784 px at 390x844; S4 CTA 502 / Mifune row 723 at 1280x800; S10 0 violations x 5 scenarios x light/dark); 8 annotated shots; 3146 free before boot; cleanup done (server, guard, worktree verify-cmp147, branch, bundles, logs, forward, browser); 3005 untouched.",
+      "commit": "ad6c14abe8a95d68fcd5beef4c322b3ce393aec4"
+    }
+  ],
+  "reviewed": "493cfa812dc5a75ba37dcb9f2ddaff7403156b25"
+}

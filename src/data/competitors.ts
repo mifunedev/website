@@ -272,3 +272,99 @@ export function buildComparison(
 export function formatCents(cents: number): string {
   return `$${(cents / 100).toFixed(2)}`;
 }
+
+export function joinNames(names: readonly string[]): string {
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+function mifuneRow(scenario: ComparisonScenario): ComparisonRow {
+  const row = scenario.rows.find(
+    (candidate) => candidate.provider.id === MIFUNE_PROVIDER_ID,
+  );
+  if (!row) throw new Error(`No Mifune row for ${scenario.id}`);
+  return row;
+}
+
+export type MifuneVerdict = {
+  newCashCents: number;
+  cheaperCount: number;
+  alternativeCount: number;
+  text: string;
+};
+
+export function mifuneVerdict(scenario: ComparisonScenario): MifuneVerdict {
+  const mifuneCost = mifuneRow(scenario).cost;
+  const newCashCents = mifuneCost.newCashCents;
+  const alternatives = scenario.rows.filter(
+    (row) => row.provider.id !== MIFUNE_PROVIDER_ID,
+  );
+  const cheaper = alternatives.filter(
+    (row) => row.cost.newCashCents < newCashCents,
+  );
+  const estimatesClause = cheaper.some((row) => row.cost.estimate !== null)
+    ? ", estimates included"
+    : "";
+  const comparison =
+    cheaper.length === 0
+      ? "No alternative costs less this month."
+      : `${cheaper.length} of ${alternatives.length} alternatives cost less${estimatesClause}; none is a managed AGRO workspace.`;
+  const figure = `${formatCents(newCashCents)}${mifuneCost.estimate === null ? "" : " est."}`;
+  return {
+    newCashCents,
+    cheaperCount: cheaper.length,
+    alternativeCount: alternatives.length,
+    text: `Mifune Console: ${figure} this month, no fixed fee. ${comparison}`,
+  };
+}
+
+export function cheaperInEveryWorkload(
+  comparison: ComparisonScenario[],
+): Provider[] {
+  const providers = comparison[0]?.rows.map((row) => row.provider) ?? [];
+  return providers.filter(
+    (provider) =>
+      provider.id !== MIFUNE_PROVIDER_ID &&
+      comparison.every((scenario) => {
+        const row = scenario.rows.find(
+          (candidate) => candidate.provider.id === provider.id,
+        );
+        return (
+          row !== undefined &&
+          row.cost.newCashCents < mifuneRow(scenario).cost.newCashCents
+        );
+      }),
+  );
+}
+
+function publishedDiskGb(
+  pricing: ProviderPricing,
+  memoryGb: number,
+): number | null {
+  switch (pricing.model) {
+    case "component":
+      return null;
+    case "mifune-catalog":
+      return planBySpec(specForMemory(memoryGb)).diskGb;
+    case "reserved-capacity":
+      return (
+        pricing.tiers.find((tier) => tier.memoryGb >= memoryGb)?.diskGb ?? null
+      );
+    case "seat-allowance":
+    case "hourly-capped":
+      return pricing.sizes[String(memoryGb)]?.diskGb ?? null;
+  }
+}
+
+const DISK_COMPARISON_MEMORY_GB = 4;
+
+export function largerDiskAt4Gb(data: CompetitorData): Provider[] {
+  const mifuneDiskGb = planBySpec(
+    specForMemory(DISK_COMPARISON_MEMORY_GB),
+  ).diskGb;
+  return data.providers.filter((provider) => {
+    if (provider.id === MIFUNE_PROVIDER_ID) return false;
+    const diskGb = publishedDiskGb(provider.pricing, DISK_COMPARISON_MEMORY_GB);
+    return diskGb !== null && diskGb > mifuneDiskGb;
+  });
+}

@@ -296,11 +296,19 @@ const freeBetaCard: PlanCard = {
   primary: false,
 };
 
-export function supportStartPath(monthlyPlans: boolean): string {
+function starterHoursThenPaid(monthlyPlans: boolean): string {
   const paidPath = monthlyPlans
     ? "a monthly plan or Pay-As-You-Go"
     : "Pay-As-You-Go";
-  return `No Console account? ${freeBetaCard.cta} (reviewed closed beta, no card): ${FREE_TIER_STARTER_HOURS} one-time starter hours. Then ${paidPath}, top-ups from $${minTopUpUsd}.`;
+  return `${FREE_TIER_STARTER_HOURS} one-time starter hours. Then ${paidPath}, top-ups from $${minTopUpUsd}.`;
+}
+
+export function supportStartPath(monthlyPlans: boolean): string {
+  return `No Console account? ${freeBetaCard.cta} (reviewed closed beta, no card): ${starterHoursThenPaid(monthlyPlans)}`;
+}
+
+export function compareStartPath(monthlyPlans: boolean): string {
+  return `Reviewed closed beta, no card: ${starterHoursThenPaid(monthlyPlans)}`;
 }
 
 const monthlyPlanCards: PlanCard[] = [

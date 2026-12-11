@@ -1,0 +1,18 @@
+grader: R0-G8
+score: 0.915
+C1: 0.960 — Goal (least reading, free-to-paid, fair, SEO), in-scope files and line ranges, the new section order and explicit non-goals (rates, v1.json, buildComparison/scenarioCost, /pricing, home, /services, analytics) are all stated in §1.
+C2: 0.950 — Current-state claims cite 47e0f03 file:line or name a live measurement and its method. All 20+ citations spot-checked are accurate. Live word counts and pixel positions cannot be reproduced from the repository, and the shots are outside it.
+C3: 0.920 — The audience is cited (HeroSection L88-89, pricing-copy L389/L417, v1.json L151), and Q1-Q8 each have a hesitation, a current defect and an answering element. The free-to-paid path is explicit. The order is labeled inference, not grounded in visitor data.
+C4: 0.920 — Hero copy is exact (25 words, checked: 3+5+17) with a stated counting rule, ≤30 budget and a layout per breakpoint. The 390×844 fold for the value statement and selector is only an estimate, backed by check S3. Reasons for cuts depend partly on the D-table.
+C5: 0.880 — Every below-hero element has an outcome, a C3 question and a word budget. Copy for the verdict, column note and path line is exact, and the 390 table layout and the 1,157→523 total are given. The terms `<details>` and the §5.2 per-line budgets are less exact.
+C6: 0.920 — Each figure and fact maps to a constant, helper or data line. k=3,4,4,4,4 and both helper outputs (cheaper everywhere, larger disk) are correct against competitors.test.ts L32-73 and v1.json. The fairness mechanism is explicit. The D13 provider names are a hardcoded string with no traced source.
+C7: 0.900 — Each removed item has a destination table, and pinned facts name test files with line ranges and say how each stays true. Renaming "Recurring commitment" to "Fixed monthly fee" and "New cash required" to "New cash" has no destination row.
+C8: 0.930 — Checks S1-S14 are binary and measurable on a local production render, cover hero and page words, fold, overflow, SSR figures and JSON-LD, and name the affected tests and checks. Accessibility covers contrast in light and dark and keyboard use of the chips, but no check covers keyboard use of the table or the `<details>`.
+C9: 0.850 — The document is dense and each decision has one home. Fold numbers, the verdict and the pinned facts are restated across §4, §5, §6, §11 and §12, which adds some repetition.
+C10: 0.880 — Decisions D1-D20 each have a recommendation, an alternative and a trade-off. Some operator-level choices are made silently: the column header renames, the new "When another provider fits better" heading, and folding the footer link into the path line.
+C11: 0.950 — Title, description, H1, JSON-LD and llm.txt are cited, with exact new text for the changed items. All five tables are server-rendered, with a drift-risk rationale for the llm.txt link. S6 and S9 are binary checks. The OG and Twitter descriptions are only implied by D13.
+top_gaps:
+1. C5 — The terms/operator/capacity/pause `<details>` and the §5.2 lines lack exact per-element copy budgets and checks. The 390 px fold and the totals are estimates, not render-verified.
+2. C3 — The question order and hesitations are inference, with no visitor or analytics evidence. No step says how to check or revise the order after launch.
+3. C10 — Column header renames, the §5.3 heading and the footer-link merge are decided without an operator decision row.
+citation_errors: none

@@ -1,0 +1,18 @@
+grader: R2-G9
+score: 0.927
+C1: 0.970 — States the goal, including free-to-paid, and gives exact in-scope files and lines, a section order change and explicit non-goals (no rate, v1.json, buildComparison, /pricing, home or /services change).
+C2: 0.930 — Every decision-bearing current-state claim cites 47e0f03 or a named live measurement method. All 20+ spot-checked citations are accurate. The live pixel and word figures depend on the stated method and could not be re-verified read-only.
+C3: 0.930 — Names the audience with citations (HeroSection L88-89, pricing-copy L389/L417). Gives eight ordered questions, each with a hesitation, today's defect and the answering element, plus an explicit free-to-paid path. The order is labeled inference, and the check is post-launch event rates only.
+C4: 0.940 — Gives exact eyebrow, H1 and subline copy, 22 words against a 30-word budget with a stated counting rule (counts verified: 3+5+14), layout at 1280/768/390, and a reason for each kept or cut hero item. The 390×844 fold claim is an estimate, not a measurement.
+C5: 0.920 — Accounts for every element below the hero, each with a C3 question, exact copy and per-element word counts. Specifies a fixed-column table at 390 and gives the page total before and after (1,157 → 512). Some per-element budgets are aggregates (274 words for terms and fit).
+C6: 0.920 — Traces every price and fact to a constant, helper or data line. k=3,4,4,4,4, the cheaper-everywhere set and the larger-disk set all check out against competitors.test.ts EXPECTED and v1.json. Fairness is explicit through the verdict, the §5.2 losses list and per-row sources and dates.
+C7: 0.900 — Names a destination for each removed fact. Names the pinned tests with file:line (competitors.test, check-pricing-drift, analytics-events.test, pricing-copy.test, generate-llm-txt.test) and says how each stays true. A few small cuts (the "from the published unit prices" phrase, the legend "Workload scenario") get no explicit destination.
+C8: 0.950 — Gives 14 binary checks on a local production render (word counts, fold, scrollWidth, server HTML figures, JSON-LD, axe contrast in light and dark, keyboard) and names the tests and checks it touches.
+C9: 0.850 — Dense and tabular. The §4/§5 outcome tables partly restate the D1-D24 decisions table, so some decisions appear in two places.
+C10: 0.920 — Lists 24 operator decisions, each with a recommendation, an alternative and a trade-off. Few choices are silent. The exact wording of the verdict and §5.2 lines falls under D5/D9 but is not offered as an alternative.
+C11: 0.950 — Covers title, description (exact new text, 159 characters verified), H1, JSON-LD (adds cloudServiceSchema), the llm.txt link and server rendering of all five tables, each with a citation. S6/S9 give binary checks.
+top_gaps:
+1. C9 — The decisions are restated between the §4/§5 outcome tables and the D1-D24 table, which adds reading without new information.
+2. C3 — The visitor question order and hesitations are inference with no repository-sourced visitor evidence, and validation comes only after launch.
+3. C4 — The 390×844 and 1280×800 fold positions are estimates from summed pixel heights, not measured from a prototype render.
+citation_errors: none
