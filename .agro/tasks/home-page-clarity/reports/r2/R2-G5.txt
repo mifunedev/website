@@ -1,0 +1,35 @@
+grader: R2-G5
+score: 0.902
+C1: 0.950 — The goal, the in-scope sections and order change (§1, D7) and explicit non-goals are all stated. The /pricing exception for the shared contact section is named (D8).
+C2: 0.900 — Every decision-bearing current-state claim cites 54a8df5 or names the live measurement and its method. About 30 sampled citations are accurate. Live y-positions and word counts cannot be reproduced from the repository.
+C3: 0.850 — It gives Q1–Q7 in order, each with a FAQ source, an objection, a page element and the free-to-paid path. The audience comes from product copy, not an audience source. The question order and objections are labeled as inference.
+C4: 0.900 — It gives exact hero copy, a stated counting rule and a budget of 98/100 that I recounted and confirmed, layouts for 3 breakpoints and a kept-or-cut table with reasons. The fold claim at 390×844 is an estimate ("≈"), deferred to check S3.
+C5: 0.900 — Every section has an outcome, a question, exact copy and a counted budget. The before and after totals (1,023→269, 1,025→271) add up. The contact h2 and the merged open-source layout are only sketched.
+C6: 0.900 — §6 traces every price and product fact to a constant, helper or line, and the sampled sources match. Facts in the meta description ("Isolated, persistent workspaces") have no line of their own in the table.
+C7: 0.900 — §7 gives a destination for each removed fact and names the pinning tests and line numbers. For the "Agent Governance Runtime Orchestrator" fact it cites success check S7 instead of a repository test.
+C8: 0.950 — It gives 11 binary checks on a local production render. It names the affected tests (pricing-copy.test.ts, monthly-plans-guard.test.ts L24) and the drift checks, and it covers keyboard access and contrast in both themes.
+C9: 0.850 — The text is dense and tables find each decision quickly. Hero choices appear in both §4 and the D table, and some cells are terse enough to need cross-reading.
+C10: 0.920 — It lists 17 decisions, each with a recommendation and a trade-off. Some alternatives are implicit. Deleting offerings.ts and pricing.ts follows from D1 and is not listed as its own choice.
+C11: 0.950 — It covers the title, meta description, H1, JSON-LD and llm.txt with citations. It gives the exact new title and description, handles OpenGraph and Twitter inheritance, and has binary checks S6/S7.
+top_gaps:
+1. C3 — The audience comes from product copy, not a cited audience source, and the question order and objections are unvalidated inference with no visitor data.
+2. C4 — The mobile fold claim rests on an arithmetic estimate ("≈ CTA 634-682"), not a measured mock. Check S3 is deferred to implementation.
+3. C5 — The contact h2 "Discuss your AGRO deployment." and the layout of the merged open-source section are not tied to current source lines, so the size of each edit is unclear.
+citation_errors: none. I checked these at 54a8df5 and found them accurate:
+- features.ts L5-7
+- page.tsx L28-40, L36
+- HeroSection.tsx L82, L86, L88-90, L93-95, L111, L121, L127-129, L131-139, L141-144
+- offerings.ts L47, L55-56, L74-75
+- faqs.ts L61, L76, L85, L123, L127-129, L133
+- cloud-pricing.ts L63, L68, L71, L138-141
+- pricing-copy.ts L40, L42, L131, L138, L142-166, L211, L215, L217, L223
+- pricing-copy.test.ts L62-64, L74, L91, L93-96, L111-118
+- cloud-pricing.test.ts L103-104, L114
+- monthly-plans-guard.test.ts L24
+- CTASection.tsx L124, L281-282
+- AgentPickerSection.tsx L216-218
+- OpenSourceShowcase.tsx L33
+- OpenSourceSignalSection.tsx L9-11, L30-34, L38
+- schema.ts L98, L101-103
+- layout.tsx L23, L25-26, L35, L104-105
+- analytics-events.ts L10-14

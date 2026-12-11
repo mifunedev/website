@@ -1,0 +1,17 @@
+grader: R2-G10
+score: 0.922
+C1: 1.000 — The goal (the operator's scalar), the in-scope surfaces (hero, How billing works, section order through D1, helpers and tests) and explicit non-goals (rates, calculator math, FAQ, JSON-LD) are each stated in §1.
+C2: 0.930 — Every current-state claim has a 54a8df5 file:line citation, or names the live measurement and its method; all 12+ spot checks are accurate. The `pkg:Ln` secondary citations point to an uncommitted package file that cannot be checked at 54a8df5.
+C3: 0.880 — The audience is cited (HeroSection L89-95, pricing-copy L131, L190-193). The six ordered questions each have an FAQ-recorded objection and a mapped page element. The order and the claim that each objection stops the visitor are labeled inference only. Q1's objection comes from the home FAQ, and Q6's ("How do I start?") is not an objection.
+C4: 0.930 — Exact hero copy is given, with a counted budget of 55 that I verified. Layouts are given for 1280, 768 and 390, and every current hero item has an outcome and a reason. The 390×844 fold claim is an arithmetic estimate (≈512 px), deferred to S3, not a measurement.
+C5: 0.920 — Exact meter and limits copy is given, with a counted budget of 90 (verified, against 358 today). All 8 cards are accounted for and mapped to a question. Mapping goes card to question, not each kept meter or limit fact to a question.
+C6: 0.930 — Every price, limit and billing fact traces to a constant or helper, and all match the source: $35.19 = 0.0482×730, $0.0301, $56, 24 h, 0.14/0.05, 10/500 GB, 3/7 days. The hero `$35.19/mo` drops the source's "about" (continuous-use estimate) without saying so.
+C7: 0.900 — Each removed fact has a destination and a reason. The pinning tests are named by file and test title and checked by me (pricing-copy.test L53-55, L58-79, L127-131; check-pricing-drift L67, L108-133). Several rows have no pin ("—"), and the 8 GB $55.04 estimate leaves the billing section with only the FAQ and calculator as homes.
+C8: 0.950 — Ten binary checks (S1-S10) cover word counts, the 390×844 and 1280×800 folds, minimum font size, axe contrast in light and dark, keyboard order, FAQPage JSON-LD count and `npm test`/drift. Affected tests are named in §9.
+C9: 0.850 — The document is compact and each decision sits in one place. There is some overlap between §4's cut table and §12, and between §7 and §8.
+C10: 0.950 — Twelve decisions each have a recommendation and a trade-off, covering order, the brand bar, the mailto, the anchor, the CTA label, "reviewed access" and the credential fact. Small layout changes (`pt-32`→`pt-24`, CTA 2 target) are made without a decision entry.
+top_gaps:
+1. C3 — The funnel order and "objection stops the visitor" are inference with no repository evidence (analytics, support questions or a stated persona). Q1 and Q6 objections are weak or not real objections.
+2. C5 — Kept meter and limit facts are mapped to questions only through the old-card table, not row by row in the new design.
+3. C4 — The mobile fold claim is a pixel-sum estimate, not a measured render, and is deferred to S3.
+citation_errors: none

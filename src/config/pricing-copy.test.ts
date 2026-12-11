@@ -1,24 +1,22 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  billingLimits,
+  billingMeter,
   billingSourcePhrase,
-  consoleOfferingPricingBullets,
   eightGbMonthEstimate,
-  homeHeroSummary,
-  homePricingSummary,
+  homeConsoleCard,
+  homeMetaDescription,
   MONTHLY_PLAN_COPY,
-  monthlyCapBillingFacts,
   monthlyCapTerms,
-  pauseBillingFact,
   paygCardCopy,
   planCards,
   plansSectionCopy,
-  pricingHeroSummary,
+  pricingHeroStats,
   pricingPageDescription,
   shortSessionCharge,
   shortSessionExample,
   supportStartPath,
-  walletBillingFact,
 } from "./pricing-copy.ts";
 
 test("the short-session example follows the ledger rounding for compute segments and started storage hours", () => {
@@ -51,18 +49,51 @@ test("the monthly ceiling terms name the eligible size, the rate, the ceiling, a
     );
     assert.match(card.capNote, /^Extra disk \(\$0\.14\/GB-month\) and paused storage/);
   }
-  assert.deepEqual(monthlyCapBillingFacts(), [
-    { title: "Monthly ceiling on 8 GB nodes", detail: monthlyCapTerms() },
+  assert.deepEqual(
+    billingLimits().find((limit) => limit.term === "Ceiling"),
+    {
+      term: "Ceiling",
+      detail:
+        "Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.",
+    },
+  );
+});
+
+test("the billing meter and limits state the three node states and three limits", () => {
+  assert.deepEqual(billingMeter(false), [
+    { term: "Queued, building, failed", value: "$0" },
+    {
+      term: "Running",
+      value: "from $0.0301/hr",
+      note: "Compute per second, 60s minimum. Included disk per started hour.",
+    },
+    {
+      term: "Paused",
+      value: "3 free days",
+      note: "Running charge stops; disk kept. Per paid node each UTC month, then $0.14/GB-month warm, $0.05 cold.",
+    },
+  ]);
+  assert.deepEqual(billingLimits(), [
+    {
+      term: "Ceiling",
+      detail:
+        "Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.",
+    },
+    {
+      term: "Low balance",
+      detail:
+        "Admins and billing managers emailed below 24h of balance. Below zero: 24h grace, then paid nodes pause.",
+    },
+    { term: "Extra disk", detail: "$0.14/GB-month, 10 GB steps to 500 GB." },
   ]);
 });
 
 function allCopy(monthlyPlans: boolean): string[] {
   return [
     pricingPageDescription(monthlyPlans),
-    pricingHeroSummary(monthlyPlans),
-    homeHeroSummary(monthlyPlans),
-    homePricingSummary(monthlyPlans),
-    ...consoleOfferingPricingBullets(monthlyPlans),
+    ...pricingHeroStats(monthlyPlans).flatMap((stat) => [stat.value, stat.label]),
+    ...Object.values(homeConsoleCard(monthlyPlans)),
+    homeMetaDescription(monthlyPlans),
     billingSourcePhrase(monthlyPlans),
     ...Object.values(plansSectionCopy(monthlyPlans)),
     ...planCards(monthlyPlans).flatMap((card) => [
@@ -73,9 +104,8 @@ function allCopy(monthlyPlans: boolean): string[] {
       ...card.bullets,
     ]),
     ...Object.values(paygCardCopy(monthlyPlans)).flat(),
-    ...Object.values(walletBillingFact(monthlyPlans)),
-    ...Object.values(pauseBillingFact(monthlyPlans)),
-    ...monthlyCapBillingFacts().flatMap((fact) => Object.values(fact)),
+    ...billingMeter(monthlyPlans).flatMap((step) => Object.values(step)),
+    ...billingLimits().flatMap((limit) => Object.values(limit)),
     supportStartPath(monthlyPlans),
   ];
 }
@@ -99,13 +129,18 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   for (const line of allCopy(false)) {
     assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);
   }
+  assert.deepEqual(homeConsoleCard(false), {
+    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+  });
+  assert.deepEqual(pricingHeroStats(false), [
+    { value: "$0", label: "Free Beta, 12 one-time hours, no card" },
+    { value: "$35.19/mo", label: "4 GB node, 730 hours" },
+    { value: "$10", label: "Prepaid credit, never expires" },
+  ]);
   assert.equal(
-    pricingHeroSummary(false),
-    "Free Beta (reviewed access · 12 one-time hrs) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
-  assert.equal(
-    homeHeroSummary(false),
-    "Free Beta (reviewed access) · Solo devs, teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
+    homeMetaDescription(false),
+    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
@@ -117,17 +152,17 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
     ["free-beta", "plus", "pro", "max"],
   );
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
+  assert.deepEqual(homeConsoleCard(true), {
+    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+  });
+  assert.deepEqual(pricingHeroStats(true).at(-1), {
+    value: "$20/mo",
+    label: "Plus plan credit",
+  });
   assert.equal(
-    pricingHeroSummary(true),
-    "Free Beta (reviewed access · 12 one-time hrs) · Solo plans: Plus $20/mo · Pro $50/mo · Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
-  assert.equal(
-    homeHeroSummary(true),
-    "Free Beta (reviewed access) · Solo plans: Plus $20/mo, Pro $50/mo, Max $100/mo · Teams & orgs: Pay-As-You-Go from $10 · Paid nodes from $0.0301/hr",
-  );
-  assert.equal(
-    homePricingSummary(true),
-    "Free Beta (reviewed access), solo monthly plans (Plus $20/mo, Pro $50/mo, Max $100/mo), or Pay-As-You-Go from $10 for small teams, agencies, and orgs — paid nodes from $0.0301/hr.",
+    homeMetaDescription(true),
+    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then plans from $20/mo or Pay-As-You-Go from $10.",
   );
   assert.equal(
     pricingPageDescription(true),
@@ -137,11 +172,7 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
     paygCardCopy(true).bullets.at(-1),
     "Also covers overage on any monthly plan",
   );
-  assert.equal(walletBillingFact(true).title, "Monthly plans & PAYG wallet");
-  assert.match(
-    pauseBillingFact(true).detail,
-    /7 per node each UTC month on plans, 3 on PAYG/,
-  );
+  assert.equal(billingMeter(true)[2].value, "7 free days (Pay-As-You-Go: 3)");
   assert.equal(
     billingSourcePhrase(true),
     "your plan credit or Pay-As-You-Go balance",

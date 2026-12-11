@@ -21,7 +21,6 @@ const RESTORE_MONTHLY_PLAN_DOCS = `git checkout 57b53db -- ${PLAN_GATED_DOCS.joi
 const PRICING_SOURCES = [
   "src/app/pricing/page.tsx",
   "src/sections/HeroSection.tsx",
-  "src/sections/PricingSection.tsx",
   "src/config/offerings.ts",
   "src/components/pricing/FleetCalculator.tsx",
 ];

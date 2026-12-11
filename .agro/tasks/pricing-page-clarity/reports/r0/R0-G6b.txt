@@ -1,0 +1,17 @@
+grader: R0-G6b
+score: 0.878
+C1: 0.950 — Goal, in-scope surfaces and an explicit non-goals list are all stated. The section order change is flagged as D1.
+C2: 0.850 — Most spot checks hold: page.tsx L292-301, L326-328, L392, L97-104; features.ts L5-7; package.json L23; FAQSection L23-28. Some citations give only a bare filename (`faqs.ts`, `fleet-estimate.ts`) when the files are at `src/data/` and `src/components/pricing/`. The hero audience quote at HeroSection.tsx L89-95 is the home hero, not the pricing page.
+C3: 0.850 — A cited audience and a six-step Q/objection/element table are given. The objections are the author's inference rather than sourced, and the audience is cited from the home hero.
+C4: 0.880 — Exact copy, a per-breakpoint layout, a keep/cut table with reasons and a 390x844 fold check (S3) are given. The fold is only an estimate. The budget tally is off by one: the stats count 19 words, not the stated 18, so the true total is 55, still within the ≤55 budget.
+C5: 0.850 — Exact copy, a numbered meter plus limits format, and all 8 cards mapped to a decision question (Q). The 90-word budget is exactly at its cap and no per-element tally is shown, so the count is unverified.
+C6: 0.850 — A §7 fact table names the constant or helper and the line for each number. I confirmed 12 h, 60 s, 3/7 free paused days, the 24 h values and the 10 GB/500 GB disk steps. Some rows cite `faqs.ts` without its directory. The "no card" claim is traced only via `freeBetaCard` lines, which I did not open.
+C7: 0.900 — Every removed fact has a destination, a pinning test (file and test name) and a "stays true because" column. The drift check and the llm.txt generator are named.
+C8: 0.920 — Ten binary checks (S1-S10) cover word counts, the fold, font size, axe contrast in light and dark, keyboard use, and JSON-LD and FAQ DOM presence. The affected tests are listed.
+C9: 0.900 — Each fact sits in one place. The current-state, fact-sources and removal tables overlap slightly.
+C10: 0.920 — Nine decisions (D1-D9) each have a recommendation and a trade-off. I found no silent operator-level choice.
+top_gaps:
+1. C3 — The objections per decision step are asserted rather than sourced, and the audience quote is from the home hero, not the pricing page.
+2. C5 — The 90-word budget is exactly at its cap with no per-element tally, so the claim cannot be checked. The 390x844 fold is an estimate, not a measurement.
+3. C2 — Citations like `faqs.ts` and `fleet-estimate.ts` lack their directories. The hero stats word count is off by one (19, not 18).
+citation_errors: Nothing contradicts its claim. Path ambiguity only: `faqs.ts:L119/L129/L156` resolves to `src/data/faqs.ts`, and `fleet-estimate.ts:L37-41` resolves to `src/components/pricing/fleet-estimate.ts`. Neither file exists at the path as written.

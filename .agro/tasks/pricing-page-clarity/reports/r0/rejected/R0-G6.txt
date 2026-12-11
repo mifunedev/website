@@ -1,0 +1,17 @@
+grader: R0-G6
+score: 0.887
+C1: 0.95 — Goal, in-scope surfaces (including section order D1) and explicit non-goals (rates, packs, calculator, FAQ, JSON-LD) are stated. The goal wording is a paraphrase of the operator's scalar.
+C2: 0.88 — Every decision-bearing claim has a 54a8df5 line cite or a named live measurement method, and all 17 cites I checked match the source. Two defects remain. Bare `faqs.ts` is really `src/data/faqs.ts`. The audience cite is HeroSection.tsx, the home hero, not a pricing source.
+C3: 0.82 — The six-step table gives ordered questions, objections and answering elements, and cites sources for the audience. The objections are the artifact's own inference with no repository cite. The audience cite is the home page hero, not a pricing source.
+C4: 0.92 — The artifact gives exact copy, a counted budget, per-breakpoint layout, a 390x844 fold estimate with check S3, and keep/cut reasons for each hero item. My recount of its own rule gives 53, not 54 (stats 17, not 18). The fold is an estimate (~512 px), not verified.
+C5: 0.92 — The artifact gives exact meter and limits copy in a scannable format, a budget of 90 against 358, and a per-card table mapping all 8 cards to Q1-Q5. The 90 sits exactly at the ceiling with no headroom, and I did not recount it.
+C6: 0.92 — The §7 table names a symbol and line for each figure, and the $35.19 and $0.0301 arithmetic checks out against rates.v1.json. The "$56 per UTC month" value comes from rates.v1.json:L34, which I did not read. "No token markup" is traced only to FAQ prose, not a constant.
+C7: 0.92 — Each removed fact has a destination and a pinning test or drift check, plus a "stays true because" note. I did not verify the test names. The "—" entries (wallet order, harness list) have no pin, which is plausible but unchecked.
+C8: 0.93 — S1-S10 are binary and cover word counts, fold, font size, axe contrast in light and dark, keyboard, JSON-LD and FAQ DOM facts. The artifact also names the affected tests and the drift check. Disclosure keyboard behaviour is only cited from the existing FAQ, since no new disclosure is added.
+C9: 0.90 — Sections are mostly distinct. The hero and the meter repeat some facts, and §4's cut table partly duplicates §8.
+C10: 0.93 — D1-D9 each have a recommendation and a trade-off. The 12 px minimum and the CTA secondary label "Estimate your month" are chosen without a decision entry.
+top_gaps:
+1. C3 — The objections are uncited inference, and the audience source is the home hero, not pricing evidence.
+2. C2 — Bare `faqs.ts` is ambiguous (the real path is `src/data/faqs.ts`), and the audience cite points to the wrong page.
+3. C4 — The word budget is miscounted by 1 (53 vs 54), and the fold claim is an unverified estimate.
+citation_errors: none materially wrong. I checked package.json:L23, features.ts:L5-7, HeroSection.tsx:L89-95, page.tsx:L294-301, L326-328, L392, L386-400, L79-105, L311 and L234, cloud-pricing.ts:L54-62, L68-73, L143-146, L158-167 and L227-231, pricing-copy.ts:L131, L135-140, L312, L324 and L349, and faqs.ts:L119, L123, L129 and L156. The only defect is the bare `faqs.ts` path, which resolves to `src/data/faqs.ts`.

@@ -1,0 +1,17 @@
+grader: R2-G1
+score: 0.917
+C1: 0.970 — The goal (the operator's scalar), the in-scope surfaces including the D1 section order, and explicit non-goals (rates, calculator math, FAQ, JSON-LD) are all stated in §1.
+C2: 0.930 — Each current-state claim has a citation at 54a8df5, and the word counts name their method. Spot checks were accurate. The pkg:Ln citations point to an uncommitted dist file, which the artifact labels as secondary.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131, L190-193), and Q1–Q6 are ordered, each with an FAQ-recorded objection and an answering element. The funnel order and the claim that each objection stops the visitor are both labeled inference, not grounded.
+C4: 0.940 — Exact hero copy is given, with a budget of 55 met at 55 (recount agrees). Layout is given at 1280, 768 and 390, and every current hero item is kept or cut with a reason. The 390×844 fold is only an estimate (~512 px), deferred to S3 for measurement.
+C5: 0.920 — Exact meter, limits and link copy is given in a scannable ol/dl, at 90 words against 358 (recount agrees). All 8 cards are accounted for with a Q mapping. The mapping is per card, not per kept fact in the new copy.
+C6: 0.930 — §7 traces every rendered number to a constant or helper with file:line, and none contradicts the source. A few values ("730 h", the n4 rates) rest partly on the uncommitted package file. "Paused 3 free days" applies to paid nodes only and does not say so.
+C7: 0.880 — §8 names a destination, pinning test or check, and invariant for each removed fact. Some pin entries are "—" or loose ("As the short-session llm.txt test" for the destroy fact). The per-size continuous-use list has no explicit row.
+C8: 0.950 — Ten binary checks are given (word counts, fold at 390×844 and 1280×800, 12 px minimum, axe contrast in light and dark, keyboard path, FAQPage JSON-LD count, DOM presence of moved facts). Affected tests and npm commands are named.
+C9: 0.850 — The text is dense and easy to scan. The §4 cut table and the §12 decision rows overlap, and so do the §5 card accounting and the §8 destination rows.
+C10: 0.870 — Twelve decisions are listed, each with a recommendation and a trade-off. Cutting the "A dedicated VM" and "Continuous-use estimates" cards from the page is decided without a D-entry.
+top_gaps:
+1. C3 — The funnel order and the claim that each objection stops the visitor are both asserted as inference. No analytics or other repository evidence grounds either one.
+2. C7 — Several removed facts have no pinning test ("—"), and the destroy fact relies on a loose reference to the llm.txt test. The per-size monthly estimate list has no explicit destination row.
+3. C10 — Removing the dedicated-VM card and the continuous-use estimate card is an operator-level content drop. Neither appears in §12 with a recommendation and trade-off.
+citation_errors: none

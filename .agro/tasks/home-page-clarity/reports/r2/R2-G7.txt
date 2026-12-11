@@ -1,0 +1,18 @@
+grader: R2-G7
+score: 0.931
+C1: 0.970 — States the goal (the operator's scalar, plus the free-to-paid path before the first scroll), the in-scope sections, the new order (D7) and explicit non-goals (no rate, pack or cap change; no /pricing change except D8; no llm.txt generator change; no nav or footer change).
+C2: 0.920 — Every spot-checked citation is accurate, and the live measurements name their method. Two decision-bearing claims rest on unshown checks: the Q5 claim that no "AI" or "token" string appears in the home files, and the y-coordinates.
+C3: 0.900 — Names the audience with cited sources, orders Q1–Q7 by FAQ source, and gives each step an objection, a page element and the free-to-paid path. The order and the objections are self-labeled inference because no visitor data exists.
+C4: 0.920 — Gives exact hero copy, a stated counting rule (98 at 1280 and 100 at 390, which I verified), a layout per breakpoint, and a reason for each kept or cut item. The 390×844 fold claim is an arithmetic estimate, not a measurement, though check S3 binds it.
+C5: 0.940 — Accounts for every section below the hero with a Q link, exact copy and a counted budget, and gives the page total before and after (1,023 → 269, which sums correctly).
+C6: 0.950 — Traces every price, limit and product fact to a constant, helper or file. All checked sources match: L68 = 12, TOP_UP[0] = 10, entryPlan = 0.0301, PLUS = 20, $35.19 scenario.
+C7: 0.930 — The destination table names the pinning test files and lines and says why each fact stays true. Some rows give no pin ("—") without stating that none exists.
+C8: 0.960 — Gives eleven binary checks on a production render (word counts, fold, strings, JSON-LD, axe contrast in light and dark, keyboard order, minimum font size) and names the test and guard edits.
+C9: 0.850 — Dense tables put each decision in one place with little repetition. Terse shorthand ("Q3 at y 0", "+2-word fallback") makes some rows slow to parse.
+C10: 0.950 — Lists 17 decisions, each with a recommendation, an alternative where one applies, and a trade-off. Operator-level choices such as section deletions, the title and the shared contact section are all surfaced.
+C11: 0.960 — Covers the title, meta description, H1, JSON-LD and llm.txt with citations, gives the exact new text, explains how openGraph replacement is handled, keeps quoted facts crawlable, and adds binary checks S6 and S7.
+top_gaps:
+1. C3 — The question order and the per-step objections are inference with no visitor data or analytics behind them; the artifact flags this as a limitation but does not resolve it.
+2. C4 — The mobile fold claim (CTA ≈ 634–682 px at 390×844) is a sum of estimated heights, not a measured render of the proposed hero.
+3. C2 — Some decision-bearing current-state claims have no file:line citation and no stated method: the grep finding of no "AI" or "token" text on the home page, and the live y-offsets in the §2 objection column.
+citation_errors: none (checked features.ts:L5-7, HeroSection.tsx:L82,L86,L88-95,L111,L127-129,L167, pricing-copy.ts:L40,L42,L131,L138,L145,L211,L215,L217,L223, cloud-pricing.ts:L63,L68,L71,L138-141, offerings.ts:L55-56,L74-75, faqs.ts:L59-85,L123,L127-133, pricing-copy.test.ts:L62-63,L89-96,L111-118, layout.tsx:L23,L25-26,L104-105, monthly-plans-guard.test.ts:L24, CTASection.tsx:L124,L281-282, AgentPickerSection.tsx:L216-218, schema.ts:L98,L101-103, OpenSourceSignalSection.tsx:L38, faqs.test.ts:L11-21,L39-42, analytics-events.ts:L10-14, pricing/page.tsx:L523, cloud-pricing.test.ts:L103-104,L114, billing-examples.test.ts:L59, generate-llm-txt.mjs:L72,L76, TopNavBar.tsx:L34, page.tsx:L16-40)

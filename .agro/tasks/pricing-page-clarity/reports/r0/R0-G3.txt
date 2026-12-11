@@ -1,0 +1,17 @@
+grader: R0-G3
+score: 0.925
+C1: 1.000 — Goal, in-scope surfaces (hero, billing, section order D1) and explicit non-goals (no rate, calculator, FAQ, JSON-LD changes) are all in §1.
+C2: 0.930 — Spot-checked 20+ citations at 54a8df5 and all matched, including features.ts:L5-7, package.json:L16/L18/L23, page.tsx:L79-105/L283-330/L386-400, cloud-pricing.ts:L54-73/L158-167 and FAQSection.tsx:L23-28. Gaps: "…/page.tsx" shorthand, the uncited "10 questions" in S8, and the uncited /pricing/compare claim.
+C3: 0.900 — Audience is cited to HeroSection.tsx:L89-95 and pricing-copy.ts:L131. The Q1-Q6 table gives an objection and a page element for each question. Objections are asserted rather than sourced.
+C4: 0.930 — Exact copy, a counted 54-word budget (I recounted it and it matches), a layout per breakpoint and a cut/keep table with reasons. The 390x844 fold is an estimate (~512 px) with check S3, not a measurement.
+C5: 0.930 — Exact copy in a scannable meter plus limits, a 90-word budget against the current 358, and all 8 cards mapped to outcomes and Q numbers. My recount comes to about 87 words plus the h2, so the 90 budget is tight.
+C6: 0.900 — §7 traces nearly every number to a constant or helper, and the arithmetic holds ($35.19). The `rates.v1.json:Ln` cites cannot be checked against the repo at 54a8df5, because that file sits in the package.
+C7: 0.930 — §8 gives a destination, a pinning test and a "stays true" reason for each removed fact. A few rows have no pinning test ("—") without saying why.
+C8: 0.930 — S1-S10 are binary and measurable, with named tests and the drift check, plus a11y (keyboard, axe contrast in light and dark) and SEO/JSON-LD. Success checks are reasonable but the exact test names are not mapped to each check.
+C9: 0.880 — Little repetition. The "Pay-As-You-Go" label is dropped in the hero, and some facts appear in §3, §4, §7 and §8.
+C10: 0.950 — D1-D9 each have a recommendation and a trade-off. The "Plans on" copy variants are noted, but the choice of hero anchor and the plans-off default are addressed only partly (D4 covers the anchor).
+top_gaps:
+1. C3 — Objections are asserted without a repository source, and the Q-to-element mapping rests on a few hero phrases.
+2. C6 — `rates.v1.json:Ln` cites reference the package contents, which are not verifiable at 54a8df5.
+3. C4/C5 — The mobile fold is an estimate, and the billing 90-word budget sits at its limit with no stated h2 count.
+citation_errors: none

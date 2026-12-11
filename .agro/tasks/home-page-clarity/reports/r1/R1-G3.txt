@@ -1,0 +1,18 @@
+grader: R1-G3
+score: 0.939
+C1: 0.950 — Goal, in-scope sections, the order change (D7) and explicit non-goals (no rate change, no /pricing change, no llm.txt generator change) are all stated. The scope says it touches the shared CTA section, and D8 flags that this exception reaches /pricing.
+C2: 0.950 — Current-state claims cite 54a8df5 file:line or name the live measurement and its method (agent-browser, innerText whitespace count). About 25 citations checked accurate, including page.tsx:L28-40, HeroSection L82/L88-95/L111/L127-129, faqs.ts L61/L76/L123/L127-129, layout.tsx L23-26/L71-83/L104-105, pricing-copy.test L93-96/L111-118 and monthly-plans-guard L24. The live pixel and word figures cannot be checked from the repository.
+C3: 0.900 — The audience is cited from HeroSection, pricing-copy and offerings, and Q1-Q7 come from faqs.ts with objections, mapped page elements and a free-to-paid path. The order and the objections are inference, which the artifact labels openly, and the FAQ "all" mapping is loose.
+C4: 0.950 — Exact hero copy for both cards, a stated counting rule, a recount that matches (98/100 ≤ 100), a layout for 1280/768/390, and every current hero item listed as kept or cut with a reason. The 390×844 fold claim is an arithmetic estimate, not a measurement.
+C5: 0.930 — All six sections below the hero are accounted for with exact copy and budgets that recount correctly (38/29/36/45/23). Page totals of 1,023→269 and 1,025→271 are given. Some reasons map to Qs loosely ("all", "Q7, teams").
+C6: 0.970 — Every price and fact is traced to a constant, helper or line: FREE_TIER_STARTER_HOURS, TOP_UP_AMOUNTS_USD, entryPlan, PLUS_PLAN_MONTHLY_USD, the brain-4gb-730h scenario and faqs.ts lines. All checked values match the source, and the artifact states that new code has no number literals.
+C7: 0.950 — A destination table covers every removed fact. Pinned facts name the test file and lines (pricing-copy.test L62-63/L93-96/L111-118, cloud-pricing.test L103-104/L114, monthly-plans-guard L24, generate-llm-txt.test) and say how each stays true.
+C8: 0.950 — S1-S11 are binary checks on a production render, covering word counts, fold, title/meta, JSON-LD, axe contrast in light and dark, keyboard order with ring, and minimum font size. Touched tests are named. check:ste exists in package.json but is not in the run list.
+C9: 0.850 — Dense, and each decision has one home. The decision table partly restates the outcomes in §4 and §5, and the terse shorthand slows a first read.
+C10: 0.950 — D1-D17 each give a recommendation, an alternative and a trade-off, and cover the H1, CTA, section cuts, title, meta and the shared contact section. Minor grid and layout choices (agent grid columns, card styling) are not listed.
+C11: 0.970 — Title, meta description, H1, five JSON-LD blocks and llm.txt are each cited with the effect and the exact new text. The Next.js openGraph override caveat is handled, quoted facts stay crawlable, and S6/S7 are binary structured-data checks.
+top_gaps:
+1. C3 — The question order and the objections are inferred without visitor data. No proxy evidence (search queries, support logs, PR discussion) grounds the sequence.
+2. C5 — Section-to-question reasons are weak for FAQ ("all") and contact ("Q7, teams"), so these two sections are not tied to a specific decision step.
+3. C9 — The D-table repeats outcomes already stated in §4, §5 and §7, and the heavy shorthand lowers readability for the operator.
+citation_errors: none

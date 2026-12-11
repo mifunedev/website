@@ -1,0 +1,17 @@
+grader: R1-G10
+score: 0.915
+C1: 0.950 — §1 states the goal, the in-scope surfaces (hero, billing, the section order through D1, helpers and tests) and explicit non-goals (rates, packs, cap, free tier, calculator math, FAQ, JSON-LD). D3's optional PAYG-line edit blurs those boundaries a little.
+C2: 0.950 — The §3 table cites file:line for each current-state claim and names the method for the live word counts (agent-browser, innerText per section). Spot checks of page.tsx L79-105, L283-330, L326-328, L392, L515/L523, FAQSection L23-46/L72, fleet-estimate L37-41 and the test at L75-77 were all accurate. The 54-word subline count is correct.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131/L190-193). Q1-Q6 are ordered, each with a recorded FAQ objection and a page element. The artifact labels as inference both the claim that each objection stops the visitor at that step and the funnel order.
+C4: 0.900 — The artifact gives exact hero copy, a counting rule, a budget of 55 and a count of 54 (recount confirms 54), and layouts at 1280 and 390. Each current hero item has an outcome and a reason. The 390x844 fold claim is only an arithmetic estimate (≈512 px) and is left to S3.
+C5: 0.930 — It gives an exact ol/dl format, a word table of 88 against the current 358 (recount confirms 88), and accounts for all 8 cards with a Q mapping. The mapping is per card, not per kept fact.
+C6: 0.900 — The §7 table traces each number to a constant or helper with tests, and the spot checks match ($0.0301, $35.19, $0.14/$0.05, 3/7 days, $10, 24 h, 10/500 GB, $56). Some links rest only on uncommitted pkg:Ln citations. "Admins emailed" shortens "org admins and billing managers" without saying so.
+C7: 0.900 — The §8 table gives each removed fact a destination, the pinning test by name, and why it stays true. Test names and drift-check lines verified. Several rows have no pin ("—") and no statement that nothing pins them.
+C8: 0.950 — S1-S10 are binary and measurable on a local render and cover word budgets, both folds, font size, axe contrast in light and dark, keyboard order, the FAQPage count (9+1 verified) and FAQ DOM strings. §9 names the affected tests and drift checks.
+C9: 0.880 — The doc is tight and each decision is in one place. There is mild overlap between the §4/§5 copy notes, the §7 sources and the §8 destinations.
+C10: 0.900 — D1-D9 each come with a recommendation and a trade-off. A few small choices are made without a listed decision: cutting the "dedicated VM" card, the new "Estimate your month" CTA, and the "Mifune Console pricing" eyebrow wording.
+top_gaps:
+1. C4 — The mobile fold claim (price anchor and primary CTA above y=844 at 390x844) is an estimate, not a measured or more carefully argued layout height, and it is deferred to S3.
+2. C3 — The order of the decision steps and the claim that each objection stops the visitor are inference only. No analytics or other repository signal supports the funnel order.
+3. C6 — Some figures rest only on package-line citations the repository does not commit, and "Admins emailed" narrows the source's "org admins and billing managers" without saying so.
+citation_errors: none
