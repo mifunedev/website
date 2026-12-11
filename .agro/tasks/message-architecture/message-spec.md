@@ -27,7 +27,7 @@ Objections are **inferences** (L1).
 | Q4 | Can I try it first? | "I will not pay to find out." | Prove it on your own work: 12 one-time free hours, no card. | `AC docs/cost.md:L763-764`; `AC README.md:L17` (SHIPPED, personal space) |
 | Q5 | What does my team cost? | "Seats add up." | No per-seat fee: invite your whole team free, one shared wallet. | `AC README.md:L9-10`; `compare/page.tsx:L71-72` (SHIPPED) |
 | Q6 | Am I locked in? | Lock-in | Commit and push to your own remote; self-hosted AGRO runs the same work. Uncommitted changes, secrets and service data stay on the node. | `AC docs/principles.md:L53-70` (SHIPPED) |
-| Q7 | Can I trust an early product? | Trust | Per-node rates, prepaid credit, documented limits. Mifune runs its own work on it. | `AC README.md:L9-14`; `AC docs/principles.md:L37`, `L144-145` (SHIPPED; dogfood: operator statement) |
+| Q7 | Can I trust an early product? | Trust | Per-node rates, prepaid credit, documented limits. Mifune runs its own work on it. | `AC README.md:L9-14`; `AC docs/principles.md:L37`, `L144-145` (SHIPPED; dogfood operator-documented) |
 | Q8 | Is it the cheapest? | Price | No. You see where it wins and where to look elsewhere. | `ctest:L215-226`; `compare/page.tsx:L85-110` (SHIPPED) |
 
 ## 3. Operator decisions already made
@@ -89,7 +89,7 @@ Auto-pause saves $26.83 (76%), idle tails included. The estimator shows $5.78 (`
 | F5 | The brain page lists hands with Terminal, Fork, Pause or Resume, Destroy | `AC CHANGELOG.md:L223` | SHIPPED |
 | F6 | Reach a service: `sudo agro-port open`, a Cloudflare quick tunnel, or an SSH tunnel from the brain | `AC README.md:L54-58`; `AC docs/use-cases/brain-and-hands.md:L61-69` | SHIPPED (manual) |
 | F7 | Roles `viewer`, `operator`, `admin`; one wallet for members and brains | `AC docs/access-control.md:L189-209`; `docs/billing.md:L18` | SHIPPED |
-| F8 | Apps, aliases, multi-apps, public apps, app promotion, custom domains | `AC config.yaml:L7-14`, each `false`; `docs/apps.md:L7` says "Preview" | FLAGGED, default off |
+| F8 | Apps ("Preview", `docs/apps.md:L7`) | Flags `appAliases`, `publicApps`, `customDomains`, `appPromotion`, `multiApps`, each `false` (`AC config.yaml:L7-14`) | FLAGGED, default off |
 | F9 | `agro node` pause verb; GPU; a second region | `AC docs/use-cases/brain-and-hands.md:L76-77`; `AC docs/use-cases/README.md:L53-56` | NOT SHIPPED |
 
 The story holds without F8: F6 reaches results today (D10).
@@ -104,9 +104,9 @@ The story holds without F8: F6 reaches results today (D10).
 
 **Seats (O2), SHIPPED:** the price is per node, not per person (`AC README.md:L9`); billing follows the org (`AC docs/access-control.md:L140-143`; `v1.json:L79`).
 
-**Team example**, three teammates (spec arithmetic; `v1.json:L4` prices one operator). Workload: 730 h + 150 h on `n4` (`src/config/billing-scenarios.ts:L42-48`; `v1.json:L16-23`). Mifune: $42.42 for machines (880 h × $0.0482, `ctest:L55`), $0 per member (O2). boat: $20 per seat with 555 h (`v1.json:L123-125`, `L139-141`); 3 seats cost at least $60, pooling unknown (`v1.json:L145`). Other seat prices: "unknown" (`v1.json:L60`, `L167`, `L201`), or one person (`L107`).
+**Team example**, three teammates (spec arithmetic; `v1.json:L4` prices one operator). Workload: 730 h + 150 h on `n4` (`src/config/billing-scenarios.ts:L42-48`; `v1.json:L16-23`). Mifune: $42.42 for machines (880 h × $0.0482, `ctest:L55`), $0 per member (O2). boat: $20 per seat with 555 h (`v1.json:L123-125`, `L139-141`), pooling unknown (`v1.json:L145`). Other seat prices: "unknown" (`v1.json:L60`, `L167`, `L201`), or one person (`L107`).
 
-**Result:** each added member costs +$0 on Mifune, +$20 on boat. For one person, boat costs $20 and Mifune $42.42 (`ctest:L55-57`).
+**Result:** for this workload, 3 boat seats cost at least $60 and include 1,665 h (`v1.json:L147`). Mifune costs $42.42 for 880 h, no seat fee. For one person, boat costs $20 and Mifune $42.42 (`ctest:L55-57`).
 
 **Look elsewhere** for the lowest cash cost: Agent 37 Cloud, or DigitalOcean with self-hosted AGRO. Also: exe.dev for many flat-fee VMs (`v1.json:L115`); boat for seats bought anyway (`v1.json:L147`). No fit: GPU, macOS, Windows, other regions, untrusted code (`AC docs/use-cases/README.md:L50-58`).
 
@@ -161,7 +161,8 @@ The story holds without F8: F6 reaches results today (D10).
 | Element | Edit | Words |
 | --- | --- | --- |
 | Win `L71-72` | "No fixed monthly fee." and "No per-seat fee: invite your whole team free, one shared wallet." | 14 → 15 |
-| New win (D5) | "Team example: three teammates on one 4 GB brain and 150 h of hands pay $42.42 on Mifune Console. boat seat fees alone cost $60." | +24 |
+| New win (D5) | "Team example: three teammates on one 4 GB brain and 150 h of hands pay $42.42 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h." | +36 |
+| Footnote (D4), seat win and team example | "Each member joins through closed-beta review." | +6 |
 | New win | "Idle auto-pause: a paused node stops compute and keeps its disk." | +11 |
 
 **Proof links:** §7.5 anchors for O2, A2; the team example links to its compare row.
@@ -256,7 +257,7 @@ Brain and hands: a brain node runs the orchestrator agent and creates disposable
 | D8 | §7.5 copy (links only) | Site proof for B; one more section |
 | D9 | Home description in §8 (keep today's) | Story terms, same length |
 | D10 | No app or domain copy while F8 flags are off ("planned" line) | No promise of a flagged feature |
-| D11 | Omit the dogfood line on home (add it) | Answers Q7; only an operator statement proves it |
+| D11 | Omit the dogfood line on home (add it) | Answers Q7; source `AC docs/principles.md:L144-145` |
 
 ## 11. Limitations
 
