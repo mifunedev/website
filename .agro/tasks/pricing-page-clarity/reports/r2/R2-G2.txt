@@ -1,0 +1,17 @@
+grader: R2-G2
+score: 0.937
+C1: 1.000 — §1 states the goal, the in-scope surfaces (hero, How billing works, section order D1, helpers and tests) and explicit non-goals (no change to rates, packs, cap, free tier, calculator, FAQ, cards, llm.txt or JSON-LD).
+C2: 0.950 — Every decision-bearing current-state claim cites 54a8df5 or names the live measurement and its method. About 25 citations checked are accurate, and the 54-word subline count is correct. The 1280 word counts rest on a browser measurement that a reader cannot reproduce from the repository alone.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131, L190-193). Q1–Q6 are ordered, each objection is an FAQ question with an accurate line, and each step maps to a page element. The artifact labels both "stops the visitor" and the funnel order as inference, without stronger evidence.
+C4: 0.920 — Exact hero copy is given, and the 55/55 budget recounts correctly. Layout is given at 1280, 768 and 390, and each hero item has an outcome and a reason. The 390×844 fold is only an estimate (≈512 px), deferred to S3, not measured.
+C5: 0.950 — Exact ol/dl copy is given, and the 90-word budget recounts correctly line by line (current 358). All 8 cards are accounted for with an outcome and a Q mapping, and the Ceiling row is conditional on cappedPlans.
+C6: 0.950 — Every number in the proposed copy names its constant or helper, and the values match the source ($0.0301, $35.19, $56, $0.14, $0.05, 3/7, 24 h, 10/500 GB). Some secondary citations point to the uncommitted package dist (pkg:Ln). The warm/cold paused price shows as universal, without saying it applies to paid nodes only.
+C7: 0.930 — §8 gives a destination, the pinning test file and test name, and a reason the fact stays true for each removed fact. Some rows have no pinning test ("—"), and the 10-node mailto row only refers to D3.
+C8: 0.950 — S1–S10 are binary and measurable on a local render. They cover word counts, the fold at two viewports, font size, axe contrast in light and dark, the keyboard path, the FAQPage JSON-LD count (10, which checks out), FAQ DOM presence, and npm test plus the drift check. §9 names the affected tests.
+C9: 0.900 — Tight tables, and each decision sits in one place. Some facts repeat across §4/§5, §7 and §8 by design. D9 cites an unexplained "designer's 40".
+C10: 0.950 — D1–D12 each give a recommendation and a trade-off, and they cover order, CTA label, mailto removal, the anchor price and dropped facts. "No token markup" replacing the credential line is raised as D12, not made silently.
+top_gaps:
+1. C3 — The objections and the funnel order are inferred from the FAQ list, not from any evidence of visitor behavior or drop-off. "Self-host section" as the Q1 answer sits outside the redesign.
+2. C4 — The mobile-fold claim is an arithmetic estimate (≈512 px) with no measured render. Proof waits for S3.
+3. C7 — Several removed facts (snapshots, wallet spend order, harness list, the 10-node mailto) have no pinning test, so nothing guarantees the FAQ keeps them.
+citation_errors: none

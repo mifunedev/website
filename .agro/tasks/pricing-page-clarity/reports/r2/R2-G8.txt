@@ -1,0 +1,17 @@
+grader: R2-G8
+score: 0.937
+C1: 0.970 — Section 1 states the goal (it paraphrases the operator's scalar), the in-scope surfaces including the D1 section order, and explicit non-goals: no rate, pack, cap or free-tier change, no calculator math or preset change, no FAQ, `llm.txt` or JSON-LD change.
+C2: 0.950 — Every current-state claim in section 3 has a citation or a named measurement method. Eight or more spot checks were accurate: page.tsx L283-330, L292-311, L326-328, L386-400 and L392; FleetCalculator L139; FAQSection L23-28, L40-46 and L72; features.ts L5-7; package.json L16, L18 and L23. The `pkg:Ln` citations point into an uncommitted `dist` file, so they cannot be checked at 54a8df5.
+C3: 0.900 — The audience is cited (HeroSection L89-95, pricing-copy L131 and L190-193). Six ordered questions Q1-Q6 each have an objection from a cited FAQ line and the page element that answers it. The order and the "stops the visitor" link are labeled as inference. The Q1 and Q6 objections come from the home FAQ: Q1 is labeled as such, Q6 is not.
+C4: 0.920 — It gives the exact eyebrow, H1, subline, three stats, two CTAs and sr-only text. The 55-word budget is counted and I recounted 55. It gives a layout for 1280, 768 and 390, and a table with a reason for each kept or cut hero item. The 390x844 fold claim is a pixel estimate (about 512 px), not a measurement; S3 is deferred.
+C5: 0.950 — It gives the exact copy as an `ol` meter, a `dl` of limits and one link. The 90-word budget is counted per element and I recounted 90, against 358 today. All 8 current cards are accounted for, each mapped to Q1-Q5.
+C6: 0.930 — Section 7 traces every number in the proposed copy to a constant or helper at a file and line, with pinning tests (for example cloud-pricing L54-73, L134-146, L158-167 and the cloud-pricing.test L103-124 assertions). "730 hours" and some values rest only on a secondary citation into the uncommitted package `dist` file.
+C7: 0.930 — Section 8 gives a destination for each removed fact. Pinned facts name the test file and test title (I checked that the titles exist), plus why each stays true. Several rows have no pin ("—"). Destroy semantics survive only in `llm.txt` (generate-llm-txt.mjs L100, verified).
+C8: 0.970 — S1-S10 are binary checks on a local render: word counts, fold at 390x844 and 1280x800, minimum font size, axe contrast in light and dark, keyboard order, FAQPage JSON-LD count, FAQ DOM strings, `npm test` and the drift check. The touched tests are named with line ranges. Section 10 covers accessibility and SEO.
+C9: 0.920 — The sections are tight and mostly do not overlap. A few rationales repeat between the section 4 and 5 tables and the D-table (for example D3, D5, D12).
+C10: 0.970 — D1-D12 each have a recommendation and a trade-off, and they cover section order, the CTA label, the anchor price, dropped facts and the budget. No operator-level choice is made silently.
+top_gaps:
+1. C3 — The funnel order and the "objection stops the visitor here" link are admitted inference, and the Q1 and Q6 objections come from the home FAQ, not from pricing-page evidence.
+2. C4 — The 390x844 fold claim is an estimated pixel sum, not a measured render, so whether the price and the primary CTA show without a scroll is only asserted until S3 runs.
+3. C6 — "730 hours" and other package-derived values rest on `pkg:Ln` citations to an uncommitted `dist/rates.v1.json`, which cannot be checked at 54a8df5.
+citation_errors: none

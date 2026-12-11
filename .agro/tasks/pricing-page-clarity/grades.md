@@ -86,3 +86,39 @@ Rejected findings:
 - `faqs.ts:L129` off by one (R1-G3, rejected report): the spec cites the range L127-129 in §8; content matches.
 - Mobile fold unmeasured: not fixable on the brain (no build); the spec already defers S3 to a render on agro-sbx-dev-001.
 Decision: continue
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/pricing-page-clarity/redesign.md@ce2c18765bc9796aec674118c9ca75ae045d6f3d`. Rubric: v1 at `f6f2e95db95f4b9bedff3b7f5345b16502ff057a`.
+Edits since the previous round: fix round 2 (GRADE-R2): W1–W8 — test L127 in §9, destroy outcome cited (llm.txt L100), qualifiers restored ("12 one-time hours", "730 hours", "Admins and billing managers"), D10–D12, Q1 labeled home-FAQ, Q4 remapped to Ceiling row, 768 px layout, §8 as the single destination table, D3 option dropped.
+Grader brief: v2. Models: all ten the session default model.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.917 |
+| R2-G2 | 1 | 0.937 |
+| R2-G3 | 1 | 0.918 |
+| R2-G4 | 1 | 0.923 |
+| R2-G5 | 1 | 0.944 |
+| R2-G6 | 2 | 0.930 |
+| R2-G7 | 2 | 0.933 |
+| R2-G8 | 2 | 0.937 |
+| R2-G9 | 2 | 0.926 |
+| R2-G10 | 2 | 0.922 |
+
+n: 10 · mean: 0.929 · min: 0.917 · max: 0.944 · sd: 0.009 · mean_prev: 0.920 · sd_prev: 0.009 · spread: 0.009 · delta: 0.009 · decision: stop
+
+Arithmetic check: all ten ok (diff 0.000). No outlier (median 0.928).
+Mean per criterion: C1 0.988 · C2 0.943 · C3 0.890 · C4 0.936 · C5 0.939 · C6 0.933 · C7 0.916 · C8 0.954 · C9 0.883 · C10 0.916
+First-gap counts: C3 9/10, C10 1/10
+Top gaps: C3 (0.015), C10 (0.006), C4 (0.009), C5 (0.009), C7 (0.008), C6 (0.008), C9 (0.006)
+Verified findings (correctness defects, fixed under the correctness channel):
+- X1 Meter step 3 "3 free days … then $0.14/GB-month" reads as universal; paused Free Beta nodes stay $0 for up to `FREE_TIER_PAUSED_RETENTION_DAYS` (7) days — `src/data/faqs.ts:L133`, `L147`.
+- X2 Ceiling row "8 GB: running charges stop at $56" omits that the cap applies to persistent nodes only; "Disposable nodes and other sizes have no ceiling" — `src/config/pricing-copy.ts:L105`.
+Verified findings (completeness, not fixed after convergence): no D entry for dropping the dedicated-VM card, the continuous-use estimate card ($55.04), the included 20/25 GB disk figures and the wallet spend order (R2-G5, R2-G9); `pt-32`→`pt-24` without a D entry; meter/limit rows map to Q only through the card table.
+Rejected findings:
+- C3 "no visitor-behavior evidence" (9/10 first gap): the repository holds no analytics or interview source; the spec labels the order as inference. Needs operator data, not an edit.
+- C4 390x844 fold unmeasured: needs a render on agro-sbx-dev-001 (S3), not possible on the brain.
+- `pkg:Ln` citations to an uncommitted dist file: the spec labels them secondary; primary citations are at 54a8df5.
+- "$35.19/mo drops 'about'" (R2-G10): the stat now states "730 hours" as its basis (W3); not a false claim.
+Decision: stop: STOP-CONVERGED (correctness fix X1, X2 next; the cap allows round 3 to grade it).
