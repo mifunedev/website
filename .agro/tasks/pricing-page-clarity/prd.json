@@ -1,8 +1,8 @@
 {
   "project": "mifunedev/website",
-  "branchName": "feat/pricing-page-clarity",
-  "description": "Pricing page clarity redesign spec, improved in /grade rounds (rubric v1).",
-  "review": false,
+  "branchName": "feat/140-pricing-page-clarity",
+  "description": "Pricing page hero and How billing works clarity (issue #140), from the graded redesign.md.",
+  "review": true,
   "blocked": null,
   "userStories": [
     {
@@ -82,6 +82,67 @@
       "rounds": 1,
       "commit": "c2eeb96",
       "notes": "executed: Y1, Y2 verified at 54a8df5 (cloud-pricing L61-62, L70; faqs L133, L147; pricing-copy L219) and fixed; wc -w 2870; diff touches no hero line. reasoned: billing 87 plans off, 89 plans on per spec tally; Free Beta retention stays on the Free Beta card (pricing-copy L219), recorded in section 8. Ungraded post-final edit."
+    },
+    {
+      "id": "US-001",
+      "title": "Copy helpers for the hero stats, the billing meter and the billing limits",
+      "description": "As a pricing page visitor, I want short, computed facts in the hero and the billing section. Then I read the price, the risk and the rules in fewer words.",
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `pricingHeroStats(monthlyPlans)`, `billingMeter(monthlyPlans)` and `billingLimits()` with the strings of `redesign.md` \u00a74 and \u00a75, built from the \u00a77 symbols, with no number literal.",
+        "`git grep` finds no use of `pricingHeroSummary`, `walletBillingFact`, `pauseBillingFact` or `monthlyCapBillingFacts`, because US-001 deletes them.",
+        "`src/config/pricing-copy.test.ts` asserts the exact `pricingHeroStats(false)` strings, the `billingMeter(true)` step 3 value \"7 free days (Pay-As-You-Go: 3)\", and the `billingLimits()` Ceiling row, and `allCopy()` covers the new helpers.",
+        "`npm test` and `npm run check:pricing-drift` exit 0."
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Pricing page hero, billing section and section order",
+      "description": "As a pricing page visitor, I want a 55-word hero with the price above the fold. I also want an 87-word billing section after the calculator. Then I decide faster.",
+      "acceptanceCriteria": [
+        "`git diff master` shows no change to the JSON-LD blocks, the metadata, the FAQ data or `llm.txt`.",
+        "The section order is hero, plans, calculator, How billing works, self-host, FAQ, CTA.",
+        "The JSON-LD blocks, the metadata, the FAQ data and `llm.txt` have no diff.",
+        "`npm test`, `npm run lint` and `npm run check:pricing-drift` exit 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/app/pricing/page.tsx"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "description": "As the operator, I want screenshots and measured checks from a production render on the hand so that I approve the merge on evidence.",
+      "acceptanceCriteria": [
+        "Checks S1 to S9 of `redesign.md` \u00a711 pass and `evidence/manual-review.md` records each measured value.",
+        "Annotated screenshots of the hero and the billing section exist at 1280 and 390, in light and dark.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/evidence/"
+      ]
     }
-  ]
+  ],
+  "schemaVersion": 1
 }
