@@ -1,11 +1,11 @@
 {
   "project": "mifunedev/website",
-  "branchName": "feat/compare-page-clarity",
-  "description": "Compare page clarity: /pricing/compare redesign spec graded with /grade (rubric v1).",
+  "branchName": "feat/146-compare-page-clarity",
+  "description": "Compare page clarity: /pricing/compare hero, cost tool, wins and losses, and metadata from redesign.md@3f19fdd (graded, STOP-CONVERGED 0.926).",
   "review": true,
   "blocked": null,
   "schemaVersion": 1,
-  "issue": null,
+  "issue": 146,
   "pr": null,
   "userStories": [
     {
@@ -91,6 +91,82 @@
       "rounds": 1,
       "notes": "executed: Y1-Y4 fixed (L189 Mifune betterFit to \u00a75.2, others in <details>; L137 join \"A, B and C\"; L188 competitors.test.ts:L125-128; L19 analytics-events.ts:L54); 14 words trimmed in L5/L148/L170/L223 without meaning change; diff 1 file 8+/8-; wc -w 3500; ste-check no findings. Worker note: L154 cites competitors.test.ts:L32-73 (EXPECTED data) for pinned cells, accurate as the pinned values; left.",
       "commit": "3f19fdd46b4becb0777cedc9ef8477e153a1a9b8"
+    },
+    {
+      "id": "US-001",
+      "title": "Compare helpers and start path",
+      "priority": 5,
+      "dependsOn": [],
+      "files": [
+        "src/data/competitors.ts",
+        "src/data/competitors.test.ts",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts"
+      ],
+      "acceptanceCriteria": [
+        "`src/data/competitors.ts` exports `mifuneVerdict`, `cheaperInEveryWorkload` and `largerDiskAt4Gb` as `redesign.md` \u00a75.1, \u00a75.2 and \u00a79 name them. `buildComparison` and `scenarioCost` do not change.",
+        "`src/data/competitors.test.ts` asserts k = 3, 4, 4, 4, 4 for the five scenarios, the two ids of `cheaperInEveryWorkload` and the three ids of `largerDiskAt4Gb`. Estimated rows count in k (D24).",
+        "`src/config/pricing-copy.ts` exports `compareStartPath(monthlyPlans)`. The helper holds no number literal, and `src/config/pricing-copy.test.ts` asserts the exact string for both flag states and adds it to `allCopy()`.",
+        "`npm test` and `npm run check:pricing-drift` exit 0 on the hand."
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Compare page hero, cost tool, sections and metadata",
+      "priority": 6,
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/app/pricing/compare/page.tsx",
+        "src/components/pricing/CompareTable.tsx",
+        "src/config/billing-scenarios.ts",
+        "src/config/monthly-plans-guard.test.ts",
+        "scripts/generate-llm-txt.mjs",
+        "public/llm.txt"
+      ],
+      "acceptanceCriteria": [
+        "`src/config/pricing-copy.ts` exports `compareStartPath(monthlyPlans)`. The helper holds no number literal. `src/config/pricing-copy.test.ts` asserts the exact string for both flag states and adds it to `allCopy()`.",
+        "`src/app/pricing/compare/page.tsx` renders the `redesign.md` \u00a74 hero (eyebrow, H1, subline), \u00a75.2 and \u00a75.3 in the \u00a71 order. The copy at `page.tsx:L84-118` and its unused imports are gone.",
+        "The five labels in `src/config/billing-scenarios.ts:L30-58` equal \u00a75.1 (D4).",
+        "The description in `page.tsx` equals the \u00a78 text in meta, OG and Twitter (D13). `page.tsx` adds `cloudServiceSchema()` (D14).",
+        "`src/config/monthly-plans-guard.test.ts` lists `page.tsx` and `CompareTable.tsx` in `PRICING_SOURCES` (D17).",
+        "`scripts/generate-llm-txt.mjs` and `public/llm.txt` add \"- Workload comparison: https://mifune.dev/pricing/compare\" (D15).",
+        "`git grep -n 'text-\\[1[01]px\\]' -- src/app/pricing/compare src/components/pricing/CompareTable.tsx` prints nothing (D18).",
+        "The worker adds no explanatory comment to tracked code.",
+        "`npm test`, `npm run lint`, `npm run check:pricing-drift`, `npm run check:docs-drift` and `npm run check:ste` exit 0 on the hand (S14).",
+        "Verify in browser using agent-browser skill."
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "priority": 7,
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/evidence/"
+      ],
+      "acceptanceCriteria": [
+        "Checks S1 to S14 of `redesign.md` \u00a711 pass, and `evidence/manual-review.md` records each measured value.",
+        "Annotated screenshots of the hero and the full page exist at 1280 and 390, in light and dark.",
+        "The server uses port 3146, not 3005 or 8766, and the port is free before the boot.",
+        "US-003 removes the hand server, the forward, the hand worktree and the bundle after the capture.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
     }
   ]
 }
