@@ -266,10 +266,10 @@ export default function PricingPage() {
                   key={stat.value}
                   className="flex items-baseline gap-4 py-3 text-left md:flex-col md:items-center md:gap-1 md:px-4 md:py-5 md:text-center"
                 >
-                  <dt className="w-28 shrink-0 font-montserrat text-2xl font-bold tabular-nums text-foreground md:w-auto md:text-4xl">
+                  <dt className="min-w-28 shrink-0 whitespace-nowrap font-montserrat text-2xl font-bold tabular-nums text-foreground md:w-auto md:text-4xl">
                     {stat.value}
                   </dt>
-                  <dd className="font-montserrat text-sm text-muted-foreground">
+                  <dd className="min-w-0 font-montserrat text-sm text-muted-foreground">
                     {stat.label}
                   </dd>
                 </div>
