@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "bug/148-compare-cta-alignment",
+  "description": "Align the /pricing/compare Request Free Beta button with the verdict on desktop.",
+  "review": true,
+  "issue": 148,
+  "pr": null,
+  "blocked": null,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Stack the Request Free Beta button under the verdict at every width",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        "src/components/pricing/CompareTable.tsx"
+      ],
+      "acceptanceCriteria": [
+        "The verdict and button wrapper in CompareTable.tsx no longer uses lg:flex-row, lg:items-start or lg:justify-between; the button left edge equals the verdict left edge at 1280 and 390 px.",
+        "At 1280 px the button right edge is at most the cost table right edge.",
+        "Verdict text, button label, link target, checkout_start tracking and the start-path line do not change.",
+        "No explanatory comment is added to tracked code.",
+        "npm test, npm run lint and npm run build exit 0 on the hand."
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "priority": 2,
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        ".agro/tasks/compare-cta-alignment/evidence/"
+      ],
+      "acceptanceCriteria": [
+        "evidence/manual-review.md records the button, verdict and table left and right edges at 1280 and 390 px.",
+        "Annotated screenshots of the verdict and button area exist at 1280 and 390 px, light and dark, plus the live before shot at 1280 px.",
+        "The server uses a free port other than 3005 and 8766.",
+        "Hand server, forward, hand worktree and bundle are removed after the capture."
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": ""
+    }
+  ]
+}
