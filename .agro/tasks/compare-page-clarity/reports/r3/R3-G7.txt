@@ -1,0 +1,18 @@
+grader: R3-G7
+score: 0.919
+C1: 0.950 — The goal, the in-scope files, the order change and explicit non-goals (rates, v1.json, formulas, /pricing, home, /services, analytics) are all stated. The free-to-paid goal appears only as "one way to start".
+C2: 0.950 — Every current-state claim either has a 47e0f03 file:line citation or names a live measurement and its method. About 30 spot checks were all accurate (page.tsx L14-17, L62-80, L99-105, L110-118; CompareTable L13, L81, L87, L92, L128, L183, L209, L250; layout L24, L104-105, L114-116; features L5-7). Fold positions and word counts rest on a live measurement that cannot be re-run at the commit.
+C3: 0.920 — The audience is cited (HeroSection L88-89, pricing-copy L389, L417). Q1-Q8 are ordered, each with a hesitation, a defect and the page element that answers it. The free-to-paid path and the $10 top-up are named. The order and the hesitations are openly labeled inference, with a post-launch check.
+C4: 0.900 — Exact eyebrow, H1 and subline are given. The 22-word count verifies under the stated rule against a 30-word budget. Layout is given for 1280, 768 and 390, and each cut has a reason. The 390×844 fold claim is a pixel estimate, not a measurement (S3 covers it). The hero has no CTA, so the first action relies on the chips at about 659 px.
+C5: 0.920 — Every element below the hero is accounted for with a Q link and a word budget. The exact §5.1 copy checks out (verdict 22, column note 36, path line 17, scope line 19, labels 32). The 390 table layout (table-fixed, 46/28/26 %) and the page total of 1,157 → 513 are given.
+C6: 0.880 — Facts are traced to constants and helpers (TOP_UP_AMOUNTS_USD, FREE_TIER_STARTER_HOURS, freeBetaCard, competitors.ts L246, v1.json lines). k = 3, 4, 4, 4, 4 and the cheaper-everywhere and larger-disk sets match competitors.test.ts L32-73 and v1.json. Two "wins" are weak for fairness: "no fixed monthly fee" is shared by three rivals, and a 20-25 GB disk is the smallest in the set.
+C7: 0.920 — The destinations table covers the removed facts. Pinned facts are named with test files and lines (competitors.test, check-pricing-drift, analytics-events.test, pricing-copy.test, generate-llm-txt.test), each with how it stays true.
+C8: 0.950 — S1-S14 are binary checks on a production render: words, fold, overflow, server HTML figures, verdict k, metadata, JSON-LD, axe contrast in light and dark, keyboard use, font size, and the npm test and check scripts.
+C9: 0.850 — The text is dense and each decision sits in one D-row. The terse cross-references (§, D-ids, line refs) make it slow to read, and §6, §7 and §12 partly restate the same facts.
+C10: 0.930 — 24 decisions, each with a recommendation, an alternative and a trade-off. Leaving the hero without a CTA is covered only indirectly by D3.
+C11: 0.950 — Title, description (exact new text, verified at 159 characters), H1, JSON-LD (adds cloudServiceSchema, cited schema.ts L71-89), the llm.txt link with its exact line, and the sitemap are all covered. All five tables render on the server (D12). S6 and S9 are binary checks.
+top_gaps:
+1. C4 — The 390×844 fold placement of the value statement and the chips is an arithmetic estimate, not a measured mock render. The hero itself has no actionable element.
+2. C6 — §5.2 lists "no fixed monthly fee" and "dedicated VM with 20 to 25 GB of disk" as wins. Three rivals also have no fixed fee, and 20-25 GB is the smallest disk. This weakens the stated fairness.
+3. C3 — The question order and the hesitations are inference with no visitor data. The artifact says so and adds a 28-day check, but the path is not grounded in evidence.
+citation_errors: none

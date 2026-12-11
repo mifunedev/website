@@ -70,6 +70,27 @@
       "rounds": 1,
       "notes": "executed: X1 fixed (L128 \"with 20 to 25 GB of disk.\"; L162 cites public/llm.txt:L35-37; counts 132/275/513 updated); diff 1 file 5 hunks; wc -w 3499; ste-check no findings.",
       "commit": "d90c83a3b6654d9f43bc9e165f1f36a5b5f75723"
+    },
+    {
+      "id": "GRADE-R4",
+      "title": "Correctness fix: verified defects Y1-Y4 of round 3 (post-final, ungraded)",
+      "priority": 4,
+      "dependsOn": [
+        "GRADE-R3"
+      ],
+      "files": [
+        ".agro/tasks/compare-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Y1-Y4 in grades.md Round 3 are each fixed at the source or reported as false with the reason",
+        "No other change to redesign.md",
+        "redesign.md word count (wc -w) is at most 3,500",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
     }
   ]
 }

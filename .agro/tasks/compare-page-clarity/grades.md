@@ -116,3 +116,40 @@ Rejected findings:
 - "The fold is an estimate", "the hero has no CTA" — rejected in rounds 0 and 1; S3 measures the fold on the build.
 - Small wording choices without D rows ("Sources reviewed" to "verified", legend text, scope line position) — judgment, no operator-level choice; the build story records them.
 Decision: stop: STOP-CONVERGED (delta -0.004 <= spread 0.008). Correctness channel: GRADE-R3 for X1; the cap (3) allows a graded round 3.
+
+## Round 3 (rubric v1)
+
+Artifact: `.agro/tasks/compare-page-clarity/redesign.md@d90c83a3b6654d9f43bc9e165f1f36a5b5f75723`. Rubric: v1 at `2d5533713ee98b9b9673c22d2632ae92ead600e9`.
+Edits since the previous round: GRADE-R3 correctness fix X1 (§5.2 "with 20 to 25 GB of disk"; §6 row cites `public/llm.txt:L35-37`).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.917 |
+| R3-G2 | 1 | 0.914 |
+| R3-G3 | 1 | 0.929 |
+| R3-G4 | 1 | 0.942 |
+| R3-G5 | 1 | 0.927 |
+| R3-G6 | 2 | 0.941 |
+| R3-G7 | 2 | 0.919 |
+| R3-G8 | 2 | 0.931 |
+| R3-G9 | 2 | 0.922 |
+| R3-G10 | 2 | 0.915 |
+
+n: 10 · mean: 0.926 · min: 0.914 · max: 0.942 · sd: 0.010 · mean_prev: 0.921 · sd_prev: 0.008 · spread: 0.010 · delta: 0.005 · decision: stop
+
+Arithmetic check: all ok (reports.mjs). No outlier (median 0.925, all within 0.050).
+Mean per criterion: C1 0.969 · C2 0.936 · C3 0.923 · C4 0.926 · C5 0.917 · C6 0.914 · C7 0.911 · C8 0.956 · C9 0.857 · C10 0.929 · C11 0.940
+First-gap counts: C4 4/10, C5 4/10, C3 2/10
+Top gaps: C3 (0.011), C4 (0.010), C5 (0.010), C6 (0.009), C7 (0.007), C9 (0.007)
+Verified findings (at 47e0f03), correctness channel:
+- Y1 C7: L189 "All stay in `<details>`" contradicts L183 and D16: the Mifune `betterFit` moves to §5.2, not to `<details>` (R3-G3).
+- Y2 C5: the §5.2 "Look elsewhere" count of 61 holds only when the helper lists join with "and" ("A and B", "A, B and C"); with comma joins the count is 59. The spec does not state the join (R3-G2, R3-G6, R3-G8).
+- Y3 C7: L188 cites `competitors.test.ts:L130-177` for "pin every cell"; the every-cell test is `L125-128` (data `L32-73`); `L130-177` pins the 730 h column (R3-G9).
+- Y4 C2: L19 cites `src/app/layout.tsx:L114-116` for "after consent"; the consent gate is `src/lib/analytics-events.ts:L54` (R3-G6).
+Rejected findings:
+- "competitors.ts:L240-245 supports only 25 GB" (R3-G2, R3-G5) — the §6 row also cites `public/llm.txt:L35-37`, which holds 20 GB; the row is supported.
+- "Cost section parts sum to 1,074, not 1,075" (R3-G5) — the parts are per-element live counts and the section count is one split of the section `innerText`; a join between elements can add one token. Not a false claim.
+- "20 to 25 GB includes n2, outside the compared workloads"; "no fixed fee is shared by three rivals" (R3-G3, R3-G5, R3-G7) — both statements are true; framing, not a defect.
+- "Fold is an estimate", "hero has no CTA" — rejected in rounds 0 to 2; S3 measures the fold on the build.
+- "compareStartPath duplicates supportStartPath" (R3-G8, R3-G9) — recorded non-defect for Lessons; the build story decides reuse (`prd.md` Architectural Decisions).
+Decision: stop: STOP-CONVERGED (delta 0.005 <= spread 0.010). The cap (3 improvement rounds) is reached. Correctness channel: GRADE-R4 for Y1 to Y4 as an ungraded post-final edit.
