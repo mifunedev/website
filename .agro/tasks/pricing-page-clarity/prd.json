@@ -116,14 +116,15 @@
       ],
       "priority": 6,
       "passes": true,
-      "notes": "executed: npm test 165/165, lint 0, check:pricing-drift PASS; git diff origin/master -- src/data public/llm.txt empty; section order read from page.tsx. reasoned: word counts hero 55 (plans on 54), billing 87 (plans on 89) from helper output; browser check runs in US-003 on the hand.",
+      "notes": "executed: npm test 165/165, lint 0, check:pricing-drift PASS; git diff origin/master -- src/data public/llm.txt empty; section order read from page.tsx. reasoned: word counts hero 55 (plans on 54), billing 87 (plans on 89) from helper output; browser check runs in US-003 on the hand. Repair round 1 (439ef12): 390 px stat overflow found on the hand render; fixed and re-rendered; npm test 165/165, lint 0.",
       "dependsOn": [
         "US-001"
       ],
       "files": [
         "src/app/pricing/page.tsx"
       ],
-      "commit": "6b1ea9c"
+      "commit": "439ef12",
+      "rounds": 1
     },
     {
       "id": "US-003",
@@ -136,14 +137,15 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 7,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "executed: bundle to hand, npm run build exit 0 (guarded), next start 3140 (port checked free), S1-S10 measured with agent-browser (evidence/manual-review.md), 8 annotated shots 1280/390 light/dark; cleanup verified (3140 free, worktree+branch removed, tmux gone). reasoned: node_modules copied from the brain install (identical lockfile) instead of a token install on the hand.",
       "dependsOn": [
         "US-002"
       ],
       "files": [
         ".agro/tasks/pricing-page-clarity/evidence/"
-      ]
+      ],
+      "commit": "439ef12"
     }
   ],
   "schemaVersion": 1,
