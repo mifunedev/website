@@ -1,0 +1,117 @@
+# Completeness rubric — Built story pages: budget control and the software factory
+
+Subject: PR #153 in `mifunedev/website`, branch `feat/152-story-pages`. The artifact is the site change at the pinned head commit: the diff `git diff 0b1cd3bbb <head> -- src scripts content public`, the PR body at `.agro/tasks/story-pages/pr-body.md`, and the manual review at `.agro/tasks/story-pages/evidence/manual-review.md` (with its screenshot index).
+Evidence base: the approved message spec `.agro/tasks/message-architecture/message-spec.md` at website commit `0b1cd3bbb` (master; operator decisions D1–D11 approved as recommended, and L9: no copy says the n8 node keeps running at the ceiling), and `mifunedev/agro-console` at commit `51b073889ca93c69545477257cd8fa9511c8a636` for product facts.
+
+Rubric version: 1.
+
+Purpose: the change builds the spec on the live site so the target audience decides to choose Mifune Console. Mifune cannot yet win on price alone, so the pages must carry two stories: (1) budget control: auto-pause, wake on request, the auto top-up limit and a worked example of how a lifecycle setting lowers a bill; (2) the software factory: a brain plans, hands do the work, the operator reviews, as one system. Operator positioning: the 12 one-time free hours are "try before you buy"; "No per-seat fee: invite your whole team free, one shared wallet", with a team example from public pricing math. The pages never promise a flagged or unshipped feature. No visitor data exists, so resonance is judged against the spec's inferred audience and objections.
+
+## How to score
+
+1. Score each criterion with any value from 0 to 1, with at most 3 decimals (for example 0.725). The 0, 0.5 and 1 anchors are reference points. Interpolate between them.
+2. Artifact score = Σ (weight × criterion score), from 0 to 1, with at most 3 decimals.
+3. Judge the copy a visitor sees from the source that renders it (JSX, config copy functions, docs Markdown, generated `llm.txt`), and judge render results only from the manual review evidence. A claim in the manual review counts only when it shows the command or the observation.
+4. Score what the artifact contains. Do not credit intent that the artifact does not show.
+5. Name the top 3 gaps, highest weight × missing score first.
+
+Weights sum to 1.00.
+
+| ID | Criterion | Weight |
+| --- | --- | --- |
+| C1 | Spec fidelity: copy and placement | 0.16 |
+| C2 | Accuracy against source and no unshipped claims | 0.15 |
+| C3 | Budget-control story as a visitor meets it | 0.12 |
+| C4 | Software-factory story as a visitor meets it | 0.12 |
+| C5 | Pricing competitiveness framing | 0.12 |
+| C6 | One source of truth for figures | 0.09 |
+| C7 | Search and AI-engine optimization | 0.08 |
+| C8 | Build checks and screenshot evidence | 0.08 |
+| C9 | Visual integration, links and accessibility | 0.04 |
+| C10 | Open decisions and limitations | 0.04 |
+
+## Anchors
+
+### C1 — Spec fidelity: copy and placement (0.16)
+
+Compare each spec §7.1–§7.5 and §8 item with the diff.
+
+- **1:** Every copy item in spec §7.1–§7.5 and §8 appears word for word on the surface and in the position the spec names (home console card, new home section after the value section, `/pricing` subline, Free Beta summary, PAYG seat bullet, D4 footnote, three budget terms, D2 example, `/pricing/compare` wins, team example and footnote, `/services` text, docs "Brain and hands" section, descriptions, F-1 to F-3, `llm.txt` lines), the word budgets hold, and the spec proof links are present. Each deviation is named in the PR body with its reason.
+- **0.5:** Most items are present word for word, but one or two items are missing, moved, or reworded without a stated reason, or the proof links are missing.
+- **0:** Three or more items are missing or reworded, or the placement contradicts the spec.
+
+### C2 — Accuracy against source and no unshipped claims (0.15)
+
+Spot-check at least 5 claims in the new copy against agro-console `51b0738` (for example `config.yaml` idle and pause limits, wake-on-request rules, auto top-up limit behavior, brain and hands docs) or the spec's cited proof.
+
+- **1:** Every claim in the new copy matches the source. No copy mentions budget alerts, spend alerts, custom domains, public apps, app URLs, monthly free hours, "cheapest" or "$0.05", and no copy says the n8 node keeps running at the ceiling (L9). Every limit or number in the copy matches the source value.
+- **0.5:** One claim overstates or misstates the source in a way a careful reader would notice, or one number differs from the source.
+- **0:** Two or more claims are wrong, or the copy presents a flagged or unshipped feature as available.
+
+### C3 — Budget-control story as a visitor meets it (0.12)
+
+- **1:** A visitor who reads `/pricing` and `/pricing/compare` in order learns that idle nodes pause and compute stops, what the auto-pause defaults and ranges are, that wake on request exists and who can use it, that an auto top-up limit stops top-ups and emails admins, and sees one worked example in dollars of how auto-pause lowers a monthly bill. The copy states outcomes the reader wants (spend stops when work stops) before mechanics, and answers the spec's cost-risk objection where the visitor meets it.
+- **0.5:** The terms are present, but the worked example, the outcome framing, or the link from the objection to its answer is missing or hard to find.
+- **0:** The budget-control story is absent from the pages or is only a list of terms with no outcome.
+
+### C4 — Software-factory story as a visitor meets it (0.12)
+
+- **1:** The home page shows the brain-and-hands flow as one system (a brain plans, hands do the work, the operator reviews) in short plain copy, links to the docs steps and to the budget controls, `/services` and the structured data use the same terms, and the docs section gives runnable steps. Flagged parts (apps, domains) are not mentioned as available. The story says what is different from a single VPS or a hosted coding agent, or the spec's chosen placement carries that difference.
+- **0.5:** The section exists, but the flow reads as a feature list, the links are missing, or the terms differ between home, `/services`, schema and docs.
+- **0:** The software-factory story is absent or presents flagged parts as available.
+
+### C5 — Pricing competitiveness framing (0.12)
+
+- **1:** The pages frame the 12 one-time free hours as "try before you buy" with no card, carry "No per-seat fee: invite your whole team free, one shared wallet" with the D4 member-review footnote, show the team example ($42.42 for 880 h against at least $60 for 1,665 h for three seats) with honest included hours, and claim no price leadership. Each price traces to the pricing config, the estimate code, or the competitor data file.
+- **0.5:** Two or three of these elements are present, or one number is untraced or framed so that it overclaims.
+- **0:** Price framing is absent, overclaims price leadership, or a number contradicts its source.
+
+### C6 — One source of truth for figures (0.09)
+
+- **1:** Every new figure and limit in the copy comes from an exported constant, a copy function, the estimate code, or the competitor data file, with no dollar or minute literal in a page; tests pin the new copy, the FAQ entries, the estimator total and the `llm.txt` lines; and the pricing drift check knows the new example figures.
+- **0.5:** Most figures come from one source, but at least one figure is a literal in a page or a new copy item has no test.
+- **0:** Figures are literals across pages with no tests.
+
+### C7 — Search and AI-engine optimization (0.08)
+
+- **1:** The home, `/pricing` and `/pricing/compare` descriptions, the cloud service JSON-LD description, the FAQ entries (F-1 on home, F-2 and F-3 on pricing) and the two `llm.txt` lines match spec §8, use one set of terms ("auto-pause", "wake on request", "brain and hands", "no per-seat fee") across pages, keep titles and canonical URLs unchanged, and the JSON-LD parses in the manual review.
+- **0.5:** Most items are present, but one metadata item is missing or the terms differ between surfaces.
+- **0:** Metadata, FAQ, JSON-LD and `llm.txt` are unchanged or contradict the pages.
+
+### C8 — Build checks and screenshot evidence (0.08)
+
+- **1:** The manual review records S1 to S11 from spec §9, each with its command and trimmed output and a pass result, from a production build at the pinned head on a hand; it indexes annotated screenshots of each changed area at 1280 and 390 px in light and dark; and the PR body summarizes the results.
+- **0.5:** Most checks are recorded, but some lack the command or output, or the screenshots miss a viewport, a theme, or a page.
+- **0:** No manual review evidence, or the checks are claimed without commands.
+
+### C9 — Visual integration, links and accessibility (0.04)
+
+- **1:** The new section and lines reuse the surrounding components, spacing and theme tokens; headings keep a valid order; each new link has descriptive text and a target that resolves (recorded in the manual review); and the manual review reports no sideways scroll and no visual defect, or names each defect it found.
+- **0.5:** The integration is mostly consistent, but a link target is unchecked, a heading level is off, or a defect is seen in the evidence and not named.
+- **0:** The new parts ignore the page style, or a link is broken.
+
+### C10 — Open decisions and limitations (0.04)
+
+- **1:** The PR body lists the operator decisions this change applied (D1–D11, L9), each deviation from the spec, the limits of the evidence (no visitor data; checks that were reasoned and not executed), and each open question for the operator with a recommendation.
+- **0.5:** Decisions or limitations are listed, but deviations or the limits of the evidence are missing.
+- **0:** No decisions or limitations.
+
+## Grader output format
+
+grader: <id>
+score: <0.000–1.000>
+C1: <0.000–1.000> — <one-line reason>
+C2: <0.000–1.000> — <one-line reason>
+C3: <0.000–1.000> — <one-line reason>
+C4: <0.000–1.000> — <one-line reason>
+C5: <0.000–1.000> — <one-line reason>
+C6: <0.000–1.000> — <one-line reason>
+C7: <0.000–1.000> — <one-line reason>
+C8: <0.000–1.000> — <one-line reason>
+C9: <0.000–1.000> — <one-line reason>
+C10: <0.000–1.000> — <one-line reason>
+top_gaps:
+1. <criterion> — <gap>
+2. <criterion> — <gap>
+3. <criterion> — <gap>
+citation_errors: <claims checked and found wrong against source, or none>
