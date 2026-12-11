@@ -1,0 +1,18 @@
+grader: R1-G7
+score: 0.923
+C1: 0.970 — §1 states the goal (choose Mifune Console through two stories), the in-scope surfaces and docs links, and explicit non-goals (no rate change, no page build, no flagged or unshipped feature, no internal source).
+C2: 0.930 — Dense file:line citations with a status on each claim; about 40 spot checks in both repos were accurate (for example rates.v1.json L27-35/L70/L72, monthly-cap.ts L12-14, billing-budget-field.tsx L15-16, architecture.md L2508-2546, ctest L47/L55/L215-226, compare/page.tsx L71-72, billing.md L42 $0.05); Q2/Q3/Q8 and flow steps 1-4 prove only by section pointer.
+C3: 0.900 — Cited audience (principles.md L154, copy.ts L397), eight ordered questions with objection, message, proof and status, and an explicit "inferences from source" label; some messages still read as feature names ("One brain plans; hands run each task").
+C4: 0.950 — One-line message; A1-A12 cover per-second billing, auto-pause defaults and ranges, opt-in wake and who can wake, paused days, the narrow n8 $56 ceiling, low-balance and top-up alerts, the display-only budget, and the NOT SHIPPED alerts; the worked example ($35.19 to $8.36) checks out against rates.v1.json.
+C5: 0.920 — One line, a five-step shipped-only flow, F1-F9 with proof and status, F8 marked FLAGGED and default off, holds without F8 (F6 tunnels), and a contrast with a VPS and with a hosted coding agent; the flow steps have no inline citations.
+C6: 0.930 — Plain "does not win on price" stance cited to ctest L215-226/L273-279, try-before-you-buy with no card and closed beta, a three-person team table with each input sourced from v1.json/ctest, and named cheaper fits.
+C7: 0.880 — Home, /pricing, /compare, /services and docs each have a cited current state, exact copy with word budgets, a visitor order and proof anchors (verified to exist); the docs "Brain and hands" section has only a budget and source, not exact copy, and /services gets a single thin edit.
+C8: 0.900 — Queries per story with answering pages, a consistent term list with banned variants, kept titles and canonicals cited, new descriptions, schema description, FAQ F-1 to F-3 and llm.txt lines; there are no new titles and no query for the "software factory" phrase itself.
+C9: 0.950 — S1-S11 are binary (server HTML strings, word limits, a git grep for banned phrases, 1280/390 screenshots, named npm checks), and pinned facts name their test files and line ranges.
+C10: 0.900 — Tight and tabular, and each decision sits in §10; the seat line and some figures repeat across §4, §6 and §7, each with a stated reason.
+C11: 0.950 — O1-O3 are recorded as made, D1-D11 give a recommendation, an alternative and a trade-off, and L1-L7 state limitations (no visitor data, stale monthly-free-hours docs, cold price conflict) with their effect on the spec.
+top_gaps:
+1. C7 — The docs "Brain and hands" section (D8) has no exact proposed copy, and /services gets one 14-word edit that carries neither story beyond a planning line.
+2. C3 — Several messages stay in product terms (brain, hands, auto-pause) instead of reader outcomes, and Q2/Q3/Q8 point to sections instead of naming a specific proof.
+3. C5 — Flow steps 1-4 carry no inline proof; the reader must map them to F-rows to confirm status.
+citation_errors: none

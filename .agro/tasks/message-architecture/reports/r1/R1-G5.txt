@@ -1,0 +1,18 @@
+grader: R1-G5
+score: 0.911
+C1: 0.970 — States the goal, the in-scope surfaces (home, /pricing, /pricing/compare, /services, docs links) and explicit non-goals (no rate change, no page build, no flagged or unshipped feature, no internal source); only "one helper and one estimator fix" blurs the boundary of "no build here".
+C2: 0.900 — Spot checks of 20+ citations in both repos were all accurate, and statuses are given almost everywhere; a few claims have no direct support or status, such as A8 "the node keeps running" (monthly-cap.ts:L12-14 shows only the applicability rule) and the "Versus a hosted coding agent" line.
+C3: 0.920 — The audience is cited (AC principles.md:L154), Q1–Q8 is an ordered decision path with an objection, an audience-terms message and proof for each step, and it is labeled an inference from source; Q7 trust relies partly on an operator dogfood statement.
+C4: 0.950 — Gives a one-line message, A1–A12 with proof and status, the n8-only cap scope, display-only budget, and NOT SHIPPED alerts stated plainly, plus a worked example ($35.19 → $8.36) from public rates that I verified arithmetically against rates.v1.json and estimate.ts.
+C5: 0.900 — Gives a one-line message, a shipped-only five-step flow, F1–F9 with proof and status, and F8 marked FLAGGED with defaults off, so the story holds without F8; the VPS and hosted-agent contrast is thin and the hosted-agent side cites only principles.
+C6: 0.930 — States plainly that Mifune does not win on price (ctest:L215-226, L273-279), frames the free hours as try-before-you-buy with no card and a reviewed beta, carries the seat line, builds a three-person example from v1.json and ctest, and names cheaper fits; the boat "$60" assumes one seat per person, which the spec labels as its own arithmetic.
+C7: 0.870 — Each surface has a cited current state, copy, word budgets and a visitor order; the docs-links surface has only a ≤120-word D8 section with no exact copy, and repeats are justified in only some places.
+C8: 0.880 — Gives queries per story, answering pages, descriptions, FAQ entries F-1 to F-3, a schema.ts description, llm.txt lines, consistent terms, and the titles and canonicals to keep; it proposes no new titles and gives no query targets for /services.
+C9: 0.930 — S1–S11 are binary per-page checks, including a banned-phrase grep, word counts and screenshots at 1280 and 390 px, and the pinned test files are named; S5 combines two word budgets in one check.
+C10: 0.850 — Compact, and each decision lives in one place, but it depends heavily on cross-references (L7, D3, O2, A11) and abbreviations, which make it slow to read; the free-hours fact appears in §2, §4 and §6.
+C11: 0.920 — Lists D1–D11 with a recommendation, an alternative and a trade-off, records O1–O3 as made, and states L1–L7 (no visitor data, stale-doc conflicts) with their effect; some "alternative" entries are one or two words.
+top_gaps:
+1. C7 — The docs-links surface has no exact proposed copy, only a ≤120-word section placeholder (D8), and some surfaces do not say why a message repeats.
+2. C2 — Some claims lack line-level support or a status: the n8 ceiling's "node keeps running" and the "Versus a hosted coding agent" contrast.
+3. C5 — The difference from a single VPS or hosted coding agent is one short paragraph with thin proof, and the flow steps carry no per-step citations.
+citation_errors: none

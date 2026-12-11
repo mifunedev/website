@@ -27,6 +27,28 @@
       "rounds": 1,
       "notes": "executed: V1-V12 fixed (V12 partly false: freePausedDays at L72, plans at L74; cited L70 and L72). C7 proof links, D8 docs section spec (<=120 words), seat repeat reason; C8 compare description, vs-VPS and try-first queries, FAQ F-3; C4 free-start line. IDs renumbered (F9/F10->F8/F9, O4->O3, D10-D12->D9-D11; old D9, F8, O3 removed). wc -w 3599; ste-check no findings; advisor spot-checked A5 cold tier, use-cases README L57, README L16-17, rates L68-L72.",
       "commit": "ed257170"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Grade fix round 2: verified findings W1-W8 and top gaps of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W8 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "Top gaps addressed: Q-table proofs as file:line (C2/C3), flow steps 1-4 referenced (C5), D8 exact copy, /services in visitor order and anchor citations (C7), title keep reasons (C8), plain trade-off cells (C10/C11)",
+        "message-spec.md word count (wc -w) is at most 3,800",
+        "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": null
     }
   ]
 }

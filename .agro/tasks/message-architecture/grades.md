@@ -46,3 +46,51 @@ Verified findings:
 Rejected findings:
 - `public/llm.txt:L32` does not support A4 (R0-G5) — false: the line states that pausing keeps the disk and that running processes and memory do not survive a pause.
 Decision: continue (baseline; fix round GRADE-R1)
+
+## Round 1 (rubric v1)
+
+Artifact: `.agro/tasks/message-architecture/message-spec.md`@ed257173b7b8c8c8eceedbb2e6ccf842c92611fb. Rubric: v1 at `888868db32ccf61c0785df762cf448684b880ecf`.
+Edits since the previous round: GRADE-R1 (ed25717): V1-V12 fixed (V12 partly false), C7 proof links and D8 docs section, C8 descriptions, queries and FAQ F-3, C4 free-start line, status labels on claim rows.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.912 |
+| R1-G2 | 1 | 0.933 |
+| R1-G3 | 1 | 0.923 |
+| R1-G4 | 1 | 0.919 |
+| R1-G5 | 1 | 0.911 |
+| R1-G6 | 2 | 0.925 |
+| R1-G7 | 2 | 0.923 |
+| R1-G8 | 2 | 0.930 |
+| R1-G9 | 2 | 0.923 |
+| R1-G10 | 2 | 0.921 |
+
+```text
+n: 10
+mean: 0.922
+min: 0.911
+max: 0.933
+sd: 0.007
+mean_prev: 0.907
+sd_prev: 0.013
+spread: 0.013
+delta: 0.015
+decision: continue
+```
+
+Arithmetic check: all ok (reports.mjs, all diffs 0.000). No outlier (median 0.923; all totals within 0.050).
+Mean per criterion: C1 0.978 · C2 0.893 · C3 0.930 · C4 0.950 · C5 0.926 · C6 0.939 · C7 0.884 · C8 0.902 · C9 0.943 · C10 0.882 · C11 0.928
+First-gap counts: C2 6/10, C7 4/10
+Top gaps: C2 (0.13 × 0.107 = 0.014), C7 (0.11 × 0.116 = 0.013), C5 (0.12 × 0.074 = 0.009), C3 (0.12 × 0.070 = 0.008), C8 (0.08 × 0.098 = 0.008), C6 (0.12 × 0.061 = 0.007)
+Verified findings:
+- W1 §6 "up to 2 free nodes" cites `AC free-tier.ts:L6`, `AC docs/cost.md:L763-769`, `AC docs/access-control.md:L74-75`; none states 2 nodes. `AC README.md:L17` does.
+- W2 A8 "the node keeps running" has no agro-console support in `AC rates.v1.json:L27-35` or `AC monthly-cap.ts:L12-14`; the site states it at `src/config/pricing-copy.test.ts:L42` and `src/components/pricing/FleetCalculator.tsx:L243`.
+- W3 A7 "3 free paused days per paid node" omits the plan rule (7 days, `AC docs/cost.md:L1172-1175`); the site hides plans on purpose (`src/config/monthly-plans-guard.test.ts:L31`), so the claim must say PAYG.
+- W4 §5 step 5 "A persistent hand stays on" does not say auto-pause must be off for it; `AC docs/use-cases/brain-and-hands.md:L70-72` says do not pause a persistent hand.
+- W5 Q6 "Your repos and workspace move" overstates; uncommitted changes, secrets and service data stay with the node (`AC docs/principles.md:L69-70`).
+- W6 A5 "an SSH API token wakes" — the source requires an API token with the `operator` role (`AC docs/architecture.md:L2520`).
+- W7 Short paths `AC free-tier.ts` and `AC rates.v1.json` are not defined in the evidence key (R1-G8; worker verifies).
+- W8 The proposed `llm.txt` lines hardcode figures; `scripts/generate-llm-txt.mjs:L5-25`, `L101-105` builds every figure from `src/config` constants, so hardcoded lines lose drift protection (R1-G10).
+Rejected findings:
+- $8.36 example rests on the warm price vs cold-by-default (R1-G3) — already an open decision (D6, L3), not a new defect.
+Decision: continue (fix round GRADE-R2)
