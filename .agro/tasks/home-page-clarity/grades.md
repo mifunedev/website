@@ -75,3 +75,34 @@ Rejected findings:
 - "nodes from $0.0301/hr" drops "paid" (R1-G10): the line follows "Then Pay-As-You-Go from $10", so it describes paid nodes.
 - C3 order is inference; mobile fold is an estimate: as in Round 0 (operator: open limitation; S3 measures on the hand).
 Decision: stop: STOP-CONVERGED. Correctness channel: W1-W3 go to fix story GRADE-R2; the --rounds cap (3, 1 used) allows a graded round 2.
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/home-page-clarity/redesign.md@5d059d5c0b98c64aca913766e104ab7dc7e9a07d`. Rubric: v1 at `24315e65ce1716541dff9cd7c69276eb6d7c7e17`.
+Edits since the previous round: correctness fix W1-W3 (GRADE-R2, 5d059d5): D2 states the kept H1 and labels the alternative; star fallback cites `OpenSourceSignalSection.tsx:L9-11` (+2 words); number-literal statement names the kept "24 hours".
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.933 |
+| R2-G2 | 1 | 0.910 |
+| R2-G3 | 1 | 0.928 |
+| R2-G4 | 1 | 0.920 |
+| R2-G5 | 1 | 0.902 |
+| R2-G6 | 2 | 0.931 |
+| R2-G7 | 2 | 0.931 |
+| R2-G8 | 2 | 0.915 |
+| R2-G9 | 2 | 0.933 |
+| R2-G10 | 2 | 0.923 |
+
+n: 10 · mean: 0.923 · min: 0.902 · max: 0.933 · sd: 0.011 · mean_prev: 0.916 · sd_prev: 0.018 · spread: 0.018 · delta: 0.007 · decision: stop
+
+Arithmetic check: all ok. No outlier (median 0.926; all within 0.050).
+Mean per criterion: C1 0.960 · C2 0.920 · C3 0.896 · C4 0.925 · C5 0.921 · C6 0.941 · C7 0.916 · C8 0.951 · C9 0.850 · C10 0.925 · C11 0.947
+First-gap counts: C3 10/10
+Top gaps: C3 (0.015), C4 (0.011), C5 (0.009), C2 (0.008), C9 (0.008), C7 (0.007)
+Verified findings: none (no false claim, contradiction or security hole).
+Rejected findings:
+- "Built in public" only partly supported by `OpenSourceShowcase.tsx:L33` (R2-G10): the source reads "Open infrastructure, built in public."; the heading quotes it.
+- Home FAQ range `faqs.ts:L56-88` vs `L56-90` (R2-G10): the cited range covers every home question; not a false claim.
+- C3 order is inference; mobile fold is an estimate (all graders): open limitation (operator, 2026-12-11) and S3 on the hand, as in Round 0.
+Decision: stop: STOP-CONVERGED. Outcome: STOP-CONVERGED, mean 0.923, rubric v1, rounds 0-2 (2 of 3 improvement rounds used).

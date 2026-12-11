@@ -1,0 +1,18 @@
+grader: R2-G1
+score: 0.933
+C1: 0.970 — States the goal, the scope (sections, order, metadata, two FAQ answers, helpers and tests) and explicit non-goals: no rate change, no /pricing change except the shared contact section under D8, no llm.txt or nav change.
+C2: 0.930 — The current-state table cites 54a8df5 or names the live method (agent-browser, innerText whitespace split). 20+ checked citations are accurate. The live pixel and word numbers cannot be reproduced from the repository.
+C3: 0.930 — Audience is cited (HeroSection L93-95, pricing-copy L131, offerings L55-56/L74-75). Q1-Q7 map to FAQ lines with an objection, a page element and the free-to-paid path. The order is admitted inference because no visitor data exists.
+C4: 0.930 — Gives exact hero copy, a counting rule, a 98/100 budget that I re-counted and confirmed, a layout per breakpoint, and a kept-or-cut table with reasons. The 390x844 fold is an arithmetic estimate, backed by check S3.
+C5: 0.940 — Every section below the hero has an outcome, a Q link, exact copy and a counted budget. Before and after totals are 1,023→269 and 1,025→271, and the sum checks. Reasons are given mostly as a Q column, not in prose.
+C6: 0.950 — §6 traces every price, limit and fact to a constant, helper or line (FREE_TIER_STARTER_HOURS, TOP_UP_AMOUNTS_USD, entryPlan, faqs L127-129, and others). Each checked source matches, and none contradicts the copy.
+C7: 0.920 — The destination table covers each removed fact with the test file and lines that pin it (pricing-copy.test L93-96, L111-118, monthly-plans-guard L24, generate-llm-txt.test). Several rows say only "—" or "Unchanged" for the pinned and stays-true columns.
+C8: 0.950 — S1-S11 are binary checks on a local production render. They cover hero and page word counts, the fold at 390 and 1280, the facts in the hero, JSON-LD, axe contrast in light and dark, keyboard order and a 12 px floor. The tests the change touches are named.
+C9: 0.850 — Dense and tabular. The §4/§5 outcome tables, §7 and the D-table restate some decisions, but each decision is still easy to find.
+C10: 0.920 — D1-D17 each give a recommendation and a trade-off. Most rows name no explicit alternative, but the new eyebrow and the trims are covered (D15, D16), so no choice is made silently.
+C11: 0.950 — Names the title, meta description, H1, JSON-LD (5 blocks) and llm.txt (generator L70-137, 1,278 words, verified), each with a citation. Gives exact new title and description text and the openGraph/twitter override. S6 and S7 are binary checks.
+top_gaps:
+1. C3 — The question order and the objections are inference with no visitor data. Analytics cover only the /pricing compare table, so the decision path is not empirically grounded.
+2. C4 — The mobile fold claim is an arithmetic estimate (≈634-682 px), not a measured render of the proposed hero. S3 must confirm it after implementation.
+3. C9 — Outcomes repeat across the §4/§5 tables, the §7 destinations and the D1-D17 table, which adds reading length without new information.
+citation_errors: none
