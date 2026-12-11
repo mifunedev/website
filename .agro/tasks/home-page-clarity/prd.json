@@ -82,8 +82,8 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted at 28447a1 + repair e83377c (optional FAQ subheading; FAQSection.tsx added to files). Executed on the brain: npm test 164/0; git grep of removed symbols empty; src/config/pricing.ts absent. Executed on the hand at e83377c: npm test exit 0 (164/0), npm run lint exit 0, check:pricing-drift exit 0, check:docs-drift exit 0, npm run build exit 0. Browser (agent-browser, production render): order, metadata, word counts per evidence/manual-review.md. Reasoned: faqs.ts diff touches only the L61/L76 answers; guard test drops PricingSection.tsx; no comments added.",
       "dependsOn": [
         "US-001"
       ],
@@ -102,8 +102,11 @@
         "src/sections/PricingSection.tsx",
         "src/sections/CTASection.tsx",
         "src/data/faqs.ts",
-        "src/app/page.tsx"
-      ]
+        "src/app/page.tsx",
+        "src/sections/FAQSection.tsx"
+      ],
+      "commit": "e83377c",
+      "rounds": 1
     },
     {
       "id": "US-003",
@@ -117,14 +120,15 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Executed on hand render e83377c, port 3143 (free before boot): S1-S11 all pass, values in evidence/manual-review.md (S3 fold 390x844: CTA bottom 731 px). 8 shots (hero annotated, full page) at 1280/390 light/dark. Cleanup executed: hand tmux h143-web/h143-guard killed, worktree verify-home143 + branch removed, 3143 free, brain forward + browser closed; 3005 untouched.",
       "dependsOn": [
         "US-002"
       ],
       "files": [
         ".agro/tasks/home-page-clarity/evidence/"
-      ]
+      ],
+      "commit": "dc96a13"
     }
   ],
   "pr": 143
