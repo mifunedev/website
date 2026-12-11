@@ -72,6 +72,25 @@ const meter = billingMeter(monthlyPlans);
 const limits = billingLimits();
 const autoPausedBrainExample = autoPausedBrainExampleSentence();
 
+type DocsLink = { href: string; label: string };
+
+const docsLinkClassName =
+  "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+
+const planDocsLinks: Partial<Record<PlanCard["id"], DocsLink>> = {
+  "free-beta": { href: "/docs/console/free-tier", label: "Free Beta docs" },
+};
+
+const memberInviteDocsLink: DocsLink = {
+  href: "/docs/console/organizations#invite-a-member-by-email",
+  label: "Member invite docs",
+};
+
+const billingDocsLinks: DocsLink[] = [
+  { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
+  { href: "/docs/console/billing#set-auto-top-up", label: "Auto top-up docs" },
+];
+
 const paygLayoutClasses = {
   banner: {
     article:
@@ -90,6 +109,7 @@ const paygLayoutClasses = {
 } as const;
 
 function PlanCardArticle({ plan }: { plan: PlanCard }) {
+  const docsLink = planDocsLinks[plan.id];
   return (
     <article
       className={`flex min-w-0 flex-col justify-between rounded-2xl border p-6 sm:p-7 ${
@@ -116,6 +136,11 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
         <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground">
           {plan.summary}
         </p>
+        {docsLink ? (
+          <Link href={docsLink.href} className={`mt-2 ${docsLinkClassName}`}>
+            {docsLink.label} <span aria-hidden="true">→</span>
+          </Link>
+        ) : null}
 
         <ul className="mt-6 space-y-3 border-t border-border pt-6">
           {plan.bullets.map((bullet) => (
@@ -217,9 +242,18 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
               <span>
                 {bullet}
                 {bullet === seatBullet ? (
-                  <span className="mt-1 block font-mono text-xs leading-relaxed">
-                    {MEMBER_REVIEW_FOOTNOTE}
-                  </span>
+                  <>
+                    <span className="mt-1 block font-mono text-xs leading-relaxed">
+                      {MEMBER_REVIEW_FOOTNOTE}
+                    </span>
+                    <Link
+                      href={memberInviteDocsLink.href}
+                      className={docsLinkClassName}
+                    >
+                      {memberInviteDocsLink.label}{" "}
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </>
                 ) : null}
               </span>
             </li>
@@ -437,6 +471,17 @@ export default function PricingPage() {
             <p className="mt-6 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
               {autoPausedBrainExample}
             </p>
+            <div className="mt-2 flex flex-wrap gap-x-6">
+              {billingDocsLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={docsLinkClassName}
+                >
+                  {link.label} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
 
             <a
               href="#faq"

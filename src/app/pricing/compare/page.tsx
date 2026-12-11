@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import TopNavBar from "@/components/nav/TopNavBar";
 import CompareTable, {
   PublishedTerms,
@@ -62,7 +63,17 @@ const largerDisk = largerDiskAt4Gb(data);
 const includedDiskSizes = cloudNodePlans.map((plan) => plan.diskGb);
 const smallestPackUsd = TOP_UP_AMOUNTS_USD[0];
 
-type FitLine = { lead: string; detail: string; note?: string };
+type DocsLink = { href: string; label: string };
+
+type FitLine = {
+  lead: string;
+  detail: string;
+  note?: string;
+  links?: DocsLink[];
+};
+
+const docsLinkClassName =
+  "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 const TEAM_SIZE = 3;
 const TEAM_SCENARIO_ID = "brain-4gb-730h-plus-hands-150h";
@@ -99,6 +110,13 @@ const mifuneWins: FitLine[] = [
     lead: "Team example",
     detail: teamExample(),
     note: MEMBER_REVIEW_FOOTNOTE,
+    links: [
+      { href: "#compare-heading", label: "See the compare table" },
+      {
+        href: "/docs/console/organizations#invite-a-member-by-email",
+        label: "Member invite docs",
+      },
+    ],
   },
   { lead: "Prepaid credit that never expires", detail: "" },
   {
@@ -108,6 +126,9 @@ const mifuneWins: FitLine[] = [
   {
     lead: "Idle auto-pause",
     detail: "a paused node stops compute and keeps its disk.",
+    links: [
+      { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
+    ],
   },
   {
     lead: "A way out",
@@ -222,6 +243,19 @@ export default function ComparePage() {
                         {line.note ? (
                           <span className="mt-1 block font-mono text-xs leading-relaxed">
                             {line.note}
+                          </span>
+                        ) : null}
+                        {line.links ? (
+                          <span className="flex flex-wrap gap-x-6">
+                            {line.links.map((link) => (
+                              <Link
+                                key={link.href}
+                                href={link.href}
+                                className={docsLinkClassName}
+                              >
+                                {link.label} <span aria-hidden="true">→</span>
+                              </Link>
+                            ))}
                           </span>
                         ) : null}
                       </li>
