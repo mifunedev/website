@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "bug/148-compare-cta-alignment",
+  "description": "Align the /pricing/compare Request Free Beta button with the verdict on desktop.",
+  "review": true,
+  "issue": 148,
+  "pr": 149,
+  "reviewed": "a5ee67943b77912c0ab4250869c7df44713b9dd9",
+  "blocked": null,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Stack the Request Free Beta button under the verdict at every width",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        "src/components/pricing/CompareTable.tsx"
+      ],
+      "acceptanceCriteria": [
+        "The verdict and button wrapper in CompareTable.tsx no longer uses lg:flex-row, lg:items-start or lg:justify-between; the button left edge equals the verdict left edge at 1280 and 390 px.",
+        "At 1280 px the button right edge is at most the cost table right edge.",
+        "Verdict text, button label, link target, checkout_start tracking and the start-path line do not change.",
+        "No explanatory comment is added to tracked code.",
+        "npm test, npm run lint and npm run build exit 0 on the hand."
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: wrapper flex-col items-start, self-start dropped (redundant). Hand: npm test 174/174, lint 0, build 0; button left = verdict left (89 at 1280, 16 at 390); button right 294 <= table right 985.",
+      "commit": "d00f0f16c8bdfa30f9a48200374a9af9113407bc"
+    },
+    {
+      "id": "US-002",
+      "title": "Manual review on the hand agro-sbx-dev-001",
+      "priority": 2,
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        ".agro/tasks/compare-cta-alignment/evidence/"
+      ],
+      "acceptanceCriteria": [
+        "evidence/manual-review.md records the button, verdict and table left and right edges at 1280 and 390 px.",
+        "Annotated screenshots of the verdict and button area exist at 1280 and 390 px, light and dark, plus the live before shot at 1280 px.",
+        "The server uses a free port other than 3005 and 8766.",
+        "Hand server, forward, hand worktree and bundle are removed after the capture."
+      ],
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: evidence/manual-review.md + 5 annotated shots (before live 1280 dark; after 1280/390 light/dark). Port 3149; hand server, guard, worktree verify-cta149, branch, bundles removed; 3005 untouched."
+    }
+  ]
+}
