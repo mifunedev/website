@@ -5,8 +5,12 @@ import { CAP_PUBLISHED } from "../config/billing-cap.ts";
 import { billingExamples } from "../config/billing-scenarios.ts";
 import {
   buildComparison,
+  cheaperInEveryWorkload,
   formatCents,
+  joinNames,
+  largerDiskAt4Gb,
   MIFUNE_PROVIDER_ID,
+  mifuneVerdict,
   SCENARIO_ID_PATTERN,
   type CompetitorData,
 } from "./competitors.ts";
@@ -203,6 +207,64 @@ test("every provider records source, date, terms, and fit text", () => {
       assert.ok(text.trim(), provider.id);
     }
   }
+});
+
+test("the verdict counts every cheaper alternative, estimates included", () => {
+  const comparison = buildComparison(data, examples);
+  assert.deepEqual(
+    comparison.map((scenario) => mifuneVerdict(scenario).cheaperCount),
+    [3, 4, 4, 4, 4],
+  );
+  assert.equal(
+    mifuneVerdict(comparison[0]).text,
+    "Mifune Console: $10.00 this month, no fixed fee. 3 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+  );
+  assert.equal(
+    mifuneVerdict(comparison[1]).text,
+    "Mifune Console: $35.19 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+  );
+});
+
+test("the verdict says no alternative costs less when none does", () => {
+  const scenario = buildComparison(data, examples)[1];
+  const withoutCheaper = {
+    ...scenario,
+    rows: scenario.rows.filter(
+      (row) =>
+        row.provider.id === MIFUNE_PROVIDER_ID || row.provider.id === "daytona",
+    ),
+  };
+  assert.equal(
+    mifuneVerdict(withoutCheaper).text,
+    "Mifune Console: $35.19 this month, no fixed fee. No alternative costs less this month.",
+  );
+});
+
+test("Agent 37 Cloud and DigitalOcean cost less than Mifune in every workload", () => {
+  assert.deepEqual(
+    cheaperInEveryWorkload(buildComparison(data, examples)).map(
+      (provider) => provider.id,
+    ),
+    ["agent37", "digitalocean"],
+  );
+});
+
+test("only published disk sizes above the Mifune 4 GB disk count as larger", () => {
+  assert.deepEqual(
+    largerDiskAt4Gb(data).map((provider) => provider.id),
+    ["exe-dev", "boat", "digitalocean"],
+  );
+});
+
+test("provider names join with commas and a final and", () => {
+  assert.equal(joinNames([]), "");
+  assert.equal(joinNames(["A"]), "A");
+  assert.equal(joinNames(["A", "B"]), "A and B");
+  assert.equal(joinNames(["A", "B", "C"]), "A, B and C");
+  assert.equal(
+    joinNames(largerDiskAt4Gb(data).map((provider) => provider.name)),
+    "exe.dev Personal, boat and DigitalOcean Basic with self-hosted AGRO",
+  );
 });
 
 test("the public data holds no score, rank, or weight", () => {
