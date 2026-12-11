@@ -27,6 +27,16 @@ Create the Brevo key in the Brevo API console with permission to manage
 contacts. These credentials are server-side only; do not expose them through
 `NEXT_PUBLIC_*` variables.
 
+## Package install configuration
+
+| Variable | Configuration |
+|---|---|
+| `NODE_AUTH_TOKEN` | GitHub token with the `read:packages` scope. `npm install` and `npm ci` need it to get the private `@mifunedev/pricing` package from GitHub Packages. The repository `.npmrc` reads it. |
+
+Set `NODE_AUTH_TOKEN` in your shell before you install packages. The site does
+not read it at runtime. CI sets it from `GITHUB_TOKEN`. The Vercel project sets
+it for Production builds.
+
 ## Optional configuration
 
 These variables have safe defaults or enable nonessential integrations. Keep
