@@ -40,10 +40,10 @@
         "redesign.md word count (wc -w) is at most 3,400",
         "No other change"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": ""
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: git diff 2d54a12..5d059d5 shows W1-W3 only (4 lines); wc -w 3400. Graded in round 2.",
+      "commit": "5d059d5"
     }
   ]
 }
