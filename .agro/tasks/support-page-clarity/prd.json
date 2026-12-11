@@ -25,6 +25,28 @@
       "rounds": 1,
       "notes": "executed: V1-V13 fixed, none skipped (V10 claim corrected to /pricing/compare, CompareTable.tsx L87/L92/L176 verified by git grep); wc -w 3395 (<=3,400); ste-check no findings; reasoned: hero 66 (plans off) / 70 (plans on) under stated rule. Graded in round 1.",
       "commit": "55318ea"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Grade fix round 2: verified findings W1-W8 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/support-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W8 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "redesign.md word count (wc -w) is at most 3,400",
+        "Hero stays at most 70 words under the stated counting rule",
+        "No new fact without a 54a8df5 citation",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": "",
+      "commit": ""
     }
   ]
 }
