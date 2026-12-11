@@ -114,3 +114,10 @@ Rates, packs, the cap and the free tier. The `/pricing` page, except the shared 
 - [ ] The operator approves the merge to master.
 
 ## Lessons
+
+- L1. Claim: the hero card and the meta description omit "reviewed access", so a visitor can read the 12 free hours as instant (`/code-review` finding, `src/config/pricing-copy.ts:L155`). Evidence: `redesign.md` §12 D14 recommends this omission; the operator approved D1 to D17; the CTA "Request Free Beta" and the FAQ keep the reviewed-access fact. Outcome: dropped, because the omission is the approved decision D14.
+- L2. Claim: the FAQ section required a subheading, so the cut of `redesign.md` §5.4 left an empty paragraph. Evidence: `src/sections/FAQSection.tsx` prop `subheading: string`. Outcome: fixed in this PR (e83377c, optional prop).
+- L3. Claim: axe reports `scrollable-region-focusable` on the install command `code`. Evidence: `evidence/manual-review.md`; this PR does not change the `InstallCommand` markup, and Chromium focuses the region (Tab 12). Outcome: dropped, because the markup predates this PR and the region is keyboard reachable.
+- L4. Claim: the S3 fold estimate (634-682 px) was low; the measured CTA bottom at 390x844 is 731 px. Evidence: `evidence/manual-review.md` S3. Outcome: dropped, because the check passes with 113 px to spare.
+- L5. Claim: CI fails `check:pricing-package` because the pin 1.28.0-rc.23 trails the registry (rc.25). Evidence: CI run on 7b9f0a4. Outcome: fixed in this PR by the rc.25 bump after the operator install for PR #141.
+- L6. Claim: no visitor data exists, so the question order in `redesign.md` §2 is an inference. Evidence: `grades.md` rounds 0 to 2, C3 first gap. Outcome: dropped as an open limitation that the operator accepted; the PR body records it.
