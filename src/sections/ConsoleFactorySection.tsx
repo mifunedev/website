@@ -20,7 +20,7 @@ const roles = [
 ];
 
 const links = [
-  { href: "/docs/console/nodes#create", label: "Brain and hands docs" },
+  { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
   { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
 ];
 
