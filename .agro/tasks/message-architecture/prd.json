@@ -67,10 +67,10 @@
         "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
         "ste-check reports no findings"
       ],
-      "passes": false,
-      "rounds": 0,
-      "notes": "",
-      "commit": null
+      "passes": true,
+      "rounds": 1,
+      "notes": "executed: X1-X6 fixed (X5 path is apps/web/, not packages/web/). C7 per-surface repeat reasons, home seat repeat removed; C4 A13 free-hours row; hosted-agent contrast Mifune-side only; C10 repeats to ID refs, evidence key spells ID prefixes. wc -w 3800; ste-check no findings; advisor checked A2 CHANGELOG L83 clause and 5 null monthlyRunningCapUsd in rates.v1.json.",
+      "commit": "92e0904"
     }
   ]
 }
