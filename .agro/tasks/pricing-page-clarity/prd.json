@@ -22,6 +22,24 @@
       "rounds": 1,
       "notes": "executed: V1-V7 applied, none skipped; reasoned: file 2868 words (+9.8%, within +10%); hero 54, billing 88 under stated rule. Graded in round 1.",
       "commit": "ad1562c"
+    },
+    {
+      "id": "GRADE-R2",
+      "title": "Grade fix round 2: verified findings W1-W8 of round 1",
+      "priority": 2,
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        ".agro/tasks/pricing-page-clarity/redesign.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of W1-W8 in grades.md Round 1 is fixed at the source or reported as false with the reason",
+        "redesign.md word count stays at or below 2,870 words",
+        "No new fact without a 54a8df5 citation or a named package path and version"
+      ],
+      "passes": false,
+      "rounds": 0
     }
   ]
 }
