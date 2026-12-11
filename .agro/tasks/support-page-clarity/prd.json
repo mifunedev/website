@@ -3,7 +3,7 @@
   "branchName": "feat/144-support-page-clarity",
   "description": "Support page clarity: /services hero, shorter sections and metadata from redesign.md@f49f524 (graded, STOP-CONVERGED 0.931).",
   "review": true,
-  "blocked": "CI red only at check:pricing-package: pin 1.28.0-rc.23, registry rc.25. Waits on the operator rc.25 install in the pricing worktree; then cherry-pick the package.json + package-lock.json bump onto feat/144, push, CI, gh pr ready.",
+  "blocked": null,
   "schemaVersion": 1,
   "userStories": [
     {
@@ -152,5 +152,5 @@
   ],
   "issue": 144,
   "pr": 145,
-  "reviewed": "d92a6084b3bdc016cb198b86ae634958952a4a62"
+  "reviewed": "4b82b562fb11ea0b4a585d47dee3a7d7e85679cc"
 }
