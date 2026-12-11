@@ -100,7 +100,7 @@ export function fleetEstimateConfig(
 ): EstimateConfig {
   return {
     nodes: nodesFor(preset, inputs).filter(
-      (node) => node.count > 0 && node.hoursPerMonth > 0,
+      (node) => node.count > 0 && (node.hoursPerMonth > 0 || node.pausedHours > 0),
     ),
   };
 }
