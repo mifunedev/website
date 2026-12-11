@@ -1,0 +1,18 @@
+grader: R3-G6
+score: 0.937
+C1: 0.950 — §1 states the goal, the in-scope surfaces, the order change and explicit non-goals. The free-to-paid clarity goal appears only as "the account route" and is not named as a goal.
+C2: 0.930 — I spot-checked more than 20 citations at 54a8df5 and all were accurate, and the live measurements name a method. Some decision-bearing figures have no source or method: D8 "about 64 px" and the per-element y positions from a single live pass.
+C3: 0.920 — The audience is cited from 5 or more files. Q1–Q8 are ordered, each with an objection, a page defect and its answering element, and the free-to-paid path line is sourced. The order and the objections are labeled inference with no visitor data. The step from Free Beta to a support request is left to D11.
+C4: 0.940 — Exact hero copy is given. The 66/70 word budget checks out under the stated counting rule. There is a layout for each breakpoint and a fold statement for 390×844, and each current hero item has an outcome and a D-reason. The fold position is an arithmetic estimate, deferred to S3.
+C5: 0.950 — Every section below the hero is kept, shortened, cut or replaced, each tied to a Q. Exact copy and word counts are given (46, 45, 45/116), and the totals (474 → 202/273) check out.
+C6: 0.950 — Each proposed fact maps to a source constant or line in §6, and the path line comes from a helper with no `$` literal. Price and SLA are marked as having no source (D6, D7). I found no invented figure.
+C7: 0.930 — §7 gives a destination for each removed fact. Pinned facts are named with their tests (cloud-pricing.test L114, the pricing-copy guard, the llm.txt sync test, the drift check). The "Optional" cue (D19) still renders in the pre-#143 CTASection intro, which is not noted.
+C8: 0.970 — S1–S12 are binary checks on a production render. They cover word counts, the fold, metadata, JSON-LD, axe contrast in light and dark, the keyboard path and font size. The affected tests and checks are listed in §10.
+C9: 0.850 — The text is dense and has little repetition, and decisions live in one D-table. It leans heavily on cross-references (§13 reasons, D-ids inside tables), and the CTASection word counts appear in both §5 and §6, so it is slower to read.
+C10: 0.950 — It lists 24 decisions, each with a recommendation, an alternative and a trade-off. Only minor choices are made silently, such as the `referrer` value and routing support leads through the shared deployment form pipeline.
+C11: 0.950 — Title, meta, OG/Twitter, the OG image, H1, JSON-LD, llm.txt, the sitemap and keywords are cited, each with its effect. The new meta text is exact (155 characters, verified). S6 and S7 are binary checks. The exact OG L53 text depends on D2 rather than being stated in §8.
+top_gaps:
+1. C3 — The question order and visitor objections are unvalidated inference. The free-to-paid path stops at Free Beta and Pay-As-You-Go and does not say how a new account then requests support (left to D11).
+2. C4 — The 390×844 fold claim rests on an arithmetic estimate, not a measured render of the proposed hero. The path line's 4-line wrap is assumed.
+3. C9 — Heavy cross-referencing (D-ids, § pointers inside tables) and the CTASection word counts repeated across §5 and §6 slow reading.
+citation_errors: none

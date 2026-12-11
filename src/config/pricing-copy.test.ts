@@ -16,6 +16,7 @@ import {
   pricingPageDescription,
   shortSessionCharge,
   shortSessionExample,
+  supportStartPath,
 } from "./pricing-copy.ts";
 
 test("the short-session example follows the ledger rounding for compute segments and started storage hours", () => {
@@ -105,8 +106,20 @@ function allCopy(monthlyPlans: boolean): string[] {
     ...Object.values(paygCardCopy(monthlyPlans)).flat(),
     ...billingMeter(monthlyPlans).flatMap((step) => Object.values(step)),
     ...billingLimits().flatMap((limit) => Object.values(limit)),
+    supportStartPath(monthlyPlans),
   ];
 }
+
+test("the support start path names Free Beta, the starter hours, and the minimum top-up for both flag states", () => {
+  assert.equal(
+    supportStartPath(false),
+    "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.",
+  );
+  assert.equal(
+    supportStartPath(true),
+    "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+  );
+});
 
 test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-Go", () => {
   assert.deepEqual(

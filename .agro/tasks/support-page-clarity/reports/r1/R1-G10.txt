@@ -1,0 +1,18 @@
+grader: R1-G10
+score: 0.947
+C1: 1.000 — Goal (the operator's scalar plus a free-to-paid route), the in-scope sections and files, the new section order and explicit non-goals (no rate, home, /pricing, CTASection, llm.txt, nav or JSON-LD change) are all stated in §1.
+C2: 0.950 — Almost every current-state claim cites a 54a8df5 file:line or names the live method (agent-browser, innerText per section). I checked more than 20 citations and all are accurate. Live y positions and word counts rest on scratchpad screenshots that are not in the repo, so I could not reproduce them.
+C3: 0.950 — The audience is cited (schema.ts:L120-123, offerings.ts:L79). Q1–Q8 are ordered, each with a live objection and the element that answers it, and the free-to-paid path is explicit. The order is labeled inference. The Q8 self-hosted answer is thin, a fact line plus the form.
+C4: 0.950 — Exact hero copy is given. The 66-word budget checks out on my recount and meets the stated ≤70 rule. Layout is given for 1280, 768 and 390, and each current item has a fate with a reason. The 390×844 fold claim is an arithmetic estimate (≈749), not a measured render, though S3 covers it.
+C5: 0.930 — All four lower sections are accounted for and tied to a question. Coverage (46) and engagement (45) have exact copy and budgets that match my recount. The before and after total is given (474 → 202/273). The replacement CTASection copy is cited by line range, not given; its post-#143 count relies on an unmerged branch.
+C6: 0.960 — Every price, limit and product fact maps to a constant or a line (FREE_TIER_STARTER_HOURS L68, minTopUpUsd L40, TOP_UP_AMOUNTS_USD with its test pin L114, freeBetaCard L211-223). Support price and SLA are marked "No source". The new helper keeps digit literals out of the page.
+C7: 0.930 — A thorough table gives each removed fact its destination, including deleted-with-reason rows. It names the llm.txt test and the cloud-pricing pin and shows that no test pins /services. "How each stays true" is one blanket sentence, not an answer per fact.
+C8: 0.980 — S1–S12 are binary checks on a local production render, covering word counts, the fold, JSON-LD, keyboard, axe contrast in light and dark, and font size. The tests and checks touched are named, with npm scripts cited at package.json:L13-18.
+C9: 0.850 — Dense, but the reasons are split across three places: the §4 and §5 fate tables, §7 and §13. Several cuts are stated in all three, and the heavy abbreviation and cross-referencing make it slow to read.
+C10: 0.920 — 16 decisions, each with a recommendation, an alternative and a trade-off. A few changes are made without an explicit D item: the CTA label "Discuss your deployment", the step description rewrites, and dropping the "Optional" framing from the page.
+C11: 0.970 — Title, meta description, OG, H1, JSON-LD, llm.txt, sitemap and keywords are each cited, with the effect and exact new text. The 155- and 152-character counts are verified. S6 and S7 are binary structured-data checks. Small risk: "No deployment needed." in the meta description can be misread.
+top_gaps:
+1. C9 — Reasons are spread across the §4/§5 fate tables, §7 and §13, so a reader has to cross-reference to find one decision.
+2. C5 — The CTASection replacement copy is not reproduced, and the after total depends on unmerged PR #143.
+3. C10 — Some changes have no decision entry: the CTA label, the step descriptions and removing the "Optional" framing.
+citation_errors: none

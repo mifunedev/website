@@ -1,0 +1,18 @@
+grader: R3-G9
+score: 0.938
+C1: 0.950 — The goal, the in-scope sections, the new order (offering-fit section cut, D4) and explicit non-goals are all in §1. The free-to-paid goal is stated only as "the account route" and is not named outright.
+C2: 0.930 — The live measurements name their method and counting rule. More than 25 checked citations at 54a8df5 are accurate. Some claims are weakly supported: `check-pricing-drift.mjs:L54` is only the `knownFigures` signature, and the PR #143 claims cite another branch.
+C3: 0.940 — The audience comes from schema.ts, offerings.ts and faqs.ts. Q1–Q8 each have a hesitation, the current defect with its y position, and the page element that answers it. The free-to-paid path line is sourced. The question order is labeled inference, with no visitor data behind it.
+C4: 0.930 — Exact hero copy is given with a counted budget of 66 against ≤ 70, which I verified, including the plans-on variant at 70. There is a layout for each breakpoint, and every current hero item is mapped to a D-decision. The 390×844 fold is an arithmetic estimate (CTA at about 613, path line at about 749), not a measured render.
+C5: 0.950 — Every section below the hero is accounted for and tied to a question. Exact copy and counted budgets are given (46 and 45, both verified). The page total is 474 → 202/273, which I verified, and the CTASection counts are split into before and after #143.
+C6: 0.930 — §6 traces each fact in the proposed copy to a constant or line, and the $10 figure is pinned by cloud-pricing.test L114. Support price and SLA are marked as having no source. A few coverage-line facts ("Implement AGRO", "systems and workflows") are not listed in §6 but match page.tsx L39-41.
+C7: 0.930 — §7 gives a destination for each removed fact, down to single bullets. It names the pinning checks (pricing-copy.test guard, cloud-pricing.test, generate-llm-txt.test, monthly-plans-guard, pricing-drift) and how each stays true. Section labels such as "Primary managed path" and "Self-hosted path" have no explicit destination.
+C8: 0.970 — There are 12 binary checks on a local production render covering word counts, fold, text, metadata, JSON-LD, axe contrast in light and dark, keyboard, and font size. The scripts are named with their package.json lines.
+C9: 0.880 — The document is dense and each decision lives in one D-row. The very compressed notation (y values, line lists, D cross-references) slows reading in places.
+C10: 0.950 — It lists 24 decisions, each with a recommendation, an alternative and a trade-off. I found no silent operator-level choice.
+C11: 0.950 — The title, meta description, H1, OG, JSON-LD, llm.txt, sitemap and keywords are named with citations. It gives the exact new description (155 characters, verified) and the new H1, keeps quoted facts in the server-rendered hero, and makes S6 and S7 binary structured-data checks.
+top_gaps:
+1. C4 — The fold claim at 390×844 is a hand-summed estimate of element heights, not a measured or prototyped render. S3 checks it only after implementation.
+2. C3 — The question order and hesitations are labeled inference, with no visitor or analytics evidence to rank them.
+3. C2 — A few supporting citations are weak: `check-pricing-drift.mjs:L54` does not itself show $10, and the PR #143 claims (offerings deletions, CTASection lines) are grounded on `origin/feat/142-home-page-clarity`, not on 54a8df5.
+citation_errors: none (`scripts/check-pricing-drift.mjs:L54` is the `knownFigures` signature and supports "$10" only indirectly)
