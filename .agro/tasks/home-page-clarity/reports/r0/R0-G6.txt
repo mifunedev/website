@@ -1,0 +1,18 @@
+grader: R0-G6
+score: 0.939
+C1: 1.000 — The goal (scalar plus free-to-paid), the in-scope sections, the order change (D7) and explicit non-goals (no rate, pack, cap or `/pricing`, `llm.txt` generator, nav or footer change) are all stated in §1.
+C2: 0.950 — The §3 table and the Q-table claims carry `54a8df5` file:line citations or a named live-measurement method. 30+ citations were spot-checked and all were accurate. The y-positions and word counts come from one live pass that cannot be reproduced from the repository.
+C3: 0.930 — The audience is cited (`HeroSection.tsx:L93-95`, `pricing-copy.ts:L131`, `offerings.ts:L55-56`/`L74-75`), and seven ordered questions are mapped to FAQ lines, objections and page elements. The free-to-paid path is explicit. The order and the objections are labelled inference, not evidence.
+C4: 0.950 — Exact hero copy, a stated counting rule, and an itemized budget (98/100 ≤ 100, verified by recount) are given. Each breakpoint has a layout, and a keep/cut table gives a reason for each item. The 390×844 fold is an arithmetic estimate, backed only by check S3.
+C5: 0.930 — Each section below the hero gets an outcome tied to a question, exact copy and a counted budget. Page totals are given (1,023 → 269; 1,025 → 271). The contact form says "labels and button unchanged" without listing the text, and the showcase's current content is only partly described.
+C6: 0.950 — Each price, limit and fact maps to a constant or helper with a test pin (12 hours `cloud-pricing.ts:L68`, $10 `L71`/test L114, $0.0301 `entryPlan`/test L103-104, $20 `L63`, AI `faqs.ts:L127-129`, 24h `CTASection.tsx:L124`). None was invented.
+C7: 0.880 — The destination table covers most removed facts and names test files. Two gaps: the pin for Free Beta node limits (`faqs.test.ts` "monthly plans off") does not actually test those limits, and the removed `bestFor`/operator lines and the contact intro's support sentence have no explicit destination.
+C8: 0.970 — Eleven binary checks (S1-S11) run on a production render. They cover word counts, the fold at 390×844 and 1280×800, the JSON-LD, axe contrast in light and dark, keyboard order with a visible ring, and the 12 px minimum. The affected tests and the guard edit (`monthly-plans-guard.test.ts:L24`) are named.
+C9: 0.900 — The spec is dense and tabular, and each decision appears in one place. Some word deltas are repeated between the §5 tables and the D-table trade-offs.
+C10: 0.920 — There are 15 decisions, each with a recommendation and a trade-off. Some smaller choices are made inside sections rather than listed: the new section headings ("Built in public."), the spacing changes (`pt-24`, dropping `min-h-svh`), and the removal of the contact form's h3 and helper text.
+C11: 0.950 — The title, the meta description, the H1, the 5 JSON-LD blocks and `llm.txt` are each cited, each with its effect and exact new text. S6 and S7 give binary checks, and the quoted facts stay crawlable. The 1,278-word count for `llm.txt` gives no counting method.
+top_gaps:
+1. C3 — The question order and the objection at each step are inference with no analytics or other evidence behind them. This is the highest-weight remaining shortfall.
+2. C7 — The test cited as pinning the Free Beta node limits does not check those limits. The `bestFor`/operator copy from `offerings.ts` and the contact intro's support sentence are removed with no stated destination.
+3. C4 — The mobile fold claim rests on an arithmetic estimate (≈634-682 px). Nothing in the spec measures a prototype; only S3 would confirm it after the change is built.
+citation_errors: none
