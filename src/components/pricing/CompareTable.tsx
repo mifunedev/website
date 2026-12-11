@@ -273,7 +273,7 @@ export default function CompareTable({
         {selected.workload.assumption}
       </p>
 
-      <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="mt-5 flex flex-col items-start gap-4">
         <p
           aria-live="polite"
           className="max-w-2xl font-montserrat text-base font-semibold leading-relaxed text-foreground"
@@ -290,7 +290,7 @@ export default function CompareTable({
               link_url: startUrl,
             })
           }
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 self-start rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Request Free Beta
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
