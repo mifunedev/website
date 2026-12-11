@@ -38,8 +38,10 @@
         "redesign.md word count stays at or below 2,870 words",
         "No new fact without a 54a8df5 citation or a named package path and version"
       ],
-      "passes": false,
-      "rounds": 0
+      "passes": true,
+      "rounds": 1,
+      "commit": "ce2c187",
+      "notes": "executed: W1-W8 applied, none skipped (W3 Admins partly true: faqs L143 names admins and billing managers); citations L100, L127, L143 spot-checked at 54a8df5a8; wc -w 2870 (<=2870). reasoned: hero 55/55, billing 90/90 per spec tally. Graded in round 2."
     }
   ]
 }
