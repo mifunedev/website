@@ -136,7 +136,7 @@ Cut the brand bar (L33-37), eyebrow (L40-42) and paragraph (L49-54); keep the ic
 [a]    Star on GitHub ↗     [a] All Mifune projects ↗
 ```
 
-Keep the star logic and fallback (`OpenSourceSignalSection.tsx:L9-11`); label `text-xs`. Words: 3 + 4 + 8 + 8 (links with sr-only) = 23.
+Keep star logic, +2-word fallback "Count unavailable", `text-xs` label. Words: 3 + 4 + 8 + 8 (links with sr-only) = 23.
 
 ### 5.4 FAQ (`src/app/page.tsx:L32-38`, `src/data/faqs.ts:L56-88`)
 
@@ -163,7 +163,7 @@ Cut the eyebrow (L87), benefits (L11-15, L101-117), "What happens next" aside (L
 
 ## 6. Fact sources
 
-Helpers compute each number; the new code has no number literal.
+Helpers compute numbers except kept contact "24 hours".
 
 | Fact | Source at `54a8df5` |
 | --- | --- |
@@ -179,7 +179,7 @@ Helpers compute each number; the new code has no number literal.
 | Install command | `INSTALL_COMMAND`, `HeroSection.tsx:L10` |
 | 12 harnesses, doc paths | `AgentPickerSection.tsx:L24-97` |
 | Toolchains off host, local or remote, worktrees | `AgroValueSection.tsx:L4-23` |
-| Star count | `getFlagshipRepos()`, `src/lib/github.ts:L97`; fallback `L28` |
+| Star count | `getFlagshipRepos()`, `src/lib/github.ts:L97`; fallback `OpenSourceSignalSection.tsx:L9-11` |
 | Reply in 24 hours | `CTASection.tsx:L124` |
 | No agent at start; `agro harness install <id>` | `AgentPickerSection.tsx:L216-218` |
 | No spam; details used only to reply | `CTASection.tsx:L281-282` |
@@ -250,7 +250,7 @@ Card headings are `h2` under the one `h1`. Targets are `min-h-11` with `ring-oh-
 | ID | Recommended decision (alternative) | Trade-off |
 | --- | --- | --- |
 | D1 | Options section becomes the hero cards; figure cut | Q3 at y 0. Loses the illustration |
-| D2 | Keep the H1 ("Persistent workspaces for your coding agents.") | Brand, title and `llm.txt` stay aligned. The subline carries the facts |
+| D2 | Keep H1 "A portable home for autonomous coding agents." (alternative "Persistent workspaces for your coding agents.") | Brand, title, `llm.txt` aligned; subline carries facts |
 | D3 | CTA "Request Free Beta" | Honest; matches `/pricing`. Sounds slower than "Start" |
 | D4 | Price anchor `$10` + `$0.0301/hr` (`$35.19/mo`, PR #141 hero) | Matches PAYG; `/pricing` owns the monthly figure. Hourly is harder to picture |
 | D5 | Support link out of the hero | Two clear paths. Support is one click further |
