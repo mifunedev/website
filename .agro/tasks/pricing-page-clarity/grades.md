@@ -46,3 +46,43 @@ Decision: continue
 Change: grader brief amended to compute the total with a command (arithmetic only; rubric, anchors, weights and scale unchanged). Reason: 7 of the 10 round 1 reports failed `reports.mjs` on the stated total (R1-G1, G5, G6, G7, G8, G9, G10, diffs 0.003–0.009); replacements under the same brief were likely to fail and force BLOCKED.
 Graders stopped: none running. Reports received before the stop: 10 (3 ok, 7 rejected), kept under `reports/r1-discarded/`.
 Action: dispatched round 1 again under rubric v1 with the amended brief. No discarded score enters a statistic.
+
+## Round 1 (rubric v1)
+
+Artifact: `.agro/tasks/pricing-page-clarity/redesign.md@ad1562c7690b15e12ae1629d6b0ba804df296a76`. Rubric: v1 at `f6f2e95db95f4b9bedff3b7f5345b16502ff057a`.
+Edits since the previous round: fix round 1 (GRADE-R1): V1–V7 — full citation paths, rates traced via `src/config/cloud-pricing.ts` (pkg lines secondary), itemized billing tally (88), FAQ-sourced objections with inference labels, S3 measured on the hand, S8 source, runtime derivation of $56 and 3 free days.
+Grader brief: v2 (adds the command for the weighted total). Models: G1, G2, G5 Sonnet; G6–G10, G3b, G4b the session default model (Sonnet replacements kept failing the arithmetic check).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.927 |
+| R1-G2 | 1 | 0.929 |
+| R1-G3b | 1 | 0.933 |
+| R1-G4b | 1 | 0.904 |
+| R1-G5 | 1 | 0.918 |
+| R1-G6 | 2 | 0.924 |
+| R1-G7 | 2 | 0.907 |
+| R1-G8 | 2 | 0.921 |
+| R1-G9 | 2 | 0.917 |
+| R1-G10 | 2 | 0.915 |
+
+n: 10 · mean: 0.920 · min: 0.904 · max: 0.933 · sd: 0.009 · mean_prev: 0.900 · sd_prev: 0.015 · spread: 0.015 · delta: 0.020 · decision: continue
+
+Arithmetic check: R1-G3 (stated 0.944, computed 0.947) and R1-G4 (stated 0.923, computed 0.913) rejected -> R1-G3b, R1-G4b ok. All others ok. No outlier (median 0.920).
+Mean per criterion: C1 0.973 · C2 0.948 · C3 0.881 · C4 0.911 · C5 0.933 · C6 0.920 · C7 0.918 · C8 0.933 · C9 0.874 · C10 0.919
+First-gap counts: C3 7/10, C4 3/10 (G6, G7, G10)
+Top gaps: C3 (0.017), C4 (0.012), C7 (0.008), C6 (0.010), C5 (0.009), C10 (0.006), C9 (0.006)
+Verified findings:
+- W1 §9 misses `src/config/pricing-copy.test.ts:L127` (`walletBillingFact(true).title`), which breaks when `walletBillingFact` is deleted — redesign.md §9.
+- W2 D7 says no source states the destroy outcome; `scripts/generate-llm-txt.mjs:L100` states "Destroying a node deletes it" and the paused charge runs "until the node is resumed or destroyed" — redesign.md D7, §5.
+- W3 Proposed copy drops qualifiers without a decision: "12 hours" loses "one-time" (`pricingHeroSummary`, `src/config/pricing-copy.ts`), "$35.19/mo … always on" hides its 730 h basis, "Admins emailed" narrows the source's recipients (worker verifies wording at source) — redesign.md §4, §5, §7.
+- W4 Copy choices made without a decision row: CTA 2 "Estimate your month", removing "reviewed access" and "one-time" from the hero stat, "no model credential" -> "no token markup" — redesign.md §4, §12.
+- W5 Q1's objection cites `src/data/faqs.ts:L74`, which is in the home `faqs` list, not `pricingFaqs`; Q4 maps to the hero subline, which carries no ceiling or limit content — redesign.md §2.
+- W6 No layout for an intermediate (md, 768 px) breakpoint — redesign.md §4.
+- W7 Fact destinations and reasons repeat across the §4 cut table, the §5 card table, §7 and §8 — redesign.md §4, §5, §7, §8.
+- W8 Non-goal "no change to plan or PAYG cards" conflicts with D3's optional PAYG limit line edit (`src/app/pricing/page.tsx:L234`) — redesign.md §1, D3.
+Rejected findings:
+- Hero 52/53, step 3 note 16, Ceiling 12, Low balance 15 (several graders): recount gives stats 7+6+5=18, sr-only 5, step 3 note 15, Ceiling 13, Low balance 16; totals 54 and 88 stand.
+- `faqs.ts:L129` off by one (R1-G3, rejected report): the spec cites the range L127-129 in §8; content matches.
+- Mobile fold unmeasured: not fixable on the brain (no build); the spec already defers S3 to a render on agro-sbx-dev-001.
+Decision: continue
