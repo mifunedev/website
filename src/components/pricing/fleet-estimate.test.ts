@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
+  brainSchedules,
   clampCount,
   clampHours,
   defaultFleetInputs,
@@ -20,11 +21,20 @@ test("the calculator offers the three presets in order", () => {
   );
 });
 
-test("brain only maps the brain count and hours to one n4 node", () => {
+test("brain only maps the brain count and hours to one n4 node paused for the rest of the month", () => {
   const inputs: FleetInputs = { ...defaultFleetInputs, brainCount: 2, brainHours: 120 };
   assert.deepEqual(fleetEstimateConfig("brain-only", inputs), {
-    nodes: [{ spec: "n4", count: 2, hoursPerMonth: 120, ...hourly }],
+    nodes: [{ spec: "n4", count: 2, hoursPerMonth: 120, ...hourly, pausedHours: 610 }],
   });
+});
+
+test("the auto-paused brain schedule pauses 610 hours and totals $8.36", () => {
+  const schedule = brainSchedules.find((entry) => entry.label === "Auto-paused");
+  assert.equal(schedule?.hours, 120);
+  const inputs: FleetInputs = { ...defaultFleetInputs, brainHours: schedule?.hours ?? 0 };
+  const config = fleetEstimateConfig("brain-only", inputs);
+  assert.equal(config.nodes[0].pausedHours, 610);
+  assert.equal(estimate(config, pricingRates()).totalUsd, 8.36);
 });
 
 test("brain plus hands adds one n4 hand node with the hand hours", () => {

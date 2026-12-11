@@ -2,7 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
+  AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
+  AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
   cloudNodePlans,
+  PAID_IDLE_MINUTES_MAX,
+  PAID_IDLE_MINUTES_MIN,
+  PAUSED_NODE_CAP_PER_ORG,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   emptyFleet,
   entryPlan,
@@ -108,6 +113,14 @@ test("disk pricing constants keep hot paused and extra disk at $0.14 and export 
   assert.equal(EXTRA_DISK_USD_PER_GB_MONTH, 0.14);
   assert.equal(PAUSED_DISK_USD_PER_GB_MONTH, 0.14);
   assert.equal(COLD_PAUSED_DISK_USD_PER_GB_MONTH, 0.05);
+});
+
+test("auto-pause constants match the Console config", () => {
+  assert.equal(AUTO_PAUSE_DEFAULT_IDLE_MINUTES, 30);
+  assert.equal(PAID_IDLE_MINUTES_MIN, 5);
+  assert.equal(PAID_IDLE_MINUTES_MAX, 1440);
+  assert.equal(PAUSED_NODE_CAP_PER_ORG, 3);
+  assert.equal(AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH, 610);
 });
 
 test("all seven PAYG top-up packs and plan constants match the pricing contract", () => {

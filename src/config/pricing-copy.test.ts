@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  autoPausedBrainExample,
+  autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
   billingSourcePhrase,
@@ -8,6 +10,7 @@ import {
   eightGbMonthEstimate,
   homeConsoleCard,
   homeMetaDescription,
+  MEMBER_REVIEW_FOOTNOTE,
   MONTHLY_PLAN_COPY,
   monthlyCapTerms,
   paygCardCopy,
@@ -86,7 +89,60 @@ test("the billing meter and limits state the three node states and three limits"
         "Admins and billing managers emailed below 24h of balance. Below zero: 24h grace, then paid nodes pause.",
     },
     { term: "Extra disk", detail: "$0.14/GB-month, 10 GB steps to 500 GB." },
+    {
+      term: "Auto-pause",
+      detail:
+        "Idle nodes pause after 30 min by default; paid nodes set 5–1,440 min or off. An agent process keeps a node awake. Up to 3 paused nodes per org.",
+    },
+    {
+      term: "Wake on request",
+      detail:
+        "Opt in per node. A signed-in operator wakes a paused node from its terminal address, except from cold storage.",
+    },
+    {
+      term: "Auto top-up limit",
+      detail:
+        "Set a monthly limit. At the limit, top-ups stop and admins get an email.",
+    },
   ]);
+});
+
+test("the auto-paused brain example computes the always-on, running, and paused disk figures", () => {
+  assert.deepEqual(autoPausedBrainExample(), {
+    label: "4 GB",
+    runningHours: 120,
+    pausedHours: 610,
+    freePausedDays: 3,
+    alwaysOnUsd: 35.19,
+    autoPausedUsd: 8.36,
+    runningUsd: 5.78,
+    pausedDiskUsd: 2.58,
+  });
+  assert.equal(
+    autoPausedBrainExampleSentence(),
+    "Example: a 4 GB brain that never pauses costs $35.19 a month. With auto-pause and 120 running hours, it costs $8.36: $5.78 running plus $2.58 paused disk after 3 free paused days.",
+  );
+});
+
+test("the plan copy states the trial, the seat line, and the member review footnote", () => {
+  for (const monthlyPlans of [false, true]) {
+    assert.equal(
+      planCards(monthlyPlans)[0].summary,
+      "Try before you buy: prove the value on your own work. No card needed.",
+    );
+    assert.equal(
+      paygCardCopy(monthlyPlans).bullets[1],
+      "No per-seat fee: invite your whole team free, one shared wallet",
+    );
+  }
+  assert.equal(MEMBER_REVIEW_FOOTNOTE, "Each member joins through closed-beta review.");
+});
+
+test("the pricing description names auto-pause and the seat line after the first sentence", () => {
+  assert.equal(
+    pricingPageDescription(false),
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on Free Beta (reviewed access, 12 one-time starter hours), then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $10 — shared org credit, no monthly commitment. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+  );
 });
 
 function allCopy(monthlyPlans: boolean): string[] {
@@ -143,7 +199,8 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
     assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);
   }
   assert.deepEqual(homeConsoleCard(false), {
-    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    summary:
+      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 one-time free hours, no card.",
     price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(false), [
@@ -153,7 +210,7 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   ]);
   assert.equal(
     homeMetaDescription(false),
-    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
+    "Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
@@ -166,7 +223,8 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   );
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
   assert.deepEqual(homeConsoleCard(true), {
-    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    summary:
+      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 one-time free hours, no card.",
     price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(true).at(-1), {
@@ -175,11 +233,11 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   });
   assert.equal(
     homeMetaDescription(true),
-    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then plans from $20/mo or Pay-As-You-Go from $10.",
+    "Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then plans from $20/mo or Pay-As-You-Go from $10.",
   );
   assert.equal(
     pricingPageDescription(true),
-    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Start on Free Beta (reviewed access, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on Free Beta (reviewed access, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
   assert.equal(
     paygCardCopy(true).bullets.at(-1),

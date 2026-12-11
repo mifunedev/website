@@ -59,19 +59,29 @@ export function clampHours(value: number): number {
   return clamp(value, MAX_HOURS_PER_NODE);
 }
 
-function hourlyNode(spec: NodeSpec, count: number, hours: number): EstimateNode {
+function hourlyNode(
+  spec: NodeSpec,
+  count: number,
+  hours: number,
+  pausedHours = 0,
+): EstimateNode {
   return {
     spec,
     count: clampCount(count),
     hoursPerMonth: clampHours(hours),
     mode: "hourly",
     extraDiskGb: 0,
-    pausedHours: 0,
+    pausedHours,
   };
 }
 
+function brainNode(count: number, hours: number): EstimateNode {
+  const runningHours = clampHours(hours);
+  return hourlyNode(BRAIN_PRESET_SPEC, count, runningHours, HOURS_PER_MONTH - runningHours);
+}
+
 function nodesFor(preset: FleetPresetId, inputs: FleetInputs): EstimateNode[] {
-  const brain = hourlyNode(BRAIN_PRESET_SPEC, inputs.brainCount, inputs.brainHours);
+  const brain = brainNode(inputs.brainCount, inputs.brainHours);
   switch (preset) {
     case "brain-only":
       return [brain];

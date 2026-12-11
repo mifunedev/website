@@ -20,6 +20,7 @@ import {
   scenarioConfig,
   UNCAPPED_RATES,
 } from "../src/config/billing-scenarios.ts";
+import { autoPausedBrainExampleSentence } from "../src/config/pricing-copy.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const uncapped = knownFigures({ capPublished: false });
@@ -89,6 +90,15 @@ test("the scenario figures come from estimate() of the package, not a fixture", 
       scenario.id,
     );
   }
+});
+
+test("the auto-paused brain example figures are known figures", () => {
+  for (const usd of [35.19, 8.36, 5.78, 2.58]) {
+    assert.ok(capped.generic.has(centsMicros(usd)), String(usd));
+    assert.ok(uncapped.generic.has(centsMicros(usd)), String(usd));
+  }
+  assert.deepEqual(checkText("pricing", autoPausedBrainExampleSentence(), capped), []);
+  assert.equal(checkText("pricing", "With auto-pause it costs $8.37.", capped)[0].figure, "$8.37");
 });
 
 test("the comparison's Mifune cells match the package figures, and a drifted figure fails", () => {

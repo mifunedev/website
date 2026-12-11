@@ -1,4 +1,8 @@
+import { estimate } from "@mifunedev/pricing";
 import {
+  AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
+  AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
+  AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
   BRAIN_PRESET_SPEC,
   cappedPlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
@@ -28,10 +32,14 @@ import {
   MINIMUM_BILLED_SECONDS,
   monthlyRunningCapUsd,
   nodeMonthUsd,
+  PAID_IDLE_MINUTES_MAX,
+  PAID_IDLE_MINUTES_MIN,
   PAUSED_DISK_USD_PER_GB_MONTH,
+  PAUSED_NODE_CAP_PER_ORG,
   PLAN_FREE_PAUSED_DAYS,
   planBySpec,
   PLUS_PLAN_MONTHLY_USD,
+  pricingRates,
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
   type CloudNodePlan,
@@ -132,7 +140,7 @@ export function pricingPageDescription(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
-  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
+  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
 }
 
 export type HeroStat = {
@@ -213,8 +221,70 @@ export function billingLimits(): BillingLimit[] {
       term: "Extra disk",
       detail: `$${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month, ${DISK_SIZE_STEP_GB} GB steps to ${MAX_DISK_GB} GB.`,
     },
+    {
+      term: "Auto-pause",
+      detail: `Idle nodes pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} min by default; paid nodes set ${PAID_IDLE_MINUTES_MIN}–${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} min or off. An agent process keeps a node awake. Up to ${PAUSED_NODE_CAP_PER_ORG} paused nodes per org.`,
+    },
+    {
+      term: "Wake on request",
+      detail:
+        "Opt in per node. A signed-in operator wakes a paused node from its terminal address, except from cold storage.",
+    },
+    {
+      term: "Auto top-up limit",
+      detail:
+        "Set a monthly limit. At the limit, top-ups stop and admins get an email.",
+    },
   ];
 }
+
+export type AutoPausedBrainExample = {
+  label: string;
+  runningHours: number;
+  pausedHours: number;
+  freePausedDays: number;
+  alwaysOnUsd: number;
+  autoPausedUsd: number;
+  runningUsd: number;
+  pausedDiskUsd: number;
+};
+
+export function autoPausedBrainExample(): AutoPausedBrainExample {
+  const plan = planBySpec(BRAIN_PRESET_SPEC);
+  const autoPaused = estimate(
+    {
+      nodes: [
+        {
+          spec: plan.spec,
+          count: 1,
+          hoursPerMonth: AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
+          mode: "hourly",
+          extraDiskGb: 0,
+          pausedHours: AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
+        },
+      ],
+    },
+    pricingRates(),
+  );
+  const { computeUsd, runningStorageUsd, pausedDiskUsd } = autoPaused.lineItems;
+  return {
+    label: plan.label,
+    runningHours: AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
+    pausedHours: AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
+    freePausedDays: FREE_PAUSED_DAYS,
+    alwaysOnUsd: nodeMonthUsd(plan, HOURS_PER_MONTH),
+    autoPausedUsd: autoPaused.totalUsd,
+    runningUsd: Math.round((computeUsd + runningStorageUsd) * 100) / 100,
+    pausedDiskUsd,
+  };
+}
+
+export function autoPausedBrainExampleSentence(): string {
+  const example = autoPausedBrainExample();
+  return `Example: a ${example.label} brain that never pauses costs ${formatUsdTotal(example.alwaysOnUsd)} a month. With auto-pause and ${example.runningHours} running hours, it costs ${formatUsdTotal(example.autoPausedUsd)}: ${formatUsdTotal(example.runningUsd)} running plus ${formatUsdTotal(example.pausedDiskUsd)} paused disk after ${example.freePausedDays} free paused days.`;
+}
+
+export const MEMBER_REVIEW_FOOTNOTE = "Each member joins through closed-beta review.";
 
 function homePaidPaths(monthlyPlans: boolean): string {
   const payg = `Pay-As-You-Go from $${minTopUpUsd}`;
@@ -228,13 +298,13 @@ export function homeConsoleCard(monthlyPlans: boolean): {
   price: string;
 } {
   return {
-    summary: `Mifune runs your dedicated VM. Start with ${FREE_TIER_STARTER_HOURS} one-time free hours, no card.`,
+    summary: `Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: ${FREE_TIER_STARTER_HOURS} one-time free hours, no card.`,
     price: `Then ${homePaidPaths(monthlyPlans)}, nodes from ${entryHourlyLabel}.`,
   };
 }
 
 export function homeMetaDescription(monthlyPlans: boolean): string {
-  return `Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then ${homePaidPaths(monthlyPlans)}.`;
+  return `Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then ${homePaidPaths(monthlyPlans)}.`;
 }
 
 export function billingSourcePhrase(monthlyPlans: boolean): string {
@@ -284,7 +354,7 @@ const freeBetaCard: PlanCard = {
   name: "Free Beta",
   price: "$0",
   cadence: "reviewed access",
-  summary: "Try the Console free. No card needed.",
+  summary: "Try before you buy: prove the value on your own work. No card needed.",
   bullets: [
     `${FREE_TIER_STARTER_HOURS} one-time starter hours`,
     `Up to ${freeNodeWord} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes`,
@@ -380,7 +450,7 @@ export type PaygCardCopy = {
 export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
   const sharedBullets = [
     `Packs from $${minTopUpUsd} to $${maxTopUpUsd}`,
-    "Share across members and multiple brains",
+    "No per-seat fee: invite your whole team free, one shared wallet",
     `${FREE_PAUSED_DAYS} free paused days per node`,
     "Manual snapshots",
     ...monthlyCapBullets(),
