@@ -5,7 +5,7 @@
   "description": "Align the /pricing/compare Request Free Beta button with the verdict on desktop.",
   "review": true,
   "issue": 148,
-  "pr": null,
+  "pr": 149,
   "blocked": null,
   "userStories": [
     {
