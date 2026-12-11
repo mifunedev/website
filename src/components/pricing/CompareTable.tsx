@@ -33,7 +33,7 @@ const termRows = [
 const headerCell =
   "px-2 py-3 text-left align-bottom font-mono text-xs font-semibold uppercase tracking-[0.12em] text-oh-accent sm:px-4";
 const bodyCell =
-  "px-2 py-3 align-top font-montserrat text-sm text-muted-foreground sm:px-4";
+  "px-2 py-3 align-top font-montserrat text-sm sm:px-4";
 const focusRing =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
@@ -52,12 +52,22 @@ function SourceLink({ row }: { row: ComparisonRow }) {
   );
 }
 
-function NewCashCell({ cost }: { cost: ScenarioCost }) {
+function NewCashCell({
+  cost,
+  highlighted,
+}: {
+  cost: ScenarioCost;
+  highlighted: boolean;
+}) {
   return (
     <span className="tabular-nums text-foreground">
       {formatCents(cost.newCashCents)}
       {cost.estimate !== null ? (
-        <span className="ml-1 font-mono text-xs font-semibold text-oh-accent">
+        <span
+          className={`ml-1 font-mono text-xs font-semibold ${
+            highlighted ? "text-oh-accent-raised" : "text-oh-accent"
+          }`}
+        >
           est.
         </span>
       ) : null}
@@ -65,7 +75,13 @@ function NewCashCell({ cost }: { cost: ScenarioCost }) {
   );
 }
 
-function MeteredLine({ cost }: { cost: ScenarioCost }) {
+function MeteredLine({
+  cost,
+  highlighted,
+}: {
+  cost: ScenarioCost;
+  highlighted: boolean;
+}) {
   const metered =
     cost.creditCents === null
       ? "not metered"
@@ -74,7 +90,11 @@ function MeteredLine({ cost }: { cost: ScenarioCost }) {
         : `metered ${formatCents(cost.creditCents)}`;
   if (metered === null) return null;
   return (
-    <span className="mt-1 block font-mono text-xs text-muted-foreground">
+    <span
+      className={`mt-1 block font-mono text-xs ${
+        highlighted ? "text-foreground" : "text-muted-foreground"
+      }`}
+    >
       {metered}
     </span>
   );
@@ -138,8 +158,8 @@ function ScenarioTable({
                   <SourceLink row={row} />
                 </th>
                 <td className={bodyCell}>
-                  <NewCashCell cost={row.cost} />
-                  <MeteredLine cost={row.cost} />
+                  <NewCashCell cost={row.cost} highlighted={mifune} />
+                  <MeteredLine cost={row.cost} highlighted={mifune} />
                 </td>
                 <td className={`${bodyCell} tabular-nums text-foreground`}>
                   {formatCents(row.cost.commitmentCents)}
