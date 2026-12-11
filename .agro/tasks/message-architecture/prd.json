@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "task/150-message-architecture",
+  "description": "Message architecture spec for budget control and the software factory, graded with /grade (rubric v1).",
+  "review": true,
+  "issue": 150,
+  "pr": null,
+  "blocked": null,
+  "userStories": [
+    {
+      "id": "GRADE-R1",
+      "title": "Grade fix round 1: verified findings V1-V12 and top gaps of round 0",
+      "priority": 1,
+      "dependsOn": [],
+      "files": [
+        ".agro/tasks/message-architecture/message-spec.md"
+      ],
+      "acceptanceCriteria": [
+        "Each of V1-V12 in grades.md Round 0 is fixed at the source or reported as false with the reason",
+        "Top gaps C7 (proof link per new claim; docs surface copy and word budget; reason for repeating the seat line) and C8 (descriptions for /pricing/compare and /services; queries for free trial, vs VPS and brain and hands) are addressed",
+        "message-spec.md word count (wc -w) is at most 3,600",
+        "No new fact without a 51b0738 or 8db8e26 citation; no docs/internal source",
+        "ste-check reports no findings"
+      ],
+      "passes": false,
+      "rounds": 0,
+      "notes": ""
+    }
+  ]
+}

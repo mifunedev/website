@@ -1,0 +1,24 @@
+grader: R0-G4
+score: 0.928
+C1: 0.950 — §1 states the goal (both stories), the in-scope surfaces including the docs links, and explicit non-goals (no rate change, no page build, no flagged or unshipped feature, no internal docs).
+C2: 0.900 — Dense 51b0738/8db8e26 file:line citations with statuses, and 12 spot checks were accurate. Minor gaps: the Q6/Q7 rows carry no status, "on up to 2 free nodes" cites lines that do not state it (config.yaml:L77 is not cited), and "node keeps running" is not on monthly-cap.ts:L12-14.
+C3: 0.950 — The audience is cited (principles.md:L154), the eight questions are ordered with objections, messages in audience terms and proofs, and the table is labeled as inferred with no visitor data.
+C4: 0.930 — One-line message; A1–A12 with proof and status, covering per-second billing, idle rule, defaults and ranges, opt-in wake and who can wake, paused days, the n8-only ceiling, and the display-only budget. The worked example checks out ($35.19 → $8.36). Gap: wake copy omits that a cold-tier node cannot wake (NODE_WAKE_COLD).
+C5: 0.950 — One-line message and a 5-step flow built on shipped parts. F9 is labeled FLAGGED, default off, the story holds without it, and the spec contrasts Mifune with a VPS and with a hosted coding agent.
+C6: 0.950 — States that Mifune does not win on price (ctest:L215-226, L273-279). The 12 free hours are framed as try before you buy (one-time, no card, reviewed). The 3-member example uses public v1.json/ctest inputs and notes that boat pooling is unknown. The spec names the better-fit alternatives.
+C7: 0.900 — Home, /pricing, /pricing/compare and /services each have a cited current state, exact copy and word budgets, plus a visitor order and a one-home-per-message rule. The docs-links surface lists anchors but no copy and no word budget.
+C8: 0.880 — Gives queries per story, answering pages, kept titles and canonicals with citations, new descriptions, a JSON-LD description, FAQ F-1/F-2, llm.txt lines and a term list. Titles are kept rather than proposed, and the queries are thin (2 per story).
+C9: 0.950 — S1–S11 are binary: HTML strings, word counts, a banned-phrase grep, screenshots at 1280/390 px and the test commands. It names the pinned test files with line ranges.
+C10: 0.900 — Compact tables. Auto-pause facts repeat across §4, §7.2, the F-2 FAQ and llm.txt, which proposed copy needs, but the decisions sit in one place.
+C11: 0.950 — Records the made decisions O1–O4. D1–D12 each give a recommendation, an alternative and a trade-off. L1–L7 give limitations with their effect, including the monthly-vs-one-time and cold-price doc conflicts.
+top_gaps:
+1. C2 — A few claims lack a status (Q6/Q7 rows), and the "up to 2 free nodes" and "node keeps running" details rest on citations that do not state them.
+2. C7 — The docs-links surface has no proposed copy or word budget. Only the anchors are listed, and the new D8 section is not drafted.
+3. C8 — Query targets are thin (2 per story, none for the free-hours or the vs-VPS intent). No new titles are proposed, and the spec does not say whether the FAQ entries or llm.txt text replace any existing ranked text.
+citation_errors: none
+
+Spot checks, all accurate:
+- agro-console: principles.md:L16-28, L53-70, L144-145, L154, L157; config.yaml:L7-14, L81, L86, L89-124; rates.v1.json:L5, L17-35, L68-73; monthly-cap.ts:L12-14; free-tier.ts:L6-7; cost.md:L545-595, L763-769, L1171-1181; access-control.md:L74-75, L140-143; brain-and-hands.md:L10, L16-17, L23-48, L61-69, L76-77; architecture.md:L2036-2078, L2508-2546
+- website: compare/page.tsx:L27, L35-37, L71-72, L85-110; pricing-copy.ts:L135, L193-217, L231-238, L287, L383, L397; ctest:L47, L55-57, L215-226, L273-279; cloud-pricing.ts:L148, L200; competitors.v1.json:L123-147
+
+Arithmetic recomputed from rates.v1.json matches the spec: $35.19, $5.78, $2.58 and $8.36.
