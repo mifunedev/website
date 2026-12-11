@@ -186,3 +186,8 @@ Rejected findings:
 - A8 "keeps running" has no agro-console proof (several) — already disclosed as L9; not a new defect.
 - Home section is 68 words, not 69 (R3-G9) — count method (link arrows); within budget either way.
 Decision: stop: STOP-CONVERGED. Final mean 0.928 under rubric v1 after 3 improvement rounds. Correctness channel: Z1-Z4 fixed as an ungraded post-final edit (the --rounds cap of 3 allows no further graded round).
+
+## Post-final edit (ungraded)
+
+Revision: cfaa80f. Defect: Z1 boat seat comparison omitted 555 h per seat (`v1.json:L139-141`, `L147`); Z2 `/pricing/compare` seat line and team example lacked the D4 closed-beta footnote (`AC docs/access-control.md:L74-75`); Z3 F8 named a nonexistent "apps" flag (`AC config.yaml:L7-14`); Z4 Q7 and D11 called documented dogfooding an operator statement (`AC docs/principles.md:L144-145`).
+Reason for no graded round: the --rounds cap of 3 is reached; the run stopped with STOP-CONVERGED in Round 3.
