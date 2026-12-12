@@ -240,7 +240,7 @@ export default function FleetCalculator() {
                         {capUsd !== null ? (
                           <p className="mt-1 font-mono text-xs font-semibold leading-relaxed text-foreground">
                             Running charges stop at {formatCapUsd(capUsd)} per
-                            UTC month · the node keeps running
+                            UTC month
                           </p>
                         ) : null}
                       </div>

@@ -46,13 +46,13 @@ test("the 8 GB estimate names $55.04 for 730 hours and the capped $56.00 for a 7
 test("the monthly ceiling terms name the eligible size, the rate, the ceiling, and the separate charges", () => {
   assert.equal(
     monthlyCapTerms(),
-    "A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. The node keeps running after it reaches $56. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.",
+    "A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.",
   );
   for (const monthlyPlans of [false, true]) {
     const card = paygCardCopy(monthlyPlans);
     assert.ok(
       card.bullets.includes(
-        "8 GB nodes: $0.0754/hr, up to $56 per UTC month for running charges, and the node keeps running",
+        "8 GB nodes: $0.0754/hr, up to $56 per UTC month for running charges",
       ),
     );
     assert.match(card.capNote, /^Extra disk \(\$0\.14\/GB-month\) and paused storage/);
@@ -62,7 +62,7 @@ test("the monthly ceiling terms name the eligible size, the rate, the ceiling, a
     {
       term: "Ceiling",
       detail:
-        "Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.",
+        "Persistent 8 GB: running charges stop at $56 per UTC month.",
     },
   );
 });
@@ -85,7 +85,7 @@ test("the billing meter and limits state the three node states and three limits"
     {
       term: "Ceiling",
       detail:
-        "Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.",
+        "Persistent 8 GB: running charges stop at $56 per UTC month.",
     },
     {
       term: "Low balance",

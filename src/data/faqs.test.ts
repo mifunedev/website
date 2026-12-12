@@ -100,7 +100,8 @@ test("the pricing FAQ states the n8 monthly ceiling terms", () => {
     (faq) => faq.question === "Is there a monthly ceiling?",
   );
   assert.ok(ceiling);
-  for (const term of ["8 GB", "$0.0754/hr", "$56 per UTC month", "keeps running", "$0.14/GB-month", "$0.05 cold", "Disposable nodes and other sizes have no ceiling"]) {
+  for (const term of ["8 GB", "$0.0754/hr", "$56 per UTC month", "$0.14/GB-month", "$0.05 cold", "Disposable nodes and other sizes have no ceiling"]) {
     assert.ok(ceiling.answer.includes(term), term);
   }
+  assert.ok(!ceiling.answer.includes("keeps running"));
 });

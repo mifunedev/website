@@ -65,7 +65,7 @@ The all-in rate is compute plus running storage. The all-in rate is an estimate 
 
 While a paid node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For example, a 10-minute `n8` run inside one clock hour costs $0.0114 compute plus $0.0070 storage, $0.0184 in total.
 
-A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. The node keeps running after it reaches $56. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
 
 Extra disk costs $0.14 per GB-month, and bills with running storage for each started hour. A disposable hand has no data volume. It pays a boot storage fee of $0.003 for each started hour instead of running storage.
 

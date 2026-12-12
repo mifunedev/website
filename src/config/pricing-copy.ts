@@ -121,7 +121,7 @@ export function monthlyCapTerms(): string {
   if (terms.length === 0) return "";
   const sentences = terms.map(
     ({ plan, cap }) =>
-      `A persistent ${plan.label} node (${plan.vcpu} vCPU) bills ${formatHourlyUsd(fullHourUsd(plan))}/hr, up to ${cap} per UTC month for running charges: compute plus the included ${plan.diskGb} GB disk. The node keeps running after it reaches ${cap}.`,
+      `A persistent ${plan.label} node (${plan.vcpu} vCPU) bills ${formatHourlyUsd(fullHourUsd(plan))}/hr, up to ${cap} per UTC month for running charges: compute plus the included ${plan.diskGb} GB disk.`,
   );
   return `${sentences.join(" ")} ${OUTSIDE_CAP_SENTENCE}`;
 }
@@ -129,7 +129,7 @@ export function monthlyCapTerms(): string {
 export function monthlyCapBullets(): string[] {
   return cappedPlanTerms().map(
     ({ plan, cap }) =>
-      `${plan.label} nodes: ${formatHourlyUsd(fullHourUsd(plan))}/hr, up to ${cap} per UTC month for running charges, and the node keeps running`,
+      `${plan.label} nodes: ${formatHourlyUsd(fullHourUsd(plan))}/hr, up to ${cap} per UTC month for running charges`,
   );
 }
 
@@ -208,7 +208,7 @@ function ceilingLimits(): BillingLimit[] {
         `Persistent ${plan.label}: running charges stop at ${cap} per UTC month`,
     )
     .join("; ");
-  return [{ term: "Ceiling", detail: `${ceilings}; node keeps running.` }];
+  return [{ term: "Ceiling", detail: `${ceilings}.` }];
 }
 
 export function billingLimits(): BillingLimit[] {

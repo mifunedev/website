@@ -56,7 +56,7 @@ Estimated for continuous use at the all-in hourly rates above, a node that runs 
 - 32 GB: about $275.65 for 730 hours, or about $280.94 for a 31-day month (744 hours)
 - 64 GB: about $341.86 for 730 hours, or about $348.42 for a 31-day month (744 hours)
 
-A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. The node keeps running after it reaches $56. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.
+A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.
 
 Those figures are arithmetic on the hourly rate for a node that never stops; a node that runs only on weekdays costs proportionally less, and usage draws from prepaid PAYG wallet packs (10, 25, 50, 75, 100, 250, or 500 USD).
 
