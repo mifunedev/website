@@ -8,7 +8,7 @@ import ConsoleStartButton from "@/components/ConsoleStartButton";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { consoleStartLink } from "@/config/pricing-copy";
-import { getSortedPosts } from "@/lib/posts";
+import { estimateReadingMinutes, getSortedPosts } from "@/lib/posts";
 import { breadcrumbSchema } from "@/lib/schema";
 import CTASection from "@/sections/CTASection";
 import FooterSection from "@/sections/FooterSection";
@@ -43,11 +43,6 @@ export const metadata: Metadata = {
     images: ["/brand/mifune/og-1200x630.png"],
   },
 };
-
-function estimateReadingMinutes(content: string): number {
-  const words = content.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220));
-}
 
 export default function BlogIndex() {
   const posts = getSortedPosts();

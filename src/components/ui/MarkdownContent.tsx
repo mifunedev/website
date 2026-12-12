@@ -1,5 +1,14 @@
 "use client";
 
+import {
+  isValidElement,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
+import { Check, Copy } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeHighlight from "rehype-highlight";
@@ -9,6 +18,77 @@ import type { Components } from "react-markdown";
 
 interface MarkdownContentProps {
   content: string;
+}
+
+function extractText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") {
+    return String(node);
+  }
+  if (Array.isArray(node)) {
+    return node.map(extractText).join("");
+  }
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return extractText(node.props.children);
+  }
+  return "";
+}
+
+function CodeBlockWithCopy({
+  className,
+  children,
+  ...props
+}: ComponentPropsWithoutRef<"pre">) {
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  async function handleCopy() {
+    const codeText = extractText(children).replace(/\n$/, "");
+    try {
+      await navigator.clipboard.writeText(codeText);
+      setCopied(true);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
+        setCopied(false);
+      }, 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="group relative my-6 overflow-hidden rounded-lg">
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={copied ? "Copied" : "Copy code"}
+        className="absolute right-2 top-2 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-border/80 bg-background/90 text-foreground/80 backdrop-blur-xs transition-colors hover:border-oh-accent/60 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus motion-reduce:transition-none"
+      >
+        {copied ? (
+          <Check className="h-4 w-4 text-oh-accent" aria-hidden="true" />
+        ) : (
+          <Copy className="h-4 w-4" aria-hidden="true" />
+        )}
+      </button>
+      <pre
+        {...props}
+        className={["max-w-full overflow-x-auto pr-14", className]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {children}
+      </pre>
+    </div>
+  );
 }
 
 export function MarkdownContent({ content }: MarkdownContentProps) {
@@ -24,7 +104,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         return <>{children}</>;
       }
 
-      return <pre {...props}>{children}</pre>;
+      return <CodeBlockWithCopy {...props}>{children}</CodeBlockWithCopy>;
     },
     code({ className, children, ...props }) {
       const match = /language-(\w+)/.exec(className || "");
@@ -47,6 +127,44 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         <code className={className} {...props}>
           {children}
         </code>
+      );
+    },
+    table({ className, children, ...props }) {
+      return (
+        <div className="my-6 w-full overflow-x-auto rounded-lg border border-border">
+          <table
+            {...props}
+            className={["m-0 w-full", className].filter(Boolean).join(" ")}
+          >
+            {children}
+          </table>
+        </div>
+      );
+    },
+    img({ className, alt, ...props }) {
+      return (
+        <img
+          {...props}
+          alt={alt ?? ""}
+          className={["h-auto max-w-full rounded-lg", className]
+            .filter(Boolean)
+            .join(" ")}
+        />
+      );
+    },
+    a({ className, children, ...props }) {
+      return (
+        <a
+          {...props}
+          className={[
+            "rounded-xs text-oh-accent underline-offset-4 transition-colors hover:text-oh-accent/80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus motion-reduce:transition-none",
+            className,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          {children}
+        </a>
       );
     },
   };

@@ -155,16 +155,22 @@
 }
 
 .prose pre {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding: 1rem !important;
+  margin: 0 !important;
+  padding: 1rem 3.5rem 1rem 1rem !important;
   border-radius: 0.5rem !important;
   line-height: 1.5 !important;
+  overflow-x: auto !important;
+  max-width: 100% !important;
+}
+
+.prose pre code {
+  display: block;
+  min-width: 0;
 }
 
 :root:not(.dark) .prose pre {
   background-color: #f6f8fa !important;
-  border: 1px solid #e1e4e8;
+  border: 1px solid #d0d7de;
 }
 
 .dark .prose pre {

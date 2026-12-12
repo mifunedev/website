@@ -87,6 +87,36 @@ export function getPostBySlug(slug: string): Post | null {
   }
 }
 
+export function estimateReadingMinutes(content: string): number {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
+export function getRelatedPosts(currentPost: Post, count = 3): Post[] {
+  const currentCategories = new Set(
+    (currentPost.categories ?? []).map((category) => category.toLowerCase()),
+  );
+
+  return getSortedPosts()
+    .filter((post) => post.slug !== currentPost.slug)
+    .map((post) => {
+      const overlap = (post.categories ?? []).reduce(
+        (total, category) =>
+          total + (currentCategories.has(category.toLowerCase()) ? 1 : 0),
+        0,
+      );
+      return { post, overlap };
+    })
+    .sort((a, b) => {
+      if (b.overlap !== a.overlap) {
+        return b.overlap - a.overlap;
+      }
+      return new Date(b.post.date).getTime() - new Date(a.post.date).getTime();
+    })
+    .slice(0, count)
+    .map((entry) => entry.post);
+}
+
 export function getAllPostSlugs(): string[] {
   let postsDirectory = path.join(process.cwd(), 'posts');
   if (!fs.existsSync(postsDirectory)) {
