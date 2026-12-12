@@ -69,3 +69,51 @@ Open operator decisions (do not change autonomously without operator sign-off):
 4. **Canonical display name (`Antigravity` vs `Antigravity CLI`):** Confirm preferred brand string across UI and `llms.txt`.
 
 Decision: continue — Round 0 baseline mean `0.670` (`sd: 0.017`) with two verified `P0` flaws and high-leverage autonomous `P1`/`P2` fixes ready for Round 1.
+
+## Round 1 (rubric v1)
+
+Artifact: `mifunedev/website@e244dbdf6179d8173deca989648e99f9c778b2db` (code commit `10fb641fd4f96cc82082cb473ceed61e5bff9422` + score-free flaw register `e244dbdf6179d8173deca989648e99f9c778b2db`). Rubric: v1 at `b28f83375464b64bf4fcb6e0109874f18c851fe1`.
+Edits since the previous round: Emitted both `public/llms.txt` and `public/llm.txt` with canonical 12-harness data (`src/config/harnesses.ts`) and atomic billing bullets; fixed paid-node SSH key FAQ contradiction; added route-specific OG/Twitter metadata and JSON-LD on `/blog` and `/docs/*`; added `<CTASection>` + `<FooterSection>`, fixed `/static/social-default.png`, contrast, and font on `/blog/[slug]`; added hero CTA and deduplicated bottom CTAs on `/pricing/compare`; linked `"Start free"` on `/services`; suppressed self-links and enforced single primary button in `CTASection`; added 3-stage cue, direct harness links, and explicit `vCPU/RAM/SSD/hr` units on `/` and `/pricing`; raised primary interactive controls to `min-h-11`; switched `TopNavBar`/`AgentPickerSection` internal links to `<Link>`; scoped `.blog-content h2/h3/h4`; added score-free `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.876 |
+| R1-G2 | 1 | 0.866 |
+| R1-G3 | 1 | 0.886 |
+| R1-G4 | 1 | 0.877 |
+| R1-G5 | 1 | 0.851 |
+| R1-G6 | 2 | 0.860 |
+| R1-G7 | 2 | 0.875 |
+| R1-G8 | 2 | 0.881 |
+| R1-G9 | 2 | 0.864 |
+| R1-G10 | 2 | 0.882 |
+
+```text
+n: 10
+mean: 0.872
+min: 0.851
+max: 0.886
+sd: 0.011
+mean_prev: 0.670
+sd_prev: 0.017
+spread: 0.017
+delta: 0.202
+decision: continue
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000` on every report; zero outliers beyond `0.050` from median `0.876`).
+Mean per criterion: C1 0.910 · C2 0.924 · C3 0.895 · C4 0.949 · C5 0.914 · C6 0.904 · C7 0.882 · C8 0.879 · C9 0.295 · C10 0.895
+First-gap counts: C9 10/10
+Top gaps: C9 (0.042), C3 (0.017), C1 (0.013), C6 (0.010), C7 (0.009), C2 (0.009), C5 (0.009), C8 (0.007), C10 (0.006), C4 (0.006)
+
+Verified findings for Round 2 (all autonomous precision fixes):
+- **P1 — Six shifted `ff8e05a` line citations + schema misattribution in `flaw-register.md`:** `scripts/generate-llm-txt.mjs:80` -> `:84`; `scripts/generate-llm-txt.mjs:103` -> `:107`; `src/app/services/page.tsx:206-209` -> `:163-165`; `src/app/blog/[slug]/page.tsx:37` -> `:39`; `src/app/docs/layout.tsx:12` -> `:13`; `src/app/docs/[[...slug]]/page.tsx:46-58` -> `:51-61`; add exact line ranges to Claim 7 (`cloud-pricing.ts`, `pricing-copy.ts`); correct Open Operator Decision #2 from `Service` to `Organization` (`src/lib/schema.ts:54`); add `src/sections/CTASection.tsx:128,163` to Open Operator Decision #1 (24-hour reply SLA).
+- **P1 — `/blog/[slug]` mobile wrapping, touch targets, focus rings, & breadcrumb root:** Add `flex-wrap` to category pill row and author/date row, add `min-h-11 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus` to author and archived-banner links, and align breadcrumb root `"Home"` -> `"Mifune"`.
+- **P1 — `/docs/agro/harnesses/overview` in-page next-step CTA:** Add a compact post-content conversion callout (`Start free` + `/pricing`) on `/docs/agro/harnesses/overview`.
+- **P2 — Remaining touch targets, broken fallback image, & reduced-motion guards:** Add `min-h-11` to `OpenSourceShowcase.tsx` repo buttons; replace missing `"/images/placeholder-blog.jpg"` in `BlogDirectory.tsx` with `"/brand/mifune/og-1200x630.png"`; add `motion-reduce:transition-none motion-reduce:transform-none` to `BlogDirectory.tsx` and `ConsoleFactorySection.tsx` hover transforms; update `blogPostingSchema()` in `src/lib/schema.ts` to fall back to `/brand/mifune/og-1200x630.png` and support `post.authors`.
+- **P2 — `public/llms.txt` remaining dense paragraphs:** Split `Auto-pause`, `Brain and hands`, and `Personal free tier` in `scripts/generate-llm-txt.mjs` into short, verbatim-quotable declarative bullets and regenerate `public/llms.txt` + `public/llm.txt`.
+- **P2 — Above-the-fold differentiators on `/blog` and `/services`:** Add concise BYO-harness/subscription and Apache-2.0 self-host cues above the fold on `/blog` and `/services` without crowding their primary focus.
+
+Rejected findings: none.
+
+Decision: continue — Round 1 jumped `+0.202` (`mean: 0.872`, `sd: 0.011`) with 9 of 10 criteria already `0.879–0.949`; fixing the 6 shifted `ff8e05a` citations in `flaw-register.md` plus the targeted P1/P2 polish items in Round 2 is expected to push all 10 criteria above `0.900`.
