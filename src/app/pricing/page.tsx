@@ -1,19 +1,38 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, Check, ExternalLink } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Bell,
+  Check,
+  Clock,
+  Cpu,
+  ExternalLink,
+  HardDrive,
+  PauseCircle,
+  ShieldCheck,
+  Sparkles,
+  Wallet,
+  Zap,
+} from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import FleetCalculator from "@/components/pricing/FleetCalculator";
+import PricingMeterPreview from "@/components/pricing/PricingMeterPreview";
+import SelfHostCommand from "@/components/pricing/SelfHostCommand";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import {
+  formatUsdTotal,
   PAID_NODE_LIMIT_PER_ORG,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
+  autoPausedBrainExample,
   autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
@@ -25,7 +44,6 @@ import {
   plansSectionCopy,
   pricingHeroStats,
   pricingPageDescription,
-  START_PATH_NOTE,
   type PlanCard,
 } from "@/config/pricing-copy";
 import { pricingFaqs } from "@/data/faqs";
@@ -75,7 +93,13 @@ const seatBullet = payg.bullets[1];
 const heroStats = pricingHeroStats(monthlyPlans);
 const meter = billingMeter(monthlyPlans);
 const limits = billingLimits();
-const autoPausedBrainExample = autoPausedBrainExampleSentence();
+const pausedExample = autoPausedBrainExample();
+const autoPausedBrainExampleText = autoPausedBrainExampleSentence();
+const pausedSavingsPct = Math.round(
+  ((pausedExample.alwaysOnUsd - pausedExample.autoPausedUsd) /
+    pausedExample.alwaysOnUsd) *
+    100,
+);
 
 type DocsLink = { href: string; label: string };
 
@@ -96,6 +120,18 @@ const billingDocsLinks: DocsLink[] = [
   { href: "/docs/console/billing#set-auto-top-up", label: "Auto top-up docs" },
 ];
 
+const meterIcons = [Clock, Cpu, PauseCircle] as const;
+
+const limitIcons: Record<string, typeof ShieldCheck> = {
+  Ceiling: ShieldCheck,
+  "Auto top-up limit": Wallet,
+  "Spend alerts": Bell,
+  "Grace window": Clock,
+  "Extra disk": HardDrive,
+  "Auto-pause": PauseCircle,
+  "Wake on request": Zap,
+};
+
 function DocsLinkAnchor({
   link,
   className,
@@ -113,14 +149,14 @@ function DocsLinkAnchor({
 const paygLayoutClasses = {
   banner: {
     article:
-      "border-oh-accent/40 mt-8 rounded-2xl border bg-card p-6 shadow-lg sm:p-8",
+      "border-oh-accent/45 mt-8 rounded-2xl border bg-card p-6 shadow-md shadow-black/5 ring-1 ring-border/70 dark:shadow-black/35 sm:p-8",
     grid: "grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center",
     bullets:
       "space-y-3 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0",
   },
   column: {
     article:
-      "flex min-w-0 flex-col rounded-2xl border border-green-500/50 bg-green-500/10 p-6 shadow-xl sm:p-8",
+      "flex min-w-0 flex-col rounded-2xl border border-green-500/45 bg-green-500/10 p-6 shadow-xl shadow-black/10 ring-1 ring-green-500/20 dark:shadow-black/40 sm:p-8",
     grid: "grid gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] sm:items-start",
     bullets:
       "space-y-3 border-t border-border pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0",
@@ -131,10 +167,10 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
   const docsLink = planDocsLinks[plan.id];
   return (
     <article
-      className={`flex min-w-0 flex-col justify-between rounded-2xl border p-6 sm:p-7 ${
+      className={`flex min-w-0 flex-col justify-between rounded-2xl border p-6 transition-colors sm:p-7 ${
         plan.primary
-          ? "border-green-500/50 bg-green-500/10 shadow-xl"
-          : "border-border bg-card"
+          ? "border-green-500/45 bg-green-500/10 shadow-xl shadow-black/10 ring-1 ring-green-500/20 dark:shadow-black/40"
+          : "border-border bg-card shadow-md shadow-black/5 ring-1 ring-border/70 hover:border-green-500/40 dark:shadow-black/35"
       }`}
     >
       <div>
@@ -145,14 +181,12 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
           {plan.name}
         </h3>
         <p className="mt-4 flex items-baseline gap-1.5 font-montserrat text-foreground">
-          <span className="text-4xl font-bold tabular-nums">
-            {plan.price}
-          </span>
-          <span className="font-mono text-sm text-muted-foreground">
+          <span className="text-4xl font-bold tabular-nums">{plan.price}</span>
+          <span className="font-mono text-sm text-foreground/70">
             {plan.cadence}
           </span>
         </p>
-        <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-4 font-montserrat text-sm leading-relaxed text-foreground/80">
           {plan.summary}
         </p>
         {docsLink ? (
@@ -163,7 +197,7 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
           {plan.bullets.map((bullet) => (
             <li
               key={bullet}
-              className="flex items-start gap-2.5 font-montserrat text-sm text-muted-foreground"
+              className="flex items-start gap-2.5 font-montserrat text-sm text-foreground/80"
             >
               <Check
                 className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
@@ -186,10 +220,7 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
         }`}
       >
         {plan.cta}
-        <ExternalLink
-          className="h-4 w-4 shrink-0"
-          aria-hidden="true"
-        />
+        <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="sr-only">(opens in a new tab)</span>
       </a>
     </article>
@@ -197,6 +228,7 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
 }
 
 function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
+  const isPrimaryCard = layout === "column";
   return (
     <article
       aria-labelledby="payg-heading"
@@ -218,18 +250,22 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
               <span className="text-3xl font-bold tabular-nums text-oh-accent">
                 From ${minTopUpUsd}
               </span>
-              <span className="font-mono text-xs text-muted-foreground">
+              <span className="font-mono text-xs text-foreground/70">
                 ${minTopUpUsd}–${maxTopUpUsd} packs
               </span>
             </p>
           </div>
-          <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mt-4 font-montserrat text-sm leading-relaxed text-foreground/80 sm:text-base">
             {payg.summary}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
-            <span className="font-mono text-xs text-muted-foreground">
-              Up to {PAID_NODE_LIMIT_PER_ORG} paid nodes by default (more on request)
+            <ConsoleStartButton
+              link={buyCreditLink()}
+              variant={isPrimaryCard ? "primary" : "secondary"}
+            />
+            <span className="font-mono text-xs text-foreground/70">
+              Up to {PAID_NODE_LIMIT_PER_ORG} paid nodes by default (more on
+              request)
             </span>
           </div>
         </div>
@@ -238,7 +274,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
           {payg.bullets.map((bullet) => (
             <li
               key={bullet}
-              className="flex items-start gap-2.5 font-montserrat text-sm text-muted-foreground"
+              className="flex items-start gap-2.5 font-montserrat text-sm text-foreground/85"
             >
               <Check
                 className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
@@ -248,7 +284,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
                 {bullet}
                 {bullet === seatBullet ? (
                   <>
-                    <span className="mt-1 block font-mono text-xs leading-relaxed">
+                    <span className="mt-1 block font-mono text-xs leading-relaxed text-foreground/70">
                       {MEMBER_REVIEW_FOOTNOTE}
                     </span>
                     <DocsLinkAnchor link={memberInviteDocsLink} />
@@ -258,7 +294,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
             </li>
           ))}
           {payg.capNote ? (
-            <li className="font-mono text-xs leading-relaxed text-muted-foreground">
+            <li className="font-mono text-xs leading-relaxed text-foreground/70">
               {payg.capNote}
             </li>
           ) : null}
@@ -288,55 +324,57 @@ export default function PricingPage() {
         tabIndex={-1}
         className="scroll-mt-20 bg-background"
       >
-        <section className="relative overflow-hidden px-4 pb-16 pt-24">
+        <section className="relative overflow-hidden px-4 pb-16 pt-24 sm:pt-28 lg:pb-20">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_85%_60%_at_50%_0%,#000_65%,transparent_100%)]" />
           <div className="absolute left-1/2 top-1/4 h-100 w-[min(44rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green-500/15 blur-[120px]" />
 
-          <div className="relative mx-auto max-w-4xl text-center">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-              Mifune Console pricing
-            </p>
-            <h1 className="mt-4 text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none lg:text-6xl lg:leading-none">
-              Pay for the time your node runs.
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
-              A dedicated VM for your coding agents. Idle nodes pause, and
-              compute stops. Bring your own AI account; no token markup.
-            </p>
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-12">
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                Mifune Console pricing
+              </p>
+              <h1 className="mt-4 text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.04]">
+                Pay for the time your{" "}
+                <span className="font-space text-oh-accent">node runs.</span>
+              </h1>
+              <p className="mt-5 max-w-xl font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
+                Dedicated VMs for your coding agents. Idle nodes auto-pause and
+                compute stops. Bring your own AI account — no token markup.
+              </p>
 
-            <dl className="mx-auto mt-8 grid max-w-3xl divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
-              {heroStats.map((stat) => (
-                <div
-                  key={stat.value}
-                  className="flex items-baseline gap-4 py-3 text-left md:flex-col md:items-center md:gap-1 md:px-4 md:py-5 md:text-center"
+              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <ConsoleStartButton link={consoleStartLink()} />
+                <a
+                  href="#node-pricing-heading"
+                  className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-6 py-3 text-center font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
-                  <dt className="min-w-28 shrink-0 whitespace-nowrap font-montserrat text-2xl font-bold tabular-nums text-foreground md:w-auto md:text-4xl">
-                    {stat.value}
-                  </dt>
-                  <dd className="min-w-0 font-montserrat text-sm text-muted-foreground">
-                    {stat.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+                  Estimate your month
+                  <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
 
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <ConsoleStartButton link={consoleStartLink()} />
-              <a
-                href="#node-pricing-heading"
-                className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-7 py-3 text-center font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Estimate your month
-                <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
+              <dl className="mt-8 grid divide-y divide-border rounded-2xl border border-border bg-card/85 shadow-sm ring-1 ring-border/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {heroStats.map((stat) => (
+                  <div
+                    key={stat.value}
+                    className="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:items-start sm:justify-start sm:gap-1"
+                  >
+                    <dt className="shrink-0 whitespace-nowrap font-montserrat text-2xl font-bold tabular-nums text-foreground">
+                      {stat.value}
+                    </dt>
+                    <dd className="min-w-0 font-montserrat text-xs leading-snug text-foreground/75">
+                      {stat.label}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <p className="mx-auto mt-4 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-              {START_PATH_NOTE}
-            </p>
+
+            <PricingMeterPreview />
           </div>
         </section>
 
-        <section className="px-4 pb-16" aria-labelledby="plans-heading">
+        <section className="px-4 pb-16 sm:pb-20" aria-labelledby="plans-heading">
           <div className="mx-auto max-w-6xl">
             <div className="mb-8 max-w-3xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
@@ -344,11 +382,11 @@ export default function PricingPage() {
               </p>
               <h2
                 id="plans-heading"
-                className="mt-3 text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
+                className="mt-3 text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl"
               >
                 {plansSection.heading}
               </h2>
-              <p className="mt-4 font-montserrat text-base leading-relaxed text-muted-foreground">
+              <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80">
                 {plansSection.intro}
               </p>
             </div>
@@ -374,35 +412,37 @@ export default function PricingPage() {
         </section>
 
         <section
-          className="px-4 py-16 sm:py-20"
+          className="border-t border-border bg-card/30 px-4 py-16 sm:py-20"
           aria-labelledby="node-pricing-heading"
         >
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-3xl">
-              <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                Hourly rates &amp; estimator
-              </p>
-              <h2
-                id="node-pricing-heading"
-                className="scroll-mt-24 text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
-              >
-                What a node costs
-              </h2>
-              <p className="mt-5 font-montserrat text-lg leading-relaxed text-muted-foreground">
-                Estimate a Brain + Hands workflow or price a custom fleet.
-              </p>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-3xl">
+                <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                  Hourly rates &amp; estimator
+                </p>
+                <h2
+                  id="node-pricing-heading"
+                  className="scroll-mt-24 text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl"
+                >
+                  What a node costs
+                </h2>
+                <p className="mt-3 font-montserrat text-base leading-relaxed text-foreground/80 sm:text-lg">
+                  Estimate a Brain + Hands workflow or price a custom fleet.
+                </p>
+              </div>
               <Link
                 href="/pricing/compare"
-                className="decoration-oh-accent/40 mt-3 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
               >
-                Compare these workloads with other providers{" "}
-                <span aria-hidden="true">→</span>
+                Compare with other providers
+                <ArrowRight className="h-4 w-4 text-oh-accent" aria-hidden="true" />
               </Link>
             </div>
 
             <FleetCalculator />
 
-            <p className="mt-8 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-8 max-w-3xl font-montserrat text-sm leading-relaxed text-foreground/80">
               Console customers can add hands-on help with adoption from our
               team:{" "}
               <Link
@@ -416,59 +456,100 @@ export default function PricingPage() {
         </section>
 
         <section
-          className="border-y border-border bg-card/40 px-4 py-16 sm:py-20"
+          className="border-y border-border bg-background px-4 py-16 sm:py-20"
           aria-labelledby="billing-mechanics-heading"
         >
           <div className="mx-auto max-w-6xl">
-            <h2
-              id="billing-mechanics-heading"
-              className="text-balance font-montserrat text-3xl font-semibold text-foreground sm:text-4xl"
-            >
-              How billing works
-            </h2>
+            <div className="max-w-3xl">
+              <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                Transparent metering
+              </p>
+              <h2
+                id="billing-mechanics-heading"
+                className="text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl"
+              >
+                How billing works
+              </h2>
+            </div>
 
-            <ol className="mt-10 grid list-decimal gap-8 marker:font-mono marker:text-sm marker:font-semibold marker:text-oh-accent md:grid-cols-3">
-              {meter.map((step) => (
-                <li key={step.term} className="ml-6 min-w-0 pl-1">
-                  <p className="font-montserrat text-base font-semibold text-foreground">
-                    {step.term}
-                  </p>
-                  <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-oh-accent">
-                    {step.value}
-                  </p>
-                  {step.note ? (
-                    <p className="mt-2 font-montserrat text-sm leading-relaxed text-muted-foreground">
-                      {step.note}
+            <ol className="mt-10 grid gap-5 md:grid-cols-3">
+              {meter.map((step, index) => {
+                const Icon = meterIcons[index] ?? Cpu;
+                return (
+                  <li
+                    key={step.term}
+                    className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-6 shadow-md shadow-black/5 ring-1 ring-border/70 transition-colors hover:border-green-500/40 dark:shadow-black/35"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-green-500/30 bg-green-500/12 text-oh-accent">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="font-mono text-xs font-semibold text-foreground/60">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <p className="mt-4 font-montserrat text-base font-semibold text-foreground">
+                      {step.term}
                     </p>
-                  ) : null}
-                </li>
-              ))}
+                    <p className="mt-1 font-mono text-xl font-bold tabular-nums text-oh-accent">
+                      {step.value}
+                    </p>
+                    {step.note ? (
+                      <p className="mt-2.5 font-montserrat text-sm leading-relaxed text-foreground/80">
+                        {step.note}
+                      </p>
+                    ) : (
+                      <p className="mt-2.5 font-montserrat text-sm leading-relaxed text-foreground/80">
+                        You never pay while a node is provisioning or if a build
+                        fails.
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
             </ol>
 
-            <dl className="mt-10 grid gap-5 lg:grid-cols-3">
-              {limits.map((limit) => (
-                <div
-                  key={limit.term}
-                  className="min-w-0 rounded-2xl border border-border bg-card p-6"
-                >
-                  <dt className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent">
-                    {limit.term}
-                  </dt>
-                  <dd className="mt-3 font-montserrat text-sm leading-relaxed text-muted-foreground">
-                    {limit.detail}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <p className="mt-6 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-              {autoPausedBrainExample}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-x-6">
-              {billingDocsLinks.map((link) => (
-                <DocsLinkAnchor key={link.href} link={link} />
-              ))}
+            <div className="mt-8 rounded-2xl border border-green-500/40 bg-green-500/10 p-5 shadow-md shadow-black/5 ring-1 ring-green-500/20 dark:shadow-black/35 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent">
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  Auto-pause in practice ({pausedExample.label} RAM brain)
+                </p>
+                <span className="rounded-full bg-oh-solid px-2.5 py-1 font-mono text-xs font-bold text-black">
+                  {formatUsdTotal(pausedExample.alwaysOnUsd)} →{" "}
+                  {formatUsdTotal(pausedExample.autoPausedUsd)}/mo (~
+                  {pausedSavingsPct}% saved)
+                </span>
+              </div>
+              <p className="mt-3 max-w-4xl font-montserrat text-sm leading-relaxed text-foreground/85 sm:text-base">
+                {autoPausedBrainExampleText}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-x-6">
+                {billingDocsLinks.map((link) => (
+                  <DocsLinkAnchor key={link.href} link={link} />
+                ))}
+              </div>
             </div>
+
+            <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {limits.map((limit) => {
+                const LimitIcon = limitIcons[limit.term] ?? ShieldCheck;
+                return (
+                  <div
+                    key={limit.term}
+                    className="min-w-0 rounded-2xl border border-border bg-card p-6 shadow-md shadow-black/5 ring-1 ring-border/70 transition-colors hover:border-green-500/40 dark:shadow-black/35"
+                  >
+                    <dt className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent">
+                      <LimitIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{limit.term}</span>
+                    </dt>
+                    <dd className="mt-3 font-montserrat text-sm leading-relaxed text-foreground/80">
+                      {limit.detail}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
 
             <a
               href="#faq"
@@ -494,44 +575,55 @@ export default function PricingPage() {
               context="OPEN SOURCE"
               className="mb-10 border-b border-oh-rule pb-5 text-oh-ink"
             />
-            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] lg:gap-12">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)] lg:items-center lg:gap-12">
               <div className="min-w-0">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                  Self-hosted
+                  Self-hosted · Apache-2.0
                 </p>
                 <h2
                   id="self-host-heading"
-                  className="mt-4 text-balance font-montserrat text-3xl font-semibold text-oh-ink sm:text-4xl"
+                  className="mt-3 text-balance font-montserrat text-3xl font-bold text-oh-ink sm:text-4xl"
                 >
                   Or run it yourself.
                 </h2>
-                <p className="mt-5 max-w-2xl font-montserrat text-base leading-relaxed text-oh-muted sm:text-lg sm:leading-7">
-                  AGRO is Apache-2.0 licensed and genuinely free. Clone it, run
-                  the workspace on your own laptop or VM, and pay Mifune
-                  nothing. The Console is for teams that would rather not
-                  operate the machine.
+                <p className="mt-4 max-w-2xl font-montserrat text-base leading-relaxed text-oh-ink/80 sm:text-lg sm:leading-7">
+                  AGRO is Apache-2.0 licensed and free. Run the workspace on
+                  your own laptop or VM and pay Mifune nothing. Use the Console
+                  when you want managed VMs and auto-pause without operating
+                  infrastructure.
                 </p>
-                <a
-                  href={OFFERING_URLS.openSource}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:border-oh-accent/50 mt-7 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-oh-rule bg-oh-raised px-5 py-3 text-center font-montserrat text-sm font-semibold text-oh-ink transition-colors hover:text-oh-accent-raised focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-oh-paper"
-                >
-                  Explore AGRO on GitHub
-                  <ExternalLink
-                    className="h-4 w-4 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                <SelfHostCommand />
+                <div className="mt-5 flex flex-wrap items-center gap-4">
+                  <a
+                    href={OFFERING_URLS.openSource}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:border-oh-accent/50 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-oh-rule bg-oh-raised px-5 py-3 text-center font-montserrat text-sm font-semibold text-oh-ink transition-colors hover:text-oh-accent-raised focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-oh-paper"
+                  >
+                    <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Explore AGRO on GitHub
+                    <ExternalLink
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                  <Link
+                    href="/docs/agro/intro"
+                    className="inline-flex min-h-11 items-center gap-1.5 font-montserrat text-sm font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                  >
+                    Read self-host docs
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
 
-              <div className="min-w-0 rounded-2xl border border-oh-rule bg-oh-raised p-6 sm:p-8">
+              <div className="min-w-0 rounded-2xl border border-oh-rule bg-oh-raised p-6 shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35 sm:p-8">
                 <div>
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent-raised">
                     Who operates it
                   </p>
-                  <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-muted">
+                  <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-ink/80">
                     Your team operates its local or remote environment.
                   </p>
                 </div>
@@ -539,7 +631,7 @@ export default function PricingPage() {
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent-raised">
                     Best fit
                   </p>
-                  <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-muted">
+                  <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-ink/80">
                     Teams that want self-host control and are prepared to run
                     the workspace.
                   </p>

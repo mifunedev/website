@@ -45,10 +45,10 @@ const numberInput =
   "h-11 w-20 rounded-lg border border-border bg-background text-center font-montserrat text-base font-semibold tabular-nums text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 function toggleClass(selected: boolean): string {
-  return `min-h-11 rounded-xl border px-4 py-2 font-montserrat text-sm transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+  return `min-h-11 rounded-xl border px-4 py-2 font-montserrat text-sm transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
     selected
-      ? "border-oh-accent/60 bg-oh-accent/10 font-semibold text-oh-accent"
-      : "hover:border-oh-accent/40 border-border text-muted-foreground hover:text-foreground"
+      ? "border-green-500/60 bg-green-500/15 font-semibold text-oh-accent shadow-xs ring-1 ring-green-500/25"
+      : "hover:border-green-500/40 border-border bg-background/60 text-foreground/75 hover:text-foreground"
   }`;
 }
 
@@ -168,17 +168,17 @@ export default function FleetCalculator() {
   const brainWord = inputs.brainCount === 1 ? "brain" : "brains";
 
   return (
-    <div className="mt-10">
-      <div className="border-oh-accent/40 rounded-2xl border bg-card p-6 sm:p-8">
+    <div className="mt-8">
+      <div className="rounded-2xl border border-green-500/45 bg-card p-6 shadow-xl shadow-black/10 ring-1 ring-border/70 dark:shadow-black/40 sm:p-8">
         <p className={eyebrow}>Monthly estimator</p>
-        <h3 className="mt-2 font-montserrat text-2xl font-semibold text-foreground sm:text-3xl">
+        <h3 className="mt-2 font-montserrat text-2xl font-bold text-foreground sm:text-3xl">
           Estimate a month of nodes
         </h3>
-        <p className="mt-2 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-          Start from one {brainPlan.label} brain at{" "}
-          {formatHourlyUsd(brainPlan.hourlyUsd)}/hr, add {handPlan.label} hand
-          hours, or price a custom fleet. The estimate uses the same rates and
-          math as the Console.
+        <p className="mt-2 max-w-2xl font-montserrat text-sm leading-relaxed text-foreground/80">
+          Start from one {brainPlan.label} RAM brain at{" "}
+          {formatHourlyUsd(brainPlan.hourlyUsd)}/hr, add {handPlan.label} RAM
+          hand hours, or price a custom fleet. Uses the same rates and math as
+          the Console.
         </p>
 
         <fieldset className="mt-6">
@@ -338,9 +338,9 @@ export default function FleetCalculator() {
 
           <section
             aria-label="Estimated monthly spend"
-            className="h-fit rounded-xl border border-border bg-background/80 px-5 py-4"
+            className="h-fit rounded-xl border border-green-500/35 bg-background/95 px-5 py-5 shadow-md shadow-black/5 ring-1 ring-border/60 dark:shadow-black/30"
           >
-            <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
               Estimated monthly spend
             </p>
             <PricingCalculator mode="estimate" config={config} rates={rates} />
@@ -348,13 +348,13 @@ export default function FleetCalculator() {
         </div>
 
         <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl font-mono text-xs leading-relaxed text-muted-foreground">
+          <p className="max-w-2xl font-mono text-xs leading-relaxed text-foreground/75">
             The all-in rate includes the {brainPlan.diskGb} GB SSD and is an
             estimate for continuous use. Compute bills per second (
             {MINIMUM_BILLED_SECONDS}-second minimum per run) and running
             storage for each started hour, from {billingSource}.
           </p>
-          <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
+          <ConsoleStartButton link={buyCreditLink()} variant="primary" />
         </div>
       </div>
 
