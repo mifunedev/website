@@ -1,11 +1,11 @@
 # Completeness rubric — Built story pages: budget control and the software factory
 
 Subject: PR #153 in `mifunedev/website`, branch `feat/152-story-pages`. The artifact is the site change at the pinned head commit: the diff `git diff 0b1cd3bbb <head> -- src scripts content public posts`, the PR body at `.agro/tasks/story-pages/pr-body.md`, and the manual review at `.agro/tasks/story-pages/evidence/manual-review.md` (with its screenshot index).
-Evidence base: the approved message spec `.agro/tasks/message-architecture/message-spec.md` at website commit `0b1cd3bbb` (master; operator decisions D1–D11 approved as recommended, and L9: no copy says the n8 node keeps running at the ceiling), and `mifunedev/agro-console` at commit `51b073889ca93c69545477257cd8fa9511c8a636` for product facts. Also the operator positioning `.agro/tasks/story-pages/operator-positioning.md` (2026-12-12; read it at the rubric v4 commit; D10 is superseded by the operator decision apps-domains = C), and the AGRO harness repository at commit `a0f1ad4b1cc2f26cf90516fac81960e300713857` for AGRO facts (the `agro hands` verbs, hand layout).
+Evidence base: the approved message spec `.agro/tasks/message-architecture/message-spec.md` at website commit `0b1cd3bbb` (master; operator decisions D1–D11 approved as recommended, and L9: no copy says the n8 node keeps running at the ceiling), and `mifunedev/agro-console` at commit `51b073889ca93c69545477257cd8fa9511c8a636` for product facts. Also the operator positioning `.agro/tasks/story-pages/operator-positioning.md` (2026-12-12; read it at the rubric v5 commit; D10 is superseded by the operator decision apps-domains = C), and the AGRO harness repository at commit `a0f1ad4b1cc2f26cf90516fac81960e300713857` for AGRO facts (the `agro hands` verbs, hand layout).
 
-Rubric version: 4. Change from v3: the operator decided (apps-domains = C, 2026-12-12) that every agro-console feature flag counts as on, so Apps and Custom Domains are shipped and D10 is superseded. The operator also added a default journey (MVP on a hand, the hand as dev, fork to prod, CI/CD, Apps and Custom Domains as the last mile, managed services after traction). v4 lets the copy present Apps, Custom Domains and the other flagged agro-console features as available (C2, C4) and adds the journey to the C4 1 anchor. agro-console `51b0738` remains the source for what these features do; the flag values in its `config.yaml` do not count against the copy. Change from v2 to v3: the operator added BYO[Key|Sub] as a core differentiator (`operator-positioning.md`, last bullet). v3 adds it to the Purpose and to the 1 anchors of C4 and C5. The evidence base, the criteria and the weights do not change. Change from v1 to v2: the operator added software-factory positioning after the spec. v2 adds that positioning and the AGRO harness to the evidence base, and C1, C2 and C4 check it.
+Rubric version: 5. Change from v4: the operator set a north star (2026-12-12): the launch design maximizes the probability that target users convert to paid customers, and every rubric weights conversion to paid first. v5 adds C11 "Conversion to paid" with the largest weight (0.20) and lowers the other weights: C1 0.16 → 0.10, C3, C4 and C5 0.12 → 0.11, C6 0.09 → 0.07, C7 0.08 → 0.06, C8 0.08 → 0.05, C9 and C10 0.04 → 0.02; C2 stays 0.15 because a false claim destroys trust. The operator also directed launch-state copy: payments are on in production and every flag is on, so the copy hedges no launch feature as "coming soon". v5 adds that to the Purpose and to C2. Change from v3 to v4: the operator decided (apps-domains = C, 2026-12-12) that every agro-console feature flag counts as on, so Apps and Custom Domains are shipped and D10 is superseded. The operator also added a default journey (MVP on a hand, the hand as dev, fork to prod, CI/CD, Apps and Custom Domains as the last mile, managed services after traction). v4 lets the copy present Apps, Custom Domains and the other flagged agro-console features as available (C2, C4) and adds the journey to the C4 1 anchor. agro-console `51b0738` remains the source for what these features do; the flag values in its `config.yaml` do not count against the copy. Change from v2 to v3: the operator added BYO[Key|Sub] as a core differentiator (`operator-positioning.md`, last bullet). v3 adds it to the Purpose and to the 1 anchors of C4 and C5. The evidence base, the criteria and the weights do not change. Change from v1 to v2: the operator added software-factory positioning after the spec. v2 adds that positioning and the AGRO harness to the evidence base, and C1, C2 and C4 check it.
 
-Purpose: the change builds the spec on the live site so the target audience decides to choose Mifune Console. Mifune cannot yet win on price alone, so the pages must carry two stories: (1) budget control: auto-pause, wake on request, the auto top-up limit and a worked example of how a lifecycle setting lowers a bill; (2) the software factory: a brain plans, hands do the work, the operator reviews, as one system. Operator positioning: the 12 one-time free hours are "try before you buy"; "No per-seat fee: invite your whole team free, one shared wallet", with a team example from public pricing math. Software-factory positioning (`operator-positioning.md`): a lights-out software factory in the cloud; hands keep the brain from being starved of resources; a hand holds many projects as `~/projects/<owner>/<repo>`; hands are controlled from local environments, shared across teams, or from a brain in the cloud for always-on hands; hands pause, restart or fork as needed. BYO[Key|Sub] is a core differentiator for both stories: users bring their own LLM key or subscription, on their preferred supported coding harness and interface, so the Mifune bill carries no marked-up model tokens and there is no lock-in to one model vendor or harness; the copy names only harnesses and providers that a source shows as supported. By operator direction, every agro-console feature flag counts as on: Apps, Custom Domains, app promotion, aliases and multiple apps are available. The pages never promise a feature that agro-console `51b0738` does not implement. No visitor data exists, so resonance is judged against the spec's inferred audience and objections.
+Purpose: the change builds the spec on the live site so the target audience decides to choose Mifune Console. North star: the pages maximize the probability that a target user converts to a paid customer: a clear path from the first visit to the free hours to a first credit purchase, each objection answered where the visitor meets it, and trust built. The other criteria serve that goal. The copy describes the launch state: payments on in production and every agro-console feature flag on, with no "coming soon" hedge on a launch feature. Mifune cannot yet win on price alone, so the pages must carry two stories: (1) budget control: auto-pause, wake on request, the auto top-up limit and a worked example of how a lifecycle setting lowers a bill; (2) the software factory: a brain plans, hands do the work, the operator reviews, as one system. Operator positioning: the 12 one-time free hours are "try before you buy"; "No per-seat fee: invite your whole team free, one shared wallet", with a team example from public pricing math. Software-factory positioning (`operator-positioning.md`): a lights-out software factory in the cloud; hands keep the brain from being starved of resources; a hand holds many projects as `~/projects/<owner>/<repo>`; hands are controlled from local environments, shared across teams, or from a brain in the cloud for always-on hands; hands pause, restart or fork as needed. BYO[Key|Sub] is a core differentiator for both stories: users bring their own LLM key or subscription, on their preferred supported coding harness and interface, so the Mifune bill carries no marked-up model tokens and there is no lock-in to one model vendor or harness; the copy names only harnesses and providers that a source shows as supported. By operator direction, every agro-console feature flag counts as on: Apps, Custom Domains, app promotion, aliases and multiple apps are available. The pages never promise a feature that agro-console `51b0738` does not implement. No visitor data exists, so resonance is judged against the spec's inferred audience and objections.
 
 ## How to score
 
@@ -19,20 +19,21 @@ Weights sum to 1.00.
 
 | ID | Criterion | Weight |
 | --- | --- | --- |
-| C1 | Spec fidelity: copy and placement | 0.16 |
+| C1 | Spec fidelity: copy and placement | 0.10 |
 | C2 | Accuracy against source and no unshipped claims | 0.15 |
-| C3 | Budget-control story as a visitor meets it | 0.12 |
-| C4 | Software-factory story as a visitor meets it | 0.12 |
-| C5 | Pricing competitiveness framing | 0.12 |
-| C6 | One source of truth for figures | 0.09 |
-| C7 | Search and AI-engine optimization | 0.08 |
-| C8 | Build checks and screenshot evidence | 0.08 |
-| C9 | Visual integration, links and accessibility | 0.04 |
-| C10 | Open decisions and limitations | 0.04 |
+| C3 | Budget-control story as a visitor meets it | 0.11 |
+| C4 | Software-factory story as a visitor meets it | 0.11 |
+| C5 | Pricing competitiveness framing | 0.11 |
+| C6 | One source of truth for figures | 0.07 |
+| C7 | Search and AI-engine optimization | 0.06 |
+| C8 | Build checks and screenshot evidence | 0.05 |
+| C9 | Visual integration, links and accessibility | 0.02 |
+| C10 | Open decisions and limitations | 0.02 |
+| C11 | Conversion to paid | 0.20 |
 
 ## Anchors
 
-### C1 — Spec fidelity: copy and placement (0.16)
+### C1 — Spec fidelity: copy and placement (0.10)
 
 Compare each spec §7.1–§7.5 and §8 item with the diff.
 
@@ -44,57 +45,65 @@ Compare each spec §7.1–§7.5 and §8 item with the diff.
 
 Spot-check at least 5 claims in the new copy against agro-console `51b0738` (for example `config.yaml` idle and pause limits, wake-on-request rules, auto top-up limit behavior, brain and hands docs), the AGRO harness at `a0f1ad4` for AGRO verbs, or the spec's cited proof. A claim from the operator positioning with no product source counts as sourced only when the PR body says it rests on the operator statement, and it never presents a planned or flagged capability as shipped.
 
-- **1:** Every claim in the new copy matches the source. Claims about Apps and Custom Domains match what agro-console implements. No copy mentions budget alerts, spend alerts, monthly free hours, "cheapest" or "$0.05", and no copy says the n8 node keeps running at the ceiling (L9). Every limit or number in the copy matches the source value.
+- **1:** Every claim in the new copy matches the source. Claims about Apps and Custom Domains match what agro-console implements. No copy mentions budget alerts, spend alerts, monthly free hours, "cheapest" or "$0.05", and no copy says the n8 node keeps running at the ceiling (L9). Every limit or number in the copy matches the source value. No copy hedges a launch feature (payments, credit purchase, Apps, Custom Domains or another flagged agro-console feature) as "coming soon", "preview", "planned" or "not yet available".
 - **0.5:** One claim overstates or misstates the source in a way a careful reader would notice, or one number differs from the source.
 - **0:** Two or more claims are wrong, or the copy presents a feature that agro-console does not implement as available.
 
-### C3 — Budget-control story as a visitor meets it (0.12)
+### C3 — Budget-control story as a visitor meets it (0.11)
 
 - **1:** A visitor who reads `/pricing` and `/pricing/compare` in order learns that idle nodes pause and compute stops, what the auto-pause defaults and ranges are, that wake on request exists and who can use it, that an auto top-up limit stops top-ups and emails admins, and sees one worked example in dollars of how auto-pause lowers a monthly bill. The copy states outcomes the reader wants (spend stops when work stops) before mechanics, and answers the spec's cost-risk objection where the visitor meets it.
 - **0.5:** The terms are present, but the worked example, the outcome framing, or the link from the objection to its answer is missing or hard to find.
 - **0:** The budget-control story is absent from the pages or is only a list of terms with no outcome.
 
-### C4 — Software-factory story as a visitor meets it (0.12)
+### C4 — Software-factory story as a visitor meets it (0.11)
 
 - **1:** The home page shows the brain-and-hands flow as one system (a brain plans, hands do the work, the operator reviews) in short plain copy, links to the docs steps and to the budget controls, `/services` and the structured data use the same terms, and the docs section gives runnable steps. The copy carries the operator positioning: the lights-out factory pitch, why hands exist (the brain is not starved), many projects on a hand, where hands are controlled from, and pause, restart or fork tied to budget control. The story says that you bring your own LLM key or subscription and run your preferred supported harness and interface, with no lock-in to one model vendor or harness, and names only supported harnesses. A concrete default journey walks the visitor from an MVP on a hand (the dev environment) to a fork for prod, CI/CD, and Apps and Custom Domains as the last mile, with managed services after traction, and names no third-party vendor. The story says what is different from a single VPS or a hosted coding agent, or the spec's chosen placement carries that difference.
 - **0.5:** The section exists, but the flow reads as a feature list, the links are missing, or the terms differ between home, `/services`, schema and docs.
 - **0:** The software-factory story is absent or presents a feature that agro-console does not implement as available.
 
-### C5 — Pricing competitiveness framing (0.12)
+### C5 — Pricing competitiveness framing (0.11)
 
 - **1:** The pages frame the 12 one-time free hours as "try before you buy" with no card, carry "No per-seat fee: invite your whole team free, one shared wallet" with the D4 member-review footnote, show the team example ($42.42 for 880 h against at least $60 for 1,665 h for three seats) with honest included hours, frame BYO[Key|Sub] as a differentiator (your own LLM key or subscription, no marked-up model tokens in the Mifune bill, traced to the pricing source), and claim no price leadership. Each price traces to the pricing config, the estimate code, or the competitor data file.
 - **0.5:** Two or three of these elements are present, or one number is untraced or framed so that it overclaims.
 - **0:** Price framing is absent, overclaims price leadership, or a number contradicts its source.
 
-### C6 — One source of truth for figures (0.09)
+### C6 — One source of truth for figures (0.07)
 
 - **1:** Every new figure and limit in the copy comes from an exported constant, a copy function, the estimate code, or the competitor data file, with no dollar or minute literal in a page; tests pin the new copy, the FAQ entries, the estimator total and the `llm.txt` lines; and the pricing drift check knows the new example figures.
 - **0.5:** Most figures come from one source, but at least one figure is a literal in a page or a new copy item has no test.
 - **0:** Figures are literals across pages with no tests.
 
-### C7 — Search and AI-engine optimization (0.08)
+### C7 — Search and AI-engine optimization (0.06)
 
 - **1:** The home, `/pricing` and `/pricing/compare` descriptions, the cloud service JSON-LD description, the FAQ entries (F-1 on home, F-2 and F-3 on pricing) and the two `llm.txt` lines match spec §8, use one set of terms ("auto-pause", "wake on request", "brain and hands", "no per-seat fee") across pages, keep titles and canonical URLs unchanged, and the JSON-LD parses in the manual review.
 - **0.5:** Most items are present, but one metadata item is missing or the terms differ between surfaces.
 - **0:** Metadata, FAQ, JSON-LD and `llm.txt` are unchanged or contradict the pages.
 
-### C8 — Build checks and screenshot evidence (0.08)
+### C8 — Build checks and screenshot evidence (0.05)
 
 - **1:** The manual review records S1 to S11 from spec §9, each with its command and trimmed output and a pass result, from a production build at the pinned head on a hand; it indexes annotated screenshots of each changed area at 1280 and 390 px in light and dark; and the PR body summarizes the results.
 - **0.5:** Most checks are recorded, but some lack the command or output, or the screenshots miss a viewport, a theme, or a page.
 - **0:** No manual review evidence, or the checks are claimed without commands.
 
-### C9 — Visual integration, links and accessibility (0.04)
+### C9 — Visual integration, links and accessibility (0.02)
 
 - **1:** The new section and lines reuse the surrounding components, spacing and theme tokens; headings keep a valid order; each new link has descriptive text and a target that resolves (recorded in the manual review); and the manual review reports no sideways scroll and no visual defect, or names each defect it found.
 - **0.5:** The integration is mostly consistent, but a link target is unchecked, a heading level is off, or a defect is seen in the evidence and not named.
 - **0:** The new parts ignore the page style, or a link is broken.
 
-### C10 — Open decisions and limitations (0.04)
+### C10 — Open decisions and limitations (0.02)
 
 - **1:** The PR body lists the operator decisions this change applied (D1–D11, L9), each deviation from the spec, the limits of the evidence (no visitor data; checks that were reasoned and not executed), and each open question for the operator with a recommendation.
 - **0.5:** Decisions or limitations are listed, but deviations or the limits of the evidence are missing.
 - **0:** No decisions or limitations.
+
+### C11 — Conversion to paid (0.20)
+
+Read `/`, `/pricing` and `/pricing/compare` in order as a target visitor (a developer or a small team that runs coding agents) and follow the path from the first visit to a first credit purchase.
+
+- **1:** Each page leads with the outcome the visitor wants and gives one clear primary next step toward the free hours, above the fold and again after the main content. The copy states plainly what happens after the free hours: how the visitor pays (prepaid credit, Pay-As-You-Go), from what amount, and that idle nodes stop compute. The top objections from the spec's inferred audience (cost risk, lock-in, "why not a VPS or a hosted agent", team cost, trust in a new product) each get an answer on the page where the visitor meets them, with a link to proof (docs, the estimator, the compare table). Trust signals are honest and checkable: real figures from the pricing source, open-source AGRO, no fake customers, testimonials or metrics. No launch feature is hedged, and no copy creates doubt about whether the visitor can pay or use what the page describes.
+- **0.5:** A next step exists, but it competes with other calls to action, or the path after the free hours to a first purchase is unclear, or one or two top objections have no answer where the visitor meets them, or a hedge weakens a launch feature.
+- **0:** No clear path from the visit to a purchase, the main objections go unanswered, or the pages undermine trust (an unsourced claim, a contradiction between pages, or invented social proof).
 
 ## Grader output format
 
@@ -110,6 +119,7 @@ C7: <0.000–1.000> — <one-line reason>
 C8: <0.000–1.000> — <one-line reason>
 C9: <0.000–1.000> — <one-line reason>
 C10: <0.000–1.000> — <one-line reason>
+C11: <0.000–1.000> — <one-line reason>
 top_gaps:
 1. <criterion> — <gap>
 2. <criterion> — <gap>

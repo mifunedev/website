@@ -144,3 +144,7 @@ Outliers (median 0.744): G9 0.674. Its C2 and C10 reasons cite the L9 residue, w
 Verified findings: the operator positioning, BYO, the journey and Apps/Custom Domains are absent at `0ceb910` (fixed later: FACTORY-POS, OPS, VOICE, BYO, JOURNEY, APPS, FLAGS-ON); L9 residue (`688de18`); `/services` F2/A2 links and home copy pins (`eff9a4f`); the PR body does not record the positioning or the apps-domains decision (in progress); test count 184 vs 185 (the PR body is rewritten at the new head).
 Rejected findings: "disposable for one task" contradicts step 1 (G8): no; the docs present both hand kinds, and step 1 omits `--disposable`, which is valid for either use.
 Decision: continue. Round 1 (rubric v4) grades the head after FLAGS-ON and the hand re-verify.
+
+## Rubric change to v5 (before round 1)
+
+Change: the operator set a north star (2026-12-12): the website launch design maximizes the probability that target users convert to paid customers, and every rubric weights conversion to paid first. Rubric v4 did not: no criterion measured the path to a first purchase, and C1 spec fidelity had the largest weight (0.16). v5 adds C11 "Conversion to paid" at 0.20, the largest weight, and lowers C1 to 0.10, C3–C5 to 0.11, C6 to 0.07, C7 to 0.06, C8 to 0.05, C9 and C10 to 0.02. C2 stays 0.15. v5 also adds the launch-state direction (payments on, every flag on, no "coming soon" hedge) to the Purpose and to C2. No round 1 ran under v4, so no dispatch is discarded. Round 0-v5 re-grades the baseline `0ceb910` before round 1.
