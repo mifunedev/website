@@ -34,7 +34,7 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 | D7 | Keep "one-time free hours" and the pinned "one-time starter hours" | no test change |
 | D8 | §7.5 docs copy | `content/docs/console/nodes.md` "Brain and hands" |
 | D9 | Home description from §8 | `src/config/pricing-copy.ts` |
-| D10 | Superseded by the operator decision apps-domains = C: Apps and Custom Domains are shipped | Operator decisions, item 5 |
+| D10 | The operator decision apps-domains = C supersedes D10: the pages show Apps and Custom Domains as shipped | Operator decisions, item 5 |
 | D11 | No dogfood line on home | `ConsoleFactorySection.tsx` |
 
 ## What was built
@@ -48,7 +48,7 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 - **Software-factory positioning (FACTORY-POS `4d1100f`, FACTORY-OPS `32babf9`, FACTORY-VOICE `cba7bd1`):** the operator added this positioning after the spec. The home section leads with "A lights-out software factory in the cloud." It says that hands keep heavy work off the brain and keep your projects. It also says that you can pause, resume or fork a hand. The docs "Brain and hands" section adds projects at `~/projects/<owner>/<repo>`, laptop control with `--operator`, team sharing, and the pause, resume and fork commands. Its "How the factory runs" subsection shows one Herdr workspace, a supervisor, `advisor-*` and `dev-*` tabs, and bounded monitors. The supervisor directs a compaction at a clean seam. One sentence adds that you can even steer the brain by voice over Tailscale. `public/llm.txt` gets one line for the factory.
 - **Bring your own subscription or API key (FACTORY-BYO `1a9dbf4`):** the operator made BYO a primary differentiator for both stories, subscription first. `/pricing/compare` adds the win "Bring your own subscription or API key: no token markup, no model lock-in." The home Brain item adds "Run Claude Code, Codex, Pi, or another agent on your own subscription or API key." The docs and `public/llm.txt` say the same and link the AGRO harness overview.
 - **A typical journey (FACTORY-JOURNEY `46c1089`):** the docs "Brain and hands" section adds numbered steps (seven after FACTORY-APPS). You build an MVP on a hand and use that hand as the dev environment. `agro hands fork` makes a prod hand. You set up CI/CD and move parts to managed services after light traction. The copy names no vendor.
-- **Apps and Custom Domains as the last mile (FACTORY-APPS `a357fa0`, FLAGS-ON `4aa5efe`, FLAGS-ON-SSH `01b94ab`):** under operator decision 5, the journey serves the MVP as an app on the dev hand, forks it, promotes the app to the prod hand, publishes it, and attaches a custom domain. The home "You" item adds "Publish its app on your own custom domain.", and `/services` plans apps and custom domains. The docs drop the 11 "Preview: not yet available in production Console" banners. `connect.md` describes the SSH flow that the SSH resolver uses.
+- **Apps and Custom Domains as the last mile (FACTORY-APPS `a357fa0`, FLAGS-ON `4aa5efe`, FLAGS-ON-SSH `01b94ab`):** operator decision 5 applies. The journey serves the MVP as an app on the dev hand and forks the hand. Then it promotes the app to the prod hand, publishes it, and attaches a custom domain. The home "You" item adds "Publish its app on your own custom domain.", and `/services` plans apps and custom domains. The docs drop the 11 "Preview: not yet available in production Console" banners. `connect.md` describes the SSH flow that the SSH resolver uses.
 
 ### Sources for the software-factory copy
 
@@ -123,7 +123,7 @@ Each of the 11 new links returns HTTP 200, and its anchor id exists. `/services`
 2. **L9:** done. The operator chose option A. `688de18` removes "the node keeps running" at the $56 ceiling from 8 surfaces: three strings in `src/config/pricing-copy.ts` (with the FAQ answer they feed), `FleetCalculator.tsx`, `content/docs/console/billing.md`, `content/docs/console/nodes.md`, `posts/run-agro-on-mifune-console.md` and `public/llm.txt`. The copy keeps "running charges stop at $56 per UTC month". `src/data/faqs.test.ts` asserts that the phrase is absent.
 3. **The agro-console page `docs/use-cases/brain-and-hands.md` still shows `agro node`.** That page is outside this repository. Recommendation: raise the fix on `mifunedev/agro-console`, because the spec copied the removed command from that page.
 4. **Lesson 10, the $8.36 example:** Recommendation: keep it as approved in D2; it states "120 running hours".
-5. **apps-domains = C (done):** the operator directed that every agro-console feature flag counts as on in production. Apps, Custom Domains, app promotion, aliases, multiple apps, restricted access, the SSH resolver and the desktop tailnet policy are presented as shipped, and D10 is superseded. This rests on the operator's direction only. The config does not show it: agro-console `51b0738` `config.yaml` L7-14 and `deploy/config.yaml` L8-9 set `appAliases`, `publicApps`, `customDomains`, `appPromotion`, `sshResolver`, `restrictedAccess`, `desktopTailnetPolicy` and `multiApps` to `false`. `v1.28.0-rc.25` also sets them to `false`, and the release `v1.27.0` has no such flags. `deploy/README.md` L240-247 says that only `config.yaml` turns a flag on. Each feature the copy names is built at `51b0738` (see the source table). Before merge, the operator turns these flags on in production `config.yaml`.
+5. **apps-domains = C (done):** the operator directed that every agro-console feature flag counts as on in production. The pages show these features as shipped: Apps, Custom Domains, app promotion, aliases, multiple apps, restricted access, the SSH resolver and the desktop tailnet policy. This decision supersedes D10. This rests on the operator's direction only. The config does not show it: agro-console `51b0738` `config.yaml` L7-14 and `deploy/config.yaml` L8-9 set `appAliases`, `publicApps`, `customDomains`, `appPromotion`, `sshResolver`, `restrictedAccess`, `desktopTailnetPolicy` and `multiApps` to `false`. `v1.28.0-rc.25` also sets them to `false`, and the release `v1.27.0` has no such flags. `deploy/README.md` L240-247 says that only `config.yaml` turns a flag on. Each feature the copy names is built at `51b0738` (see the source table). Before merge, the operator turns these flags on in production `config.yaml`.
 
 ## Verification
 
@@ -153,9 +153,9 @@ Pending: the `/grade` result for this PR goes here.
 13. A worker used a Python heredoc for one source edit against the brief rule: dropped; the advisor reviewed the diff and accepted it.
 14. Spec §7.5 cites agro-console `docs/nodes.md`, which does not exist at `51b0738`: dropped; the claims use other AC and AH sources.
 15. The operator added the software-factory positioning after the spec and the baseline grade: fixed in this PR. Rubric v2 to v4 and a re-graded baseline for each version cover it.
-16. A second worker edited source with a Python script against the brief rule (FACTORY-NEST): fixed in this PR; the worker reverted the edit and redid it with the Edit tool.
+16. A second worker (FACTORY-NEST) edited source with a Python script against the brief rule: fixed in this PR. The worker reverted the edit and redid it with the Edit tool.
 17. Removing the preview banners showed that `connect.md` described SSH with the SSH resolver off: fixed in this PR (`01b94ab`).
-18. The operator's flag direction differs from the agro-console config, where every flag is `false`: dropped; recorded as operator decision 5 with the evidence.
+18. The operator's flag direction differs from the agro-console config, where every flag is `false`: dropped. Operator decision 5 records it with the evidence.
 
 ## Checklist
 
