@@ -207,8 +207,8 @@
         "Tests pin it; npm test and checks exit 0."
       ],
       "priority": 8,
-      "passes": false,
-      "notes": "Operator operating model 2026-12-12; graded under rubric v2 through AGRO sources (C2).",
+      "passes": true,
+      "notes": "Operator operating model 2026-12-12; graded under rubric v2 through AGRO sources (C2). | Accepted 32babf9: docs ### How the factory runs (90 words, links /docs/agro/integrations/herdr) + one llm.txt sentence; advisor re-ran npm test 189/189 + 3 checks exit 0. Source differs from operator: monitor wait is 15 min (supervisor SKILL.md:324-353), compaction directed from 70% (watch from 50%, :432-437), carry-forward not advisor brief (:454-466): copy says bounded monitors / when context fills / directs a compaction (no numbers). Operator-only: one main workspace on the brain, operator talks only to the supervisor.",
       "dependsOn": [
         "FACTORY-POS"
       ],
@@ -220,7 +220,8 @@
         "src/config/pricing-copy.ts",
         "src/config/pricing-copy.test.ts",
         "src/sections/ConsoleFactorySection.tsx"
-      ]
+      ],
+      "commit": "32babf99462edeedc312a1a2f2bf6362497780fb"
     }
   ],
   "pr": 153,
