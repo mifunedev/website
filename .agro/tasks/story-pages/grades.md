@@ -230,3 +230,31 @@ Action: dispatched round 0 again under rubric v9 (Round 0-v9 on `0ceb910`). No d
 ## Rubric change to v9 (before round 1)
 
 Change: the operator design rule (2026-12-12): one clear primary call to action per page, review expectations up front, the 12 free hours and the $10 minimum next step shown before the user reaches them, no dead ends, and a visible path to add a payment method and buy credit from every pricing surface. v9 adds C12 "Funnel friction" (0.10) and lowers C1 to 0.07, C2 to 0.14, C3–C5 to 0.10, C6 to 0.06, C7 to 0.05 and C8 to 0.04. C11 stays 0.20, the largest weight. Round 0-v9 re-grades the baseline `0ceb910` before round 1.
+
+## Round 0-v9 (rubric v9)
+
+Artifact: website `0ceb91036af6cb245aa266b792973db72845507b` (site diff from `0b1cd3bbb`, PR body and manual review at that commit). Rubric: v9 at `6824700ea74cd65e60a2fbb07884118b0db58380`.
+Edits since the previous round: none (baseline re-grade under v9)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v9-G1 | 1 | 0.527 |
+| R0v9-G2 | 1 | 0.633 |
+| R0v9-G3 | 1 | 0.608 |
+| R0v9-G4 | 1 | 0.593 |
+| R0v9-G5 | 2 | 0.559 |
+| R0v9-G6 | 2 | 0.615 |
+| R0v9-G7 | 2 | 0.630 |
+| R0v9-G8 | 2 | 0.605 |
+| R0v9-G9 | 2 | 0.593 |
+| R0v9-G10 | 2 | 0.602 |
+
+n: 10 · mean: 0.597 · min: 0.527 · max: 0.633 · sd: 0.032
+
+Arithmetic check: all ok (10/10). Outlier: R0v9-G1 (0.527, median 0.6035). Its C2 0.200 rests on "keeps running" at the ceiling, which is present at `0ceb910` (`pricing-copy.ts` L123, `FleetCalculator.tsx` L243, `public/llm.txt` L59). The reasons do not break the rubric, so the report stands.
+Mean per criterion: C1 0.695 · C2 0.610 · C3 0.850 · C4 0.360 · C5 0.765 · C6 0.820 · C7 0.902 · C8 0.885 · C9 0.912 · C10 0.670 · C11 0.405 · C12 0.225
+First-gap counts: C11 10/10
+Top gaps: C11 (0.119), C12 (0.078), C4 (0.064), C2 (0.055), C5 (0.024), C1 (0.021)
+Verified findings (all fixed at the branch head, after the pinned baseline): "keeps running" at the ceiling (fixed `688de18`); "The budget field sends no alert" in F-2 and `public/llm.txt` (fixed `1cf31f5`); no stated one path and competing primary actions on /pricing (fixed `1cf31f5`, `36ac0e5`); /pricing/compare and the factory section end without a next step (fixed `d79b6bd`, `36ac0e5`); no review expectation (fixed `36ac0e5`, review time open as operator decision 10); factory positioning missing (fixed in the FACTORY-* stories); later operator decisions missing from the PR body (decisions 5-10). Not fixed: "4 GB" and "2 GB to 64 GB" literals in `ConsoleFactorySection.tsx` (minor C6).
+Rejected findings: none.
+Decision: continue (round 1 under v9 on the branch head).
