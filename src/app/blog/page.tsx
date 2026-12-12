@@ -1,61 +1,103 @@
-import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import TopNavbar from "@/components/nav/TopNavBar";
-import Loading from "@/components/loaders/Loading";
-import BlogCard from "@/components/cards/BlogCard";
+import Link from "next/link";
+import { ArrowRight, BookOpen } from "lucide-react";
+import TopNavBar from "@/components/nav/TopNavBar";
+import BlogDirectory from "@/components/blog/BlogDirectory";
+import type { BlogCardSummary } from "@/components/cards/BlogCard";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/config/app";
+import { consoleStartLink } from "@/config/pricing-copy";
 import { getSortedPosts } from "@/lib/posts";
+import { breadcrumbSchema } from "@/lib/schema";
+import CTASection from "@/sections/CTASection";
+import FooterSection from "@/sections/FooterSection";
 
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Deep dives into AI orchestration, agent development, and the future of intelligent workflows — from the team building managed AI workers at Mifune.",
+    "Engineering notes on coding agents, AGRO workspaces, brain-and-hands orchestration, and lights-out cloud sandboxes from the Mifune team.",
   alternates: {
     canonical: "/blog",
   },
 };
 
+function estimateReadingMinutes(content: string): number {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+}
+
 export default function BlogIndex() {
   const posts = getSortedPosts();
-  console.log(`Rendering BlogIndex with ${posts.length} posts`);
+  const summaries: BlogCardSummary[] = posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    excerpt: post.excerpt,
+    coverImage: post.coverImage,
+    categories: post.categories,
+    readingMinutes: estimateReadingMinutes(post.content),
+    author: post.author,
+  }));
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Mifune", url: SITE_URL },
+          { name: "Blog", url: `${SITE_URL}/blog` },
+        ])}
+      />
       <header>
-        <TopNavbar />
+        <TopNavBar />
       </header>
-      <main id="main-content" tabIndex={-1} className="scroll-mt-20">
-        <div className="min-h-screen bg-background bg-cover bg-center bg-no-repeat pb-20 pt-32">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-          <div className="container relative z-10 mx-auto px-6">
-            <div className="mb-16 text-center">
-              <h1 className="mb-6 font-montserrat text-5xl font-light leading-tight tracking-tight text-foreground sm:text-7xl sm:leading-none">
-                Mifune{" "}
-                <span className="font-space font-bold text-green-500 drop-shadow-[0_0_15px_rgba(34,197,94,0.6)]">
-                  Blog
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="scroll-mt-20 bg-background"
+      >
+        <section className="relative overflow-hidden px-4 pb-12 pt-24 sm:pt-28">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_85%_60%_at_50%_0%,#000_65%,transparent_100%)]" />
+          <div className="absolute left-1/2 top-1/4 h-96 w-[min(46rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green-500/15 blur-[120px]" />
+
+          <div className="relative mx-auto flex max-w-6xl flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                Mifune Engineering Blog
+              </p>
+              <h1 className="mt-3 text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem] lg:leading-[1.04]">
+                Notes from the{" "}
+                <span className="font-space text-oh-accent">
+                  agent runtime.
                 </span>
               </h1>
-              <p className="mx-auto max-w-2xl font-montserrat text-xl font-light leading-relaxed text-muted-foreground">
-                Deep dives into AI orchestration, agent development, and the
-                future of intelligent workflows.
+              <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
+                Deep dives on AGRO workspaces, brain-and-hands orchestration,
+                sandbox isolation, and running coding agents unattended.
               </p>
             </div>
 
-            {posts.length === 0 && (
-              <div className="text-center text-muted-foreground">
-                <p>No posts found.</p>
-              </div>
-            )}
-
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-              <Suspense fallback={<Loading />}>
-                {posts.map((post) => (
-                  <BlogCard key={post.slug} post={post} />
-                ))}
-              </Suspense>
+            <div className="flex flex-wrap items-center gap-3">
+              <ConsoleStartButton link={consoleStartLink()} />
+              <Link
+                href="/docs/agro/intro"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 py-3 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <BookOpen className="h-4 w-4 text-oh-accent" aria-hidden="true" />
+                Read docs
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
-        </div>
+        </section>
+
+        <section className="px-4 pb-20 sm:pb-24" aria-label="Blog articles">
+          <BlogDirectory posts={summaries} />
+        </section>
+
+        <CTASection referrer="blog-index-deployment-form" freeHoursFirst />
       </main>
+      <FooterSection />
     </>
   );
 }

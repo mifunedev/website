@@ -1,96 +1,129 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Post } from "@/types/post";
+import { ArrowRight, Clock } from "lucide-react";
 import { formatDate } from "@/utils/format";
 
-const AuthorInfo = ({
+export interface BlogCardSummary {
+  slug: string;
+  title: string;
+  date: string;
+  excerpt?: string;
+  coverImage?: string;
+  categories?: string[];
+  readingMinutes: number;
+  author?: {
+    name: string;
+    picture: string;
+  };
+}
+
+const DEFAULT_AVATAR =
+  "https://avatars.githubusercontent.com/u/40816745?s=400&u=f2d7532a21510a6d122dfb725453daf88d614947&v=4";
+
+export function AuthorBadge({
   name,
   published,
-  img = "https://avatars.githubusercontent.com/u/40816745?s=400&u=f2d7532a21510a6d122dfb725453daf88d614947&v=4",
+  img = DEFAULT_AVATAR,
 }: {
   name: string;
-  published: Date;
+  published: string;
   img?: string;
-}) => (
-  <div className="flex items-center rounded-b-lg pt-3">
-    <Image
-      src={img}
-      alt={name}
-      width={50}
-      height={50}
-      className="rounded-full"
-    />
-    <div className="ml-3">
-      <div className="text-sm font-semibold text-card-foreground">{name}</div>
-      <div className="text-xs text-muted-foreground">
-        {formatDate(published.getTime())}
+}) {
+  return (
+    <div className="flex items-center gap-3">
+      <Image
+        src={img}
+        alt={name}
+        width={36}
+        height={36}
+        className="h-9 w-9 shrink-0 rounded-full border border-border object-cover"
+      />
+      <div className="min-w-0">
+        <p className="truncate font-montserrat text-sm font-semibold text-foreground">
+          {name}
+        </p>
+        <p className="font-mono text-xs text-foreground/65">
+          {formatDate(new Date(published).getTime())}
+        </p>
       </div>
     </div>
-  </div>
-);
+  );
+}
 
 interface BlogCardProps {
-  post: Post;
+  post: BlogCardSummary;
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
   const imageSrc = post.coverImage || "/images/placeholder-blog.jpg";
 
   return (
-    <div
-      style={{ boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)" }}
-      className="flex h-full cursor-pointer flex-col rounded-lg border border-border bg-card shadow-sm transition duration-300 ease-in-out hover:shadow-lg"
-    >
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-md shadow-black/5 ring-1 ring-border/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-xl dark:shadow-black/35">
       <Link
         href={`/blog/${post.slug}`}
-        className="relative block aspect-video w-full overflow-hidden"
+        className="relative block aspect-video w-full overflow-hidden border-b border-border bg-muted/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oh-focus"
       >
         <Image
           src={imageSrc}
           alt={post.title}
           fill
-          className="rounded-t-lg object-cover"
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
+        <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-border/80 bg-background/90 px-2.5 py-1 font-mono text-[11px] font-medium text-foreground backdrop-blur-xs">
+          <Clock className="h-3 w-3 text-oh-accent" aria-hidden="true" />
+          {post.readingMinutes} min read
+        </span>
       </Link>
 
-      <div className="flex grow flex-col p-4 text-card-foreground">
-        {post.categories && (
-          <div className="no-scrollbar mb-2 flex flex-nowrap overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {post.categories.map((category: string, index: number) => (
-              <div
-                key={index}
-                className="m-1 flex items-center justify-center rounded-full border border-primary/20 bg-primary/10 px-2 py-1 font-medium text-primary"
+      <div className="flex grow flex-col p-5 sm:p-6">
+        {post.categories && post.categories.length > 0 ? (
+          <div className="mb-3 flex flex-wrap gap-1.5">
+            {post.categories.slice(0, 3).map((category) => (
+              <span
+                key={category}
+                className="rounded-full border border-green-500/30 bg-green-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-oh-accent"
               >
-                <div
-                  className="max-w-full flex-initial whitespace-nowrap text-xs font-normal leading-none"
-                  title={category}
-                >
-                  {category}
-                </div>
-              </div>
+                {category}
+              </span>
             ))}
           </div>
-        )}
+        ) : null}
 
-        <Link href={`/blog/${post.slug}`} className="block">
-          <h3 className="my-1 text-lg font-semibold text-card-foreground transition-colors hover:text-primary">
+        <Link
+          href={`/blog/${post.slug}`}
+          className="block focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+        >
+          <h3 className="font-montserrat text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-oh-accent">
             {post.title}
           </h3>
         </Link>
 
-        <p className="mb-4 line-clamp-3 grow text-xs text-muted-foreground">
-          {post.excerpt}
-        </p>
+        {post.excerpt ? (
+          <p className="mt-2.5 line-clamp-3 grow font-montserrat text-sm leading-relaxed text-foreground/80">
+            {post.excerpt}
+          </p>
+        ) : (
+          <div className="grow" />
+        )}
 
-        <AuthorInfo
-          name={post.author?.name || "Mifune Team"}
-          published={new Date(post.date)}
-          img={post.author?.picture}
-        />
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
+          <AuthorBadge
+            name={post.author?.name || "Mifune Team"}
+            published={post.date}
+            img={post.author?.picture}
+          />
+          <Link
+            href={`/blog/${post.slug}`}
+            aria-label={`Read ${post.title}`}
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-foreground/75 transition-colors group-hover:border-green-500/45 group-hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+          >
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 
