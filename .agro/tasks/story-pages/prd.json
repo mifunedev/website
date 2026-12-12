@@ -180,8 +180,8 @@
         "Tests pin the new copy; npm test and the check scripts exit 0."
       ],
       "priority": 7,
-      "passes": false,
-      "notes": "Operator positioning 2026-12-12 (+fork correction). Rubric v2.",
+      "passes": true,
+      "notes": "Operator positioning 2026-12-12 (+fork correction). Rubric v2. | Accepted 4d1100f: advisor re-ran npm test 189/189 + 3 checks exit 0. Home section ~105 words (budget 80), docs section 210 (budget 120): operator-driven divergences. Restart left out (no agro hands restart at a0f1ad4). AC docs/nodes.md absent at 51b0738 (spec §7.5 citations).",
       "dependsOn": [
         "GRADE-R1"
       ],
@@ -195,6 +195,31 @@
         "public/llm.txt",
         "src/data/faqs.ts",
         "src/data/faqs.test.ts"
+      ],
+      "commit": "4d1100f4342cbee1abf60783a6ab51fad280b271"
+    },
+    {
+      "id": "FACTORY-OPS",
+      "title": "How the software factory runs (operator operating model)",
+      "description": "As a visitor, I want a short explanation of how the factory runs day to day so that I trust long unattended work.",
+      "acceptanceCriteria": [
+        "A short how-it-runs explanation (brain node, one Herdr workspace, supervisor tab creating advisor-* and dev-* tabs, operator talks to the supervisor, 10-minute monitors, compaction at 50%+ at a clean seam from an advisor-written brief) is on the software-factory docs and llm.txt, sourced from AGRO a0f1ad4 .agro/skills/supervisor/SKILL.md and docs.",
+        "Tests pin it; npm test and checks exit 0."
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "Operator operating model 2026-12-12; graded under rubric v2 through AGRO sources (C2).",
+      "dependsOn": [
+        "FACTORY-POS"
+      ],
+      "files": [
+        "content/docs/console/nodes.md",
+        "scripts/generate-llm-txt.mjs",
+        "scripts/generate-llm-txt.test.mjs",
+        "public/llm.txt",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/sections/ConsoleFactorySection.tsx"
       ]
     }
   ],
