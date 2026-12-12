@@ -11,6 +11,7 @@ Closes #152
 - [x] FACTORY-POS: Software-factory positioning
 - [x] FACTORY-OPS: How the software factory runs
 - [x] FACTORY-VOICE: Voice steering as a secondary detail
+- [x] FACTORY-BYO: Bring your own subscription or API key
 
 ## What the issue asked for
 
@@ -41,6 +42,7 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 - **Evidence (US-005):** a production build on the hand, S1–S11, 48 annotated screenshots. See Manual review.
 - **Grade fixes (GRADE-R1, `eff9a4f`, `688de18`):** tested helpers now hold the home factory copy and the compare wins: `homeFactoryCopy()`, `teamExample()`, `mifuneWins()`. `/services` links the brain-and-hands and node lifecycle docs. The seat win carries the D4 footnote. `688de18` applies L9 option A.
 - **Software-factory positioning (FACTORY-POS `4d1100f`, FACTORY-OPS `32babf9`, FACTORY-VOICE `cba7bd1`):** the operator added this positioning after the spec. The home section leads with "A lights-out software factory in the cloud." It says that hands keep heavy work off the brain and keep your projects. It also says that you can pause, resume or fork a hand. The docs "Brain and hands" section adds projects at `~/projects/<owner>/<repo>`, laptop control with `--operator`, team sharing, and the pause, resume and fork commands. Its "How the factory runs" subsection shows one Herdr workspace, a supervisor, `advisor-*` and `dev-*` tabs, and bounded monitors. The supervisor directs a compaction at a clean seam. One sentence adds that you can even steer the brain by voice over Tailscale. `public/llm.txt` gets one line for the factory.
+- **Bring your own subscription or API key (FACTORY-BYO `1a9dbf4`):** the operator made BYO a primary differentiator for both stories, subscription first. `/pricing/compare` adds the win "Bring your own subscription or API key: no token markup, no model lock-in." The home Brain item adds "Run Claude Code, Codex, Pi, or another agent on your own subscription or API key." The docs and `public/llm.txt` say the same and link the AGRO harness overview.
 
 ### Sources for the software-factory copy
 
@@ -58,6 +60,9 @@ AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 
 | Supervisor, `advisor-*` and `dev-*` tabs, escalation through the supervisor | AH `.agro/skills/supervisor/SKILL.md` L50, L132-146 |
 | Bounded monitors; compaction at a clean seam; re-anchor from the task files | AH `.agro/skills/supervisor/SKILL.md` L324-353, L432-437, L454-470 |
 | Private phone access over Tailscale | AH `docs/connecting.md` L161 |
+| Bring your own subscription (first) or API key | AH `docs/harnesses/overview.md` L118-128; `claude-code.md` L39; `codex.md` L50, L58-61; `pi.md` L33 |
+| Your choice of harness and interface; no lock-in | AH `AGENTS.md` L33-36; `docs/harnesses/overview.md` L7, L11, L81-93; `docs/connecting.md` L8-19 |
+| No model tokens in the Mifune bill | AC `docs/cost.md` L385-392; AC `apps/web/lib/pricing-inclusions.ts` L6. "No token markup" follows from this: Mifune does not bill AI usage. |
 | "A lights-out software factory in the cloud"; "always-on" framing; one main Herdr workspace; you talk only to the supervisor; voice steering | Operator statement only (`.agro/tasks/story-pages/operator-positioning.md`). No AGRO or agro-console source. The copy names no voice product and claims no integration. |
 
 ## Where it diverged
@@ -72,6 +77,8 @@ AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 
 8. **FAQ F-1 now says that a hand "keeps your projects"**, to match the positioning.
 9. **The copy omits "restart".** AH at `a0f1ad4` has no `agro hands restart`. The copy uses pause, resume and fork.
 10. **The operating-model copy states no monitor interval and no compaction percentage.** The operator described 10-minute monitors and a compaction from 50%. AH `origin/development` at `bdb06b6` sets a 10-minute monitor default (harness PR #1741), but the rubric v2 evidence `a0f1ad4` says 15 minutes. The supervisor skill watches from 50% and directs a compaction from 70%. The copy says "bounded monitors" and "when the context of an advisor fills" until the operator decides the percentage.
+11. **The monthly-plan guard allows "own subscription".** `MONTHLY_PLAN_COPY` matched every "subscription", so the BYO copy failed its tests. A lookbehind now skips "own subscription". Tests confirm that the guard still catches "Subscribe to Pro", "a monthly subscription" and "Subscription plans".
+12. **The home section grows to about 119 words** with the BYO sentence. BYO is a primary differentiator, so the copy wins over the budget.
 
 ## Manual review
 

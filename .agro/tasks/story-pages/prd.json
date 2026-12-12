@@ -241,6 +241,32 @@
         "content/docs/console/nodes.md"
       ],
       "commit": "cba7bd14e7f52268dc37127b2948745979195cc4"
+    },
+    {
+      "id": "FACTORY-BYO",
+      "title": "Bring your own subscription or API key",
+      "description": "As a visitor, I want to know that I bring my own subscription or API key on the harness I choose so that I trust there is no token markup and no lock-in.",
+      "acceptanceCriteria": [
+        "BYO appears subscription-first as a differentiator on /pricing/compare wins, the home Brain item, docs Brain and hands, and llm.txt; only sourced harnesses named.",
+        "Tests pin each new string; the monthly-plan guard still catches Mifune subscription copy; npm test and checks exit 0."
+      ],
+      "priority": 10,
+      "passes": true,
+      "notes": "Operator BYO bullet + subscription-first refinement 2026-12-12 (rubric v3 c06da1f). Accepted 1a9dbf4: BRING_YOUR_OWN_SUBSCRIPTION compare win, BRING_YOUR_OWN_AGENT_SENTENCE home Brain (+15 words, home 119), nodes.md sentence linking /docs/agro/harnesses/overview, llm.txt clause. Guard MONTHLY_PLAN_COPY narrowed with (?<!\\bown ) lookbehind (advisor decision; tests keep Subscribe to Pro / monthly subscription / Subscription plans caught). Sources AH a0f1ad4 docs/harnesses/overview.md:7,81-93,118-128, AGENTS.md:33-36, connecting.md:8-19; AC 51b0738 docs/cost.md:385-392, apps/web/lib/pricing-inclusions.ts:6 (AI usage not billed). 'No markup' implied, not stated. Advisor re-ran npm test 190/190 + 3 checks exit 0.",
+      "dependsOn": [
+        "FACTORY-VOICE"
+      ],
+      "files": [
+        "content/docs/console/nodes.md",
+        "public/llm.txt",
+        "scripts/generate-llm-txt.mjs",
+        "scripts/generate-llm-txt.test.mjs",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/data/competitors.ts",
+        "src/data/competitors.test.ts"
+      ],
+      "commit": "1a9dbf4"
     }
   ],
   "pr": 153,
