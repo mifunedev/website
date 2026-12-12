@@ -180,4 +180,10 @@ Decision: continue. Round 1 (rubric v5) grades the head after the CONVERT-R1 fix
 
 ## Rubric change to v6 (before round 1)
 
-Change: the operator stated (2026-12-12) that spend alerts exist and belong in the budget-control copy next to the monthly cap. v5 C2 banned spend-alert copy. v6 requires spend alerts in the budget-control copy, each described as agro-console implements it or traced to the operator statement, and bans copy that says no alert exists. Before any v6 dispatch, the operator decided closed-beta-at-launch = C (review for the free tier only, open paid sign-up, "Start free" and "Buy credit" calls to action); v6 also carries that decision in the Purpose, C5 and C11, pinned at the commit that adds it. The weights do not change. No round 1 ran under v5, so no dispatch is discarded. Round 0-v6 re-grades the baseline `0ceb910` before round 1.
+Change: the operator stated (2026-12-12) that spend alerts exist and belong in the budget-control copy next to the monthly cap. v5 C2 banned spend-alert copy. v6 requires spend alerts in the budget-control copy, each described as agro-console implements it or traced to the operator statement, and bans copy that says no alert exists. Before any v6 dispatch, the operator decided closed-beta-at-launch = C (review for the free tier only, open paid sign-up, "Start free" and "Buy credit" calls to action); v6 also carries that decision in the Purpose, C5 and C11, pinned at the commit that adds it. The weights do not change.
+
+## Discarded dispatch — round 0 (rubric v6)
+
+Change: the operator clarified decision C (one sign-up entry point for a free and a paid start; "Start free" and "Buy credit" are labels on that one path, not two funnels). Rubric v6 (`b24cea1`) asked for both calls to action, so v7 replaces that in the Purpose and the C11 1 anchor.
+Graders stopped: R0v6-G1, R0v6-G2, R0v6-G3, R0v6-G4. Reports received before the stop: none.
+Action: dispatched round 0 again under rubric v7 (Round 0-v7 on `0ceb910`). No discarded score enters a statistic. No round 1 ran under v5, so no dispatch is discarded. Round 0-v6 re-grades the baseline `0ceb910` before round 1.
