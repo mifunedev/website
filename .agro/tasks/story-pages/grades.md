@@ -148,3 +148,32 @@ Decision: continue. Round 1 (rubric v4) grades the head after FLAGS-ON and the h
 ## Rubric change to v5 (before round 1)
 
 Change: the operator set a north star (2026-12-12): the website launch design maximizes the probability that target users convert to paid customers, and every rubric weights conversion to paid first. Rubric v4 did not: no criterion measured the path to a first purchase, and C1 spec fidelity had the largest weight (0.16). v5 adds C11 "Conversion to paid" at 0.20, the largest weight, and lowers C1 to 0.10, C3–C5 to 0.11, C6 to 0.07, C7 to 0.06, C8 to 0.05, C9 and C10 to 0.02. C2 stays 0.15. v5 also adds the launch-state direction (payments on, every flag on, no "coming soon" hedge) to the Purpose and to C2. No round 1 ran under v4, so no dispatch is discarded. Round 0-v5 re-grades the baseline `0ceb910` before round 1.
+
+## Round 0-v5 (rubric v5)
+
+Artifact: website `0ceb91036af6cb245aa266b792973db72845507b` (PR #153 baseline). Rubric: v5 at `c48f366d197df946eaac57e40da0640b0718273d`.
+Edits since the previous round: none (baseline re-grade under v5)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v5-G1 | 1 | 0.752 |
+| R0v5-G2 | 1 | 0.747 |
+| R0v5-G3 | 1 | 0.661 |
+| R0v5-G4 | 1 | 0.726 |
+| R0v5-G5 | 1 | 0.736 |
+| R0v5-G6 | 2 | 0.734 |
+| R0v5-G7 | 2 | 0.747 |
+| R0v5-G8 | 2 | 0.717 |
+| R0v5-G9 | 2 | 0.716 |
+| R0v5-G10 | 2 | 0.718 |
+
+n: 10 · mean: 0.725 · min: 0.661 · max: 0.752 · sd: 0.026
+
+Arithmetic check: reports.mjs all ok.
+Mean per criterion: C1 0.715 · C2 0.856 · C3 0.877 · C4 0.385 · C5 0.794 · C6 0.763 · C7 0.933 · C8 0.909 · C9 0.927 · C10 0.690 · C11 0.560
+First-gap counts: C11 6/10, C4 4/10.
+Top gaps: C11 (0.20 × 0.440 = 0.088), C4 (0.11 × 0.615 = 0.068), C1 (0.10 × 0.285 = 0.029), C5 (0.11 × 0.206 = 0.023), C2 (0.15 × 0.144 = 0.022), C6 (0.07 × 0.237 = 0.017), C3 (0.11 × 0.123 = 0.014).
+Outliers (median 0.730): G3 0.661. Its C2 reasons cite the L9 ceiling lines and the "Preview: not yet available" docs banners, both true at `0ceb910` (fixed later in `688de18` and `4aa5efe`). It stands.
+Verified findings: at `0ceb910` the operator positioning, BYO, the journey and Apps/Custom Domains are absent (fixed later); the L9 residue (`688de18`); the docs preview banners (`4aa5efe`); the home section size literals (gone at `a4d5a82`). Still open at `a4d5a82`: the home factory section has no step toward the free hours (`src/sections/ConsoleFactorySection.tsx` renders only docs links); the closing section on `/` and `/pricing` is only the "Discuss your AGRO deployment." contact form (`src/sections/CTASection.tsx` L83); no copy answers "why not a VPS or a hosted coding agent" on home; the closed-beta and reviewed-access wording raises doubt about access (operator decision closed-beta-at-launch, pending).
+Rejected findings: "`/pricing/compare` has no CTA to the free hours" (G3, G8, G9): `src/components/pricing/CompareTable.tsx` L295 renders "Request Free Beta" to the Console at `0ceb910` and at the head.
+Decision: continue. Round 1 (rubric v5) grades the head after the CONVERT-R1 fix and the hand re-verify.
