@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G10
+score: 0.724
+C1: 0.800 — Title, 155-char excerpt, and opening two paragraphs establish the voice-to-Herdr workflow clearly, though the opening omits the RAM-exhaustion pain point and who benefits.
+C2: 0.800 — n4 spec (2 vCPUs, 4 GB RAM) and Tailscale/AGRO architecture match the repo with zero pricing drift, but step 1 mislabels the node-page Connect "Terminal" tile as "Connect → Browser terminal" and mixes "Grokbot" with "Grok Bot".
+C3: 0.650 — Template includes the "Next steps" strip and free-hours-first CTASection, but the article body lacks contextual links to self-host AGRO docs, Mifune Console 12 free hours, or /pricing at decision points.
+C4: 0.920 — Frontmatter (title, 155-char excerpt, date, categories, valid coverImage, author), canonical URL, BlogPosting/BreadcrumbList JSON-LD, and H1-to-H2 hierarchy are clean, with only setup steps lacking H3 anchors.
+C5: 0.650 — Canonical entity names and clear H2 sections are present, but key comparisons live in Mermaid diagrams and first-person narrative rather than self-contained declarative answers or structured tables/lists.
+C6: 0.820 — Shared template delivers high-contrast light/dark typography, 44px touch targets, copyable code blocks, reading time, and scrollable Mermaid diagrams, but lacks a jump/TOC and heading anchor IDs.
+C7: 0.820 — Crisp, active prose and concrete prompts make most sections easy to scan, though bold-paragraph setup steps, two dense 5-6 sentence paragraphs, and middot-separated trailing links slow scanning slightly.
+C8: 0.880 — "Keep reading" surfaces 3 category-matched posts plus "Next steps" links and in-body links to brain-and-hand and getting-started, though adjacent Herdr and Console posts are not cross-linked in body prose.
+C9: 0.500 — All internal paths and n4 specs match commit 1b73bf6, but line 40 misstates the node-page Connect tile label and no SHA-pinned companion flaw register exists yet.
+C10: 0.000 — Baseline artifact has no proactive P0/P1/P2 flaw register or separation of autonomous fixes from operator-owned editorial decisions (first-person voice, mifunetu example, Grokbot anecdotes).
+top_gaps:
+1. C10 — Add a P0/P1/P2 flaw register with exact locations and separate autonomous UX/SEO/copy fixes from operator-owned editorial choices (personal voice, anecdotes, example names).
+2. C3 — Add contextual onboarding bridges in the article body linking to self-host AGRO (/docs/agro/intro) and Mifune Console evaluation (12 free hours, /pricing) where brain-mifune and next steps are introduced.
+3. C5 — Add self-contained declarative summaries and a structured comparison table (e.g., local Brain vs Mifune Brain/Hand responsibilities) plus semantic step headings so AI answer engines can quote key takeaways without Mermaid context.
+citation_errors: posts/voice-control-coding-agents-tailscale-ssh.md:40 states "select the running Brain node and open Connect → Browser terminal", whereas content/docs/console/connect.md:9-11 labels the node-page Connect tile "Terminal" and places "Browser terminal (Ghostty)" in the Nodes-page Connect menu.

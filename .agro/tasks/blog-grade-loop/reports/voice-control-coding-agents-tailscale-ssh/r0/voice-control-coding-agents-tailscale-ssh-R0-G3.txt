@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G3
+score: 0.773
+C1: 0.850 — Clear title, 155-char excerpt, and crisp opening frame the two core choices quickly, though Grokbot/Herdr and the memory-isolation problem are not briefly introduced up front.
+C2: 0.920 — Verified n4 spec (2 vCPUs, 4 GB RAM), Tailscale SSH commands, and all internal links match repo truth; only minor naming drift between "Grokbot" and "Grok Bot" (line 55) and an unexplained "mifunetu" container name (line 33).
+C3: 0.700 — Links to node specs and /blog/agro-getting-started plus template footer CTAs, but the article body lacks an inline bridge to self-hosting AGRO (curl/docs) or evaluating Mifune Console (12 free hours, no card, /pricing).
+C4: 0.900 — Valid frontmatter, 155-char excerpt, verified coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and clean H1-to-H2 hierarchy; setup steps 1–4 use bold text instead of H3 subheadings.
+C5: 0.650 — Uses canonical entity names and clear how-to headings, but lacks a scannable comparison table or self-contained declarative summary bullets that AI engines can quote out of context.
+C6: 0.880 — Template provides dark/light typography, copyable code blocks, reading time, 44px touch targets, reduced-motion safety, and scrollable Mermaid diagrams, but lacks a table of contents for a 5-section guide.
+C7: 0.820 — Concise, active prose with strong diagrams and concrete commands, but dense multi-concept paragraphs (lines 35 and 100) and a mid-paragraph reference link (line 100) slightly slow scanning.
+C8: 0.920 — Template surfaces 3 related posts ("Keep reading"), Next Steps links (/docs/agro/intro, /pricing, /blog), and CTASection, complemented by three relevant in-body internal links.
+C9: 0.700 — All current-state product claims and internal links in the post match commit 1b73bf6 with zero errors, but no companion flaw register grounded at the pinned SHA exists yet.
+C10: 0.000 — No proactive flaw register with P0/P1/P2 severity, exact locations, fix recommendations, or separation of autonomous vs. operator-owned editorial decisions is present at this commit.
+top_gaps:
+1. C10 — Add a proactive flaw register cataloging observed UX, copy, SEO/AEO, and conversion flaws with P0/P1/P2 severity, file:line locations, and clear boundaries for operator-owned editorial choices.
+2. C3 — Add contextual onboarding bridges in the article body (around the Mifune Brain/Hand section and closing paragraph) pointing to AGRO self-host docs/curl and Mifune Console's 12 free hours (/pricing).
+3. C5 — Add self-contained declarative takeaways and a structured comparison table (local Docker Brain/Hand vs. Mifune Console Brain/Hand) so AI engines can quote entity relationships without surrounding prose.
+citation_errors: none

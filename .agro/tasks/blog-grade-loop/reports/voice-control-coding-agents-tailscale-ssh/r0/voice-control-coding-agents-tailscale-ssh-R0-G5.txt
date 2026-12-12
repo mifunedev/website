@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G5
+score: 0.776
+C1: 0.880 — Title, 155-char excerpt, and opening two paragraphs are crisp and authentic, though the RAM-constraint problem/benefit from the excerpt only appears after the first diagram.
+C2: 0.920 — Node spec (`n4`: 2 vCPUs, 4 GB RAM), Tailscale SSH commands, and AGRO Brain/Hand architecture match repo docs with zero pricing/CLI drift; minor `Grokbot` vs `Grok Bot` casing drift in step 2.
+C3: 0.650 — Template provides strong bottom next-step links and free-hours CTA, but the article body lacks contextual bridges to Mifune Console (`12 free hours`, `/pricing`) or self-host AGRO (`curl` / `/docs/agro/intro`).
+C4: 0.920 — Valid frontmatter, 155-char excerpt, verified `coverImage`, canonical `/blog/<slug>`, `BlogPosting` + `BreadcrumbList` JSON-LD, and clean `h1`→`h2` hierarchy; bold setup steps could use `h3` headings.
+C5: 0.680 — Uses canonical entity names and clear how-to `h2` headings, but lacks a quotable summary or comparison table and places key architecture distinctions inside Mermaid diagrams and first-person prose.
+C6: 0.820 — Template delivers copyable code blocks, reading time, `44px+` touch targets, reduced-motion safety, and scrollable Mermaid diagrams, but lacks an in-page TOC and uses a wide `max-w-5xl` `max-w-none` desktop prose measure.
+C7: 0.840 — Crisp, low-filler technical prose with concrete commands and diagrams; minor scannability friction from bold-paragraph setup steps, tacked-on dot-separated links, and a dense QA paragraph.
+C8: 0.880 — Template surfaces 3 category-matched related posts and a next-steps bar, and the post cross-links 3 internal pages; could also link `/blog/run-agro-on-mifune-console` and `/services`.
+C9: 0.850 — All current-state product claims (`n4` spec, Console UI path, internal routes, cover image) match commit `1b73bf6` with zero citation errors, though no companion flaw register exists yet at R0.
+C10: 0.000 — No P0/P1/P2 flaw register or separation between autonomous fixes and operator-owned editorial decisions is present in the R0 artifact.
+top_gaps:
+1. C10 — No P0/P1/P2 flaw register or separation of autonomous fixes from operator-owned editorial choices (such as personal voice and `mifunetu`/`antigravity` examples) exists in the R0 artifact.
+2. C3 — Article body lacks contextual bridges to trying Mifune Console (`12 free hours`, no card, `/pricing`) or self-hosting AGRO (`curl` / `/docs/agro/intro`), relying on the template footer and a closing blog link.
+3. C5 — Missing a self-contained declarative summary or local-vs-Mifune comparison table that AI answer engines can quote cleanly without Mermaid diagrams or surrounding first-person context.
+citation_errors: none

@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G2
+score: 0.739
+C1: 0.850 — Title, 155-char excerpt, and opening two paragraphs establish the AGRO Brain, Tailscale SSH, and Herdr supervisor setup quickly in an authentic voice, though the RAM-budget pain point is deferred to paragraph 5.
+C2: 0.800 — Node spec (`n4`: 2 vCPUs, 4 GB RAM) and internal doc/blog links match `1b73bf6`, but line 41 conflates the node page's **Terminal** tile with the Nodes list's **Browser terminal (Ghostty)** menu, and "Grokbot" vs "Grok Bot" is inconsistent.
+C3: 0.680 — Template footer provides "Next steps" and `CTASection` with 12 free hours, and the body links to `/docs/console/nodes#node-specs` and `/blog/agro-getting-started`, but the body misses contextual bridges to self-hosting AGRO (`curl`/docs) or evaluating Mifune Console (`12 free hours`, `/pricing`).
+C4: 0.930 — Valid frontmatter, 155-char excerpt, existing cover image, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>` → `<h2>` hierarchy, and descriptive internal links.
+C5: 0.650 — Uses canonical entity names (`AGRO`, `Mifune Console`, `Brain`, `Hand`) and clear how-to headings, but lacks structured lists/tables (e.g., local vs Console comparison or ordered setup steps) and relies on first-person prose that loses context when quoted.
+C6: 0.850 — Template delivers light/dark contrast, copyable code blocks with 44px targets, reading time, reduced-motion safety, and scrollable diagrams/tables, but lacks a post TOC/section-jump nav and `MermaidDiagram` hardcodes a dark card in light mode.
+C7: 0.780 — Concise voice and helpful diagrams/code examples, but dense paragraphs on lines 35 and 100, a mid-paragraph bare link on line 100, and bold-prefixed step paragraphs instead of structured steps slow scanning.
+C8: 0.900 — Template renders 3 category-matched "Keep reading" posts, "Next steps" links to AGRO docs and pricing, and `CTASection`, plus 3 in-body internal links; adding a contextual `/docs/console/connect` link would tighten continuity.
+C9: 0.550 — Post's `n4` spec and internal paths match `1b73bf6`, but line 41's Console UI path is slightly imprecise vs `content/docs/console/connect.md` and no companion flaw register with pinned SHA citations exists yet.
+C10: 0.000 — No proactive `P0`/`P1`/`P2` flaw callout or separation of autonomous fixes from operator-owned editorial choices is present in the baseline artifact.
+top_gaps:
+1. C10 — Missing proactive flaw register (`P0`/`P1`/`P2`) with exact locations, fixes, and explicit separation of autonomous edits vs operator-owned editorial choices (personal voice, `mifunetu` naming, `Grokbot` branding).
+2. C3 — Missing contextual onboarding bridges inside the article body linking readers to self-hosting AGRO (`curl` / `/docs/agro/intro`) and evaluating Mifune Console (`12 free hours`, `/pricing`, `/docs/console/getting-started`) at natural decision points.
+3. C5 — No Markdown tables or structured lists for comparing local Brain/Hand vs Mifune Console Brain/Hand or for the 4-step Tailscale SSH setup, limiting self-contained AEO quotability.
+citation_errors: posts/voice-control-coding-agents-tailscale-ssh.md:41 claims "select the running Brain node and open Connect → Browser terminal", whereas content/docs/console/connect.md at 1b73bf6 documents the node page's Connect card as having a "Terminal" tile (with "Browser terminal (Ghostty)" under the Nodes page Connect menu).
