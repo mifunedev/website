@@ -34,7 +34,7 @@ Stop writes and shut down the hand’s local database cleanly. With your approva
   <strong>Hand with seeded invoice data</strong>
   <div class="hand-path"><span>Keep original disk</span>Current app and schema</div>
   <div class="hand-path"><span>Fork disk</span>New app and migrated schema</div>
-  <div><span>Open the same invoice in both apps</span>Check that the line items, $120 total and Paid status match.</div>
+  <div><span>Open the same invoice in both apps</span>Compare the line items, $120 total and Paid status.</div>
 </figure>
 
 Open the recorded invoice ID on both hands. Do the line items still match? Does the migrated app still show $120 and **Paid**? If the total matches but the status reads **Unpaid**, you’ve found a regression that a row-count check would miss.
