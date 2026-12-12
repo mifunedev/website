@@ -89,13 +89,17 @@ The node status goes from **Queued** to **Running**. The Console adds the select
 
 ## Brain and hands
 
-A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands: disposable for one task, or persistent for one repository.
+A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands for the heavy work, so the brain keeps its resources. A hand is disposable for one task, or persistent for your projects.
 
 1. On the brain, run `agro hands create --spec n4`, or `--spec n2` for a light task.
-2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result.
+2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result. The brain must be in the same tailnet as the hand.
 3. Run `agro hands destroy <hand> --yes`.
 
-A disposable hand cannot pause or fork. Keep a persistent hand running: a pause stops each process. The brain token acts only on your hands.
+A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro hands create --project <owner>/<repo>` puts a project there. `agro hands exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
+
+Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro hands` command. Hands belong to your org, so your team shares them.
+
+Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to start the hand again, or `agro hands fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
 
 ## Rename
 

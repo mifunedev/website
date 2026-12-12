@@ -304,6 +304,7 @@ export type FactoryRole = { title: string; description: string };
 export type HomeFactoryCopy = {
   eyebrow: string;
   heading: string;
+  lead: string;
   roles: FactoryRole[];
   links: CopyLink[];
 };
@@ -316,19 +317,20 @@ export function homeFactoryCopy(): HomeFactoryCopy {
   return {
     eyebrow: "Mifune Console",
     heading: "One brain plans. Hands do the work.",
+    lead: "A lights-out software factory in the cloud.",
     roles: [
       {
         title: "Brain",
-        description: `your persistent workspace, ${brainPlan.label} or larger, with an editor in the browser.`,
+        description: `your persistent workspace, ${brainPlan.label} or larger, with an editor in the browser. Agents work on after you close your laptop.`,
       },
       {
         title: "Hands",
-        description: `the brain creates a ${smallestPlan.label} to ${largestPlan.label} node for each task, then deletes it or keeps it for one repository.`,
+        description: `the brain creates a ${smallestPlan.label} to ${largestPlan.label} node for each task, so heavy work never starves the brain. Delete a hand, or keep it for your projects.`,
       },
       {
         title: "You",
         description:
-          "open each hand from the brain page. Pay while agents work: an idle brain pauses.",
+          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. A paused hand stops compute, and idle nodes pause.",
       },
     ],
     links: [

@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { homeFactoryCopy } from "@/config/pricing-copy";
 
-const { eyebrow, heading, roles, links } = homeFactoryCopy();
+const { eyebrow, heading, lead, roles, links } = homeFactoryCopy();
 
 const linkClassName =
   "inline-flex min-h-11 items-center gap-2 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -23,6 +23,9 @@ export default function ConsoleFactorySection() {
         >
           {heading}
         </h2>
+        <p className="mt-5 max-w-3xl font-montserrat text-lg leading-relaxed text-oh-muted sm:text-xl">
+          {lead}
+        </p>
 
         <ol className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3">
           {roles.map((role) => (

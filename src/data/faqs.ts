@@ -79,7 +79,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "What is a brain and hands setup?",
       answer:
-        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps one repository. Its token acts only on your hands.",
+        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps your projects. Its token acts only on your hands.",
     },
     {
       question: "When should I use engineering support?",
