@@ -113,7 +113,7 @@ const TopNavbar = () => {
               href={OFFERING_URLS.cloud}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1.5 inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border bg-background px-3 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:ml-2 xl:px-4"
+              className="ml-1.5 inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-oh-solid px-3 font-montserrat text-sm font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:ml-2 xl:px-4"
             >
               Open Console
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -183,7 +183,7 @@ const TopNavbar = () => {
                     href={OFFERING_URLS.cloud}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border bg-background px-4 font-montserrat text-sm font-semibold text-foreground focus:border-green-500/50 focus:text-oh-accent"
+                    className="mt-2 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-oh-solid px-4 font-montserrat text-sm font-semibold text-black focus:bg-green-400 focus:text-black"
                   >
                     Open Console
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
