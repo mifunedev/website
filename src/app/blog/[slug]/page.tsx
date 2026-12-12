@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowLeft, ArrowRight, BookOpen, Clock, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Clock, Layers, Wrench } from "lucide-react";
 import "./code-highlight.css";
 import TopNavbar from "@/components/nav/TopNavBar";
 import BlogCard, { type BlogCardSummary } from "@/components/cards/BlogCard";
@@ -11,6 +11,7 @@ import { ImageWithPreview } from "@/components/ui/ImageWithPreview";
 import { MarkdownContent } from "@/components/ui/MarkdownContent";
 import {
   estimateReadingMinutes,
+  extractH2Headings,
   getAllPostSlugs,
   getPostBySlug,
   getRelatedPosts,
@@ -109,6 +110,7 @@ export default async function BlogPost({ params }: Props) {
   }
 
   const readingMinutes = estimateReadingMinutes(post.content);
+  const headings = extractH2Headings(post.content);
   const relatedPosts: BlogCardSummary[] = getRelatedPosts(post, 3).map(
     (relatedPost) => ({
       slug: relatedPost.slug,
@@ -141,7 +143,7 @@ export default async function BlogPost({ params }: Props) {
         className="relative min-h-screen overflow-x-clip scroll-mt-20 bg-background"
       >
         <div className="pointer-events-none absolute inset-0 h-[50vh] bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-        <article className="container relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-28 sm:pt-32">
+        <article className="container relative z-10 mx-auto max-w-4xl px-4 pb-20 pt-28 sm:pt-32">
           <nav aria-label="Blog navigation" className="mb-6">
             <Link
               href="/blog"
@@ -236,6 +238,32 @@ export default async function BlogPost({ params }: Props) {
             />
           )}
 
+          {headings.length >= 3 && (
+            <nav
+              aria-label="On this page"
+              className="mb-10 rounded-2xl border border-border bg-card/70 p-4 sm:p-5"
+            >
+              <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                On this page
+              </p>
+              <ol className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                {headings.map((heading, index) => (
+                  <li key={heading.id}>
+                    <a
+                      href={`#${heading.id}`}
+                      className="inline-flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 font-montserrat text-sm text-foreground/85 transition-colors hover:bg-muted/60 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus motion-reduce:transition-none"
+                    >
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="leading-snug">{heading.text}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+
           <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:font-space prose-headings:tracking-tight prose-headings:text-foreground prose-p:text-foreground/90 prose-li:text-foreground/90 prose-strong:text-foreground prose-a:text-oh-accent prose-a:underline-offset-4 prose-blockquote:border-oh-accent/50 prose-blockquote:text-foreground/85 prose-code:text-foreground prose-th:text-foreground prose-td:text-foreground/90">
             <MarkdownContent content={post.content} />
           </div>
@@ -286,6 +314,13 @@ export default async function BlogPost({ params }: Props) {
                 >
                   <Layers className="h-4 w-4 text-oh-accent" aria-hidden="true" />
                   Mifune Console pricing &amp; 12 free hours
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-background px-4 py-2 font-montserrat text-sm font-medium text-foreground transition-colors hover:border-green-500/45 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus motion-reduce:transition-none"
+                >
+                  <Wrench className="h-4 w-4 text-oh-accent" aria-hidden="true" />
+                  Engineering support
                 </Link>
                 <Link
                   href="/blog"

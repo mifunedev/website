@@ -20,6 +20,19 @@ interface MarkdownContentProps {
   content: string;
 }
 
+function slugifyHeading(text: string): string {
+  return text
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_~]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 function extractText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") {
     return String(node);
@@ -92,7 +105,44 @@ function CodeBlockWithCopy({
 }
 
 export function MarkdownContent({ content }: MarkdownContentProps) {
+  const h2Counts = new Map<string, number>();
+  const h3Counts = new Map<string, number>();
+
+  const nextHeadingId = (counts: Map<string, number>, children: ReactNode) => {
+    const baseId = slugifyHeading(extractText(children));
+    if (!baseId) {
+      return undefined;
+    }
+    const count = (counts.get(baseId) ?? 0) + 1;
+    counts.set(baseId, count);
+    return count === 1 ? baseId : `${baseId}-${count}`;
+  };
+
   const components: Partial<Components> = {
+    h2({ className, children, id, ...props }) {
+      const headingId = id ?? nextHeadingId(h2Counts, children);
+      return (
+        <h2
+          {...props}
+          id={headingId}
+          className={["scroll-mt-24", className].filter(Boolean).join(" ")}
+        >
+          {children}
+        </h2>
+      );
+    },
+    h3({ className, children, id, ...props }) {
+      const headingId = id ?? nextHeadingId(h3Counts, children);
+      return (
+        <h3
+          {...props}
+          id={headingId}
+          className={["scroll-mt-24", className].filter(Boolean).join(" ")}
+        >
+          {children}
+        </h3>
+      );
+    },
     pre({ node, children, ...props }) {
       const child = node?.children[0];
       const isMermaid =

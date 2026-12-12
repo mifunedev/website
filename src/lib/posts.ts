@@ -87,6 +87,73 @@ export function getPostBySlug(slug: string): Post | null {
   }
 }
 
+export function slugifyHeading(text: string): string {
+  return text
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[`*_~]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function extractH2Headings(content: string): { text: string; id: string }[] {
+  const headings: { text: string; id: string }[] = [];
+  const seen = new Map<string, number>();
+  const lines = content.split(/\r?\n/);
+  let fenceChar: '`' | '~' | null = null;
+  let fenceLength = 0;
+
+  for (const line of lines) {
+    const trimmed = line.trimStart();
+    if (fenceChar) {
+      const closeMatch = trimmed.match(/^(`{3,}|~{3,})\s*$/);
+      if (
+        closeMatch &&
+        closeMatch[1][0] === fenceChar &&
+        closeMatch[1].length >= fenceLength
+      ) {
+        fenceChar = null;
+        fenceLength = 0;
+      }
+      continue;
+    }
+
+    const openMatch = trimmed.match(/^(`{3,}|~{3,})/);
+    if (openMatch) {
+      fenceChar = openMatch[1][0] as '`' | '~';
+      fenceLength = openMatch[1].length;
+      continue;
+    }
+
+    const h2Match = line.match(/^##\s+(.+?)\s*#*\s*$/);
+    if (!h2Match) {
+      continue;
+    }
+
+    const rawText = h2Match[1].trim();
+    const text = rawText
+      .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[`*_~]/g, '')
+      .trim();
+    const baseId = slugifyHeading(rawText);
+    if (!baseId) {
+      continue;
+    }
+
+    const count = (seen.get(baseId) ?? 0) + 1;
+    seen.set(baseId, count);
+    const id = count === 1 ? baseId : `${baseId}-${count}`;
+    headings.push({ text, id });
+  }
+
+  return headings;
+}
+
 export function estimateReadingMinutes(content: string): number {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 220));
