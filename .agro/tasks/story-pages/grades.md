@@ -186,4 +186,33 @@ Change: the operator stated (2026-12-12) that spend alerts exist and belong in t
 
 Change: the operator clarified decision C (one sign-up entry point for a free and a paid start; "Start free" and "Buy credit" are labels on that one path, not two funnels). Rubric v6 (`b24cea1`) asked for both calls to action, so v7 replaces that in the Purpose and the C11 1 anchor.
 Graders stopped: R0v6-G1, R0v6-G2, R0v6-G3, R0v6-G4. Reports received before the stop: none.
-Action: dispatched round 0 again under rubric v7 (Round 0-v7 on `0ceb910`). No discarded score enters a statistic. No round 1 ran under v5, so no dispatch is discarded. Round 0-v6 re-grades the baseline `0ceb910` before round 1.
+Action: dispatched round 0 again under rubric v7 (Round 0-v7 on `0ceb910`). No discarded score enters a statistic.
+
+## Round 0-v7 (rubric v7)
+
+Artifact: website `0ceb91036af6cb245aa266b792973db72845507b` (PR #153 baseline). Rubric: v7 at `252da17ab5c822757ec5f9a3ab83fb62e50f235e`.
+Edits since the previous round: none (baseline re-grade under v7)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v7-G1 | 1 | 0.635 |
+| R0v7-G2 | 1 | 0.592 |
+| R0v7-G3 | 1 | 0.581 |
+| R0v7-G4 | 1 | 0.630 |
+| R0v7-G5 | 2 | 0.564 |
+| R0v7-G6 | 2 | 0.604 |
+| R0v7-G7 | 2 | 0.541 |
+| R0v7-G8 | 2 | 0.618 |
+| R0v7-G9 | 2 | 0.615 |
+| R0v7-G10 | 2 | 0.604 |
+
+n: 10 · mean: 0.598 · min: 0.541 · max: 0.635 · sd: 0.030
+
+Arithmetic check: reports.mjs all ok. Batches: G1–G4 ran while the CONVERT-R1 worker held the fifth slot; G5 joined batch 2.
+Mean per criterion: C1 0.665 · C2 0.435 · C3 0.842 · C4 0.355 · C5 0.615 · C6 0.815 · C7 0.920 · C8 0.903 · C9 0.938 · C10 0.675 · C11 0.388
+First-gap counts: C11 10/10.
+Top gaps: C11 (0.20 × 0.612 = 0.122), C2 (0.15 × 0.565 = 0.085), C4 (0.11 × 0.645 = 0.071), C5 (0.11 × 0.385 = 0.042), C1 (0.10 × 0.335 = 0.034).
+Outliers (median 0.604): G7 0.541. Its reasons apply the v7 C2 and C3 anchors to the "sends no alert" line and the D4 footnote, both true at `0ceb910`. It stands.
+Verified findings: at `0ceb910` the D4 footnote "Each member joins through closed-beta review." (`src/config/pricing-copy.ts` L287) contradicts decision C; F-2 (`src/data/faqs.ts`) and `public/llm.txt` say the budget field sends no alert, and no spend alert sits next to the cap; no single sign-up entry point explains the free and paid outcomes; the operator positioning is absent (fixed later). CONVERT-R1 targets the open ones.
+Rejected findings: none new.
+Decision: continue. Round 1 (rubric v7) grades the head after CONVERT-R1 and the hand re-verify. No round 1 ran under v5, so no dispatch is discarded. Round 0-v6 re-grades the baseline `0ceb910` before round 1.
