@@ -9,8 +9,8 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Severity | Location | Finding | Status |
 | --- | --- | --- | --- | --- |
 | T-1 | P1 | `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx` | Missing reading-time badge, copy buttons on fenced code blocks, responsive table/image wrappers, "Keep reading" related-posts section, and `44px+` touch targets. | Fixed in Stage 0 (`1b73bf6`). |
-| T-2 | P2 | `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/lib/posts.ts` | Multi-section tutorials lacked heading anchor IDs (`scroll-mt-24`) and an in-page "On this page" jump nav; desktop `<article>` width `max-w-5xl` was wider than optimal reading measure; Next steps strip omitted `/services`. | Fixed in Post 1 Round 1 fix commit. |
-| T-3 | P2 | `src/components/ui/MermaidDiagram.tsx` | Mermaid diagrams render inside a dark card container in light mode. | Deferred (template polish; zero contrast failure, readable in both themes). |
+| T-2 | P2 | `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/lib/posts.ts` | Multi-section tutorials lacked heading anchor IDs (`scroll-mt-24`) and an in-page "On this page" jump nav; desktop `<article>` width `max-w-5xl` was wider than optimal reading measure; Next steps strip omitted `/services`. | Fixed in Post 1 Round 1 fix (`ce68280`). |
+| T-3 | P0 | `src/components/ui/MermaidDiagram.tsx`, `src/components/ui/MarkdownContent.tsx` | Mermaid diagrams rendered concurrently with hardcoded dark styling, fragile regex sizing that could leave tall empty vertical containers or invisible visuals, and `String(children)` extraction in `MarkdownContent.tsx`. | Fixed in Post 2 Round 1 fix (serialized renders, `useTheme()` light/dark palettes, `DOMParser` `viewBox`/`preserveAspectRatio`/`aspect-ratio`/`max-height` sizing, `extractText`, scratch-DOM cleanup). |
 
 ---
 
@@ -31,3 +31,23 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | --- | --- | --- | --- |
 | ED-1 | First-person voice & tooling examples | `posts/voice-control-coding-agents-tailscale-ssh.md:10,33,70,87` | Preserved the author's first-person voice, `Grokbot` / `Antigravity` harness examples, `mifunetu` project name, and `mifune` Linux account example. Operator to decide if any personal-setup names should ever be generalized. |
 | ED-2 | External `Grok Bot` vs `Grokbot` brand casing | `posts/voice-control-coding-agents-tailscale-ssh.md:66` | Normalized prose to `Grokbot` for internal consistency while leaving the external documentation link title `[Grok Bot private network setup]` verbatim. Operator to confirm preferred spelling. |
+
+---
+
+## Post 2: `coding-agent-brain-and-hand`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P2-1 | P1 | `posts/coding-agent-brain-and-hand.md:47,64` (was `:38,53` at `35338f2`) | Line 53 linked to a stale GitHub `development`-branch path (`.agro/skills/sandbox/references/hands.md#choose-when`), and line 38 linked to mutable `development`-branch `docs/lifecycle-commands.md`. | Replaced both with canonical on-site docs links (`/docs/agro/lifecycle-commands` and `/docs/console/nodes#brain-and-hands`). |
+| P2-2 | P1 | `posts/coding-agent-brain-and-hand.md:12,72-77` (was `:15` at `35338f2`) | Opening omitted that only persistent Hands have a data volume and can pause/fork (disposable Hands cannot pause or fork per `content/docs/console/nodes.md:80,104`), and no concrete `agro hands` CLI commands were shown. | Clarified persistent vs. disposable Hand rules on line 12 and added copyable `agro hands fork/pause/resume/destroy` commands on lines 72–77. |
+| P2-3 | P1 | `posts/coding-agent-brain-and-hand.md:90-100` (was `:72` at `35338f2`) | Post ended with an unframed bare link (`/blog/run-agro-on-mifune-console`) and lacked contextual bridges to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) or self-hosted AGRO (`curl`, `/docs/agro/intro`). | Replaced bare trailing link with `## Start with Brain + Hands` (lines 90–100) linking Mifune Console (`12 free hours`, `/pricing`, `/blog/run-agro-on-mifune-console`, `/docs/console/nodes#brain-and-hands`) and self-hosted AGRO (`curl` block + `/docs/agro/intro` + `/blog/agro-getting-started`). |
+| P2-4 | P1 | `posts/coding-agent-brain-and-hand.md:31-37,43-45,60-65` | Only two `##` headings (suppressing "On this page" TOC), no Brain-vs-Hand / Worktree-vs-Fork comparison table, prose-buried rehearsal steps, bare trailing links, and an unheaded pivot to parallel Herdr workflows. | Added 5-row canonical comparison table (lines 31–37), numbered 3-step rehearsal (lines 43–45), wove Anthropic link inline (line 29), and added `## Git worktrees vs. hand forks for parallel work` (line 60). |
+| P2-5 | P2 | `posts/coding-agent-brain-and-hand.md:7` (was `:7-10` at `35338f2`) | Legacy inline `author:` frontmatter dropped `author.url` in `BlogPosting` JSON-LD and header byline. | Normalized to `authors: ["ryan"]` matching `src/config/authors.ts`. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-3 | First-person speculative workflow & `$120` invoice anecdote | `posts/coding-agent-brain-and-hand.md:43,58,62-64` | Preserved the author's first-person hypothetical workflow ("I'd use worktrees...", "One workflow I'd try...") and `$120` invoice rehearsal example verbatim. Operator to decide if speculative phrasing should later be updated once that workflow is standardized. |

@@ -145,10 +145,12 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     },
     pre({ node, children, ...props }) {
       const child = node?.children[0];
-      const isMermaid =
-        child?.type === "element" &&
-        child.tagName === "code" &&
-        String(child.properties?.className ?? "").includes("language-mermaid");
+      const cls =
+        child?.type === "element" && child.tagName === "code"
+          ? child.properties?.className
+          : undefined;
+      const classText = Array.isArray(cls) ? cls.join(" ") : String(cls ?? "");
+      const isMermaid = classText.includes("language-mermaid");
 
       if (isMermaid) {
         return <>{children}</>;
@@ -159,7 +161,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     code({ className, children, ...props }) {
       const match = /language-(\w+)/.exec(className || "");
       const language = match ? match[1] : "";
-      const codeString = String(children).replace(/\n$/, "");
+      const codeString = extractText(children).replace(/\n$/, "");
 
       if (language === "mermaid") {
         return <MermaidDiagram chart={codeString} />;
