@@ -1,0 +1,30 @@
+grader: R3-G10
+score: 0.936
+C1: 0.950 — Above-the-fold copy on `/`, `/pricing`, `/services`, and `/blog` clearly states dedicated cloud VMs, BYO harness/subscription, idle auto-pause, and Apache-2.0 self-host vs. Console paths; on smaller viewports the homepage self-host AGRO card sits slightly below the fold.
+C2: 0.940 — Interactive diagrams (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `FleetCalculator`, `SupportScopePreview`, `OpenSourceShowcase`, `HarnessCardsGrid`) label explicit `vCPU`/`GB RAM`/`GB SSD`/`/hr` units and respond interactively; only `hand-dev-api` is interactive in `ConsoleHeroPreview`.
+C3: 0.900 — Primary/secondary CTA hierarchy and dead-end fixes cover all routes including `/blog/[slug]` and `/docs/agro/harnesses/overview`, but `START_PATH_NOTE` (`"closed-beta application"` vs `"short access review"`) and long `buyCreditLink()` copy remain pending operator decisions, and the harnesses overview Next Steps omits the access-review and `$10` PAYG stages.
+C4: 0.950 — All rates, `$0` queued/building time, `3 free paused days/mo`, `8 GB` `$56/UTC month` cap, spend alerts, auto top-up limits, SSH key rules, and competitor trade-offs align with `@mifunedev/pricing` and `pricing-copy.ts`, with minor repetition of the auto-pause example on `/pricing`.
+C5: 0.930 — All public routes emit unique titles, descriptions, canonicals, OG/Twitter tags, valid JSON-LD (`BreadcrumbList`, `CollectionPage`/`Blog`, multi-author `BlogPosting`), clean heading hierarchy, Next.js `<Link>` nav, and `!post.archived` sitemap filtering; `organizationSchema()` retains `areaServed: "US"` (open operator decision) and pricing routes rely on inherited OG images.
+C6: 0.940 — Both `public/llms.txt` and `public/llm.txt` are generated identically from shared 12-harness (`src/config/harnesses.ts`) and pricing sources with atomic declarative bullets and aligned SSH-key facts; a few `llms.txt` bullets remain multi-sentence and the self-host `curl` command is omitted from `llms.txt`.
+C7: 0.930 — Touch targets (`min-h-11`), `motion-reduce` guards, scoped `.blog-content` headings, `text-oh-accent` contrast, and responsive layouts are applied across routes, with minor polish remaining on `/blog/[slug]` author focus ring offset and narrow `375px` table column density in `CompareTable`.
+C8: 0.900 — Plain-English STE prose, active voice, and doc reference pills make pages scannable, with mild residual repetition of start-path copy across hero and `CTASection` and one 60-word multi-clause bullet in `public/llms.txt`.
+C9: 1.000 — All 20+ spot-checked `ff8e05a` file:line citations in `.agro/tasks/website-launch-design/flaw-register.md` accurately match the baseline revision with zero errors.
+C10: 0.950 — `flaw-register.md` follows the `P0`/`P1`/`P2` flaw-callout protocol across all evaluated routes and cleanly separates applied autonomous fixes from 5 explicit open operator decisions.
+top_gaps:
+1. C3 — `/pricing/compare` retains `"closed-beta application"` wording (`START_PATH_NOTE`) and long mobile CTA `"Add a payment method and buy credit from $10"` (open operator decisions), and `/docs/agro/harnesses/overview` Next Steps omits the short access review and `$10` PAYG upgrade stages.
+2. C2 — `ConsoleHeroPreview` only makes `hand-dev-api` interactive while `brain-main` and `hand-prod-api` remain static rows.
+3. C5 — `organizationSchema()` retains `areaServed: "US"` (open operator decision) and `/pricing` and `/pricing/compare` rely on inherited root OG images rather than explicit `openGraph.images`.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/docs/agro/harnesses/overview` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/app/docs/[[...slug]]/page.tsx:66-70` states `12 free hours and no card required` in the Next Steps block but omits the short access review and `$10` Pay-As-You-Go upgrade stages present on `/` and `/pricing`.
+- **User / conversion impact:** Docs visitors evaluating harnesses see only the free-tier stage rather than the complete three-stage evaluation-to-paid path.
+- **Recommended fix:** Append `"after a short access review, then Pay-As-You-Go credit from $10"` to the Next Steps sentence. Autonomous fix (no operator decision required).
+
+- **Severity:** `P2`
+- **Route & viewport:** `/llms.txt` (AI crawlers / all viewports)
+- **Observed flaw:** `public/llms.txt` (`### 2. AGRO Open Source`) links to GitHub and docs but omits the self-host install command (`curl -fsSL https://mifune.dev/install.sh | bash`), and `- Persistent hands and workflow:` is a single 60-word multi-clause sentence.
+- **User / conversion impact:** AI answer engines cannot quote the self-host install command directly from `llms.txt`, and the long workflow bullet is harder to cite verbatim.
+- **Recommended fix:** Add the `curl` install command under `### 2. AGRO Open Source` and split `- Persistent hands and workflow:` into two short declarative sentences in `scripts/generate-llm-txt.mjs`. Autonomous fix (no operator decision required).

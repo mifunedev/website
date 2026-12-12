@@ -1,0 +1,30 @@
+grader: R3-G6
+score: 0.951
+C1: 0.950 — Above-the-fold heroes on /, /pricing, /services, and /blog state dedicated cloud VMs, idle auto-pause, BYO harness/subscription, Apache-2.0 self-host, and managed paths; minor density on /services and "AI account" wording on /pricing.
+C2: 0.960 — Interactive ConsoleHeroPreview, BrainAndHandsGraphic, PricingMeterPreview, SupportScopePreview, OpenSourceShowcase, and 12-harness grid teach the model with explicit vCPU/GB RAM/GB SSD/$/hr units and live state feedback.
+C3: 0.930 — Consistent primary/secondary CTAs, zero dead-ends across /blog/[slug] and /docs/agro/harnesses/overview, and clear 3-stage onboarding; minor friction remains in operator-locked closed-beta wording on /pricing/compare and long buyCreditLink CTA on mobile.
+C4: 0.960 — Rates, $0 queued/building time, 3 free paused days/mo, $56/UTC mo 8 GB ceiling, spend alerts, SSH key rules, FleetCalculator, and honest /pricing/compare trade-offs align with @mifunedev/pricing and pricing-copy.ts.
+C5: 0.950 — Unique titles, descriptions, canonicals, OG/Twitter tags, BreadcrumbList/FAQPage/Service/BlogPosting/CollectionPage JSON-LD, clean sitemap (!post.archived), Next.js Links, and fixed blog heading hierarchy; areaServed remains "US" pending operator approval.
+C6: 0.950 — Dual public/llms.txt and public/llm.txt parity, canonical 12-harness source in src/config/harnesses.ts, atomic billing bullets, and resolved paid-node SSH key rule; two workflow bullets in llms.txt remain multi-clause sentences.
+C7: 0.940 — 44px (min-h-11) targets, visible focus rings, scoped .blog-content headings, valid fallback OG images, flex-wrap headers, and reduced-motion guards on animations; a few interactive buttons still use transition-all without motion-reduce:transition-none.
+C8: 0.920 — Clear declarative prose with distinct section roles and inline doc links; mild multi-clause density persists in two llms.txt bullets and the /services hero lead.
+C9: 1.000 — All 15 spot-checked baseline file:line citations in flaw-register.md accurately match ff8e05a624d2edb75f9a7efc81523fba79f40edc.
+C10: 0.980 — flaw-register.md categorizes P0/P1/P2 flaws with route, viewport, file:line, impact, and applied status, and cleanly separates 5 open operator decisions without altering them.
+top_gaps:
+1. C3 — Unify "closed-beta application" in START_PATH_NOTE (src/config/pricing-copy.ts:58) with "short access review" and shorten buyCreditLink() (src/config/pricing-copy.ts:496-501) for mobile CTA ergonomics once operator approves.
+2. C1 — Tighten the /services hero lead sentence (src/app/services/page.tsx:175-180) and explicitly name "harness" alongside "AI account" in the /pricing hero lead (src/app/pricing/page.tsx:339-342).
+3. C5 — Confirm global vs. US scope for organizationSchema() areaServed (src/lib/schema.ts:54) with the operator and consider adding explicit alternates.canonical on src/app/page.tsx for symmetry with child routes.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/`, `/pricing`, `/services`, `/blog` (all viewports, `prefers-reduced-motion: reduce`)
+- **Observed flaw:** Interactive button classes in `src/sections/HeroSection.tsx:236`, `src/sections/OpenSourceShowcase.tsx:124`, `src/components/mocks/BrainAndHandsGraphic.tsx:265`, `src/components/pricing/PricingMeterPreview.tsx:137`, `src/components/support/SupportScopePreview.tsx:112`, `src/components/blog/BlogDirectory.tsx:178,196`, and `src/components/pricing/FleetCalculator.tsx:48` use `transition-all` without `motion-reduce:transition-none`.
+- **User / conversion impact:** Minor transition animations still run on state changes for users who enable reduced motion.
+- **Recommended fix:** Narrow `transition-all` to `transition-colors` or add `motion-reduce:transition-none` on those controls. No operator decision required.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/llms.txt` (AI crawlers / AEO)
+- **Observed flaw:** `public/llms.txt:248`, `261`, and `262` (`Funding`, `Supervision`, and `Persistent hands and workflow`) pack 3–4 distinct claims into single 45–60 word bullets.
+- **User / conversion impact:** Slightly reduces verbatim extractability for AI answer engines compared to shorter single-fact bullets.
+- **Recommended fix:** Split each bullet into two short declarative sentences in `scripts/generate-llm-txt.mjs` and regenerate `public/llms.txt` and `public/llm.txt`. No operator decision required.

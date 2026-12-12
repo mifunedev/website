@@ -163,3 +163,48 @@ Verified findings for Round 3 (final autonomous polish):
 Rejected findings: none.
 
 Decision: continue — Round 2 reached `mean: 0.942` (`sd: 0.005`, `delta: +0.070`, every criterion `>= 0.868`, zero P0s, zero citation errors), with `stats.mjs` returning `decision: continue` (`delta > spread`); proceed to Round 3 (final polish) to close residual P2 items and test convergence.
+
+## Round 3 (rubric v1)
+
+Artifact: `mifunedev/website@c7ae634ae3c07f4c8a8f06a4ffbcf73044f87ec4`. Rubric: v1 at `b28f83375464b64bf4fcb6e0109874f18c851fe1`.
+Edits since the previous round: Replaced nonexistent `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and added `motion-reduce:transition-none motion-reduce:transform-none` in `BlogCard.tsx`; added `sr-only` `<h2>` above the blog grid in `BlogDirectory.tsx`; added `min-h-11 py-4` and `focus-visible:ring-2` on `#hand-hours-slider` in `FleetCalculator.tsx`; added `motion-reduce:transition-none` in `mode-toggle.tsx` and `HeroSection.tsx`; added `12 free hours, no card required` cue in `/docs/agro/harnesses/overview` Next Steps block; added idle auto-pause above the fold and tightened hero leads on `/blog` and `/services`; logged all Round 3 autonomous fixes with verified `ff8e05a` citations in `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.953 |
+| R3-G2 | 1 | 0.954 |
+| R3-G3 | 1 | 0.955 |
+| R3-G4 | 1 | 0.943 |
+| R3-G5 | 1 | 0.960 |
+| R3-G6 | 2 | 0.951 |
+| R3-G7 | 2 | 0.954 |
+| R3-G8 | 2 | 0.950 |
+| R3-G9 | 2 | 0.952 |
+| R3-G10 | 2 | 0.936 |
+
+```text
+n: 10
+mean: 0.951
+min: 0.936
+max: 0.960
+sd: 0.007
+mean_prev: 0.942
+sd_prev: 0.005
+spread: 0.007
+delta: 0.009
+decision: continue
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000` on every report; zero outliers beyond `0.050` from median `0.953`).
+Mean per criterion: C1 0.952 · C2 0.956 · C3 0.930 · C4 0.965 · C5 0.948 · C6 0.948 · C7 0.940 · C8 0.920 · C9 0.998 · C10 0.972
+First-gap counts: C3 10/10
+Top gaps: C3 (0.011), C1 (0.007), C2 (0.005), C5 (0.005), C6 (0.005), C7 (0.005), C8 (0.005), C4 (0.004), C10 (0.002), C9 (0.000)
+
+Verified findings (remaining `P2` polish & operator-gated items; zero `P0` or `P1` flaws):
+- **Operator-gated (`C3`, named #1 gap by 10/10 graders):** Unifying `"closed-beta application"` (`START_PATH_NOTE` at `src/config/pricing-copy.ts:58`) with `"short access review"`, and shortening `buyCreditLink()` (`"Add a payment method and buy credit from $10"` at `src/config/pricing-copy.ts:496-501`) for narrow mobile buttons require operator approval (Decisions #4 and #5 in `flaw-register.md`).
+- **Operator-gated (`C5`, `C6`, `C10`):** Confirming `areaServed: "US"` vs global in `organizationSchema()` (`src/lib/schema.ts:54`), `"Reply within 24h"` SLA copy (`SupportScopePreview.tsx:175` and `CTASection.tsx:116,145-146`), and canonical `Antigravity` vs `Antigravity CLI` naming (Decisions #1, #2, #3 in `flaw-register.md`).
+- **Minor residual `P2` polish (non-blocking):** Splitting 2–3 remaining multi-clause bullets (`Funding`, `Metering`, `Persistent hands and workflow`) and adding the self-host `curl` command in `public/llms.txt`; adding the short access review and `$10` PAYG upgrade clause to `/docs/agro/harnesses/overview` Next Steps; adding `focus-visible:ring-2` to the error-alert `mailto:` link in `CTASection.tsx`; adding `motion-reduce:animate-none` to `dropdown-menu.tsx` and `motion-reduce:transition-none` to remaining `transition-all` buttons.
+
+Rejected findings: none.
+
+Decision: stop: STOP-OPERATOR — Round 3 reached the 3-round cap (`mean: 0.951`, `sd: 0.007`, `delta: +0.009` vs `spread: 0.007`, `+0.281` total gain over Round 0 baseline `0.670`), every criterion mean is `>= 0.920` with zero unresolved `P0`/`P1` flaws and zero citation errors, and the unanimous `#1` remaining gap (`C3`, 10/10 graders) is gated on open operator copy decisions.

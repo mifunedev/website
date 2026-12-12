@@ -1,0 +1,29 @@
+grader: R3-G1
+score: 0.953
+C1: 0.960 — Above-the-fold heroes on /, /pricing, /services, and /blog clearly state dedicated cloud VMs, BYO harness/subscription, idle auto-pause, and Apache-2.0 self-host paths; /pricing/compare omits a self-host cue above the fold.
+C2: 0.950 — Interactive previews (ConsoleHeroPreview, BrainAndHandsGraphic, OpenSourceShowcase, PricingMeterPreview, FleetCalculator, SupportScopePreview, HarnessCardsGrid) teach system mental models with explicit vCPU/RAM/SSD/hourly units; only one of three rows in ConsoleHeroPreview is interactive.
+C3: 0.940 — Every public route has clear primary/secondary CTA hierarchy, zero dead-ends, and consistent 12-free-hours-to-PAYG paths; minor copy inconsistency remains on /pricing/compare ("closed-beta application" vs "short access review", logged as operator decision).
+C4: 0.960 — All rates, monthly estimates, $0 queued/building time, 3 free paused days/mo, $56/UTC mo 8 GB cap, spend alerts, and zero per-seat fees derive from @mifunedev/pricing and match FleetCalculator and /pricing/compare.
+C5: 0.950 — Unique titles, descriptions, canonicals, OG/Twitter tags, valid JSON-LD (including BlogPosting multi-author and BreadcrumbList on /docs/*), clean heading hierarchy, and non-archived sitemap coverage across all routes; organizationSchema retains areaServed: "US" pending operator decision.
+C6: 0.950 — Both public/llms.txt and public/llm.txt match byte-for-byte, align on all 12 harnesses and paid-node SSH rules, include /services and /docs/agro/harnesses/overview, and use atomic bullets; a few bullets (Funding, Persistent hands) remain slightly multi-clause.
+C7: 0.940 — Responsive layouts, light/dark contrast, min-h-11 touch targets (including FleetCalculator slider and icon buttons), focus-visible rings, and reduced-motion guards are applied broadly; a few interactive buttons still use transition-all without motion-reduce:transition-none.
+C8: 0.920 — Concise, declarative, scannable prose across marketing routes and docs without jargon padding; a few multi-clause bullets in public/llms.txt could be tightened further.
+C9: 1.000 — All 9 spot-checked baseline file:line citations in flaw-register.md accurately match commit ff8e05a624d2edb75f9a7efc81523fba79f40edc.
+C10: 0.980 — flaw-register.md systematically categorizes P0/P1/P2 flaws with route, viewport, impact, and concrete fixes, cleanly separating applied autonomous fixes from 5 open operator decisions.
+top_gaps:
+1. C3 — START_PATH_NOTE on /pricing/compare still says "closed-beta application" instead of "short access review", and buyCreditLink() stays long on narrow mobile viewports (both awaiting operator decision).
+2. C2 — ConsoleHeroPreview on / makes only hand-dev-api interactive while brain-main and hand-prod-api remain static rows.
+3. C1 — /pricing/compare hero omits an above-the-fold Apache-2.0 self-host cue (present on /, /pricing, /services, and /blog).
+citation_errors: none
+
+flaws:
+- Severity: P2
+  Route & viewport: `/`, `/pricing` (`HeroSection.tsx`, `BrainAndHandsGraphic.tsx`, `OpenSourceShowcase.tsx`) (all viewports, reduced-motion)
+  Observed flaw: Interactive card buttons (`HeroSection.tsx:239`, `BrainAndHandsGraphic.tsx:233`, `OpenSourceShowcase.tsx:125`) use `transition-all` without `motion-reduce:transition-none`.
+  User / conversion impact: Minor unnecessary transition animation for users with `prefers-reduced-motion: reduce`.
+  Recommended fix: Append `motion-reduce:transition-none` to those button class strings (autonomous fix).
+- Severity: P2
+  Route & viewport: `/llms.txt` (AI answer engines)
+  Observed flaw: `Funding` and `Persistent hands and workflow` bullets in `public/llms.txt` pack multiple clauses (~55–65 words each) into single list items.
+  User / conversion impact: Slightly harder for answer engines to quote one isolated fact verbatim without truncation.
+  Recommended fix: Split each into 2–3 shorter declarative sentences or sub-bullets in `scripts/generate-llm-txt.mjs` (autonomous fix).

@@ -1,0 +1,30 @@
+grader: R3-G7
+score: 0.954
+C1: 0.950 — All primary routes surface dedicated VMs, BYO harness/subscription, idle auto-pause, and Apache-2.0 self-hosting above the fold; `/services` hero copy is slightly dense and lacks a direct self-host link.
+C2: 0.960 — All interactive previews (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `SupportScopePreview`, `OpenSourceShowcase`, `HarnessCardsGrid`) label vCPU/RAM/SSD/hourly units explicitly and give immediate feedback.
+C3: 0.930 — Clear primary/secondary CTA hierarchy and zero dead-ends across all routes including `/blog/[slug]` and `/docs/agro/harnesses/overview`; minor wording drift (`closed-beta application` vs. `short access review`) and long `buyCreditLink()` label remain pending operator approval, and the docs Next Steps block omits the access-review and `$10` PAYG steps.
+C4: 0.980 — All rates, `$0` queued time, `3 free paused days/mo`, `$56/UTC month` 8 GB cap, spend alerts, SSH key rules, interactive estimator, and `/pricing/compare` trade-offs align with `@mifunedev/pricing` and `pricing-copy.ts`.
+C5: 0.950 — Unique metadata, canonicals, OG/Twitter tags, JSON-LD (`Service`, `SoftwareSourceCode`, `FAQPage`, `BreadcrumbList`, `BlogPosting`, `CollectionPage`), heading hierarchy, and filtered `sitemap.ts`/`robots.ts` cover all routes; `areaServed: "US"` remains pending operator confirmation.
+C6: 0.950 — `public/llms.txt` and `public/llm.txt` are generated from shared 12-harness and pricing sources with atomic declarative bullets and matching SSH/pricing facts; a few FAQ answers open with context-dependent "Yes."/"No." leads.
+C7: 0.940 — Scoped `.blog-content` headings, `min-h-11` touch targets (including the pricing slider), visible focus rings, `text-oh-accent` contrast, and `motion-reduce` guards cover primary routes; minor `transition-all` buttons and tight 375px compare-table columns remain.
+C8: 0.920 — Prose is scannable, active, and non-repetitive across routes; `/services` hero opens with a 29-word compound sentence and two `public/llms.txt` bullets (`Funding`, `Persistent hands and workflow`) remain 55–62 words long.
+C9: 1.000 — All 10+ spot-checked `flaw-register.md` citations against baseline `ff8e05a624d2edb75f9a7efc81523fba79f40edc` match exact file paths, line ranges, and claims.
+C10: 0.980 — `flaw-register.md` categorizes `P0`/`P1`/`P2` flaws with routes, viewports, impacts, and fixes while cleanly separating five open operator decisions in Section 3.
+top_gaps:
+1. C3 — `/pricing/compare` still uses `"closed-beta application"` vs. `"short access review"` and a long mobile `buyCreditLink()` label (pending operator decisions), and `/docs/agro/harnesses/overview` Next Steps omits the access-review and `$10` PAYG upgrade steps.
+2. C1 — `/services` packs five differentiators into one 29-word hero sentence without an above-the-fold self-host link, and the `/` self-host `curl` card sits below the two-column hero grid.
+3. C5 — `organizationSchema()` hardcodes `areaServed: "US"` (pending operator decision), and `/`, `/pricing`, and `/pricing/compare` rely on implicit layout/file-convention defaults for canonical or OG image tags.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/docs/agro/harnesses/overview` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/app/docs/[[...slug]]/page.tsx:66-70` mentions `12 free hours` and no card required in the Next Steps block, but omits the short access review and Pay-As-You-Go upgrade from `$10`.
+- **User / conversion impact:** Docs visitors who enter via harness pages do not see the full three-stage onboarding expectation (review -> free hours -> `$10+` PAYG) before clicking through to Console.
+- **Recommended fix:** Add a concise second clause or sentence stating the short access review and PAYG credit from `$10` using `TOP_UP_AMOUNTS_USD[0]`. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/services` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/app/services/page.tsx:134-139` packs five differentiators into a single 29-word opening sentence without linking the self-host path.
+- **User / conversion impact:** Slows under-10-second scanning and adds friction for readers who want to jump straight to self-hosted AGRO docs.
+- **Recommended fix:** Split the opening sentence into two short STE declarative sentences and link `Apache-2.0 AGRO` to `/docs/agro/intro`. Autonomous fix.
