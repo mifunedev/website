@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { createRelativeLink } from "fumadocs-ui/mdx";
 import {
   DocsBody,
@@ -10,6 +12,7 @@ import {
 import { getMDXComponents } from "@/components/docs/mdx-components";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
+import { OFFERING_URLS } from "@/config/offerings";
 import { breadcrumbSchema } from "@/lib/schema";
 import { source } from "@/lib/source";
 import { HarnessCardsGrid } from "@/sections/AgentPickerSection";
@@ -51,6 +54,49 @@ export default async function Page({ params }: Props) {
               a: createRelativeLink(source, page),
             })}
           />
+          {isHarnessesOverview ? (
+            <section
+              aria-label="Next steps"
+              className="not-prose mt-10 rounded-2xl border border-border bg-card p-6 shadow-sm"
+            >
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent">
+                Next steps
+              </p>
+              <h2 className="mt-2 font-montserrat text-xl font-bold text-foreground">
+                Run any supported harness in a persistent workspace
+              </h2>
+              <p className="mt-2 font-montserrat text-sm leading-relaxed text-foreground/80">
+                Bring your own harness and model subscription on Mifune Console,
+                or self-host AGRO under Apache-2.0.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href={OFFERING_URLS.cloud}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-oh-solid px-5 py-2.5 font-montserrat text-sm font-semibold text-black shadow-sm transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  Start free on Mifune Console
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                <Link
+                  href="/pricing"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 py-2.5 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  See pricing
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/docs/agro/intro"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 py-2.5 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  Self-host AGRO (Apache-2.0)
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </section>
+          ) : null}
         </DocsBody>
       </DocsPage>
     </>

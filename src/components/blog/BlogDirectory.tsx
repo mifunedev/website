@@ -75,11 +75,11 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
               className="relative block aspect-video w-full overflow-hidden border-b border-border bg-muted/40 lg:aspect-auto lg:min-h-80 lg:border-b-0 lg:border-r focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oh-focus"
             >
               <Image
-                src={featuredPost.coverImage || "/images/placeholder-blog.jpg"}
+                src={featuredPost.coverImage || "/brand/mifune/og-1200x630.png"}
                 alt={featuredPost.title}
                 fill
                 priority
-                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
                 sizes="(max-width: 1024px) 100vw, 55vw"
               />
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-oh-solid px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-black shadow-md">

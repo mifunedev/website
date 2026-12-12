@@ -113,8 +113,9 @@ export default function BlogIndex() {
               </h1>
               <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
                 Engineering notes on running coding agents in isolated
-                workspaces and dedicated cloud VMs, covering AGRO, Mifune
-                Console, sandbox security, and unattended workflows.
+                workspaces and dedicated cloud VMs, covering Mifune Console,
+                Apache-2.0 self-hosted AGRO, sandbox security, and unattended
+                workflows with your own harness and subscription.
               </p>
             </div>
 

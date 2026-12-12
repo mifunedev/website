@@ -79,15 +79,35 @@ test("llm.txt and llms.txt list services and harnesses overview under Website", 
 });
 
 test("llm.txt and llms.txt state auto-pause and brain and hands", () => {
-  const autoPause = `Auto-pause is on by default: an idle node pauses after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes; paid nodes set up to ${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} minutes or off; an org holds at most ${PAUSED_NODE_CAP_PER_ORG} paused nodes. Wake on request is opt-in per node. Spend alerts: each org admin and each verified billing account manager gets an email when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.`;
+  const autoPause = `- Auto-pause: Auto-pause is on by default: an idle node pauses after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes; paid nodes set up to ${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} minutes or off; an org holds at most ${PAUSED_NODE_CAP_PER_ORG} paused nodes. Wake on request is opt-in per node.`;
+  const spendAlerts = `- Spend alerts: Each org admin and each verified billing account manager gets an email when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.`;
   const brainAndHands =
-    "Brain and hands: a lights-out software factory in the cloud. A brain node runs the orchestrator agent on your own subscription or API key and creates disposable or persistent hand nodes with a scoped token, so heavy work does not starve the brain. On the brain, a supervisor agent gives each task its own advisor tab, checks progress with bounded monitors, and directs a compaction at a clean seam when the context of an advisor fills, and one brain can act as the operator for the supervisor of another brain. A persistent hand holds many projects at ~/projects/<owner>/<repo>, and you can pause, resume, or fork it. A typical journey: build an MVP on a hand as your dev environment and serve it as an app, fork it into a prod hand, set up your own CI/CD, promote the app to the prod hand and publish it on your own custom domain, and move parts to managed services after light traction. Control hands from the brain or a laptop, and share them across your org. No per-seat fee: invite your whole team free, one shared wallet.";
+    "- Brain and hands: A lights-out software factory in the cloud. A brain node runs the orchestrator agent on your own subscription or API key and creates disposable or persistent hand nodes with a scoped token, so heavy work does not starve the brain.";
+  const supervision =
+    "- Supervision: On the brain, a supervisor agent gives each task its own advisor tab, checks progress with bounded monitors, and directs a compaction at a clean seam when the context of an advisor fills, and one brain can act as the operator for the supervisor of another brain.";
+  const persistentHands =
+    "- Persistent hands and workflow: A persistent hand holds many projects at ~/projects/<owner>/<repo>, and you can pause, resume, or fork it. A typical journey: build an MVP on a hand as your dev environment and serve it as an app, fork it into a prod hand, set up your own CI/CD, promote the app to the prod hand and publish it on your own custom domain, and move parts to managed services after light traction.";
+  const teamSharing =
+    "- Team sharing and seats: Control hands from the brain or a laptop, and share them across your org. No per-seat fee: invite your whole team free, one shared wallet.";
   assert.equal(
     autoPause,
-    "Auto-pause is on by default: an idle node pauses after 30 minutes; paid nodes set up to 1,440 minutes or off; an org holds at most 3 paused nodes. Wake on request is opt-in per node. Spend alerts: each org admin and each verified billing account manager gets an email when the balance covers less than 24 hours of spend, and when auto top-up reaches its monthly limit.",
+    "- Auto-pause: Auto-pause is on by default: an idle node pauses after 30 minutes; paid nodes set up to 1,440 minutes or off; an org holds at most 3 paused nodes. Wake on request is opt-in per node.",
+  );
+  assert.equal(
+    spendAlerts,
+    "- Spend alerts: Each org admin and each verified billing account manager gets an email when the balance covers less than 24 hours of spend, and when auto top-up reaches its monthly limit.",
   );
   for (const [label, content] of TARGETS) {
-    assert.ok(content.includes(`\n${autoPause}\n${brainAndHands}\n`), `${label} lacks the auto-pause and brain and hands lines`);
+    for (const line of [
+      autoPause,
+      spendAlerts,
+      brainAndHands,
+      supervision,
+      persistentHands,
+      teamSharing,
+    ]) {
+      assert.ok(content.includes(`\n${line}\n`), `${label} lacks line: ${line}`);
+    }
   }
 });
 

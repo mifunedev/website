@@ -106,7 +106,7 @@ export default async function BlogPost({ params }: Props) {
       <JsonLd data={blogPostingSchema(post)} />
       <JsonLd
         data={breadcrumbSchema([
-          { name: "Home", url: SITE_URL },
+          { name: "Mifune", url: SITE_URL },
           { name: "Blog", url: `${SITE_URL}/blog` },
           { name: post.title, url: `${SITE_URL}/blog/${post.slug}` },
         ])}
@@ -123,7 +123,7 @@ export default async function BlogPost({ params }: Props) {
         <article className="container relative z-10 mx-auto max-w-5xl px-4 py-32">
           <header className="mb-12">
             {post.categories && (
-              <div className="mb-4 flex gap-2">
+              <div className="mb-4 flex flex-wrap gap-2">
                 {post.categories.map((cat) => (
                   <span
                     key={cat}
@@ -138,14 +138,14 @@ export default async function BlogPost({ params }: Props) {
               {post.title}
             </h1>
 
-            <div className="flex items-center font-montserrat text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-y-2 font-montserrat text-muted-foreground">
               {post.authors?.map((author) => (
                 <a
                   key={author.key}
                   href={author.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mr-6 flex items-center hover:text-oh-accent"
+                  className="mr-6 flex min-h-11 items-center rounded-md hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
                 >
                   <Image
                     src={author.imageUrl}
@@ -183,7 +183,7 @@ export default async function BlogPost({ params }: Props) {
               This post is archived and can be out of date.{" "}
               <Link
                 href="/blog"
-                className="font-medium text-foreground underline underline-offset-4 hover:text-oh-accent"
+                className="inline-flex min-h-11 items-center rounded-md font-medium text-foreground underline underline-offset-4 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
               >
                 Read current posts
               </Link>
