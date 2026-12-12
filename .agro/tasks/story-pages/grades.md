@@ -216,3 +216,7 @@ Outliers (median 0.604): G7 0.541. Its reasons apply the v7 C2 and C3 anchors to
 Verified findings: at `0ceb910` the D4 footnote "Each member joins through closed-beta review." (`src/config/pricing-copy.ts` L287) contradicts decision C; F-2 (`src/data/faqs.ts`) and `public/llm.txt` say the budget field sends no alert, and no spend alert sits next to the cap; no single sign-up entry point explains the free and paid outcomes; the operator positioning is absent (fixed later). CONVERT-R1 targets the open ones.
 Rejected findings: none new.
 Decision: continue. Round 1 (rubric v7) grades the head after CONVERT-R1 and the hand re-verify. No round 1 ran under v5, so no dispatch is discarded. Round 0-v6 re-grades the baseline `0ceb910` before round 1.
+
+## Rubric change to v8 (before round 1)
+
+Change: the operator decided onboarding-gate = B (2026-12-12): free and paid share one path through a short closed-beta review and the 12 free hours, then a payment method and at least $10 credit; a payment method stops free-hour use, removing it returns to the free hours left, and admins grant extra credit and nodes on request during evaluation. It supersedes the open paid sign-up of decision C. v8 changes the Purpose, the C5 D4 footnote and the C11 1 anchor. The weights do not change. No round 1 ran under v7, so no dispatch is discarded. Round 0-v8 re-grades the baseline `0ceb910` before round 1.
