@@ -19,7 +19,13 @@ import ConsoleStartButton from "@/components/ConsoleStartButton";
 import {
   consoleStartLink,
   homeConsoleCard,
+  homeFactoryCopy,
 } from "@/config/pricing-copy";
+import { AgentLogo, AGENTS } from "@/sections/AgentPickerSection";
+
+const FEATURED_HARNESSES = AGENTS.slice(0, 7);
+const { harnessesLabel, harnessesMoreLabel, harnessesMoreHref } =
+  homeFactoryCopy();
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -227,14 +233,41 @@ const HeroSection = () => {
               {consoleCard.summary}
             </p>
 
-            <div className="mx-auto mt-5 flex max-w-xl flex-col gap-1.5 rounded-xl border border-green-500/25 bg-green-500/8 px-4 py-3 text-left lg:mx-0">
-              <p className="font-montserrat text-sm font-semibold text-foreground sm:text-base">
-                {consoleCard.price}
-              </p>
-              <p className="font-montserrat text-sm text-muted-foreground">
-                Bring your own subscription or API key · Zero token markup · No
-                per-seat fee.
-              </p>
+            <div className="mx-auto mt-5 max-w-xl rounded-xl border border-green-500/25 bg-green-500/8 px-3.5 py-3 text-left lg:mx-0">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-oh-accent">
+                  {harnessesLabel}
+                </span>
+                <span className="font-montserrat text-xs text-muted-foreground">
+                  BYO subscription or API key · Zero token markup
+                </span>
+              </div>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {FEATURED_HARNESSES.map((harness) => (
+                  <Link
+                    key={harness.name}
+                    href={harnessesMoreHref}
+                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-border bg-background/85 px-2.5 py-1 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent ${focusRingClassName}`}
+                  >
+                    <AgentLogo
+                      logo={harness.logo}
+                      size={16}
+                      className="h-4 w-4"
+                    />
+                    <span>{harness.name}</span>
+                  </Link>
+                ))}
+                <Link
+                  href={harnessesMoreHref}
+                  className={`inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground ${focusRingClassName}`}
+                >
+                  {harnessesMoreLabel}
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
