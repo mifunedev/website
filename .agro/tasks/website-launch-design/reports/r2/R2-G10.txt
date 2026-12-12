@@ -1,0 +1,36 @@
+grader: R2-G10
+score: 0.941
+C1: 0.940 — All primary routes surface dedicated VMs, BYO harness/subscription, and self-hosted vs. Console paths above the fold; idle auto-pause is omitted above the fold on /services and /blog.
+C2: 0.950 — All six mental-model components display explicit vCPU/GB RAM/GB SSD/hourly units from cloud-pricing.ts with interactive feedback; only one row in ConsoleHeroPreview is interactive.
+C3: 0.920 — Every route presents a clear primary CTA, secondary path, and no dead-ends or self-links; closed-beta vs. short-access-review wording remains split (operator-owned) and /docs/agro/harnesses/overview Next Steps omits the 12-free-hours evaluation details.
+C4: 0.960 — Hourly rates, $0 queued/building time, 3 free paused days/mo, $56/UTC month 8 GB cap, spend alerts, SSH-key rules, and zero per-seat fees match @mifunedev/pricing across estimator and /pricing/compare.
+C5: 0.940 — Unique titles/descriptions, canonicals, OG/Twitter, valid JSON-LD (including docs BreadcrumbList and multi-author BlogPosting), clean archive-filtered sitemap.ts, and Next.js Link navigation; minor notes on operator-owned areaServed: "US" and SoftwareSourceCode vs. SoftwareApplication.
+C6: 0.950 — Both public/llms.txt and public/llm.txt emit identical declarative bullets with exact 12-harness parity to src/config/harnesses.ts and aligned SSH-key and pricing facts across pages and FAQs.
+C7: 0.910 — Touch targets (min-h-11), scoped .blog-content headings, focus rings, and motion-reduce guards cover primary controls; FleetCalculator.tsx:314 range input remains h-2 and mode-toggle.tsx:48-49 icon transitions lack motion-reduce.
+C8: 0.920 — Active-voice declarative prose and deduplicated pricing sections keep pages scannable; /services hero lead packs four differentiators into one 27-word compound sentence.
+C9: 0.980 — All 15+ spot-checked ff8e05a file:line citations in flaw-register.md verified accurate; minor note that Section 3 operator-decision citations reflect ff8e05a lines shifted after edits.
+C10: 0.950 — flaw-register.md follows the P0/P1/P2 protocol with route/viewport, impact, and concrete fixes, cleanly separating 5 open operator decisions; missed two minor residual C7 touch/motion items.
+top_gaps:
+1. C3 — Unify the operator-owned "closed-beta application" vs. "short access review" start-path wording and mention the 12-free-hours / no-card evaluation terms in the /docs/agro/harnesses/overview Next Steps block.
+2. C1 — Add a concise idle auto-pause cue above the fold on /services and /blog so all four core differentiators appear consistently across primary landing routes.
+3. C7 — Give the FleetCalculator.tsx:314 range slider a 44px vertical touch target on mobile 375px and add motion-reduce:transition-none to the Sun/Moon icon transforms in mode-toggle.tsx:48-49.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/pricing` (`mobile 375px`, `light` & `dark`)
+- **Observed flaw:** `src/components/pricing/FleetCalculator.tsx:314` renders `<input type="range" className="h-2 flex-1 cursor-pointer accent-green-500" />` without an expanded `44px` (`min-h-11`) touch target.
+- **User / conversion impact:** Harder for mobile visitors to grab and adjust workload hours in the pricing estimator.
+- **Recommended fix:** Add `min-h-11 py-4` (or wrap in a `min-h-11` interactive hit area) on the range input. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** Global header (`/` and all marketing routes, `mobile 375px` & `desktop 1440px`, `light` & `dark`)
+- **Observed flaw:** `src/components/mode-toggle.tsx:48-49` animates `<Sun>` and `<Moon>` with `rotate`/`scale` and `transition-all` without `motion-reduce:transition-none`.
+- **User / conversion impact:** Theme toggle triggers rotational/scale motion for users with `prefers-reduced-motion: reduce`.
+- **Recommended fix:** Add `motion-reduce:transition-none` to both icon classes in `src/components/mode-toggle.tsx:48-49`. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/docs/agro/harnesses/overview` (`mobile 375px` & `desktop 1440px`, `light` & `dark`)
+- **Observed flaw:** `src/app/docs/[[...slug]]/page.tsx:58-92` Next Steps conversion block links to `Start free on Mifune Console` without stating the `12 free hours`, no-card evaluation terms.
+- **User / conversion impact:** First-time visitors landing on the harnesses overview from search or AI citations do not see the zero-risk free-hours evaluation offer alongside the CTA.
+- **Recommended fix:** Add a short line referencing the 12 free starter hours (no card, short access review) from `pricing-copy.ts` in the Next Steps block. Autonomous fix.

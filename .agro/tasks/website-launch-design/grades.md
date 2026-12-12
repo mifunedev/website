@@ -117,3 +117,49 @@ Verified findings for Round 2 (all autonomous precision fixes):
 Rejected findings: none.
 
 Decision: continue — Round 1 jumped `+0.202` (`mean: 0.872`, `sd: 0.011`) with 9 of 10 criteria already `0.879–0.949`; fixing the 6 shifted `ff8e05a` citations in `flaw-register.md` plus the targeted P1/P2 polish items in Round 2 is expected to push all 10 criteria above `0.900`.
+
+## Round 2 (rubric v1)
+
+Artifact: `mifunedev/website@54280283c8540b9fd51ac381526aefe13abef67d`. Rubric: v1 at `b28f83375464b64bf4fcb6e0109874f18c851fe1`.
+Edits since the previous round: Fixed all shifted `ff8e05a` baseline citations in `flaw-register.md`, corrected Open Operator Decision #2 to `Organization` (`src/lib/schema.ts:54`), and added `CTASection.tsx:116,145-146` to Decision #1; split `Auto-pause`, `Brain and hands`, and `Personal free tier` in `scripts/generate-llm-txt.mjs` into atomic declarative bullets and regenerated `public/llms.txt` & `public/llm.txt`; added `flex-wrap`, `min-h-11`, `focus-visible:ring-2`, and `"Mifune"` breadcrumb root on `/blog/[slug]`; fixed broken fallback image and added `motion-reduce` guards in `BlogDirectory.tsx` and `ConsoleFactorySection.tsx`; updated `blogPostingSchema()` for default OG image and `post.authors`; added in-page Next Steps CTA on `/docs/agro/harnesses/overview`; added `min-h-11` to `OpenSourceShowcase` repo buttons; added BYO/Apache-2.0 cues on `/blog` and `/services` heroes.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.944 |
+| R2-G2 | 1 | 0.954 |
+| R2-G3 | 1 | 0.946 |
+| R2-G4 | 1 | 0.943 |
+| R2-G5 | 1 | 0.942 |
+| R2-G6 | 2 | 0.938 |
+| R2-G7 | 2 | 0.934 |
+| R2-G8 | 2 | 0.942 |
+| R2-G9 | 2 | 0.938 |
+| R2-G10 | 2 | 0.941 |
+
+```text
+n: 10
+mean: 0.942
+min: 0.934
+max: 0.954
+sd: 0.005
+mean_prev: 0.872
+sd_prev: 0.011
+spread: 0.011
+delta: 0.070
+decision: continue
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000` on every report; zero outliers beyond `0.050` from median `0.942`).
+Mean per criterion: C1 0.945 · C2 0.957 · C3 0.932 · C4 0.966 · C5 0.944 · C6 0.952 · C7 0.868 · C8 0.925 · C9 0.993 · C10 0.930
+First-gap counts: C3 5/10, C7 5/10
+Top gaps: C3 (0.011), C7 (0.011), C1 (0.008), C5 (0.006), C2 (0.005), C6 (0.005), C8 (0.005), C10 (0.004), C4 (0.004), C9 (0.000)
+
+Verified findings for Round 3 (final autonomous polish):
+- **P2 — `BlogCard.tsx` broken fallback image & unguarded hover transforms:** `src/components/cards/BlogCard.tsx` still falls back to nonexistent `"/images/placeholder-blog.jpg"` and omits `motion-reduce:transition-none motion-reduce:transform-none` on card lift and image zoom.
+- **P2 — `/blog` heading hierarchy:** `BlogDirectory.tsx` renders no `<h2>` above the `BlogCard` grid (which uses `<h3>`), skipping `<h1>` -> `<h3>` when filtered.
+- **P2 — Residual touch target & reduced-motion guards:** `FleetCalculator.tsx` range slider lacks `min-h-11` and `focus-visible:ring-2`; `mode-toggle.tsx` icons and `HeroSection.tsx` spend meter bar lack `motion-reduce:transition-none`.
+- **P2 — `/docs/agro/harnesses/overview` evaluation cue & `/blog`/`/services` idle auto-pause cue:** Add the 12-free-hours no-card evaluation note to the harnesses overview Next Steps block, add idle auto-pause concisely above the fold on `/blog` and `/services`, and split the `/services` hero lead into two short declarative sentences.
+
+Rejected findings: none.
+
+Decision: continue — Round 2 reached `mean: 0.942` (`sd: 0.005`, `delta: +0.070`, every criterion `>= 0.868`, zero P0s, zero citation errors), with `stats.mjs` returning `decision: continue` (`delta > spread`); proceed to Round 3 (final polish) to close residual P2 items and test convergence.
