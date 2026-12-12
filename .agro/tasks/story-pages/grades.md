@@ -45,3 +45,9 @@ Rejected findings:
 - The docs steps use `agro hands`, which the agro-console evidence base does not show: the PR body cites the AGRO `CHANGELOG.md` 0.40.0 removal of `agro node`; R0-G9 confirmed it (`CHANGELOG.md:L130`).
 - The auto top-up term names admins but not billing managers or Slack: spec §7.2 copy word for word; not false.
 Decision: continue (round 1 fix after the operator answers L9).
+
+## Discarded dispatch — round 1 (rubric v1)
+
+Change: the operator added software-factory positioning (2026-12-12, `operator-positioning.md`) and asked to fold it into the copy before round 1. The positioning changes the scope, so the rubric becomes v2.
+Graders stopped: R1-G1, R1-G2, R1-G4, R1-G5 (batch 1 at `18e49df`). Batch 2 was not dispatched. Reports received before the stop: 1 (R1-G3, 0.920, kept in `reports/r1-discarded/`).
+Action: rubric v2; Round 0-v2 re-grades `0ceb910`; round 1 grades the head with the positioning. No discarded score enters a statistic.

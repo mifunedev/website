@@ -169,6 +169,33 @@
         "src/data/faqs.test.ts"
       ],
       "commit": "688de180e0f2ef373db70ae1cc92e02b433d59ca"
+    },
+    {
+      "id": "FACTORY-POS",
+      "title": "Software-factory operator positioning",
+      "description": "As the operator, I want the software-factory copy to carry the 2026-12-12 positioning so that visitors see a lights-out factory in the cloud.",
+      "acceptanceCriteria": [
+        "Home factory section, docs Brain and hands section and llm.txt carry: lights-out software factory in the cloud; hands keep the brain from being starved; many projects on a hand as ~/projects/<owner>/<repo>; control hands from local, share across teams, or a cloud brain for always-on hands; pause, restart or fork hands.",
+        "Each claim cites an agro-console 51b0738 or AGRO a0f1ad4 source, or is marked as resting on the operator statement; nothing planned or flagged reads as shipped.",
+        "Tests pin the new copy; npm test and the check scripts exit 0."
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "Operator positioning 2026-12-12 (+fork correction). Rubric v2.",
+      "dependsOn": [
+        "GRADE-R1"
+      ],
+      "files": [
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/sections/ConsoleFactorySection.tsx",
+        "content/docs/console/nodes.md",
+        "scripts/generate-llm-txt.mjs",
+        "scripts/generate-llm-txt.test.mjs",
+        "public/llm.txt",
+        "src/data/faqs.ts",
+        "src/data/faqs.test.ts"
+      ]
     }
   ],
   "pr": 153,
