@@ -289,6 +289,50 @@
         "scripts/generate-llm-txt.test.mjs"
       ],
       "commit": "46c1089"
+    },
+    {
+      "id": "FACTORY-APPS",
+      "title": "Apps and custom domains as the last mile",
+      "description": "As a visitor, I want the journey to end with my app on my own domain so that I see the full path from MVP to a public app.",
+      "acceptanceCriteria": [
+        "Journey adds app URL, promote to the prod hand, publish, custom domain; home You item and /services name apps and custom domains; llm.txt journey sentence extended; all pinned in tests.",
+        "Each claim traces to agro-console 51b0738 code or docs; flags treated as on per operator decision apps-domains = C."
+      ],
+      "priority": 12,
+      "passes": true,
+      "notes": "Accepted a357fa0. Sources AC 51b0738: browser-gateway-runbook L490-514, L619-643, L633-635; api-tokens L52-69; promote-app-dialog.tsx L83-148; CHANGELOG L9. Home 127 words. Advisor re-ran npm test 190/190 + 3 checks.",
+      "dependsOn": ["FACTORY-JOURNEY"],
+      "files": ["content/docs/console/nodes.md", "public/llm.txt", "scripts/generate-llm-txt.mjs", "scripts/generate-llm-txt.test.mjs", "src/config/pricing-copy.ts", "src/config/pricing-copy.test.ts"],
+      "commit": "a357fa0"
+    },
+    {
+      "id": "FLAGS-ON",
+      "title": "Present flagged Console features as shipped",
+      "description": "As a visitor, I want the docs to match the operator's production state so that no page calls a shipped feature a preview.",
+      "acceptanceCriteria": [
+        "No 'not yet available in production Console' banner remains; each removed banner's feature is implemented at AC 51b0738.",
+        "connect.md describes the SSH flow with sshResolver on (managed SSH dialog, setup script, ssh <node-name>, VS Code row), sourced from AC code."
+      ],
+      "priority": 13,
+      "passes": true,
+      "notes": "Accepted 4aa5efe (11 banners) and 01b94ab (connect.md managed SSH flow; Windows WSL line = AC connect-presentation.ts L148). Advisor re-ran npm test 190/190 + 3 checks.",
+      "dependsOn": ["FACTORY-APPS"],
+      "files": ["content/docs/console/apps.md", "content/docs/console/connect.md", "content/docs/console/custom-domains.md", "content/docs/console/nodes.md"],
+      "commit": "01b94ab"
+    },
+    {
+      "id": "FACTORY-NEST",
+      "title": "Brains compose into nested factories",
+      "description": "As a visitor, I want to know that one brain can direct another brain's factory so that I see how the factory scales.",
+      "acceptanceCriteria": [
+        "How the factory runs says one brain can act as the operator for another brain's supervisor; never that a supervisor supervises a supervisor; llm.txt clause pinned in tests."
+      ],
+      "priority": 14,
+      "passes": true,
+      "notes": "Accepted f44af9f. Consistent with AH a0f1ad4 supervisor SKILL.md L527; capability = operator statement. Worker first used a Python edit, reverted and redid with Edit (Lesson). Advisor re-ran npm test 190/190 + 3 checks.",
+      "dependsOn": ["FACTORY-OPS"],
+      "files": ["content/docs/console/nodes.md", "public/llm.txt", "scripts/generate-llm-txt.mjs", "scripts/generate-llm-txt.test.mjs"],
+      "commit": "f44af9f"
     }
   ],
   "pr": 153,
