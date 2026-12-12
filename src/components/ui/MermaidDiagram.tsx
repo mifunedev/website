@@ -43,6 +43,8 @@ export function MermaidDiagram({ chart, className = "" }: MermaidDiagramProps) {
   useEffect(() => {
     const renderDiagram = async () => {
       try {
+        const family = getComputedStyle(document.body).fontFamily;
+        await document.fonts.load(`${LABEL_PX}px ${family}`, chart).catch(() => undefined);
         const id = `mermaid-${Math.random().toString(36).slice(2, 11)}`;
         const { svg } = await mermaid.render(id, chart);
         setSvg(sizedForReading(svg));
