@@ -144,7 +144,7 @@ function ConsoleHeroPreview() {
           {PREVIEW_NODES.map((node) => {
             const Icon = node.icon;
             const isDevHand = node.name === "hand-dev-api";
-            const isPaused = isDevHand ? !devRunning : node.statusTone === "paused";
+            const isPaused = isDevHand && !devRunning;
             const statusText = isDevHand
               ? devRunning
                 ? "Running"
