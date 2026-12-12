@@ -70,7 +70,7 @@ export default function BrainAndHandsGraphic() {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
       data-media-slot="brain-and-hands"
-      className="mt-8 overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35"
+      className="mt-8 w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35"
       aria-labelledby="brain-and-hands-graphic-caption"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-oh-rule bg-oh-paper px-4 py-2.5">
@@ -88,27 +88,27 @@ export default function BrainAndHandsGraphic() {
         </span>
       </div>
 
-      <div className="relative p-5 sm:p-6 lg:p-8">
-        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_84px_minmax(0,1.25fr)] lg:gap-0">
-          <div className="rounded-2xl border border-green-500/50 bg-oh-paper p-5 shadow-sm">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
+      <div className="relative p-4 sm:p-6 lg:p-8">
+        <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,0.95fr)_84px_minmax(0,1.25fr)] lg:gap-0">
+          <div className="min-w-0 max-w-full rounded-2xl border border-green-500/50 bg-oh-paper p-4 shadow-sm sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <span
                   aria-hidden="true"
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-green-500/40 bg-green-500/15 text-oh-accent"
                 >
                   <Cpu className="h-4.5 w-4.5" />
                 </span>
-                <div>
-                  <p className="font-mono text-sm font-bold text-oh-ink">
+                <div className="min-w-0">
+                  <p className="truncate font-mono text-sm font-bold text-oh-ink">
                     brain-main
                   </p>
-                  <p className="font-mono text-xs font-medium text-oh-ink/70">
+                  <p className="truncate font-mono text-xs font-medium text-oh-ink/70">
                     4 GB RAM · Persistent
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-green-500/40 bg-green-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-oh-accent">
+              <span className="shrink-0 rounded-full border border-green-500/40 bg-green-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-oh-accent">
                 Planning
               </span>
             </div>
@@ -135,7 +135,7 @@ export default function BrainAndHandsGraphic() {
               initial={reduceMotion ? false : { opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.2 }}
-              className="mt-3 rounded-lg border border-oh-rule bg-oh-raised/70 px-2.5 py-1.5 font-mono text-[11px] text-oh-ink/85"
+              className="mt-3 max-w-full overflow-x-auto whitespace-nowrap rounded-lg border border-oh-rule bg-oh-raised/70 px-2.5 py-1.5 font-mono text-[11px] text-oh-ink/85 [scrollbar-width:thin]"
             >
               <span className="text-oh-accent">$</span> {selected.command}
             </motion.div>
@@ -229,7 +229,7 @@ export default function BrainAndHandsGraphic() {
             </svg>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="flex min-w-0 flex-col gap-3">
             {SAMPLE_HANDS.map((hand) => {
               const Icon = hand.icon;
               const isPaused = hand.tone === "paused";
@@ -240,7 +240,7 @@ export default function BrainAndHandsGraphic() {
                   type="button"
                   onClick={() => setSelectedId(hand.id)}
                   aria-pressed={isSelected}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                  className={`flex w-full min-w-0 items-center justify-between gap-2.5 rounded-xl border px-3.5 py-3 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus sm:gap-3 sm:px-4 ${
                     isSelected
                       ? "border-green-500/60 bg-oh-paper ring-1 ring-green-500/25"
                       : isPaused
@@ -248,7 +248,7 @@ export default function BrainAndHandsGraphic() {
                         : "border-oh-rule bg-oh-paper hover:border-green-500/45"
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     <span
                       aria-hidden="true"
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
