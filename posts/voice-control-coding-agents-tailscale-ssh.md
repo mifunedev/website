@@ -16,7 +16,14 @@ Two choices shape the setup. The **workspace** determines which coding harness g
 On my tailnet, `brain-local` runs in a Docker container on my laptop. Mifune provides the hosted VM, `brain-mifune`. I provision it through the Mifune Console web interface. The `brain-` prefix groups both SSH destinations together when I sort the device list by name.
 
 ```mermaid
-flowchart TD
+---
+config:
+  flowchart:
+    wrappingWidth: 130
+    padding: 10
+    rankSpacing: 40
+---
+flowchart LR
     bot["🎙️ Grokbot · voice by default"] --> net["Tailnet"]
     net -->|SSH to brain-local| localBrain["🧠 Local Brain · Docker container"]
     net -->|SSH to brain-mifune| mifuneBrain["🧠 Mifune Brain · VM"]

@@ -52,7 +52,12 @@ An orchestrator delegates to harnesses. An orchestrator can also delegate to oth
 Sandboxes wrap each level independently. The main orchestrator runs in one sandbox. A sub-orchestrator can run in its own sandbox. A harness can share the sandbox of its orchestrator. A harness gets its own sandbox when a sub-task needs full isolation.
 
 ```mermaid
-flowchart TB
+---
+config:
+  flowchart:
+    nodeSpacing: 90
+---
+flowchart LR
     Op([Operator])
     Op --> O1
     subgraph SBX1[Sandbox]
