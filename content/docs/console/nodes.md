@@ -101,6 +101,10 @@ Run the brain on Mifune Console, and agents drive hands after you close your lap
 
 Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to start the hand again, or `agro hands fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
 
+### How the factory runs
+
+The brain runs one main [Herdr](/docs/agro/integrations/herdr) workspace. A supervisor runs in one tab, and you talk only to the supervisor. The supervisor opens an `advisor-*` tab for each task and a `dev-*` tab for each development environment. Bounded monitors confirm that each advisor keeps working. When the context of an advisor fills, the supervisor waits for a clean seam. A clean seam has a committed story, green checks, no open edit, and no running worker. Then the supervisor directs a compaction and points the advisor back at the task files.
+
 ## Rename
 
 1. Next to the node name, select the **Edit name** button.
