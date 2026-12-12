@@ -361,10 +361,27 @@
         "Tests pin the new copy; npm test, lint, pricing-drift, docs-drift and ste exit 0."
       ],
       "priority": 16,
+      "passes": true,
+      "notes": "Accepted d79b6bd + 1cf31f5. Scope grew by operator direction: spend alerts (low-balance + auto top-up limit emails, AC 51b0738 docs/cost.md L562-577; 'sends no alert' removed) and onboarding-gate B (one reviewed path, 'Start free', START_PATH_NOTE, PAYMENT_METHOD_SENTENCE, D4 footnote 'short access review'; 'Free Beta' gone). Advisor re-ran npm test 194/194, eslint, pricing-drift, docs-drift, ste exit 0; grep for free beta/no review/sends no alert/keeps running clean (Fork sentence only). Worker used sed -i once (Lesson). tsc --noEmit exit 2 on generated collections/server module (not this change).",
+      "dependsOn": ["LAUNCH-COPY"],
+      "files": ["src/config/pricing-copy.ts", "src/config/pricing-copy.test.ts", "src/sections/ConsoleFactorySection.tsx", "src/sections/CTASection.tsx", "src/components/ConsoleStartButton.tsx"],
+      "commit": "1cf31f5"
+    },
+    {
+      "id": "FRICTION",
+      "title": "Frictionless start path",
+      "description": "As a target visitor, I want one primary call to action, review expectations up front, the free hours and the $10 next step shown early, no dead ends, and a visible buy-credit path on every pricing surface so that I convert without friction.",
+      "acceptanceCriteria": [
+        "Each of /, /pricing and /pricing/compare has one primary call to action (the Console sign-up entry); every other action is secondary.",
+        "The copy says what the access review is before sign-up, sourced from agro-console /apply; no invented review time.",
+        "Every pricing surface (plans, estimator result, compare) shows a secondary 'add a payment method and buy credit from $10' link to the same Console URL from one export.",
+        "No page or pricing section ends without a next step. Tests and checks exit 0."
+      ],
+      "priority": 17,
       "passes": false,
       "notes": "",
-      "dependsOn": ["LAUNCH-COPY"],
-      "files": ["src/config/pricing-copy.ts", "src/config/pricing-copy.test.ts", "src/sections/ConsoleFactorySection.tsx", "src/sections/CTASection.tsx"]
+      "dependsOn": ["CONVERT-R1"],
+      "files": ["src/config/pricing-copy.ts", "src/app/pricing/page.tsx", "src/components/pricing/FleetCalculator.tsx", "src/components/pricing/CompareTable.tsx", "src/sections/CTASection.tsx"]
     }
   ],
   "pr": 153,
