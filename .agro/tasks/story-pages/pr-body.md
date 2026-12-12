@@ -84,8 +84,8 @@ AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 
 3. **S5 `/pricing` word budget: 94 words against a budget of 90.** The page uses the approved §7.2 copy word for word. That copy counts 94 words, or 101 with the term labels. The copy wins over the budget.
 4. **The team example links to the compare table heading (`#compare-heading`), not to its row.** `CompareTable` is a client component with no anchor for each row. The component is outside this change.
 5. **The estimator counts every unrun brain hour as paused,** not only for the "Auto-paused" button, and keeps a brain at 0 running hours (`565e4a5`). A brain node exists all month, so a 500 h brain now also shows paused disk for its 230 idle hours, after the 3 free paused days.
-6. **S6 prints 3 lines.** The L9 edit (`688de18`) rewrites three lines that already held the "$0.05 cold" storage rate on `master`: `public/llm.txt` and two test pins. The diff re-adds those lines, so the grep matches them. The change adds no new cold-price copy (D6).
-7. **The factory copy is over the spec word budgets.** The home section has about 105 words against a budget of 80. The docs "Brain and hands" section has about 210 words against 120, plus the "How the factory runs" subsection. The operator positioning came after the spec and adds these claims.
+6. **S6 prints 8 lines.** The L9 edit (`688de18`) rewrites three lines that already held the "$0.05 cold" storage rate on `master`: `public/llm.txt` and two test pins. The diff re-adds those lines, so the grep matches them. The change adds no new cold-price copy (D6). The other 5 lines hold "custom domain". Operator decision 5 supersedes D10, so the copy presents custom domains as shipped.
+7. **The factory copy is over the spec word budgets.** The hand run at `a9f4c04` counts 127 words in the home section against a budget of 80. It counts 524 words in the docs "Brain and hands" section against 120, with the "A typical journey" and "How the factory runs" subsections. The operator positioning came after the spec and adds these claims. The `public/llm.txt` "Brain and hands:" line is extended for the same reason, so S7 line 2 no longer equals spec §8. The line keeps every clause of the spec template.
 8. **FAQ F-1 now says that a hand "keeps your projects"**, to match the positioning.
 9. **The copy omits "restart".** AH at `a0f1ad4` has no `agro hands restart`. The copy uses pause, resume and fork.
 10. **The operating-model copy states no monitor interval and no compaction percentage.** The operator described 10-minute monitors and a compaction from 50%. AH `origin/development` at `bdb06b6` sets a 10-minute monitor default (harness PR #1741), but the rubric v2 evidence `a0f1ad4` says 15 minutes. The supervisor skill watches from 50% and directs a compaction from 70%. The copy says "bounded monitors" and "when the context of an advisor fills" until the operator decides the percentage.
@@ -94,7 +94,7 @@ AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 
 
 ## Manual review
 
-Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on port 3010) at `d1add80`. After `d1add80`, only evidence and task files change, so `d1add80` holds the final site code. Earlier runs: `a4b9439`, `169d592` and `827f5bb`. Full transcript: `.agro/tasks/story-pages/evidence/manual-review.md`. Screenshots: `.agro/tasks/story-pages/evidence/screenshots/` (12 changed areas × 1280/390 px × light/dark, 48 annotated shots).
+Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on port 3010) at `a9f4c04`. The site code last changed in `01b94ab`. Earlier runs: `a4b9439`, `169d592`, `827f5bb` and `d1add80`. Full transcript: `.agro/tasks/story-pages/evidence/manual-review.md`. Screenshots: `.agro/tasks/story-pages/evidence/screenshots/` (17 changed areas × 1280/390 px × light/dark, 68 annotated shots).
 
 | ID | Check | Result |
 | --- | --- | --- |
@@ -102,15 +102,15 @@ Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on 
 | S2 | `/pricing` holds "Wake on request", "invite your whole team free", "$8.36", "Try before you buy" | PASS |
 | S3 | `/pricing/compare` has "$42.42" and "$60" in one list item | PASS |
 | S4 | `/services` holds "auto-pause settings" | PASS |
-| S5 | Home section 68 ≤ 80; docs section ≤ 120; `/pricing` terms plus example 94 > 90 | Home, docs PASS; `/pricing` over budget (divergence 3) |
-| S6 | Banned-phrase grep on `src` and `public` | 3 lines, all the "$0.05 cold" rate that `master` already has; no new banned phrase (divergence 6) |
-| S7 | `public/llm.txt` holds both §8 lines | PASS |
-| S8 | JSON-LD on `/` and `/pricing` parses; FAQPage holds F-1, F-2, F-3 | PASS |
-| S9 | Estimator "Auto-paused" brain shows $8.36 | PASS (browser and `fleet-estimate.test.ts`); a brain at 0 h shows $3.15 paused disk |
-| S10 | No sideways scroll at 1280 and 390 px | PASS (20/20) |
-| S11 | `npm test`, `lint`, `check:pricing-drift`, `check:docs-drift`, `check:ste`, `build` | PASS (all exit 0) |
+| S5 | Home section ≤ 80; docs section ≤ 120; `/pricing` terms plus example ≤ 90 | Over budget: home 127, docs 524 (divergence 7), `/pricing` 94 (divergence 3) |
+| S6 | Banned-phrase grep on `src` and `public` | 8 lines: 3 "$0.05 cold" lines that `master` already has, 5 "custom domain" lines from operator decision 5 (divergence 6) |
+| S7 | `public/llm.txt` holds both §8 lines | Line 1 PASS; line 2 is the extended factory line (divergence 7) |
+| S8 | JSON-LD on `/` and `/pricing` parses; FAQPage holds F-1, F-2, F-3 | PASS; F-1 says "keeps your projects" (divergence 8) |
+| S9 | Estimator "Auto-paused" brain shows $8.36 | PASS (browser and `fleet-estimate.test.ts`) |
+| S10 | No sideways scroll at 1280 and 390 px | PASS (28/28) |
+| S11 | `npm test` (190), `lint`, `check:pricing-drift`, `check:docs-drift`, `check:ste`, `build` | PASS (all exit 0) |
 
-Each of the 11 new links returns HTTP 200, and its anchor id exists. `/services` shows both docs links. `/pricing/compare` shows the closed-beta footnote under the seat line and the team example. No served page holds "keeps running" except the Fork sentence on `/docs/console/nodes`. Visual observations (cosmetic, not fixed): the inline code `agro hands create --spec n4` and `agro hands exec <hand> -- <command>` wrap at 390 px on `/docs/console/nodes`; "No fixed monthly fee." and "No per-seat fee:" are two similar short leads next to each other on `/pricing/compare`.
+Each of the 17 new links returns HTTP 200, and its anchor id exists. Added checks (a) to (j) pass. Visual observations (cosmetic, not fixed): at 390 px on `/docs/console/connect`, the inline code `<node-name>` breaks inside the span, and the copy button covers the end of the token command. On `/pricing/compare`, "No fixed monthly fee." stands alone, and the D4 footnote shows twice.
 
 ## What remains unverified
 
