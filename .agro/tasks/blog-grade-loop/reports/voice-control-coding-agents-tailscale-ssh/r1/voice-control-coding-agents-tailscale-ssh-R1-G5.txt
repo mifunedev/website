@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G5
+score: 0.933
+C1: 0.940 — Title, 155-char excerpt, and opening two paragraphs state the voice-to-Herdr workflow and RAM-isolation benefit immediately in an authentic engineering voice, with target audience only slightly implicit.
+C2: 0.950 — `n4` specs, 12 free hours, PAYG from `$10`, zero monthly-plan leakage, `install.sh`, and Console Connect UI paths match evidence; step 3 uses an example `mifune` Linux user rather than Console's default `sandbox` user (though disclosed).
+C3: 0.940 — Natural in-body bridges at lines 37 and 131 link to Mifune Console pricing, `12 free hours`, self-host `curl`, and AGRO docs, backed by template Next steps and `CTASection`, with no direct Console URL in the body.
+C4: 0.950 — Valid frontmatter, 155-char excerpt, existing cover image, canonical URL, `BlogPosting` and `BreadcrumbList` JSON-LD, clean `h1`→`h2`→`h3` hierarchy, and descriptive internal links; `date` (`2026-12-01`) is future-dated.
+C5: 0.910 — Canonical entity definitions, a 4-row Local vs. Mifune Console table, and numbered `h3` setup steps aid extraction, though later QA and failing-build sections rely on narrative pronouns when quoted standalone.
+C6: 0.920 — Clean `max-w-4xl` layout, light/dark prose contrast, copyable code blocks with `44px+` buttons, reading time, "On this page" jump nav, and responsive tables/images; `MermaidDiagram.tsx` still uses a dark container in light mode (`T-3`).
+C7: 0.900 — Mostly crisp paragraphs, clear subheadings, and purposeful diagrams/code, but lines 35 and 37 are denser than surrounding prose and end with appended dot-separated link clusters.
+C8: 0.970 — Strong discovery via 3 category-matched "Keep reading" cards, "Next steps" strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), `CTASection`, and 3 in-body links to related posts.
+C9: 0.920 — Every verified file and line range in `flaw-register.md` matches commit `ce68280`; minor omission of line numbers for `T-3` (`MermaidDiagram.tsx:13,87`) and commit SHA notation on `T-2`.
+C10: 0.920 — Flaw register categorizes template and post flaws (`P1`/`P2`) with locations and fixes and cleanly isolates operator-owned editorial decisions (`ED-1`, `ED-2`), though future-dated frontmatter and `mifune` vs. `sandbox` SSH user alignment could also be flagged.
+top_gaps:
+1. C7 — Tighten lines 35 and 37 and weave or trim the trailing dot-separated reference links for cleaner scannability.
+2. C6 — Adapt `MermaidDiagram.tsx` (`theme: "dark"`, `bg-slate-950`) for light mode so diagrams match the page theme (`T-3`).
+3. C5 — Add concise declarative takeaways or explicit entity nouns in the worktree QA and failing-build walkthrough sections for standalone AI quotation.
+citation_errors: none

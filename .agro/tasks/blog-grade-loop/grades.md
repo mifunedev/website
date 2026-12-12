@@ -46,3 +46,42 @@ Verified findings:
 Rejected findings:
 - `G7` noted omitting `agro tool install tailscale --host`: rejected as a defect because line 41 explicitly states "Start with Tailscale installed and `tailscaled` running in both environments" as a prerequisite; adding a brief link to `/docs/console/connect` covers installation cleanly without bloating the step.
 Decision: continue (`mean 0.754 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1)
+
+Artifact: `posts/voice-control-coding-agents-tailscale-ssh.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `ce68280c34eb151b774c17e0b0fc382b9cdd5223`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Fixed Console `Terminal` tile / `Browser terminal (Ghostty)` UI path (line 50) + `/docs/console/connect` link, normalized `Grokbot` casing (line 66), added inline onboarding bridges to Mifune Console (`12 free hours`, `/pricing`, Pay-As-You-Go from `$10`) and self-host AGRO (`curl` + `/docs/agro/intro`), added 4-row Local vs. Mifune Console comparison table, promoted setup steps 1–4 to `###` headings, tightened opening and QA prose, added shared-template "On this page" TOC + heading anchors + `/services` link, and created `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| voice-control-coding-agents-tailscale-ssh-R1-G1 | 1 | 0.945 |
+| voice-control-coding-agents-tailscale-ssh-R1-G2 | 1 | 0.934 |
+| voice-control-coding-agents-tailscale-ssh-R1-G3 | 1 | 0.942 |
+| voice-control-coding-agents-tailscale-ssh-R1-G4 | 1 | 0.924 |
+| voice-control-coding-agents-tailscale-ssh-R1-G5 | 1 | 0.933 |
+| voice-control-coding-agents-tailscale-ssh-R1-G6 | 2 | 0.941 |
+| voice-control-coding-agents-tailscale-ssh-R1-G7 | 2 | 0.934 |
+| voice-control-coding-agents-tailscale-ssh-R1-G8 | 2 | 0.948 |
+| voice-control-coding-agents-tailscale-ssh-R1-G9 | 2 | 0.929 |
+| voice-control-coding-agents-tailscale-ssh-R1-G10 | 2 | 0.923 |
+
+```text
+n: 10
+mean: 0.935
+min: 0.923
+max: 0.948
+sd: 0.009
+mean_prev: 0.754
+sd_prev: 0.023
+spread: 0.023
+delta: 0.181
+decision: continue
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000`), zero outliers (median `0.934`, max deviation `0.014 <= 0.050`).
+Mean per criterion: C1 0.938 · C2 0.962 · C3 0.943 · C4 0.967 · C5 0.906 · C6 0.913 · C7 0.897 · C8 0.967 · C9 0.923 · C10 0.927
+First-gap counts: C6 4/10, C7 3/10, C5 3/10
+Top gaps: C6 (0.010), C7 (0.010), C5 (0.009), C1 (0.007), C3 (0.007), C2 (0.005), C9 (0.005), C10 (0.004), C4 (0.003), C8 (0.003)
+Verified findings: none (only minor P2 polish: dark-only Mermaid container in light mode already logged as T-3, minor link density on line 37).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.935 >= 0.900`, min criterion `C7 0.897 >= 0.800`, zero P0/P1 flaws; advancing to Post 2 per advisor brief § 3.3).

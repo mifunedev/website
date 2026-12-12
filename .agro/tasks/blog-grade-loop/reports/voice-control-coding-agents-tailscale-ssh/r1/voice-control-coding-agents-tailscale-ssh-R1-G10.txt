@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G10
+score: 0.923
+C1: 0.930 — Title, 155-char excerpt, and opening two paragraphs state the voice-to-Herdr setup and Hand RAM-isolation benefit immediately, with audience implied rather than explicit.
+C2: 0.960 — All CLI commands, Tailscale SSH flags, `n4` spec (2 vCPU / 4 GB RAM), Connect card/Nodes menu paths, and 12 free hours / $10+ Pay-As-You-Go terms match the docs at `ce68280`.
+C3: 0.940 — Contextual self-host (`curl` + `/docs/agro/intro`) and Mifune Console (`12 free hours`, `/pricing`) bridges sit at natural mid-article and closing decision points alongside template CTAs, without linking the Console launch URL directly in prose.
+C4: 0.970 — Frontmatter, 155-char excerpt, verified `coverImage`, canonical URL, `BlogPosting`/`BreadcrumbList` JSON-LD, clean `h1 -> h2 -> h3` hierarchy, and descriptive internal links are all complete.
+C5: 0.875 — Canonical entity names, semantic `###` how-to steps, and the Local vs. Mifune Console comparison table aid extraction, though several insights stay in first-person narrative without a compact takeaways/FAQ summary.
+C6: 0.890 — Template delivers reading time, `On this page` TOC with `scroll-mt-24`, copyable code blocks, responsive table/image wrappers, `44px+` touch targets, and reduced-motion safety, but `MermaidDiagram` still forces a dark `bg-slate-950` card in light mode and `max-w-4xl` prose is slightly wide.
+C7: 0.880 — Short paragraphs, Mermaid diagrams, and verified internal links scan well, though lines 35 and 37 append trailing link clusters (five links in one paragraph on line 37) that mildly slow reading.
+C8: 0.950 — Template surfaces 3 related posts ("Keep reading") plus a 4-link Next steps strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), complemented by 3 contextual in-body blog links.
+C9: 0.910 — Every Post 1 line citation in `flaw-register.md` (`P1-1`–`P1-4`, `ED-1`–`ED-2`) matches `ce68280` accurately, while shared-template rows (`T-1`–`T-3`) omit line ranges and a pinned SHA for T-2.
+C10: 0.910 — `flaw-register.md` classifies template and post flaws with severities, locations, and fixes while separating operator-owned editorial decisions (`ED-1`, `ED-2`), though `T-3` defers light-mode Mermaid styling without a concrete fix plan.
+top_gaps:
+1. C6 — `MermaidDiagram.tsx` renders diagrams in a hard-coded dark `bg-slate-950` card in light mode, and `max-w-4xl` leaves desktop prose measure slightly wide.
+2. C5 — Several architecture takeaways remain embedded in first-person narrative without a self-contained key-takeaways or FAQ block for zero-context AI quotation.
+3. C7 — Paragraphs at lines 35 and 37 append trailing reference-link clusters (five links in line 37 alone), creating minor visual density during scanning.
+citation_errors: none
