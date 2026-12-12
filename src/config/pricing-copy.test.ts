@@ -15,6 +15,7 @@ import {
   homeFactoryCopy,
   homeMetaDescription,
   MEMBER_REVIEW_FOOTNOTE,
+  BRING_YOUR_OWN_AGENT_SENTENCE,
   MONTHLY_PLAN_COPY,
   monthlyCapTerms,
   paygCardCopy,
@@ -151,7 +152,7 @@ test("the home factory band pins its heading, three roles, and docs links", () =
       {
         title: "Brain",
         description:
-          "your persistent workspace, 4 GB or larger, with an editor in the browser. Agents work on after you close your laptop.",
+          "your persistent workspace, 4 GB or larger, with an editor in the browser. Agents work on after you close your laptop. Run Claude Code, Codex, Pi, or another agent on your own subscription or API key.",
       },
       {
         title: "Hands",
@@ -277,6 +278,25 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
+});
+
+test("the monthly plan guard catches Mifune subscriptions and allows your own subscription", () => {
+  for (const line of [
+    "Subscribe to Pro",
+    "a monthly subscription",
+    "Subscription plans",
+    "subscription",
+  ]) {
+    assert.match(line, MONTHLY_PLAN_COPY, line);
+  }
+  for (const line of [
+    "Bring your own subscription or API key",
+    BRING_YOUR_OWN_AGENT_SENTENCE,
+    "Agents on the brain and hands use your own subscription or API key with the [harness you choose](/docs/agro/harnesses/overview).",
+    "A brain node runs the orchestrator agent on your own subscription or API key and creates disposable or persistent hand nodes with a scoped token, so heavy work does not starve the brain.",
+  ]) {
+    assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);
+  }
 });
 
 test("with monthly plans on, pricing copy matches the monthly plan lineup", () => {

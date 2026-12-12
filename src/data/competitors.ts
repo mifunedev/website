@@ -6,6 +6,7 @@ import {
   type NodeSpec,
 } from "../config/cloud-pricing.ts";
 import {
+  BRING_YOUR_OWN_SUBSCRIPTION,
   MEMBER_REVIEW_FOOTNOTE,
   NODE_LIFECYCLE_DOCS_LINK,
   type CopyLink,
@@ -413,6 +414,7 @@ export function mifuneWins(scenarios: ComparisonScenario[]): FitLine[] {
       lead: "A managed AGRO workspace",
       detail: "Mifune operates it, and you operate your agents and repositories.",
     },
+    { ...BRING_YOUR_OWN_SUBSCRIPTION },
     { lead: "No fixed monthly fee", detail: "" },
     {
       lead: "No per-seat fee",

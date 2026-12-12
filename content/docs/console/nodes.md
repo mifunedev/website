@@ -91,6 +91,8 @@ The node status goes from **Queued** to **Running**. The Console adds the select
 
 A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands for the heavy work, so the brain keeps its resources. A hand is disposable for one task, or persistent for your projects.
 
+Agents on the brain and hands use your own subscription or API key with the [harness you choose](/docs/agro/harnesses/overview).
+
 1. On the brain, run `agro hands create --spec n4`, or `--spec n2` for a light task.
 2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result. The brain must be in the same tailnet as the hand.
 3. Run `agro hands destroy <hand> --yes`.

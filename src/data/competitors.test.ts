@@ -310,6 +310,10 @@ test("the compare page team example and wins hold the approved copy", () => {
       lead: "A managed AGRO workspace",
       detail: "Mifune operates it, and you operate your agents and repositories.",
     },
+    {
+      lead: "Bring your own subscription or API key",
+      detail: "no token markup, no model lock-in.",
+    },
     { lead: "No fixed monthly fee", detail: "" },
     {
       lead: "No per-seat fee",

@@ -47,7 +47,7 @@ import {
 } from "./cloud-pricing.ts";
 
 export const MONTHLY_PLAN_COPY =
-  /\b(?:Plus|Pro|Max)\b|[Mm]onthly plans?|[Pp]lan credits?|[Pp]aid plans|[Oo]verage|[Ss]ubscri(?:be|ption)|Bucket|\$(?:20|50|100)\/mo/;
+  /\b(?:Plus|Pro|Max)\b|[Mm]onthly plans?|[Pp]lan credits?|[Pp]aid plans|[Oo]verage|(?<!\bown )[Ss]ubscri(?:be|ption)|Bucket|\$(?:20|50|100)\/mo/;
 
 const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
 const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
@@ -289,6 +289,14 @@ export const MEMBER_REVIEW_FOOTNOTE = "Each member joins through closed-beta rev
 
 export type CopyLink = { href: string; label: string };
 
+export const BRING_YOUR_OWN_SUBSCRIPTION = {
+  lead: "Bring your own subscription or API key",
+  detail: "no token markup, no model lock-in.",
+} as const;
+
+export const BRING_YOUR_OWN_AGENT_SENTENCE =
+  "Run Claude Code, Codex, Pi, or another agent on your own subscription or API key.";
+
 export const BRAIN_AND_HANDS_DOCS_LINK: CopyLink = {
   href: "/docs/console/nodes#brain-and-hands",
   label: "Brain and hands docs",
@@ -321,7 +329,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
     roles: [
       {
         title: "Brain",
-        description: `your persistent workspace, ${brainPlan.label} or larger, with an editor in the browser. Agents work on after you close your laptop.`,
+        description: `your persistent workspace, ${brainPlan.label} or larger, with an editor in the browser. Agents work on after you close your laptop. ${BRING_YOUR_OWN_AGENT_SENTENCE}`,
       },
       {
         title: "Hands",
