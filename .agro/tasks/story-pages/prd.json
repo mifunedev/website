@@ -333,6 +333,38 @@
       "dependsOn": ["FACTORY-OPS"],
       "files": ["content/docs/console/nodes.md", "public/llm.txt", "scripts/generate-llm-txt.mjs", "scripts/generate-llm-txt.test.mjs"],
       "commit": "f44af9f"
+    },
+    {
+      "id": "LAUNCH-COPY",
+      "title": "Launch-state copy without hedges",
+      "description": "As a visitor at launch, I want the copy to present payments and every flagged feature as available so that I do not doubt that I can buy and use them.",
+      "acceptanceCriteria": [
+        "No rendered copy hedges a launch feature as coming soon, preview, planned or not yet available; each feature verified at agro-console 51b0738.",
+        "The D4 footnote shows once on /pricing/compare; 'No fixed monthly fee' merges with the seat line.",
+        "The copy after the free hours names prepaid Pay-As-You-Go credit from the minimum top-up."
+      ],
+      "priority": 15,
+      "passes": true,
+      "notes": "Accepted a4d5a82. Sweep found no rendered hedge (competitors.ts:193 branch dead with CAP_PUBLISHED=true). Closed-beta wording left for operator decision closed-beta-at-launch. Advisor re-ran npm test 190/190 + pricing-drift, docs-drift, ste exit 0.",
+      "dependsOn": ["FLAGS-ON"],
+      "files": ["src/config/pricing-copy.ts", "src/config/pricing-copy.test.ts", "src/data/competitors.ts", "src/data/competitors.test.ts"],
+      "commit": "a4d5a82"
+    },
+    {
+      "id": "CONVERT-R1",
+      "title": "Grade round 1 fix: conversion path",
+      "description": "As a target visitor, I want a clear next step toward the free hours after each main section and an answer to why not a VPS or a hosted agent so that I start and later buy credit.",
+      "acceptanceCriteria": [
+        "The home factory section ends with a primary link to the free hours in the Console, using the existing free-tier CTA constant.",
+        "The closing area of / and /pricing offers the free-hours step as the primary action before the deployment contact form.",
+        "Home answers why a brain with hands differs from a single VPS or a hosted coding agent in at most two sentences, sourced.",
+        "Tests pin the new copy; npm test, lint, pricing-drift, docs-drift and ste exit 0."
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": "",
+      "dependsOn": ["LAUNCH-COPY"],
+      "files": ["src/config/pricing-copy.ts", "src/config/pricing-copy.test.ts", "src/sections/ConsoleFactorySection.tsx", "src/sections/CTASection.tsx"]
     }
   ],
   "pr": 153,
