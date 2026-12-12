@@ -133,6 +133,33 @@
         ".agro/tasks/story-pages/evidence/"
       ],
       "commit": "d43fe54dde4d5ceb9784fa78a3e31b91dfe58181"
+    },
+    {
+      "id": "GRADE-R1",
+      "title": "Grade round 1 fixes (rubric v1)",
+      "description": "As the operator, I want the verified round 0 findings fixed so that the pages match the spec and the PR body is truthful.",
+      "acceptanceCriteria": [
+        "F2: the home factory GB text derives from config, and tests pin the home, compare wins and team example, /services and schema copy.",
+        "F3: /services Deployment planning links F2 to /docs/console/nodes#brain-and-hands and A2 to /docs/console/nodes#lifecycle.",
+        "F4: the closed-beta footnote renders under the compare seat win and the team example.",
+        "F1 (L9): applied per the operator decision.",
+        "`npm test` and the check scripts exit 0."
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "F2-F4 dispatched; F1 waits on operator L9 decision.",
+      "dependsOn": [
+        "US-005"
+      ],
+      "files": [
+        "src/sections/ConsoleFactorySection.tsx",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/app/pricing/compare/page.tsx",
+        "src/app/services/page.tsx",
+        "src/lib/schema.ts",
+        "package.json"
+      ]
     }
   ],
   "pr": 153,
