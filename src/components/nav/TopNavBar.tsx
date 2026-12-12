@@ -21,13 +21,13 @@ const menuItems = [
     label: "Pricing",
     external: false,
   },
+  { href: "/blog", label: "Blog", external: false },
+  { href: OFFERING_URLS.support, label: "Support", external: false },
   {
     href: OFFERING_URLS.docs,
     label: "Docs",
     external: false,
   },
-  { href: "/blog", label: "Blog", external: false },
-  { href: OFFERING_URLS.support, label: "Support", external: false },
   {
     href: OFFERING_URLS.openSource,
     label: "GitHub",
