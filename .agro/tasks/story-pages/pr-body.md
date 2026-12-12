@@ -7,6 +7,10 @@ Closes #152
 - [x] US-003: Home factory section, services and structured data
 - [x] US-004: Docs section and llm.txt lines
 - [x] US-005: Manual review on the hand agro-sbx-dev-001
+- [x] GRADE-R1: Grade round 1 fixes
+- [x] FACTORY-POS: Software-factory positioning
+- [x] FACTORY-OPS: How the software factory runs
+- [x] FACTORY-VOICE: Voice steering as a secondary detail
 
 ## What the issue asked for
 
@@ -35,15 +39,39 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 - **Home, `/services`, schema (US-003):** a new server-rendered section after the AGRO value section: "Mifune Console" / "One brain plans. Hands do the work." with Brain, Hands and You items and links to the brain-and-hands docs and the budget controls (68 words). `/services` "Deployment planning" reads "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget." and links to the brain-and-hands docs (F2) and the node lifecycle docs (A2). The cloud service JSON-LD uses the spec §8 description. The home GB sizes derive from the plan config, and unit tests pin the home, compare, `/services` and schema copy (`src/config/pricing-copy.test.ts`, `src/data/competitors.test.ts`).
 - **Docs and `llm.txt` (US-004):** `content/docs/console/nodes.md` adds "Brain and hands" after Create, with three steps on the brain: `agro hands create --spec n4`, `agro hands exec <hand> -- <command>`, `agro hands destroy <hand> --yes`. `public/llm.txt` adds the two §8 lines, built from the constants.
 - **Evidence (US-005):** a production build on the hand, S1–S11, 48 annotated screenshots. See Manual review.
+- **Grade fixes (GRADE-R1, `eff9a4f`, `688de18`):** tested helpers now hold the home factory copy and the compare wins: `homeFactoryCopy()`, `teamExample()`, `mifuneWins()`. `/services` links the brain-and-hands and node lifecycle docs. The seat win carries the D4 footnote. `688de18` applies L9 option A.
+- **Software-factory positioning (FACTORY-POS `4d1100f`, FACTORY-OPS `32babf9`, FACTORY-VOICE `cba7bd1`):** the operator added this positioning after the spec. The home section leads with "A lights-out software factory in the cloud." It says that hands keep heavy work off the brain and keep your projects. It also says that you can pause, resume or fork a hand. The docs "Brain and hands" section adds projects at `~/projects/<owner>/<repo>`, laptop control with `--operator`, team sharing, and the pause, resume and fork commands. Its "How the factory runs" subsection shows one Herdr workspace, a supervisor, `advisor-*` and `dev-*` tabs, and bounded monitors. The supervisor directs a compaction at a clean seam. One sentence adds that you can even steer the brain by voice over Tailscale. `public/llm.txt` gets one line for the factory.
+
+### Sources for the software-factory copy
+
+AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 evidence). AH `origin/development` at `bdb06b6` holds the same text for each row. AC is agro-console at `51b0738`.
+
+| Claim | Source |
+| --- | --- |
+| A hand holds many projects at `~/projects/<owner>/<repo>` | AH `docs/lifecycle-commands.md` L60, L478-483, L502-509 |
+| Hands keep heavy work off the brain | AH `.agro/skills/hands/SKILL.md` L24; AC `CHANGELOG.md` L223 |
+| Control hands from a laptop | AH `docs/lifecycle-commands.md` L432-436, L513-520 |
+| Hands belong to the org; the team shares them | AC `docs/access-control.md` L140, L194-203 |
+| Brain on the Console works after you close your laptop | AC `docs/use-cases/brain-and-hands.md` L8-9; AC `CHANGELOG.md` L223 |
+| Pause, resume, fork | AH `docs/lifecycle-commands.md` L60, L496-497, L615-619; AC `CHANGELOG.md` L223-228 |
+| Brain reaches hands over the tailnet | AH `docs/lifecycle-commands.md` L532-533, L541 |
+| Supervisor, `advisor-*` and `dev-*` tabs, escalation through the supervisor | AH `.agro/skills/supervisor/SKILL.md` L50, L132-146 |
+| Bounded monitors; compaction at a clean seam; re-anchor from the task files | AH `.agro/skills/supervisor/SKILL.md` L324-353, L432-437, L454-470 |
+| Private phone access over Tailscale | AH `docs/connecting.md` L161 |
+| "A lights-out software factory in the cloud"; "always-on" framing; one main Herdr workspace; you talk only to the supervisor; voice steering | Operator statement only (`.agro/tasks/story-pages/operator-positioning.md`). No AGRO or agro-console source. The copy names no voice product and claims no integration. |
 
 ## Where it diverged
 
 1. **Docs steps use `agro hands`, not `agro node`.** Spec §7.5 copied `agro node create` / `agro node delete` from agro-console `docs/use-cases/brain-and-hands.md` at `51b0738`. AGRO removed `agro node` in 0.40.0 (`CHANGELOG.md`). `/code-review` found it; fixed in `b07d3f2`. The spec step 1 `agro auth login` is also removed (`d96fc72`): on a brain, `agro hands` uses the brain token first, and the login would leave operator credentials on a node where agents run (AGRO `docs/lifecycle-commands.md` L512-527).
 2. **The home and `/services` F2 links target `#brain-and-hands`, not `#create`.** The spec named `#create` before the D8 section existed; fixed in `a07da26` and `eff9a4f`.
-3. **S5 `/pricing` word budget: 94 words against a budget of 90.** The approved §7.2 copy is used word for word and itself counts 94 words (101 with the term labels). The copy wins over the budget.
-4. **The team example links to the compare table heading (`#compare-heading`), not to its row.** `CompareTable` is a client component with no anchor for each row, and it is outside this change.
+3. **S5 `/pricing` word budget: 94 words against a budget of 90.** The page uses the approved §7.2 copy word for word. That copy counts 94 words, or 101 with the term labels. The copy wins over the budget.
+4. **The team example links to the compare table heading (`#compare-heading`), not to its row.** `CompareTable` is a client component with no anchor for each row. The component is outside this change.
 5. **The estimator counts every unrun brain hour as paused,** not only for the "Auto-paused" button, and keeps a brain at 0 running hours (`565e4a5`). A brain node exists all month, so a 500 h brain now also shows paused disk for its 230 idle hours, after the 3 free paused days.
 6. **S6 prints 3 lines.** The L9 edit (`688de18`) rewrites three lines that already held the "$0.05 cold" storage rate on `master`: `public/llm.txt` and two test pins. The diff re-adds those lines, so the grep matches them. The change adds no new cold-price copy (D6).
+7. **The factory copy is over the spec word budgets.** The home section has about 105 words against a budget of 80. The docs "Brain and hands" section has about 210 words against 120, plus the "How the factory runs" subsection. The operator positioning came after the spec and adds these claims.
+8. **FAQ F-1 now says that a hand "keeps your projects"**, to match the positioning.
+9. **The copy omits "restart".** AH at `a0f1ad4` has no `agro hands restart`. The copy uses pause, resume and fork.
+10. **The operating-model copy states no monitor interval and no compaction percentage.** The operator described 10-minute monitors and a compaction from 50%. AH `origin/development` at `bdb06b6` sets a 10-minute monitor default (harness PR #1741), but the rubric v2 evidence `a0f1ad4` says 15 minutes. The supervisor skill watches from 50% and directs a compaction from 70%. The copy says "bounded monitors" and "when the context of an advisor fills" until the operator decides the percentage.
 
 ## Manual review
 
@@ -101,6 +129,10 @@ Pending: the `/grade` result for this PR goes here.
 9. The docs told users to sign in as operator on the brain: fixed in this PR (`d96fc72`).
 10. A reviewer read the $8.36 example as misleading, because a brain that runs its agent never idles: dropped. The example states "120 running hours", the Auto-pause term says "An agent process keeps a node awake", and the operator approved the copy as D2. Operator: say if you want the example reworded.
 11. No visitor data: dropped; recorded as a limitation.
+12. The L9 phrase also lived in `posts/`, outside the spec's surface list: fixed in this PR (`688de18`).
+13. A worker used a Python heredoc for one source edit against the brief rule: dropped; the advisor reviewed the diff and accepted it.
+14. Spec §7.5 cites agro-console `docs/nodes.md`, which does not exist at `51b0738`: dropped; the claims use other AC and AH sources.
+15. The operator added the software-factory positioning after the spec and the baseline grade: fixed in this PR. Rubric v2 and Round 0-v2 cover it.
 
 ## Checklist
 

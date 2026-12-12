@@ -222,6 +222,25 @@
         "src/sections/ConsoleFactorySection.tsx"
       ],
       "commit": "32babf99462edeedc312a1a2f2bf6362497780fb"
+    },
+    {
+      "id": "FACTORY-VOICE",
+      "title": "Voice steering as a secondary detail",
+      "description": "As a visitor, I want to learn that I can even steer the brain by voice so that the factory feels reachable from anywhere.",
+      "acceptanceCriteria": [
+        "One sentence in the docs How the factory runs subsection says you can even steer the brain by voice over Tailscale with a voice assistant; no product named, no integration implied; not on home or llm.txt.",
+        "npm test and checks exit 0."
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "Operator voice bullet 2026-12-12. Accepted cba7bd1: 17-word sentence; Tailscale phone access AH a0f1ad4 docs/connecting.md L161; voice assistant = operator statement. No test reads that subsection. Advisor re-ran npm test 189/189 + 3 checks exit 0. AH origin/development bdb06b6: monitor default 10 min (PR #1741); copy stays number-free (rubric v2 evidence a0f1ad4 says 15).",
+      "dependsOn": [
+        "FACTORY-OPS"
+      ],
+      "files": [
+        "content/docs/console/nodes.md"
+      ],
+      "commit": "cba7bd14e7f52268dc37127b2948745979195cc4"
     }
   ],
   "pr": 153,
