@@ -2,7 +2,18 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Check, Copy, ExternalLink } from "lucide-react";
+import {
+  ArrowRight,
+  Bell,
+  Check,
+  CircleCheck,
+  Copy,
+  ExternalLink,
+  GitFork,
+  Globe,
+  PauseCircle,
+  Terminal,
+} from "lucide-react";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
@@ -28,22 +39,25 @@ const InstallCommand = () => {
   };
 
   return (
-    <div className="flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-xl border border-green-500/40 bg-card/90 py-2 pl-3 pr-2 text-left shadow-lg sm:gap-3 sm:pl-4">
-      <span aria-hidden="true" className="shrink-0 font-mono text-xs text-oh-accent sm:text-sm">
+    <div className="flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-xl border border-border bg-background/80 py-1.5 pl-3 pr-1.5 text-left sm:gap-3 sm:pl-4">
+      <span
+        aria-hidden="true"
+        className="shrink-0 font-mono text-xs text-oh-accent sm:text-sm"
+      >
         $
       </span>
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-foreground [scrollbar-width:thin] sm:text-sm md:text-base">
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-foreground [scrollbar-width:thin] sm:text-sm">
         {INSTALL_COMMAND}
       </code>
       <button
         type="button"
         onClick={copyCommand}
-        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border px-3 font-montserrat text-sm font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-2.5 font-montserrat text-xs font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
       >
         {copied ? (
-          <Check className="h-4 w-4 text-oh-accent" aria-hidden="true" />
+          <Check className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />
         ) : (
-          <Copy className="h-4 w-4" aria-hidden="true" />
+          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
         )}
         <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
         <span className="sr-only sm:hidden">
@@ -57,61 +71,175 @@ const InstallCommand = () => {
   );
 };
 
-const cardClassName =
-  "flex min-w-0 flex-col rounded-2xl border p-5 text-left shadow-lg sm:p-6";
-
-const cardTagClassName =
-  "font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent";
-
-const cardHeadingClassName =
-  "mt-2 font-montserrat text-2xl font-bold text-foreground";
-
-const cardTextClassName =
-  "mt-3 font-montserrat text-base leading-relaxed text-muted-foreground";
-
 const focusRingClassName =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+const PREVIEW_NODES = [
+  {
+    name: "brain-main",
+    meta: "4 GB · Brain",
+    status: "Running",
+    statusTone: "active",
+    detail: "Supervisor + browser editor",
+    icon: Terminal,
+  },
+  {
+    name: "hand-dev-api",
+    meta: "8 GB · Hand",
+    status: "Paused",
+    statusTone: "paused",
+    detail: "Wake on request · Compute stopped",
+    icon: PauseCircle,
+  },
+  {
+    name: "hand-prod-api",
+    meta: "8 GB · Forked",
+    status: "Active",
+    statusTone: "live",
+    detail: "app.example.dev · Custom domain",
+    icon: Globe,
+  },
+] as const;
+
+function ConsoleHeroPreview() {
+  return (
+    <div
+      className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/30 bg-card/95 shadow-xl"
+      role="region"
+      aria-label="Illustrative Mifune Console workspace preview"
+    >
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-background/70 px-4 py-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="h-2.5 w-2.5 shrink-0 rounded-full bg-green-500"
+          />
+          <span className="truncate font-mono text-xs font-semibold text-foreground">
+            console.mifune.dev
+          </span>
+        </div>
+        <span className="shrink-0 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+          Illustrative preview
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="font-mono font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+            Workspace nodes
+          </span>
+          <span className="inline-flex items-center gap-1 font-mono text-oh-accent">
+            <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
+            Dev forked to prod
+          </span>
+        </div>
+
+        <ul className="mt-3 flex list-none flex-col gap-2.5 p-0">
+          {PREVIEW_NODES.map((node) => {
+            const Icon = node.icon;
+            const badgeClass =
+              node.statusTone === "paused"
+                ? "border-border bg-background/80 text-muted-foreground"
+                : "border-green-500/30 bg-green-500/10 text-oh-accent";
+            return (
+              <li
+                key={node.name}
+                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/60 px-3.5 py-2.5"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-oh-accent"
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="font-mono text-sm font-semibold text-foreground">
+                        {node.name}
+                      </span>
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {node.meta}
+                      </span>
+                    </div>
+                    <p className="truncate font-montserrat text-xs text-muted-foreground">
+                      {node.detail}
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${badgeClass}`}
+                >
+                  {node.status}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-4 rounded-xl border border-border bg-background/60 p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-montserrat font-semibold text-foreground">
+              <CircleCheck
+                className="h-3.5 w-3.5 text-oh-accent"
+                aria-hidden="true"
+              />
+              Monthly cap &amp; spend alerts
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-oh-accent">
+              <Bell className="h-3 w-3" aria-hidden="true" />
+              Under cap
+            </span>
+          </div>
+          <div
+            className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-border/80"
+            aria-hidden="true"
+          >
+            <div className="h-full w-1/3 rounded-full bg-green-500" />
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+            <span>Sample spend · Idle compute paused</span>
+            <span>No per-seat fee</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const HeroSection = () => {
   const consoleCard = homeConsoleCard(monthlyPlansEnabled());
 
   return (
-    <section className="relative flex min-w-0 max-w-full flex-col overflow-x-clip px-4 pb-16 pt-24 sm:pt-32">
+    <section className="relative flex min-w-0 max-w-full flex-col overflow-x-clip px-4 pb-14 pt-24 sm:pb-16 sm:pt-28">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
       <div className="absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]" />
 
-      <div className="relative mx-auto grid w-full min-w-0 max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div className="min-w-0 max-w-full text-center lg:text-left">
-          <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-            Coding-agent workspaces
-          </p>
-          <h1 className="mb-6 text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-6xl lg:leading-none">
-            A portable home for autonomous coding agents.
-          </h1>
-
-          <p className="mx-auto max-w-2xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0 lg:text-xl lg:leading-7">
-            Run Claude Code, Codex, Pi, or any harness in an isolated workspace
-            that keeps working after you disconnect.
-          </p>
-        </div>
-
-        <div className="grid min-w-0 gap-4 md:grid-cols-2 lg:grid-cols-1">
-          <article
-            aria-labelledby="hero-console-heading"
-            className={`${cardClassName} border-green-500/40 bg-green-500/10`}
-          >
-            <p className={cardTagClassName}>Managed</p>
-            <h2 id="hero-console-heading" className={cardHeadingClassName}>
-              Mifune Console
-            </h2>
-            <p className={cardTextClassName}>{consoleCard.summary}</p>
-            <p className="mt-2 font-montserrat text-base font-semibold leading-relaxed text-foreground">
-              {consoleCard.price}
+      <div className="relative mx-auto w-full min-w-0 max-w-6xl">
+        <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+          <div className="min-w-0 max-w-full text-center lg:text-left">
+            <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+              Mifune Console · Powered by AGRO
             </p>
-            <p className="mt-2 font-montserrat text-base leading-relaxed text-muted-foreground">
-              Bring your own AI account; no token markup.
+            <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-[3.25rem] lg:leading-[1.05]">
+              A portable home for autonomous coding agents.
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0">
+              {consoleCard.summary}
             </p>
-            <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
+
+            <div className="mx-auto mt-5 flex max-w-xl flex-col gap-1.5 rounded-xl border border-green-500/25 bg-green-500/8 px-4 py-3 text-left lg:mx-0">
+              <p className="font-montserrat text-sm font-semibold text-foreground sm:text-base">
+                {consoleCard.price}
+              </p>
+              <p className="font-montserrat text-sm text-muted-foreground">
+                Bring your own subscription or API key · Zero token markup · No
+                per-seat fee.
+              </p>
+            </div>
+
+            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <ConsoleStartButton link={consoleStartLink()} />
               <Link
                 href={OFFERING_URLS.pricing}
@@ -121,37 +249,57 @@ const HeroSection = () => {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
-            <p className="mt-3 font-montserrat text-sm leading-relaxed text-muted-foreground">
+
+            <p className="mx-auto mt-3 max-w-xl font-montserrat text-sm leading-relaxed text-muted-foreground lg:mx-0">
               {START_PATH_NOTE}
             </p>
-          </article>
+          </div>
 
-          <article
-            aria-labelledby="hero-agro-heading"
-            className={`${cardClassName} border-border bg-card/90`}
-          >
-            <p className={cardTagClassName}>Self-hosted</p>
-            <h2 id="hero-agro-heading" className={cardHeadingClassName}>
-              AGRO open source
-            </h2>
-            <p className={cardTextClassName}>
-              You run it on a laptop or a VM. Apache-2.0, free.
-            </p>
-            <div className="mt-auto flex flex-col gap-3 pt-5">
-              <InstallCommand />
-              <a
-                href={OFFERING_URLS.openSource}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-border bg-background/60 px-6 py-3 text-center font-montserrat text-base font-medium text-foreground transition-colors hover:border-green-500/50 hover:bg-green-500/5 sm:w-auto sm:self-start ${focusRingClassName}`}
-              >
-                View on GitHub
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </article>
+          <div className="min-w-0">
+            <ConsoleHeroPreview />
+          </div>
         </div>
+
+        <article
+          aria-labelledby="hero-agro-heading"
+          className="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+        >
+          <div className="min-w-0 shrink-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
+                Self-hosted · Apache-2.0
+              </span>
+              <span aria-hidden="true" className="text-border">
+                /
+              </span>
+              <h2
+                id="hero-agro-heading"
+                className="font-montserrat text-base font-bold text-foreground"
+              >
+                AGRO open source
+              </h2>
+            </div>
+            <p className="mt-1 font-montserrat text-sm text-muted-foreground">
+              Run the same workspace free on your own laptop or VM.
+            </p>
+          </div>
+
+          <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center lg:max-w-2xl">
+            <div className="min-w-0 flex-1">
+              <InstallCommand />
+            </div>
+            <a
+              href={OFFERING_URLS.openSource}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-background/60 px-4 py-2.5 text-center font-montserrat text-sm font-medium text-foreground transition-colors hover:border-green-500/50 hover:bg-green-500/5 ${focusRingClassName}`}
+            >
+              View on GitHub
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   );

@@ -317,13 +317,22 @@ export const NODE_LIFECYCLE_DOCS_LINK: CopyLink = {
   label: "Node lifecycle docs",
 };
 
-export type FactoryRole = { title: string; description: string };
+export type FactoryRole = {
+  step: string;
+  title: string;
+  badge: string;
+  description: string;
+  highlights: string[];
+};
 
 export type HomeFactoryCopy = {
   eyebrow: string;
   heading: string;
   lead: string;
   roles: FactoryRole[];
+  harnessesLabel: string;
+  harnessesMoreLabel: string;
+  harnessesMoreHref: string;
   links: CopyLink[];
   cta: CopyLink;
 };
@@ -336,22 +345,45 @@ export function homeFactoryCopy(): HomeFactoryCopy {
   return {
     eyebrow: "Mifune Console",
     heading: "One brain plans. Hands do the work.",
-    lead: "A lights-out software factory in the cloud. Unlike one VPS, Mifune sizes each role, pauses an idle brain, and gives each task a clean machine. Unlike a hosted agent, you pick the harness and keep your own key and projects.",
+    lead: "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
     roles: [
       {
+        step: "01",
         title: "Brain",
-        description: `your persistent workspace, ${brainPlan.label} or larger, with an editor in the browser. Agents work on after you close your laptop. ${BRING_YOUR_OWN_AGENT_SENTENCE}`,
-      },
-      {
-        title: "Hands",
-        description: `the brain creates a ${smallestPlan.label} to ${largestPlan.label} node for each task, so heavy work runs on hands and the brain stays free to plan. Delete a hand, or keep it for your projects.`,
-      },
-      {
-        title: "You",
+        badge: `${brainPlan.label}+ · Auto-pause`,
         description:
-          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. Publish its app on your own custom domain. A paused hand stops compute, and idle nodes pause.",
+          "Persistent workspace with a browser editor. Agents keep running after you close your laptop.",
+        highlights: [
+          "Bring your own subscription or API key",
+          "Auto-pauses idle compute",
+        ],
+      },
+      {
+        step: "02",
+        title: "Hands",
+        badge: `${smallestPlan.label}–${largestPlan.label} · Forkable`,
+        description:
+          "Isolated nodes for builds, dev, and prod. Heavy work runs on hands so the brain stays free to plan.",
+        highlights: [
+          "Pause, resume, or fork anytime",
+          "Multiple repos per hand",
+        ],
+      },
+      {
+        step: "03",
+        title: "Ship",
+        badge: "Custom domains · No seat fee",
+        description:
+          "Control from the brain or laptop. Share with your team and publish live apps.",
+        highlights: [
+          "Publish apps on your own domain",
+          "Monthly cap and spend alerts",
+        ],
       },
     ],
+    harnessesLabel: "Works with your harness",
+    harnessesMoreLabel: "+5 more harnesses",
+    harnessesMoreHref: "/docs/agro/harnesses/overview",
     links: [
       BRAIN_AND_HANDS_DOCS_LINK,
       { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },

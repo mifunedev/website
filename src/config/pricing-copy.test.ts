@@ -179,10 +179,10 @@ test("one start path: a short review, the free hours, then a card and the minimu
   }
 });
 
-test("the home factory band answers the VPS and hosted-agent question", () => {
+test("the home factory band leads with a concise lights-out software factory pitch", () => {
   assert.equal(
     homeFactoryCopy().lead,
-    "A lights-out software factory in the cloud. Unlike one VPS, Mifune sizes each role, pauses an idle brain, and gives each task a clean machine. Unlike a hosted agent, you pick the harness and keep your own key and projects.",
+    "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
   );
 });
 
@@ -193,28 +193,49 @@ test("the home factory call to action uses the free-tier label and the Console U
   });
 });
 
-test("the home factory band pins its heading, three roles, and docs links", () => {
+test("the home factory band pins its heading, three roles, harness strip, and docs links", () => {
   assert.deepEqual(homeFactoryCopy(), {
     eyebrow: "Mifune Console",
     heading: "One brain plans. Hands do the work.",
-    lead: "A lights-out software factory in the cloud. Unlike one VPS, Mifune sizes each role, pauses an idle brain, and gives each task a clean machine. Unlike a hosted agent, you pick the harness and keep your own key and projects.",
+    lead: "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
     roles: [
       {
+        step: "01",
         title: "Brain",
+        badge: "4 GB+ · Auto-pause",
         description:
-          "your persistent workspace, 4 GB or larger, with an editor in the browser. Agents work on after you close your laptop. Run Claude Code, Codex, Pi, or another agent on your own subscription or API key.",
+          "Persistent workspace with a browser editor. Agents keep running after you close your laptop.",
+        highlights: [
+          "Bring your own subscription or API key",
+          "Auto-pauses idle compute",
+        ],
       },
       {
+        step: "02",
         title: "Hands",
+        badge: "2 GB–64 GB · Forkable",
         description:
-          "the brain creates a 2 GB to 64 GB node for each task, so heavy work runs on hands and the brain stays free to plan. Delete a hand, or keep it for your projects.",
+          "Isolated nodes for builds, dev, and prod. Heavy work runs on hands so the brain stays free to plan.",
+        highlights: [
+          "Pause, resume, or fork anytime",
+          "Multiple repos per hand",
+        ],
       },
       {
-        title: "You",
+        step: "03",
+        title: "Ship",
+        badge: "Custom domains · No seat fee",
         description:
-          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. Publish its app on your own custom domain. A paused hand stops compute, and idle nodes pause.",
+          "Control from the brain or laptop. Share with your team and publish live apps.",
+        highlights: [
+          "Publish apps on your own domain",
+          "Monthly cap and spend alerts",
+        ],
       },
     ],
+    harnessesLabel: "Works with your harness",
+    harnessesMoreLabel: "+5 more harnesses",
+    harnessesMoreHref: "/docs/agro/harnesses/overview",
     links: [
       { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
       { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },

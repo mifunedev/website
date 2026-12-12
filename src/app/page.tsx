@@ -10,7 +10,6 @@ import {
   faqPageSchema,
   agroSoftwareSchema,
 } from "@/lib/schema";
-import AgentPickerSection from "@/sections/AgentPickerSection";
 import CTASection from "@/sections/CTASection";
 import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
@@ -51,9 +50,8 @@ export default function Home() {
       </header>
       <main id="main-content" tabIndex={-1} className="scroll-mt-20">
         <HeroSection />
-        <AgentPickerSection />
-        <AgroValueSection />
         <ConsoleFactorySection />
+        <AgroValueSection />
         <OpenSourceSection />
         <FAQSection
           faqs={faqs}
