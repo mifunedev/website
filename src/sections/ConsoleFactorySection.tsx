@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
-import { homeFactoryCopy } from "@/config/pricing-copy";
+import { homeFactoryCopy, START_PATH_NOTE } from "@/config/pricing-copy";
 
 const { eyebrow, heading, lead, roles, links, cta } = homeFactoryCopy();
 
@@ -53,6 +53,9 @@ export default function ConsoleFactorySection() {
             </Link>
           ))}
         </div>
+        <p className="mt-3 max-w-3xl font-montserrat text-sm leading-relaxed text-oh-muted">
+          {START_PATH_NOTE}
+        </p>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, Check, ExternalLink } from "lucide-react";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import FleetCalculator from "@/components/pricing/FleetCalculator";
 import JsonLd from "@/components/seo/JsonLd";
@@ -16,12 +17,14 @@ import {
   autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
+  consoleStartLink,
   MEMBER_REVIEW_FOOTNOTE,
   paygCardCopy,
   planCards,
   plansSectionCopy,
   pricingHeroStats,
   pricingPageDescription,
+  START_PATH_NOTE,
   type PlanCard,
 } from "@/config/pricing-copy";
 import { pricingFaqs } from "@/data/faqs";
@@ -79,7 +82,7 @@ const docsLinkClassName =
   "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 const planDocsLinks: Partial<Record<PlanCard["id"], DocsLink>> = {
-  "free-beta": { href: "/docs/console/free-tier", label: "Free Beta docs" },
+  "free-tier": { href: "/docs/console/free-tier", label: "Free tier docs" },
 };
 
 const memberInviteDocsLink: DocsLink = {
@@ -329,16 +332,7 @@ export default function PricingPage() {
             </dl>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <a
-                href={OFFERING_URLS.cloud}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-oh-solid px-7 py-3 text-center font-montserrat text-base font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Request Free Beta
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              <ConsoleStartButton link={consoleStartLink()} />
               <a
                 href="#node-pricing-heading"
                 className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-7 py-3 text-center font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -347,6 +341,9 @@ export default function PricingPage() {
                 <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
+            <p className="mx-auto mt-4 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
+              {START_PATH_NOTE}
+            </p>
           </div>
         </section>
 

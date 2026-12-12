@@ -24,6 +24,7 @@ import {
   fullHourUsd,
   HOURS_PER_31_DAY_MONTH,
   HOURS_PER_MONTH,
+  LOW_BALANCE_WARNING_HOURS,
   MAX_DISK_GB,
   MINIMUM_BILLED_SECONDS,
   NODE_LIMIT_SUPPORT_EMAIL,
@@ -31,12 +32,14 @@ import {
   PAID_NODE_LIMIT_PER_ORG,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PAUSED_NODE_CAP_PER_ORG,
+  TOP_UP_AMOUNTS_USD,
 } from "../src/config/cloud-pricing.ts";
 import { monthlyPlansEnabled } from "../src/config/features.ts";
 import {
   llmTxtBillingCopy,
   meteringExplanation,
   monthlyCapTerms,
+  PAYMENT_METHOD_SENTENCE,
 } from "../src/config/pricing-copy.ts";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -103,14 +106,14 @@ The Mifune Console gives coding agents an isolated, persistent workspace while M
 
 ${funding} ${meteringExplanation()} Queued, building, and failed time is free. A larger data disk comes in steps of ${DISK_SIZE_STEP_GB} GB, up to ${MAX_DISK_GB} GB. Extra disk costs ${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month, billed for each started hour while the node runs. ${lowBalance}, and running paid nodes pause at its end. Pausing a node stops the running charge and keeps its disk: files, installed packages, Docker state, system services, cron jobs, and the SSH host key. Running processes and memory do not survive a pause, and the node gets a new IP on resume. ${freePausedWindow} After the free paused days, the whole paused disk costs ${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month warm (${formatPausedMonthlyList()} with the included disk), or ${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} USD per GB-month after the Console moves it to cold storage, until the node is resumed or destroyed. A disposable hand costs less: it has no data volume, so it pays only a boot storage fee of about ${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} USD for each started hour on top of compute. A disposable hand cannot pause or fork, and the Console deletes it at the end of the grace window or when the free allowance runs out. Destroying a node deletes it. Each node opens in the browser with a terminal and an editor; an SSH key is optional for free nodes, and a paid node needs at least one SSH key. Manual snapshots are paid-only. AI usage is not included: you sign in to each agent CLI you use, such as Claude Code, Codex, Pi, OpenCode, Hermes, or any other supported harness, inside the workspace with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.
 
-Auto-pause is on by default: an idle node pauses after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes; paid nodes set up to ${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} minutes or off; an org holds at most ${PAUSED_NODE_CAP_PER_ORG} paused nodes. Wake on request is opt-in per node. The monthly budget field sends no alert.
+Auto-pause is on by default: an idle node pauses after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes; paid nodes set up to ${PAID_IDLE_MINUTES_MAX.toLocaleString("en-US")} minutes or off; an org holds at most ${PAUSED_NODE_CAP_PER_ORG} paused nodes. Wake on request is opt-in per node. Spend alerts: each org admin and each verified billing account manager gets an email when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.
 Brain and hands: a lights-out software factory in the cloud. A brain node runs the orchestrator agent on your own subscription or API key and creates disposable or persistent hand nodes with a scoped token, so heavy work does not starve the brain. On the brain, a supervisor agent gives each task its own advisor tab, checks progress with bounded monitors, and directs a compaction at a clean seam when the context of an advisor fills, and one brain can act as the operator for the supervisor of another brain. A persistent hand holds many projects at ~/projects/<owner>/<repo>, and you can pause, resume, or fork it. A typical journey: build an MVP on a hand as your dev environment and serve it as an app, fork it into a prod hand, set up your own CI/CD, promote the app to the prod hand and publish it on your own custom domain, and move parts to managed services after light traction. Control hands from the brain or a laptop, and share them across your org. No per-seat fee: invite your whole team free, one shared wallet.
 
 All-in hourly rates (compute plus running storage for the included disk; each is an estimate for continuous use, and compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum for each run):
 
 ${HOURLY_RATES}
 
-A personal free tier runs as a reviewed closed beta. It gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share a one-time ${FREE_TIER_STARTER_HOURS}-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Manual snapshots are paid-only.
+A personal free tier gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share a one-time ${FREE_TIER_STARTER_HOURS}-hour starter allowance with no calendar expiration and no credit card; idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Manual snapshots are paid-only. Every account, free or paid, starts through one short access review. When the starter allowance runs out, add a payment method and buy at least ${TOP_UP_AMOUNTS_USD[0]} USD of credit. ${PAYMENT_METHOD_SENTENCE}
 
 Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default${nodeCapNote}. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.
 

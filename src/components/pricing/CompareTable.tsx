@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
-import { compareStartPath } from "@/config/pricing-copy";
+import { compareStartPath, consoleStartLink } from "@/config/pricing-copy";
 import {
   formatCents,
   MIFUNE_PROVIDER_ID,
@@ -292,7 +292,7 @@ export default function CompareTable({
           }
           className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          Request Free Beta
+          {consoleStartLink().label}
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>

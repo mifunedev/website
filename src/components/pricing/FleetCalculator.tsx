@@ -229,7 +229,7 @@ export default function FleetCalculator() {
                           ) : null}
                           {isFreeTierEligible(plan.spec) ? (
                             <span className="rounded-full bg-oh-solid px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-black">
-                              Free Beta eligible
+                              Free tier eligible
                             </span>
                           ) : null}
                         </div>

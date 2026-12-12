@@ -5,7 +5,12 @@ import { useState } from "react";
 import { ArrowRight, Check, Copy, ExternalLink } from "lucide-react";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
-import { homeConsoleCard } from "@/config/pricing-copy";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
+import {
+  consoleStartLink,
+  homeConsoleCard,
+  START_PATH_NOTE,
+} from "@/config/pricing-copy";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -107,16 +112,7 @@ const HeroSection = () => {
               Bring your own AI account; no token markup.
             </p>
             <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
-              <a
-                href={OFFERING_URLS.cloud}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-base font-semibold text-black shadow-lg transition-colors hover:bg-green-400 sm:w-auto ${focusRingClassName}`}
-              >
-                Request Free Beta
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              <ConsoleStartButton link={consoleStartLink()} />
               <Link
                 href={OFFERING_URLS.pricing}
                 className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground sm:w-auto ${focusRingClassName}`}
@@ -125,6 +121,9 @@ const HeroSection = () => {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
+            <p className="mt-3 font-montserrat text-sm leading-relaxed text-muted-foreground">
+              {START_PATH_NOTE}
+            </p>
           </article>
 
           <article

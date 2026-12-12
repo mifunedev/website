@@ -77,7 +77,7 @@
         "cpuClass": "unknown",
         "isolation": "Dedicated VM for each node",
         "seats": "No per-seat fee. Org members share one wallet.",
-        "credits": "Free Beta starter hours (reviewed access)",
+        "credits": "Free-tier starter hours after a short access review",
         "storage": "Included disk bills with the running rate. Paused disk bills separately after the free paused days."
       },
       "operator": "Mifune operates the managed AGRO workspace. You operate your agents and repositories.",

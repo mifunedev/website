@@ -42,6 +42,7 @@ import {
   eightGbMonthEstimate,
   METERING_SENTENCE,
   monthlyCapTerms,
+  PAYMENT_METHOD_SENTENCE,
   shortSessionExample,
 } from "../config/pricing-copy.ts";
 
@@ -74,7 +75,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How do the Mifune Console and open source differ?",
-      answer: `With the Mifune Console, Mifune runs a dedicated VM for your AGRO workspace. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours, no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. With open source, your team inspects, adapts, and operates the Apache-2.0 licensed AGRO on a laptop or a remote VM, free. With either path, you sign in to each agent CLI with your own AI account. See mifune.dev/pricing for rates.`,
+      answer: `With the Mifune Console, Mifune runs a dedicated VM for your AGRO workspace. Start on the free tier after a short access review (${FREE_TIER_STARTER_HOURS} one-time starter hours, no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. With open source, your team inspects, adapts, and operates the Apache-2.0 licensed AGRO on a laptop or a remote VM, free. With either path, you sign in to each agent CLI with your own AI account. See mifune.dev/pricing for rates.`,
     },
     {
       question: "What is a brain and hands setup?",
@@ -88,7 +89,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev to request Free Beta access (reviewed closed beta, no card): ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
+      answer: `Open console.mifune.dev and start free. Everyone joins through one short access review, with no card: ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. When the free hours run out, add a card and buy credit from $${TOP_UP_AMOUNTS_USD[0]}. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
     },
   ];
 }
@@ -136,7 +137,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     ...monthlyCapFaqs(),
     {
       question: "How do I control spend?",
-      answer: `Credit is prepaid. Idle nodes auto-pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes by default. Admins get an email below ${LOW_BALANCE_WARNING_HOURS} hours of balance. Auto top-up takes a monthly limit. The budget field sends no alert.${ceilingScopeSentence}`,
+      answer: `Credit is prepaid. Idle nodes auto-pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes by default. Auto top-up takes a monthly limit. Spend alerts email each org admin and verified billing account manager when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.${ceilingScopeSentence}`,
     },
     {
       question: "Is AI usage included?",
@@ -145,7 +146,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "Do I need a card to start?",
-      answer: `Not for Free Beta. Free Beta is reviewed closed-beta access. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+      answer: `Not for the free tier. Everyone joins through one short access review. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
     },
     {
       question: "Can my team try it first?",
@@ -154,7 +155,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "Are manual snapshots included?",
-      answer: `Yes, on ${monthlyPlans ? "Plus, Pro, Max, and Pay-As-You-Go" : "Pay-As-You-Go"}. Free Beta nodes do not include manual snapshots.`,
+      answer: `Yes, on ${monthlyPlans ? "Plus, Pro, Max, and Pay-As-You-Go" : "Pay-As-You-Go"}. Free-tier nodes do not include manual snapshots.`,
     },
     {
       question: monthlyPlans
@@ -164,7 +165,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "What happens when my free hours run out?",
-      answer: `Your free nodes pause automatically and nothing is billed. To continue, ${monthlyPlans ? "subscribe to Plus, Pro, or Max, or buy" : "buy"} a Pay-As-You-Go pack. A paused free node keeps its workspace at $0 for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Each personal account can have at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}.`,
+      answer: `Your free nodes pause automatically and nothing is billed. To continue, ${monthlyPlans ? "subscribe to Plus, Pro, or Max, or buy" : "buy"} a Pay-As-You-Go pack. A paused free node keeps its workspace at $0 for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Each personal account can have at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}. ${PAYMENT_METHOD_SENTENCE}`,
     },
     {
       question: "Do I need an SSH key?",
@@ -173,7 +174,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How many nodes can I run?",
-      answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. ${monthlyPlans ? "Max raises that cap, and you" : "You"} can email ${NODE_LIMIT_SUPPORT_EMAIL} for more. Free Beta has separate limits: up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused.`,
+      answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. ${monthlyPlans ? "Max raises that cap, and you" : "You"} can email ${NODE_LIMIT_SUPPORT_EMAIL} for more. The free tier has separate limits: up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused.`,
     },
   ];
 }

@@ -37,7 +37,7 @@ A name has at most 80 characters.
 
 ## Create a snapshot
 
-Manual snapshots are paid-only. You cannot create a manual snapshot of a free node. A free node in the reviewed closed beta keeps only the snapshot that Pause saves. Before you start, confirm that the paid node is running.
+Manual snapshots are paid-only. You cannot create a manual snapshot of a free node. A free node keeps only the snapshot that Pause saves. Before you start, confirm that the paid node is running.
 
 1. Open the node page.
 2. In the **Snapshot** card, select **Create snapshot**.

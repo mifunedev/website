@@ -4,7 +4,7 @@ title: "Free tier"
 
 # Free tier
 
-The free tier is a reviewed closed beta in the [Mifune Console](/docs). You do not need a credit card.
+Mifune gives each new account of the [Mifune Console](/docs) one short access review, for free and paid use. You do not need a credit card.
 
 ## What the free tier includes
 
@@ -18,13 +18,15 @@ The Console counts the time in which each free node status is **Running**. A pau
 
 The 12-hour starter allowance is one-time and has no calendar expiration. The allowance does not reset each month.
 
+When the free hours run out, add a payment method and buy at least $10 of credit. If you add a payment method, free-hour use stops. If you remove the payment method, you return to the free hours that remain. During evaluation, an admin can grant extra credit and nodes on request.
+
 ## Who can use the free tier
 
 The free tier is available only for personal accounts, in your personal space. Only the owner of the personal space can create a free node. An organization cannot have a free node.
 
 You can have up to two free nodes at a time, live or paused. Paused free nodes count toward the two-node limit. If you have two free nodes, destroy a free node before you create a new free node.
 
-Free-tier access is invite-only after review. Some applicants join a waitlist. If the Console cannot admit you, it shows the message "Free-tier enrollment is full."
+Console access is invite-only after the access review. Some applicants join a waitlist. If the Console cannot admit you, it shows the message "Free-tier enrollment is full."
 
 To create a free node, follow [Getting started](/docs/console/getting-started#create-your-first-free-node).
 

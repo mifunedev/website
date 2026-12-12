@@ -55,6 +55,11 @@ const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
 
+export const START_PATH_NOTE = `Short review, then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a card and buy credit from $${minTopUpUsd}.`;
+
+export const PAYMENT_METHOD_SENTENCE =
+  "Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.";
+
 export const METERING_SENTENCE = `Compute bills per second, with a ${MINIMUM_BILLED_SECONDS}-second minimum per run. Running storage for the included disk bills for each started clock hour.`;
 
 export const ALL_IN_RATE_ESTIMATE_SENTENCE =
@@ -142,7 +147,7 @@ export function pricingPageDescription(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
-  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
+  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
 }
 
 export type HeroStat = {
@@ -157,8 +162,8 @@ export function pricingHeroStats(monthlyPlans: boolean): HeroStat[] {
     : { value: `$${minTopUpUsd}`, label: "Prepaid credit, never expires" };
   return [
     {
-      value: freeBetaCard.price,
-      label: `${freeBetaCard.name}, ${FREE_TIER_STARTER_HOURS} one-time hours, no card`,
+      value: freeTierCard.price,
+      label: `${freeTierCard.name}, ${FREE_TIER_STARTER_HOURS} one-time hours, no card`,
     },
     {
       value: `${formatUsdTotal(nodeMonthUsd(brainPlan, HOURS_PER_MONTH))}/mo`,
@@ -216,8 +221,16 @@ export function billingLimits(): BillingLimit[] {
   return [
     ...ceilingLimits(),
     {
-      term: "Low balance",
-      detail: `Admins and billing managers emailed below ${LOW_BALANCE_WARNING_HOURS}h of balance. Below zero: ${GRACE_WINDOW_HOURS}h grace, then paid nodes pause.`,
+      term: "Auto top-up limit",
+      detail: "Set a monthly limit. At the limit, top-ups stop.",
+    },
+    {
+      term: "Spend alerts",
+      detail: `Each org admin and verified billing account manager gets an email when the balance covers less than ${LOW_BALANCE_WARNING_HOURS}h of spend, and when auto top-up reaches its monthly limit.`,
+    },
+    {
+      term: "Grace window",
+      detail: `Below zero: ${GRACE_WINDOW_HOURS}h grace, then paid nodes pause.`,
     },
     {
       term: "Extra disk",
@@ -231,11 +244,6 @@ export function billingLimits(): BillingLimit[] {
       term: "Wake on request",
       detail:
         "Opt in per node. A signed-in operator wakes a paused node from its terminal address, except from cold storage.",
-    },
-    {
-      term: "Auto top-up limit",
-      detail:
-        "Set a monthly limit. At the limit, top-ups stop and admins get an email.",
     },
   ];
 }
@@ -286,7 +294,8 @@ export function autoPausedBrainExampleSentence(): string {
   return `Example: a ${example.label} brain that never pauses costs ${formatUsdTotal(example.alwaysOnUsd)} a month. With auto-pause and ${example.runningHours} running hours, it costs ${formatUsdTotal(example.autoPausedUsd)}: ${formatUsdTotal(example.runningUsd)} running plus ${formatUsdTotal(example.pausedDiskUsd)} paused disk after ${example.freePausedDays} free paused days.`;
 }
 
-export const MEMBER_REVIEW_FOOTNOTE = "Each member joins through closed-beta review.";
+export const MEMBER_REVIEW_FOOTNOTE =
+  "Each member joins through a short access review.";
 
 export type CopyLink = { href: string; label: string };
 
@@ -386,7 +395,7 @@ export function homeConsoleCard(monthlyPlans: boolean): {
 }
 
 export function homeMetaDescription(monthlyPlans: boolean): string {
-  return `Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then ${homePaidPaths(monthlyPlans)}.`;
+  return `Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: start free, then ${homePaidPaths(monthlyPlans)}.`;
 }
 
 export function billingSourcePhrase(monthlyPlans: boolean): string {
@@ -411,15 +420,15 @@ export function plansSectionCopy(monthlyPlans: boolean): PlansSectionCopy {
           "Pick a monthly plan for a predictable bill, or prepay credit that scales with your team.",
       }
     : {
-        eyebrow: "Free Beta · Pay-As-You-Go",
+        eyebrow: "Free tier · Pay-As-You-Go",
         heading: "Start free. Scale with Pay-As-You-Go.",
         intro:
-          "Try the Console on Free Beta, then prepay credit that scales from one solo developer to a whole org.",
+          "Try the Console on the free tier, then prepay credit that scales from one solo developer to a whole org.",
       };
 }
 
 export type PlanCard = {
-  id: "free-beta" | "plus" | "pro" | "max";
+  id: "free-tier" | "plus" | "pro" | "max";
   eyebrow: string;
   name: string;
   price: string;
@@ -430,12 +439,12 @@ export type PlanCard = {
   primary: boolean;
 };
 
-const freeBetaCard: PlanCard = {
-  id: "free-beta",
-  eyebrow: "Closed beta · Reviewed access",
-  name: "Free Beta",
+const freeTierCard: PlanCard = {
+  id: "free-tier",
+  eyebrow: "Free tier · Short access review",
+  name: "Free tier",
   price: "$0",
-  cadence: "reviewed access",
+  cadence: "after a short review",
   summary: "Try before you buy: prove the value on your own work. No card needed.",
   bullets: [
     `${FREE_TIER_STARTER_HOURS} one-time starter hours`,
@@ -444,12 +453,12 @@ const freeBetaCard: PlanCard = {
     "Idle auto-pause (2–60 min)",
     "No manual snapshots",
   ],
-  cta: "Request Free Beta",
+  cta: "Start free",
   primary: false,
 };
 
 export function consoleStartLink(): CopyLink {
-  return { href: OFFERING_URLS.cloud, label: freeBetaCard.cta };
+  return { href: OFFERING_URLS.cloud, label: freeTierCard.cta };
 }
 
 function starterHoursThenPaid(monthlyPlans: boolean): string {
@@ -459,12 +468,12 @@ function starterHoursThenPaid(monthlyPlans: boolean): string {
   return `${FREE_TIER_STARTER_HOURS} one-time starter hours. Then ${paidPath}.`;
 }
 
-export function supportStartPath(monthlyPlans: boolean): string {
-  return `No Console account? ${freeBetaCard.cta} (reviewed closed beta, no card): ${starterHoursThenPaid(monthlyPlans)}`;
+export function compareStartPath(monthlyPlans: boolean): string {
+  return `Short access review, no card: ${starterHoursThenPaid(monthlyPlans)}`;
 }
 
-export function compareStartPath(monthlyPlans: boolean): string {
-  return `Reviewed closed beta, no card: ${starterHoursThenPaid(monthlyPlans)}`;
+export function supportStartPath(monthlyPlans: boolean): string {
+  return `No Console account? ${freeTierCard.cta}. ${compareStartPath(monthlyPlans)}`;
 }
 
 const monthlyPlanCards: PlanCard[] = [
@@ -523,7 +532,7 @@ const monthlyPlanCards: PlanCard[] = [
 ];
 
 export function planCards(monthlyPlans: boolean): PlanCard[] {
-  return monthlyPlans ? [freeBetaCard, ...monthlyPlanCards] : [freeBetaCard];
+  return monthlyPlans ? [freeTierCard, ...monthlyPlanCards] : [freeTierCard];
 }
 
 export type PaygCardCopy = {

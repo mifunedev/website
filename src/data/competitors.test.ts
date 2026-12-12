@@ -304,7 +304,7 @@ test("the compare page team example and wins hold the approved copy", () => {
   const team =
     "three teammates on one 4 GB brain and 150 h of hands pay $42.42 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h.";
   assert.equal(teamExample(scenarios), team);
-  const footnote = "Each member joins through closed-beta review.";
+  const footnote = "Each member joins through a short access review.";
   assert.deepEqual(mifuneWins(scenarios), [
     {
       lead: "A managed AGRO workspace",

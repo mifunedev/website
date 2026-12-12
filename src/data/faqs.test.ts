@@ -55,7 +55,7 @@ const storyFaqs = {
     {
       question: "How do I control spend?",
       answer:
-        "Credit is prepaid. Idle nodes auto-pause after 30 minutes by default. Admins get an email below 24 hours of balance. Auto top-up takes a monthly limit. The budget field sends no alert. Only a persistent 8 GB node has a monthly ceiling.",
+        "Credit is prepaid. Idle nodes auto-pause after 30 minutes by default. Auto top-up takes a monthly limit. Spend alerts email each org admin and verified billing account manager when the balance covers less than 24 hours of spend, and when auto top-up reaches its monthly limit. Only a persistent 8 GB node has a monthly ceiling.",
     },
     {
       question: "Can my team try it first?",
