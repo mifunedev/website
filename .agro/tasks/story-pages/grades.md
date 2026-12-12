@@ -115,3 +115,32 @@ Outliers (median 0.757): G2 0.689, G8 0.678 and G9 0.810. G2, G8 and G7 cite the
 Verified findings: the operator positioning and BYO are absent at `0ceb910` (fixed after it by FACTORY-POS `4d1100f`, FACTORY-OPS `32babf9`, FACTORY-VOICE `cba7bd1`, and FACTORY-BYO, in progress); L9 residue (fixed in `688de18`); the `/services` F2/A2 links (fixed in `eff9a4f`); home sizes and copy without a test pin (fixed in `eff9a4f` with `homeFactoryCopy()`); the PR body does not disclose the positioning or L4 (fixed in `18e49df` and `e97efc1`).
 Rejected findings: none.
 Decision: continue. Round 1 (rubric v3) grades the head after FACTORY-BYO and the hand re-verify.
+
+## Round 0-v4 (rubric v4)
+
+Artifact: PR #153 at `0ceb91036af6cb245aa266b792973db72845507b` (the baseline). Rubric: v4 at `6cf2c13769696fbd167319f3ea2182562b2ab696`.
+Edits since the previous round: none (baseline re-grade under v4). v4 records the operator decision apps-domains = C (every agro-console flag counts as on, D10 superseded) and adds the default journey to C4. Round 0-v3 has no later round and is superseded.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v4-G1 | 1 | 0.760 |
+| R0v4-G2 | 1 | 0.791 |
+| R0v4-G3 | 1 | 0.773 |
+| R0v4-G4 | 1 | 0.728 |
+| R0v4-G5 | 1 | 0.742 |
+| R0v4-G6 | 2 | 0.757 |
+| R0v4-G7 | 2 | 0.712 |
+| R0v4-G8 | 2 | 0.745 |
+| R0v4-G9 | 2 | 0.674 |
+| R0v4-G10 | 2 | 0.735 |
+
+n: 10 · mean: 0.742 · min: 0.674 · max: 0.791 · sd: 0.033
+
+Arithmetic check: reports.mjs all ok.
+Mean per criterion: C1 0.647 · C2 0.789 · C3 0.891 · C4 0.375 · C5 0.771 · C6 0.720 · C7 0.941 · C8 0.899 · C9 0.925 · C10 0.657
+First-gap counts: C4 10/10.
+Top gaps: C4 (0.12 × 0.625 = 0.075), C1 (0.16 × 0.353 = 0.056), C2 (0.15 × 0.211 = 0.032), C5 (0.12 × 0.229 = 0.027), C6 (0.09 × 0.280 = 0.025), C10 (0.04 × 0.343 = 0.014).
+Outliers (median 0.744): G9 0.674. Its C2 and C10 reasons cite the L9 residue, which is true at `0ceb910` (fixed later in `688de18`). It stands.
+Verified findings: the operator positioning, BYO, the journey and Apps/Custom Domains are absent at `0ceb910` (fixed later: FACTORY-POS, OPS, VOICE, BYO, JOURNEY, APPS, FLAGS-ON); L9 residue (`688de18`); `/services` F2/A2 links and home copy pins (`eff9a4f`); the PR body does not record the positioning or the apps-domains decision (in progress); test count 184 vs 185 (the PR body is rewritten at the new head).
+Rejected findings: "disposable for one task" contradicts step 1 (G8): no; the docs present both hand kinds, and step 1 omits `--disposable`, which is valid for either use.
+Decision: continue. Round 1 (rubric v4) grades the head after FLAGS-ON and the hand re-verify.
