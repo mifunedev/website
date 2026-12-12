@@ -86,3 +86,32 @@ Rejected findings:
 - No VPS or hosted-agent contrast: the C4 anchor accepts the spec's chosen placement, and spec §7.1 is used word for word. The lights-out pitch now carries the difference.
 - The docs `agro hands exec` step omits a tailnet requirement: verify at source in FACTORY-POS. Keep it only if AGRO `a0f1ad4` states the requirement.
 Decision: continue (round 1 grades the head with FACTORY-POS).
+
+## Round 0-v3 (rubric v3)
+
+Artifact: PR #153 at `0ceb91036af6cb245aa266b792973db72845507b` (the Round 0-v2 baseline). Rubric: v3 at `c06da1fc025da8bea6ea66dd7df309a77a43d5a1`.
+Edits since the previous round: none (baseline re-grade under v3). v3 adds the operator's BYO[Key|Sub] positioning to the Purpose and to the C4 and C5 1 anchors. Round 0-v2 has no later round, so no v2 round is lost.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v3-G1 | 1 | 0.745 |
+| R0v3-G2 | 1 | 0.689 |
+| R0v3-G3 | 1 | 0.752 |
+| R0v3-G4 | 1 | 0.769 |
+| R0v3-G5 | 1 | 0.764 |
+| R0v3-G6 | 2 | 0.777 |
+| R0v3-G7 | 2 | 0.730 |
+| R0v3-G8 | 2 | 0.678 |
+| R0v3-G9 | 2 | 0.810 |
+| R0v3-G10 | 2 | 0.762 |
+
+n: 10 · mean: 0.748 · min: 0.678 · max: 0.810 · sd: 0.040
+
+Arithmetic check: reports.mjs all ok (G9 diff 0.001).
+Mean per criterion: C1 0.620 · C2 0.799 · C3 0.890 · C4 0.440 · C5 0.782 · C6 0.710 · C7 0.935 · C8 0.896 · C9 0.933 · C10 0.683
+First-gap counts: C4 10/10.
+Top gaps: C4 (0.12 × 0.560 = 0.067), C1 (0.16 × 0.380 = 0.061), C2 (0.15 × 0.201 = 0.030), C5 (0.12 × 0.218 = 0.026), C6 (0.09 × 0.290 = 0.026), C10 (0.04 × 0.317 = 0.013).
+Outliers (median 0.757): G2 0.689, G8 0.678 and G9 0.810. G2, G8 and G7 cite the L9 residue, which is true at `0ceb910` and fixed after it in `688de18`. G9 reads the artifact correctly. All three stand.
+Verified findings: the operator positioning and BYO are absent at `0ceb910` (fixed after it by FACTORY-POS `4d1100f`, FACTORY-OPS `32babf9`, FACTORY-VOICE `cba7bd1`, and FACTORY-BYO, in progress); L9 residue (fixed in `688de18`); the `/services` F2/A2 links (fixed in `eff9a4f`); home sizes and copy without a test pin (fixed in `eff9a4f` with `homeFactoryCopy()`); the PR body does not disclose the positioning or L4 (fixed in `18e49df` and `e97efc1`).
+Rejected findings: none.
+Decision: continue. Round 1 (rubric v3) grades the head after FACTORY-BYO and the hand re-verify.
