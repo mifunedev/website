@@ -378,8 +378,8 @@
         "No page or pricing section ends without a next step. Tests and checks exit 0."
       ],
       "priority": 17,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Accepted 36ac0e5. Advisor re-ran: npm test 194/194, eslint, check:pricing-drift, check:docs-drift, check:ste exit 0; banned-phrase grep clean. Review described from agro-console 51b0738 apps/web/app/apply/page.tsx L18-20; no review time (open operator question). buyCreditLink() secondary on PAYG card, estimator, compare; compare page ends with Start free.",
       "dependsOn": ["CONVERT-R1"],
       "files": ["src/config/pricing-copy.ts", "src/app/pricing/page.tsx", "src/components/pricing/FleetCalculator.tsx", "src/components/pricing/CompareTable.tsx", "src/sections/CTASection.tsx"]
     }
