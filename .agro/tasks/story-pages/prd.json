@@ -147,7 +147,7 @@
       ],
       "priority": 6,
       "passes": false,
-      "notes": "F2-F4 dispatched; F1 waits on operator L9 decision.",
+      "notes": "F2-F4 accepted at eff9a4f (advisor re-ran: npm test 189/189, eslint, check:pricing-drift, check:docs-drift, check:ste exit 0; llm.txt unchanged; no keeps-running text changed). Worker wrote one pricing-copy.ts addition through a Bash heredoc against the brief; content reviewed, accepted. F1 waits on operator L9 decision.",
       "dependsOn": [
         "US-005"
       ],
@@ -158,7 +158,9 @@
         "src/app/pricing/compare/page.tsx",
         "src/app/services/page.tsx",
         "src/lib/schema.ts",
-        "package.json"
+        "package.json",
+        "src/data/competitors.ts",
+        "src/data/competitors.test.ts"
       ]
     }
   ],
