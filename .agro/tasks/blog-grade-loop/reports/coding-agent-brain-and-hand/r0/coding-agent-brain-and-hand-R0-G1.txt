@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R0-G1
+score: 0.668
+C1: 0.900 — Title, 149-char excerpt, and opening two paragraphs immediately state the brain/hand separation and RAM/lifecycle benefit in an authentic voice.
+C2: 0.650 — Core brain/hand architecture is accurate, but lines 38 and 53 link to mutable github.com/mifunedev/agro/blob/development paths (including an outdated .agro/skills/sandbox/references/hands.md path), and line 15 omits that disposable hands cannot pause or fork.
+C3: 0.550 — Template provides footer CTA and Next steps strip, but the body ends with a bare link on line 72 and lacks contextual onboarding bridges to self-hosting AGRO, /docs/console/nodes, or Mifune Console 12 free hours (/pricing).
+C4: 0.750 — Valid title, 149-char excerpt, coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and H1->H2 hierarchy, but body has only one internal link and uses legacy inline author frontmatter (dropping linkedin URL from schema/byline).
+C5: 0.550 — Opening defines brain and hand clearly, but the post has no structured lists or comparison tables (Brain vs. Hand, Worktree vs. Hand fork) and relies on first-person narrative paragraphs and inconsistent entity casing.
+C6: 0.880 — Shared template delivers light/dark contrast, reading time, 44px+ touch targets, reduced-motion safety, and scrollable Mermaid diagrams, with only minor polish left on dark Mermaid cards in light mode (T-3).
+C7: 0.700 — Prose is crisp with a concrete $120 invoice example, but lacks scannable lists/CLI snippets, appends bare links after periods on lines 32, 38, 53, and ends on a bare link at line 72.
+C8: 0.800 — Template surfaces 3 related posts and Next steps links and line 72 links to /blog/run-agro-on-mifune-console, but inline body links to /docs/console/nodes, /docs/agro/lifecycle-commands, and /blog/agro-getting-started are missing.
+C9: 0.350 — Shared template entries in flaw-register.md match the pinned SHA, but coding-agent-brain-and-hand has no grounded flaw-register entries yet and relies on two unpinned external development-branch GitHub links.
+C10: 0.200 — Shared template flaws are logged in flaw-register.md, but zero P0/P1/P2 flaws or operator-owned editorial decisions (first-person voice, speculative shared-hand workflow) are recorded yet for coding-agent-brain-and-hand.
+top_gaps:
+1. C3 — Add contextual onboarding bridges in the post body to self-host AGRO (/docs/agro/intro), hand lifecycle docs (/docs/console/nodes), and Mifune Console (12 free hours, no card, /pricing) instead of ending with a bare link on line 72.
+2. C2 — Replace the two mutable github.com/mifunedev/agro/blob/development links (lines 38 and 53, including the drifted .agro/skills/sandbox/references/hands.md path) with stable internal docs links, and clarify persistent vs. disposable hand pause/fork rules.
+3. C10 — Log all verified P1/P2 flaws and open operator editorial decisions (preserving Ryan's first-person voice and speculative shared-hand workflow on lines 51–53) for coding-agent-brain-and-hand in .agro/tasks/blog-grade-loop/flaw-register.md.
+citation_errors: none

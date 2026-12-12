@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R0-G10
+score: 0.706
+C1: 0.900 — Crisp title, 150-char excerpt, and opening two paragraphs define Brain vs. Hand and the RAM-exhaustion/lifecycle benefit immediately, only lightly omitting a preview of the migration rehearsal.
+C2: 0.750 — Core Brain + Hands architecture is accurate with zero pricing drift, but lines 38 and 53 link to mutable GitHub `development`-branch paths, omit `agro hands` CLI commands, and omit that only persistent hands can pause or fork (`content/docs/console/nodes.md:104`).
+C3: 0.550 — Shared template provides Next steps and `freeHoursFirst` CTA, but the post body lacks contextual links to `/docs/console/nodes`, `/docs/agro/intro`, or `/pricing` (`12 free hours`, no card) and ends with a bare link at line 72.
+C4: 0.800 — Frontmatter, 150-char excerpt, cover image, canonical URL, `BlogPosting`/`BreadcrumbList` JSON-LD, and H1→H2 hierarchy are valid, but the body has only one bare internal link and uses external GitHub links instead of on-site `/docs/` links.
+C5: 0.600 — Opening definitions of brain and hand are quotable, but the post lacks structured lists, comparison tables (Brain vs. Hand, worktree vs. fork), and definition/how-to subheadings for reliable AI extraction.
+C6: 0.880 — Template provides reading time, copy buttons, 44px+ touch targets, reduced-motion safety, and scrollable Mermaid containers; minor gaps are dark-only Mermaid cards in light mode across three diagrams and an unframed trailing link.
+C7: 0.750 — Prose is concise and readable with clear diagrams, but lines 32, 38, and 53 tack bare links onto paragraph ends, line 53 shifts topics without a subheading, and the rehearsal lacks scannable numbered steps or CLI examples.
+C8: 0.880 — Shared template surfaces three related posts ("Keep reading") plus Next steps links to docs, pricing, and support; the post itself only adds an unframed closing link to `/blog/run-agro-on-mifune-console`.
+C9: 0.400 — Shared template entries in `flaw-register.md` match the pinned SHA, but `coding-agent-brain-and-hand` has no grounded flaw-register section yet and cites unpinned `development`-branch GitHub URLs.
+C10: 0.200 — Companion `flaw-register.md` tracks shared template issues but records no `P0`/`P1`/`P2` flaws or operator-owned editorial decisions (such as first-person/speculative prose at lines 51–53) for this post yet.
+top_gaps:
+1. C3 — Add contextual onboarding bridges in the article body linking Brain + Hands to `/docs/console/nodes#brain-and-hands`, self-hosted AGRO (`/docs/agro/intro`), and Mifune Console (`12 free hours`, no card, `/pricing`) instead of ending with a bare link.
+2. C10 — Log all `P0`/`P1`/`P2` flaws for `coding-agent-brain-and-hand` in `.agro/tasks/blog-grade-loop/flaw-register.md` and separate autonomous fixes from operator-owned editorial decisions (lines 51–53 first-person/speculative workflow).
+3. C5 — Add self-contained structured elements (a Brain vs. Hand or Git worktree vs. Hand fork comparison table, numbered rehearsal steps with `agro hands` commands, and clear subheadings) using canonical `AGRO`, `Mifune Console`, `Brain`, and `Hands` terms.
+citation_errors: none

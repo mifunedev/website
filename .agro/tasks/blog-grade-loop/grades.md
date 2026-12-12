@@ -85,3 +85,47 @@ Top gaps: C6 (0.010), C7 (0.010), C5 (0.009), C1 (0.007), C3 (0.007), C2 (0.005)
 Verified findings: none (only minor P2 polish: dark-only Mermaid container in light mode already logged as T-3, minor link density on line 37).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.935 >= 0.900`, min criterion `C7 0.897 >= 0.800`, zero P0/P1 flaws; advancing to Post 2 per advisor brief § 3.3).
+
+---
+
+# Post 2: `coding-agent-brain-and-hand`
+
+## Round 0 (rubric v1)
+
+Artifact: `posts/coding-agent-brain-and-hand.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx` at `35338f26d652c0a71b5b38ce861804e1e936f1d5`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| coding-agent-brain-and-hand-R0-G1 | 1 | 0.668 |
+| coding-agent-brain-and-hand-R0-G2 | 1 | 0.660 |
+| coding-agent-brain-and-hand-R0-G3 | 1 | 0.679 |
+| coding-agent-brain-and-hand-R0-G4 | 1 | 0.676 |
+| coding-agent-brain-and-hand-R0-G5 | 1 | 0.646 |
+| coding-agent-brain-and-hand-R0-G6 | 2 | 0.647 |
+| coding-agent-brain-and-hand-R0-G7 | 2 | 0.646 |
+| coding-agent-brain-and-hand-R0-G8 | 2 | 0.667 |
+| coding-agent-brain-and-hand-R0-G9 | 2 | 0.690 |
+| coding-agent-brain-and-hand-R0-G10 | 2 | 0.706 |
+
+```text
+n: 10
+mean: 0.669
+min: 0.646
+max: 0.706
+sd: 0.020
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000`), zero outliers (median `0.668`, max deviation `0.038 <= 0.050`).
+Mean per criterion: C1 0.890 · C2 0.648 · C3 0.535 · C4 0.788 · C5 0.572 · C6 0.883 · C7 0.707 · C8 0.815 · C9 0.335 · C10 0.145
+First-gap counts: C3 6/10, C2 2/10, C10 2/10
+Top gaps: C3 (0.056), C10 (0.051), C2 (0.049), C5 (0.043), C9 (0.040), C7 (0.029), C4 (0.021), C8 (0.015), C6 (0.014), C1 (0.013)
+Verified findings:
+- P1 (C2/C9): `posts/coding-agent-brain-and-hand.md:53` links to a stale GitHub `development`-branch path (`.agro/skills/sandbox/references/hands.md#choose-when`; hands skill lives at `.agro/skills/hands/references/hands.md#choose-when`), and line 38 links to mutable `development` branch `docs/lifecycle-commands.md` instead of on-site `/docs/agro/lifecycle-commands`.
+- P1 (C2): `posts/coding-agent-brain-and-hand.md:15` omits that only persistent hands can pause and fork (disposable hands cannot pause or fork per `content/docs/console/nodes.md`), and omits concrete `agro hands` CLI verbs (`fork`, `pause`, `resume`, `destroy`).
+- P1 (C3/C8): `posts/coding-agent-brain-and-hand.md:72` ends with a bare link `[Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)` with no contextual onboarding bridges to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `/docs/console/nodes`) or self-hosting AGRO (`curl` / `/docs/agro/intro`).
+- P1 (C5/C7): Only two `##` headings (suppressing the "On this page" TOC), no Brain-vs-Hand / Worktree-vs-Hand-Fork comparison table, no numbered migration rehearsal checklist, bare trailing links on lines 32, 38, 53, and 72, and line 53 pivots to a parallel Herdr workflow without a subheading.
+- P2 (C4): Legacy inline `author:` frontmatter (lines 7–10) omits `author.url` in JSON-LD/byline compared to canonical `authors: ["ryan"]`.
+- P1 (C10): No `coding-agent-brain-and-hand` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.669 < 0.900` and P1 findings present)
