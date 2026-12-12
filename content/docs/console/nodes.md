@@ -117,7 +117,7 @@ One machine keeps an MVP simple. The limits of freemium hosted services get in t
 
 ### How the factory runs
 
-The brain runs one main [Herdr](/docs/agro/integrations/herdr) workspace. A supervisor runs in one tab, and you talk only to the supervisor. The supervisor opens an `advisor-*` tab for each task and a `dev-*` tab for each development environment. Bounded monitors confirm that each advisor keeps working. When the context of an advisor fills, the supervisor waits for a clean seam. A clean seam has a committed story, green checks, no open edit, and no running worker. Then the supervisor directs a compaction and points the advisor back at the task files. Over Tailscale, you can even steer the brain by voice from your phone with a voice assistant.
+The brain runs one main [Herdr](/docs/agro/integrations/herdr) workspace. A supervisor runs in one tab, and you talk only to the supervisor. The supervisor opens an `advisor-*` tab for each task and a `dev-*` tab for each development environment. Bounded monitors confirm that each advisor keeps working. When the context of an advisor fills, the supervisor waits for a clean seam. A clean seam has a committed story, green checks, no open edit, and no running worker. Then the supervisor directs a compaction and points the advisor back at the task files. To scale, one brain can act as the operator for the supervisor on another brain, so factories chain or nest. The directing brain takes your role, and a supervisor never supervises another supervisor. Over Tailscale, you can even steer the brain by voice from your phone with a voice assistant.
 
 ## Rename
 
