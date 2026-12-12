@@ -26,7 +26,7 @@ export default function ConsoleFactorySection() {
   return (
     <section
       id="agents"
-      className="relative scroll-mt-20 border-y border-oh-rule bg-oh-paper px-4 py-16 text-oh-ink sm:py-20"
+      className="relative scroll-mt-20 overflow-x-clip border-y border-oh-rule bg-oh-paper px-4 py-16 text-oh-ink sm:py-20"
       aria-labelledby="console-factory-heading"
     >
       <div className="relative mx-auto max-w-6xl">
