@@ -129,3 +129,42 @@ Verified findings:
 - P1 (C10): No `coding-agent-brain-and-hand` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.669 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1)
+
+Artifact: `posts/coding-agent-brain-and-hand.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `4782d4ae6f3f6f2651a24eacfaa24ae4d91aa314`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Fixed shared `MermaidDiagram.tsx` and `MarkdownContent.tsx` (serialized renders, light/dark `useTheme()` palettes, `DOMParser` `viewBox`/`preserveAspectRatio`/`aspect-ratio`/`max-height` responsive sizing, `extractText` for Mermaid blocks, scratch-DOM cleanup); replaced both stale/mutable GitHub `development` links with `/docs/agro/lifecycle-commands` and `/docs/console/nodes#brain-and-hands`; clarified persistent vs. disposable Hand rules and added copyable `agro hands fork/pause/resume/destroy` commands; added 5-row comparison table, 3-step rehearsal list, `## Git worktrees vs. hand forks for parallel work`, and `## Start with Brain + Hands` onboarding section; normalized `authors: ["ryan"]`; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| coding-agent-brain-and-hand-R1-G1 | 1 | 0.944 |
+| coding-agent-brain-and-hand-R1-G2 | 1 | 0.935 |
+| coding-agent-brain-and-hand-R1-G3 | 1 | 0.943 |
+| coding-agent-brain-and-hand-R1-G4 | 1 | 0.939 |
+| coding-agent-brain-and-hand-R1-G5 | 1 | 0.944 |
+| coding-agent-brain-and-hand-R1-G6 | 2 | 0.950 |
+| coding-agent-brain-and-hand-R1-G7 | 2 | 0.948 |
+| coding-agent-brain-and-hand-R1-G8 | 2 | 0.939 |
+| coding-agent-brain-and-hand-R1-G9 | 2 | 0.951 |
+| coding-agent-brain-and-hand-R1-G10 | 2 | 0.942 |
+
+```text
+n: 10
+mean: 0.944
+min: 0.935
+max: 0.951
+sd: 0.005
+mean_prev: 0.669
+sd_prev: 0.020
+spread: 0.020
+delta: 0.275
+decision: continue
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000`), zero outliers (median `0.944`, max deviation `0.009 <= 0.050`).
+Mean per criterion: C1 0.948 · C2 0.958 · C3 0.941 · C4 0.972 · C5 0.910 · C6 0.949 · C7 0.902 · C8 0.972 · C9 0.948 · C10 0.932
+First-gap counts: C7 5/10, C5 5/10
+Top gaps: C7 (0.010), C5 (0.009), C3 (0.007), C1 (0.006), C6 (0.006), C2 (0.006), C10 (0.004), C9 (0.003), C4 (0.003), C8 (0.002)
+Verified findings: none (only minor P2 polish: `Brain`/`Hand` casing consistency in lines 58–70 and paragraph density on line 64).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.944 >= 0.900`, min criterion `C7 0.902 >= 0.800`, zero P0/P1 flaws; advancing to Post 3 per advisor brief § 3.3).

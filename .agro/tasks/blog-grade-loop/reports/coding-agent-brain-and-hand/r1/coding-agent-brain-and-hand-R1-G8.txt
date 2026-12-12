@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G8
+score: 0.939
+C1: 0.950 — Title, 150-char excerpt, and opening two paragraphs state the Brain/Hands isolation model and migration-rehearsal payoff immediately in an authentic engineering voice, with only slight density in paragraph 2.
+C2: 0.950 — All `agro hands` commands, persistent vs. disposable Hand rules, `curl` install command, and `12 free hours`/Pay-As-You-Go `$10` pricing match `nodes.md` and `pricing-copy.ts` with zero retired-CLI or monthly-plan drift; only minor nuance on always-on vs. free-tier auto-pause.
+C3: 0.925 — Connects technical lessons to docs mid-article and closes with a non-pushy `## Start with Brain + Hands` covering both Mifune Console (`12 free hours`, `/pricing`) and self-hosted AGRO (`curl`, `/docs/agro/intro`), though it lacks a direct Console sign-up link in the body.
+C4: 0.975 — Valid frontmatter (`title`, 150-char `excerpt`, `categories`, `date`, verified `coverImage`, `authors: ["ryan"]`), canonical `/blog/coding-agent-brain-and-hand`, valid `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>` → `<h2>` hierarchy, and descriptive internal links.
+C5: 0.900 — Opens with self-contained canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` definitions and a 5-row comparison table, but the overview lacks an explicit `<h2>` definition heading and lines 62–64 rely on first-person speculative phrasing.
+C6: 0.950 — Template provides light/dark prose contrast, copyable code blocks, reading time, 4-heading "On this page" TOC, `44px+` touch targets, reduced-motion safety, and serialized light/dark `MermaidDiagram` rendering with `DOMParser` sizing and scroll cues; only tables lack a mobile scroll cue.
+C7: 0.900 — Crisp structure with 3 Mermaid diagrams, numbered rehearsal steps, and copyable bash blocks, but line 12 ("working workspace") and the 7-sentence Herdr paragraph on line 64 are slightly dense and `Brain`/`Hand` capitalization shifts to lowercase in lines 58–70.
+C8: 0.975 — Combines in-body links to two related blog posts, three docs pages, and `/pricing` with the template's "Keep reading" 3-post grid, "Next steps" strip, and `CTASection`.
+C9: 0.925 — Every file:line citation in `flaw-register.md` for Post 2 and `content/docs/console/nodes.md:80,104` matches `4782d4a` with zero citation errors, though the Post 2 Round 1 rows omit the pinned SHA `4782d4a` and `60-65` includes blank line 65.
+C10: 0.925 — Calls out `T-3` (P0) and `P2-1`–`P2-5` (P1/P2) with locations and fixes while preserving operator-owned editorial choices in `ED-3`, missing only minor remaining P2 copy-polish notes (`Brain`/`Hand` casing, "working workspace").
+top_gaps:
+1. C5 — Add a declarative `##` heading above the opening architecture table and tighten speculative phrasing if operator approves `ED-3` so AI engines can quote canonical workflows cleanly.
+2. C7 — Split the 7-sentence Herdr workflow paragraph (line 64), remove the "working workspace" redundancy (line 12), and standardize `Brain`/`Hand` capitalization across lines 58–70.
+3. C3 — Add a direct Mifune Console evaluation link alongside `/pricing` in `## Start with Brain + Hands` so ready readers have a one-click path from the article body.
+citation_errors: none

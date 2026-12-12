@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G9
+score: 0.951
+C1: 0.950 — Title, 150-char excerpt, and opening two paragraphs state the Brain/Hands isolation model and migration rehearsal takeaway clearly, with only mild density in paragraph 2.
+C2: 0.975 — All agro hands commands, persistent vs. disposable Hand rules, pricing/free-tier claims (12 free hours, PAYG from $10, zero monthly-plan leakage), and docs links match current sources.
+C3: 0.940 — Contextual docs links and the Start with Brain + Hands section bridge smoothly to both Mifune Console and self-hosted AGRO, though a direct console.mifune.dev start link is omitted in-body.
+C4: 0.980 — Complete frontmatter with 150-char excerpt, verified coverImage, normalized authors array powering BlogPosting + BreadcrumbList JSON-LD, canonical URL, clean H1->H2 hierarchy, and descriptive links.
+C5: 0.930 — Strong declarative definitions, 5-row canonical comparison table, and 3-step rehearsal list, though lines 62-64 mix current guidance with speculative first-person prose in one block.
+C6: 0.960 — Template delivers reading time, 4-heading On this page TOC, copyable code blocks, responsive tables/images, 44px+ touch targets, reduced-motion safety, and serialized theme-aware Mermaid rendering.
+C7: 0.900 — Clean headings, diagrams, table, and command examples, but line 12 (~92 words) and line 64 (~115 words, 7 sentences) are dense narrative blocks that slow scanning.
+C8: 0.980 — Curated Keep reading grid, Next steps strip, and in-body cross-links to run-agro-on-mifune-console, agro-getting-started, docs, and pricing give readers clear next paths.
+C9: 0.950 — All Post 2 file and line citations in flaw-register.md match 4782d4ae exactly; only T-3 omits a pinned commit SHA and line range for the Mermaid/MarkdownContent fixes.
+C10: 0.940 — Proactively logs T-3 (P0) and P2-1..P2-5 (P1/P2) while preserving ED-3 as an operator editorial decision, missing only minor P2 scannability/direct-Console-CTA notes and T-3's SHA.
+top_gaps:
+1. C7 — Lines 12 (~92 words) and 64 (~115 words, 7 sentences) pack multiple ideas into dense paragraphs that slow scannability.
+2. C3 — Start with Brain + Hands (lines 90-100) links /pricing and docs/posts but omits a direct https://console.mifune.dev link for readers ready to start immediately.
+3. C5 — Lines 62-64 blend current AGRO parallel-hand guidance with first-person speculative Herdr workflow prose, reducing quotable clarity for AI answer engines.
+citation_errors: none

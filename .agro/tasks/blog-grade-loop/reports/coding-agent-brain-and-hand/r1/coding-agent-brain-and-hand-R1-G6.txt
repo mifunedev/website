@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G6
+score: 0.950
+C1: 0.950 — Title, 150-char excerpt, and opening two paragraphs clearly state the isolation problem and migration-rehearsal takeaway, with only minor density in paragraph 2.
+C2: 0.980 — All `agro hands` commands, persistent vs. disposable Hand rules, `curl` install, `12 free hours` / `$10` PAYG pricing, and internal docs links match the pinned codebase with zero drift.
+C3: 0.940 — Contextual docs links appear at natural decision points and `## Start with Brain + Hands` bridges cleanly to Console and self-hosted AGRO, though it omits a direct Console launch link.
+C4: 0.980 — Valid 150-char excerpt, normalized `authors: ["ryan"]`, verified cover image, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, and clean `h1` → `h2` hierarchy.
+C5: 0.910 — Declarative opening definitions, 5-row comparison table, and numbered steps are highly quotable, with minor entity-casing drift (`brain`/`hand`) in lines 58–70 and speculative prose in lines 62–64.
+C6: 0.960 — Template and `MermaidDiagram.tsx` provide serialized theme-aware diagrams, 44px+ touch targets, TOC jump nav, copyable code blocks, and responsive overflow handling; copy button lacks a live-region announcement.
+C7: 0.900 — Crisp table, numbered steps, and bash block scan well, but line 64 is a dense 7-sentence paragraph and lines 58–70 inconsistently lowercase `brain`/`hand`.
+C8: 0.980 — Template surfaces 3 related posts and a 4-link Next steps strip, complemented by in-body links to `/blog/run-agro-on-mifune-console`, `/blog/agro-getting-started`, pricing, and docs.
+C9: 0.950 — Every Post 2 file and line-range citation in `flaw-register.md` matches commit `4782d4a`, with only T-3 omitting a commit SHA and line ranges for `MermaidDiagram.tsx`.
+C10: 0.940 — `flaw-register.md` logs P0–P2 fixes with locations and cleanly isolates ED-3 as an operator decision, omitting only minor P2 prose-density and casing polish items on lines 58–70.
+top_gaps:
+1. C7 — Line 64 packs seven sentences of speculative Herdr/worktree workflow into one dense paragraph, and lines 58–70 drift to lowercase `brain`/`hand` after capitalizing them earlier.
+2. C5 — Inconsistent `Brain`/`Hand` capitalization in lines 58–70 and first-person hypothetical phrasing in lines 62–64 reduce standalone quotability for AI answer engines.
+3. C3 — Closing onboarding section routes Console evaluators via `/pricing` and a walkthrough post without a direct Console start link for ready-to-launch readers.
+citation_errors: none

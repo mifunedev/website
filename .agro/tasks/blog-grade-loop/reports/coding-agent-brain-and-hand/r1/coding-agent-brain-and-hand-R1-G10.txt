@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G10
+score: 0.942
+C1: 0.940 — Title, 150-char excerpt, and opening two paragraphs state the Brain/Hands split, RAM isolation, and DB rehearsal payoff in under 15 seconds, with paragraph 2 slightly dense.
+C2: 0.960 — Every `agro hands` command, persistent vs. disposable Hand rule, `curl` installer, and 12-free-hours / `$10+` PAYG pricing claim matches `content/docs/console/nodes.md` and pricing config with zero drift.
+C3: 0.950 — Contextual doc links at lines 47 and 64 plus `## Start with Brain + Hands` cleanly bridge to Mifune Console (`12 free hours`, no card, `/pricing`) and self-hosted AGRO (`curl`, `/docs/agro/intro`).
+C4: 0.970 — Valid frontmatter (`authors: ["ryan"]`, 150-char excerpt, verified coverImage), canonical `/blog/coding-agent-brain-and-hand`, `BlogPosting` + `BreadcrumbList` JSON-LD, and clean `h1` → `h2` hierarchy.
+C5: 0.910 — Declarative opening definitions, 5-row canonical comparison table, and 3-step rehearsal procedure are highly quotable, though `Brain`/`Hand` casing drifts to lowercase in the excerpt and later sections.
+C6: 0.930 — Shared template delivers reading time, 4-item TOC, `44px+` targets, copyable code blocks, responsive tables, and serialized theme-aware `MermaidDiagram.tsx`, with minor client-side Mermaid CLS and no non-overflow captions.
+C7: 0.900 — Concise ~600-word structure with diagrams, table, and working links, but paragraph 2 (line 12) and the parallel Herdr workflow paragraph (line 64) are denser than surrounding sections and mix entity casing.
+C8: 0.970 — Template "Keep reading" cards and "Next steps" strip pair with in-body links to `/blog/run-agro-on-mifune-console`, `/blog/agro-getting-started`, `/pricing`, and canonical docs.
+C9: 0.950 — All file and line-range citations in `flaw-register.md` for Post 2 (`P2-1`–`P2-5`, `ED-3`) and `content/docs/console/nodes.md:80,104` match commit `4782d4a`, with `T-3` omitting specific line ranges.
+C10: 0.940 — `flaw-register.md` logs `T-3` (`P0`) and `P2-1`–`P2-5` (`P1`/`P2`) with locations and fixes while cleanly isolating operator-owned editorial choice `ED-3`, missing only minor `P2` notes on casing and Mermaid CLS.
+top_gaps:
+1. C7 — Paragraph 2 (line 12) and the parallel Herdr workflow paragraph (line 64) pack multiple ideas into dense blocks, and `Brain`/`Hand` casing shifts to lowercase in later sections.
+2. C5 — Canonical entity casing drifts between `Brain`/`Hand` and lowercase `brain`/`hand` across the excerpt and later sections, slightly weakening out-of-context AI quotability.
+3. C6 — Client-side Mermaid rendering replaces a `min-h-24` loading state with diagrams up to `560px` tall (minor CLS) and omits descriptive `<figcaption>` titles when diagrams do not overflow.
+citation_errors: none

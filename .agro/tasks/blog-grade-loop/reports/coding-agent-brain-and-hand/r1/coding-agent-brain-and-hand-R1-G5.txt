@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G5
+score: 0.944
+C1: 0.940 — Title, 150-char excerpt, and opening two paragraphs state the Brain/Hands isolation model and migration-rehearsal takeaway in under 15 seconds, with slight density in paragraph 2.
+C2: 0.940 — All `agro hands` commands, persistent/disposable rules, and `$10`/12-free-hour pricing match repo docs with zero drift, though line 92 does not note that free tier is 1 node while two concurrent VMs use PAYG.
+C3: 0.950 — Contextual mid-article docs links plus `## Start with Brain + Hands` bridge both hosted Mifune Console (`12 free hours`, no card, `$10+` PAYG, `/pricing`) and self-hosted AGRO (`curl`, docs), lacking only a direct Console launch link.
+C4: 0.980 — Complete frontmatter (`authors: ["ryan"]`, 150-char excerpt, valid coverImage), canonical URL, `BlogPosting` with `author.url` + `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>` hierarchy, and descriptive internal links.
+C5: 0.920 — Opening definitions, 5-row Brain/Hand/Worktree/Fork comparison table, and 3-step rehearsal are highly quotable, with minor entity-casing drift (`Brain`/`brain`) and one dense speculative paragraph on line 64.
+C6: 0.950 — `MermaidDiagram` fixes theme palettes, serialized rendering, `viewBox`/`aspect-ratio` sizing, and cleanup; template delivers `44px+` targets, TOC, copyable code, and responsive tables, with minor loading-placeholder height shift.
+C7: 0.900 — Clear headings, table, numbered list, and CLI block aid scanning, but paragraph 2 (line 12) and the 7-sentence workflow paragraph (line 64) are slightly dense and `Brain`/`Hand` casing fluctuates.
+C8: 0.980 — Template renders 3 category-matched "Keep reading" cards plus 4 "Next steps" links, and the post cross-links `/blog/run-agro-on-mifune-console`, `/blog/agro-getting-started`, docs, and `/pricing`.
+C9: 0.950 — Every Post 2 line citation in `flaw-register.md` (`P2-1`..`P2-5`, `ED-3`, and `content/docs/console/nodes.md:80,104`) matches SHA `4782d4a` accurately; only `T-3` omits component line ranges.
+C10: 0.930 — `flaw-register.md` logs `P0`/`P1`/`P2` template and post flaws with fixes and cleanly preserves operator-owned editorial choice `ED-3`, omitting only the minor 1-node free-tier and casing notes.
+top_gaps:
+1. C7 — Paragraph 2 (line 12) and the 7-sentence parallel-workflow paragraph (line 64) are slightly dense, and prose alternates between capitalized `Brain`/`Hand` and lowercase `brain`/`hand`.
+2. C2 — Line 92 pairs "try Brain + Hands on hosted VMs" with "12 free hours" without noting that the free tier covers one node (`n2`/`n4`) while running two concurrent hosted VMs uses Pay-As-You-Go credit (`$10+`).
+3. C5 — The parallel-work section (line 64) bundles a speculative multi-sentence workflow into one block, and mixed `Brain`/`brain` and `Hand`/`hand` casing slightly softens entity consistency for AI extraction.
+citation_errors: none
