@@ -52,10 +52,9 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
     });
   }, [posts, selectedCategory, normalizedQuery]);
 
-  const showFeatured =
-    selectedCategory === "All" &&
-    normalizedQuery.length === 0 &&
-    filteredPosts.length > 0;
+  const hasActiveFilters =
+    selectedCategory !== "All" || normalizedQuery.length > 0;
+  const showFeatured = !hasActiveFilters && filteredPosts.length > 0;
 
   const featuredPost = showFeatured ? filteredPosts[0] : null;
   const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
@@ -207,7 +206,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
           </div>
         </div>
 
-        {(selectedCategory !== "All" || normalizedQuery) ? (
+        {hasActiveFilters ? (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 font-mono text-xs text-foreground/70">
             <span>
               Showing {filteredPosts.length} of {posts.length} articles
@@ -246,11 +245,16 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {gridPosts.map((post) => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
-        </div>
+        <>
+          <h2 className="sr-only">
+            {hasActiveFilters ? "Matching articles" : "All articles"}
+          </h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {gridPosts.map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

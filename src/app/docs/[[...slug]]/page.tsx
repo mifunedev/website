@@ -12,6 +12,7 @@ import {
 import { getMDXComponents } from "@/components/docs/mdx-components";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
+import { FREE_TIER_STARTER_HOURS } from "@/config/cloud-pricing";
 import { OFFERING_URLS } from "@/config/offerings";
 import { breadcrumbSchema } from "@/lib/schema";
 import { source } from "@/lib/source";
@@ -67,7 +68,8 @@ export default async function Page({ params }: Props) {
               </h2>
               <p className="mt-2 font-montserrat text-sm leading-relaxed text-foreground/80">
                 Bring your own harness and model subscription on Mifune Console,
-                or self-host AGRO under Apache-2.0.
+                or self-host AGRO under Apache-2.0. Start with{" "}
+                {FREE_TIER_STARTER_HOURS} free hours and no card required.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a

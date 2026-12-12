@@ -83,6 +83,18 @@ Every design and conversion change in this cycle is grounded in the baseline rev
 - **User / conversion impact:** Full-page reloads on internal nav, risk of unintended global `h3`/`h4` heading overrides, broken fallback image on coverless posts, and hover-transform motion for users preferring reduced motion.
 - **Recommended fix:** Use Next.js `<Link>` for internal routes, scope `.blog-content h2, .blog-content h3, .blog-content h4`, replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"`, and add `motion-reduce` guards in `BlogDirectory.tsx` and `ConsoleFactorySection.tsx`. **Autonomous fix — applied.**
 
+- **Severity:** `P2`
+- **Route & viewport:** `/blog`, `/pricing`, & global chrome (`BlogCard.tsx`, `BlogDirectory.tsx`, `FleetCalculator.tsx`, `mode-toggle.tsx`, `HeroSection.tsx`) (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/components/cards/BlogCard.tsx:59` fell back to nonexistent `"/images/placeholder-blog.jpg"`, and lines `62,71` applied `hover:-translate-y-0.5` and `group-hover:scale-[1.03]` without `motion-reduce` guards; `src/components/blog/BlogDirectory.tsx:249-253` rendered `BlogCard` `<h3>` titles without a preceding `<h2>` when filters hid the featured post; `src/components/pricing/FleetCalculator.tsx:303-315` rendered `#hand-hours-slider` at `h-2` without a `44px` touch target or `focus-visible:ring-2`; `src/components/mode-toggle.tsx:50-51` and `src/sections/HeroSection.tsx:240` animated transitions without `motion-reduce:transition-none`.
+- **User / conversion impact:** Broken fallback media on coverless cards, skipped heading level (`<h1>` to `<h3>`) on filtered blog views, cramped touch/keyboard ergonomics on the pricing slider, and unguarded transitions under reduced-motion preferences.
+- **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and add `motion-reduce:transition-none motion-reduce:transform-none` in `BlogCard.tsx`; add an `sr-only` `<h2>` before the blog card grid in `BlogDirectory.tsx`; give `#hand-hours-slider` `min-h-11 py-4` and `focus-visible:ring-2 focus-visible:ring-oh-focus` in `FleetCalculator.tsx`; add `motion-reduce:transition-none` in `mode-toggle.tsx` and `HeroSection.tsx`. **Autonomous fix — applied.**
+
+- **Severity:** `P2`
+- **Route & viewport:** `/docs/agro/harnesses/overview`, `/blog`, & `/services` (mobile `375px` & desktop `1440px`)
+- **Observed flaw:** `src/app/docs/[[...slug]]/page.tsx:18-45` omitted free-tier evaluation terms on `/docs/agro/harnesses/overview`; `src/app/blog/page.tsx:74-77` and `src/app/services/page.tsx:126-129` omitted above-the-fold idle auto-pause cues.
+- **User / conversion impact:** Visitors on docs, blog, and services routes miss key cost-control (idle auto-pause) and no-card evaluation (`12 free hours`) terms before deciding to start.
+- **Recommended fix:** Add a short declarative `FREE_TIER_STARTER_HOURS` (`12 free hours`, no card) cue to the `/docs/agro/harnesses/overview` Next Steps block in `src/app/docs/[[...slug]]/page.tsx`, and add concise above-the-fold idle auto-pause cues in two short declarative sentences in `src/app/blog/page.tsx` and `src/app/services/page.tsx`. **Autonomous fix — applied.**
+
 ## 3. Open Operator Decisions (Unchanged — Requires Operator Approval)
 
 These items are intentionally NOT changed autonomously because they touch SLA commitments, legal/geographic scope, brand naming, or locked conversion copy:

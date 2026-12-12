@@ -129,11 +129,10 @@ export default function ServicesPage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
-                Mifune Console runs dedicated cloud VMs for coding agents on
-                your own harness and model subscription, backed by Apache-2.0
-                AGRO you can also self-host. Our engineers plan, implement,
-                integrate, troubleshoot, and hand off your deployment with your
-                team.
+                Mifune Console runs dedicated cloud VMs with idle auto-pause on
+                your own harness and subscription, backed by Apache-2.0 AGRO you
+                can self-host. Our engineers plan, implement, integrate,
+                troubleshoot, and hand off your deployment with your team.
               </p>
 
               <ul className="mt-6 space-y-2.5">

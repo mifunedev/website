@@ -266,7 +266,7 @@ function ConsoleHeroPreview() {
             aria-hidden="true"
           >
             <div
-              className={`h-full rounded-full bg-green-500 transition-all duration-300 ${
+              className={`h-full rounded-full bg-green-500 transition-all duration-300 motion-reduce:transition-none ${
                 devRunning ? "w-2/5" : "w-1/3"
               }`}
             />
