@@ -2,6 +2,7 @@
 
 import { Fragment, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
 import { OFFERING_URLS } from "@/config/offerings";
 import { type Faq } from "@/data/faqs";
@@ -167,6 +168,7 @@ function FAQItem({
   const triggerId = `${idPrefix}-${index}-trigger`;
   const panelId = `${idPrefix}-${index}-panel`;
   const links = FAQ_LINKS[faq.question];
+  const reduceMotion = useReducedMotion();
 
   return (
     <div
@@ -185,58 +187,67 @@ function FAQItem({
         >
           <span>{faq.question}</span>
           <ChevronDown
-            className={`h-5 w-5 shrink-0 transition-transform ${
+            className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
               isOpen ? "rotate-180 text-oh-accent" : "text-foreground/65"
             }`}
             aria-hidden="true"
           />
         </button>
       </h3>
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={triggerId}
-        hidden={!isOpen}
-        className="px-5 pb-6 sm:px-8 sm:pr-12"
-      >
-        <p className="max-w-3xl font-montserrat text-[0.95rem] leading-7 text-foreground/80 sm:text-base">
-          {renderFaqAnswer(faq.answer)}
-        </p>
-        {links && links.length > 0 ? (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {links.map((item) =>
-              item.external ? (
-                <a
-                  key={item.href + item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={pillLinkClassName}
-                >
-                  <span>{item.label}</span>
-                  <ExternalLink
-                    className="h-3.5 w-3.5 shrink-0 text-oh-accent"
-                    aria-hidden="true"
-                  />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              ) : (
-                <Link
-                  key={item.href + item.label}
-                  href={item.href}
-                  className={pillLinkClassName}
-                >
-                  <span>{item.label}</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 shrink-0 text-oh-accent"
-                    aria-hidden="true"
-                  />
-                </Link>
-              ),
-            )}
-          </div>
+      <AnimatePresence initial={false}>
+        {isOpen ? (
+          <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={triggerId}
+            initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={reduceMotion ? undefined : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="overflow-hidden"
+          >
+            <div className="px-5 pb-6 sm:px-8 sm:pr-12">
+              <p className="max-w-3xl font-montserrat text-[0.95rem] leading-7 text-foreground/80 sm:text-base">
+                {renderFaqAnswer(faq.answer)}
+              </p>
+              {links && links.length > 0 ? (
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  {links.map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.href + item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={pillLinkClassName}
+                      >
+                        <span>{item.label}</span>
+                        <ExternalLink
+                          className="h-3.5 w-3.5 shrink-0 text-oh-accent"
+                          aria-hidden="true"
+                        />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      <Link
+                        key={item.href + item.label}
+                        href={item.href}
+                        className={pillLinkClassName}
+                      >
+                        <span>{item.label}</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 shrink-0 text-oh-accent"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ),
+                  )}
+                </div>
+              ) : null}
+            </div>
+          </motion.div>
         ) : null}
-      </div>
+      </AnimatePresence>
     </div>
   );
 }

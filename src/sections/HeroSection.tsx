@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Bell,
@@ -107,19 +108,25 @@ const PREVIEW_NODES = [
 
 function ConsoleHeroPreview() {
   const [devRunning, setDevRunning] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
       className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/45 bg-card shadow-xl shadow-black/10 ring-1 ring-border/70 dark:shadow-black/40"
       role="region"
       aria-label="Illustrative Mifune Console workspace preview"
     >
       <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="h-2.5 w-2.5 shrink-0 rounded-full bg-green-500"
-          />
+          <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            {!reduceMotion ? (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
+            ) : null}
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+          </span>
           <span className="truncate font-mono text-xs font-semibold text-foreground">
             console.mifune.dev
           </span>
@@ -245,21 +252,36 @@ function ConsoleHeroPreview() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 const HeroSection = () => {
   const consoleCard = homeConsoleCard(monthlyPlansEnabled());
+  const reduceMotion = useReducedMotion();
 
   return (
     <section className="relative flex min-w-0 max-w-full flex-col overflow-x-clip px-4 pb-14 pt-24 sm:pb-16 sm:pt-28">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
-      <div className="absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]" />
+      <motion.div
+        aria-hidden="true"
+        animate={
+          reduceMotion
+            ? undefined
+            : { opacity: [0.75, 1, 0.75], scale: [1, 1.04, 1] }
+        }
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]"
+      />
 
       <div className="relative mx-auto w-full min-w-0 max-w-6xl">
         <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-          <div className="min-w-0 max-w-full text-center lg:text-left">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, ease: "easeOut" }}
+            className="min-w-0 max-w-full text-center lg:text-left"
+          >
             <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
               Mifune Console · Powered by AGRO
             </p>
@@ -318,14 +340,17 @@ const HeroSection = () => {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </motion.div>
 
           <div className="min-w-0">
             <ConsoleHeroPreview />
           </div>
         </div>
 
-        <article
+        <motion.article
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.18, ease: "easeOut" }}
           aria-labelledby="hero-agro-heading"
           className="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
@@ -373,7 +398,7 @@ const HeroSection = () => {
               </svg>
             </a>
           </div>
-        </article>
+        </motion.article>
       </div>
     </section>
   );

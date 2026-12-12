@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Bell,
   Cpu,
@@ -51,11 +52,23 @@ type HandId = (typeof SAMPLE_HANDS)[number]["id"];
 
 export default function BrainAndHandsGraphic() {
   const [selectedId, setSelectedId] = useState<HandId>("dev");
+  const reduceMotion = useReducedMotion();
   const selected =
     SAMPLE_HANDS.find((hand) => hand.id === selectedId) ?? SAMPLE_HANDS[0];
 
+  const activePath =
+    selectedId === "dev"
+      ? "M0 120 H26 C44 120 42 40 60 40 H80"
+      : selectedId === "prod"
+        ? "M0 120 H80"
+        : "M0 120 H26 C44 120 42 200 60 200 H80";
+
   return (
-    <figure
+    <motion.figure
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
       data-media-slot="brain-and-hands"
       className="mt-8 overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35"
       aria-labelledby="brain-and-hands-graphic-caption"
@@ -117,9 +130,15 @@ export default function BrainAndHandsGraphic() {
               </div>
             </div>
 
-            <div className="mt-3 rounded-lg border border-oh-rule bg-oh-raised/70 px-2.5 py-1.5 font-mono text-[11px] text-oh-ink/85">
+            <motion.div
+              key={selected.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
+              className="mt-3 rounded-lg border border-oh-rule bg-oh-raised/70 px-2.5 py-1.5 font-mono text-[11px] text-oh-ink/85"
+            >
               <span className="text-oh-accent">$</span> {selected.command}
-            </div>
+            </motion.div>
           </div>
 
           <div
@@ -135,22 +154,38 @@ export default function BrainAndHandsGraphic() {
               <path
                 d="M0 120 H26 C44 120 42 40 60 40 H80"
                 stroke="currentColor"
-                strokeWidth={selectedId === "dev" ? "3" : "2"}
-                strokeOpacity={selectedId === "dev" ? "1" : "0.4"}
+                strokeWidth={selectedId === "dev" ? "2.75" : "2"}
+                strokeOpacity={selectedId === "dev" ? "0.95" : "0.35"}
               />
               <path
                 d="M0 120 H80"
                 stroke="currentColor"
-                strokeWidth={selectedId === "prod" ? "3" : "2"}
-                strokeOpacity={selectedId === "prod" ? "1" : "0.4"}
+                strokeWidth={selectedId === "prod" ? "2.75" : "2"}
+                strokeOpacity={selectedId === "prod" ? "0.95" : "0.35"}
               />
               <path
                 d="M0 120 H26 C44 120 42 200 60 200 H80"
                 stroke="currentColor"
-                strokeWidth={selectedId === "builds" ? "3" : "2"}
+                strokeWidth={selectedId === "builds" ? "2.75" : "2"}
                 strokeDasharray="4 4"
-                strokeOpacity={selectedId === "builds" ? "1" : "0.4"}
+                strokeOpacity={selectedId === "builds" ? "0.95" : "0.35"}
               />
+              {!reduceMotion ? (
+                <motion.path
+                  key={selectedId}
+                  d={activePath}
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeDasharray="16 140"
+                  animate={{ strokeDashoffset: [156, 0] }}
+                  transition={{
+                    duration: 1.8,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                />
+              ) : null}
               <circle
                 cx="80"
                 cy="40"
@@ -272,6 +307,6 @@ export default function BrainAndHandsGraphic() {
           Monthly cap &amp; spend alerts
         </span>
       </figcaption>
-    </figure>
+    </motion.figure>
   );
 }
