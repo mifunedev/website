@@ -34,7 +34,7 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 - **`/pricing` and `/pricing/compare` (US-002):** the subline adds "Idle nodes pause, and compute stops."; the three terms and the example render after the limits; docs proof links go to the node lifecycle, auto top-up, free tier and member invite pages. The compare wins add "No fixed monthly fee.", the seat line, a team example ("three teammates on one 4 GB brain and 150 h of hands pay $42.42 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h.") computed from the comparison code and `src/data/competitors.v1.json`, the D4 footnote under the seat line and under the team example, and "Idle auto-pause: a paused node stops compute and keeps its disk." FAQ F-1 (home) and F-2, F-3 (`/pricing`) are added and pinned in `src/data/faqs.test.ts`.
 - **Home, `/services`, schema (US-003):** a new server-rendered section after the AGRO value section: "Mifune Console" / "One brain plans. Hands do the work." with Brain, Hands and You items and links to the brain-and-hands docs and the budget controls (68 words). `/services` "Deployment planning" reads "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget." and links to the brain-and-hands docs (F2) and the node lifecycle docs (A2). The cloud service JSON-LD uses the spec §8 description. The home GB sizes derive from the plan config, and unit tests pin the home, compare, `/services` and schema copy (`src/config/pricing-copy.test.ts`, `src/data/competitors.test.ts`).
 - **Docs and `llm.txt` (US-004):** `content/docs/console/nodes.md` adds "Brain and hands" after Create, with three steps on the brain: `agro hands create --spec n4`, `agro hands exec <hand> -- <command>`, `agro hands destroy <hand> --yes`. `public/llm.txt` adds the two §8 lines, built from the constants.
-- **Evidence (US-005):** a production build on the hand, S1–S11, 44 annotated screenshots. See Manual review.
+- **Evidence (US-005):** a production build on the hand, S1–S11, 48 annotated screenshots. See Manual review.
 
 ## Where it diverged
 
@@ -43,10 +43,11 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 3. **S5 `/pricing` word budget: 94 words against a budget of 90.** The approved §7.2 copy is used word for word and itself counts 94 words (101 with the term labels). The copy wins over the budget.
 4. **The team example links to the compare table heading (`#compare-heading`), not to its row.** `CompareTable` is a client component with no anchor for each row, and it is outside this change.
 5. **The estimator counts every unrun brain hour as paused,** not only for the "Auto-paused" button, and keeps a brain at 0 running hours (`565e4a5`). A brain node exists all month, so a 500 h brain now also shows paused disk for its 230 idle hours, after the 3 free paused days.
+6. **S6 prints 3 lines.** The L9 edit (`688de18`) rewrites three lines that already held the "$0.05 cold" storage rate on `master`: `public/llm.txt` and two test pins. The diff re-adds those lines, so the grep matches them. The change adds no new cold-price copy (D6).
 
 ## Manual review
 
-Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on port 3010) at `827f5bb`, the final site code (full run at `a4b9439`, re-runs at `169d592` and `827f5bb`). Full transcript: `.agro/tasks/story-pages/evidence/manual-review.md`. Screenshots: `.agro/tasks/story-pages/evidence/screenshots/` (11 changed areas × 1280/390 px × light/dark, annotated).
+Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on port 3010) at `d1add80`. After `d1add80`, only evidence and task files change, so `d1add80` holds the final site code. Earlier runs: `a4b9439`, `169d592` and `827f5bb`. Full transcript: `.agro/tasks/story-pages/evidence/manual-review.md`. Screenshots: `.agro/tasks/story-pages/evidence/screenshots/` (12 changed areas × 1280/390 px × light/dark, 48 annotated shots).
 
 | ID | Check | Result |
 | --- | --- | --- |
@@ -55,14 +56,14 @@ Production build on the hand `agro-sbx-dev-001` (node v22.23.5, `next start` on 
 | S3 | `/pricing/compare` has "$42.42" and "$60" in one list item | PASS |
 | S4 | `/services` holds "auto-pause settings" | PASS |
 | S5 | Home section 68 ≤ 80; docs section ≤ 120; `/pricing` terms plus example 94 > 90 | Home, docs PASS; `/pricing` over budget (divergence 3) |
-| S6 | Banned-phrase grep on `src` and `public` | PASS (no output) |
+| S6 | Banned-phrase grep on `src` and `public` | 3 lines, all the "$0.05 cold" rate that `master` already has; no new banned phrase (divergence 6) |
 | S7 | `public/llm.txt` holds both §8 lines | PASS |
 | S8 | JSON-LD on `/` and `/pricing` parses; FAQPage holds F-1, F-2, F-3 | PASS |
 | S9 | Estimator "Auto-paused" brain shows $8.36 | PASS (browser and `fleet-estimate.test.ts`); a brain at 0 h shows $3.15 paused disk |
 | S10 | No sideways scroll at 1280 and 390 px | PASS (20/20) |
 | S11 | `npm test`, `lint`, `check:pricing-drift`, `check:docs-drift`, `check:ste`, `build` | PASS (all exit 0) |
 
-Each new link returns HTTP 200 and its anchor id exists. Visual observations (cosmetic, not fixed): the inline code `agro hands create --spec n4` and `agro hands exec <hand> -- <command>` wrap at 390 px on `/docs/console/nodes`; "No fixed monthly fee." and "No per-seat fee:" are two similar short leads next to each other on `/pricing/compare`.
+Each of the 11 new links returns HTTP 200, and its anchor id exists. `/services` shows both docs links. `/pricing/compare` shows the closed-beta footnote under the seat line and the team example. No served page holds "keeps running" except the Fork sentence on `/docs/console/nodes`. Visual observations (cosmetic, not fixed): the inline code `agro hands create --spec n4` and `agro hands exec <hand> -- <command>` wrap at 390 px on `/docs/console/nodes`; "No fixed monthly fee." and "No per-seat fee:" are two similar short leads next to each other on `/pricing/compare`.
 
 ## What remains unverified
 
