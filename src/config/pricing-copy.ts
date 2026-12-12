@@ -421,7 +421,7 @@ export function homeConsoleCard(monthlyPlans: boolean): {
   price: string;
 } {
   return {
-    summary: `Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: ${FREE_TIER_STARTER_HOURS} one-time free hours, no card.`,
+    summary: `Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: ${FREE_TIER_STARTER_HOURS} free hours, no card.`,
     price: `Then ${homePaidPaths(monthlyPlans)}, nodes from ${entryHourlyLabel}.`,
   };
 }

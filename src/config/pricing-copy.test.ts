@@ -338,7 +338,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
   }
   assert.deepEqual(homeConsoleCard(false), {
     summary:
-      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 one-time free hours, no card.",
+      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 free hours, no card.",
     price: "Then prepaid Pay-As-You-Go credit from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(false), [
@@ -381,7 +381,7 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
   assert.deepEqual(homeConsoleCard(true), {
     summary:
-      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 one-time free hours, no card.",
+      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 free hours, no card.",
     price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(true).at(-1), {
