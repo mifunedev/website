@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, Menu, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import MifuneLockup from "@/components/brand/MifuneLockup";
 import { ModeToggle } from "@/components/mode-toggle";
 import {
@@ -29,8 +30,9 @@ const menuItems = [
   { href: OFFERING_URLS.support, label: "Support", external: false },
   {
     href: OFFERING_URLS.openSource,
-    label: "Open Source",
+    label: "GitHub",
     external: true,
+    github: true,
   },
 ];
 
@@ -89,12 +91,15 @@ const TopNavbar = () => {
                   {...(item.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className={`inline-flex min-h-11 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 font-montserrat text-sm font-medium transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus xl:px-3 ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 font-montserrat text-sm font-medium transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus xl:px-3 ${
                     isCurrent
                       ? "bg-green-500/10 text-foreground shadow-[inset_0_-2px_0_0_var(--oh-accent)]"
                       : "text-muted-foreground"
                   }`}
                 >
+                  {"github" in item && item.github ? (
+                    <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : null}
                   {item.label}
                   {item.external ? (
                     <>
@@ -162,7 +167,15 @@ const TopNavbar = () => {
                             : "text-muted-foreground"
                         }`}
                       >
-                        {item.label}
+                        <span className="inline-flex items-center gap-2">
+                          {"github" in item && item.github ? (
+                            <FaGithub
+                              className="h-4 w-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                          {item.label}
+                        </span>
                         {item.external ? (
                           <>
                             <ExternalLink
