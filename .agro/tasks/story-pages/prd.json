@@ -146,8 +146,8 @@
         "`npm test` and the check scripts exit 0."
       ],
       "priority": 6,
-      "passes": false,
-      "notes": "F2-F4 accepted at eff9a4f (advisor re-ran: npm test 189/189, eslint, check:pricing-drift, check:docs-drift, check:ste exit 0; llm.txt unchanged; no keeps-running text changed). Worker wrote one pricing-copy.ts addition through a Bash heredoc against the brief; content reviewed, accepted. F1 waits on operator L9 decision.",
+      "passes": true,
+      "notes": "F2-F4 accepted at eff9a4f (advisor re-ran: npm test 189/189, eslint, check:pricing-drift, check:docs-drift, check:ste exit 0; llm.txt unchanged; no keeps-running text changed). Worker wrote one pricing-copy.ts addition through a Bash heredoc against the brief; content reviewed, accepted. F1 waits on operator L9 decision. | F1 (L9 option A, operator) accepted at 688de18: keeps-running ceiling clause removed from pricing-copy (3), FleetCalculator, billing.md, nodes.md, posts/run-agro-on-mifune-console.md, llm.txt; tests updated; advisor re-ran npm test 189/189 + 3 checks exit 0. S6 grep now prints 3 re-added lines whose \"$0.05 cold\" text exists on origin/master (not new copy).",
       "dependsOn": [
         "US-005"
       ],
@@ -160,8 +160,15 @@
         "src/lib/schema.ts",
         "package.json",
         "src/data/competitors.ts",
-        "src/data/competitors.test.ts"
-      ]
+        "src/data/competitors.test.ts",
+        "src/components/pricing/FleetCalculator.tsx",
+        "content/docs/console/billing.md",
+        "content/docs/console/nodes.md",
+        "posts/run-agro-on-mifune-console.md",
+        "public/llm.txt",
+        "src/data/faqs.test.ts"
+      ],
+      "commit": "688de180e0f2ef373db70ae1cc92e02b433d59ca"
     }
   ],
   "pr": 153,

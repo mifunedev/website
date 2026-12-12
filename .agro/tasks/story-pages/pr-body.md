@@ -10,7 +10,7 @@ Closes #152
 
 ## What the issue asked for
 
-Build the two stories of the approved message spec (`.agro/tasks/message-architecture/message-spec.md` §7–§9, merged in #151) on the site: budget control (auto-pause, wake on request, the auto top-up limit, a worked dollar example) and the software factory (a brain plans, hands do the work, you review). Mifune cannot yet win on price alone, so the pages frame the 12 one-time free hours as "try before you buy" and carry "No per-seat fee: invite your whole team free, one shared wallet". The operator approved decisions D1–D11 as recommended. The table below lists each one. The operator also approved L9: no copy repeats "the n8 node keeps running at the ceiling" without agro-console proof. Operator decisions gives the L9 status.
+Build the two stories of the approved message spec (`.agro/tasks/message-architecture/message-spec.md` §7–§9, merged in #151) on the site: budget control (auto-pause, wake on request, the auto top-up limit, a worked dollar example) and the software factory (a brain plans, hands do the work, you review). Mifune cannot yet win on price alone, so the pages frame the 12 one-time free hours as "try before you buy" and carry "No per-seat fee: invite your whole team free, one shared wallet". The operator approved decisions D1–D11 as recommended. The table below lists each one. The operator also approved L9: no copy repeats "the n8 node keeps running at the ceiling" without agro-console proof. agro-console `51b0738` has no such proof: `cappedUsageCharge` only clamps the charge. The operator chose to remove the claim (L9 option A, `688de18`).
 
 ## Decisions applied
 
@@ -21,7 +21,7 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 | D3 | Estimator "Auto-paused" brain counts 610 paused hours | `src/components/pricing/fleet-estimate.ts` |
 | D4 | Footnote "Each member joins through closed-beta review." under the seat line and the team example | `src/app/pricing/page.tsx`, `src/data/competitors.ts` |
 | D5 | Team example on `/pricing/compare` only | `src/data/competitors.ts` |
-| D6 | No cold price in new copy | S6 grep prints nothing |
+| D6 | No cold price in new copy | S6 grep: only lines that already held "$0.05 cold" on `master` |
 | D7 | Keep "one-time free hours" and the pinned "one-time starter hours" | no test change |
 | D8 | §7.5 docs copy | `content/docs/console/nodes.md` "Brain and hands" |
 | D9 | Home description from §8 | `src/config/pricing-copy.ts` |
@@ -71,14 +71,14 @@ Each new link returns HTTP 200 and its anchor id exists. Visual observations (co
 
 ## Operator decisions
 
-1. **L4, before merge:** confirm A2 and A5 on a live Console node (idle 30 min, then send a request). Recommendation: do it before merge, because the budget story rests on these two behaviors.
-2. **L9:** pending (options A/B/C sent to the operator).
+1. **L4, open, operator check before merge:** this run did not confirm A2 and A5. Each needs a live Console node, and a node is a billable resource. Operator check: create one `n2` node in the Console with auto-pause on and the default 30 min idle time, and turn on "Wake on request" in its lifecycle card. Leave it with no SSH session and no agent process for 35 min, and confirm that the node page shows `paused`. Then open `/nodes/<id>/wake` signed in as `operator`, click "Wake and connect", and confirm that the node reaches `running` and the terminal opens within 90 seconds (agro-console `docs/architecture.md` L2508-2546). Delete the node after the check. Recommendation: do this check before merge, because the budget story rests on these two behaviors.
+2. **L9:** done. The operator chose option A. `688de18` removes "the node keeps running" at the $56 ceiling from 8 surfaces: three strings in `src/config/pricing-copy.ts` (with the FAQ answer they feed), `FleetCalculator.tsx`, `content/docs/console/billing.md`, `content/docs/console/nodes.md`, `posts/run-agro-on-mifune-console.md` and `public/llm.txt`. The copy keeps "running charges stop at $56 per UTC month". `src/data/faqs.test.ts` asserts that the phrase is absent.
 3. **The agro-console page `docs/use-cases/brain-and-hands.md` still shows `agro node`.** That page is outside this repository. Recommendation: raise the fix on `mifunedev/agro-console`, because the spec copied the removed command from that page.
 4. **Lesson 10, the $8.36 example:** Recommendation: keep it as approved in D2; it states "120 running hours".
 
 ## Verification
 
-- Brain, per story and at the integrated head: `npm test` (189 pass, 0 fail at `eff9a4f`), `npm run check:pricing-drift`, `npm run check:docs-drift`, `npm run check:ste`, `npx eslint` on the changed files: all exit 0. The S6 banned-phrase grep on the site diff prints nothing.
+- Brain, per story and at the integrated head: `npm test` (189 pass, 0 fail at `688de18`), `npm run check:pricing-drift`, `npm run check:docs-drift`, `npm run check:ste`, `npx eslint` on the changed files: all exit 0. The S6 banned-phrase grep on the site diff prints 3 lines. Each line already held "$0.05 cold" on `master`, and the L9 edit only re-adds it.
 - Hand: the S11 commands and `npm run build` (88/88 pages) exit 0.
 - CI "Test, lint, check, and build": green.
 - `/code-review` high: 2 findings, both fixed (divergences 1 and 2). `/code-review` medium: 3 findings; 2 fixed (the estimator dropped a fully paused brain; the operator sign-in step), 1 dropped (Lesson 10). `/code-review` low at `e0651d6`: no findings. `/simplify`: one local docs-link component on `/pricing`; the re-shot screenshots are byte-identical.
