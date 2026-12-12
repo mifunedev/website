@@ -61,7 +61,7 @@ export default function Home() {
           heading="AGRO, clearly explained."
           idPrefix="homepage-faq"
         />
-        <CTASection />
+        <CTASection freeHoursFirst />
       </main>
       <FooterSection />
     </>

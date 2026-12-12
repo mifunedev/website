@@ -45,6 +45,7 @@ import {
   TOP_UP_AMOUNTS_USD,
   type CloudNodePlan,
 } from "./cloud-pricing.ts";
+import { OFFERING_URLS } from "./offerings.ts";
 
 export const MONTHLY_PLAN_COPY =
   /\b(?:Plus|Pro|Max)\b|[Mm]onthly plans?|[Pp]lan credits?|[Pp]aid plans|[Oo]verage|(?<!\bown )[Ss]ubscri(?:be|ption)|Bucket|\$(?:20|50|100)\/mo/;
@@ -315,6 +316,7 @@ export type HomeFactoryCopy = {
   lead: string;
   roles: FactoryRole[];
   links: CopyLink[];
+  cta: CopyLink;
 };
 
 export function homeFactoryCopy(): HomeFactoryCopy {
@@ -325,7 +327,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
   return {
     eyebrow: "Mifune Console",
     heading: "One brain plans. Hands do the work.",
-    lead: "A lights-out software factory in the cloud.",
+    lead: "A lights-out software factory in the cloud. Unlike one VPS, Mifune sizes each role, pauses an idle brain, and gives each task a clean machine. Unlike a hosted agent, you pick the harness and keep your own key and projects.",
     roles: [
       {
         title: "Brain",
@@ -345,6 +347,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
       BRAIN_AND_HANDS_DOCS_LINK,
       { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
     ],
+    cta: consoleStartLink(),
   };
 }
 
@@ -444,6 +447,10 @@ const freeBetaCard: PlanCard = {
   cta: "Request Free Beta",
   primary: false,
 };
+
+export function consoleStartLink(): CopyLink {
+  return { href: OFFERING_URLS.cloud, label: freeBetaCard.cta };
+}
 
 function starterHoursThenPaid(monthlyPlans: boolean): string {
   const paidPath = monthlyPlans

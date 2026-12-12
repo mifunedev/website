@@ -143,11 +143,25 @@ test("the plan copy states the trial, the seat line, and the member review footn
   assert.equal(MEMBER_REVIEW_FOOTNOTE, "Each member joins through closed-beta review.");
 });
 
+test("the home factory band answers the VPS and hosted-agent question", () => {
+  assert.equal(
+    homeFactoryCopy().lead,
+    "A lights-out software factory in the cloud. Unlike one VPS, Mifune sizes each role, pauses an idle brain, and gives each task a clean machine. Unlike a hosted agent, you pick the harness and keep your own key and projects.",
+  );
+});
+
+test("the home factory call to action uses the free-tier label and the Console URL", () => {
+  assert.deepEqual(homeFactoryCopy().cta, {
+    href: "https://console.mifune.dev",
+    label: planCards(false)[0].cta,
+  });
+});
+
 test("the home factory band pins its heading, three roles, and docs links", () => {
   assert.deepEqual(homeFactoryCopy(), {
     eyebrow: "Mifune Console",
     heading: "One brain plans. Hands do the work.",
-    lead: "A lights-out software factory in the cloud.",
+    lead: "A lights-out software factory in the cloud. Unlike one VPS, Mifune sizes each role, pauses an idle brain, and gives each task a clean machine. Unlike a hosted agent, you pick the harness and keep your own key and projects.",
     roles: [
       {
         title: "Brain",
@@ -169,6 +183,7 @@ test("the home factory band pins its heading, three roles, and docs links", () =
       { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
       { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
     ],
+    cta: { href: "https://console.mifune.dev", label: planCards(false)[0].cta },
   });
 });
 

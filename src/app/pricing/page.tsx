@@ -571,7 +571,7 @@ export default function PricingPage() {
           idPrefix="pricing-faq"
         />
 
-        <CTASection referrer="pricing-page-deployment-form" />
+        <CTASection referrer="pricing-page-deployment-form" freeHoursFirst />
       </main>
       <FooterSection />
     </>

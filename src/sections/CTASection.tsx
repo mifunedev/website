@@ -1,7 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
+import { compareStartPath, consoleStartLink } from "@/config/pricing-copy";
 import type { Contact } from "@/types";
 import { apiClient } from "@/utils/client";
 
@@ -12,10 +15,12 @@ const fieldClassName =
 
 type CTASectionProps = {
   referrer?: string;
+  freeHoursFirst?: boolean;
 };
 
 export default function CTASection({
   referrer = "agro-deployment-form",
+  freeHoursFirst = false,
 }: CTASectionProps) {
   const [Name, setName] = useState("");
   const [Email, setEmail] = useState("");
@@ -76,6 +81,16 @@ export default function CTASection({
 
       <div className="relative mx-auto grid min-w-0 max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-14">
         <div className="min-w-0 lg:py-4">
+          {freeHoursFirst ? (
+            <div className="mb-10 rounded-2xl border border-green-500/40 bg-green-500/10 p-5 sm:p-6">
+              <p className="font-montserrat text-base font-semibold leading-relaxed text-oh-ink sm:text-lg">
+                {compareStartPath(monthlyPlansEnabled())}
+              </p>
+              <div className="mt-4">
+                <ConsoleStartButton link={consoleStartLink()} />
+              </div>
+            </div>
+          ) : null}
           <h2
             id="deployment-heading"
             className="text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"

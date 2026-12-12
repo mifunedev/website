@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import { homeFactoryCopy } from "@/config/pricing-copy";
 
-const { eyebrow, heading, lead, roles, links } = homeFactoryCopy();
+const { eyebrow, heading, lead, roles, links, cta } = homeFactoryCopy();
 
 const linkClassName =
   "inline-flex min-h-11 items-center gap-2 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -43,7 +44,8 @@ export default function ConsoleFactorySection() {
           ))}
         </ol>
 
-        <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-8">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
+          <ConsoleStartButton link={cta} />
           {links.map((link) => (
             <Link key={link.href} href={link.href} className={linkClassName}>
               {link.label}
