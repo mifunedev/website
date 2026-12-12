@@ -102,20 +102,20 @@ export default function OpenSourceShowcase({
                 {WORKSPACE_REPOS.map((repo) => (
                   <li
                     key={repo.path}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-background/60 px-3.5 py-2.5"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs dark:bg-background/75"
                   >
                     <span className="font-mono text-xs font-semibold text-foreground sm:text-sm">
                       {repo.path}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs text-muted-foreground">
+                      <span className="font-mono text-xs font-medium text-foreground/75">
                         {repo.branch}
                       </span>
                       <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-medium ${
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                           repo.active
-                            ? "border-green-500/30 bg-green-500/10 text-oh-accent"
-                            : "border-border bg-card text-muted-foreground"
+                            ? "border-green-500/40 bg-green-500/15 text-oh-accent"
+                            : "border-border bg-muted/70 text-foreground/80"
                         }`}
                       >
                         {repo.tag}

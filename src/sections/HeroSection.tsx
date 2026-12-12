@@ -108,11 +108,11 @@ const PREVIEW_NODES = [
 function ConsoleHeroPreview() {
   return (
     <div
-      className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/30 bg-card/95 shadow-xl"
+      className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/45 bg-card shadow-xl shadow-black/10 ring-1 ring-border/70 dark:shadow-black/40"
       role="region"
       aria-label="Illustrative Mifune Console workspace preview"
     >
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-background/70 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
           <span
             aria-hidden="true"
@@ -122,17 +122,17 @@ function ConsoleHeroPreview() {
             console.mifune.dev
           </span>
         </div>
-        <span className="shrink-0 rounded-full border border-border bg-card px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground">
+        <span className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground/75">
           Illustrative preview
         </span>
       </div>
 
       <div className="p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-mono font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <span className="font-mono font-semibold uppercase tracking-[0.16em] text-foreground/70">
             Workspace nodes
           </span>
-          <span className="inline-flex items-center gap-1 font-mono text-oh-accent">
+          <span className="inline-flex items-center gap-1 font-mono font-medium text-oh-accent">
             <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
             Dev forked to prod
           </span>
@@ -143,12 +143,12 @@ function ConsoleHeroPreview() {
             const Icon = node.icon;
             const badgeClass =
               node.statusTone === "paused"
-                ? "border-border bg-background/80 text-muted-foreground"
-                : "border-green-500/30 bg-green-500/10 text-oh-accent";
+                ? "border-border bg-muted/70 text-foreground/80"
+                : "border-green-500/40 bg-green-500/15 text-oh-accent";
             return (
               <li
                 key={node.name}
-                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/60 px-3.5 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs dark:bg-background/75"
               >
                 <div className="flex min-w-0 items-center gap-3">
                   <span
@@ -162,11 +162,11 @@ function ConsoleHeroPreview() {
                       <span className="font-mono text-sm font-semibold text-foreground">
                         {node.name}
                       </span>
-                      <span className="font-mono text-xs text-muted-foreground">
+                      <span className="font-mono text-xs font-medium text-foreground/70">
                         {node.meta}
                       </span>
                     </div>
-                    <p className="truncate font-montserrat text-xs text-muted-foreground">
+                    <p className="truncate font-montserrat text-xs text-foreground/70">
                       {node.detail}
                     </p>
                   </div>
@@ -181,7 +181,7 @@ function ConsoleHeroPreview() {
           })}
         </ul>
 
-        <div className="mt-4 rounded-xl border border-border bg-background/60 p-3.5">
+        <div className="mt-4 rounded-xl border border-border/90 bg-background/90 p-3.5 shadow-2xs dark:bg-background/75">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-montserrat font-semibold text-foreground">
               <CircleCheck
@@ -190,18 +190,18 @@ function ConsoleHeroPreview() {
               />
               Monthly cap &amp; spend alerts
             </span>
-            <span className="inline-flex items-center gap-1 font-mono text-oh-accent">
+            <span className="inline-flex items-center gap-1 font-mono font-medium text-oh-accent">
               <Bell className="h-3 w-3" aria-hidden="true" />
               Under cap
             </span>
           </div>
           <div
-            className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-border/80"
+            className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-border/60"
             aria-hidden="true"
           >
             <div className="h-full w-1/3 rounded-full bg-green-500" />
           </div>
-          <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
+          <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-foreground/70">
             <span>Sample spend · Idle compute paused</span>
             <span>No per-seat fee</span>
           </div>

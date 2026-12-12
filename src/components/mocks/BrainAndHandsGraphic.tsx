@@ -42,10 +42,10 @@ export default function BrainAndHandsGraphic() {
   return (
     <figure
       data-media-slot="brain-and-hands"
-      className="mt-8 overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-sm"
+      className="mt-8 overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35"
       aria-labelledby="brain-and-hands-graphic-caption"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-oh-rule bg-oh-paper/70 px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-oh-rule bg-oh-paper px-4 py-2.5">
         <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
@@ -55,19 +55,19 @@ export default function BrainAndHandsGraphic() {
             Brain &amp; Hands Topology
           </span>
         </div>
-        <span className="rounded-full border border-oh-rule bg-oh-raised px-2.5 py-0.5 font-mono text-[11px] font-medium text-oh-muted">
+        <span className="rounded-full border border-oh-rule bg-oh-raised px-2.5 py-0.5 font-mono text-[11px] font-medium text-oh-ink/75">
           Illustrative architecture
         </span>
       </div>
 
       <div className="relative p-5 sm:p-6 lg:p-8">
         <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_84px_minmax(0,1.25fr)] lg:gap-0">
-          <div className="rounded-2xl border border-green-500/35 bg-oh-paper p-5 shadow-xs">
+          <div className="rounded-2xl border border-green-500/50 bg-oh-paper p-5 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <span
                   aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-green-500/30 bg-green-500/10 text-oh-accent"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-green-500/40 bg-green-500/15 text-oh-accent"
                 >
                   <Cpu className="h-4.5 w-4.5" />
                 </span>
@@ -75,34 +75,34 @@ export default function BrainAndHandsGraphic() {
                   <p className="font-mono text-sm font-bold text-oh-ink">
                     brain-main
                   </p>
-                  <p className="font-mono text-xs text-oh-muted">
+                  <p className="font-mono text-xs font-medium text-oh-ink/70">
                     4 GB RAM · Persistent
                   </p>
                 </div>
               </div>
-              <span className="rounded-full border border-green-500/30 bg-green-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-oh-accent">
+              <span className="rounded-full border border-green-500/40 bg-green-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-oh-accent">
                 Planning
               </span>
             </div>
 
-            <div className="mt-4 rounded-xl border border-oh-rule bg-oh-raised/80 p-3">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-oh-muted">
+            <div className="mt-4 rounded-xl border border-oh-rule bg-oh-raised p-3">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-oh-ink/70">
                 Herdr workspace
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                <span className="rounded-md border border-green-500/30 bg-green-500/10 px-2 py-0.5 font-mono text-xs font-semibold text-oh-accent">
+                <span className="rounded-md border border-green-500/40 bg-green-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-oh-accent">
                   supervisor
                 </span>
-                <span className="rounded-md border border-oh-rule bg-oh-paper px-2 py-0.5 font-mono text-xs text-oh-ink">
+                <span className="rounded-md border border-oh-rule bg-oh-paper px-2 py-0.5 font-mono text-xs font-medium text-oh-ink">
                   advisor-api
                 </span>
-                <span className="rounded-md border border-oh-rule bg-oh-paper px-2 py-0.5 font-mono text-xs text-oh-ink">
+                <span className="rounded-md border border-oh-rule bg-oh-paper px-2 py-0.5 font-mono text-xs font-medium text-oh-ink">
                   dev-preview
                 </span>
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-oh-muted">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-medium text-oh-ink/70">
               <span>BYO subscription</span>
               <span>Auto-pauses idle</span>
             </div>
@@ -121,30 +121,30 @@ export default function BrainAndHandsGraphic() {
               <path
                 d="M0 120 H26 C44 120 42 40 60 40 H80"
                 stroke="currentColor"
-                strokeWidth="2"
-                strokeOpacity="0.65"
+                strokeWidth="2.25"
+                strokeOpacity="0.85"
               />
               <path
                 d="M0 120 H80"
                 stroke="currentColor"
-                strokeWidth="2"
-                strokeOpacity="0.85"
+                strokeWidth="2.25"
+                strokeOpacity="1"
               />
               <path
                 d="M0 120 H26 C44 120 42 200 60 200 H80"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.25"
                 strokeDasharray="4 4"
-                strokeOpacity="0.45"
+                strokeOpacity="0.65"
               />
-              <circle cx="80" cy="40" r="3.5" fill="currentColor" />
-              <circle cx="80" cy="120" r="3.5" fill="currentColor" />
+              <circle cx="80" cy="40" r="4" fill="currentColor" />
+              <circle cx="80" cy="120" r="4" fill="currentColor" />
               <circle
                 cx="80"
                 cy="200"
-                r="3.5"
+                r="4"
                 fill="currentColor"
-                fillOpacity="0.55"
+                fillOpacity="0.7"
               />
             </svg>
           </div>
@@ -162,8 +162,8 @@ export default function BrainAndHandsGraphic() {
               <path
                 d="M90 0 V14 M90 14 H28 V30 M90 14 V30 M90 14 H152 V30"
                 stroke="currentColor"
-                strokeWidth="2"
-                strokeOpacity="0.7"
+                strokeWidth="2.25"
+                strokeOpacity="0.9"
               />
             </svg>
           </div>
@@ -175,9 +175,9 @@ export default function BrainAndHandsGraphic() {
               return (
                 <div
                   key={hand.name}
-                  className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 ${
+                  className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-2xs ${
                     isPaused
-                      ? "border-dashed border-oh-rule bg-oh-paper/55"
+                      ? "border-dashed border-oh-rule bg-oh-paper/80"
                       : "border-oh-rule bg-oh-paper"
                   }`}
                 >
@@ -186,8 +186,8 @@ export default function BrainAndHandsGraphic() {
                       aria-hidden="true"
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                         isPaused
-                          ? "border-oh-rule bg-oh-raised text-oh-muted"
-                          : "border-green-500/25 bg-green-500/10 text-oh-accent"
+                          ? "border-oh-rule bg-oh-raised text-oh-ink/70"
+                          : "border-green-500/35 bg-green-500/15 text-oh-accent"
                       }`}
                     >
                       <Icon className="h-4 w-4" />
@@ -197,11 +197,11 @@ export default function BrainAndHandsGraphic() {
                         <span className="font-mono text-sm font-semibold text-oh-ink">
                           {hand.name}
                         </span>
-                        <span className="font-mono text-xs text-oh-muted">
+                        <span className="font-mono text-xs font-medium text-oh-ink/70">
                           {hand.spec} · {hand.role}
                         </span>
                       </div>
-                      <p className="truncate font-mono text-xs text-oh-muted">
+                      <p className="truncate font-mono text-xs text-oh-ink/70">
                         {hand.path}
                       </p>
                     </div>
@@ -210,8 +210,8 @@ export default function BrainAndHandsGraphic() {
                   <span
                     className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
                       isPaused
-                        ? "border-oh-rule bg-oh-raised text-oh-muted"
-                        : "border-green-500/30 bg-green-500/10 text-oh-accent"
+                        ? "border-oh-rule bg-oh-raised text-oh-ink/80"
+                        : "border-green-500/40 bg-green-500/15 text-oh-accent"
                     }`}
                   >
                     {hand.status}
@@ -225,7 +225,7 @@ export default function BrainAndHandsGraphic() {
 
       <figcaption
         id="brain-and-hands-graphic-caption"
-        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-oh-rule bg-oh-paper/60 px-4 py-3 font-mono text-xs text-oh-muted"
+        className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-oh-rule bg-oh-paper px-4 py-3 font-mono text-xs text-oh-ink/75"
       >
         <span className="inline-flex items-center gap-1.5">
           <Layers className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />
