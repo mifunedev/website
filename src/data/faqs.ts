@@ -49,7 +49,7 @@ import {
 const freePausedNodeLabel =
   FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
 
-const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share ${FREE_TIER_STARTER_HOURS} one-time starter hours with no calendar expiration`;
+const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share ${FREE_TIER_STARTER_HOURS} free hours with no calendar expiration`;
 
 export interface Faq {
   question: string;

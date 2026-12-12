@@ -277,7 +277,7 @@ test("the cloud service schema description names brain, hands, and auto-pause", 
 test("the pricing description names auto-pause and the seat line after the first sentence", () => {
   assert.equal(
     pricingPageDescription(false),
-    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 one-time starter hours), then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $10 — shared org credit, no monthly commitment. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $10 — shared org credit, no monthly commitment. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
 });
 
@@ -309,22 +309,22 @@ function allCopy(monthlyPlans: boolean): string[] {
 test("the support start path names the review, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     supportStartPath(false),
-    "No Console account? Start free. Short access review, no card: 12 one-time starter hours. Then prepaid Pay-As-You-Go credit from $10.",
+    "No Console account? Start free. Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.equal(
     supportStartPath(true),
-    "No Console account? Start free. Short access review, no card: 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+    "No Console account? Start free. Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
   );
 });
 
 test("the compare start path names the review, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     compareStartPath(false),
-    "Short access review, no card: 12 one-time starter hours. Then prepaid Pay-As-You-Go credit from $10.",
+    "Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.equal(
     compareStartPath(true),
-    "Short access review, no card: 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+    "Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
   );
 });
 
@@ -342,7 +342,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
     price: "Then prepaid Pay-As-You-Go credit from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(false), [
-    { value: "$0", label: "Free tier, 12 one-time hours, no card" },
+    { value: "$0", label: "Free tier, 12 free hours, no card" },
     { value: "$35.19/mo", label: "4 GB node, 730 hours" },
     { value: "$10", label: "Prepaid credit, never expires" },
   ]);
@@ -394,7 +394,7 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   );
   assert.equal(
     pricingPageDescription(true),
-    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
   assert.equal(
     paygCardCopy(true).bullets.at(-1),

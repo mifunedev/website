@@ -147,7 +147,7 @@ export function pricingPageDescription(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
-  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, ${FREE_TIER_STARTER_HOURS} one-time starter hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
+  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, ${FREE_TIER_STARTER_HOURS} free hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
 }
 
 export type HeroStat = {
@@ -163,7 +163,7 @@ export function pricingHeroStats(monthlyPlans: boolean): HeroStat[] {
   return [
     {
       value: freeTierCard.price,
-      label: `${freeTierCard.name}, ${FREE_TIER_STARTER_HOURS} one-time hours, no card`,
+      label: `${freeTierCard.name}, ${FREE_TIER_STARTER_HOURS} free hours, no card`,
     },
     {
       value: `${formatUsdTotal(nodeMonthUsd(brainPlan, HOURS_PER_MONTH))}/mo`,
@@ -479,7 +479,7 @@ const freeTierCard: PlanCard = {
   cadence: "after a short review",
   summary: "Try before you buy: prove the value on your own work. No card needed.",
   bullets: [
-    `${FREE_TIER_STARTER_HOURS} one-time starter hours`,
+    `${FREE_TIER_STARTER_HOURS} free hours`,
     `Up to ${freeNodeWord} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes`,
     `$0 paused for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days`,
     "Idle auto-pause (2–60 min)",
@@ -504,7 +504,7 @@ function starterHoursThenPaid(monthlyPlans: boolean): string {
   const paidPath = monthlyPlans
     ? `a monthly plan or Pay-As-You-Go, top-ups from $${minTopUpUsd}`
     : PREPAID_PAYG_FROM;
-  return `${FREE_TIER_STARTER_HOURS} one-time starter hours. Then ${paidPath}.`;
+  return `${FREE_TIER_STARTER_HOURS} free hours. Then ${paidPath}.`;
 }
 
 export function compareStartPath(monthlyPlans: boolean): string {
