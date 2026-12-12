@@ -14,7 +14,6 @@ import CTASection from "@/sections/CTASection";
 import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
 import HeroSection from "@/sections/HeroSection";
-import AgroValueSection from "@/sections/AgroValueSection";
 import ConsoleFactorySection from "@/sections/ConsoleFactorySection";
 import OpenSourceSection from "@/sections/OpenSourceSection";
 
@@ -51,7 +50,6 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="scroll-mt-20">
         <HeroSection />
         <ConsoleFactorySection />
-        <AgroValueSection />
         <OpenSourceSection />
         <FAQSection
           faqs={faqs}
