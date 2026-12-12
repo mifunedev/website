@@ -12,6 +12,7 @@ Closes #152
 - [x] FACTORY-OPS: How the software factory runs
 - [x] FACTORY-VOICE: Voice steering as a secondary detail
 - [x] FACTORY-BYO: Bring your own subscription or API key
+- [x] FACTORY-JOURNEY: A typical software-factory journey
 
 ## What the issue asked for
 
@@ -43,6 +44,7 @@ Build the two stories of the approved message spec (`.agro/tasks/message-archite
 - **Grade fixes (GRADE-R1, `eff9a4f`, `688de18`):** tested helpers now hold the home factory copy and the compare wins: `homeFactoryCopy()`, `teamExample()`, `mifuneWins()`. `/services` links the brain-and-hands and node lifecycle docs. The seat win carries the D4 footnote. `688de18` applies L9 option A.
 - **Software-factory positioning (FACTORY-POS `4d1100f`, FACTORY-OPS `32babf9`, FACTORY-VOICE `cba7bd1`):** the operator added this positioning after the spec. The home section leads with "A lights-out software factory in the cloud." It says that hands keep heavy work off the brain and keep your projects. It also says that you can pause, resume or fork a hand. The docs "Brain and hands" section adds projects at `~/projects/<owner>/<repo>`, laptop control with `--operator`, team sharing, and the pause, resume and fork commands. Its "How the factory runs" subsection shows one Herdr workspace, a supervisor, `advisor-*` and `dev-*` tabs, and bounded monitors. The supervisor directs a compaction at a clean seam. One sentence adds that you can even steer the brain by voice over Tailscale. `public/llm.txt` gets one line for the factory.
 - **Bring your own subscription or API key (FACTORY-BYO `1a9dbf4`):** the operator made BYO a primary differentiator for both stories, subscription first. `/pricing/compare` adds the win "Bring your own subscription or API key: no token markup, no model lock-in." The home Brain item adds "Run Claude Code, Codex, Pi, or another agent on your own subscription or API key." The docs and `public/llm.txt` say the same and link the AGRO harness overview.
+- **A typical journey (FACTORY-JOURNEY `46c1089`):** the docs "Brain and hands" section adds five numbered steps. You build an MVP on a hand and use that hand as the dev environment. `agro hands fork` makes a prod hand. You set up CI/CD and move parts to managed services after light traction. The copy names no vendor.
 
 ### Sources for the software-factory copy
 
@@ -62,6 +64,8 @@ AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 
 | Private phone access over Tailscale | AH `docs/connecting.md` L161 |
 | Bring your own subscription (first) or API key | AH `docs/harnesses/overview.md` L118-128; `claude-code.md` L39; `codex.md` L50, L58-61; `pi.md` L33 |
 | Your choice of harness and interface; no lock-in | AH `AGENTS.md` L33-36; `docs/harnesses/overview.md` L7, L11, L81-93; `docs/connecting.md` L8-19 |
+| A fork copies the whole disk and leaves the source running; a disposable hand cannot fork | AC `CHANGELOG.md` L228; AC `docs/api-tokens.md` L216-223 |
+| The hand is the dev environment; CI/CD; managed services after light traction; one machine beats freemium hosted services for an MVP | Operator statement only |
 | No model tokens in the Mifune bill | AC `docs/cost.md` L385-392; AC `apps/web/lib/pricing-inclusions.ts` L6. "No token markup" follows from this: Mifune does not bill AI usage. |
 | "A lights-out software factory in the cloud"; "always-on" framing; one main Herdr workspace; you talk only to the supervisor; voice steering | Operator statement only (`.agro/tasks/story-pages/operator-positioning.md`). No AGRO or agro-console source. The copy names no voice product and claims no integration. |
 

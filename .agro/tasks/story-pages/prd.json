@@ -267,6 +267,28 @@
         "src/data/competitors.test.ts"
       ],
       "commit": "1a9dbf4"
+    },
+    {
+      "id": "FACTORY-JOURNEY",
+      "title": "A typical software-factory journey",
+      "description": "As a visitor, I want a concrete walkthrough from MVP to prod so that I see how I would use the factory.",
+      "acceptanceCriteria": [
+        "Docs Brain and hands has a short numbered journey: MVP on a hand, hand as dev, agro hands fork to prod, CI/CD, managed services after light traction; no vendor named; no apps/domains (D10).",
+        "llm.txt carries one journey sentence pinned in tests; npm test and checks exit 0."
+      ],
+      "priority": 11,
+      "passes": true,
+      "notes": "Operator default journey 2026-12-12. Accepted 46c1089: docs ### A typical journey (85 words), one llm.txt sentence (33 words). Fork AH a0f1ad4 lifecycle-commands.md L60/L496-497/L615-619; AC 51b0738 CHANGELOG L223, L228 (copies whole disk, source keeps running); api-tokens.md L216-223 (disposable cannot fork). Dev-hand role, CI/CD, managed services, freemium rationale = operator statement. Advisor re-ran npm test 190/190 + 3 checks exit 0. Apps/Custom Domains last mile pending operator decision apps-domains (flags off at AC dev, rc.25, v1.27.0).",
+      "dependsOn": [
+        "FACTORY-BYO"
+      ],
+      "files": [
+        "content/docs/console/nodes.md",
+        "public/llm.txt",
+        "scripts/generate-llm-txt.mjs",
+        "scripts/generate-llm-txt.test.mjs"
+      ],
+      "commit": "46c1089"
     }
   ],
   "pr": 153,
