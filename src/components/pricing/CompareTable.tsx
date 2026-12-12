@@ -277,13 +277,22 @@ export default function CompareTable({
         {selected.workload.assumption}
       </p>
 
-      <div className="mt-5 flex flex-col items-start gap-4">
-        <p
-          aria-live="polite"
-          className="max-w-2xl font-montserrat text-base font-semibold leading-relaxed text-foreground"
-        >
-          {verdict.text}
-        </p>
+      <p
+        aria-live="polite"
+        className="mt-5 max-w-2xl font-montserrat text-base font-semibold leading-relaxed text-foreground"
+      >
+        {verdict.text}
+      </p>
+
+      {scenarios.map((scenario) => (
+        <ScenarioTable
+          key={scenario.id}
+          scenario={scenario}
+          hidden={scenario.id !== selected.id}
+        />
+      ))}
+
+      <div className="mt-6 flex flex-col items-start gap-4">
         <a
           href={startUrl}
           target="_blank"
@@ -310,14 +319,6 @@ export default function CompareTable({
           See Console pricing <span aria-hidden="true">→</span>
         </Link>
       </p>
-
-      {scenarios.map((scenario) => (
-        <ScenarioTable
-          key={scenario.id}
-          scenario={scenario}
-          hidden={scenario.id !== selected.id}
-        />
-      ))}
 
       <p className="mt-4 max-w-4xl font-montserrat text-xs leading-relaxed text-muted-foreground">
         New cash: what you pay this month, with any minimum pack, seat or plan

@@ -162,7 +162,7 @@ test("one start path: a short review, the free hours, then a card and the minimu
   assert.equal(planCards(false)[0].name, "Free tier");
   assert.equal(
     START_PATH_NOTE,
-    "Short review: a closed-beta application about how you plan to use the Console. Then 12 free hours. When they run out, add a card and buy credit from $10.",
+    "Short review: a closed-beta application about how you plan to use the Console. Then 12 free hours. When they run out, add a payment method and buy credit from $10.",
   );
   assert.deepEqual(buyCreditLink(), {
     href: consoleStartLink().href,
@@ -207,7 +207,7 @@ test("the home factory band pins its heading, three roles, and docs links", () =
       {
         title: "Hands",
         description:
-          "the brain creates a 2 GB to 64 GB node for each task, so heavy work never starves the brain. Delete a hand, or keep it for your projects.",
+          "the brain creates a 2 GB to 64 GB node for each task, so heavy work runs on hands and the brain stays free to plan. Delete a hand, or keep it for your projects.",
       },
       {
         title: "You",

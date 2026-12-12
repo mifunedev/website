@@ -55,7 +55,7 @@ const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
 
-export const START_PATH_NOTE = `Short review: a closed-beta application about how you plan to use the Console. Then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a card and buy credit from $${minTopUpUsd}.`;
+export const START_PATH_NOTE = `Short review: a closed-beta application about how you plan to use the Console. Then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a payment method and buy credit from $${minTopUpUsd}.`;
 
 export const PAYMENT_METHOD_SENTENCE =
   "Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.";
@@ -344,7 +344,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
       },
       {
         title: "Hands",
-        description: `the brain creates a ${smallestPlan.label} to ${largestPlan.label} node for each task, so heavy work never starves the brain. Delete a hand, or keep it for your projects.`,
+        description: `the brain creates a ${smallestPlan.label} to ${largestPlan.label} node for each task, so heavy work runs on hands and the brain stays free to plan. Delete a hand, or keep it for your projects.`,
       },
       {
         title: "You",

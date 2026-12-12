@@ -122,7 +122,11 @@ export default function ComparePage() {
             <h1 className="mt-3 text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none">
               Compare Mifune Console by workload.
             </h1>
-            <p className="mt-4 max-w-3xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-3xl font-montserrat text-base font-semibold leading-relaxed text-foreground md:text-lg">
+              Idle nodes pause and compute stops, there is no per-seat fee,
+              and your agents run on your own subscription or API key.
+            </p>
+            <p className="mt-3 max-w-3xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
               Pick a workload to see this month&apos;s cost on Mifune Console
               and {countWord(alternatives.length)} alternatives.
             </p>
@@ -222,7 +226,7 @@ export default function ComparePage() {
             </ul>
             <PublishedTerms rows={scenarios[0].rows} />
             <div className="mt-10">
-              <ConsoleStartButton link={consoleStartLink()} />
+              <ConsoleStartButton link={consoleStartLink()} variant="secondary" />
             </div>
           </div>
         </section>
