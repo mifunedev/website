@@ -350,7 +350,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
       {
         step: "01",
         title: "Brain",
-        badge: `${brainPlan.label}+ · Auto-pause`,
+        badge: `${brainPlan.label}+ RAM · Auto-pause`,
         description:
           "Persistent workspace with a browser editor. Agents keep running after you close your laptop.",
         highlights: [
@@ -361,7 +361,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
       {
         step: "02",
         title: "Hands",
-        badge: `${smallestPlan.label}–${largestPlan.label} · Forkable`,
+        badge: `${smallestPlan.label}–${largestPlan.label} RAM · Forkable`,
         description:
           "Isolated nodes for builds, dev, and prod. Heavy work runs on hands so the brain stays free to plan.",
         highlights: [

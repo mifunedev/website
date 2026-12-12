@@ -202,7 +202,7 @@ test("the home factory band pins its heading, three roles, harness strip, and do
       {
         step: "01",
         title: "Brain",
-        badge: "4 GB+ · Auto-pause",
+        badge: "4 GB+ RAM · Auto-pause",
         description:
           "Persistent workspace with a browser editor. Agents keep running after you close your laptop.",
         highlights: [
@@ -213,7 +213,7 @@ test("the home factory band pins its heading, three roles, harness strip, and do
       {
         step: "02",
         title: "Hands",
-        badge: "2 GB–64 GB · Forkable",
+        badge: "2 GB–64 GB RAM · Forkable",
         description:
           "Isolated nodes for builds, dev, and prod. Heavy work runs on hands so the brain stays free to plan.",
         highlights: [

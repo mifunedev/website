@@ -11,7 +11,7 @@ import {
 const SAMPLE_HANDS = [
   {
     name: "hand-dev-api",
-    spec: "8 GB",
+    spec: "8 GB RAM",
     role: "Dev",
     path: "~/projects/acme/api",
     status: "Running",
@@ -20,7 +20,7 @@ const SAMPLE_HANDS = [
   },
   {
     name: "hand-prod-api",
-    spec: "8 GB",
+    spec: "8 GB RAM",
     role: "Forked from dev",
     path: "app.example.dev · Custom domain",
     status: "Active",
@@ -29,7 +29,7 @@ const SAMPLE_HANDS = [
   },
   {
     name: "hand-builds",
-    spec: "16 GB",
+    spec: "16 GB RAM",
     role: "Heavy jobs",
     path: "Wake on request · Compute stopped",
     status: "Paused",
@@ -76,7 +76,7 @@ export default function BrainAndHandsGraphic() {
                     brain-main
                   </p>
                   <p className="font-mono text-xs text-oh-muted">
-                    4 GB · Persistent
+                    4 GB RAM · Persistent
                   </p>
                 </div>
               </div>

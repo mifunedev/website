@@ -81,7 +81,7 @@ const focusRingClassName =
 const PREVIEW_NODES = [
   {
     name: "brain-main",
-    meta: "4 GB · Brain",
+    meta: "4 GB RAM · Brain",
     status: "Running",
     statusTone: "active",
     detail: "Supervisor + browser editor",
@@ -89,7 +89,7 @@ const PREVIEW_NODES = [
   },
   {
     name: "hand-dev-api",
-    meta: "8 GB · Hand",
+    meta: "8 GB RAM · Hand",
     status: "Paused",
     statusTone: "paused",
     detail: "Wake on request · Compute stopped",
@@ -97,7 +97,7 @@ const PREVIEW_NODES = [
   },
   {
     name: "hand-prod-api",
-    meta: "8 GB · Forked",
+    meta: "8 GB RAM · Forked",
     status: "Active",
     statusTone: "live",
     detail: "app.example.dev · Custom domain",
