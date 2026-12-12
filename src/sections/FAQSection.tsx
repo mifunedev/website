@@ -83,18 +83,46 @@ const FAQ_LINKS: Record<string, ReferenceLink[]> = {
     { label: "Open Console", href: OFFERING_URLS.cloud, external: true },
     { label: "AGRO docs", href: "/docs/agro/intro" },
   ],
+  "How does billing work?": [
+    { label: "Billing docs", href: "/docs/console/billing" },
+    { label: "Node lifecycle", href: "/docs/console/nodes#lifecycle" },
+  ],
+  "What does a node cost?": [
+    { label: "Compare providers", href: "/pricing/compare" },
+    { label: "Brain and hands docs", href: "/docs/console/nodes#brain-and-hands" },
+  ],
+  "Is there a monthly ceiling?": [
+    { label: "Billing docs", href: "/docs/console/billing" },
+  ],
   "How do I control spend?": [
     { label: "Budget controls", href: "/pricing#billing-mechanics-heading" },
-    { label: "Billing docs", href: "/docs/console/billing" },
+    { label: "Auto top-up docs", href: "/docs/console/billing#set-auto-top-up" },
   ],
   "Is AI usage included?": [
     { label: "Supported harnesses", href: "/docs/agro/harnesses/overview" },
   ],
+  "Do I need a card to start?": [
+    { label: "Free tier docs", href: "/docs/console/free-tier" },
+    { label: "Open Console", href: OFFERING_URLS.cloud, external: true },
+  ],
+  "Can my team try it first?": [
+    { label: "Organizations docs", href: "/docs/console/organizations#invite-a-member-by-email" },
+  ],
   "Are manual snapshots included?": [
     { label: "Snapshots docs", href: "/docs/console/snapshots" },
   ],
+  "How does Pay-As-You-Go credit work?": [
+    { label: "Billing docs", href: "/docs/console/billing" },
+    { label: "Open Console", href: OFFERING_URLS.cloud, external: true },
+  ],
+  "What happens when my free hours run out?": [
+    { label: "Free tier docs", href: "/docs/console/free-tier" },
+  ],
   "Do I need an SSH key?": [
     { label: "Connecting docs", href: "/docs/console/connect" },
+  ],
+  "How many nodes can I run?": [
+    { label: "Engineering support", href: "/services" },
   ],
 };
 
