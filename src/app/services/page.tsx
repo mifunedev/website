@@ -113,7 +113,7 @@ export default function ServicesPage() {
 
             <a
               href="#deploy"
-              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-oh-solid px-7 py-3 font-montserrat text-base font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-fit"
+              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-background px-7 py-3 font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-fit"
             >
               Discuss your deployment
             </a>
@@ -210,7 +210,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <CTASection referrer="support-page-deployment-form" />
+        <CTASection referrer="support-page-deployment-form" freeHoursFirst />
       </main>
       <FooterSection />
     </>
