@@ -1,0 +1,72 @@
+grader: R0-G8
+score: 0.650
+C1: 0.760 — Strong above-the-fold clarity on / and /pricing, but /pricing buries self-hosting 4 sections down and /blog opens with unexplained AGRO/brain-and-hands jargon.
+C2: 0.780 — All 6 interactive previews teach the model well, but ConsoleHeroPreview and BrainAndHandsGraphic omit vCPU/SSD/hourly units and Hero harness pills all link to the overview instead of per-harness docs.
+C3: 0.650 — Core CTAs work with no broken links, but /pricing/compare lacks an above-the-fold CTA and estimator link, / omits the access-review and $10 PAYG upgrade stages above the fold, and CTASection creates a self-link on /pricing and competing CTAs on /services.
+C4: 0.860 — Pricing rates, caps, auto-pause savings, guardrails, FleetCalculator, and honest /pricing/compare align with @mifunedev/pricing, but pricingFaqs omits the paid-node SSH key requirement and /pricing/compare omits a link back to the estimator.
+C5: 0.680 — Home, Pricing, Compare, Services, sitemap.ts, and robots.ts have clean metadata/JSON-LD, but /blog and /docs/[[...slug]] lack Open Graph/Twitter metadata, docs emits no JSON-LD, and TopNavBar uses raw <a> tags for internal routes.
+C6: 0.480 — Pricing facts sync from @mifunedev/pricing, but public/llms.txt is missing (only public/llm.txt exists with no rewrite), public/llm.txt lists 10 harnesses vs. 12 in AgentPickerSection.tsx, and pricingFaqs conflicts with llm.txt on paid-node SSH keys.
+C7: 0.620 — Reduced-motion, focus-visible rings, and overflow guards are solid, but touch targets fall below 44px across every route (min-h-8/9/10 and h-7 w-7) and globals.css leaks unscoped h3/h4 styles.
+C8: 0.740 — Tight declarative STE prose overall, with cross-section repetition on /services and /pricing, a wordy PAYG CTA button label, and dense multi-rule paragraphs in public/llm.txt.
+C9: 0.550 — Pricing and competitor claims ground in @mifunedev/pricing and competitors.v1.json, but two capability statements drift (SSH key requirement and harness count) and 24h reply claims have no backing source.
+C10: 0.000 — Baseline artifact at ff8e05a contains no proactive flaw callout register or separation of autonomous fixes from open operator decisions.
+top_gaps:
+1. C10 — No proactive flaw-callout log or autonomous-vs-operator decision separation exists at baseline (0.0600 weighted gap).
+2. C3 — Onboarding funnel friction across routes: /pricing/compare lacks an above-the-fold CTA and estimator link, / omits the review-to-$10-PAYG transition above the fold, and CTASection self-links on /pricing and competes on /services (0.0560 weighted gap).
+3. C6 — public/llms.txt is missing/404 (only public/llm.txt exists), harness list drifts (10 vs. 12), and pricingFaqs contradicts llm.txt on paid-node SSH key requirements (0.0520 weighted gap).
+citation_errors: none
+
+flaws:
+- Severity: P0
+  Route & viewport: /llms.txt (all viewports / AI crawlers)
+  Observed flaw: scripts/generate-llm-txt.mjs:150 writes only public/llm.txt and next.config.mjs defines no rewrite or redirect for /llms.txt.
+  User / conversion impact: AI answer engines probing the standard /llms.txt path receive 404, losing structured citation coverage.
+  Recommended fix: Generate public/llms.txt alongside public/llm.txt (or emit public/llms.txt and redirect/keep public/llm.txt) and split dense paragraphs in lines 32–35 into atomic bullets. Autonomous fix.
+
+- Severity: P0
+  Route & viewport: /pricing (all viewports) & /llm.txt
+  Observed flaw: src/data/faqs.ts:171-174 ("Do I need an SSH key?") answers "No... Add an SSH key only if you want direct SSH access", contradicting public/llm.txt:32 ("a paid node needs at least one SSH key").
+  User / conversion impact: Upgrading users hit an unexpected SSH-key blocker and AI engines receive conflicting facts.
+  Recommended fix: Align pricingFaqs and llm(s).txt to state the exact rule for free vs. paid nodes. Requires operator confirmation of current agro-console paid-node SSH key enforcement.
+
+- Severity: P1
+  Route & viewport: /pricing/compare (mobile 375px & desktop 1440px)
+  Observed flaw: src/app/pricing/compare/page.tsx:117-134 has no primary CTA above the fold, only a secondary ConsoleStartButton at line 229, and no link back to /pricing#node-pricing-heading.
+  User / conversion impact: High-intent comparison visitors hit a weak conversion path and cannot jump straight to modeling their fleet.
+  Recommended fix: Add primary Start free CTA + secondary Estimate your month link (/pricing#node-pricing-heading) in the hero and promote bottom CTA to primary. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /blog & /docs/agro/harnesses/overview (all viewports / crawlers)
+  Observed flaw: src/app/blog/page.tsx:16-23 and src/app/docs/[[...slug]]/page.tsx:51-61 omit openGraph and twitter metadata; docs pages omit BreadcrumbList/TechArticle JSON-LD.
+  User / conversion impact: Shared links fall back to root layout metadata and search engines miss docs structured data.
+  Recommended fix: Add route-specific openGraph/twitter metadata to /blog and /docs/[[...slug]], plus BreadcrumbList JSON-LD on docs. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /llm.txt & /docs/agro/harnesses/overview (all viewports)
+  Observed flaw: scripts/generate-llm-txt.mjs:84 lists 10 harnesses while src/sections/AgentPickerSection.tsx:23-84 lists 12 (missing T3 Code and Prime Agent, and naming Antigravity vs. Antigravity CLI).
+  User / conversion impact: AI engines and users see inconsistent supported-harness lists.
+  Recommended fix: Derive the harness list in generate-llm-txt.mjs from a shared canonical source matching AgentPickerSection.tsx. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /pricing, /services, / (mobile 375px & desktop 1440px)
+  Observed flaw: CTASection.tsx:96-102 renders a "See pricing" link even on /pricing (self-link) and a primary "Start free" box on /services that competes with "Discuss your deployment"; HeroSection.tsx never renders homeConsoleCard().price or the short access review above the fold.
+  User / conversion impact: Redundant/competing CTAs dilute funnel clarity and hide the free-to-$10-PAYG transition on /.
+  Recommended fix: Suppress "See pricing" when on /pricing, make freeHoursFirst secondary on /services, and surface a concise 3-stage start note (short review -> 12 free hours -> PAYG from $10) in HeroSection. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /, /pricing, /services, /blog (mobile 375px)
+  Observed flaw: Multiple interactive controls are below 44px touch target: HeroSection.tsx:60 (min-h-9), HeroSection.tsx:310,321 (min-h-8), PricingMeterPreview.tsx:137 (min-h-10), SupportScopePreview.tsx:112,179 (min-h-10 / unpadded link), SelfHostCommand.tsx:35 (min-h-9), services/page.tsx:304 (min-h-10), CTASection.tsx:121,128 (min-h-9), FAQSection.tsx:338 (min-h-9), BlogDirectory.tsx:163,179,197,243 (h-7 w-7 / min-h-9 / min-h-10).
+  User / conversion impact: Harder mobile tapping and WCAG touch-target non-compliance.
+  Recommended fix: Upgrade all interactive buttons and links on evaluated routes to at least min-h-11 (and min-w-11 for icon buttons). Autonomous fix.
+
+- Severity: P2
+  Route & viewport: / (all viewports) & global CSS
+  Observed flaw: src/app/globals.css:329-334 writes `.blog-content h2, h4, h3` (unscoped h4 and h3), and TopNavBar.tsx:87 uses raw <a> instead of Next.js <Link> for internal routes.
+  User / conversion impact: Unscoped heading styles risk unintended visual overrides; raw <a> tags trigger full-page reloads on internal navigation.
+  Recommended fix: Scope to `.blog-content h2, .blog-content h3, .blog-content h4` and use Next.js <Link> for internal TopNavBar items. Autonomous fix.
+
+- Severity: P2
+  Route & viewport: / (desktop & mobile)
+  Observed flaw: HeroSection.tsx:311 links all 7 featured harness pills to /docs/agro/harnesses/overview instead of each harness's docsPath, and ConsoleHeroPreview/BrainAndHandsGraphic omit vCPU/SSD/hourly units.
+  User / conversion impact: Extra click to reach a specific harness guide and slightly less concrete hardware mental model.
+  Recommended fix: Link each Hero harness pill to `${DOCS_BASE_URL}${harness.docsPath}` and add compact vCPU/SSD/rate labels to preview nodes. Autonomous fix.

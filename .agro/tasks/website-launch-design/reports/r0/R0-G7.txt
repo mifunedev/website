@@ -1,0 +1,66 @@
+grader: R0-G7
+score: 0.696
+C1: 0.800 — Home and /pricing state core value, BYO harness, and auto-pause above the fold, but /pricing buries self-host at the bottom and /services and /blog assume familiarity with AGRO and Console.
+C2: 0.875 — All six interactive components give immediate feedback and PricingMeterPreview/FleetCalculator label vCPU/RAM/SSD/hr explicitly, though ConsoleHeroPreview only toggles one of three nodes and omits vCPU/SSD/hr.
+C3: 0.700 — Core start and upgrade paths exist, but /pricing/compare lacks an above-the-fold CTA and stacks three competing buttons, /services renders "Start free" as plain non-linked text, /pricing CTASection self-links to /pricing, and FAQ omits the paid-node SSH key rule.
+C4: 0.900 — Hourly rates, estimates, auto-pause savings, $0 queued/building, 3 free paused days, $56/mo 8 GB cap, spend alerts, and competitor comparisons stay aligned with @mifunedev/pricing and pricing-copy.ts.
+C5: 0.700 — Sitemap, robots, canonicals, and core JSON-LD are clean, but /blog and /docs/** (including /docs/agro/harnesses/overview) omit route-specific Open Graph and Twitter metadata and /docs/** lacks BreadcrumbList JSON-LD.
+C6: 0.500 — public/llms.txt is missing (only public/llm.txt exists with no /llms.txt rewrite), public/llm.txt lists 10 harnesses vs. 12 in AgentPickerSection.tsx, and the SSH key FAQ omits the paid-node requirement stated in public/llm.txt.
+C7: 0.650 — Contrast tokens, focus rings, overflow-x-clip, and prefers-reduced-motion are solid, but interactive touch targets fall below 44px across routes (min-h-8 harness pills, min-h-9 copy/FAQ/filter/footer controls, h-7 w-7 clear search, min-h-10 support tabs).
+C8: 0.700 — Declarative STE-aligned prose and FAQ reference pills aid scanning, but /pricing repeats the 4 GB auto-pause example in two sections, /services duplicates its three tracks across preview and cards, and public/llm.txt contains a ~350-word paragraph.
+C9: 0.650 — Pricing figures and competitor tables cite @mifunedev/pricing and dated source URLs, but harness counts drift (10 vs. 12), SupportScopePreview claims "Reply within 24h" without backing SLA/config, and no ff8e05a citation inventory exists at baseline.
+C10: 0.100 — Aside from /pricing/compare disclosing honest trade-offs, the baseline artifact at ff8e05a contains no categorized P0/P1/P2 flaw callouts or separation of autonomous fixes from open operator decisions.
+top_gaps:
+1. C10 — No structured P0/P1/P2 flaw inventory or separation of autonomous fixes from open operator decisions exists in the baseline artifact.
+2. C6 — /llms.txt is absent (404; only public/llm.txt is generated), harness lists drift between public/llm.txt (10) and AgentPickerSection.tsx (12), and the SSH key FAQ omits the paid-node requirement.
+3. C3 — Onboarding friction across routes: /pricing/compare has no above-the-fold CTA and three competing buttons, /services renders "Start free" as non-linked text, and /pricing CTASection self-links to /pricing.
+citation_errors: none
+
+flaws:
+- Severity: P0
+  Route & viewport: /llms.txt (all viewports / crawlers)
+  Observed flaw: scripts/generate-llm-txt.mjs:159 writes public/llm.txt only and next.config.mjs has no rewrite or redirect from /llms.txt; public/llms.txt does not exist at ff8e05a.
+  User / conversion impact: AI answer engines requesting the standard /llms.txt endpoint receive a 404 and miss canonical product and pricing facts.
+  Recommended fix: Generate public/llms.txt (and keep public/llm.txt or add a redirect/rewrite in next.config.mjs). Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /blog and /docs/agro/harnesses/overview (all viewports / social & search crawlers)
+  Observed flaw: src/app/blog/page.tsx:16-23 and src/app/docs/[[...slug]]/page.tsx:46-55 omit openGraph and twitter metadata, falling back to root layout's homepage OG/Twitter tags; docs pages also omit BreadcrumbList JSON-LD.
+  User / conversion impact: Shared links and search previews for /blog and docs show generic homepage metadata instead of page-specific titles and descriptions.
+  Recommended fix: Add route-specific openGraph/twitter metadata to /blog and /docs/[[...slug]]/page.tsx and emit BreadcrumbList JSON-LD on docs pages. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /llms.txt and /docs/agro/harnesses/overview (all viewports)
+  Observed flaw: public/llm.txt:9 lists 10 harnesses (missing T3 Code and Prime Agent, and naming Antigravity CLI vs. Antigravity), while src/sections/AgentPickerSection.tsx:22-82 lists 12.
+  User / conversion impact: AI engines under-report supported harnesses and return inconsistent names.
+  Recommended fix: Derive the harness list in scripts/generate-llm-txt.mjs from the shared AGENTS source or add a drift test. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /pricing/compare (mobile 375px & desktop 1440px, light & dark)
+  Observed flaw: src/app/pricing/compare/page.tsx:113-135 has no above-the-fold CTA, while CompareTable.tsx:241-294 and compare/page.tsx:206-208 stack three competing Console CTAs (two Start free, one buy credit).
+  User / conversion impact: Competing buttons dilute conversion hierarchy and force scrolling before seeing a clear next step.
+  Recommended fix: Keep one primary Start free CTA and one secondary paid-upgrade or pricing link with clear visual hierarchy. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /services (mobile 375px & desktop 1440px, light & dark)
+  Observed flaw: src/app/services/page.tsx:166-168 renders supportStartPath() with plain text "Start free" instead of a link; SupportScopePreview.tsx:165 claims "Reply within 24h" without backing SLA copy in CTASection or config.
+  User / conversion impact: Visitors without a Console account hit a non-clickable CTA mention, and the 24h response promise may drift from operator SLA.
+  Recommended fix: Link "Start free" to console.mifune.dev (autonomous fix); confirm with the operator whether "Reply within 24h" is an approved SLA commitment (open operator decision).
+
+- Severity: P1
+  Route & viewport: /pricing (mobile 375px & desktop 1440px, light & dark)
+  Observed flaw: src/data/faqs.ts:177 answers "Do I need an SSH key?" with "No" without noting that paid nodes require at least one SSH key (stated in public/llm.txt:37); CTASection in src/app/pricing/page.tsx:657 renders a "See pricing" link pointing back to /pricing.
+  User / conversion impact: Users upgrading from free to paid encounter an unexpected SSH key requirement, and the footer CTA offers a dead-end self-link.
+  Recommended fix: Update the SSH key FAQ to state the paid-node SSH key requirement, and hide or swap the "See pricing" link in CTASection when already on /pricing. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: /, /pricing, /services, /blog (mobile 375px, light & dark)
+  Observed flaw: Multiple interactive controls fall below 44px touch target: HeroSection.tsx:52,313,325 (min-h-9, min-h-8), SelfHostCommand.tsx:34 (min-h-9), FAQSection.tsx:125,297 (min-h-9), BlogDirectory.tsx:167,179,193 (h-7 w-7, min-h-9), BlogCard.tsx:107 (h-9 w-9), SupportScopePreview.tsx:104 (min-h-10), FooterSection.tsx:9 (min-h-9).
+  User / conversion impact: Cramped mobile tap targets increase mis-taps and fail WCAG/ergonomics touch-size standards.
+  Recommended fix: Raise interactive controls to min-h-11 (and min-w-11 for icon buttons). Autonomous fix.
+
+- Severity: P2
+  Route & viewport: /pricing and /services (desktop 1440px & mobile 375px, light & dark)
+  Observed flaw: /pricing repeats the 4 GB auto-pause savings example in both PricingMeterPreview.tsx:203-225 and src/app/pricing/page.tsx:515-535; /services duplicates the three support tracks in SupportScopePreview.tsx and What support covers; TopNavBar.tsx:86 uses raw <a> instead of Next.js <Link> for internal routes.
+  User / conversion impact: Redundant sections lengthen pages without new information, and raw anchor tags cause full-page reloads on navigation.
+  Recommended fix: Consolidate repeated copy so each section adds distinct value and switch internal TopNavBar items to next/link. Autonomous fix.

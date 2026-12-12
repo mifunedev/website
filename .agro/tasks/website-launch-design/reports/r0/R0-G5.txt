@@ -1,0 +1,54 @@
+grader: R0-G5
+score: 0.673
+C1: 0.780 — Home hero covers core benefits well, but `/pricing` buries self-host below the fold and `/blog` and `/services` leave jargon or core differentiators unexplained for cold visitors.
+C2: 0.840 — Strong interactive previews across routes, though `ConsoleHeroPreview` and `BrainAndHandsGraphic` omit vCPU/SSD/hourly-rate units, leave `Herdr` unexplained, and `HarnessCardsGrid` lacks install-command feedback.
+C3: 0.650 — Competing primary green buttons in `CTASection`, plain-text `"Start free."` on `/services`, inconsistent `"closed-beta application"` vs `"short access review"`, redundant CTAs on `/pricing/compare`, and no Console/Pricing CTA in `/docs` nav.
+C4: 0.880 — Rates, estimator, and `/pricing/compare` align tightly with `@mifunedev/pricing`, but `/` implies a general monthly cap without noting it applies only to persistent `8 GB` nodes.
+C5: 0.650 — `/blog` and `/docs/*` omit route-specific Open Graph and Twitter metadata (inheriting homepage tags), `/docs/*` emits no JSON-LD or Pricing/Services cross-links, and `TopNavBar` uses raw `<a>` instead of `<Link>`.
+C6: 0.520 — `public/llms.txt` does not exist (only `public/llm.txt` with no `/llms.txt` rewrite), `public/llm.txt` lists 10 harnesses vs 12 in `AgentPickerSection.tsx` (omitting `T3 Code` and `Prime Agent`), and Console rules sit in dense paragraphs.
+C7: 0.650 — Strong focus rings, overflow guards, and theme contrast, but numerous interactive targets fall below 44px (`min-h-8`/`min-h-9`/`min-h-10`/`h-7`) across routes and `globals.css` lacks a CSS `prefers-reduced-motion` rule.
+C8: 0.760 — Mostly crisp STE prose and helpful FAQ reference pills, but `/pricing` repeats the auto-pause savings example twice, `buyCreditLink` is wordy, and `public/llm.txt` uses long unbulleted paragraphs.
+C9: 0.650 — Pricing and competitor tables are grounded in `@mifunedev/pricing` and dated sources, but `public/llm.txt` harness list is stale, `"Reply within 24h"` in `SupportScopePreview.tsx` is uncited, and `/` overstates monthly cap scope.
+C10: 0.000 — Baseline website artifact at `ff8e05a` contains no proactive flaw callout log, severity triage (`P0`/`P1`/`P2`), or separation of autonomous fixes from open operator decisions.
+top_gaps:
+1. C10 — No proactive flaw callout log with severity (`P0`/`P1`/`P2`), affected routes/viewports, and separation of autonomous fixes vs open operator decisions exists in the baseline artifact.
+2. C3 — Onboarding funnel has competing primary CTAs in `CTASection`, plain-text `"Start free."` on `/services`, `"closed-beta application"` terminology drift in `START_PATH_NOTE`, redundant CTAs on `/pricing/compare`, and no Console/Pricing CTAs in `/docs/layout.tsx`.
+3. C6 — Standard `public/llms.txt` is missing (404 at `/llms.txt`), `public/llm.txt` omits `T3 Code` and `Prime Agent` (10 vs 12 harnesses) and renames `Antigravity` to `Antigravity CLI`, and billing/architecture facts are packed into dense paragraphs.
+citation_errors: none
+
+flaws:
+- Severity: P0
+  Route & viewport: `/llms.txt` (all)
+  Observed flaw: `scripts/generate-llm-txt.mjs:115` writes only `public/llm.txt`, and `next.config.mjs` defines no redirect/rewrite for `/llms.txt`.
+  User / conversion impact: AI crawlers and answer engines requesting the standard `/llms.txt` path receive a 404 instead of canonical Mifune/AGRO facts.
+  Recommended fix: Emit both `public/llms.txt` and `public/llm.txt` (or redirect `/llm.txt` -> `/llms.txt`) from `scripts/generate-llm-txt.mjs`. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: `public/llm.txt` & `/docs/agro/harnesses/overview` (all)
+  Observed flaw: `scripts/generate-llm-txt.mjs:67` lists 10 harnesses (`Claude Code, Codex, Pi, OpenCode, Hermes, OpenClaw, Grok Build, Muse Code, Antigravity CLI, and fx`), omitting `T3 Code` and `Prime Agent` present in `src/sections/AgentPickerSection.tsx:22-75` (12 harnesses) and using `"Antigravity CLI"` instead of `"Antigravity"`.
+  User / conversion impact: AI engines cite an incomplete and inconsistent supported-harness list.
+  Recommended fix: Derive the harness list in `scripts/generate-llm-txt.mjs` from a shared canonical list synced with `AGENTS` in `AgentPickerSection.tsx`, and split the dense Console paragraphs into concise declarative bullets. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: `/blog`, `/docs/agro/harnesses/overview`, `/docs/*` (all)
+  Observed flaw: `src/app/blog/page.tsx:16-23` and `src/app/docs/[[...slug]]/page.tsx:46-56` omit `openGraph` and `twitter` metadata, causing them to inherit RootLayout's homepage OG/Twitter title, description, and `url: SITE_URL`. Docs pages also emit no `BreadcrumbList` JSON-LD and `src/app/docs/layout.tsx:11` links only to `/blog`.
+  User / conversion impact: Social shares and search/AI crawlers see homepage metadata on Blog and Docs routes, and docs visitors have no direct path to Pricing or Console.
+  Recommended fix: Add route-specific `openGraph` and `twitter` metadata on `/blog` and `/docs/[[...slug]]`, add `BreadcrumbList` JSON-LD on docs pages, and add `Pricing` and `Open Console` links in `src/app/docs/layout.tsx`. Autonomous fix.
+
+- Severity: P1
+  Route & viewport: `/`, `/pricing`, `/pricing/compare`, `/services` (mobile 375px & desktop 1440px, light & dark)
+  Observed flaw: `src/sections/CTASection.tsx:96,210` renders two `bg-oh-solid` primary buttons (`Start free` and `Discuss my deployment`) in one section; `src/config/pricing-copy.ts:518` renders `"Start free."` as plain text on `/services`; `src/config/pricing-copy.ts:57` uses `"closed-beta application"` on `/pricing/compare` while other routes say `"short access review"`; `src/app/pricing/compare/page.tsx:214` duplicates `Start free` already shown in `CompareTable.tsx:206`.
+  User / conversion impact: Competing button hierarchy and inconsistent review terminology create hesitation between evaluating free, buying credit, and requesting support.
+  Recommended fix: Demote one button in `CTASection` to secondary (or omit `freeHoursFirst` on `/services` where `#deploy` is the primary destination), link `"Start free"` on `/services`, unify `"short access review"` wording (operator decision if `"closed-beta application"` is intentionally required on `/pricing/compare`), and deduplicate CTAs on `/pricing/compare`.
+
+- Severity: P1
+  Route & viewport: `/`, `/pricing`, `/services`, `/blog` (mobile 375px, light & dark)
+  Observed flaw: Multiple interactive targets are smaller than 44px: `HeroSection.tsx:58,313,325` (`min-h-9`, `min-h-8`), `SelfHostCommand.tsx:31` (`min-h-9`), `PricingMeterPreview.tsx:125` (`min-h-10`), `SupportScopePreview.tsx:107,172` (`min-h-10`, no min-height), `BlogDirectory.tsx:127,154,170,187,210,230` (`min-h-10`, `h-7 w-7`, `min-h-9`), `FAQSection.tsx` (`min-h-9`), and `FooterSection.tsx:9` (`min-h-9`). Also `src/app/globals.css` lacks a `@media (prefers-reduced-motion: reduce)` rule for CSS animations.
+  User / conversion impact: Fails 44px mobile touch-target ergonomics and can animate CSS transitions for reduced-motion users.
+  Recommended fix: Raise interactive controls to `min-h-11` (and `min-w-11` for icon buttons) and add a `@media (prefers-reduced-motion: reduce)` block in `src/app/globals.css`. Autonomous fix.
+
+- Severity: P2
+  Route & viewport: `/` & `/services` (desktop 1440px & mobile 375px, light & dark)
+  Observed flaw: `HeroSection.tsx:231` (`"Monthly cap & spend alerts"`) and `pricing-copy.ts:383` imply a universal monthly cap without noting it applies only to persistent `8 GB` nodes; `SupportScopePreview.tsx:167` claims `"Reply within 24h"` without a backing SLA/source; `TopNavBar.tsx:76` uses raw `<a>` for internal routes.
+  User / conversion impact: Risk of overpromising cap coverage or response SLA, and full-page reloads on top-nav clicks.
+  Recommended fix: Clarify `"$56/mo 8 GB cap & spend alerts"` on `/`, replace raw `<a>` with Next.js `<Link>` in `TopNavBar.tsx`, and confirm with the operator whether `"Reply within 24h"` is an official SLA to keep or remove (operator decision).

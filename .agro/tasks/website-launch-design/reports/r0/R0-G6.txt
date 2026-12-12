@@ -1,0 +1,54 @@
+grader: R0-G6
+score: 0.682
+C1: 0.780 — Strong above-the-fold clarity on `/` and `/pricing`, but `/pricing` buries self-hosting near the bottom and `/blog` and `/services` omit core product context for cold visitors.
+C2: 0.820 — Interactive previews and diagrams cover all core concepts well, but `ConsoleHeroPreview` and `BrainAndHandsGraphic` omit explicit `vCPU`, `SSD`, and `/hr` labels.
+C3: 0.680 — Primary CTAs work on most routes, but `/pricing/compare` has no above-the-fold CTA and stacks three Console buttons below, `/pricing` bottom CTA self-links to `/pricing`, and `/services` leaves "Start free" unlinked.
+C4: 0.900 — Rates, caps, spend guardrails, estimator, and honest provider comparisons stay single-sourced from `@mifunedev/pricing`, with only a missing paid-node SSH key note in the pricing FAQ.
+C5: 0.680 — Core routes have strong metadata and JSON-LD, but `/blog` and `/docs/*` omit Open Graph/Twitter metadata and page-level structured data, and Console lacks `SoftwareApplication`/`Offer` schema.
+C6: 0.550 — Numeric pricing and FAQs are declarative and single-sourced, but `public/llms.txt` is missing (only `public/llm.txt` exists), harness lists drift (10 vs. 12), and `faqs.ts` contradicts `llm.txt` on paid SSH keys.
+C7: 0.650 — Reduced-motion, focus rings, overflow protection, and theme contrast are solid, but interactive controls across all primary routes fall below 44px (`min-h-8`/`min-h-9`/`min-h-10`/`h-7`).
+C8: 0.780 — STE prose is crisp and scannable with good link pills, but `/pricing`, `/pricing/compare`, and `/services` repeat key blocks across adjacent sections.
+C9: 0.600 — Pricing and competitor claims are grounded in `@mifunedev/pricing` and dated sources, but two capability claims conflict within `ff8e05a` (SSH key rule and harness count) and no baseline citation ledger exists.
+C10: 0.000 — Baseline artifact at `ff8e05a` contains no proactive UX/SEO/funnel flaw callout list or separation of autonomous fixes from open operator decisions.
+top_gaps:
+1. C10 — Baseline artifact lacks a proactive flaw callout list with severities and a clean split between autonomous fixes and open operator decisions.
+2. C3 — `/pricing/compare` omits an above-the-fold CTA and stacks three competing Console buttons below, `/pricing` bottom CTA self-links to `/pricing`, and `/services` leaves "Start free" unlinked.
+3. C6 — `public/llms.txt` is missing with no rewrite from `/llms.txt` to `/llm.txt`, `public/llm.txt` lists 10 harnesses vs. 12 in `AgentPickerSection.tsx`, and `src/data/faqs.ts` contradicts `public/llm.txt` on paid-node SSH key requirements.
+citation_errors: none
+
+flaws:
+- Severity: P0
+  Route & viewport: `/llms.txt` (AEO / crawler surface, all viewports)
+  Observed flaw: `scripts/generate-llm-txt.mjs:159` writes only `public/llm.txt`, and `next.config.mjs` defines no rewrite or redirect for `/llms.txt`.
+  User / conversion impact: AI answer engines and crawlers requesting the standard `/llms.txt` endpoint receive a 404.
+  Recommended fix: Emit `public/llms.txt` alongside `public/llm.txt` (or add a rewrite/redirect in `next.config.mjs`) and verify both in `scripts/generate-llm-txt.test.mjs`. Autonomous fix.
+- Severity: P0
+  Route & viewport: `/pricing` FAQ & `/llm.txt` (all viewports)
+  Observed flaw: `src/data/faqs.ts:173-176` ("Do I need an SSH key?") answers "No. Free nodes open in your browser... Add an SSH key only if you want direct SSH access", contradicting `public/llm.txt:33` ("an SSH key is optional for free nodes, and a paid node needs at least one SSH key").
+  User / conversion impact: Paid users hit unexpected onboarding friction when creating a paid node, and AI engines receive conflicting facts.
+  Recommended fix: Align `src/data/faqs.ts:173-176` with `public/llm.txt:33` (confirming against `mifunedev/agro-console` whether paid nodes still require an SSH key; operator decision only if product policy changed).
+- Severity: P1
+  Route & viewport: `/pricing/compare` (mobile 375px & desktop 1440px, light & dark)
+  Observed flaw: `src/app/pricing/compare/page.tsx:113-134` has no primary or secondary CTA above the fold, while `src/components/pricing/CompareTable.tsx:266-318` and `compare/page.tsx:209` stack three Console buttons below the table.
+  User / conversion impact: Visitors ready to start after comparing workloads must scroll past the full table, then face redundant competing buttons.
+  Recommended fix: Add one primary `Start free` CTA and one secondary `Estimate your month` (`/pricing#node-pricing-heading`) link in the compare hero, and consolidate the redundant buttons below the table. Autonomous fix.
+- Severity: P1
+  Route & viewport: `/blog` and `/docs/agro/harnesses/overview` (all viewports, SEO/social)
+  Observed flaw: `src/app/blog/page.tsx:16-23` and `src/app/docs/[[...slug]]/page.tsx:53-57` omit `openGraph` and `twitter` metadata (inheriting root layout's generic homepage title/description), and omit `Blog`/`CollectionPage` and `BreadcrumbList`/`TechArticle` JSON-LD.
+  User / conversion impact: Shared links and search snippets for Blog and Docs lose route-specific titles, descriptions, and rich structured data.
+  Recommended fix: Add route-specific `openGraph`, `twitter`, and JSON-LD (`CollectionPage`/`Blog` on `/blog`, `BreadcrumbList` + `TechArticle` on `/docs/*`). Autonomous fix.
+- Severity: P1
+  Route & viewport: `/` and `/llm.txt` (all viewports, AEO)
+  Observed flaw: `src/sections/AgentPickerSection.tsx:22-86` and `src/config/pricing-copy.ts:388` advertise 12 harnesses (`T3 Code` and `Prime Agent` included; `Antigravity` naming), while `scripts/generate-llm-txt.mjs:78` (`public/llm.txt:9`) lists only 10 harnesses and uses `Antigravity CLI`.
+  User / conversion impact: AI answer engines under-report supported harnesses and cite inconsistent entity names.
+  Recommended fix: Derive the harness list in `scripts/generate-llm-txt.mjs` from a single shared source with `AgentPickerSection.tsx`. Autonomous fix.
+- Severity: P1
+  Route & viewport: `/`, `/pricing`, `/services`, `/blog` (mobile 375px touch targets)
+  Observed flaw: Multiple interactive controls are under 44px (`min-h-11`): `HeroSection.tsx:58` (`min-h-9`), `HeroSection.tsx:313,325` (`min-h-8`), `PricingMeterPreview.tsx:136` (`min-h-10`), `SupportScopePreview.tsx:114` (`min-h-10`), `services/page.tsx:343` (`min-h-10`), `SelfHostCommand.tsx:35` (`min-h-9`), `FAQSection.tsx:167,287` (`min-h-9`), `FooterSection.tsx:228` (`min-h-9`), and `BlogDirectory.tsx` (`h-7 w-7` clear button, `min-h-9` filter chips, `min-h-10` reset button).
+  User / conversion impact: Mobile users face cramped tap targets that fail WCAG 2.5.5 / rubric ergonomics requirements.
+  Recommended fix: Raise interactive controls and links on primary routes to `min-h-11` (`min-w-11` for icon buttons). Autonomous fix.
+- Severity: P2
+  Route & viewport: `/pricing` and `/services` (desktop 1440px & mobile 375px)
+  Observed flaw: `src/app/pricing/page.tsx:655` renders `CTASection` with `freeHoursFirst`, which includes a `See pricing` link pointing back to `/pricing`; `src/app/services/page.tsx:206-208` renders `supportStartPath` ("No Console account? Start free...") as plain unlinked text; `src/app/globals.css:296-300` leaves `h4, h3` unscoped outside `.blog-content`.
+  User / conversion impact: Minor funnel dead-ends/confusion and leaky CSS typography rules.
+  Recommended fix: Suppress the `See pricing` link when `CTASection` renders on `/pricing` (or swap to `/pricing/compare`), link "Start free" in `/services` hero to `OFFERING_URLS.cloud`, and scope `.blog-content h3, .blog-content h4` in `globals.css`. Autonomous fix.
