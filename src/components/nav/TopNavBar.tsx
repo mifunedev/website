@@ -16,9 +16,9 @@ import { OFFERING_URLS } from "@/config/offerings";
 
 const menuItems = [
   {
-    href: OFFERING_URLS.openSource,
-    label: "Open Source",
-    external: true,
+    href: OFFERING_URLS.pricing,
+    label: "Pricing",
+    external: false,
   },
   {
     href: OFFERING_URLS.docs,
@@ -26,12 +26,12 @@ const menuItems = [
     external: false,
   },
   { href: "/blog", label: "Blog", external: false },
-  {
-    href: OFFERING_URLS.pricing,
-    label: "Pricing",
-    external: false,
-  },
   { href: OFFERING_URLS.support, label: "Support", external: false },
+  {
+    href: OFFERING_URLS.openSource,
+    label: "Open Source",
+    external: true,
+  },
 ];
 
 const TopNavbar = () => {
