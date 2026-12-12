@@ -129,8 +129,6 @@ Rename changes only the display name. Rename does not change the app URL or a to
 
 ## Edit alias
 
-> **Preview:** Edit alias is not yet available in production Console.
-
 The alias names the addresses of the node. Each node starts with its generated alias, for example `quiet-cedar-p4m8xk`. You can claim one custom alias for a node. The alias sets these addresses:
 
 | Address | Shape |
@@ -207,8 +205,6 @@ Fork needs the node status **Running**. A disposable hand cannot fork. To fork t
 To move the app URL of the source node to the fork, read [Promote a fork](#promote-a-fork).
 
 ## Promote a fork
-
-> **Preview:** Promote a fork is not yet available in production Console.
 
 Promote moves the app of a node to a fork of the node. After the promotion, the [app URL](/docs/console/apps) and each [custom domain](/docs/console/custom-domains) of the app serve the fork. The app keeps its visibility. A published app stays published, and a private app stays private.
 

@@ -15,8 +15,6 @@ The node page has a **Connect** card. The card has one tile for each way to open
 | **SSH** | A shell from the terminal on your computer | `<node-name>.ssh.mifune.dev` | Necessary |
 | **VS Code** | VS Code on your computer, connected to the node over SSH | `<node-name>.ssh.mifune.dev` | Necessary |
 
-> **Preview:** Alias tool hostnames are not yet available in production Console.
-
 `<alias>` is the alias of the node. To change the alias, read [Edit alias](/docs/console/nodes#edit-alias). Each [tool hostname](/docs/glossary) stays on `mifune.dev`. The [app URL](/docs/console/apps) of the node is on `mifune.app`. A tool hostname always needs a Console sign-in. Open a tool hostname from the **Connect** card. Saved links to the older `term-`, `cs-`, and `t3-` hostnames keep working.
 
 A hand shows the **Terminal**, **Editor**, **Desktop**, **SSH**, and **VS Code** tiles.
@@ -62,8 +60,6 @@ The **T3** tile opens a menu with **Web** and **Mobile**. The ⓘ button on the 
 ## Remote desktop
 
 The remote desktop runs over Tailscale. Port 3389 opens only over Tailscale. The public address of the node does not expose port 3389.
-
-> **Preview:** The tailnet policy rule for port 3389 is not yet available in production Console.
 
 A device can connect only if your tailnet policy grants the device TCP port 3389 on the node. The policy is the same in every access mode of the node. The desktop grant is separate from the SSH grant. The desktop has no public fallback. Port 3389 accepts connections only from the node itself and over Tailscale. Port 3389 resets every other connection. Publishing an app or attaching a domain never exposes the desktop.
 
@@ -169,8 +165,6 @@ On Windows, keep the key file in a private folder and skip the `chmod` command. 
 When you create a node, select your key in **SSH keys**. On a free node, open **SSH keys** first. The node page shows the keys of a node in **Keys on this node**.
 
 ### Connect with SSH
-
-> **Preview:** The `<node-name>.ssh.mifune.dev` SSH name and the **VS Code** option are not yet available in production Console.
 
 Each node has an SSH name, `<node-name>.ssh.mifune.dev`. `<node-name>` is the name in the title of the **SSH** dialog. The SSH name is a DNS record that points to the address of the node. Console updates the record when the address of the node changes, for example after a resume.
 
