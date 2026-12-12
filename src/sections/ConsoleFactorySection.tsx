@@ -2,7 +2,7 @@ import { ArrowRight, Check, Cpu, Globe, Layers } from "lucide-react";
 import Link from "next/link";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import BrainAndHandsGraphic from "@/components/mocks/BrainAndHandsGraphic";
-import { homeFactoryCopy, START_PATH_NOTE } from "@/config/pricing-copy";
+import { homeFactoryCopy } from "@/config/pricing-copy";
 import { AgentLogo, AGENTS } from "@/sections/AgentPickerSection";
 
 const {
@@ -146,9 +146,6 @@ export default function ConsoleFactorySection() {
             </Link>
           ))}
         </div>
-        <p className="mt-3 max-w-3xl font-montserrat text-sm leading-relaxed text-oh-muted">
-          {START_PATH_NOTE}
-        </p>
       </div>
     </section>
   );

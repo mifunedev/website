@@ -19,7 +19,6 @@ import ConsoleStartButton from "@/components/ConsoleStartButton";
 import {
   consoleStartLink,
   homeConsoleCard,
-  START_PATH_NOTE,
 } from "@/config/pricing-copy";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
@@ -248,10 +247,6 @@ const HeroSection = () => {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
-
-            <p className="mx-auto mt-3 max-w-xl font-montserrat text-sm leading-relaxed text-muted-foreground lg:mx-0">
-              {START_PATH_NOTE}
-            </p>
           </div>
 
           <div className="min-w-0">
