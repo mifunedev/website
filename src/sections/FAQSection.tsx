@@ -190,9 +190,9 @@ function FAQItem({
         role="region"
         aria-labelledby={triggerId}
         hidden={!isOpen}
-        className="pb-6 pr-8"
+        className="pb-6 pr-4 sm:pr-8"
       >
-        <p className="font-montserrat leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl font-montserrat text-[0.95rem] leading-7 text-muted-foreground sm:text-base">
           {renderFaqAnswer(faq.answer)}
         </p>
         {links && links.length > 0 ? (

@@ -61,21 +61,21 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "What is AGRO?",
       answer:
-        "AGRO (Agent Governance Runtime Orchestrator), formerly Open Harness, is an Apache-2.0 licensed, isolated, persistent workspace for coding agents. It runs on a laptop, a remote VM, or a Mifune Console node; Docker is one supported runtime. It keeps one project and its toolchain in one workspace and supports Claude Code, Codex, Pi, and other opt-in agent CLIs.",
+        "AGRO (Agent Governance Runtime Orchestrator) is an Apache-2.0 isolated workspace for coding agents. Run it on a laptop, VM, or Mifune Console with Claude Code, Codex, Pi, or other opt-in CLIs.",
     },
     {
       question: "What problem does it solve?",
       answer:
-        "AGRO keeps project toolchains off your host and gives coding agents a workspace that persists between sessions. It can run locally or on a remote VM; remote agents can work unattended or on schedules and can be reachable over Slack. Isolated git worktrees support parallel branches and delegation.",
+        "AGRO keeps toolchains off your host and gives agents a persistent workspace. Remote agents run unattended on schedules or over Slack, and git worktrees isolate parallel branches.",
     },
     {
       question: "What does Mifune provide?",
       answer:
-        "Mifune maintains the open-source AGRO project, operates the Mifune Console as the managed path, and offers forward-deployed engineering support to Console customers.",
+        "Mifune maintains open-source AGRO, operates the managed Mifune Console, and offers forward-deployed engineering support to Console customers.",
     },
     {
       question: "How do the Mifune Console and open source differ?",
-      answer: `With the Mifune Console, Mifune runs a dedicated VM for your AGRO workspace. Start on the free tier after a short access review (${FREE_TIER_STARTER_HOURS} one-time starter hours, no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. With open source, your team inspects, adapts, and operates the Apache-2.0 licensed AGRO on a laptop or a remote VM, free. With either path, you sign in to each agent CLI with your own AI account. See mifune.dev/pricing for rates.`,
+      answer: `Mifune Console runs dedicated cloud VMs for your AGRO workspaces: start with ${FREE_TIER_STARTER_HOURS} free hours (no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. Open-source AGRO runs free on your laptop or VM. Both paths use your own AI account. See mifune.dev/pricing.`,
     },
     {
       question: "What is a brain and hands setup?",
@@ -85,11 +85,11 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "When should I use engineering support?",
       answer:
-        "Forward-deployed support is optional for Console customers who want Mifune engineers alongside their team to plan, implement, integrate, troubleshoot, or hand off a Console deployment.",
+        "Forward-deployed support pairs Mifune engineers with your team to plan, integrate, troubleshoot, or hand off a Console deployment.",
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev and start free. Everyone joins through one short access review, with no card: ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. When the free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]}. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
+      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email hello@mifune.dev for support.`,
     },
   ];
 }
