@@ -190,3 +190,58 @@
   border-radius: 0.25rem;
   font-size: 0.875em;
 }
+
+.hand-flow {
+  --flow-accent: #08704d;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 40rem;
+  margin: 2rem auto;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.dark .hand-flow {
+  --flow-accent: #6ee7b7;
+}
+
+.hand-flow > * {
+  grid-column: 1 / -1;
+}
+
+.hand-flow > .hand-path {
+  grid-column: auto;
+}
+
+.hand-flow div {
+  display: grid;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.875rem;
+  background: color-mix(in srgb, var(--flow-accent) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--flow-accent) 30%, transparent);
+  border-radius: 0.75rem;
+}
+
+.hand-flow span {
+  color: var(--flow-accent);
+  font-weight: 600;
+}
+
+.hand-flow span::before {
+  content: "↓ ";
+}
+
+@media (max-width: 40rem) {
+  .hand-flow {
+    gap: 0.5rem;
+    font-size: 15px;
+  }
+
+  .hand-flow div {
+    padding: 0.75rem 0.375rem;
+  }
+}

@@ -14,20 +14,13 @@ A coding session should outlive its sandbox. In Mifune, the **brain** is the alw
 
 Each machine has its own memory and lifecycle. If a build exhausts the hand’s RAM, the agent on the brain can still investigate. You can fork a configured hand to try a change, pause one you’ll reuse, or dispose of one that’s finished. The same agent session can work with the next hand.
 
-```mermaid
-flowchart TB
-    subgraph brain ["Brain VM · always on"]
-        session["Coding agent and project history"]
-        investigate["Agent can investigate"]
-    end
-    subgraph hand ["Hand VM · separate memory"]
-        build["Build in the working checkout"]
-        failure["Build exhausts hand RAM"]
-    end
-    session -->|Run over SSH| build
-    build --> failure
-    failure -.->|Failure stays on the hand| investigate
-```
+<figure class="not-prose hand-flow" aria-label="Build failure isolation">
+  <div><strong>Brain VM · always on</strong>Coding agent and project history</div>
+  <span>Run over SSH</span>
+  <div><strong>Hand VM · separate memory</strong>Build in the working checkout<span>Build exhausts hand RAM</span></div>
+  <span>Failure stays on the hand</span>
+  <div><strong>Agent can investigate on the brain</strong></div>
+</figure>
 
 The names come from Anthropic’s design for Claude Managed Agents. In that design, the brain is Claude and its harness, and the hands are the tools and sandboxes it uses. [Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/research/managed-agents)
 
@@ -37,14 +30,12 @@ A migration can finish successfully and still mark a paid invoice as unpaid. Sup
 
 Stop writes and shut down the hand’s local database cleanly. With your approval, the brain forks the hand, copying its disk, including the database files and any credentials stored there. Start each hand’s database and point each app at its own local copy. On the fork alone, apply the migration and run the new app revision. AGRO manages hands on Mifune Console or exe.dev. [Hand lifecycle](https://github.com/mifunedev/agro/blob/development/docs/lifecycle-commands.md#hands-from-a-brain-agro-hands)
 
-```mermaid
-flowchart TB
-    source["Hand with seeded invoice data"]
-    source -->|Keep original disk| original["Current app and schema"]
-    source -->|Fork disk| fork["New app and migrated schema"]
-    original --> compare["Open the same invoice in both apps"]
-    fork --> compare
-```
+<figure class="not-prose hand-flow" aria-label="Compare the original and migrated invoice">
+  <strong>Hand with seeded invoice data</strong>
+  <div class="hand-path"><span>Keep original disk</span>Current app and schema</div>
+  <div class="hand-path"><span>Fork disk</span>New app and migrated schema</div>
+  <div><span>Open the same invoice in both apps</span>Check that the line items, $120 total and Paid status match.</div>
+</figure>
 
 Open the recorded invoice ID on both hands. Do the line items still match? Does the migrated app still show $120 and **Paid**? If the total matches but the status reads **Unpaid**, you’ve found a regression that a row-count check would miss.
 
@@ -58,15 +49,10 @@ If you reject the migration, record the tested revision, the invoice ID, and the
 
 At the end of the day, pause the original development hand. When you need the seeded database again, resume that hand from the always-on brain.
 
-```mermaid
-flowchart TB
-    brain["Brain stays online"]
-    brain --> original["Original hand"]
-    brain --> fork["Migration fork"]
-    original -->|Pause when idle| paused["Seeded database preserved"]
-    paused -->|Resume| ready["Original workspace ready"]
-    fork -->|Reject migration| results["Record the invoice discrepancy"]
-    results --> disposed["Dispose of the fork"]
-```
+<figure class="not-prose hand-flow" aria-label="Reuse the original hand and dispose of the rejected fork">
+  <strong>Brain stays online</strong>
+  <div class="hand-path"><strong>Original hand</strong><span>Pause when idle</span>Seeded database preserved<span>Resume</span>Original workspace ready</div>
+  <div class="hand-path"><strong>Migration fork</strong><span>Reject migration</span>Record the invoice discrepancy<span>Dispose of the fork</span></div>
+</figure>
 
 [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)
