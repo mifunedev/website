@@ -28,7 +28,7 @@ const INLINE_RULES: InlineRule[] = [
   },
   {
     match: "console.mifune.dev",
-    href: OFFERING_URLS.console,
+    href: OFFERING_URLS.cloud,
     external: true,
   },
   { match: "hello@mifune.dev", href: "mailto:hello@mifune.dev", external: true },
@@ -64,7 +64,7 @@ const FAQ_LINKS: Record<string, ReferenceLink[]> = {
     { label: "GitHub", href: OFFERING_URLS.openSource, external: true },
   ],
   "What does Mifune provide?": [
-    { label: "Mifune Console", href: OFFERING_URLS.console, external: true },
+    { label: "Mifune Console", href: OFFERING_URLS.cloud, external: true },
     { label: "Engineering support", href: "/services" },
   ],
   "How do the Mifune Console and open source differ?": [
@@ -79,7 +79,7 @@ const FAQ_LINKS: Record<string, ReferenceLink[]> = {
     { label: "Engineering support", href: "/services" },
   ],
   "How do I start?": [
-    { label: "Open Console", href: OFFERING_URLS.console, external: true },
+    { label: "Open Console", href: OFFERING_URLS.cloud, external: true },
     { label: "AGRO docs", href: "/docs/agro/intro" },
   ],
   "How do I control spend?": [
