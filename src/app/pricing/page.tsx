@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, Check, ExternalLink } from "lucide-react";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import FleetCalculator from "@/components/pricing/FleetCalculator";
 import JsonLd from "@/components/seo/JsonLd";
@@ -13,13 +14,18 @@ import {
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
+  autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
+  buyCreditLink,
+  consoleStartLink,
+  MEMBER_REVIEW_FOOTNOTE,
   paygCardCopy,
   planCards,
   plansSectionCopy,
   pricingHeroStats,
   pricingPageDescription,
+  START_PATH_NOTE,
   type PlanCard,
 } from "@/config/pricing-copy";
 import { pricingFaqs } from "@/data/faqs";
@@ -29,6 +35,7 @@ import {
   faqPageSchema,
   agroSoftwareSchema,
 } from "@/lib/schema";
+import { cn } from "@/lib/utils";
 import CTASection from "@/sections/CTASection";
 import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
@@ -64,9 +71,44 @@ export const metadata: Metadata = {
 const plans = planCards(monthlyPlans);
 const plansSection = plansSectionCopy(monthlyPlans);
 const payg = paygCardCopy(monthlyPlans);
+const seatBullet = payg.bullets[1];
 const heroStats = pricingHeroStats(monthlyPlans);
 const meter = billingMeter(monthlyPlans);
 const limits = billingLimits();
+const autoPausedBrainExample = autoPausedBrainExampleSentence();
+
+type DocsLink = { href: string; label: string };
+
+const docsLinkClassName =
+  "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+
+const planDocsLinks: Partial<Record<PlanCard["id"], DocsLink>> = {
+  "free-tier": { href: "/docs/console/free-tier", label: "Free tier docs" },
+};
+
+const memberInviteDocsLink: DocsLink = {
+  href: "/docs/console/organizations#invite-a-member-by-email",
+  label: "Member invite docs",
+};
+
+const billingDocsLinks: DocsLink[] = [
+  { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
+  { href: "/docs/console/billing#set-auto-top-up", label: "Auto top-up docs" },
+];
+
+function DocsLinkAnchor({
+  link,
+  className,
+}: {
+  link: DocsLink;
+  className?: string;
+}) {
+  return (
+    <Link href={link.href} className={cn(className, docsLinkClassName)}>
+      {link.label} <span aria-hidden="true">→</span>
+    </Link>
+  );
+}
 
 const paygLayoutClasses = {
   banner: {
@@ -86,6 +128,7 @@ const paygLayoutClasses = {
 } as const;
 
 function PlanCardArticle({ plan }: { plan: PlanCard }) {
+  const docsLink = planDocsLinks[plan.id];
   return (
     <article
       className={`flex min-w-0 flex-col justify-between rounded-2xl border p-6 sm:p-7 ${
@@ -112,6 +155,9 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
         <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground">
           {plan.summary}
         </p>
+        {docsLink ? (
+          <DocsLinkAnchor link={docsLink} className="mt-2" />
+        ) : null}
 
         <ul className="mt-6 space-y-3 border-t border-border pt-6">
           {plan.bullets.map((bullet) => (
@@ -181,19 +227,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
             {payg.summary}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <a
-              href={OFFERING_URLS.cloud}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Buy Pay-As-You-Go credit
-              <ExternalLink
-                className="h-4 w-4 shrink-0"
-                aria-hidden="true"
-              />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+            <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
             <span className="font-mono text-xs text-muted-foreground">
               Up to {PAID_NODE_LIMIT_PER_ORG} paid nodes by default (more on request)
             </span>
@@ -210,7 +244,17 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
                 className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
                 aria-hidden="true"
               />
-              <span>{bullet}</span>
+              <span>
+                {bullet}
+                {bullet === seatBullet ? (
+                  <>
+                    <span className="mt-1 block font-mono text-xs leading-relaxed">
+                      {MEMBER_REVIEW_FOOTNOTE}
+                    </span>
+                    <DocsLinkAnchor link={memberInviteDocsLink} />
+                  </>
+                ) : null}
+              </span>
             </li>
           ))}
           {payg.capNote ? (
@@ -256,8 +300,8 @@ export default function PricingPage() {
               Pay for the time your node runs.
             </h1>
             <p className="mx-auto mt-5 max-w-2xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
-              A dedicated VM for your coding agents. Bring your own AI account;
-              no token markup.
+              A dedicated VM for your coding agents. Idle nodes pause, and
+              compute stops. Bring your own AI account; no token markup.
             </p>
 
             <dl className="mx-auto mt-8 grid max-w-3xl divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -277,16 +321,7 @@ export default function PricingPage() {
             </dl>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <a
-                href={OFFERING_URLS.cloud}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl bg-oh-solid px-7 py-3 text-center font-montserrat text-base font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                Request Free Beta
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+              <ConsoleStartButton link={consoleStartLink()} />
               <a
                 href="#node-pricing-heading"
                 className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-xl border border-border bg-background px-7 py-3 text-center font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -295,6 +330,9 @@ export default function PricingPage() {
                 <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
               </a>
             </div>
+            <p className="mx-auto mt-4 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
+              {START_PATH_NOTE}
+            </p>
           </div>
         </section>
 
@@ -423,6 +461,15 @@ export default function PricingPage() {
               ))}
             </dl>
 
+            <p className="mt-6 max-w-3xl font-montserrat text-sm leading-relaxed text-muted-foreground">
+              {autoPausedBrainExample}
+            </p>
+            <div className="mt-2 flex flex-wrap gap-x-6">
+              {billingDocsLinks.map((link) => (
+                <DocsLinkAnchor key={link.href} link={link} />
+              ))}
+            </div>
+
             <a
               href="#faq"
               className="decoration-oh-accent/40 mt-8 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
@@ -510,7 +557,7 @@ export default function PricingPage() {
           idPrefix="pricing-faq"
         />
 
-        <CTASection referrer="pricing-page-deployment-form" />
+        <CTASection referrer="pricing-page-deployment-form" freeHoursFirst />
       </main>
       <FooterSection />
     </>

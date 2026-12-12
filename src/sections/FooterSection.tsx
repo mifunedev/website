@@ -6,13 +6,13 @@ import { socialIcons } from "@/config/app";
 import { OFFERING_URLS } from "@/config/offerings";
 
 const footerLinkClass =
-  "inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm text-muted-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+  "inline-flex min-h-9 items-center gap-1.5 rounded-md font-montserrat text-sm text-muted-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 const FooterSection = () => {
   return (
     <footer className="border-t border-border bg-background text-muted-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        <div className="grid gap-10 border-b border-border pb-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="mx-auto max-w-6xl px-4 py-12">
+        <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
             <Link
               href="/"
@@ -21,17 +21,17 @@ const FooterSection = () => {
             >
               <MifuneLockup size={36} />
             </Link>
-            <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground">
-              Mifune operates managed workspaces for coding agents and leads
-              optional engineering support for Console customers.
+            <p className="mt-3 font-montserrat text-sm leading-relaxed text-muted-foreground">
+              Cloud workspaces for coding agents—one brain, isolated hands, BYO
+              subscription—built on open-source AGRO.
             </p>
           </div>
 
           <div>
-            <h2 className="mb-2 font-montserrat text-sm font-semibold text-foreground">
+            <h2 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
               Product
             </h2>
-            <ul>
+            <ul className="space-y-0.5">
               <li>
                 <a
                   href={OFFERING_URLS.cloud}
@@ -49,14 +49,27 @@ const FooterSection = () => {
                   Pricing
                 </Link>
               </li>
+              <li>
+                <Link href="/pricing/compare" className={footerLinkClass}>
+                  Compare providers
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/docs/console/nodes#brain-and-hands"
+                  className={footerLinkClass}
+                >
+                  Brain &amp; hands
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h2 className="mb-2 font-montserrat text-sm font-semibold text-foreground">
+            <h2 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
               AGRO
             </h2>
-            <ul>
+            <ul className="space-y-0.5">
               <li>
                 <a
                   href={OFFERING_URLS.openSource}
@@ -70,16 +83,16 @@ const FooterSection = () => {
                 </a>
               </li>
               <li>
-                <Link href={OFFERING_URLS.docs} className={footerLinkClass}>
-                  Documentation
+                <Link
+                  href="/docs/agro/harnesses/overview"
+                  className={footerLinkClass}
+                >
+                  Supported harnesses
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/blog/agro-getting-started"
-                  className={footerLinkClass}
-                >
-                  Getting started
+                <Link href={OFFERING_URLS.docs} className={footerLinkClass}>
+                  Documentation
                 </Link>
               </li>
               <li>
@@ -91,13 +104,13 @@ const FooterSection = () => {
           </div>
 
           <div>
-            <h2 className="mb-2 font-montserrat text-sm font-semibold text-foreground">
-              Mifune engineering
+            <h2 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+              Engineering
             </h2>
-            <ul>
+            <ul className="space-y-0.5">
               <li>
                 <Link href={OFFERING_URLS.support} className={footerLinkClass}>
-                  Console engineering support
+                  Console support
                 </Link>
               </li>
               <li>

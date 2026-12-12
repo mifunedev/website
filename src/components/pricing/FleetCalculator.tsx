@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ExternalLink } from "lucide-react";
 import { estimate, PricingCalculator } from "@mifunedev/pricing";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import {
   BRAIN_PRESET_SPEC,
   cloudNodePlans,
@@ -20,8 +20,7 @@ import {
   type NodeSpec,
 } from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
-import { OFFERING_URLS } from "@/config/offerings";
-import { billingSourcePhrase } from "@/config/pricing-copy";
+import { billingSourcePhrase, buyCreditLink } from "@/config/pricing-copy";
 import {
   brainSchedules,
   clampCount,
@@ -229,7 +228,7 @@ export default function FleetCalculator() {
                           ) : null}
                           {isFreeTierEligible(plan.spec) ? (
                             <span className="rounded-full bg-oh-solid px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-black">
-                              Free Beta eligible
+                              Free tier eligible
                             </span>
                           ) : null}
                         </div>
@@ -240,7 +239,7 @@ export default function FleetCalculator() {
                         {capUsd !== null ? (
                           <p className="mt-1 font-mono text-xs font-semibold leading-relaxed text-foreground">
                             Running charges stop at {formatCapUsd(capUsd)} per
-                            UTC month · the node keeps running
+                            UTC month
                           </p>
                         ) : null}
                       </div>
@@ -355,16 +354,7 @@ export default function FleetCalculator() {
             {MINIMUM_BILLED_SECONDS}-second minimum per run) and running
             storage for each started hour, from {billingSource}.
           </p>
-          <a
-            href={OFFERING_URLS.cloud}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-oh-solid px-5 py-3 text-center font-montserrat text-sm font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            Open the Console
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
+          <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
         </div>
       </div>
 

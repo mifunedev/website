@@ -1,15 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
+  autoPausedBrainExample,
+  autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
   billingSourcePhrase,
+  buyCreditLink,
+  CLOUD_SERVICE_DESCRIPTION,
   compareStartPath,
+  consoleStartLink,
+  DEPLOYMENT_PLANNING,
   eightGbMonthEstimate,
   homeConsoleCard,
+  homeFactoryCopy,
   homeMetaDescription,
+  MEMBER_REVIEW_FOOTNOTE,
+  BRING_YOUR_OWN_AGENT_SENTENCE,
   MONTHLY_PLAN_COPY,
   monthlyCapTerms,
+  PAYMENT_METHOD_SENTENCE,
+  START_PATH_NOTE,
   paygCardCopy,
   planCards,
   plansSectionCopy,
@@ -39,13 +51,13 @@ test("the 8 GB estimate names $55.04 for 730 hours and the capped $56.00 for a 7
 test("the monthly ceiling terms name the eligible size, the rate, the ceiling, and the separate charges", () => {
   assert.equal(
     monthlyCapTerms(),
-    "A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. The node keeps running after it reaches $56. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.",
+    "A persistent 8 GB node (4 vCPU) bills $0.0754/hr, up to $56 per UTC month for running charges: compute plus the included 25 GB disk. Extra disk ($0.14/GB-month) and paused storage ($0.14/GB-month warm, $0.05 cold) bill separately. Disposable nodes and other sizes have no ceiling.",
   );
   for (const monthlyPlans of [false, true]) {
     const card = paygCardCopy(monthlyPlans);
     assert.ok(
       card.bullets.includes(
-        "8 GB nodes: $0.0754/hr, up to $56 per UTC month for running charges, and the node keeps running",
+        "8 GB nodes: $0.0754/hr, up to $56 per UTC month for running charges",
       ),
     );
     assert.match(card.capNote, /^Extra disk \(\$0\.14\/GB-month\) and paused storage/);
@@ -55,7 +67,7 @@ test("the monthly ceiling terms name the eligible size, the rate, the ceiling, a
     {
       term: "Ceiling",
       detail:
-        "Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.",
+        "Persistent 8 GB: running charges stop at $56 per UTC month.",
     },
   );
 });
@@ -78,15 +90,195 @@ test("the billing meter and limits state the three node states and three limits"
     {
       term: "Ceiling",
       detail:
-        "Persistent 8 GB: running charges stop at $56 per UTC month; node keeps running.",
+        "Persistent 8 GB: running charges stop at $56 per UTC month.",
     },
     {
-      term: "Low balance",
+      term: "Auto top-up limit",
+      detail: "Set a monthly limit. At the limit, top-ups stop.",
+    },
+    {
+      term: "Spend alerts",
       detail:
-        "Admins and billing managers emailed below 24h of balance. Below zero: 24h grace, then paid nodes pause.",
+        "Each org admin and verified billing account manager gets an email when the balance covers less than 24h of spend, and when auto top-up reaches its monthly limit.",
+    },
+    {
+      term: "Grace window",
+      detail: "Below zero: 24h grace, then paid nodes pause.",
     },
     { term: "Extra disk", detail: "$0.14/GB-month, 10 GB steps to 500 GB." },
+    {
+      term: "Auto-pause",
+      detail:
+        "Idle nodes pause after 30 min by default; paid nodes set 5–1,440 min or off. An agent process keeps a node awake. Up to 3 paused nodes per org.",
+    },
+    {
+      term: "Wake on request",
+      detail:
+        "Opt in per node. A signed-in operator wakes a paused node from its terminal address, except from cold storage.",
+    },
   ]);
+});
+
+test("the auto-paused brain example computes the always-on, running, and paused disk figures", () => {
+  assert.deepEqual(autoPausedBrainExample(), {
+    label: "4 GB",
+    runningHours: 120,
+    pausedHours: 610,
+    freePausedDays: 3,
+    alwaysOnUsd: 35.19,
+    autoPausedUsd: 8.36,
+    runningUsd: 5.78,
+    pausedDiskUsd: 2.58,
+  });
+  assert.equal(
+    autoPausedBrainExampleSentence(),
+    "Example: a 4 GB brain that never pauses costs $35.19 a month. With auto-pause and 120 running hours, it costs $8.36: $5.78 running plus $2.58 paused disk after 3 free paused days.",
+  );
+});
+
+test("the plan copy states the trial, the seat line, and the member review footnote", () => {
+  for (const monthlyPlans of [false, true]) {
+    assert.equal(
+      planCards(monthlyPlans)[0].summary,
+      "Try before you buy: prove the value on your own work. No card needed.",
+    );
+    assert.equal(
+      paygCardCopy(monthlyPlans).bullets[1],
+      "No per-seat fee: invite your whole team free, one shared wallet",
+    );
+  }
+  assert.equal(
+    MEMBER_REVIEW_FOOTNOTE,
+    "Each member joins through a short access review.",
+  );
+});
+
+test("one start path: a short review, the free hours, then a card and the minimum credit", () => {
+  assert.deepEqual(consoleStartLink(), {
+    href: "https://console.mifune.dev",
+    label: "Start free",
+  });
+  assert.equal(planCards(false)[0].cta, "Start free");
+  assert.equal(planCards(false)[0].name, "Free tier");
+  assert.equal(
+    START_PATH_NOTE,
+    "Short review: a closed-beta application about how you plan to use the Console. Then 12 free hours. When they run out, add a payment method and buy credit from $10.",
+  );
+  assert.deepEqual(buyCreditLink(), {
+    href: consoleStartLink().href,
+    label: "Add a payment method and buy credit from $10",
+  });
+  assert.equal(
+    PAYMENT_METHOD_SENTENCE,
+    "Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.",
+  );
+  for (const monthlyPlans of [false, true]) {
+    for (const line of allCopy(monthlyPlans)) {
+      assert.doesNotMatch(line, /Free Beta|no review|[Oo]pen (paid )?sign-up/, line);
+    }
+  }
+});
+
+test("the home factory band leads with a concise lights-out software factory pitch", () => {
+  assert.equal(
+    homeFactoryCopy().lead,
+    "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
+  );
+});
+
+test("the home factory call to action uses the free-tier label and the Console URL", () => {
+  assert.deepEqual(homeFactoryCopy().cta, {
+    href: "https://console.mifune.dev",
+    label: planCards(false)[0].cta,
+  });
+});
+
+test("the home factory band pins its heading, three roles, harness strip, and docs links", () => {
+  assert.deepEqual(homeFactoryCopy(), {
+    eyebrow: "Mifune Console",
+    heading: "One brain plans. Hands do the work.",
+    lead: "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
+    roles: [
+      {
+        step: "01",
+        title: "Brain",
+        badge: "4 GB+ RAM · Auto-pause",
+        description:
+          "Persistent workspace with a browser editor. Agents keep running after you close your laptop.",
+        highlights: [
+          "Bring your own subscription or API key",
+          "Auto-pauses idle compute",
+        ],
+      },
+      {
+        step: "02",
+        title: "Hands",
+        badge: "2 GB–64 GB RAM · Forkable",
+        description:
+          "Isolated nodes for builds, dev, and prod. Heavy work runs on hands so the brain stays free to plan.",
+        highlights: [
+          "Pause, resume, or fork anytime",
+          "Multiple repos per hand",
+        ],
+      },
+      {
+        step: "03",
+        title: "Ship",
+        badge: "Custom domains · No seat fee",
+        description:
+          "Control from the brain or laptop. Share with your team and publish live apps.",
+        highlights: [
+          "Publish apps on your own domain",
+          "Monthly cap and spend alerts",
+        ],
+      },
+    ],
+    harnessesLabel: "Works with your harness",
+    harnessesMoreLabel: "+5 more harnesses",
+    harnessesMoreHref: "/docs/agro/harnesses/overview",
+    links: [
+      { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
+      { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
+    ],
+    cta: { href: "https://console.mifune.dev", label: planCards(false)[0].cta },
+  });
+});
+
+test("services deployment planning pins its text and proof links", () => {
+  assert.deepEqual(DEPLOYMENT_PLANNING, {
+    title: "Deployment planning",
+    description:
+      "Plan your brain, hands, node sizes, auto-pause settings, apps, and custom domains for your workflow and budget.",
+    links: [
+      { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
+      { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
+    ],
+  });
+});
+
+test("the cloud service schema description names brain, hands, and auto-pause", () => {
+  assert.equal(
+    CLOUD_SERVICE_DESCRIPTION,
+    "A managed AGRO workspace for coding agents: a brain plans, hands run the work, idle nodes auto-pause.",
+  );
+  const schemaSource = readFileSync(
+    new URL("../lib/schema.ts", import.meta.url),
+    "utf8",
+  );
+  const cloudService = schemaSource.slice(
+    schemaSource.indexOf("export function cloudServiceSchema"),
+  );
+  assert.match(
+    cloudService.slice(0, cloudService.indexOf("\n}\n")),
+    /description: CLOUD_SERVICE_DESCRIPTION,/,
+  );
+});
+
+test("the pricing description names auto-pause and the seat line after the first sentence", () => {
+  assert.equal(
+    pricingPageDescription(false),
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $10 — shared org credit, no monthly commitment. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+  );
 });
 
 function allCopy(monthlyPlans: boolean): string[] {
@@ -109,64 +301,87 @@ function allCopy(monthlyPlans: boolean): string[] {
     ...billingLimits().flatMap((limit) => Object.values(limit)),
     supportStartPath(monthlyPlans),
     compareStartPath(monthlyPlans),
+    START_PATH_NOTE,
+    buyCreditLink().label,
   ];
 }
 
-test("the support start path names Free Beta, the starter hours, and the minimum top-up for both flag states", () => {
+test("the support start path names the review, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     supportStartPath(false),
-    "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.",
+    "No Console account? Start free. Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.equal(
     supportStartPath(true),
-    "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+    "No Console account? Start free. Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
   );
 });
 
-test("the compare start path names reviewed access, the starter hours, and the minimum top-up for both flag states", () => {
+test("the compare start path names the review, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     compareStartPath(false),
-    "Reviewed closed beta, no card: 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.",
+    "Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.equal(
     compareStartPath(true),
-    "Reviewed closed beta, no card: 12 one-time starter hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+    "Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
   );
 });
 
-test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-Go", () => {
+test("with monthly plans off, pricing copy shows only the free tier and Pay-As-You-Go", () => {
   assert.deepEqual(
     planCards(false).map((card) => card.id),
-    ["free-beta"],
+    ["free-tier"],
   );
   for (const line of allCopy(false)) {
     assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);
   }
   assert.deepEqual(homeConsoleCard(false), {
-    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
-    price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+    summary:
+      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 free hours, no card.",
+    price: "Then prepaid Pay-As-You-Go credit from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(false), [
-    { value: "$0", label: "Free Beta, 12 one-time hours, no card" },
+    { value: "$0", label: "Free tier, 12 free hours, no card" },
     { value: "$35.19/mo", label: "4 GB node, 730 hours" },
     { value: "$10", label: "Prepaid credit, never expires" },
   ]);
   assert.equal(
     homeMetaDescription(false),
-    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
+    "Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: start free, then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");
 });
 
+test("the monthly plan guard catches Mifune subscriptions and allows your own subscription", () => {
+  for (const line of [
+    "Subscribe to Pro",
+    "a monthly subscription",
+    "Subscription plans",
+    "subscription",
+  ]) {
+    assert.match(line, MONTHLY_PLAN_COPY, line);
+  }
+  for (const line of [
+    "Bring your own subscription or API key",
+    BRING_YOUR_OWN_AGENT_SENTENCE,
+    "Agents on the brain and hands use your own subscription or API key with the [harness you choose](/docs/agro/harnesses/overview).",
+    "A brain node runs the orchestrator agent on your own subscription or API key and creates disposable or persistent hand nodes with a scoped token, so heavy work does not starve the brain.",
+  ]) {
+    assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);
+  }
+});
+
 test("with monthly plans on, pricing copy matches the monthly plan lineup", () => {
   assert.deepEqual(
     planCards(true).map((card) => card.id),
-    ["free-beta", "plus", "pro", "max"],
+    ["free-tier", "plus", "pro", "max"],
   );
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
   assert.deepEqual(homeConsoleCard(true), {
-    summary: "Mifune runs your dedicated VM. Start with 12 one-time free hours, no card.",
+    summary:
+      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 free hours, no card.",
     price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(true).at(-1), {
@@ -175,11 +390,11 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   });
   assert.equal(
     homeMetaDescription(true),
-    "Isolated, persistent workspaces for Claude Code, Codex, Pi, or any coding agent. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then plans from $20/mo or Pay-As-You-Go from $10.",
+    "Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: start free, then plans from $20/mo or Pay-As-You-Go from $10.",
   );
   assert.equal(
     pricingPageDescription(true),
-    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Start on Free Beta (reviewed access, 12 one-time starter hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
   assert.equal(
     paygCardCopy(true).bullets.at(-1),

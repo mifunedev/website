@@ -72,6 +72,10 @@ export const TOP_UP_AMOUNTS_USD: readonly number[] = RATES_V1.topUpAmountsUsd;
 export const LOW_BALANCE_WARNING_HOURS = 24;
 export const GRACE_WINDOW_HOURS = 24;
 export const PAID_NODE_LIMIT_PER_ORG = 10;
+export const AUTO_PAUSE_DEFAULT_IDLE_MINUTES = 30;
+export const PAID_IDLE_MINUTES_MIN = 5;
+export const PAID_IDLE_MINUTES_MAX = 1440;
+export const PAUSED_NODE_CAP_PER_ORG = 3;
 export const NODE_LIMIT_SUPPORT_EMAIL = "support@mifune.dev";
 
 const numberWords = ["zero", "one", "two", "three", "four", "five"];
@@ -146,6 +150,8 @@ export const HOURS_PER_31_DAY_MONTH = 744;
 export const BRAIN_PRESET_SPEC: NodeSpec = "n4";
 export const HAND_PRESET_SPEC: NodeSpec = "n4";
 export const AUTO_PAUSED_BRAIN_HOURS_PER_MONTH = 120;
+export const AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH =
+  HOURS_PER_MONTH - AUTO_PAUSED_BRAIN_HOURS_PER_MONTH;
 
 export type FleetQuantities = Record<NodeSpec, number>;
 

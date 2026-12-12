@@ -4,8 +4,6 @@ title: "Apps"
 
 # Apps
 
-> **Preview:** Apps and app URLs are not yet available in production Console.
-
 An app serves one port of a node at a private web address. Each node can have one app. The app URL has this shape:
 
 ```text
@@ -80,8 +78,6 @@ The app URL does not change. The status shows **Starting** until the app answers
 
 ## Publish the app
 
-> **Preview:** Publish is not yet available in production Console.
-
 Publish makes the app URL public. Each visitor can then open the app URL, call its API, and open its WebSockets without a Console sign-in. Your app can keep its own login. Mifune adds no sign-in in front of a published app.
 
 Publish opens no port of the VM. Mifune serves the published app through the app URL only.
@@ -103,8 +99,6 @@ If the node has restricted access, the Console refuses the publish with `NODE_RE
 
 ## Unpublish the app
 
-> **Preview:** Unpublish is not yet available in production Console.
-
 Unpublish makes a published app private again.
 
 You must have the `operator` role.
@@ -115,8 +109,6 @@ You must have the `operator` role.
 The **Public** badge goes away. A new anonymous request to the app URL fails within 3 seconds. An open anonymous stream, for example a WebSocket, closes within 6 seconds. The operators and the admins of the organization can still open the app URL. Each [custom domain](/docs/console/custom-domains) of the app returns `404 unknown_host`.
 
 ## Restricted access
-
-> **Preview:** Restricted access is not yet available in production Console.
 
 Restricted access is a setting of the node. A restricted node serves no public app. The app of a restricted node stays private. Only the operators and the admins of the organization of the node can open the app URL. The **Restricted access** card on the node page shows the setting.
 
@@ -153,8 +145,6 @@ To turn off restricted access, select the switch again. The Console shows the me
 Restricted access changes only the app URL and its custom domains. A [tool hostname](/docs/console/connect) is never public.
 
 ## Limits and abuse
-
-> **Preview:** App connection limits and takedown are not yet available in production Console.
 
 ### Connection limits
 

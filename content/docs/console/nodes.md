@@ -65,7 +65,7 @@ The all-in rate is compute plus running storage. The all-in rate is an estimate 
 
 While a paid node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For example, a 10-minute `n8` run inside one clock hour costs $0.0114 compute plus $0.0070 storage, $0.0184 in total.
 
-A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. The node keeps running after it reaches $56. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
 
 Extra disk costs $0.14 per GB-month, and bills with running storage for each started hour. A disposable hand has no data volume. It pays a boot storage fee of $0.003 for each started hour instead of running storage.
 
@@ -87,6 +87,38 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 
 The node status goes from **Queued** to **Running**. The Console adds the selected SSH keys when it creates the node. A later change to the SSH keys of your context does not change the node.
 
+## Brain and hands
+
+A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands for the heavy work, so the brain keeps its resources. A hand is disposable for one task, or persistent for your projects.
+
+Agents on the brain and hands use your own subscription or API key with the [harness you choose](/docs/agro/harnesses/overview).
+
+1. On the brain, run `agro hands create --spec n4`, or `--spec n2` for a light task.
+2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result. The brain must be in the same tailnet as the hand.
+3. Run `agro hands destroy <hand> --yes`.
+
+A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro hands create --project <owner>/<repo>` puts a project there. `agro hands exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
+
+Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro hands` command. Hands belong to your org, so your team shares them.
+
+Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to start the hand again, or `agro hands fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
+
+### A typical journey
+
+1. On the brain, create a persistent hand and build your MVP there.
+2. Use that hand as your dev environment. Serve the MVP as an [app](/docs/console/apps) at its own app URL.
+3. Run `agro hands fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and a private copy of the app, and leaves the dev hand running.
+4. Set up CI/CD for the MVP.
+5. When the copy of the app on the prod hand is ready, [promote](#promote-a-fork) the app to the prod hand. The app URL then serves the prod hand.
+6. [Publish](/docs/console/apps#publish-the-app) the app, then attach your [custom domain](/docs/console/custom-domains). Each visitor opens the MVP on your own domain.
+7. After the app gets light traction, move parts of it to managed services.
+
+One machine keeps an MVP simple. The limits of freemium hosted services get in the way during development.
+
+### How the factory runs
+
+The brain runs one main [Herdr](/docs/agro/integrations/herdr) workspace. A supervisor runs in one tab, and you talk only to the supervisor. The supervisor opens an `advisor-*` tab for each task and a `dev-*` tab for each development environment. Bounded monitors confirm that each advisor keeps working. When the context of an advisor fills, the supervisor waits for a clean seam. A clean seam has a committed story, green checks, no open edit, and no running worker. Then the supervisor directs a compaction and points the advisor back at the task files. To scale, one brain can act as the operator for the supervisor on another brain, so factories chain or nest. The directing brain takes your role, and a supervisor never supervises another supervisor. Over Tailscale, you can even steer the brain by voice from your phone with a voice assistant.
+
 ## Rename
 
 1. Next to the node name, select the **Edit name** button.
@@ -96,8 +128,6 @@ The node status goes from **Queued** to **Running**. The Console adds the select
 Rename changes only the display name. Rename does not change the app URL or a tool hostname. To change those addresses, edit the alias.
 
 ## Edit alias
-
-> **Preview:** Edit alias is not yet available in production Console.
 
 The alias names the addresses of the node. Each node starts with its generated alias, for example `quiet-cedar-p4m8xk`. You can claim one custom alias for a node. The alias sets these addresses:
 
@@ -175,8 +205,6 @@ Fork needs the node status **Running**. A disposable hand cannot fork. To fork t
 To move the app URL of the source node to the fork, read [Promote a fork](#promote-a-fork).
 
 ## Promote a fork
-
-> **Preview:** Promote a fork is not yet available in production Console.
 
 Promote moves the app of a node to a fork of the node. After the promotion, the [app URL](/docs/console/apps) and each [custom domain](/docs/console/custom-domains) of the app serve the fork. The app keeps its visibility. A published app stays published, and a private app stays private.
 

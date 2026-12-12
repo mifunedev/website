@@ -4,7 +4,11 @@ import TopNavBar from "@/components/nav/TopNavBar";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { monthlyPlansEnabled } from "@/config/features";
-import { supportStartPath } from "@/config/pricing-copy";
+import {
+  DEPLOYMENT_PLANNING,
+  type SupportArea,
+  supportStartPath,
+} from "@/config/pricing-copy";
 import { breadcrumbSchema, supportServiceSchema } from "@/lib/schema";
 import CTASection from "@/sections/CTASection";
 import FooterSection from "@/sections/FooterSection";
@@ -15,13 +19,11 @@ const heroFacts = [
   "We agree on scope before work starts.",
 ];
 
-const supportAreas = [
-  {
-    icon: Waypoints,
-    title: "Deployment planning",
-    description:
-      "Turn your workflow, constraints, and access needs into a Console deployment plan.",
-  },
+const docsLinkClassName =
+  "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+
+const supportAreas: (SupportArea & { icon: typeof Waypoints })[] = [
+  { icon: Waypoints, ...DEPLOYMENT_PLANNING },
   {
     icon: Code2,
     title: "Implementation and integration",
@@ -111,7 +113,7 @@ export default function ServicesPage() {
 
             <a
               href="#deploy"
-              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-oh-solid px-7 py-3 font-montserrat text-base font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-fit"
+              className="mt-8 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border bg-background px-7 py-3 font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-fit"
             >
               Discuss your deployment
             </a>
@@ -158,6 +160,19 @@ export default function ServicesPage() {
                     <p className="mt-3 flex-1 font-montserrat text-sm leading-relaxed text-muted-foreground">
                       {area.description}
                     </p>
+                    {area.links ? (
+                      <span className="mt-2 flex flex-wrap gap-x-6">
+                        {area.links.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            className={docsLinkClassName}
+                          >
+                            {link.label} <span aria-hidden="true">→</span>
+                          </Link>
+                        ))}
+                      </span>
+                    ) : null}
                   </article>
                 );
               })}
@@ -195,7 +210,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <CTASection referrer="support-page-deployment-form" />
+        <CTASection referrer="support-page-deployment-form" freeHoursFirst />
       </main>
       <FooterSection />
     </>

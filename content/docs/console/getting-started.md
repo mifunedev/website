@@ -4,7 +4,7 @@ title: "Getting started"
 
 # Getting started
 
-This guide takes you from sign-in to a running free node. You need a GitHub account. The free tier is a reviewed closed beta. You do not need a credit card. An SSH key is optional for browser free nodes, and required for direct SSH to the public address of a node. `agro hands` on a brain in the same tailnet reaches a console hand over Tailscale SSH with no key.
+This guide takes you from sign-in to a running free node. You need a GitHub account. Mifune gives each new account one short access review. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card. When the 12 free hours run out, add a payment method and buy at least $10 of credit. An SSH key is optional for browser free nodes, and required for direct SSH to the public address of a node. `agro hands` on a brain in the same tailnet reaches a console hand over Tailscale SSH with no key.
 
 ## Sign in with GitHub
 
@@ -41,7 +41,7 @@ To create an organization, do these steps:
 
 ## Create your first free node
 
-The free tier is a reviewed closed beta. The free tier is available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves.
+Mifune reviews each new account first. The free tier is available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves. When the free hours run out, add a payment method and buy at least $10 of credit. If you add a payment method, free-hour use stops; if you remove the payment method, you return to the free hours that remain.
 
 1. In the context switcher, select your personal space.
 2. On the **Nodes** page, select **Create free node**. If the page does not show this button, select **Create node**. The **Create your free node** page opens.
@@ -103,3 +103,5 @@ Run each command in a terminal on the node host. Use the terminal of the browser
 8. To start a project, tell your agent to clone a repository into a worktree. Then add the worktree folder to your editor.
 
 AI usage is not included in the node price. Each agent uses your own account with your AI provider, and that provider bills you directly.
+
+To add a payment method and buy credit after the free hours, read [Billing](/docs/console/billing).

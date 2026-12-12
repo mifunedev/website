@@ -1,4 +1,6 @@
 import {
+  AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
+  cappedPlans,
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
@@ -40,13 +42,14 @@ import {
   eightGbMonthEstimate,
   METERING_SENTENCE,
   monthlyCapTerms,
+  PAYMENT_METHOD_SENTENCE,
   shortSessionExample,
 } from "../config/pricing-copy.ts";
 
 const freePausedNodeLabel =
   FREE_TIER_PAUSED_NODE_CAP === 1 ? "paused free node" : "paused free nodes";
 
-const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share ${FREE_TIER_STARTER_HOURS} one-time starter hours with no calendar expiration`;
+const freeTierOffer = `up to ${countWord(FREE_TIER_NODE_COUNT)} free ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share ${FREE_TIER_STARTER_HOURS} free hours with no calendar expiration`;
 
 export interface Faq {
   question: string;
@@ -58,30 +61,35 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "What is AGRO?",
       answer:
-        "AGRO (Agent Governance Runtime Orchestrator), formerly Open Harness, is an Apache-2.0 licensed, isolated, persistent workspace for coding agents. It runs on a laptop, a remote VM, or a Mifune Console node; Docker is one supported runtime. It keeps one project and its toolchain in one workspace and supports Claude Code, Codex, Pi, and other opt-in agent CLIs.",
+        "AGRO (Agent Governance Runtime Orchestrator) is an Apache-2.0 isolated workspace for coding agents. Run it on a laptop, VM, or Mifune Console with Claude Code, Codex, Pi, or other opt-in CLIs.",
     },
     {
       question: "What problem does it solve?",
       answer:
-        "AGRO keeps project toolchains off your host and gives coding agents a workspace that persists between sessions. It can run locally or on a remote VM; remote agents can work unattended or on schedules and can be reachable over Slack. Isolated git worktrees support parallel branches and delegation.",
+        "AGRO keeps toolchains off your host and gives agents a persistent workspace. Remote agents run unattended on schedules or over Slack, and git worktrees isolate parallel branches.",
     },
     {
       question: "What does Mifune provide?",
       answer:
-        "Mifune maintains the open-source AGRO project, operates the Mifune Console as the managed path, and offers forward-deployed engineering support to Console customers.",
+        "Mifune maintains open-source AGRO, operates the managed Mifune Console, and offers forward-deployed engineering support to Console customers.",
     },
     {
       question: "How do the Mifune Console and open source differ?",
-      answer: `With the Mifune Console, Mifune runs a dedicated VM for your AGRO workspace. Start on Free Beta (reviewed access, ${FREE_TIER_STARTER_HOURS} one-time starter hours, no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. With open source, your team inspects, adapts, and operates the Apache-2.0 licensed AGRO on a laptop or a remote VM, free. With either path, you sign in to each agent CLI with your own AI account. See mifune.dev/pricing for rates.`,
+      answer: `Mifune Console runs dedicated cloud VMs for your AGRO workspaces: start with ${FREE_TIER_STARTER_HOURS} free hours (no card), then pay with ${monthlyPlans ? "a monthly plan or " : ""}Pay-As-You-Go packs from $${TOP_UP_AMOUNTS_USD[0]}; nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr. Open-source AGRO runs free on your laptop or VM. Both paths use your own AI account. See mifune.dev/pricing.`,
+    },
+    {
+      question: "What is a brain and hands setup?",
+      answer:
+        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps your projects. Its token acts only on your hands.",
     },
     {
       question: "When should I use engineering support?",
       answer:
-        "Forward-deployed support is optional for Console customers who want Mifune engineers alongside their team to plan, implement, integrate, troubleshoot, or hand off a Console deployment.",
+        "Forward-deployed support pairs Mifune engineers with your team to plan, integrate, troubleshoot, or hand off a Console deployment.",
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev to request Free Beta access (reviewed closed beta, no card): ${freeTierOffer}, ${FREE_TIER_PAUSED_RETENTION_DAYS} days of paused retention, opened in your browser with SSH keys optional. Paid nodes start at ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr with included disk, and manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}. Visit github.com/mifunedev/agro and read the docs at mifune.dev/docs/agro/intro for the self-hosted path. Email hello@mifune.dev to discuss engineering support for the Console.`,
+      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email hello@mifune.dev for support.`,
     },
   ];
 }
@@ -111,6 +119,11 @@ function monthlyCapFaqs(): Faq[] {
     : [];
 }
 
+const ceilingScopeSentence =
+  cappedPlans.length === 0
+    ? ""
+    : ` Only a persistent ${cappedPlans.map((plan) => plan.label).join(" or ")} node has a monthly ceiling.`;
+
 export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
   return [
     {
@@ -123,17 +136,26 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     ...monthlyCapFaqs(),
     {
+      question: "How do I control spend?",
+      answer: `Credit is prepaid. Idle nodes auto-pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes by default. Auto top-up takes a monthly limit. Spend alerts email each org admin and verified billing account manager when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.${ceilingScopeSentence}`,
+    },
+    {
       question: "Is AI usage included?",
       answer:
         "No. The price covers the node and its AGRO workspace. Sign in to each agent CLI, such as Claude Code, Codex, Pi, OpenCode, or Hermes, with your own account and pay that provider directly. Mifune holds no model credential and does not mark up tokens.",
     },
     {
       question: "Do I need a card to start?",
-      answer: `Not for Free Beta. Free Beta is reviewed closed-beta access. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+      answer: `Not for the free tier. Everyone joins through one short access review. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+    },
+    {
+      question: "Can my team try it first?",
+      answer:
+        "One member tries the free hours in a personal space. Then your org pays per node, with no per-seat fee.",
     },
     {
       question: "Are manual snapshots included?",
-      answer: `Yes, on ${monthlyPlans ? "Plus, Pro, Max, and Pay-As-You-Go" : "Pay-As-You-Go"}. Free Beta nodes do not include manual snapshots.`,
+      answer: `Yes, on ${monthlyPlans ? "Plus, Pro, Max, and Pay-As-You-Go" : "Pay-As-You-Go"}. Free-tier nodes do not include manual snapshots.`,
     },
     {
       question: monthlyPlans
@@ -143,7 +165,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "What happens when my free hours run out?",
-      answer: `Your free nodes pause automatically and nothing is billed. To continue, ${monthlyPlans ? "subscribe to Plus, Pro, or Max, or buy" : "buy"} a Pay-As-You-Go pack. A paused free node keeps its workspace at $0 for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Each personal account can have at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}.`,
+      answer: `Your free nodes pause automatically and nothing is billed. To continue, ${monthlyPlans ? "subscribe to Plus, Pro, or Max, or buy" : "buy"} a Pay-As-You-Go pack. A paused free node keeps its workspace at $0 for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days after each pause. Each personal account can have at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} ${freePausedNodeLabel}. ${PAYMENT_METHOD_SENTENCE}`,
     },
     {
       question: "Do I need an SSH key?",
@@ -152,7 +174,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How many nodes can I run?",
-      answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. ${monthlyPlans ? "Max raises that cap, and you" : "You"} can email ${NODE_LIMIT_SUPPORT_EMAIL} for more. Free Beta has separate limits: up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused.`,
+      answer: `Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default. ${monthlyPlans ? "Max raises that cap, and you" : "You"} can email ${NODE_LIMIT_SUPPORT_EMAIL} for more. The free tier has separate limits: up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes, at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused.`,
     },
   ];
 }

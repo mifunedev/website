@@ -43,12 +43,65 @@ test("with monthly plans on, FAQs describe Plus, Pro, and Max", () => {
   assert.equal(buildPricingFaqs(true).length, buildPricingFaqs(false).length);
 });
 
+const storyFaqs = {
+  home: [
+    {
+      question: "What is a brain and hands setup?",
+      answer:
+        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps your projects. Its token acts only on your hands.",
+    },
+  ],
+  pricing: [
+    {
+      question: "How do I control spend?",
+      answer:
+        "Credit is prepaid. Idle nodes auto-pause after 30 minutes by default. Auto top-up takes a monthly limit. Spend alerts email each org admin and verified billing account manager when the balance covers less than 24 hours of spend, and when auto top-up reaches its monthly limit. Only a persistent 8 GB node has a monthly ceiling.",
+    },
+    {
+      question: "Can my team try it first?",
+      answer:
+        "One member tries the free hours in a personal space. Then your org pays per node, with no per-seat fee.",
+    },
+  ],
+};
+
+for (const monthlyPlans of [false, true]) {
+  test(`the story FAQs hold the spec text (monthly plans ${monthlyPlans ? "on" : "off"})`, () => {
+    for (const faq of storyFaqs.home) {
+      assert.deepEqual(
+        buildFaqs(monthlyPlans).find((entry) => entry.question === faq.question),
+        faq,
+      );
+    }
+    for (const faq of storyFaqs.pricing) {
+      assert.deepEqual(
+        buildPricingFaqs(monthlyPlans).find(
+          (entry) => entry.question === faq.question,
+        ),
+        faq,
+      );
+    }
+  });
+}
+
+test("the story FAQs stay out of the other FAQ", () => {
+  const homeQuestions = buildFaqs(false).map((faq) => faq.question);
+  const pricingQuestions = buildPricingFaqs(false).map((faq) => faq.question);
+  for (const faq of storyFaqs.home) {
+    assert.ok(!pricingQuestions.includes(faq.question), faq.question);
+  }
+  for (const faq of storyFaqs.pricing) {
+    assert.ok(!homeQuestions.includes(faq.question), faq.question);
+  }
+});
+
 test("the pricing FAQ states the n8 monthly ceiling terms", () => {
   const ceiling = buildPricingFaqs(false).find(
     (faq) => faq.question === "Is there a monthly ceiling?",
   );
   assert.ok(ceiling);
-  for (const term of ["8 GB", "$0.0754/hr", "$56 per UTC month", "keeps running", "$0.14/GB-month", "$0.05 cold", "Disposable nodes and other sizes have no ceiling"]) {
+  for (const term of ["8 GB", "$0.0754/hr", "$56 per UTC month", "$0.14/GB-month", "$0.05 cold", "Disposable nodes and other sizes have no ceiling"]) {
     assert.ok(ceiling.answer.includes(term), term);
   }
+  assert.ok(!ceiling.answer.includes("keeps running"));
 });

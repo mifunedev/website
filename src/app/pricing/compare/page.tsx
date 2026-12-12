@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import CompareTable, {
   PublishedTerms,
@@ -7,11 +9,11 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { billingExamples } from "@/config/billing-scenarios";
 import {
-  cloudNodePlans,
   countWord,
   planBySpec,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
+import { consoleStartLink } from "@/config/pricing-copy";
 import competitorData from "@/data/competitors.v1.json";
 import {
   buildComparison,
@@ -19,7 +21,9 @@ import {
   joinNames,
   largerDiskAt4Gb,
   MIFUNE_PROVIDER_ID,
+  mifuneWins as buildMifuneWins,
   type CompetitorData,
+  type FitLine,
 } from "@/data/competitors";
 import { breadcrumbSchema, cloudServiceSchema } from "@/lib/schema";
 import FooterSection from "@/sections/FooterSection";
@@ -27,7 +31,7 @@ import FooterSection from "@/sections/FooterSection";
 const title = "Compare Mifune Console by workload";
 
 const description =
-  "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates.";
+  "Monthly cost of one coding-agent workload on Mifune Console, Agent 37, exe.dev, boat, DigitalOcean, and Daytona, with new cash, fixed fees, sources, and dates. No per-seat fee.";
 
 export const metadata: Metadata = {
   title,
@@ -57,30 +61,12 @@ const providerNames = (providers: { name: string }[]) =>
   joinNames(providers.map((provider) => provider.name));
 const cheaperEverywhere = cheaperInEveryWorkload(scenarios);
 const largerDisk = largerDiskAt4Gb(data);
-const includedDiskSizes = cloudNodePlans.map((plan) => plan.diskGb);
 const smallestPackUsd = TOP_UP_AMOUNTS_USD[0];
 
-type FitLine = { lead: string; detail: string };
+const docsLinkClassName =
+  "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
-const mifuneWins: FitLine[] = [
-  {
-    lead: "A managed AGRO workspace",
-    detail: "Mifune operates it, and you operate your agents and repositories.",
-  },
-  {
-    lead: "No fixed monthly fee and no per-seat fee",
-    detail: "org members share one prepaid wallet.",
-  },
-  { lead: "Prepaid credit that never expires", detail: "" },
-  {
-    lead: "A dedicated VM for each node",
-    detail: `with ${Math.min(...includedDiskSizes)} to ${Math.max(...includedDiskSizes)} GB of disk.`,
-  },
-  {
-    lead: "A way out",
-    detail: "move the workspace to self-hosted AGRO.",
-  },
-];
+const mifuneWins = buildMifuneWins(scenarios);
 
 const lookElsewhere: FitLine[] = [
   ...(cheaperEverywhere.length > 0
@@ -136,7 +122,11 @@ export default function ComparePage() {
             <h1 className="mt-3 text-balance font-montserrat text-4xl font-bold leading-[1.08] tracking-tight text-foreground md:text-5xl md:leading-none">
               Compare Mifune Console by workload.
             </h1>
-            <p className="mt-4 max-w-3xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
+            <p className="mt-4 max-w-3xl font-montserrat text-base font-semibold leading-relaxed text-foreground md:text-lg">
+              Idle nodes pause and compute stops, there is no per-seat fee,
+              and your agents run on your own subscription or API key.
+            </p>
+            <p className="mt-3 max-w-3xl font-montserrat text-base leading-relaxed text-muted-foreground md:text-lg">
               Pick a workload to see this month&apos;s cost on Mifune Console
               and {countWord(alternatives.length)} alternatives.
             </p>
@@ -186,6 +176,24 @@ export default function ComparePage() {
                           {line.detail ? ":" : "."}
                         </span>
                         {line.detail ? ` ${line.detail}` : null}
+                        {line.note ? (
+                          <span className="mt-1 block font-mono text-xs leading-relaxed">
+                            {line.note}
+                          </span>
+                        ) : null}
+                        {line.links ? (
+                          <span className="flex flex-wrap gap-x-6">
+                            {line.links.map((link) => (
+                              <Link
+                                key={link.href}
+                                href={link.href}
+                                className={docsLinkClassName}
+                              >
+                                {link.label} <span aria-hidden="true">→</span>
+                              </Link>
+                            ))}
+                          </span>
+                        ) : null}
                       </li>
                     ))}
                   </ul>
@@ -217,6 +225,9 @@ export default function ComparePage() {
               ))}
             </ul>
             <PublishedTerms rows={scenarios[0].rows} />
+            <div className="mt-10">
+              <ConsoleStartButton link={consoleStartLink()} variant="secondary" />
+            </div>
           </div>
         </section>
       </main>

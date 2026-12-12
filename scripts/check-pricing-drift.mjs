@@ -19,7 +19,10 @@ import {
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
 } from "../src/config/cloud-pricing.ts";
-import { shortSessionCharge } from "../src/config/pricing-copy.ts";
+import {
+  autoPausedBrainExample,
+  shortSessionCharge,
+} from "../src/config/pricing-copy.ts";
 import {
   CAP_PUBLISHED,
   publishedScenarioUsd,
@@ -71,7 +74,12 @@ export function knownFigures({
   }
 
   const session = shortSessionCharge();
+  const autoPaused = autoPausedBrainExample();
   const generic = new Set([
+    centsMicros(autoPaused.alwaysOnUsd),
+    centsMicros(autoPaused.autoPausedUsd),
+    centsMicros(autoPaused.runningUsd),
+    centsMicros(autoPaused.pausedDiskUsd),
     0,
     session.computeMicros,
     session.storageMicros,

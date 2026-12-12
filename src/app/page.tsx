@@ -10,12 +10,11 @@ import {
   faqPageSchema,
   agroSoftwareSchema,
 } from "@/lib/schema";
-import AgentPickerSection from "@/sections/AgentPickerSection";
 import CTASection from "@/sections/CTASection";
 import FAQSection from "@/sections/FAQSection";
 import FooterSection from "@/sections/FooterSection";
 import HeroSection from "@/sections/HeroSection";
-import AgroValueSection from "@/sections/AgroValueSection";
+import ConsoleFactorySection from "@/sections/ConsoleFactorySection";
 import OpenSourceSection from "@/sections/OpenSourceSection";
 
 const HOME_TITLE = "AGRO by Mifune: a portable home for autonomous coding agents";
@@ -50,8 +49,7 @@ export default function Home() {
       </header>
       <main id="main-content" tabIndex={-1} className="scroll-mt-20">
         <HeroSection />
-        <AgentPickerSection />
-        <AgroValueSection />
+        <ConsoleFactorySection />
         <OpenSourceSection />
         <FAQSection
           faqs={faqs}
@@ -59,7 +57,7 @@ export default function Home() {
           heading="AGRO, clearly explained."
           idPrefix="homepage-faq"
         />
-        <CTASection />
+        <CTASection freeHoursFirst />
       </main>
       <FooterSection />
     </>

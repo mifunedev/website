@@ -1,21 +1,28 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Mail } from "lucide-react";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
+import { compareStartPath, consoleStartLink } from "@/config/pricing-copy";
 import type { Contact } from "@/types";
 import { apiClient } from "@/utils/client";
 
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldClassName =
-  "min-h-11 w-full min-w-0 rounded-xl border border-(--oh-control-border) bg-oh-paper px-4 py-3 font-montserrat text-base text-oh-ink placeholder:text-oh-muted focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus disabled:cursor-not-allowed disabled:opacity-60";
+  "min-h-11 w-full min-w-0 rounded-xl border border-oh-rule bg-oh-paper px-4 py-3 font-montserrat text-base text-oh-ink placeholder:text-oh-ink/50 transition-colors hover:border-green-500/40 focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus disabled:cursor-not-allowed disabled:opacity-60";
 
 type CTASectionProps = {
   referrer?: string;
+  freeHoursFirst?: boolean;
 };
 
 export default function CTASection({
   referrer = "agro-deployment-form",
+  freeHoursFirst = false,
 }: CTASectionProps) {
   const [Name, setName] = useState("");
   const [Email, setEmail] = useState("");
@@ -74,21 +81,59 @@ export default function CTASection({
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--oh-rule)_1px,transparent_1px),linear-gradient(to_bottom,var(--oh-rule)_1px,transparent_1px)] bg-size-[32px_32px] opacity-20"
       />
 
-      <div className="relative mx-auto grid min-w-0 max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-start lg:gap-14">
-        <div className="min-w-0 lg:py-4">
+      <div className="relative mx-auto grid min-w-0 max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
+        <div className="min-w-0">
+          {freeHoursFirst ? (
+            <div className="mb-8 rounded-2xl border border-green-500/45 bg-green-500/12 p-5 shadow-md shadow-black/5 ring-1 ring-green-500/20 dark:shadow-black/35 sm:p-6">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-accent">
+                Start in minutes · 12 free hours
+              </p>
+              <p className="mt-2 font-montserrat text-base font-semibold leading-relaxed text-oh-ink sm:text-lg">
+                {compareStartPath(monthlyPlansEnabled())}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                <ConsoleStartButton link={consoleStartLink()} />
+                <Link
+                  href={OFFERING_URLS.pricing}
+                  className="inline-flex min-h-11 items-center gap-1.5 font-montserrat text-sm font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                >
+                  See pricing
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          ) : null}
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-ink/70">
+            Forward-deployed support
+          </p>
           <h2
             id="deployment-heading"
-            className="text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"
+            className="text-balance font-montserrat text-3xl font-bold leading-tight tracking-tight text-oh-ink sm:text-4xl sm:leading-none"
           >
-            Discuss your AGRO deployment.
+            Discuss your deployment.
           </h2>
-          <p className="mt-6 max-w-2xl font-montserrat text-base leading-relaxed text-oh-muted sm:text-lg sm:leading-7">
-            Tell us how your team plans to run coding agents. We reply within
-            24 hours.
+          <p className="mt-4 max-w-xl font-montserrat text-base leading-relaxed text-oh-ink/75">
+            Tell us about your repos and harnesses. We reply within 24 hours.
           </p>
+          <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
+            <a
+              href={`mailto:${OFFERING_URLS.supportEmail}`}
+              className="inline-flex min-h-9 items-center gap-2 font-montserrat font-medium text-oh-ink transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            >
+              <Mail className="h-4 w-4 text-oh-accent" aria-hidden="true" />
+              {OFFERING_URLS.supportEmail}
+            </a>
+            <Link
+              href={OFFERING_URLS.support}
+              className="inline-flex min-h-9 items-center gap-1.5 font-montserrat font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            >
+              Engineering support
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
-        <div className="min-w-0 rounded-3xl border border-oh-rule bg-oh-raised p-5 shadow-xl shadow-black/5 sm:p-8 space-y-6 lg:p-10">
+        <div className="min-w-0 space-y-5 rounded-2xl border border-oh-rule bg-oh-raised p-5 shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35 sm:p-7">
           {status === "success" ? (
             <div
               ref={resultRef}
@@ -130,54 +175,56 @@ export default function CTASection({
               {loading ? "Sending your deployment request." : ""}
             </span>
 
-            <div>
-              <label
-                htmlFor="deployment-name"
-                className="mb-2 block font-montserrat text-sm font-medium text-oh-ink"
-              >
-                Name{" "}
-                <span className="font-normal text-oh-muted">(required)</span>
-              </label>
-              <input
-                id="deployment-name"
-                name="Name"
-                type="text"
-                autoComplete="name"
-                required
-                placeholder="Jane Smith"
-                value={Name}
-                onChange={(event) => setName(event.target.value)}
-                disabled={controlsDisabled}
-                className={fieldClassName}
-              />
-            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="deployment-name"
+                  className="mb-1.5 block font-montserrat text-sm font-medium text-oh-ink"
+                >
+                  Name{" "}
+                  <span className="font-normal text-oh-muted">(required)</span>
+                </label>
+                <input
+                  id="deployment-name"
+                  name="Name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  placeholder="Jane Smith"
+                  value={Name}
+                  onChange={(event) => setName(event.target.value)}
+                  disabled={controlsDisabled}
+                  className={fieldClassName}
+                />
+              </div>
 
-            <div>
-              <label
-                htmlFor="deployment-email"
-                className="mb-2 block font-montserrat text-sm font-medium text-oh-ink"
-              >
-                Work email{" "}
-                <span className="font-normal text-oh-muted">(required)</span>
-              </label>
-              <input
-                id="deployment-email"
-                name="Email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder="jane@company.com"
-                value={Email}
-                onChange={(event) => setEmail(event.target.value)}
-                disabled={controlsDisabled}
-                className={fieldClassName}
-              />
+              <div>
+                <label
+                  htmlFor="deployment-email"
+                  className="mb-1.5 block font-montserrat text-sm font-medium text-oh-ink"
+                >
+                  Work email{" "}
+                  <span className="font-normal text-oh-muted">(required)</span>
+                </label>
+                <input
+                  id="deployment-email"
+                  name="Email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  placeholder="jane@company.com"
+                  value={Email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  disabled={controlsDisabled}
+                  className={fieldClassName}
+                />
+              </div>
             </div>
 
             <div>
               <label
                 htmlFor="deployment-phone"
-                className="mb-2 block font-montserrat text-sm font-medium text-oh-ink"
+                className="mb-1.5 block font-montserrat text-sm font-medium text-oh-ink"
               >
                 Phone{" "}
                 <span className="font-normal text-oh-muted">(optional)</span>
@@ -198,7 +245,7 @@ export default function CTASection({
             <div>
               <label
                 htmlFor="deployment-message"
-                className="mb-2 block font-montserrat text-sm font-medium text-oh-ink"
+                className="mb-1.5 block font-montserrat text-sm font-medium text-oh-ink"
               >
                 What are you planning to deploy?{" "}
                 <span className="font-normal text-oh-muted">(required)</span>
@@ -206,9 +253,9 @@ export default function CTASection({
               <textarea
                 id="deployment-message"
                 name="Message"
-                rows={4}
+                rows={3}
                 required
-                placeholder="Tell us about your repositories, coding agents, current environment, and where you want help."
+                placeholder="Your repos, harnesses, and where you want help."
                 value={Message}
                 onChange={(event) => setMessage(event.target.value)}
                 disabled={controlsDisabled}

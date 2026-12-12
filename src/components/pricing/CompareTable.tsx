@@ -3,9 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { monthlyPlansEnabled } from "@/config/features";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import { OFFERING_URLS } from "@/config/offerings";
-import { compareStartPath } from "@/config/pricing-copy";
+import {
+  buyCreditLink,
+  consoleStartLink,
+  START_PATH_NOTE,
+} from "@/config/pricing-copy";
 import {
   formatCents,
   MIFUNE_PROVIDER_ID,
@@ -273,13 +277,22 @@ export default function CompareTable({
         {selected.workload.assumption}
       </p>
 
-      <div className="mt-5 flex flex-col items-start gap-4">
-        <p
-          aria-live="polite"
-          className="max-w-2xl font-montserrat text-base font-semibold leading-relaxed text-foreground"
-        >
-          {verdict.text}
-        </p>
+      <p
+        aria-live="polite"
+        className="mt-5 max-w-2xl font-montserrat text-base font-semibold leading-relaxed text-foreground"
+      >
+        {verdict.text}
+      </p>
+
+      {scenarios.map((scenario) => (
+        <ScenarioTable
+          key={scenario.id}
+          scenario={scenario}
+          hidden={scenario.id !== selected.id}
+        />
+      ))}
+
+      <div className="mt-6 flex flex-col items-start gap-4">
         <a
           href={startUrl}
           target="_blank"
@@ -292,13 +305,13 @@ export default function CompareTable({
           }
           className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          Request Free Beta
+          {consoleStartLink().label}
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       </div>
       <p className="mt-3 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-        {compareStartPath(monthlyPlansEnabled())}{" "}
+        {START_PATH_NOTE}{" "}
         <Link
           href="/pricing"
           className={`decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground ${focusRing}`}
@@ -306,14 +319,6 @@ export default function CompareTable({
           See Console pricing <span aria-hidden="true">→</span>
         </Link>
       </p>
-
-      {scenarios.map((scenario) => (
-        <ScenarioTable
-          key={scenario.id}
-          scenario={scenario}
-          hidden={scenario.id !== selected.id}
-        />
-      ))}
 
       <p className="mt-4 max-w-4xl font-montserrat text-xs leading-relaxed text-muted-foreground">
         New cash: what you pay this month, with any minimum pack, seat or plan
@@ -343,6 +348,10 @@ export default function CompareTable({
           </ul>
         </details>
       ) : null}
+
+      <div className="mt-6">
+        <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
+      </div>
     </div>
   );
 }

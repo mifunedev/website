@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-const DOCS_BASE_URL = "/docs/agro";
+export const DOCS_BASE_URL = "/docs/agro";
 
-type Agent = {
+export type Agent = {
   name: string;
   docsPath: string;
   logo:
@@ -20,21 +20,16 @@ type Agent = {
     | "openclaw";
 };
 
-const agents: Agent[] = [
+export const AGENTS: Agent[] = [
   {
     name: "Claude Code",
     docsPath: "/harnesses/claude-code",
     logo: "claude-code",
   },
   {
-    name: "Codex",
-    docsPath: "/harnesses/codex",
-    logo: "codex",
-  },
-  {
-    name: "OpenCode",
-    docsPath: "/harnesses/opencode",
-    logo: "opencode",
+    name: "Antigravity",
+    docsPath: "/harnesses/antigravity-cli",
+    logo: "antigravity-cli",
   },
   {
     name: "Pi",
@@ -42,9 +37,24 @@ const agents: Agent[] = [
     logo: "pi",
   },
   {
+    name: "Codex",
+    docsPath: "/harnesses/codex",
+    logo: "codex",
+  },
+  {
     name: "Hermes",
     docsPath: "/harnesses/hermes",
     logo: "hermes",
+  },
+  {
+    name: "T3 Code",
+    docsPath: "/harnesses/t3code",
+    logo: "t3-code",
+  },
+  {
+    name: "OpenCode",
+    docsPath: "/harnesses/opencode",
+    logo: "opencode",
   },
   {
     name: "OpenClaw",
@@ -62,11 +72,6 @@ const agents: Agent[] = [
     logo: "muse-code",
   },
   {
-    name: "Antigravity CLI",
-    docsPath: "/harnesses/antigravity-cli",
-    logo: "antigravity-cli",
-  },
-  {
     name: "fx",
     docsPath: "/harnesses/fx",
     logo: "fx",
@@ -75,11 +80,6 @@ const agents: Agent[] = [
     name: "Prime Agent",
     docsPath: "/harnesses/prime-agent",
     logo: "prime-agent",
-  },
-  {
-    name: "T3 Code",
-    docsPath: "/harnesses/t3code",
-    logo: "t3-code",
   },
 ];
 
@@ -96,16 +96,24 @@ const imageLogos = {
   openclaw: "/brand/agents/openclaw.png",
 } as const;
 
-function AgentLogo({ logo }: { logo: Agent["logo"] }) {
+export function AgentLogo({
+  logo,
+  size = 28,
+  className = "h-7 w-7",
+}: {
+  logo: Agent["logo"];
+  size?: number;
+  className?: string;
+}) {
   if (logo in imageLogos) {
     return (
       <Image
         src={imageLogos[logo as keyof typeof imageLogos]}
         alt=""
-        width={28}
-        height={28}
+        width={size}
+        height={size}
         unoptimized
-        className="h-7 w-7 object-contain"
+        className={`${className} shrink-0 object-contain`}
       />
     );
   }
@@ -114,11 +122,11 @@ function AgentLogo({ logo }: { logo: Agent["logo"] }) {
     return (
       <svg
         viewBox="0 6 24 30"
-        width="28"
-        height="28"
+        width={size}
+        height={size}
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="h-7 w-7 text-foreground"
+        className={`${className} shrink-0 text-foreground`}
       >
         <path fill="currentColor" opacity="0.3" d="M18 30H6V18H18V30Z" />
         <path fill="currentColor" d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z" />
@@ -130,11 +138,11 @@ function AgentLogo({ logo }: { logo: Agent["logo"] }) {
     return (
       <svg
         viewBox="140 140 520 520"
-        width="28"
-        height="28"
+        width={size}
+        height={size}
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="h-7 w-7"
+        className={`${className} shrink-0`}
       >
         <path fill="#F09082" d="M165.29 165.29H517.36V400H400V282.65H165.29Z" />
         <path
@@ -149,11 +157,11 @@ function AgentLogo({ logo }: { logo: Agent["logo"] }) {
   return (
     <svg
       viewBox="0 0 28 28"
-      width="28"
-      height="28"
+      width={size}
+      height={size}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className="h-7 w-7"
+      className={`${className} shrink-0`}
     >
       <rect
         x="3"
@@ -177,6 +185,41 @@ function AgentLogo({ logo }: { logo: Agent["logo"] }) {
         <path d="M9 18.4c1.7 1.6 3.2 2.4 5 2.4s3.3-.8 5-2.4" />
       </g>
     </svg>
+  );
+}
+
+export function HarnessCardsGrid({
+  ariaLabelledBy,
+  columnsClassName = "grid-cols-2 sm:grid-cols-3",
+}: {
+  ariaLabelledBy?: string;
+  columnsClassName?: string;
+}) {
+  return (
+    <ul
+      className={`grid list-none gap-3 p-0 ${columnsClassName}`}
+      aria-labelledby={ariaLabelledBy}
+      aria-label={ariaLabelledBy ? undefined : "Supported harnesses"}
+    >
+      {AGENTS.map((agent) => (
+        <li key={agent.name} className="min-w-0">
+          <a
+            href={`${DOCS_BASE_URL}${agent.docsPath}`}
+            className="group flex h-full min-h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 text-foreground no-underline transition-colors hover:border-green-500/50 hover:bg-green-500/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <span
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-green-500"
+              aria-hidden="true"
+            >
+              <AgentLogo logo={agent.logo} />
+            </span>
+            <span className="min-w-0 wrap-break-word font-montserrat text-sm font-semibold text-current transition-colors group-hover:text-oh-accent">
+              {agent.name}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -205,29 +248,10 @@ export default function AgentPickerSection() {
           </p>
         </div>
 
-        <ul
-          className="grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 xl:grid-cols-6"
-          aria-labelledby="pick-your-agent-heading"
-        >
-          {agents.map((agent) => (
-            <li key={agent.name} className="min-w-0">
-              <a
-                href={`${DOCS_BASE_URL}${agent.docsPath}`}
-                className="group flex h-full min-h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 text-foreground transition-colors hover:border-green-500/50 hover:bg-green-500/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              >
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-green-500"
-                  aria-hidden="true"
-                >
-                  <AgentLogo logo={agent.logo} />
-                </span>
-                <h3 className="min-w-0 wrap-break-word font-montserrat text-sm font-semibold text-current transition-colors group-hover:text-oh-accent">
-                  {agent.name}
-                </h3>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <HarnessCardsGrid
+          ariaLabelledBy="pick-your-agent-heading"
+          columnsClassName="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6"
+        />
       </div>
     </section>
   );

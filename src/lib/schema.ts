@@ -1,5 +1,6 @@
 import { socialIcons, SITE_URL } from "@/config/app";
 import { OFFERING_URLS } from "@/config/offerings";
+import { CLOUD_SERVICE_DESCRIPTION } from "@/config/pricing-copy";
 import type { Post } from "@/types/post";
 
 const ORG_NAME = "Mifune";
@@ -76,8 +77,7 @@ export function cloudServiceSchema(): Record<string, unknown> {
     name: "Mifune Console",
     serviceType: "Managed coding-agent workspace",
     category: "Coding agent workspace",
-    description:
-      "A managed path to an isolated, persistent AGRO workspace for coding agents, with Mifune operating the environment.",
+    description: CLOUD_SERVICE_DESCRIPTION,
     url: OFFERING_URLS.cloud,
     provider: { "@id": ORG_ID },
     subjectOf: {
