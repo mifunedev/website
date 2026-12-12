@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Box,
   ExternalLink,
@@ -16,18 +19,21 @@ const WORKSPACE_REPOS = [
     path: "~/projects/acme/api",
     branch: "feat/auth",
     tag: "worktree",
+    note: "Isolated Node & Postgres toolchain · parallel branch",
     active: true,
   },
   {
     path: "~/projects/acme/web",
     branch: "feat/pricing",
     tag: "worktree",
+    note: "Independent Next.js dev server · zero branch collisions",
     active: true,
   },
   {
     path: "~/projects/acme/infra",
     branch: "main",
     tag: "clean",
+    note: "Ready for a new worktree or agent session",
     active: false,
   },
 ] as const;
@@ -58,6 +64,12 @@ export default function OpenSourceShowcase({
 }: {
   repos: FlagshipRepo[];
 }) {
+  const [selectedPath, setSelectedPath] = useState<string>(
+    WORKSPACE_REPOS[0].path,
+  );
+  const selectedRepo =
+    WORKSPACE_REPOS.find((repo) => repo.path === selectedPath) ??
+    WORKSPACE_REPOS[0];
   const agroRepo = repos.find((repo) => repo.fullName === AGRO_REPO);
   const starCount = agroRepo?.starsVerified
     ? agroRepo.stars.toLocaleString("en-US")
@@ -83,7 +95,7 @@ export default function OpenSourceShowcase({
         </div>
 
         <div className="mt-8 grid items-stretch gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-xs sm:p-6">
+          <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-md shadow-black/5 ring-1 ring-border/70 dark:shadow-black/35 sm:p-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                 <span className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-foreground">
@@ -93,37 +105,52 @@ export default function OpenSourceShowcase({
                   />
                   ~/projects/&lt;owner&gt;/&lt;repo&gt;
                 </span>
-                <span className="rounded-full border border-border bg-background/70 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                  Multi-repo sandbox
+                <span className="rounded-full border border-border bg-muted/70 px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground/80">
+                  Click a repo
                 </span>
               </div>
 
               <ul className="mt-3 flex list-none flex-col gap-2 p-0">
-                {WORKSPACE_REPOS.map((repo) => (
-                  <li
-                    key={repo.path}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs dark:bg-background/75"
-                  >
-                    <span className="font-mono text-xs font-semibold text-foreground sm:text-sm">
-                      {repo.path}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-medium text-foreground/75">
-                        {repo.branch}
-                      </span>
-                      <span
-                        className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
-                          repo.active
-                            ? "border-green-500/40 bg-green-500/15 text-oh-accent"
-                            : "border-border bg-muted/70 text-foreground/80"
+                {WORKSPACE_REPOS.map((repo) => {
+                  const isSelected = repo.path === selectedRepo.path;
+                  return (
+                    <li key={repo.path}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedPath(repo.path)}
+                        aria-pressed={isSelected}
+                        className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                          isSelected
+                            ? "border-green-500/55 bg-background ring-1 ring-green-500/20"
+                            : "border-border/90 bg-background/90 hover:border-green-500/40 dark:bg-background/75"
                         }`}
                       >
-                        {repo.tag}
-                      </span>
-                    </div>
-                  </li>
-                ))}
+                        <span className="font-mono text-xs font-semibold text-foreground sm:text-sm">
+                          {repo.path}
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-xs font-medium text-foreground/75">
+                            {repo.branch}
+                          </span>
+                          <span
+                            className={`rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                              repo.active
+                                ? "border-green-500/40 bg-green-500/15 text-oh-accent"
+                                : "border-border bg-muted/70 text-foreground/80"
+                            }`}
+                          >
+                            {repo.tag}
+                          </span>
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
+
+              <p className="mt-3 rounded-lg border border-border/80 bg-muted/45 px-3 py-2 font-mono text-xs text-foreground/80">
+                {selectedRepo.note}
+              </p>
             </div>
 
             <ul className="mt-5 grid list-none gap-3 border-t border-border pt-4 p-0 sm:grid-cols-3">
@@ -133,7 +160,7 @@ export default function OpenSourceShowcase({
                   <li key={pillar.title} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-oh-accent"
+                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-oh-accent"
                     >
                       <Icon className="h-3.5 w-3.5" />
                     </span>
@@ -141,7 +168,7 @@ export default function OpenSourceShowcase({
                       <p className="font-montserrat text-sm font-semibold text-foreground">
                         {pillar.title}
                       </p>
-                      <p className="font-montserrat text-xs leading-relaxed text-muted-foreground">
+                      <p className="font-montserrat text-xs leading-relaxed text-foreground/75">
                         {pillar.detail}
                       </p>
                     </div>
@@ -151,9 +178,9 @@ export default function OpenSourceShowcase({
             </ul>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-xs">
+          <div className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-md shadow-black/5 ring-1 ring-border/70 transition-colors hover:border-green-500/40 dark:shadow-black/35">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-foreground/70">
                 {AGRO_REPO}
               </p>
               <div className="mt-4 flex items-baseline gap-3">
@@ -164,11 +191,11 @@ export default function OpenSourceShowcase({
                   />
                   <span>{starCount}</span>
                 </p>
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/70">
                   GitHub stars
                 </span>
               </div>
-              <p className="mt-4 font-montserrat text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-4 font-montserrat text-sm leading-relaxed text-foreground/75">
                 Inspect the AGRO harness, Docker runtime, and skills on GitHub.
               </p>
             </div>

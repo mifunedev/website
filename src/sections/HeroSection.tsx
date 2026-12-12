@@ -106,6 +106,8 @@ const PREVIEW_NODES = [
 ] as const;
 
 function ConsoleHeroPreview() {
+  const [devRunning, setDevRunning] = useState(false);
+
   return (
     <div
       className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/45 bg-card shadow-xl shadow-black/10 ring-1 ring-border/70 dark:shadow-black/40"
@@ -141,15 +143,24 @@ function ConsoleHeroPreview() {
         <ul className="mt-3 flex list-none flex-col gap-2.5 p-0">
           {PREVIEW_NODES.map((node) => {
             const Icon = node.icon;
-            const badgeClass =
-              node.statusTone === "paused"
-                ? "border-border bg-muted/70 text-foreground/80"
-                : "border-green-500/40 bg-green-500/15 text-oh-accent";
-            return (
-              <li
-                key={node.name}
-                className="flex items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs dark:bg-background/75"
-              >
+            const isDevHand = node.name === "hand-dev-api";
+            const isPaused = isDevHand ? !devRunning : node.statusTone === "paused";
+            const statusText = isDevHand
+              ? devRunning
+                ? "Running"
+                : "Paused"
+              : node.status;
+            const detailText = isDevHand
+              ? devRunning
+                ? "Awake · Click to pause compute"
+                : "Wake on request · Click to wake"
+              : node.detail;
+            const badgeClass = isPaused
+              ? "border-border bg-muted/70 text-foreground/80"
+              : "border-green-500/40 bg-green-500/15 text-oh-accent";
+
+            const rowContent = (
+              <>
                 <div className="flex min-w-0 items-center gap-3">
                   <span
                     className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-oh-accent"
@@ -157,7 +168,7 @@ function ConsoleHeroPreview() {
                   >
                     <Icon className="h-4 w-4" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 text-left">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className="font-mono text-sm font-semibold text-foreground">
                         {node.name}
@@ -167,15 +178,34 @@ function ConsoleHeroPreview() {
                       </span>
                     </div>
                     <p className="truncate font-montserrat text-xs text-foreground/70">
-                      {node.detail}
+                      {detailText}
                     </p>
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${badgeClass}`}
+                  className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-colors ${badgeClass}`}
                 >
-                  {node.status}
+                  {statusText}
                 </span>
+              </>
+            );
+
+            return (
+              <li key={node.name}>
+                {isDevHand ? (
+                  <button
+                    type="button"
+                    onClick={() => setDevRunning((running) => !running)}
+                    aria-pressed={devRunning}
+                    className={`flex w-full items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs transition-all hover:border-green-500/50 hover:bg-background dark:bg-background/75 ${focusRingClassName}`}
+                  >
+                    {rowContent}
+                  </button>
+                ) : (
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs transition-colors hover:border-green-500/35 dark:bg-background/75">
+                    {rowContent}
+                  </div>
+                )}
               </li>
             );
           })}
@@ -199,10 +229,18 @@ function ConsoleHeroPreview() {
             className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-border/60"
             aria-hidden="true"
           >
-            <div className="h-full w-1/3 rounded-full bg-green-500" />
+            <div
+              className={`h-full rounded-full bg-green-500 transition-all duration-300 ${
+                devRunning ? "w-2/5" : "w-1/3"
+              }`}
+            />
           </div>
           <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-foreground/70">
-            <span>Sample spend · Idle compute paused</span>
+            <span>
+              {devRunning
+                ? "Sample spend · Dev hand awake"
+                : "Sample spend · Idle compute paused"}
+            </span>
             <span>No per-seat fee</span>
           </div>
         </div>

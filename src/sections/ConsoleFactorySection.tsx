@@ -54,21 +54,21 @@ export default function ConsoleFactorySection() {
             return (
               <li
                 key={role.title}
-                className="relative flex flex-col rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink shadow-xs"
+                className="relative flex flex-col rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink shadow-md shadow-black/5 ring-1 ring-oh-rule/60 transition-all hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-lg dark:shadow-black/35"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-green-500/30 bg-green-500/10 text-oh-accent"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-green-500/40 bg-green-500/15 text-oh-accent"
                       aria-hidden="true"
                     >
                       <Icon className="h-4.5 w-4.5" />
                     </span>
-                    <span className="font-mono text-xs font-semibold tracking-wider text-oh-muted">
+                    <span className="font-mono text-xs font-semibold tracking-wider text-oh-ink/70">
                       {role.step}
                     </span>
                   </div>
-                  <span className="rounded-full border border-oh-rule bg-oh-paper px-2.5 py-1 font-mono text-xs font-medium text-oh-muted">
+                  <span className="rounded-full border border-oh-rule bg-oh-paper px-2.5 py-1 font-mono text-xs font-medium text-oh-ink/80">
                     {role.badge}
                   </span>
                 </div>
@@ -76,7 +76,7 @@ export default function ConsoleFactorySection() {
                 <h3 className="mt-5 font-montserrat text-xl font-bold text-oh-ink">
                   {role.title}
                 </h3>
-                <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-muted sm:text-base">
+                <p className="mt-2 font-montserrat text-sm leading-relaxed text-oh-ink/75 sm:text-base">
                   {role.description}
                 </p>
 

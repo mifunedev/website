@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Bell,
   Cpu,
@@ -10,35 +13,47 @@ import {
 
 const SAMPLE_HANDS = [
   {
+    id: "dev",
     name: "hand-dev-api",
     spec: "8 GB RAM",
     role: "Dev",
     path: "~/projects/acme/api",
+    command: "agro hands exec hand-dev-api -- pnpm test",
     status: "Running",
     tone: "active",
     icon: Terminal,
   },
   {
+    id: "prod",
     name: "hand-prod-api",
     spec: "8 GB RAM",
     role: "Forked from dev",
     path: "app.example.dev · Custom domain",
+    command: "agro hands fork hand-dev-api hand-prod-api",
     status: "Active",
     tone: "active",
     icon: Globe,
   },
   {
+    id: "builds",
     name: "hand-builds",
     spec: "16 GB RAM",
     role: "Heavy jobs",
     path: "Wake on request · Compute stopped",
+    command: "agro hands resume hand-builds",
     status: "Paused",
     tone: "paused",
     icon: PauseCircle,
   },
 ] as const;
 
+type HandId = (typeof SAMPLE_HANDS)[number]["id"];
+
 export default function BrainAndHandsGraphic() {
+  const [selectedId, setSelectedId] = useState<HandId>("dev");
+  const selected =
+    SAMPLE_HANDS.find((hand) => hand.id === selectedId) ?? SAMPLE_HANDS[0];
+
   return (
     <figure
       data-media-slot="brain-and-hands"
@@ -56,7 +71,7 @@ export default function BrainAndHandsGraphic() {
           </span>
         </div>
         <span className="rounded-full border border-oh-rule bg-oh-raised px-2.5 py-0.5 font-mono text-[11px] font-medium text-oh-ink/75">
-          Illustrative architecture
+          Click a hand to inspect
         </span>
       </div>
 
@@ -102,9 +117,8 @@ export default function BrainAndHandsGraphic() {
               </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] font-medium text-oh-ink/70">
-              <span>BYO subscription</span>
-              <span>Auto-pauses idle</span>
+            <div className="mt-3 rounded-lg border border-oh-rule bg-oh-raised/70 px-2.5 py-1.5 font-mono text-[11px] text-oh-ink/85">
+              <span className="text-oh-accent">$</span> {selected.command}
             </div>
           </div>
 
@@ -121,30 +135,42 @@ export default function BrainAndHandsGraphic() {
               <path
                 d="M0 120 H26 C44 120 42 40 60 40 H80"
                 stroke="currentColor"
-                strokeWidth="2.25"
-                strokeOpacity="0.85"
+                strokeWidth={selectedId === "dev" ? "3" : "2"}
+                strokeOpacity={selectedId === "dev" ? "1" : "0.4"}
               />
               <path
                 d="M0 120 H80"
                 stroke="currentColor"
-                strokeWidth="2.25"
-                strokeOpacity="1"
+                strokeWidth={selectedId === "prod" ? "3" : "2"}
+                strokeOpacity={selectedId === "prod" ? "1" : "0.4"}
               />
               <path
                 d="M0 120 H26 C44 120 42 200 60 200 H80"
                 stroke="currentColor"
-                strokeWidth="2.25"
+                strokeWidth={selectedId === "builds" ? "3" : "2"}
                 strokeDasharray="4 4"
-                strokeOpacity="0.65"
+                strokeOpacity={selectedId === "builds" ? "1" : "0.4"}
               />
-              <circle cx="80" cy="40" r="4" fill="currentColor" />
-              <circle cx="80" cy="120" r="4" fill="currentColor" />
+              <circle
+                cx="80"
+                cy="40"
+                r={selectedId === "dev" ? "4.5" : "3.5"}
+                fill="currentColor"
+                fillOpacity={selectedId === "dev" ? "1" : "0.45"}
+              />
+              <circle
+                cx="80"
+                cy="120"
+                r={selectedId === "prod" ? "4.5" : "3.5"}
+                fill="currentColor"
+                fillOpacity={selectedId === "prod" ? "1" : "0.45"}
+              />
               <circle
                 cx="80"
                 cy="200"
-                r="4"
+                r={selectedId === "builds" ? "4.5" : "3.5"}
                 fill="currentColor"
-                fillOpacity="0.7"
+                fillOpacity={selectedId === "builds" ? "1" : "0.45"}
               />
             </svg>
           </div>
@@ -172,13 +198,19 @@ export default function BrainAndHandsGraphic() {
             {SAMPLE_HANDS.map((hand) => {
               const Icon = hand.icon;
               const isPaused = hand.tone === "paused";
+              const isSelected = hand.id === selectedId;
               return (
-                <div
+                <button
                   key={hand.name}
-                  className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 shadow-2xs ${
-                    isPaused
-                      ? "border-dashed border-oh-rule bg-oh-paper/80"
-                      : "border-oh-rule bg-oh-paper"
+                  type="button"
+                  onClick={() => setSelectedId(hand.id)}
+                  aria-pressed={isSelected}
+                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                    isSelected
+                      ? "border-green-500/60 bg-oh-paper ring-1 ring-green-500/25"
+                      : isPaused
+                        ? "border-dashed border-oh-rule bg-oh-paper/80 hover:border-green-500/45"
+                        : "border-oh-rule bg-oh-paper hover:border-green-500/45"
                   }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
@@ -216,7 +248,7 @@ export default function BrainAndHandsGraphic() {
                   >
                     {hand.status}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>

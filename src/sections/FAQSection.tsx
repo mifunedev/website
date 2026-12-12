@@ -155,31 +155,38 @@ function FAQItem({
   faq,
   index,
   idPrefix,
+  isOpen,
+  onToggle,
 }: {
   faq: Faq;
   index: number;
   idPrefix: string;
+  isOpen: boolean;
+  onToggle: () => void;
 }) {
-  const [isOpen, setIsOpen] = useState(false);
   const triggerId = `${idPrefix}-${index}-trigger`;
   const panelId = `${idPrefix}-${index}-panel`;
   const links = FAQ_LINKS[faq.question];
 
   return (
-    <div className="border-b border-border last:border-0">
+    <div
+      className={`border-b border-border transition-colors last:border-0 ${
+        isOpen ? "bg-muted/25" : ""
+      }`}
+    >
       <h3>
         <button
           id={triggerId}
           type="button"
           aria-expanded={isOpen}
           aria-controls={panelId}
-          onClick={() => setIsOpen((open) => !open)}
-          className="flex min-h-11 w-full items-center justify-between gap-4 py-5 text-left font-montserrat text-base font-semibold text-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oh-focus sm:text-lg"
+          onClick={onToggle}
+          className="flex min-h-11 w-full items-center justify-between gap-4 px-5 py-5 text-left font-montserrat text-base font-semibold text-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oh-focus sm:px-8 sm:text-lg"
         >
           <span>{faq.question}</span>
           <ChevronDown
-            className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform ${
-              isOpen ? "rotate-180" : ""
+            className={`h-5 w-5 shrink-0 transition-transform ${
+              isOpen ? "rotate-180 text-oh-accent" : "text-foreground/65"
             }`}
             aria-hidden="true"
           />
@@ -190,9 +197,9 @@ function FAQItem({
         role="region"
         aria-labelledby={triggerId}
         hidden={!isOpen}
-        className="pb-6 pr-4 sm:pr-8"
+        className="px-5 pb-6 sm:px-8 sm:pr-12"
       >
-        <p className="max-w-3xl font-montserrat text-[0.95rem] leading-7 text-muted-foreground sm:text-base">
+        <p className="max-w-3xl font-montserrat text-[0.95rem] leading-7 text-foreground/80 sm:text-base">
           {renderFaqAnswer(faq.answer)}
         </p>
         {links && links.length > 0 ? (
@@ -249,33 +256,61 @@ export default function FAQSection({
   subheading,
   idPrefix,
 }: FAQSectionProps) {
+  const [openIndices, setOpenIndices] = useState<Set<number>>(() => new Set([0]));
+  const allOpen = openIndices.size === faqs.length && faqs.length > 0;
+
+  const toggleIndex = (index: number) => {
+    setOpenIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) {
+        next.delete(index);
+      } else {
+        next.add(index);
+      }
+      return next;
+    });
+  };
+
+  const toggleAll = () => {
+    setOpenIndices(allOpen ? new Set() : new Set(faqs.map((_, i) => i)));
+  };
+
   return (
     <section
       id="faq"
-      className="relative scroll-mt-24 bg-background px-4 py-24"
+      className="relative scroll-mt-24 bg-background px-4 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-4xl">
-        <div className="mb-12 text-center">
-          <p className="mb-4 font-montserrat text-sm font-medium uppercase tracking-[0.22em] text-oh-accent">
+        <div className="mb-10 flex flex-col items-center text-center">
+          <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
             {eyebrow}
           </p>
           <h2 className="text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
             {heading}
           </h2>
           {subheading ? (
-            <p className="mx-auto mt-5 max-w-2xl font-montserrat text-lg text-muted-foreground">
+            <p className="mx-auto mt-4 max-w-2xl font-montserrat text-lg text-foreground/75">
               {subheading}
             </p>
           ) : null}
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="mt-5 inline-flex min-h-9 items-center rounded-lg border border-border bg-card px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground/80 transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+          >
+            {allOpen ? "Collapse all" : "Expand all"}
+          </button>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card px-5 sm:px-8">
+        <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-md shadow-black/5 ring-1 ring-border/70 dark:shadow-black/35">
           {faqs.map((faq, index) => (
             <FAQItem
               key={faq.question}
               faq={faq}
               index={index}
               idPrefix={idPrefix}
+              isOpen={openIndices.has(index)}
+              onToggle={() => toggleIndex(index)}
             />
           ))}
         </div>

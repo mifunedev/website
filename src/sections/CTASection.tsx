@@ -13,7 +13,7 @@ import { apiClient } from "@/utils/client";
 type Status = "idle" | "loading" | "success" | "error";
 
 const fieldClassName =
-  "min-h-11 w-full min-w-0 rounded-xl border border-(--oh-control-border) bg-oh-paper px-4 py-3 font-montserrat text-base text-oh-ink placeholder:text-oh-muted focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus disabled:cursor-not-allowed disabled:opacity-60";
+  "min-h-11 w-full min-w-0 rounded-xl border border-oh-rule bg-oh-paper px-4 py-3 font-montserrat text-base text-oh-ink placeholder:text-oh-ink/50 transition-colors hover:border-green-500/40 focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus disabled:cursor-not-allowed disabled:opacity-60";
 
 type CTASectionProps = {
   referrer?: string;
@@ -84,7 +84,7 @@ export default function CTASection({
       <div className="relative mx-auto grid min-w-0 max-w-6xl gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
         <div className="min-w-0">
           {freeHoursFirst ? (
-            <div className="mb-8 rounded-2xl border border-green-500/35 bg-green-500/10 p-5 sm:p-6">
+            <div className="mb-8 rounded-2xl border border-green-500/45 bg-green-500/12 p-5 shadow-md shadow-black/5 ring-1 ring-green-500/20 dark:shadow-black/35 sm:p-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-accent">
                 Start in minutes · 12 free hours
               </p>
@@ -103,7 +103,7 @@ export default function CTASection({
               </div>
             </div>
           ) : null}
-          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-muted">
+          <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-ink/70">
             Forward-deployed support
           </p>
           <h2
@@ -112,7 +112,7 @@ export default function CTASection({
           >
             Discuss your deployment.
           </h2>
-          <p className="mt-4 max-w-xl font-montserrat text-base leading-relaxed text-oh-muted">
+          <p className="mt-4 max-w-xl font-montserrat text-base leading-relaxed text-oh-ink/75">
             Tell us about your repos and harnesses. We reply within 24 hours.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
@@ -133,7 +133,7 @@ export default function CTASection({
           </div>
         </div>
 
-        <div className="min-w-0 space-y-5 rounded-2xl border border-oh-rule bg-oh-raised p-5 shadow-xl shadow-black/5 sm:p-7">
+        <div className="min-w-0 space-y-5 rounded-2xl border border-oh-rule bg-oh-raised p-5 shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35 sm:p-7">
           {status === "success" ? (
             <div
               ref={resultRef}
