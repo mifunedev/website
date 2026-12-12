@@ -51,3 +51,38 @@ Decision: continue (round 1 fix after the operator answers L9).
 Change: the operator added software-factory positioning (2026-12-12, `operator-positioning.md`) and asked to fold it into the copy before round 1. The positioning changes the scope, so the rubric becomes v2.
 Graders stopped: R1-G1, R1-G2, R1-G4, R1-G5 (batch 1 at `18e49df`). Batch 2 was not dispatched. Reports received before the stop: 1 (R1-G3, 0.920, kept in `reports/r1-discarded/`).
 Action: rubric v2; Round 0-v2 re-grades `0ceb910`; round 1 grades the head with the positioning. No discarded score enters a statistic.
+
+## Round 0-v2 (rubric v2)
+
+Artifact: PR #153@`0ceb91036af6cb245aa266b792973db72845507b`. Rubric: v2 at `ccba260250c66b87acd67aca89b231cca3543702`.
+Edits since the previous round: none (baseline re-grade under v2)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v2-G1 | 1 | 0.774 |
+| R0v2-G2 | 1 | 0.716 |
+| R0v2-G3 | 1 | 0.775 |
+| R0v2-G4 | 1 | 0.793 |
+| R0v2-G5 | 1 | 0.718 |
+| R0v2-G6 | 2 | 0.788 |
+| R0v2-G7 | 2 | 0.792 |
+| R0v2-G8 | 2 | 0.786 |
+| R0v2-G9 | 2 | 0.810 |
+| R0v2-G10 | 2 | 0.778 |
+
+n: 10 · mean: 0.773 · min: 0.716 · max: 0.810 · sd: 0.031
+
+Arithmetic check: all ok. Outliers (median 0.782): R0v2-G2 (0.716) and R0v2-G5 (0.718). Both score C2 low for the L9 residue that `0ceb910` really holds (`src/config/pricing-copy.ts:L210`, `FleetCalculator.tsx:L243`, `public/llm.txt:L59`). The reasons follow the rubric, so both stand.
+Mean per criterion: C1 0.603 · C2 0.822 · C3 0.898 · C4 0.440 · C5 0.949 · C6 0.727 · C7 0.946 · C8 0.898 · C9 0.933 · C10 0.716
+First-gap counts: C4 9/10, C1 1/10.
+Top gaps: C4 (0.067), C1 (0.064), C2 (0.027), C6 (0.025), C10 (0.011).
+Verified findings:
+- W1: the operator positioning is absent from the copy and the PR body (rubric v2 C1, C4): FACTORY-POS.
+- W2: "keeps it for one repository" / "keeps one repository" limits a hand to one repository (`ConsoleFactorySection.tsx:L13`, `content/docs/console/nodes.md:L92`, F-1 in `src/data/faqs.ts`), against AGRO `a0f1ad4` `docs/lifecycle-commands.md:L60`, `L475-505` (`--project <owner>/<repo>`): FACTORY-POS.
+- W3: the docs say "Keep a persistent hand running", against AGRO `agro hands pause|resume|fork` (`lifecycle-commands.md:L60`): FACTORY-POS.
+- W4: "Pay while agents work: an idle brain pauses" overstates; an agent process keeps a node awake (AC `docs/architecture.md:L2039-2057`): FACTORY-POS.
+- Already fixed after `0ceb910`: L9 residue (`688de18`), `/services` proof links, GB literals and test pins (`eff9a4f`), PR body D1–D11, L4, recommendations, test count (`a5e2fc6`, `d1add80`).
+Rejected findings:
+- No VPS or hosted-agent contrast: the C4 anchor accepts the spec's chosen placement, and spec §7.1 is used word for word. The lights-out pitch now carries the difference.
+- The docs `agro hands exec` step omits a tailnet requirement: verify at source in FACTORY-POS. Keep it only if AGRO `a0f1ad4` states the requirement.
+Decision: continue (round 1 grades the head with FACTORY-POS).
