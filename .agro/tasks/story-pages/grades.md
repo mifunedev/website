@@ -258,3 +258,32 @@ Top gaps: C11 (0.119), C12 (0.078), C4 (0.064), C2 (0.055), C5 (0.024), C1 (0.02
 Verified findings (all fixed at the branch head, after the pinned baseline): "keeps running" at the ceiling (fixed `688de18`); "The budget field sends no alert" in F-2 and `public/llm.txt` (fixed `1cf31f5`); no stated one path and competing primary actions on /pricing (fixed `1cf31f5`, `36ac0e5`); /pricing/compare and the factory section end without a next step (fixed `d79b6bd`, `36ac0e5`); no review expectation (fixed `36ac0e5`, review time open as operator decision 10); factory positioning missing (fixed in the FACTORY-* stories); later operator decisions missing from the PR body (decisions 5-10). Not fixed: "4 GB" and "2 GB to 64 GB" literals in `ConsoleFactorySection.tsx` (minor C6).
 Rejected findings: none.
 Decision: continue (round 1 under v9 on the branch head).
+
+## Round 1 (rubric v9)
+
+Artifact: website `451b72bd5856fc9f390303c0fdc1b73e5d9a34be` (PR #153 head). Rubric: v9 at `6824700ea74cd65e60a2fbb07884118b0db58380`.
+Edits since the previous round: LAUNCH-COPY `a4d5a82`, CONVERT-R1 `d79b6bd` + `1cf31f5`, FRICTION `36ac0e5` + `9f55675`, factory positioning stories, hand run r4 `5f7f9f2`, PR body `5365068`, `57f2bf6`, `451b72b`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1v9-G1 | 1 | 0.839 |
+| R1v9-G2 | 1 | 0.848 |
+| R1v9-G3 | 1 | 0.844 |
+| R1v9-G4 | 1 | 0.859 |
+| R1v9-G5 | 1 | 0.863 |
+| R1v9-G6 | 2 | 0.850 |
+| R1v9-G7 | 2 | 0.864 |
+| R1v9-G8 | 2 | 0.886 |
+| R1v9-G9 | 2 | 0.859 |
+| R1v9-G10 | 2 | 0.852 |
+
+n: 10 · mean: 0.856 · min: 0.839 · max: 0.886 · sd: 0.013 · mean_prev: 0.597 · sd_prev: 0.032 · spread: 0.032 · delta: 0.259 · decision: continue
+
+Arithmetic check: all ok (10/10). No outlier (median 0.8555; max distance 0.0305).
+Mean per criterion: C1 0.709 · C2 0.873 · C3 0.911 · C4 0.866 · C5 0.915 · C6 0.890 · C7 0.859 · C8 0.790 · C9 0.895 · C10 0.873 · C11 0.849 · C12 0.823
+First-gap counts: C11 8/10, C1 1/10, C12 1/10
+Top gaps: C11 (0.030), C1 (0.020), C12 (0.018), C2 (0.018), C4 (0.013), C8 (0.008)
+Verified findings (for the fix brief): PR body D4 row and "What was built" quote "closed-beta review" and place the footnote under the team example (code: `MEMBER_REVIEW_FOOTNOTE` "a short access review", seat win only); unnamed rewordings (Auto top-up limit term without the admin email, now under Spend alerts; merged compare seat win; home description; team example without footnote); nested-brain claim missing from the PR source table as an operator statement; "add a card" (START_PATH_NOTE) against "add a payment method"; /pricing/compare opens on the table with no outcome line, and its start note and button sit above the rows; nav "Open Console" is a second solid button; "heavy work never starves the brain" is absolute; evidence predates `9f55675` (re-verify on the hand at the final head).
+Operator decision raised: the home H1 leads with AGRO open source, not the Console outcome (G1, G2, G3, G5, G7, G10). Waitlist and seat capacity are in the free-tier docs only (G1, G6, G9, G10).
+Rejected findings: "$0.05 cold" lines (divergence 6, pre-existing master lines); "short" review has no source (operator statement, decision 7); docs Markdown literals "$10" and "12 free hours" (docs-drift check covers them).
+Decision: continue (fix round, then round 2 under v9).
