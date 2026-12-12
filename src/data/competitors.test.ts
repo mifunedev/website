@@ -11,7 +11,9 @@ import {
   largerDiskAt4Gb,
   MIFUNE_PROVIDER_ID,
   mifuneVerdict,
+  mifuneWins,
   SCENARIO_ID_PATTERN,
+  teamExample,
   type CompetitorData,
 } from "./competitors.ts";
 
@@ -295,6 +297,54 @@ test("provider names join with commas and a final and", () => {
     joinNames(largerDiskAt4Gb(data).map((provider) => provider.name)),
     "exe.dev Personal, boat and DigitalOcean Basic with self-hosted AGRO",
   );
+});
+
+test("the compare page team example and wins hold the approved copy", () => {
+  const scenarios = buildComparison(data, examples);
+  const team =
+    "three teammates on one 4 GB brain and 150 h of hands pay $42.42 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h.";
+  assert.equal(teamExample(scenarios), team);
+  const footnote = "Each member joins through closed-beta review.";
+  assert.deepEqual(mifuneWins(scenarios), [
+    {
+      lead: "A managed AGRO workspace",
+      detail: "Mifune operates it, and you operate your agents and repositories.",
+    },
+    { lead: "No fixed monthly fee", detail: "" },
+    {
+      lead: "No per-seat fee",
+      detail: "invite your whole team free, one shared wallet.",
+      note: footnote,
+    },
+    {
+      lead: "Team example",
+      detail: team,
+      note: footnote,
+      links: [
+        { href: "#compare-heading", label: "See the compare table" },
+        {
+          href: "/docs/console/organizations#invite-a-member-by-email",
+          label: "Member invite docs",
+        },
+      ],
+    },
+    { lead: "Prepaid credit that never expires", detail: "" },
+    {
+      lead: "A dedicated VM for each node",
+      detail: "with 20 to 25 GB of disk.",
+    },
+    {
+      lead: "Idle auto-pause",
+      detail: "a paused node stops compute and keeps its disk.",
+      links: [
+        { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
+      ],
+    },
+    {
+      lead: "A way out",
+      detail: "move the workspace to self-hosted AGRO.",
+    },
+  ]);
 });
 
 test("the public data holds no score, rank, or weight", () => {

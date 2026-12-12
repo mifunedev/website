@@ -1,14 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   autoPausedBrainExample,
   autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
   billingSourcePhrase,
+  CLOUD_SERVICE_DESCRIPTION,
   compareStartPath,
+  DEPLOYMENT_PLANNING,
   eightGbMonthEstimate,
   homeConsoleCard,
+  homeFactoryCopy,
   homeMetaDescription,
   MEMBER_REVIEW_FOOTNOTE,
   MONTHLY_PLAN_COPY,
@@ -136,6 +140,64 @@ test("the plan copy states the trial, the seat line, and the member review footn
     );
   }
   assert.equal(MEMBER_REVIEW_FOOTNOTE, "Each member joins through closed-beta review.");
+});
+
+test("the home factory band pins its heading, three roles, and docs links", () => {
+  assert.deepEqual(homeFactoryCopy(), {
+    eyebrow: "Mifune Console",
+    heading: "One brain plans. Hands do the work.",
+    roles: [
+      {
+        title: "Brain",
+        description:
+          "your persistent workspace, 4 GB or larger, with an editor in the browser.",
+      },
+      {
+        title: "Hands",
+        description:
+          "the brain creates a 2 GB to 64 GB node for each task, then deletes it or keeps it for one repository.",
+      },
+      {
+        title: "You",
+        description:
+          "open each hand from the brain page. Pay while agents work: an idle brain pauses.",
+      },
+    ],
+    links: [
+      { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
+      { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
+    ],
+  });
+});
+
+test("services deployment planning pins its text and proof links", () => {
+  assert.deepEqual(DEPLOYMENT_PLANNING, {
+    title: "Deployment planning",
+    description:
+      "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget.",
+    links: [
+      { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
+      { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
+    ],
+  });
+});
+
+test("the cloud service schema description names brain, hands, and auto-pause", () => {
+  assert.equal(
+    CLOUD_SERVICE_DESCRIPTION,
+    "A managed AGRO workspace for coding agents: a brain plans, hands run the work, idle nodes auto-pause.",
+  );
+  const schemaSource = readFileSync(
+    new URL("../lib/schema.ts", import.meta.url),
+    "utf8",
+  );
+  const cloudService = schemaSource.slice(
+    schemaSource.indexOf("export function cloudServiceSchema"),
+  );
+  assert.match(
+    cloudService.slice(0, cloudService.indexOf("\n}\n")),
+    /description: CLOUD_SERVICE_DESCRIPTION,/,
+  );
 });
 
 test("the pricing description names auto-pause and the seat line after the first sentence", () => {

@@ -8,7 +8,6 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { billingExamples } from "@/config/billing-scenarios";
 import {
-  cloudNodePlans,
   countWord,
   planBySpec,
   TOP_UP_AMOUNTS_USD,
@@ -17,13 +16,13 @@ import competitorData from "@/data/competitors.v1.json";
 import {
   buildComparison,
   cheaperInEveryWorkload,
-  formatCents,
   joinNames,
   largerDiskAt4Gb,
   MIFUNE_PROVIDER_ID,
+  mifuneWins as buildMifuneWins,
   type CompetitorData,
+  type FitLine,
 } from "@/data/competitors";
-import { MEMBER_REVIEW_FOOTNOTE } from "@/config/pricing-copy";
 import { breadcrumbSchema, cloudServiceSchema } from "@/lib/schema";
 import FooterSection from "@/sections/FooterSection";
 
@@ -60,81 +59,12 @@ const providerNames = (providers: { name: string }[]) =>
   joinNames(providers.map((provider) => provider.name));
 const cheaperEverywhere = cheaperInEveryWorkload(scenarios);
 const largerDisk = largerDiskAt4Gb(data);
-const includedDiskSizes = cloudNodePlans.map((plan) => plan.diskGb);
 const smallestPackUsd = TOP_UP_AMOUNTS_USD[0];
-
-type DocsLink = { href: string; label: string };
-
-type FitLine = {
-  lead: string;
-  detail: string;
-  note?: string;
-  links?: DocsLink[];
-};
 
 const docsLinkClassName =
   "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
-const TEAM_SIZE = 3;
-const TEAM_SCENARIO_ID = "brain-4gb-730h-plus-hands-150h";
-const SEAT_PROVIDER_ID = "boat";
-
-function teamExample(): string {
-  const scenario = scenarios.find(({ id }) => id === TEAM_SCENARIO_ID);
-  const mifune = scenario?.rows.find(
-    ({ provider }) => provider.id === MIFUNE_PROVIDER_ID,
-  );
-  const seatProvider = alternatives.find(({ id }) => id === SEAT_PROVIDER_ID);
-  if (!scenario || !mifune || seatProvider?.pricing.model !== "seat-allowance") {
-    throw new Error(`No team example for ${TEAM_SCENARIO_ID}`);
-  }
-  const [brain, ...hands] = scenario.workload.nodes;
-  const handHours = hands.reduce((total, node) => total + node.hours, 0);
-  const teamWord = countWord(TEAM_SIZE);
-  const seatUsd = TEAM_SIZE * seatProvider.pricing.seatMonthlyUsd;
-  const seatHours = TEAM_SIZE * seatProvider.pricing.includedDefaultHours;
-  return `${teamWord} teammates on one ${brain.memoryGb} GB brain and ${handHours} h of hands pay ${formatCents(mifune.cost.newCashCents)} for ${brain.hours + handHours} h on Mifune Console, no per-seat fee. ${teamWord.charAt(0).toUpperCase()}${teamWord.slice(1)} ${seatProvider.name} seats cost at least $${seatUsd} and include ${seatHours.toLocaleString("en-US")} h.`;
-}
-
-const mifuneWins: FitLine[] = [
-  {
-    lead: "A managed AGRO workspace",
-    detail: "Mifune operates it, and you operate your agents and repositories.",
-  },
-  { lead: "No fixed monthly fee", detail: "" },
-  {
-    lead: "No per-seat fee",
-    detail: "invite your whole team free, one shared wallet.",
-  },
-  {
-    lead: "Team example",
-    detail: teamExample(),
-    note: MEMBER_REVIEW_FOOTNOTE,
-    links: [
-      { href: "#compare-heading", label: "See the compare table" },
-      {
-        href: "/docs/console/organizations#invite-a-member-by-email",
-        label: "Member invite docs",
-      },
-    ],
-  },
-  { lead: "Prepaid credit that never expires", detail: "" },
-  {
-    lead: "A dedicated VM for each node",
-    detail: `with ${Math.min(...includedDiskSizes)} to ${Math.max(...includedDiskSizes)} GB of disk.`,
-  },
-  {
-    lead: "Idle auto-pause",
-    detail: "a paused node stops compute and keeps its disk.",
-    links: [
-      { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
-    ],
-  },
-  {
-    lead: "A way out",
-    detail: "move the workspace to self-hosted AGRO.",
-  },
-];
+const mifuneWins = buildMifuneWins(scenarios);
 
 const lookElsewhere: FitLine[] = [
   ...(cheaperEverywhere.length > 0

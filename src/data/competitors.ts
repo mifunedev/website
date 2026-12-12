@@ -1,8 +1,15 @@
 import {
+  cloudNodePlans,
+  countWord,
   planBySpec,
   TOP_UP_AMOUNTS_USD,
   type NodeSpec,
 } from "../config/cloud-pricing.ts";
+import {
+  MEMBER_REVIEW_FOOTNOTE,
+  NODE_LIFECYCLE_DOCS_LINK,
+  type CopyLink,
+} from "../config/pricing-copy.ts";
 import {
   CAP_PUBLISHED,
   CAPPED_SCENARIO_ID,
@@ -367,4 +374,76 @@ export function largerDiskAt4Gb(data: CompetitorData): Provider[] {
     const diskGb = publishedDiskGb(provider.pricing, DISK_COMPARISON_MEMORY_GB);
     return diskGb !== null && diskGb > mifuneDiskGb;
   });
+}
+
+export type FitLine = {
+  lead: string;
+  detail: string;
+  note?: string;
+  links?: CopyLink[];
+};
+
+const TEAM_SIZE = 3;
+const TEAM_SCENARIO_ID = "brain-4gb-730h-plus-hands-150h";
+const SEAT_PROVIDER_ID = "boat";
+
+export function teamExample(scenarios: ComparisonScenario[]): string {
+  const scenario = scenarios.find(({ id }) => id === TEAM_SCENARIO_ID);
+  const mifune = scenario?.rows.find(
+    ({ provider }) => provider.id === MIFUNE_PROVIDER_ID,
+  );
+  const seatProvider = scenario?.rows.find(
+    ({ provider }) => provider.id === SEAT_PROVIDER_ID,
+  )?.provider;
+  if (!scenario || !mifune || seatProvider?.pricing.model !== "seat-allowance") {
+    throw new Error(`No team example for ${TEAM_SCENARIO_ID}`);
+  }
+  const [brain, ...hands] = scenario.workload.nodes;
+  const handHours = hands.reduce((total, node) => total + node.hours, 0);
+  const teamWord = countWord(TEAM_SIZE);
+  const seatUsd = TEAM_SIZE * seatProvider.pricing.seatMonthlyUsd;
+  const seatHours = TEAM_SIZE * seatProvider.pricing.includedDefaultHours;
+  return `${teamWord} teammates on one ${brain.memoryGb} GB brain and ${handHours} h of hands pay ${formatCents(mifune.cost.newCashCents)} for ${brain.hours + handHours} h on Mifune Console, no per-seat fee. ${teamWord.charAt(0).toUpperCase()}${teamWord.slice(1)} ${seatProvider.name} seats cost at least $${seatUsd} and include ${seatHours.toLocaleString("en-US")} h.`;
+}
+
+export function mifuneWins(scenarios: ComparisonScenario[]): FitLine[] {
+  const includedDiskSizes = cloudNodePlans.map((plan) => plan.diskGb);
+  return [
+    {
+      lead: "A managed AGRO workspace",
+      detail: "Mifune operates it, and you operate your agents and repositories.",
+    },
+    { lead: "No fixed monthly fee", detail: "" },
+    {
+      lead: "No per-seat fee",
+      detail: "invite your whole team free, one shared wallet.",
+      note: MEMBER_REVIEW_FOOTNOTE,
+    },
+    {
+      lead: "Team example",
+      detail: teamExample(scenarios),
+      note: MEMBER_REVIEW_FOOTNOTE,
+      links: [
+        { href: "#compare-heading", label: "See the compare table" },
+        {
+          href: "/docs/console/organizations#invite-a-member-by-email",
+          label: "Member invite docs",
+        },
+      ],
+    },
+    { lead: "Prepaid credit that never expires", detail: "" },
+    {
+      lead: "A dedicated VM for each node",
+      detail: `with ${Math.min(...includedDiskSizes)} to ${Math.max(...includedDiskSizes)} GB of disk.`,
+    },
+    {
+      lead: "Idle auto-pause",
+      detail: "a paused node stops compute and keeps its disk.",
+      links: [NODE_LIFECYCLE_DOCS_LINK],
+    },
+    {
+      lead: "A way out",
+      detail: "move the workspace to self-hosted AGRO.",
+    },
+  ];
 }

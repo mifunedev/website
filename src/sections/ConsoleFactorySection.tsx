@@ -1,28 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { homeFactoryCopy } from "@/config/pricing-copy";
 
-const roles = [
-  {
-    title: "Brain",
-    description:
-      "your persistent workspace, 4 GB or larger, with an editor in the browser.",
-  },
-  {
-    title: "Hands",
-    description:
-      "the brain creates a 2 GB to 64 GB node for each task, then deletes it or keeps it for one repository.",
-  },
-  {
-    title: "You",
-    description:
-      "open each hand from the brain page. Pay while agents work: an idle brain pauses.",
-  },
-];
-
-const links = [
-  { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
-  { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
-];
+const { eyebrow, heading, roles, links } = homeFactoryCopy();
 
 const linkClassName =
   "inline-flex min-h-11 items-center gap-2 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -35,13 +15,13 @@ export default function ConsoleFactorySection() {
     >
       <div className="relative mx-auto max-w-6xl">
         <p className="mb-4 font-montserrat text-sm font-medium uppercase tracking-[0.22em] text-oh-accent">
-          Mifune Console
+          {eyebrow}
         </p>
         <h2
           id="console-factory-heading"
           className="max-w-3xl text-balance font-montserrat text-4xl font-bold leading-tight tracking-tight text-oh-ink sm:text-5xl sm:leading-none"
         >
-          One brain plans. Hands do the work.
+          {heading}
         </h2>
 
         <ol className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3">

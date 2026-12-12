@@ -4,7 +4,11 @@ import TopNavBar from "@/components/nav/TopNavBar";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { monthlyPlansEnabled } from "@/config/features";
-import { supportStartPath } from "@/config/pricing-copy";
+import {
+  DEPLOYMENT_PLANNING,
+  type SupportArea,
+  supportStartPath,
+} from "@/config/pricing-copy";
 import { breadcrumbSchema, supportServiceSchema } from "@/lib/schema";
 import CTASection from "@/sections/CTASection";
 import FooterSection from "@/sections/FooterSection";
@@ -15,13 +19,11 @@ const heroFacts = [
   "We agree on scope before work starts.",
 ];
 
-const supportAreas = [
-  {
-    icon: Waypoints,
-    title: "Deployment planning",
-    description:
-      "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget.",
-  },
+const docsLinkClassName =
+  "decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-montserrat text-sm font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+
+const supportAreas: (SupportArea & { icon: typeof Waypoints })[] = [
+  { icon: Waypoints, ...DEPLOYMENT_PLANNING },
   {
     icon: Code2,
     title: "Implementation and integration",
@@ -158,6 +160,19 @@ export default function ServicesPage() {
                     <p className="mt-3 flex-1 font-montserrat text-sm leading-relaxed text-muted-foreground">
                       {area.description}
                     </p>
+                    {area.links ? (
+                      <span className="mt-2 flex flex-wrap gap-x-6">
+                        {area.links.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            className={docsLinkClassName}
+                          >
+                            {link.label} <span aria-hidden="true">→</span>
+                          </Link>
+                        ))}
+                      </span>
+                    ) : null}
                   </article>
                 );
               })}

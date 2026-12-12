@@ -5,6 +5,7 @@ import {
   AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
   BRAIN_PRESET_SPEC,
   cappedPlans,
+  cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   countWord,
   DISK_SIZE_STEP_GB,
@@ -285,6 +286,73 @@ export function autoPausedBrainExampleSentence(): string {
 }
 
 export const MEMBER_REVIEW_FOOTNOTE = "Each member joins through closed-beta review.";
+
+export type CopyLink = { href: string; label: string };
+
+export const BRAIN_AND_HANDS_DOCS_LINK: CopyLink = {
+  href: "/docs/console/nodes#brain-and-hands",
+  label: "Brain and hands docs",
+};
+
+export const NODE_LIFECYCLE_DOCS_LINK: CopyLink = {
+  href: "/docs/console/nodes#lifecycle",
+  label: "Node lifecycle docs",
+};
+
+export type FactoryRole = { title: string; description: string };
+
+export type HomeFactoryCopy = {
+  eyebrow: string;
+  heading: string;
+  roles: FactoryRole[];
+  links: CopyLink[];
+};
+
+export function homeFactoryCopy(): HomeFactoryCopy {
+  const brainPlan = planBySpec(BRAIN_PRESET_SPEC);
+  const bySize = [...cloudNodePlans].sort((a, b) => a.ramGb - b.ramGb);
+  const smallestPlan = bySize[0];
+  const largestPlan = bySize[bySize.length - 1];
+  return {
+    eyebrow: "Mifune Console",
+    heading: "One brain plans. Hands do the work.",
+    roles: [
+      {
+        title: "Brain",
+        description: `your persistent workspace, ${brainPlan.label} or larger, with an editor in the browser.`,
+      },
+      {
+        title: "Hands",
+        description: `the brain creates a ${smallestPlan.label} to ${largestPlan.label} node for each task, then deletes it or keeps it for one repository.`,
+      },
+      {
+        title: "You",
+        description:
+          "open each hand from the brain page. Pay while agents work: an idle brain pauses.",
+      },
+    ],
+    links: [
+      BRAIN_AND_HANDS_DOCS_LINK,
+      { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
+    ],
+  };
+}
+
+export type SupportArea = {
+  title: string;
+  description: string;
+  links?: CopyLink[];
+};
+
+export const DEPLOYMENT_PLANNING: SupportArea = {
+  title: "Deployment planning",
+  description:
+    "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget.",
+  links: [BRAIN_AND_HANDS_DOCS_LINK, NODE_LIFECYCLE_DOCS_LINK],
+};
+
+export const CLOUD_SERVICE_DESCRIPTION =
+  "A managed AGRO workspace for coding agents: a brain plans, hands run the work, idle nodes auto-pause.";
 
 function homePaidPaths(monthlyPlans: boolean): string {
   const payg = `Pay-As-You-Go from $${minTopUpUsd}`;
