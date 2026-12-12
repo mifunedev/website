@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Check,
   Code2,
+  ExternalLink,
   Settings,
   ShieldCheck,
   Waypoints,
@@ -13,10 +14,12 @@ import JsonLd from "@/components/seo/JsonLd";
 import SupportScopePreview from "@/components/support/SupportScopePreview";
 import { SITE_URL } from "@/config/app";
 import { monthlyPlansEnabled } from "@/config/features";
+import { OFFERING_URLS } from "@/config/offerings";
 import {
+  compareStartPath,
+  consoleStartLink,
   DEPLOYMENT_PLANNING,
   type SupportArea,
-  supportStartPath,
 } from "@/config/pricing-copy";
 import { breadcrumbSchema, supportServiceSchema } from "@/lib/schema";
 import CTASection from "@/sections/CTASection";
@@ -88,6 +91,8 @@ const engagementSteps = [
 ];
 
 export default function ServicesPage() {
+  const startLink = consoleStartLink();
+
   return (
     <>
       <JsonLd data={supportServiceSchema()} />
@@ -124,8 +129,9 @@ export default function ServicesPage() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
-                Mifune engineers plan, implement, integrate, troubleshoot, and
-                hand off your Console deployment with your team.
+                Mifune Console runs dedicated cloud VMs for coding agents. Our
+                engineers plan, implement, integrate, troubleshoot, and hand off
+                your deployment with your team.
               </p>
 
               <ul className="mt-6 space-y-2.5">
@@ -161,7 +167,21 @@ export default function ServicesPage() {
               </div>
 
               <p className="mt-5 max-w-xl font-montserrat text-sm leading-relaxed text-foreground/75">
-                {supportStartPath(monthlyPlansEnabled())}
+                No Console account?{" "}
+                <a
+                  href={OFFERING_URLS.cloud}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={docsLinkClassName}
+                >
+                  {startLink.label}
+                  <ExternalLink
+                    className="h-3.5 w-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                . {compareStartPath(monthlyPlansEnabled())}
               </p>
             </div>
 
@@ -301,7 +321,7 @@ export default function ServicesPage() {
               </div>
               <a
                 href="#deploy"
-                className="inline-flex min-h-10 shrink-0 items-center gap-1.5 font-montserrat text-sm font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-montserrat text-sm font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
               >
                 Start a conversation
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -310,7 +330,11 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <CTASection referrer="support-page-deployment-form" freeHoursFirst />
+        <CTASection
+          referrer="support-page-deployment-form"
+          freeHoursFirst
+          hideSupportLink
+        />
       </main>
       <FooterSection />
     </>

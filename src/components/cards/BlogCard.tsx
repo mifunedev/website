@@ -117,7 +117,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           <Link
             href={`/blog/${post.slug}`}
             aria-label={`Read ${post.title}`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-foreground/75 transition-colors group-hover:border-green-500/45 group-hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="inline-flex h-11 w-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-foreground/75 transition-colors group-hover:border-green-500/45 group-hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

@@ -14,6 +14,15 @@ import {
   PauseCircle,
   Terminal,
 } from "lucide-react";
+import {
+  formatCapUsd,
+  formatHourlyUsd,
+  FREE_TIER_STARTER_HOURS,
+  fullHourUsd,
+  monthlyRunningCapUsd,
+  planBySpec,
+  TOP_UP_AMOUNTS_USD,
+} from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
@@ -22,11 +31,25 @@ import {
   homeConsoleCard,
   homeFactoryCopy,
 } from "@/config/pricing-copy";
-import { AgentLogo, AGENTS } from "@/sections/AgentPickerSection";
+import {
+  AgentLogo,
+  AGENTS,
+  DOCS_BASE_URL,
+} from "@/sections/AgentPickerSection";
 
 const FEATURED_HARNESSES = AGENTS.slice(0, 7);
 const { harnessesLabel, harnessesMoreLabel, harnessesMoreHref } =
   homeFactoryCopy();
+const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
+const brainPlan = planBySpec("n4");
+const handPlan = planBySpec("n8");
+const handMonthlyCap = monthlyRunningCapUsd(handPlan);
+const brainSpecsLabel = `${brainPlan.vcpu} vCPU · ${brainPlan.ramGb} GB RAM · ${brainPlan.diskGb} GB SSD · ${formatHourlyUsd(fullHourUsd(brainPlan))}/hr`;
+const handSpecsLabel = `${handPlan.vcpu} vCPU · ${handPlan.ramGb} GB RAM · ${handPlan.diskGb} GB SSD · ${formatHourlyUsd(fullHourUsd(handPlan))}/hr`;
+const heroCapLabel =
+  handMonthlyCap !== null
+    ? `${formatCapUsd(handMonthlyCap)}/mo ${handPlan.label} cap & spend alerts`
+    : "Monthly cap & spend alerts";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -57,7 +80,7 @@ const InstallCommand = () => {
       <button
         type="button"
         onClick={copyCommand}
-        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-3 font-montserrat text-[0.825rem] font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-3 font-montserrat text-[0.825rem] font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
       >
         {copied ? (
           <Check className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />
@@ -82,7 +105,8 @@ const focusRingClassName =
 const PREVIEW_NODES = [
   {
     name: "brain-main",
-    meta: "4 GB RAM · Brain",
+    role: "Brain",
+    specs: brainSpecsLabel,
     status: "Running",
     statusTone: "active",
     detail: "Supervisor + browser editor",
@@ -90,7 +114,8 @@ const PREVIEW_NODES = [
   },
   {
     name: "hand-dev-api",
-    meta: "8 GB RAM · Hand",
+    role: "Hand",
+    specs: handSpecsLabel,
     status: "Paused",
     statusTone: "paused",
     detail: "Wake on request · Compute stopped",
@@ -98,7 +123,8 @@ const PREVIEW_NODES = [
   },
   {
     name: "hand-prod-api",
-    meta: "8 GB RAM · Forked",
+    role: "Forked",
+    specs: handSpecsLabel,
     status: "Active",
     statusTone: "live",
     detail: "app.example.dev · Custom domain",
@@ -181,9 +207,12 @@ function ConsoleHeroPreview() {
                         {node.name}
                       </span>
                       <span className="font-mono text-xs font-medium text-foreground/70">
-                        {node.meta}
+                        {node.role}
                       </span>
                     </div>
+                    <p className="font-mono text-[11px] font-medium text-foreground/70">
+                      {node.specs}
+                    </p>
                     <p className="truncate font-montserrat text-xs text-foreground/70">
                       {detailText}
                     </p>
@@ -204,7 +233,7 @@ function ConsoleHeroPreview() {
                     type="button"
                     onClick={() => setDevRunning((running) => !running)}
                     aria-pressed={devRunning}
-                    className={`flex w-full items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs transition-all hover:border-green-500/50 hover:bg-background dark:bg-background/75 ${focusRingClassName}`}
+                    className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs transition-all hover:border-green-500/50 hover:bg-background dark:bg-background/75 ${focusRingClassName}`}
                   >
                     {rowContent}
                   </button>
@@ -225,7 +254,7 @@ function ConsoleHeroPreview() {
                 className="h-3.5 w-3.5 text-oh-accent"
                 aria-hidden="true"
               />
-              Monthly cap &amp; spend alerts
+              {heroCapLabel}
             </span>
             <span className="inline-flex items-center gap-1 font-mono font-medium text-oh-accent">
               <Bell className="h-3 w-3" aria-hidden="true" />
@@ -306,8 +335,8 @@ const HeroSection = () => {
                 {FEATURED_HARNESSES.map((harness) => (
                   <Link
                     key={harness.name}
-                    href={harnessesMoreHref}
-                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-border bg-background/85 px-2.5 py-1 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent ${focusRingClassName}`}
+                    href={`${DOCS_BASE_URL}${harness.docsPath}`}
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-background/85 px-2.5 py-1 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent ${focusRingClassName}`}
                   >
                     <AgentLogo
                       logo={harness.logo}
@@ -319,7 +348,7 @@ const HeroSection = () => {
                 ))}
                 <Link
                   href={harnessesMoreHref}
-                  className={`inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground ${focusRingClassName}`}
+                  className={`inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground ${focusRingClassName}`}
                 >
                   {harnessesMoreLabel}
                   <ArrowRight
@@ -340,6 +369,11 @@ const HeroSection = () => {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
+
+            <p className="mt-3 font-mono text-xs text-muted-foreground">
+              Short access review · {FREE_TIER_STARTER_HOURS} free hours, no
+              card · PAYG credit from ${minTopUpUsd}
+            </p>
           </motion.div>
 
           <div className="min-w-0">

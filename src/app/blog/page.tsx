@@ -13,12 +13,34 @@ import { breadcrumbSchema } from "@/lib/schema";
 import CTASection from "@/sections/CTASection";
 import FooterSection from "@/sections/FooterSection";
 
+const BLOG_DESCRIPTION =
+  "Engineering notes on running coding agents in isolated workspaces and dedicated cloud VMs, covering AGRO, Mifune Console, and unattended workflows.";
+
 export const metadata: Metadata = {
   title: "Blog",
-  description:
-    "Engineering notes on coding agents, AGRO workspaces, brain-and-hands orchestration, and lights-out cloud sandboxes from the Mifune team.",
+  description: BLOG_DESCRIPTION,
   alternates: {
     canonical: "/blog",
+  },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: "Blog | Mifune",
+    description: BLOG_DESCRIPTION,
+    images: [
+      {
+        url: "/brand/mifune/og-1200x630.png",
+        width: 1200,
+        height: 630,
+        alt: "Mifune Engineering Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Mifune",
+    description: BLOG_DESCRIPTION,
+    images: ["/brand/mifune/og-1200x630.png"],
   },
 };
 
@@ -40,8 +62,26 @@ export default function BlogIndex() {
     author: post.author,
   }));
 
+  const blogCollectionSchema = {
+    "@context": "https://schema.org",
+    "@type": ["CollectionPage", "Blog"],
+    "@id": `${SITE_URL}/blog#blog`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog` },
+    name: "Mifune Engineering Blog",
+    description: BLOG_DESCRIPTION,
+    url: `${SITE_URL}/blog`,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    blogPost: posts.slice(0, 10).map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      datePublished: post.date,
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={blogCollectionSchema} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Mifune", url: SITE_URL },
@@ -72,8 +112,9 @@ export default function BlogIndex() {
                 </span>
               </h1>
               <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
-                Deep dives on AGRO workspaces, brain-and-hands orchestration,
-                sandbox isolation, and running coding agents unattended.
+                Engineering notes on running coding agents in isolated
+                workspaces and dedicated cloud VMs, covering AGRO, Mifune
+                Console, sandbox security, and unattended workflows.
               </p>
             </div>
 

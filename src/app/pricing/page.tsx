@@ -95,11 +95,6 @@ const meter = billingMeter(monthlyPlans);
 const limits = billingLimits();
 const pausedExample = autoPausedBrainExample();
 const autoPausedBrainExampleText = autoPausedBrainExampleSentence();
-const pausedSavingsPct = Math.round(
-  ((pausedExample.alwaysOnUsd - pausedExample.autoPausedUsd) /
-    pausedExample.alwaysOnUsd) *
-    100,
-);
 
 type DocsLink = { href: string; label: string };
 
@@ -353,6 +348,14 @@ export default function PricingPage() {
                 </a>
               </div>
 
+              <p className="mt-3 font-montserrat text-sm text-foreground/75">
+                Prefer your own infrastructure?{" "}
+                <a href="#self-host" className={docsLinkClassName}>
+                  Self-host AGRO free (Apache-2.0){" "}
+                  <span aria-hidden="true">→</span>
+                </a>
+              </p>
+
               <dl className="mt-8 grid divide-y divide-border rounded-2xl border border-border bg-card/85 shadow-sm ring-1 ring-border/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {heroStats.map((stat) => (
                   <div
@@ -513,12 +516,11 @@ export default function PricingPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-oh-accent">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Auto-pause in practice ({pausedExample.label} RAM brain)
+                  Worked cost breakdown ({pausedExample.label} RAM brain)
                 </p>
                 <span className="rounded-full bg-oh-solid px-2.5 py-1 font-mono text-xs font-bold text-black">
-                  {formatUsdTotal(pausedExample.alwaysOnUsd)} →{" "}
-                  {formatUsdTotal(pausedExample.autoPausedUsd)}/mo (~
-                  {pausedSavingsPct}% saved)
+                  {formatUsdTotal(pausedExample.runningUsd)} running +{" "}
+                  {formatUsdTotal(pausedExample.pausedDiskUsd)} paused disk
                 </span>
               </div>
               <p className="mt-3 max-w-4xl font-montserrat text-sm leading-relaxed text-foreground/85 sm:text-base">
@@ -562,7 +564,8 @@ export default function PricingPage() {
         </section>
 
         <section
-          className="relative overflow-hidden border-y border-oh-rule bg-oh-paper px-4 py-20 text-oh-ink sm:py-24"
+          id="self-host"
+          className="relative scroll-mt-20 overflow-hidden border-y border-oh-rule bg-oh-paper px-4 py-20 text-oh-ink sm:py-24"
           aria-labelledby="self-host-heading"
         >
           <div
@@ -649,7 +652,11 @@ export default function PricingPage() {
           idPrefix="pricing-faq"
         />
 
-        <CTASection referrer="pricing-page-deployment-form" freeHoursFirst />
+        <CTASection
+          referrer="pricing-page-deployment-form"
+          freeHoursFirst
+          freeHoursLink={{ href: "/pricing/compare", label: "Compare workloads" }}
+        />
       </main>
       <FooterSection />
     </>

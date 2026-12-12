@@ -170,7 +170,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "Do I need an SSH key?",
       answer:
-        "No. Free nodes open in your browser with a terminal and an editor. Add an SSH key only if you want direct SSH access.",
+        "Not for free nodes: they open in your browser with a terminal and an editor, so an SSH key is optional. Paid nodes require at least one SSH key. Direct SSH to any node needs an SSH key, while agro hands over Tailscale SSH needs none.",
     },
     {
       question: "How many nodes can I run?",

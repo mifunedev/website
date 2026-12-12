@@ -12,6 +12,8 @@ import { formatDate } from "@/utils/format";
 import JsonLd from "@/components/seo/JsonLd";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/config/app";
+import CTASection from "@/sections/CTASection";
+import FooterSection from "@/sections/FooterSection";
 
 interface Props {
   params: Promise<{
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mifune.dev";
-  const defaultImage = `${siteUrl}/static/social-default.png`;
+  const defaultImage = `${siteUrl}/brand/mifune/og-1200x630.png`;
 
   let imageUrl = post.socialImage || defaultImage;
 
@@ -125,14 +127,14 @@ export default async function BlogPost({ params }: Props) {
                 {post.categories.map((cat) => (
                   <span
                     key={cat}
-                    className="rounded-full border border-green-500/20 bg-green-500/10 px-2 py-1 font-space text-xs font-bold text-green-500"
+                    className="rounded-full border border-green-500/20 bg-green-500/10 px-2.5 py-1 font-space text-xs font-bold text-oh-accent"
                   >
                     {cat}
                   </span>
                 ))}
               </div>
             )}
-            <h1 className="font-cormorant mb-6 text-4xl font-light tracking-tight text-foreground md:text-5xl">
+            <h1 className="font-space mb-6 text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
               {post.title}
             </h1>
 
@@ -143,7 +145,7 @@ export default async function BlogPost({ params }: Props) {
                   href={author.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mr-6 flex items-center hover:text-green-500"
+                  className="mr-6 flex items-center hover:text-oh-accent"
                 >
                   <Image
                     src={author.imageUrl}
@@ -181,7 +183,7 @@ export default async function BlogPost({ params }: Props) {
               This post is archived and can be out of date.{" "}
               <Link
                 href="/blog"
-                className="font-medium text-foreground underline underline-offset-4 hover:text-green-500"
+                className="font-medium text-foreground underline underline-offset-4 hover:text-oh-accent"
               >
                 Read current posts
               </Link>
@@ -201,7 +203,9 @@ export default async function BlogPost({ params }: Props) {
             <MarkdownContent content={post.content} />
           </div>
         </article>
+        <CTASection referrer="blog-post-deployment-form" freeHoursFirst />
       </main>
+      <FooterSection />
     </>
   );
 }

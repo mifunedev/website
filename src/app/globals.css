@@ -327,8 +327,8 @@
   }
 
   .blog-content h2,
-  h4,
-  h3 {
+  .blog-content h3,
+  .blog-content h4 {
     font-weight: 700;
     font-size: 1.5rem;
   }

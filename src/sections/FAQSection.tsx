@@ -130,7 +130,7 @@ const inlineLinkClassName =
   "font-medium text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 const pillLinkClassName =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-border bg-background/70 px-3 py-1.5 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-background/70 px-3 py-1.5 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 function renderInlineLink(rule: InlineRule, key: string): ReactNode {
   if (rule.external) {
@@ -335,7 +335,7 @@ export default function FAQSection({
           <button
             type="button"
             onClick={toggleAll}
-            className="mt-5 inline-flex min-h-9 items-center rounded-lg border border-border bg-card px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground/80 transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="mt-5 inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-3.5 py-1.5 font-mono text-xs font-semibold text-foreground/80 transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
           >
             {allOpen ? "Collapse all" : "Expand all"}
           </button>
