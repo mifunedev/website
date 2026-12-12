@@ -1,6 +1,7 @@
 import { ArrowRight, Check, Cpu, Globe, Layers } from "lucide-react";
 import Link from "next/link";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
+import BrainAndHandsGraphic from "@/components/mocks/BrainAndHandsGraphic";
 import { homeFactoryCopy, START_PATH_NOTE } from "@/config/pricing-copy";
 import { AgentLogo, AGENTS } from "@/sections/AgentPickerSection";
 
@@ -50,7 +51,9 @@ export default function ConsoleFactorySection() {
           </p>
         </div>
 
-        <ol className="mt-10 grid list-none gap-5 p-0 md:grid-cols-3">
+        <BrainAndHandsGraphic />
+
+        <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-3">
           {roles.map((role, index) => {
             const Icon =
               ROLE_ICONS[role.title as keyof typeof ROLE_ICONS] ?? Cpu;
