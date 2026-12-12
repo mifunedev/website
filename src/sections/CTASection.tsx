@@ -234,7 +234,11 @@ export default function CTASection({
             <button
               type="submit"
               disabled={controlsDisabled}
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-oh-solid px-6 py-3 font-montserrat text-base font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-oh-raised disabled:cursor-not-allowed disabled:opacity-60"
+              className={`inline-flex min-h-11 w-full items-center justify-center rounded-xl px-6 py-3 font-montserrat text-base font-semibold transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-oh-raised disabled:cursor-not-allowed disabled:opacity-60 ${
+                freeHoursFirst
+                  ? "hover:border-oh-accent/50 border border-oh-rule bg-oh-paper text-oh-ink hover:text-oh-accent-raised"
+                  : "bg-oh-solid text-black hover:bg-green-400"
+              }`}
             >
               {successful
                 ? "Request sent"

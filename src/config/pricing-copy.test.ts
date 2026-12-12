@@ -7,6 +7,7 @@ import {
   billingLimits,
   billingMeter,
   billingSourcePhrase,
+  buyCreditLink,
   CLOUD_SERVICE_DESCRIPTION,
   compareStartPath,
   consoleStartLink,
@@ -161,8 +162,12 @@ test("one start path: a short review, the free hours, then a card and the minimu
   assert.equal(planCards(false)[0].name, "Free tier");
   assert.equal(
     START_PATH_NOTE,
-    "Short review, then 12 free hours. When they run out, add a card and buy credit from $10.",
+    "Short review: a closed-beta application about how you plan to use the Console. Then 12 free hours. When they run out, add a card and buy credit from $10.",
   );
+  assert.deepEqual(buyCreditLink(), {
+    href: consoleStartLink().href,
+    label: "Add a payment method and buy credit from $10",
+  });
   assert.equal(
     PAYMENT_METHOD_SENTENCE,
     "Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.",
@@ -275,6 +280,8 @@ function allCopy(monthlyPlans: boolean): string[] {
     ...billingLimits().flatMap((limit) => Object.values(limit)),
     supportStartPath(monthlyPlans),
     compareStartPath(monthlyPlans),
+    START_PATH_NOTE,
+    buyCreditLink().label,
   ];
 }
 

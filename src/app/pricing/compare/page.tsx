@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import CompareTable, {
   PublishedTerms,
@@ -12,6 +13,7 @@ import {
   planBySpec,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
+import { consoleStartLink } from "@/config/pricing-copy";
 import competitorData from "@/data/competitors.v1.json";
 import {
   buildComparison,
@@ -219,6 +221,9 @@ export default function ComparePage() {
               ))}
             </ul>
             <PublishedTerms rows={scenarios[0].rows} />
+            <div className="mt-10">
+              <ConsoleStartButton link={consoleStartLink()} />
+            </div>
           </div>
         </section>
       </main>

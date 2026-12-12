@@ -4,7 +4,7 @@ title: "Free tier"
 
 # Free tier
 
-Mifune gives each new account of the [Mifune Console](/docs) one short access review, for free and paid use. You do not need a credit card.
+Mifune gives each new account of the [Mifune Console](/docs) one short access review, for free and paid use. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card.
 
 ## What the free tier includes
 

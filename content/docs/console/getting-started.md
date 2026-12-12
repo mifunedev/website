@@ -4,7 +4,7 @@ title: "Getting started"
 
 # Getting started
 
-This guide takes you from sign-in to a running free node. You need a GitHub account. Mifune gives each new account one short access review. You do not need a credit card. An SSH key is optional for browser free nodes, and required for direct SSH to the public address of a node. `agro hands` on a brain in the same tailnet reaches a console hand over Tailscale SSH with no key.
+This guide takes you from sign-in to a running free node. You need a GitHub account. Mifune gives each new account one short access review. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card. When the 12 free hours run out, add a payment method and buy at least $10 of credit. An SSH key is optional for browser free nodes, and required for direct SSH to the public address of a node. `agro hands` on a brain in the same tailnet reaches a console hand over Tailscale SSH with no key.
 
 ## Sign in with GitHub
 
@@ -103,3 +103,5 @@ Run each command in a terminal on the node host. Use the terminal of the browser
 8. To start a project, tell your agent to clone a repository into a worktree. Then add the worktree folder to your editor.
 
 AI usage is not included in the node price. Each agent uses your own account with your AI provider, and that provider bills you directly.
+
+To add a payment method and buy credit after the free hours, read [Billing](/docs/console/billing).

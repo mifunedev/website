@@ -3,9 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
-import { monthlyPlansEnabled } from "@/config/features";
+import ConsoleStartButton from "@/components/ConsoleStartButton";
 import { OFFERING_URLS } from "@/config/offerings";
-import { compareStartPath, consoleStartLink } from "@/config/pricing-copy";
+import {
+  buyCreditLink,
+  consoleStartLink,
+  START_PATH_NOTE,
+} from "@/config/pricing-copy";
 import {
   formatCents,
   MIFUNE_PROVIDER_ID,
@@ -298,7 +302,7 @@ export default function CompareTable({
         </a>
       </div>
       <p className="mt-3 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
-        {compareStartPath(monthlyPlansEnabled())}{" "}
+        {START_PATH_NOTE}{" "}
         <Link
           href="/pricing"
           className={`decoration-oh-accent/40 inline-flex min-h-11 items-center gap-1 rounded-md font-semibold text-oh-accent underline underline-offset-4 transition-colors hover:text-foreground ${focusRing}`}
@@ -343,6 +347,10 @@ export default function CompareTable({
           </ul>
         </details>
       ) : null}
+
+      <div className="mt-6">
+        <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
+      </div>
     </div>
   );
 }

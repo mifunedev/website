@@ -55,7 +55,7 @@ const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
 
-export const START_PATH_NOTE = `Short review, then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a card and buy credit from $${minTopUpUsd}.`;
+export const START_PATH_NOTE = `Short review: a closed-beta application about how you plan to use the Console. Then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a card and buy credit from $${minTopUpUsd}.`;
 
 export const PAYMENT_METHOD_SENTENCE =
   "Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.";
@@ -459,6 +459,13 @@ const freeTierCard: PlanCard = {
 
 export function consoleStartLink(): CopyLink {
   return { href: OFFERING_URLS.cloud, label: freeTierCard.cta };
+}
+
+export function buyCreditLink(): CopyLink {
+  return {
+    href: OFFERING_URLS.cloud,
+    label: `Add a payment method and buy credit from $${minTopUpUsd}`,
+  };
 }
 
 function starterHoursThenPaid(monthlyPlans: boolean): string {

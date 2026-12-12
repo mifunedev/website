@@ -17,6 +17,7 @@ import {
   autoPausedBrainExampleSentence,
   billingLimits,
   billingMeter,
+  buyCreditLink,
   consoleStartLink,
   MEMBER_REVIEW_FOOTNOTE,
   paygCardCopy,
@@ -226,19 +227,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
             {payg.summary}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <a
-              href={OFFERING_URLS.cloud}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              Buy Pay-As-You-Go credit
-              <ExternalLink
-                className="h-4 w-4 shrink-0"
-                aria-hidden="true"
-              />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+            <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
             <span className="font-mono text-xs text-muted-foreground">
               Up to {PAID_NODE_LIMIT_PER_ORG} paid nodes by default (more on request)
             </span>
