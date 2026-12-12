@@ -338,7 +338,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
       {
         title: "You",
         description:
-          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. A paused hand stops compute, and idle nodes pause.",
+          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. Publish its app on your own custom domain. A paused hand stops compute, and idle nodes pause.",
       },
     ],
     links: [
@@ -357,7 +357,7 @@ export type SupportArea = {
 export const DEPLOYMENT_PLANNING: SupportArea = {
   title: "Deployment planning",
   description:
-    "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget.",
+    "Plan your brain, hands, node sizes, auto-pause settings, apps, and custom domains for your workflow and budget.",
   links: [BRAIN_AND_HANDS_DOCS_LINK, NODE_LIFECYCLE_DOCS_LINK],
 };
 

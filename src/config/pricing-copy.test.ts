@@ -162,7 +162,7 @@ test("the home factory band pins its heading, three roles, and docs links", () =
       {
         title: "You",
         description:
-          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. A paused hand stops compute, and idle nodes pause.",
+          "control hands from the brain or your laptop, and share them with your team. Pause, resume, or fork a hand. Publish its app on your own custom domain. A paused hand stops compute, and idle nodes pause.",
       },
     ],
     links: [
@@ -176,7 +176,7 @@ test("services deployment planning pins its text and proof links", () => {
   assert.deepEqual(DEPLOYMENT_PLANNING, {
     title: "Deployment planning",
     description:
-      "Plan your brain, hands, node sizes, and auto-pause settings for your workflow and budget.",
+      "Plan your brain, hands, node sizes, auto-pause settings, apps, and custom domains for your workflow and budget.",
     links: [
       { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
       { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },

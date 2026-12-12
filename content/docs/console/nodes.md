@@ -106,10 +106,12 @@ Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to sta
 ### A typical journey
 
 1. On the brain, create a persistent hand and build your MVP there.
-2. Use that hand as your dev environment.
-3. Run `agro hands fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and leaves the dev hand running.
+2. Use that hand as your dev environment. Serve the MVP as an [app](/docs/console/apps) at its own app URL.
+3. Run `agro hands fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and a private copy of the app, and leaves the dev hand running.
 4. Set up CI/CD for the MVP.
-5. After the app gets light traction, move parts of it to managed services.
+5. When the copy of the app on the prod hand is ready, [promote](#promote-a-fork) the app to the prod hand. The app URL then serves the prod hand.
+6. [Publish](/docs/console/apps#publish-the-app) the app, then attach your [custom domain](/docs/console/custom-domains). Each visitor opens the MVP on your own domain.
+7. After the app gets light traction, move parts of it to managed services.
 
 One machine keeps an MVP simple. The limits of freemium hosted services get in the way during development.
 
