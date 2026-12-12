@@ -103,6 +103,16 @@ Run the brain on Mifune Console, and agents drive hands after you close your lap
 
 Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to start the hand again, or `agro hands fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
 
+### A typical journey
+
+1. On the brain, create a persistent hand and build your MVP there.
+2. Use that hand as your dev environment.
+3. Run `agro hands fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and leaves the dev hand running.
+4. Set up CI/CD for the MVP.
+5. After the app gets light traction, move parts of it to managed services.
+
+One machine keeps an MVP simple. The limits of freemium hosted services get in the way during development.
+
 ### How the factory runs
 
 The brain runs one main [Herdr](/docs/agro/integrations/herdr) workspace. A supervisor runs in one tab, and you talk only to the supervisor. The supervisor opens an `advisor-*` tab for each task and a `dev-*` tab for each development environment. Bounded monitors confirm that each advisor keeps working. When the context of an advisor fills, the supervisor waits for a clean seam. A clean seam has a committed story, green checks, no open edit, and no running worker. Then the supervisor directs a compaction and points the advisor back at the task files. Over Tailscale, you can even steer the brain by voice from your phone with a voice assistant.
