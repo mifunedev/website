@@ -16,6 +16,9 @@ Closes #152
 - [x] FACTORY-APPS: Apps and custom domains as the last mile
 - [x] FLAGS-ON: Present flagged Console features as shipped
 - [x] FACTORY-NEST: Brains compose into nested factories
+- [x] LAUNCH-COPY: Launch-state copy without hedges
+- [x] CONVERT-R1: Free-hours next step and spend alerts
+- [x] FRICTION: Frictionless start path
 
 ## What the issue asked for
 
@@ -84,7 +87,7 @@ AH is the AGRO harness at `a0f1ad4b1cc2f26cf90516fac81960e300713857` (rubric v2 
 
 1. **Docs steps use `agro hands`, not `agro node`.** Spec §7.5 copied `agro node create` / `agro node delete` from agro-console `docs/use-cases/brain-and-hands.md` at `51b0738`. AGRO removed `agro node` in 0.40.0 (`CHANGELOG.md`). `/code-review` found it; fixed in `b07d3f2`. The spec step 1 `agro auth login` is also removed (`d96fc72`): on a brain, `agro hands` uses the brain token first, and the login would leave operator credentials on a node where agents run (AGRO `docs/lifecycle-commands.md` L512-527).
 2. **The home and `/services` F2 links target `#brain-and-hands`, not `#create`.** The spec named `#create` before the D8 section existed; fixed in `a07da26` and `eff9a4f`.
-3. **S5 `/pricing` word budget: 94 words against a budget of 90.** The page uses the approved §7.2 copy word for word. That copy counts 94 words, or 101 with the term labels. The copy wins over the budget.
+3. **S5 `/pricing` word budget: 96 words against a budget of 90.** The hand run at `5365068` counts 96 words for the three original terms and the example. With the Spend alerts term from operator decision 8, it counts 126. The copy wins over the budget.
 4. **The team example links to the compare table heading (`#compare-heading`), not to its row.** `CompareTable` is a client component with no anchor for each row. The component is outside this change.
 5. **The estimator counts every unrun brain hour as paused,** not only for the "Auto-paused" button, and keeps a brain at 0 running hours (`565e4a5`). A brain node exists all month, so a 500 h brain now also shows paused disk for its 230 idle hours, after the 3 free paused days.
 6. **S6 prints 13 lines.** The L9 edit (`688de18`) rewrites three lines that already held the "$0.05 cold" storage rate on `master`: `public/llm.txt` and two test pins. The diff re-adds those lines, so the grep matches them. The change adds no new cold-price copy (D6). Five lines hold "custom domain". Operator decision 5 supersedes D10, so the copy presents custom domains as shipped. Five lines hold "spend alert" from operator decision 8. The S6 pattern predates both decisions.
