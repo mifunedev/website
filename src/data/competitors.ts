@@ -415,16 +415,14 @@ export function mifuneWins(scenarios: ComparisonScenario[]): FitLine[] {
       detail: "Mifune operates it, and you operate your agents and repositories.",
     },
     { ...BRING_YOUR_OWN_SUBSCRIPTION },
-    { lead: "No fixed monthly fee", detail: "" },
     {
-      lead: "No per-seat fee",
+      lead: "No fixed monthly fee and no per-seat fee",
       detail: "invite your whole team free, one shared wallet.",
       note: MEMBER_REVIEW_FOOTNOTE,
     },
     {
       lead: "Team example",
       detail: teamExample(scenarios),
-      note: MEMBER_REVIEW_FOOTNOTE,
       links: [
         { href: "#compare-heading", label: "See the compare table" },
         {

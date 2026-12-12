@@ -364,11 +364,12 @@ export const DEPLOYMENT_PLANNING: SupportArea = {
 export const CLOUD_SERVICE_DESCRIPTION =
   "A managed AGRO workspace for coding agents: a brain plans, hands run the work, idle nodes auto-pause.";
 
+const PREPAID_PAYG_FROM = `prepaid Pay-As-You-Go credit from $${minTopUpUsd}`;
+
 function homePaidPaths(monthlyPlans: boolean): string {
-  const payg = `Pay-As-You-Go from $${minTopUpUsd}`;
   return monthlyPlans
-    ? `plans from $${PLUS_PLAN_MONTHLY_USD}/mo or ${payg}`
-    : payg;
+    ? `plans from $${PLUS_PLAN_MONTHLY_USD}/mo or Pay-As-You-Go from $${minTopUpUsd}`
+    : PREPAID_PAYG_FROM;
 }
 
 export function homeConsoleCard(monthlyPlans: boolean): {
@@ -446,9 +447,9 @@ const freeBetaCard: PlanCard = {
 
 function starterHoursThenPaid(monthlyPlans: boolean): string {
   const paidPath = monthlyPlans
-    ? "a monthly plan or Pay-As-You-Go"
-    : "Pay-As-You-Go";
-  return `${FREE_TIER_STARTER_HOURS} one-time starter hours. Then ${paidPath}, top-ups from $${minTopUpUsd}.`;
+    ? `a monthly plan or Pay-As-You-Go, top-ups from $${minTopUpUsd}`
+    : PREPAID_PAYG_FROM;
+  return `${FREE_TIER_STARTER_HOURS} one-time starter hours. Then ${paidPath}.`;
 }
 
 export function supportStartPath(monthlyPlans: boolean): string {

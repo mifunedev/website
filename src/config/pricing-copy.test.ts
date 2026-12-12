@@ -235,7 +235,7 @@ function allCopy(monthlyPlans: boolean): string[] {
 test("the support start path names Free Beta, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     supportStartPath(false),
-    "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.",
+    "No Console account? Request Free Beta (reviewed closed beta, no card): 12 one-time starter hours. Then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.equal(
     supportStartPath(true),
@@ -246,7 +246,7 @@ test("the support start path names Free Beta, the starter hours, and the minimum
 test("the compare start path names reviewed access, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     compareStartPath(false),
-    "Reviewed closed beta, no card: 12 one-time starter hours. Then Pay-As-You-Go, top-ups from $10.",
+    "Reviewed closed beta, no card: 12 one-time starter hours. Then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.equal(
     compareStartPath(true),
@@ -265,7 +265,7 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   assert.deepEqual(homeConsoleCard(false), {
     summary:
       "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 one-time free hours, no card.",
-    price: "Then Pay-As-You-Go from $10, nodes from $0.0301/hr.",
+    price: "Then prepaid Pay-As-You-Go credit from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(false), [
     { value: "$0", label: "Free Beta, 12 one-time hours, no card" },
@@ -274,7 +274,7 @@ test("with monthly plans off, pricing copy shows only Free Beta and Pay-As-You-G
   ]);
   assert.equal(
     homeMetaDescription(false),
-    "Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then Pay-As-You-Go from $10.",
+    "Coding-agent workspaces: a brain plans, hands run the work, idle nodes auto-pause. Self-host AGRO (Apache-2.0), or use the Mifune Console: Free Beta, then prepaid Pay-As-You-Go credit from $10.",
   );
   assert.match(paygCardCopy(false).eyebrow, /^Recommended/);
   assert.equal(billingSourcePhrase(false), "your Pay-As-You-Go balance");

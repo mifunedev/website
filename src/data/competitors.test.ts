@@ -314,16 +314,14 @@ test("the compare page team example and wins hold the approved copy", () => {
       lead: "Bring your own subscription or API key",
       detail: "no token markup, no model lock-in.",
     },
-    { lead: "No fixed monthly fee", detail: "" },
     {
-      lead: "No per-seat fee",
+      lead: "No fixed monthly fee and no per-seat fee",
       detail: "invite your whole team free, one shared wallet.",
       note: footnote,
     },
     {
       lead: "Team example",
       detail: team,
-      note: footnote,
       links: [
         { href: "#compare-heading", label: "See the compare table" },
         {
