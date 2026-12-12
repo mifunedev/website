@@ -220,3 +220,13 @@ Decision: continue. Round 1 (rubric v7) grades the head after CONVERT-R1 and the
 ## Rubric change to v8 (before round 1)
 
 Change: the operator decided onboarding-gate = B (2026-12-12): free and paid share one path through a short closed-beta review and the 12 free hours, then a payment method and at least $10 credit; a payment method stops free-hour use, removing it returns to the free hours left, and admins grant extra credit and nodes on request during evaluation. It supersedes the open paid sign-up of decision C. v8 changes the Purpose, the C5 D4 footnote and the C11 1 anchor. The weights do not change. No round 1 ran under v7, so no dispatch is discarded. Round 0-v8 re-grades the baseline `0ceb910` before round 1.
+
+## Discarded dispatch — round 0 (rubric v8)
+
+Change: the operator added a funnel design rule and asked to grade friction explicitly; rubric v9 adds C12 "Funnel friction" and reweights.
+Graders stopped: R0v8-G9, R0v8-G10. Reports received before the stop: 8 (R0v8-G1 to G8, kept in `reports/r0-v8/` for the record).
+Action: dispatched round 0 again under rubric v9 (Round 0-v9 on `0ceb910`). No discarded score enters a statistic.
+
+## Rubric change to v9 (before round 1)
+
+Change: the operator design rule (2026-12-12): one clear primary call to action per page, review expectations up front, the 12 free hours and the $10 minimum next step shown before the user reaches them, no dead ends, and a visible path to add a payment method and buy credit from every pricing surface. v9 adds C12 "Funnel friction" (0.10) and lowers C1 to 0.07, C2 to 0.14, C3–C5 to 0.10, C6 to 0.06, C7 to 0.05 and C8 to 0.04. C11 stays 0.20, the largest weight. Round 0-v9 re-grades the baseline `0ceb910` before round 1.
