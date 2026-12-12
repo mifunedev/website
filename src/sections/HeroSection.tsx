@@ -41,17 +41,17 @@ const InstallCommand = () => {
     <div className="flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-xl border border-border bg-background/80 py-1.5 pl-3 pr-1.5 text-left sm:gap-3 sm:pl-4">
       <span
         aria-hidden="true"
-        className="shrink-0 font-mono text-xs text-oh-accent sm:text-sm"
+        className="shrink-0 font-mono text-[0.825rem] text-oh-accent sm:text-[0.975rem]"
       >
         $
       </span>
-      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-xs text-foreground [scrollbar-width:thin] sm:text-sm">
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[0.825rem] text-foreground [scrollbar-width:thin] sm:text-[0.975rem]">
         {INSTALL_COMMAND}
       </code>
       <button
         type="button"
         onClick={copyCommand}
-        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-2.5 font-montserrat text-xs font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-3 font-montserrat text-[0.825rem] font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
       >
         {copied ? (
           <Check className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />
