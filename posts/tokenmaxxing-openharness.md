@@ -28,6 +28,11 @@ For agentic engineering, raw token burn misleads even more. A bad agent can spen
 The difference is not thrift. The difference is the place where the intelligence compounds.
 
 ```mermaid
+---
+config:
+  flowchart:
+    nodeSpacing: 160
+---
 flowchart TB
   subgraph Bad["Bad tokenmaxxing"]
     B1["Token burn"] --> B2["Activity dashboard"]
