@@ -111,3 +111,22 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-6 | `v1.26.0` / `v0.24.0` version banner & earlier Connect-card screenshot | `posts/run-agro-on-mifune-console.md:10,105,111` | Preserved the `v1.26.0` / `v0.24.0` pin banner and `connect-menu.png` screenshot (with an inline note that the screenshot reflects the earlier separate **Mobile** tile layout). Operator to decide if/when to recapture `connect-menu.png` and refresh the version pin. |
+
+---
+
+## Post 6: `first-sandbox-agent-auth`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P6-1 | P1 | `posts/first-sandbox-agent-auth.md:16,247-251` (was `:16,238` at `58b6420`) | Body omitted self-host `curl` install and any contextual bridge to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) and ended abruptly without a closing next-steps section. | Added self-host + Mifune Console (`Brain` + `Hands`) bridge on line 16 and added `## Where to go next` (lines 247–251) linking self-host, Console, `/pricing`, `/blog/daily-work-with-agro`, `/blog/coding-agent-brain-and-hand`, and `/docs/agro/harnesses/overview`. |
+| P6-2 | P1 | `posts/first-sandbox-agent-auth.md:4,14-16` | Excerpt was 190 chars (exceeding 120–160 target) and teased second-sandbox login inheritance that Section 5 later retracts; opening deferred host-isolation and `/home/sandbox` persistence payoff. | Tightened excerpt to 146 chars accurately describing single-`/home/sandbox` isolation/sharing, and surfaced host-isolation + persistence payoff on lines 14–16. |
+| P6-3 | P1 | `posts/first-sandbox-agent-auth.md:151,243` (was `:151,236` at `58b6420`) | Line 151 told readers to start `codex` even though Step 3 never installs `codex`; line 236 loosely said the image changes "the tools" rather than the base runtime. | Updated line 151 to `claude`, `pi`, or `hermes` and clarified line 243 to `the image version changes the base runtime, not your work or installed CLIs`. |
+| P6-4 | P1 | `posts/first-sandbox-agent-auth.md:153-158,225` | Missing a structured credential-persistence summary table for AEO quoting; verbatim repeats of "The image contains no agent CLI"; plain-text data-loss warning on line 218. | Added 4-row credential-persistence table (lines 153–158), trimmed verbatim repeats, and formatted the data-loss warning as a blockquote (line 225). |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-7 | `2026-10-08` update banner & July 2026 historical callouts | `posts/first-sandbox-agent-auth.md:10-12,130,162,179,206-217` | Preserved the `2026-10-08` Open Harness → AGRO update note and July 2026 historical callouts (including the Section 5 retraction warning) to maintain historical transparency. Operator to decide if those historical notes should eventually be folded into clean evergreen prose. |
