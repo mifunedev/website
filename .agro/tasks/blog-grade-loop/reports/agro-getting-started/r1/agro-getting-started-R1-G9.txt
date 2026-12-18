@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G9
+score: 0.941
+C1: 0.950 — Title, 153-char excerpt, and opening three paragraphs immediately state the self-host problem, harness choice, and full lifecycle takeaway with minimal throat-clearing.
+C2: 0.950 — All CLI commands, media assets, internal links, and free-tier/PAYG figures are accurate with zero docs or pricing drift; minor caveats are disclosed 0.18.1 screenshots and condensed free-tier eligibility text.
+C3: 0.960 — Natural early bridge contrasts self-host Docker with Mifune Console (12 free hours, no card, PAYG from $10, /pricing) alongside copyable npm/curl install paths and strong closing CTAs.
+C4: 0.960 — Complete frontmatter with 153-char excerpt, canonical URL, resolved author.url in BlogPosting JSON-LD, BreadcrumbList schema, valid cover image, and clean h1-to-h2 hierarchy.
+C5: 0.910 — Canonical entity names, declarative opening, explicit host/sandbox step headings, and a 7-row command table aid AEO extraction, though the table omits Step 2 (CLI install) and Step 7 (gh auth).
+C6: 0.910 — Strong light/dark typography, copyable code blocks, reading time, un-double-numbered TOC, responsive tables, and reduced-motion-safe video controls; ImageWithPreview trigger div and 40px modal close button remain minor template ergonomics gaps.
+C7: 0.960 — Crisp STE-style sentences, clean 1-sentence step lead-ins, short scannable paragraphs, and descriptive links with zero walls of text.
+C8: 0.970 — Curated Where to go next links to the sequel, Brain + Hands, Console guide, pricing, and deep-dive docs pair well with the template Keep reading grid and Next steps strip.
+C9: 0.920 — Every Post 3 file and line-range citation in flaw-register.md matches commit 3012367f19ed8d4030c1c99c6d47f48290171c0b with zero errors, though template rows T-4 and T-5 omit line ranges and pinned SHA.
+C10: 0.900 — Flaw register accurately classifies P1/P2 fixes and isolates ED-4 (0.18.1 screenshots vs v0.24.0 text) for operator decision, missing only secondary P2 items (ImageWithPreview touch target and table Step 2 omission).
+top_gaps:
+1. C6 — ImageWithPreview uses a non-button clickable div and a 40px modal close button below the 44px touch-target minimum without motion-reduce:transition-none.
+2. C5 — The quick-reference table in Where you type each command (lines 22–30) omits Step 2 (CLI install) and Step 7 (gh auth), leaving standalone AEO quotes without the install command.
+3. C2 — Screenshots come from AGRO 0.18.1 while the walkthrough targets v0.24.0 (disclosed, ED-4), and line 14 condenses free-tier eligibility without noting the personal-account access review.
+citation_errors: none

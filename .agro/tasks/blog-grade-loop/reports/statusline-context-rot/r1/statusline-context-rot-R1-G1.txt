@@ -1,0 +1,17 @@
+grader: statusline-context-rot-R1-G1
+score: 0.953
+C1: 0.950 — Title, 135-char excerpt, and opening 3 paragraphs immediately establish context rot, the hidden gauge, and the `/statusline` fix in an authentic voice.
+C2: 0.950 — All `jq`/bash snippets, thresholds, AGRO `/home/sandbox` and CLI commands, and Console free-tier/PAYG pricing match repo truth with zero drift; only minor omission is `mkdir -p ~/.claude/bin` before line 97.
+C3: 0.960 — `## Running Claude Code in AGRO` (lines 152–163) naturally bridges the statusline script to `/home/sandbox` persistence, self-host `curl`/`agro`, and Console's 12 free hours + `$10` PAYG without interrupting the tutorial.
+C4: 0.960 — Clean frontmatter (135-char excerpt, valid `coverImage` and `ryan` author), canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, single template `<h1>`, and unbroken `<h2>`→`<h3>` hierarchy.
+C5: 0.930 — Strong declarative definitions, two structured reference tables, and canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` entities, with only the pronoun-led H2 `## Why this punches above its weight` (line 142) reducing standalone extractability.
+C6: 0.930 — Template provides copyable code blocks, reading time, "On this page" TOC, responsive tables, dark/light contrast, and 44px+ targets; untagged fences (`:87`, `:120`) and `jsonc` (`:24`) risk `rehype-highlight` auto-detection noise.
+C7: 0.950 — Crisp 1–3 sentence paragraphs, scannable tables, working internal links, and code-first pacing, with minor inconsistency between shortened and full post titles in `### Related reading` (lines 167–170).
+C8: 0.980 — Combines 4 curated in-body related links (lines 165–170), contextual docs/pricing links, template "Keep reading" cards, and the "Next steps" strip (`page.tsx:273-333`).
+C9: 1.000 — Every file and line-range citation in `flaw-register.md:213-228` (including `page.tsx:170-172` and all Post 11 line references) matches pinned commit `1a663af9eb1f04e257de5701101256c30bc14ee5` exactly.
+C10: 0.940 — `flaw-register.md:213-228` logs P11-1 through P11-4 with severities and cleanly separates ED-12 editorial voice choices, missing only minor remaining polish items (`mkdir -p`, untagged fences, H2 pronoun).
+top_gaps:
+1. C6 — `posts/statusline-context-rot.md:24,87,120` uses `jsonc` and untagged fenced code blocks where `rehype-highlight` can auto-detect and mis-color plain-text prompt/output lines instead of using explicit `text`/`json` tags.
+2. C2 — `posts/statusline-context-rot.md:97,118` instructs saving `~/.claude/bin/statusline.sh` without `mkdir -p ~/.claude/bin` first, and line 154 links `/docs/agro/harnesses/overview` rather than the dedicated `/docs/agro/harnesses/claude-code` page.
+3. C5 — `posts/statusline-context-rot.md:142` uses the pronoun-dependent heading `## Why this punches above its weight` (also shown in the "On this page" TOC) instead of naming `/statusline` for self-contained AEO extraction.
+citation_errors: none

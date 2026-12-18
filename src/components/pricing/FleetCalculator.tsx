@@ -311,7 +311,7 @@ export default function FleetCalculator() {
                         onChange={(event) =>
                           update({ handHours: clampHours(Number(event.target.value)) })
                         }
-                        className="h-2 flex-1 cursor-pointer accent-green-500"
+                        className="min-h-11 py-4 flex-1 cursor-pointer rounded-md accent-green-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
                       />
                       <input
                         id="hand-hours-input"

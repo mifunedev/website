@@ -1,0 +1,17 @@
+grader: run-agro-on-mifune-console-R1-G1
+score: 0.943
+C1: 0.950 — Title, 147-char excerpt, and opening two paragraphs state the cloud VM workspace value, 12 free hours, PAYG from $10, and self-host alternative in under 15 seconds, with only the preserved version banner sitting above the hook.
+C2: 0.950 — Every CLI command, node spec, billing rate, free-tier rule, and Connect-card description matches the pinned Console docs with zero monthly-plan drift; only connect-menu.png still shows the older v1.26.0 Mobile-tile layout (disclosed on line 105).
+C3: 0.950 — Natural dual-path onboarding bridges link to Mifune Console sign-in, 12 free hours, /pricing, Console/AGRO docs, and self-host curl at decision points, plus template Next steps and CTASection; Section 7 could add a brief closing bridge into Further reading.
+C4: 0.960 — Valid frontmatter with 147-char excerpt, normalized authors: ["ryan"] for BlogPosting author.url, existing coverImage, canonical /blog/run-agro-on-mifune-console, BreadcrumbList JSON-LD, clean H1→H2→H3 hierarchy, and descriptive internal links.
+C5: 0.900 — Canonical entity names (AGRO, Mifune Console, Brain, Hands), declarative definitions, free-tier bullet list, and full pricing table aid extraction, but a Brain-vs-Hands or Browser-vs-CLI quick-reference table would sharpen standalone AI quotability.
+C6: 0.930 — Template provides high-contrast light/dark prose, copyable code blocks, reading-time badge, On-this-page TOC with scroll-mt-24, 44px+ touch targets, overflow-safe tables/images, and controls-enabled reduced-motion video; tall inline screenshots like create-form.png (712x1310) lack max-height/lightbox framing.
+C7: 0.910 — Crisp, active-voice STE prose with clear numbered headings and code/visual examples; placing 42 lines of detailed PAYG/ceiling billing policy in Section 2 ahead of Step 3 slightly slows readers trying to boot their first node.
+C8: 0.980 — Curated Further reading links to three follow-up posts, Console/AGRO docs, self-host guide, and /pricing, complemented by the template's 3-card Keep reading grid and Next steps strip.
+C9: 0.960 — All Post 5 and Shared Template file:line citations in flaw-register.md match 5cc3401 (including connect.md:13,19); minor omission of current line :132 in P5-4 after referencing prior line :127.
+C10: 0.950 — Flaw register documents P5-1 through P5-5 with severities, locations, and fixes, and cleanly separates operator-owned ED-6 (version banner and connect-menu.png recapture); could also flag Section 2 placement as an optional editorial choice.
+top_gaps:
+1. C5 — Add a compact Brain vs. Hands or Browser vs. CLI summary table so AI answer engines can quote the role and workflow distinctions without scanning narrative steps.
+2. C7 — Section 2's 42-line billing and monthly-ceiling breakdown sits ahead of creating the first n4 node in Section 3, slowing quickstart momentum for first-time readers.
+3. C6 — Tall inline screenshots (e.g., create-form.png at 712x1310) render without max-height or lightbox preview, and the 7-column pricing table requires wide horizontal scrolling on 375px viewports.
+citation_errors: none (minor omission: flaw-register.md P5-4 lists updated lines 12-14,194-201 without listing updated line 132 corresponding to prior line 127)

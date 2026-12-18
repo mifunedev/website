@@ -1,0 +1,17 @@
+grader: first-sandbox-agent-auth-R0-G1
+score: 0.724
+C1: 0.780 — Direct, zero-throat-clearing opening explains the three-step run, but defers host-isolation/persistence payoff and teases second-sandbox inheritance that Section 5 later warns no longer applies on the image-only path.
+C2: 0.880 — Current systemd docker flags, single /home/sandbox mount, and agro harness/tool/gateway/secret verbs are accurate, but line 151 lists `codex` as ready to run without installing it and line 236 loosely says the image changes "the tools" rather than the base runtime.
+C3: 0.550 — Template includes Next steps and freeHoursFirst CTA and body links /docs/agro/*, but article body omits self-host curl install and any Mifune Console (12 free hours, no card, $10+ PAYG, /pricing) onboarding bridge.
+C4: 0.800 — Valid BlogPosting/BreadcrumbList JSON-LD, canonical URL, coverImage, authors: ["ryan"], and clean h1->h2->h3 hierarchy, but excerpt is 190 chars (above 120–160 target) and body lacks internal /blog/* or /pricing links.
+C5: 0.680 — Short declarative STE-style sentences and clear step subheadings quote cleanly for AGRO, but the post omits Mifune Console/Brain/Hands context and lacks a consolidated auth-path/persistence summary table.
+C6: 0.950 — Shared template delivers high-contrast light/dark typography, copyable code blocks, reading time, 6-heading "On this page" jump nav, scroll-mt-24 anchors, 44px+ touch targets, and reduced-motion safety.
+C7: 0.830 — Crisp STE prose and strong command-first pacing, slightly slowed by repeating "image contains no agent CLI / survives recreate" four times across lines 14, 64, 128–136, 164–166, and 228.
+C8: 0.750 — Template surfaces 3 related posts and Next steps links, but the article ends abruptly on line 238 without an in-body Further reading section linking to daily-work-with-agro, Brain + Hands, or Mifune Console.
+C9: 0.450 — Post runtime paths and doc routes are accurate with zero wrong citations, but companion flaw-register.md at 58b6420 contains no SHA-grounded entry for first-sandbox-agent-auth.
+C10: 0.150 — Shared template flaws T-1 through T-3 are logged in flaw-register.md, but zero post-specific flaws or open operator editorial decisions (such as the 2026-10-08 banner and Section 5 July 2026 historical warning) are recorded for first-sandbox-agent-auth.
+top_gaps:
+1. C3 — Article body lacks contextual onboarding bridges to self-hosting AGRO (`curl` / `/docs/agro/intro`) and Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`).
+2. C10 — Companion `.agro/tasks/blog-grade-loop/flaw-register.md` has no section logging verified `first-sandbox-agent-auth` flaws (`P0`/`P1`/`P2`) or separating autonomous fixes from operator-owned editorial choices.
+3. C9 — No SHA-grounded current-state claims or file:line audit entries exist for `posts/first-sandbox-agent-auth.md` in `flaw-register.md` at `58b6420`.
+citation_errors: none

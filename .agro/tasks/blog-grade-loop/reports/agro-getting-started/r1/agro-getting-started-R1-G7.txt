@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G7
+score: 0.955
+C1: 0.950 — Title, 152-char excerpt, and opening three paragraphs state the self-host value, Console alternative, and full lifecycle takeaway crisply; only the leading version callout slightly delays the first hook sentence.
+C2: 0.950 — All CLI commands, media paths, and Console free-tier/PAYG figures match the evidence base and pass drift guards, with minor friction from 0.18.1 screenshots (disclosed on line 70) and Step 9 omitting `agro restart <name>`.
+C3: 0.975 — Natural above-the-fold Console bridge (12 free hours, no card, PAYG from $10, `/pricing`) pairs with copyable `npm`/`curl` self-host installs, contextual docs links, and a strong closing next-steps list.
+C4: 0.975 — Complete frontmatter (`authors: ["ryan"]`, 152-char excerpt, valid coverImage/date/categories), canonical `/blog/agro-getting-started`, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>` hierarchy, and descriptive internal links.
+C5: 0.925 — Strong canonical entity naming and a 7-row Host vs. Sandbox lifecycle table enable standalone quoting, though the table skips Steps 1, 2, and 7 (numbering jumps 3–6, 8–10) without a brief note.
+C6: 0.945 — Copyable code blocks, responsive table/image/video overrides, controls-enabled reduced-motion-safe `<video>`, `44px+` touch targets, and `<ul>` TOC polish reading ergonomics, though 12 H2 entries make the mobile TOC slightly tall.
+C7: 0.960 — Crisp STE-style prose, explicit `— on the host`/`— inside the sandbox` signposting, clean lead-ins on Steps 4 and 8, and zero walls of text or broken links.
+C8: 0.975 — Curated `Where to go next` links sequel, architecture, Console, pricing, and docs guides, complemented by the template's `Keep reading` cards and `Next steps` strip.
+C9: 0.950 — Every Post 3 line-range citation in `flaw-register.md` (`:7`, `:10,70`, `:14,170-178`, `:22-30,76,141`, `:115-118`) matches `3012367` accurately; only `T-4`/`T-5` omit exact template line ranges.
+C10: 0.950 — `flaw-register.md` logs `T-4`, `T-5`, and `P3-1`–`P3-4` with severities and locations and isolates `ED-4` (`0.18.1` screenshots vs. `v0.24.0` pin) cleanly as an operator editorial decision.
+top_gaps:
+1. C5 — Include Step 2 (`agro` CLI install) or drop discontinuous step numbers in the Host vs. Sandbox quick-reference table (`posts/agro-getting-started.md:22-30`) so AI answer engines can quote the table cleanly without missing-step gaps.
+2. C2 — Confirm with the operator whether to recapture `0.18.1` screenshots (`ED-4`) and consider noting `agro restart <name>` alongside `agro sandbox install docker --name <name>` in Step 9 (`posts/agro-getting-started.md:157`).
+3. C6 — Consider making the 12-item `On this page` TOC collapsible on small viewports (`src/app/blog/[slug]/page.tsx:241-266`) so mobile readers reach the opening prose with less scrolling.
+citation_errors: none

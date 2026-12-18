@@ -52,7 +52,7 @@ const TopNavbar = () => {
     <>
       <a
         href="#main-content"
-        className="sr-only rounded-md bg-background px-4 py-3 font-montserrat text-sm font-semibold text-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-100 focus:shadow-xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="sr-only inline-flex min-h-11 items-center rounded-md bg-background px-4 py-3 font-montserrat text-sm font-semibold text-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-100 focus:shadow-xl focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         Skip to main content
       </a>
@@ -83,34 +83,43 @@ const TopNavbar = () => {
                 (pathname === item.href ||
                   (item.href === "/blog" && pathname.startsWith("/blog/")));
 
+              const linkClassName = `inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 font-montserrat text-sm font-medium transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus xl:px-3 ${
+                isCurrent
+                  ? "bg-green-500/10 text-foreground shadow-[inset_0_-2px_0_0_var(--oh-accent)]"
+                  : "text-muted-foreground"
+              }`;
+
+              if (item.external) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClassName}
+                  >
+                    {"github" in item && item.github ? (
+                      <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    ) : null}
+                    {item.label}
+                    <ExternalLink
+                      className="h-3.5 w-3.5"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                );
+              }
+
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   aria-current={isCurrent ? "page" : undefined}
-                  {...(item.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className={`inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 font-montserrat text-sm font-medium transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus xl:px-3 ${
-                    isCurrent
-                      ? "bg-green-500/10 text-foreground shadow-[inset_0_-2px_0_0_var(--oh-accent)]"
-                      : "text-muted-foreground"
-                  }`}
+                  className={linkClassName}
                 >
-                  {"github" in item && item.github ? (
-                    <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  ) : null}
                   {item.label}
-                  {item.external ? (
-                    <>
-                      <ExternalLink
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </>
-                  ) : null}
-                </a>
+                </Link>
               );
             })}
 
@@ -153,41 +162,50 @@ const TopNavbar = () => {
                     (pathname === item.href ||
                       (item.href === "/blog" && pathname.startsWith("/blog/")));
 
+                  const itemClassName = `flex min-h-11 w-full items-center justify-between px-3 font-montserrat text-sm ${
+                    isCurrent
+                      ? "bg-green-500/10 font-semibold text-foreground"
+                      : "text-muted-foreground"
+                  }`;
+
                   return (
                     <DropdownMenuItem key={item.href} asChild>
-                      <a
-                        href={item.href}
-                        aria-current={isCurrent ? "page" : undefined}
-                        {...(item.external
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                        className={`flex min-h-11 w-full items-center justify-between px-3 font-montserrat text-sm ${
-                          isCurrent
-                            ? "bg-green-500/10 font-semibold text-foreground"
-                            : "text-muted-foreground"
-                        }`}
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          {"github" in item && item.github ? (
-                            <FaGithub
-                              className="h-4 w-4 shrink-0"
-                              aria-hidden="true"
-                            />
-                          ) : null}
-                          {item.label}
-                        </span>
-                        {item.external ? (
-                          <>
-                            <ExternalLink
-                              className="h-4 w-4"
-                              aria-hidden="true"
-                            />
-                            <span className="sr-only">
-                              (opens in a new tab)
-                            </span>
-                          </>
-                        ) : null}
-                      </a>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={itemClassName}
+                        >
+                          <span className="inline-flex items-center gap-2">
+                            {"github" in item && item.github ? (
+                              <FaGithub
+                                className="h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                              />
+                            ) : null}
+                            {item.label}
+                          </span>
+                          <ExternalLink
+                            className="h-4 w-4"
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">
+                            (opens in a new tab)
+                          </span>
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          aria-current={isCurrent ? "page" : undefined}
+                          onClick={() => setMenuOpen(false)}
+                          className={itemClassName}
+                        >
+                          <span className="inline-flex items-center gap-2">
+                            {item.label}
+                          </span>
+                        </Link>
+                      )}
                     </DropdownMenuItem>
                   );
                 })}

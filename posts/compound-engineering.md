@@ -13,9 +13,9 @@ authors: ["ryan"]
 
 A few weeks ago, I read [Every's compound-engineering guide](https://every.to/guides/compound-engineering). The guide gave a name to a practice that I had built without a name. That discovery deflated me a little. The guide states the core idea: **"each unit of engineering work should make subsequent units easier—not harder."** Most codebases drift the other way. Each feature adds complexity. The more you ship into a codebase, the worse the codebase gets.
 
-I read the line and thought: that idea is the entire point of the harness. The idea is not a feature that I should add. The idea is the constraint that already shapes each file in the harness.
+I read the line and thought: compound engineering is the entire point of **AGRO**. Compound engineering is not a feature to tack onto the harness. That constraint already shapes every file in the harness.
 
-This post is about a concrete, working instance of compound engineering. The post skips the abstract philosophy. The post shows the files that make the idea true. The post also shows the documented failure modes, because I want to be useful, not breathless.
+This post skips abstract philosophy and walks through compound engineering inside AGRO. Four mechanisms make each session improve the next: dated memory, built-in safety nets, regression guardrails, and parallel orchestration. Two documented failure modes can derail the loop: codified wrong lessons and context bloat. I want to be useful, not breathless.
 
 ## A note on the name
 
@@ -25,30 +25,77 @@ The guide also puts a number on the discipline. About **half** of engineering ti
 
 ## Where compound engineering lives in AGRO
 
-AGRO gives a coding agent an isolated Docker sandbox, and an orchestrator manages that sandbox. The mechanisms below make "each unit of work improves the harness" literally true. Each mechanism has a file pointer, so you can check my work.
+AGRO gives a coding agent an isolated Docker sandbox, and an orchestrator manages that sandbox. The four mechanisms below turn "each unit of work improves the harness" into code and workflow rules. Direct repository pointers let you check each claim.
 
-**Dated memory.** A session that finishes work worth remembering writes a dated entry to [`.agro/memories/MEMORY.md`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/MEMORY.md). Each entry states an action and the evidence that proves the action. A lesson graduates through the `## Lessons` section of the task plan at `.agro/tasks/<slug>/prd.md`. The lesson gets exactly one outcome: a fix in the PR, an issue, or a drop with a reason. A lesson that a command can prove becomes a test. The [memory contract](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/AGENTS.md) states these rules. These rules turn Klaassen's advice into a checklist for the agent: teach the harness instead of doing the work yourself. The session that produced *this* post left a lesson in memory about this post. The loop closed on itself.
+| Mechanism | What it enforces | Where it lives in AGRO |
+| --- | --- | --- |
+| **Dated memory** | Captures proven lessons and graduates each to one explicit outcome | [`.agro/memories/MEMORY.md`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/MEMORY.md), [`.agro/memories/AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/AGENTS.md), and `prd.md` `## Lessons` |
+| **Safety nets** | Splits advisor verification from bounded workers and gates destructive teardown | [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) and root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) (`agro destroy`) |
+| **Regression guardrails** | Blocks critics from deleting load-bearing harness paths without an override | AGRO harness audit/skill checks and root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) rules |
+| **Parallel orchestration** | Runs plan stories in dependency waves (max 5 workers per wave) with isolated worktrees | [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) and `/worktrees` |
 
-**Safety nets, not review processes.** The [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) skill splits a task between one advisor and bounded workers. A worker never accepts its own result. The advisor runs each acceptance check before the advisor accepts the work. The lifecycle has the same shape. `agro destroy` asks before the command deletes the home volume. The root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) permits `agro destroy` only for teardown that the operator authorizes. You cannot forget these gates, because the workflow runs into each gate.
+### Dated memory
 
-**Each regression becomes a permanent guardrail.** One story shows the rule. A cleanup pass once judged six skills to be indefensible and deleted the six skills: `ralph`, `prd`, `harness-audit`, `skill-lint`, `delegate`, and `strategic-proposal`. The orchestrator used each of those skills. The fix was not "be more careful." The fix was a tracked list of load-bearing paths. A critic may not propose the deletion of a listed path without an explicit override. The list grows over time. The harness gets *more* stable over time, not less.
+A session that finishes work worth remembering writes a dated entry to [`.agro/memories/MEMORY.md`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/MEMORY.md). Each entry states an action and the evidence behind that action. A lesson graduates through the `## Lessons` section of the task plan at `.agro/tasks/<slug>/prd.md`. Each lesson receives one outcome: a PR fix, a proposed follow-up issue for the operator, or a drop with a reason. Agents never create follow-up issues autonomously.
 
-**Parallel and long-running orchestration.** The guide says "use long-running orchestration." In AGRO, that advice maps to the `/delegate` skill. The skill runs the stories of a plan as bounded workers in dependency waves, with at most 5 workers per wave. Each worker gets an isolated worktree, so two workers never share one checkout.
+Any lesson a command can prove becomes a test, and the [memory contract](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/AGENTS.md) enforces those rules. That turns Klaassen's advice into an operational checklist: teach the harness instead of repeating the work yourself. The session that produced *this* post left a lesson in memory about this post—the loop closed on itself.
 
-Four mechanisms have one shape: each mechanism makes the harness better at its next task. None of the four is a feature for the end user. The four mechanisms are the other half of the fifty-fifty split.
+### Safety nets instead of review processes
 
-## The part the hype skips
+The [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) skill splits a task between one advisor and bounded workers. A worker never accepts its own result; the advisor runs every acceptance check before accepting the work.
 
-Compound engineering has failure modes. The failure modes have good documentation, and a denial would be dishonest.
+The sandbox lifecycle follows the same shape. `agro destroy` prompts before deleting the home volume, and the root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) permits `agro destroy` only for teardown that the operator explicitly authorizes. You cannot forget these gates, because the workflow runs straight into them.
 
-The first failure mode is **a codified wrong lesson**. A self-improving harness that learns the wrong lesson improves in the wrong direction, fast. A bad rule in memory does not stay idle. Each future run inherits the bad rule. The harness puts two gates *between* observation and codification. A lesson must survive the graduation step before the lesson becomes a default. A worker result must survive the advisor's verification before the result ships.
+### Regressions become permanent guardrails
 
-The second failure mode is **context bloat**. Instruction sets grow until the instructions become noise. Each run drags more unpruned guidance. The lean-context principle from the original essay addresses exactly this worry. The harness answers with its stated principle in the root `AGENTS.md`: **"Prefer ambitious outcomes and simple systems. Do not preserve complexity because it already exists."**
+One story captures the rule. A cleanup pass once judged six skills to be indefensible and deleted all six: `ralph`, `prd`, `harness-audit`, `skill-lint`, `delegate`, and `strategic-proposal`. The orchestrator depended on every one of them.
 
-The honest test came while I wrote this post. The natural move was a new `compound-engineering` rule file in the harness. That file would codify the philosophy as a default. I did not add the file. The concept only *names* mechanisms that the harness already enforces. A rule file would duplicate those mechanisms and add load-bearing text that earns nothing. So the concept lives in an in-repo wiki note and in this post, not in another always-loaded instruction. My choice *not* to add the file is the principle at work. A harness that compounds must be able to refuse its own growth.
+The fix was not "be more careful." The fix was a tracked list of load-bearing paths enforced by AGRO's harness audit checks and root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) rules. A critic may not propose deleting a listed path without an explicit override. The list grows over time, so the harness gets *more* stable over time, not less.
 
-## Try it
+### Parallel and long-running orchestration
 
-Do you want to see compound engineering as running code instead of a manifesto? The harness is open source. Start at the [installation guide](/docs/agro/installation), or go straight to the [quickstart](/docs/agro/quickstart). Read the root `AGENTS.md` and the files in `.agro/memories/`. After a session, look at what the agent leaves behind. That residue is the whole idea.
+Every's guide recommends "long-running orchestration." In AGRO, that advice maps to the [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) skill. The skill runs the stories of a plan as bounded workers in dependency waves, with at most 5 workers per wave.
+
+Parallel workers each receive an isolated git worktree so two workers never share one checkout, while single-story work may stay in the main checkout per `/worktrees`. For a walkthrough of how those waves run day to day, see [Daily work with AGRO](/blog/daily-work-with-agro).
+
+All four mechanisms share one shape: each makes the harness better at its next task. None of the four is a feature for the end user. Together, they are the other half of the fifty-fifty split.
+
+## Two failure modes the hype skips
+
+Compound engineering has failure modes. They are well documented, and denying them would be dishonest.
+
+### 1. A codified wrong lesson
+
+A self-improving harness that learns the wrong lesson improves in the wrong direction, fast. A bad rule in memory does not stay idle—every future run inherits it.
+
+AGRO puts two gates *between* observation and codification. A lesson must survive the graduation step before the lesson becomes a default. A worker result must survive the advisor's verification before that result ships.
+
+### 2. Context bloat
+
+Instruction sets grow until the instructions turn into noise, and every run drags more unpruned guidance. The lean-context principle from Every's guide addresses that exact risk. AGRO answers it with the principle stated in the root `AGENTS.md`: **"Prefer ambitious outcomes and simple systems. Do not preserve complexity because it already exists."**
+
+The honest test came while I wrote this post. The natural move was to add a new `compound-engineering` rule file to the harness so the philosophy became a default. I did not add it.
+
+The concept only *names* mechanisms the harness already enforces, so a rule file would duplicate them and add load-bearing text that earns nothing. Instead, the concept lives in an in-repo wiki note and in this post, not in another always-loaded instruction. Refusing to add that file is the principle at work: a harness that compounds must be able to refuse its own growth.
+
+## Try it and where to go next
+
+Do you want to see compound engineering as running code instead of a manifesto? AGRO is open source, and you can install the CLI and bootstrap a local Docker sandbox in two commands:
+
+```bash
+curl -fsSL https://mifune.dev/install.sh | bash
+agro hands create --provider docker --name <name> --docker-socket
+```
+
+Walk through the [installation guide](/docs/agro/installation) or jump straight to the [quickstart](/docs/agro/quickstart). Read the root `AGENTS.md` and the files in `.agro/memories/`, then look at what the agent leaves behind after a session. That residue is the whole idea.
+
+To run long-running, multi-wave `/delegate` sessions without tying up a laptop, use [Mifune Console](https://console.mifune.dev). Mifune Console hosts AGRO on managed **Brain** and **Hands** nodes; see the [Console nodes docs](/docs/console/nodes). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups starting from **$10** on [Mifune Console pricing](/pricing).
+
+### Related reading
+
+- [Daily work with AGRO](/blog/daily-work-with-agro)
+- [Tokenmaxxing is how you build the harness, not how you measure the work](/blog/tokenmaxxing-openharness)
+- [The Brain and Hands model for coding agents](/blog/coding-agent-brain-and-hand)
+- [Getting started with AGRO](/blog/agro-getting-started)
 
 The code was never the point. The point is the harness that writes the next code.

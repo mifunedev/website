@@ -7,6 +7,7 @@ const ORG_NAME = "Mifune";
 const ORG_LEGAL_NAME = "Mifune";
 const ORG_EMAIL = OFFERING_URLS.supportEmail;
 const LOGO_URL = `${SITE_URL}/brand/mifune/avatar-500.png`;
+const OG_IMAGE_URL = `${SITE_URL}/brand/mifune/og-1200x630.png`;
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const CLOUD_SERVICE_ID = `${SITE_URL}/#mifune-cloud-console`;
@@ -126,7 +127,26 @@ export function supportServiceSchema(): Record<string, unknown> {
 
 export function blogPostingSchema(post: Post): Record<string, unknown> {
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const image = post.socialImage ? toAbsolute(post.socialImage) : LOGO_URL;
+  const image = post.socialImage ? toAbsolute(post.socialImage) : OG_IMAGE_URL;
+  const mappedAuthors = post.authors?.length
+    ? post.authors.map((a) => ({
+        "@type": "Person",
+        name: a.name,
+        ...(a.url ? { url: a.url } : {}),
+        ...(a.imageUrl ? { image: a.imageUrl } : {}),
+      }))
+    : null;
+  const author = mappedAuthors
+    ? mappedAuthors.length === 1
+      ? mappedAuthors[0]
+      : mappedAuthors
+    : post.author
+      ? {
+          "@type": "Person",
+          name: post.author.name,
+          ...(post.author.picture ? { image: post.author.picture } : {}),
+        }
+      : { "@type": "Organization", name: ORG_NAME };
 
   return {
     "@context": "https://schema.org",
@@ -139,13 +159,7 @@ export function blogPostingSchema(post: Post): Record<string, unknown> {
     image,
     datePublished: post.date,
     dateModified: post.date,
-    author: post.author
-      ? {
-          "@type": "Person",
-          name: post.author.name,
-          ...(post.author.picture ? { image: post.author.picture } : {}),
-        }
-      : { "@type": "Organization", name: ORG_NAME },
+    author,
     publisher: {
       "@type": "Organization",
       name: ORG_NAME,

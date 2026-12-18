@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G4
+score: 0.939
+C1: 0.950 — Title, 150-char excerpt, and opening two paragraphs establish the Brain + Hands mental model, RAM/lifecycle isolation, and migration-rehearsal benefit immediately in an authentic engineering voice.
+C2: 0.950 — All `agro hands` commands, persistent vs. disposable Hand rules, and Mifune Console free-tier/PAYG figures match `content/docs/console/nodes.md` and `free-tier.md` with zero drift; table line 37 narrows fork source to "running persistent Hand" where `nodes.md:104` does not restrict to running-only.
+C3: 0.950 — Natural mid-article doc bridges and a dedicated `## Start with Brain + Hands` section cover both hosted Mifune Console (`12 free hours`, no card, PAYG from `$10`, `/pricing`) and local self-hosting (`curl`, `/docs/agro/intro`) alongside the template CTA.
+C4: 0.960 — Valid frontmatter, 150-char excerpt, existing cover image, `authors: ["ryan"]` resolving `author.url` in `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>` → `<h2>` hierarchy, and descriptive internal links (`/docs/console/nodes#brain-and-hands` repeated three times).
+C5: 0.900 — Strong declarative definitions, 5-row canonical comparison table, and numbered 3-step rehearsal, but body prose alternates between capitalized `Brain`/`Hand` and lowercase `brain`/`hand` (lines 62, 64, 70) and heading 3 uses editorial phrasing over a direct query heading.
+C6: 0.950 — Shared template and `MermaidDiagram.tsx` deliver light/dark themed serialized Mermaid rendering with `DOMParser` aspect-ratio sizing, copyable code blocks, 44px+ touch targets, "On this page" TOC (4 `<h2>`s), responsive tables, and reduced-motion safety.
+C7: 0.900 — Crisp, scannable sections supported by three diagrams, a table, and copyable commands; minor polish gaps remain in the slightly redundant phrase "working workspace" (line 12), mixed entity casing, and a denser 7-sentence paragraph on line 64.
+C8: 0.950 — Template surfaces 3 curated "Keep reading" cards plus a 4-link Next steps strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), and the body links two related blog posts and three docs/pricing targets.
+C9: 0.950 — Every Post 2 file and line-range citation in `flaw-register.md` (`posts/coding-agent-brain-and-hand.md` and `content/docs/console/nodes.md`) matches commit `4782d4a` with zero errors; `T-3` omits line ranges and a fix commit SHA unlike `T-1`/`T-2`.
+C10: 0.920 — Flaw register logs `T-3` (P0) and `P2-1`–`P2-5` (P1/P2) with exact locations and cleanly isolates `ED-3` as an operator-owned editorial decision, missing only minor P2 copy polish items (entity casing consistency and line 64 paragraph density).
+top_gaps:
+1. C5 — Standardize `Brain`/`Hand` entity capitalization across lines 4, 60, 62, 64, 68, and 70 (and consider a clearer query-friendly third `##` heading) for cleaner AI engine extraction.
+2. C7 — Tighten line 12 ("working workspace") and split the 7-sentence paragraph on line 64 into two shorter paragraphs for faster scanning.
+3. C2 — Clarify row 5 of the comparison table (line 37) so a Hand fork is described as a full disk copy of a persistent Hand without implying it only applies while running, and note free-tier node/access-review framing where relevant.
+citation_errors: none

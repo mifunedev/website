@@ -1,0 +1,17 @@
+grader: daily-work-with-agro-R1-G1
+score: 0.934
+C1: 0.930 — Title, 141-char excerpt, advisor/worker rule (line 14), and 7-step roadmap clarify the problem and payoff above the fold; line 12 front-loads onboarding links slightly ahead of the problem statement.
+C2: 0.960 — CLI commands, worktree/Herdr/skill paths, v0.24.0 pin, and Console rules (12 free hours, no card, PAYG from $10) are accurate with zero retired syntax or monthly-plan leakage.
+C3: 0.920 — Strong intro (line 12) and Read more/template bridges cover self-host curl, docs, and Console 12 free hours/PAYG, with only a minor gap of no mid-article decision-point bridge during parallel-wave delegation (Step 6).
+C4: 0.960 — Valid frontmatter, 141-char excerpt, coverImage, authors: ["ryan"] with Person url in BlogPosting + BreadcrumbList JSON-LD, canonical URL, and clean h1-to-h2 hierarchy.
+C5: 0.910 — Canonical entity names, explicit advisor/worker and skill definitions, and the 7-row summary table support AEO quoting, though a few paragraphs rely on "The skill..." pronouns rather than naming the skill directly.
+C6: 0.950 — Template provides copyable code blocks, reading time, ul-based 44px-target TOC, responsive tables/media, and reduced-motion-safe user-controlled video with poster, aria-label, and fallback text.
+C7: 0.910 — Crisp paragraphs, numbered section signposts, and working links make scanning easy, though line 12 packs 66 words and four links into one sentence and lines 111/117 repeat the prd.md path.
+C8: 0.950 — Curated Read more links (Brain + Hands, voice control, pricing, docs, setup guides) plus Keep reading cards and Next steps strip provide clear onward paths.
+C9: 0.900 — All Post 4 flaw-register line ranges match 3ecde54, though P4-3 omits secondary line 71 for the inline Herdr doc link and does not stamp the post-fix SHA in the Post 4 table.
+C10: 0.930 — Flaw register logs P4-1 through P4-4 with P1/P2 severities and cleanly separates autonomous fixes from operator-owned ED-5 (v0.24.0 pin and feat/88-us-004 meta-example).
+top_gaps:
+1. C3 — Add a brief mid-article decision-point bridge in Step 3 or Step 6 linking parallel multi-agent / 5-worker waves to offloading heavy runs onto Mifune Console Brain/Hands VMs.
+2. C5 — Replace generic "The skill..." references in Steps 3–5 (lines 93, 107, 117) with explicit skill names (`/herdr`, `/council`, `/prd`) so paragraphs quote cleanly out of context.
+3. C7 — Split the 66-word onboarding sentence on line 12 into two short sentences and trim the repeated `.agro/tasks/<slug>/prd.md` path between lines 111 and 117.
+citation_errors: none

@@ -1,0 +1,42 @@
+grader: R1-G10
+score: 0.882
+C1: 0.910 — Above-the-fold clarity is strong on `/` and `/pricing` with both managed and self-hosted paths; `/services` and `/blog` state core value clearly but omit BYO-harness and auto-pause differentiators above the fold.
+C2: 0.930 — Interactive previews (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `SupportScopePreview`, `CompareTable`, `HarnessCardsGrid`) teach the system with explicit `vCPU`/`GB RAM`/`GB SSD`/`/hr` units and live feedback.
+C3: 0.880 — Primary/secondary CTA hierarchy and dead-end fixes (`/blog/[slug]`, `/pricing/compare`, `/services`, `CTASection`) are clean, but `START_PATH_NOTE` (`closed-beta application`) still diverges from `short access review` and `buyCreditLink()` remains long on mobile.
+C4: 0.950 — All rates, metering, `$56/UTC month` 8 GB cap, spend guardrails, and honest trade-offs derive from `@mifunedev/pricing` and align with `src/config/pricing-copy.ts` and `src/data/faqs.ts`.
+C5: 0.910 — Unique metadata, canonicals, OG/Twitter tags, `sitemap.ts` archived filtering, and JSON-LD cover all target routes, though `blogPostingSchema` still falls back to `avatar-500.png` and ignores `post.authors`.
+C6: 0.880 — `public/llms.txt` and `public/llm.txt` now ship with all 12 synced harnesses, atomic billing bullets, and aligned SSH-key rules, but the Brain-and-Hands and free-tier blocks remain multi-claim paragraphs.
+C7: 0.860 — Contrast, reduced-motion, focus rings, `.blog-content` scoping, and `min-h-11` targets are broadly solid, but `/blog/[slug]` lacks `flex-wrap` on category/author rows and `min-h-11` on author/archived links, and `BlogDirectory` falls back to missing `/images/placeholder-blog.jpg`.
+C8: 0.890 — Copy is concise, active, and scannable with differentiated `/pricing` copy and plain-English `/blog` and `/services` subheads, with minor cross-section repetition of free-tier/auto-pause facts.
+C9: 0.550 — 17 of 18 baseline `ff8e05a` citations in `flaw-register.md` verified exact, but `src/app/services/page.tsx:206-209` cites the wrong line range (`supportStartPath` is at lines `163-165`).
+C10: 0.900 — `flaw-register.md` classifies `P0`/`P1`/`P2` flaws with routes, impacts, and fixes and cleanly separates 5 open operator decisions, while missing a few remaining blog/schema hygiene flaws.
+top_gaps:
+1. C9 — Fix the inaccurate baseline line citation in `.agro/tasks/website-launch-design/flaw-register.md` (`src/app/services/page.tsx:206-209` should be `163-165` at `ff8e05a`).
+2. C3 — Unify the 3-stage onboarding review wording (`closed-beta application` vs `short access review`) and mobile CTA ergonomics (`buyCreditLink()`) once operator decisions #4 and #5 are resolved.
+3. C1 — Surface core differentiators (BYO harness/subscription, idle auto-pause, or Apache-2.0 self-host option) more consistently above the fold on `/services` and `/blog`.
+citation_errors: .agro/tasks/website-launch-design/flaw-register.md item 5 cites `src/app/services/page.tsx:206-209` at `ff8e05a` for rendering `"Start free."` in `supportStartPath` as plain text, but at `ff8e05a` lines 206-209 render the `<Icon>` container in `supportAreas` while `supportStartPath(monthlyPlansEnabled())` is at lines 163-165.
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/blog` (all viewports, light & dark)
+- **Observed flaw:** `src/components/blog/BlogDirectory.tsx:73` falls back to `"/images/placeholder-blog.jpg"`, which does not exist in `public/images/`.
+- **User / conversion impact:** Any featured post without a `coverImage` renders a broken image above the fold on `/blog`.
+- **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"`. Autonomous fix.
+
+- **Severity:** `P1`
+- **Route & viewport:** `/blog/[slug]` (mobile `375px`, light & dark)
+- **Observed flaw:** `src/app/blog/[slug]/page.tsx` category pill row (`flex gap-2`) and author/date row (`flex items-center`) lack `flex-wrap`, and the author link (`40px` avatar) and archived-banner `Read current posts` link lack `min-h-11`.
+- **User / conversion impact:** Multi-category or multi-author posts can clip/overflow horizontally on `375px` viewports and provide sub-44px touch targets.
+- **Recommended fix:** Add `flex-wrap` to both containers and `min-h-11` to the author and archived-banner links. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/blog/[slug]` (crawlers / JSON-LD)
+- **Observed flaw:** `src/lib/schema.ts` `blogPostingSchema()` falls back to `LOGO_URL` (`avatar-500.png`) instead of `/brand/mifune/og-1200x630.png` and ignores `post.authors` when `post.author` is unset.
+- **User / conversion impact:** Structured data image and author attribution diverge from rendered page and Open Graph metadata on multi-author or no-social-image posts.
+- **Recommended fix:** Fall back to `${SITE_URL}/brand/mifune/og-1200x630.png` and map `post.authors` before `post.author` in `blogPostingSchema()`. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/llms.txt` (AI crawlers)
+- **Observed flaw:** `scripts/generate-llm-txt.mjs` still emits the `Brain and hands` (~170 words) and `personal free tier` (~100 words) sections as dense multi-claim paragraphs rather than atomic bullets.
+- **User / conversion impact:** AI answer engines extract individual free-tier limits and Brain-and-Hands capabilities less reliably from dense multi-sentence paragraphs.
+- **Recommended fix:** Split the `Brain and hands` and `personal free tier` paragraphs into short declarative bullets matching the billing section format. Autonomous fix.

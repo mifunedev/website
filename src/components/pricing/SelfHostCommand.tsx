@@ -32,7 +32,7 @@ export default function SelfHostCommand() {
       <button
         type="button"
         onClick={copyCommand}
-        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-oh-rule bg-oh-paper px-3 font-montserrat text-xs font-semibold text-oh-ink transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-oh-rule bg-oh-paper px-3 font-montserrat text-xs font-semibold text-oh-ink transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
       >
         {copied ? (
           <Check className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />

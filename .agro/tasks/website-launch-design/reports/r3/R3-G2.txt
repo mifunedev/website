@@ -1,0 +1,30 @@
+grader: R3-G2
+score: 0.954
+C1: 0.960 — Above-the-fold heroes on `/`, `/pricing`, `/services`, and `/blog` clearly state dedicated VMs, idle auto-pause, BYO harness/subscription, Apache-2.0 self-host, and managed paths; `/services` hero copy is slightly dense.
+C2: 0.960 — All six interactive mental-model components accurately teach Brain + Hands, billing lifecycle, support tracks, multi-repo worktrees, and 12 harnesses with explicit `vCPU`/`GB RAM`/`GB SSD`/`/hr` units and immediate feedback.
+C3: 0.940 — Consistent primary/secondary CTAs and 3-stage onboarding across all routes including `/blog/[slug]` and `/docs/agro/harnesses/overview`; minor friction remains from pending operator decisions on `closed-beta application` vs `short access review` and long paid-upgrade CTA copy.
+C4: 0.960 — Hourly rates, `$0` queued/building time, `3 free paused days/mo`, `8 GB` `$56/UTC month` ceiling, spend alerts, estimator, and `/pricing/compare` trade-offs align with `@mifunedev/pricing` and `pricing-copy.ts`, with paid-node SSH rules now aligned.
+C5: 0.950 — Unique metadata, canonicals, OG/Twitter tags, valid JSON-LD (`Service`, `SoftwareSourceCode`, `FAQPage`, `BreadcrumbList`, `CollectionPage`/`Blog`, multi-author `BlogPosting`), single `<h1>` hierarchy, and `!post.archived` sitemap filtering; `areaServed: "US"` awaits operator confirmation.
+C6: 0.940 — Both `public/llms.txt` and `public/llm.txt` are generated identically with shared 12-harness data, aligned SSH-key rules, and `/services` + harnesses overview links; a few `llms.txt` bullets (`Funding`, `Metering`, `Persistent hands`) remain multi-sentence paragraphs.
+C7: 0.950 — `44px` (`min-h-11`) touch targets, `prefers-reduced-motion` guards, visible focus rings, scoped `.blog-content` headings, valid fallback OG media, and AA light/dark contrast across routes; minor polish left on `CTASection` error-alert `mailto:` focus ring and non-transform `transition-all` states.
+C8: 0.920 — Strong STE discipline with concise declarative sections and zero verbatim repetition across `/pricing`; hero lead paragraphs on `/services` and `/blog` pack several clauses into two sentences.
+C9: 1.000 — All current-state claims in `.agro/tasks/website-launch-design/flaw-register.md` cite `ff8e05a` file:line ranges, and 8 spot-checked citation groups match baseline line numbers and text exactly.
+C10: 0.980 — `flaw-register.md` systematically logs P0/P1/P2 flaws with route, viewport, impact, and autonomous status, and cleanly separates 5 open operator decisions.
+top_gaps:
+1. C3 — Unify `closed-beta application` (`START_PATH_NOTE` on `/pricing/compare`) with `short access review` and tighten the long paid-upgrade CTA copy once operator approves.
+2. C6 — Split the remaining multi-sentence `public/llms.txt` bullets (`Funding`, `Metering`, `Persistent hands and workflow`) into shorter single-fact bullets for verbatim AI extraction.
+3. C1 — Tighten the two-sentence hero leads on `/services` and `/blog` into crisper single-clause statements so key differentiators scan even faster above the fold.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/`, `/pricing`, `/services`, `/blog`, `/blog/[slug]` (`CTASection.tsx` error alert, all viewports, light & dark)
+- **Observed flaw:** In `src/sections/CTASection.tsx`, the fallback `mailto:` link inside the error alert lacks `focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus`.
+- **User / conversion impact:** Keyboard users encountering a form submission error have weaker focus visibility on the recovery email link.
+- **Recommended fix:** Add `rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus` to the error-banner `mailto:` anchor. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/llms.txt` (AI crawlers)
+- **Observed flaw:** `Funding`, `Metering`, and `Persistent hands and workflow` bullets in `public/llms.txt` combine 3–4 distinct facts (~60–90 words) per bullet.
+- **User / conversion impact:** AI answer engines retrieve denser chunks when quoting prepaid pack rules or per-second billing examples.
+- **Recommended fix:** Break those three bullets into shorter 1–2 sentence atomic bullets in `scripts/generate-llm-txt.mjs`. Autonomous fix.

@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G3
+score: 0.942
+C1: 0.940 — Title, 155-char excerpt, and opening two paragraphs clearly state the voice-to-Tailscale-SSH workflow and Hand RAM-isolation benefit in authentic voice, with only minor assumed familiarity with Grokbot and Herdr on first mention.
+C2: 0.970 — Every CLI command, n4 spec (2 vCPUs / 4 GB RAM), Console Connect UI path, 12 free hours / Pay-As-You-Go from $10 rule, and Docker socket caveat matches the evidence base with zero drift or monthly-plan leakage.
+C3: 0.950 — Contextual mid-article and closing bridges connect naturally to Mifune Console evaluation (12 free hours, /pricing) and local AGRO self-hosting (curl, /docs/agro/intro, /blog/agro-getting-started), though the closing curl command is inline rather than a copyable block.
+C4: 0.980 — Complete frontmatter (155-char excerpt, valid date, existing coverImage, categories), canonical URL, BlogPosting and BreadcrumbList JSON-LD, clean h1-to-h2-to-h3 hierarchy, and descriptive internal links.
+C5: 0.910 — Canonical entity names, semantic how-to headings, and a self-contained Local vs. Mifune Console comparison table support AEO extraction, while several later architecture relationships still rely on Mermaid diagrams and narrative prose.
+C6: 0.920 — Template delivers reading time, 44px+ touch targets, On this page jump nav with scroll-mt-24, copyable code blocks, responsive tables/images, and reduced-motion safety, with MermaidDiagram.tsx still hardcoding a dark card in light mode (T-3).
+C7: 0.900 — Paragraphs are crisp and every internal link resolves cleanly, though lines 35 and 37 cluster multiple trailing mid-dot links at the ends of dense paragraphs.
+C8: 0.970 — Curated Keep reading cards (3 category-matched posts), Next steps strip (/docs/agro/intro, /pricing, /services, /blog), CTA section, and seven in-body internal links provide strong journey continuity.
+C9: 0.940 — Every line-range citation in flaw-register.md for Post 1 matches ce68280c with zero errors, while shared-template rows T-1 to T-3 omit line numbers and T-2 omits the fix commit SHA.
+C10: 0.930 — Flaw register logs verified template and post flaws with severities, locations, and fixes while separating operator-owned editorial decisions (ED-1, ED-2), missing only minor prose polish notes on trailing link clusters.
+top_gaps:
+1. C7 — Lines 35 and 37 stack multiple trailing mid-dot links at the end of dense paragraphs, slightly slowing scannability.
+2. C6 — MermaidDiagram.tsx hardcodes dark theme and bg-slate-950 in light mode, leaving a minor light-theme visual seam across the three embedded diagrams.
+3. C5 — Later sections (supervisor-to-advisor flow and worktree QA queue) convey key relationships mostly via Mermaid diagrams and narrative paragraphs rather than standalone quotable summary points.
+citation_errors: none

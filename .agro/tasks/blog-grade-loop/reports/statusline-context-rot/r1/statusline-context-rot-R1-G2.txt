@@ -1,0 +1,17 @@
+grader: statusline-context-rot-R1-G2
+score: 0.963
+C1: 0.980 — Title, 135-char excerpt, and concise 4-paragraph opening (posts/statusline-context-rot.md:10-16) immediately define Ralph loops, context rot, and the /statusline fix in an authentic voice.
+C2: 0.960 — Tiny/Full jq and bash snippets parse and round float percentages cleanly, thresholds match comments (lines 109-110), and AGRO/Console pricing (12 free hours, $10 PAYG, no monthly-plan leakage) matches repo truth; minor nit on tilde path in JSON command (line 118).
+C3: 0.970 — Running Claude Code in AGRO (lines 152-163) bridges /home/sandbox persistence naturally to self-host Docker commands, AGRO docs, and Mifune Console (12 free hours, no card, $10 PAYG on /pricing) without interrupting the technical narrative.
+C4: 0.980 — Valid frontmatter, 135-char excerpt, verified coverImage, canonical URL, BlogPosting + BreadcrumbList JSON-LD (src/app/blog/[slug]/page.tsx:129-136), single template h1 (page.tsx:170-172), clean h2/h3 hierarchy, and descriptive internal links.
+C5: 0.940 — Strong declarative definition (line 20), two structured comparison/reference tables (lines 49-53, 130-138), and canonical AGRO/Mifune Console/Brain/Hands entities; line 142 heading is idiomatic rather than query-matched.
+C6: 0.950 — Shared template and MarkdownContent provide copy buttons with 44px+ targets, reading time, On-this-page TOC for 5 h2 headings, responsive tables/images, and light/dark prose; line 24 jsonc fence may lack rehype-highlight grammar support.
+C7: 0.960 — Crisp 1-3 sentence paragraphs, clear section signposting, code-first weight, and clean internal/external links; minor contraction inconsistency in table line 138 ("You're").
+C8: 0.950 — Combines curated in-body Related reading (lines 165-170), inline doc/pricing links, template Keep reading grid (page.tsx:273-299), and Next steps strip (page.tsx:301-333); minor overlap between Related reading and category-matched Keep reading cards.
+C9: 1.000 — Every file and line-range citation in .agro/tasks/blog-grade-loop/flaw-register.md:213-228 matches commit 1a663af9eb1f04e257de5701101256c30bc14ee5 with zero errors.
+C10: 0.940 — Flaw register logs P11-1 through P11-4 with severities, exact locations, and fixes, and cleanly separates ED-12 operator editorial decisions; minor omissions on jsonc highlighting and Related-reading/Keep-reading overlap.
+top_gaps:
+1. C6 — posts/statusline-context-rot.md:24 uses a `jsonc` code fence that `rehype-highlight` does not bundle by default, risking unhighlighted rendering compared to the `json` and `bash` blocks.
+2. C5 — posts/statusline-context-rot.md:142 uses an idiomatic heading (`## Why this punches above its weight`) rather than a literal query-matched heading for direct AI answer extraction.
+3. C2 — posts/statusline-context-rot.md:118 suggests `"command": "~/.claude/bin/statusline.sh"` (relying on shell tilde expansion rather than explicit `$HOME`), and posts/statusline-context-rot.md:154 paraphrases the linked post title (`Your first AGRO sandbox and agent auth` vs. `Your first sandbox: signing in gh, Claude, Pi, and Hermes`).
+citation_errors: none

@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R0-G8
+score: 0.667
+C1: 0.880 — Title, 150-char excerpt, and opening two paragraphs clearly define brain vs. hand and the outliving-sandbox problem in an authentic voice, with only minor room to preview the migration takeaway and target reader.
+C2: 0.650 — Core Brain + Hands and worktree concepts are sound with no pricing drift, but the post cites mutable GitHub `development`-branch URLs (including `.agro/skills/sandbox/references/hands.md`) instead of stable docs and omits concrete `agro hands` CLI commands.
+C3: 0.580 — The shared template provides a Next steps strip (`12 free hours`, `/pricing`, `/docs/agro/intro`) and `CTASection`, but the article body lacks contextual onboarding links to self-hosting or Console evaluation and ends with a bare link to `/blog/run-agro-on-mifune-console`.
+C4: 0.800 — Valid frontmatter, 150-char excerpt, existing cover image, clean `h1`→`h2` hierarchy, canonical URL, and `BlogPosting`/`BreadcrumbList` JSON-LD are present, but legacy `author:` frontmatter omits `author.url` in JSON-LD and the body has only one internal link.
+C5: 0.550 — Opening paragraph provides a quotable brain/hand definition, but procedural steps and worktree-vs-fork comparisons are buried in narrative prose with no tables, numbered steps, or canonical `AGRO`/`Mifune Console` framing in the opening.
+C6: 0.880 — Template delivers high-contrast typography, reading time, 44px+ touch targets, reduced-motion safety, copyable code blocks, and scrollable Mermaid diagrams, with minor polish gaps (hardcoded dark Mermaid theme in light mode, bare closing link, no TOC since only 2 `h2`s).
+C7: 0.700 — Prose is crisp and concise with three helpful diagrams, but section 1 drifts into worktrees and a speculative Herdr workflow without a subheading, links are tacked onto paragraph ends as bare fragments, and no CLI snippets anchor the steps.
+C8: 0.860 — Template surfaces 3 curated related posts ("Keep reading") plus Next steps links to docs, pricing, and support, while the post body links to `/blog/run-agro-on-mifune-console` without context or inline links to related docs.
+C9: 0.350 — No companion SHA-grounded flaw register exists at `35338f26`, and the post's current-state AGRO claims rely on unpinned GitHub `development`-branch URLs rather than pinned or canonical site docs.
+C10: 0.000 — No proactive `P0`/`P1`/`P2` flaw callout or separation of autonomous fixes vs. operator-owned editorial choices (such as first-person speculative prose or `2026-11-25` date) is present in the pinned artifact.
+top_gaps:
+1. C10 — No proactive flaw register or open operator decisions log exists at `35338f26` to classify observed UX, link, AEO, and conversion flaws (`P0`/`P1`/`P2`) and isolate editorial voice choices.
+2. C3 — Article body lacks a contextual bridge to self-hosting AGRO (`curl` / docs) or evaluating Mifune Console (`12 free hours`, `/pricing`), ending only with a bare link to `/blog/run-agro-on-mifune-console`.
+3. C2 — Post links to mutable GitHub `development`-branch paths (including `.agro/skills/sandbox/references/hands.md`) instead of stable on-site docs and omits concrete `agro hands` CLI commands.
+citation_errors: none (no repo file:line citations present; external GitHub links target unpinned development branch)

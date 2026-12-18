@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G2
+score: 0.758
+C1: 0.900 — Title, 153-char excerpt, and opening paragraphs clearly state the self-host Docker sandbox benefit, harness choice, and end-to-end scope above the fold.
+C2: 0.920 — All agro/herdr/gh commands, media paths, and lifecycle rules are accurate with zero docs or pricing drift; screenshots show an earlier 0.18.1 release (disclosed).
+C3: 0.700 — Self-host npm/curl install and AGRO docs links are strong, but the body omits Mifune Console's 12 free hours (no card), Pay-As-You-Go from $10, and /pricing or Console links.
+C4: 0.850 — Title, 153-char excerpt, coverImage, BlogPosting/BreadcrumbList JSON-LD, and h1-to-h2 hierarchy are solid, but legacy inline author frontmatter (lines 7–10) drops author.url from schema and byline.
+C5: 0.750 — Numbered host/sandbox subheadings and declarative definitions aid extraction, but the post lacks a structured lifecycle or self-host-vs-Console comparison table for standalone AEO quoting.
+C6: 0.800 — Shared template delivers high-contrast light/dark prose, copy buttons, TOC, and 44px+ targets, but the raw autoplay video (lines 106–108) lacks controls, preload consistency, and prefers-reduced-motion safety.
+C7: 0.920 — Crisp STE-style paragraphs, clear host/sandbox signposting, and high code-to-prose ratio; only Steps 4 and 8 open abruptly with bare code blocks.
+C8: 0.850 — Template "Keep reading", "Next steps" strip, and post "Where to go next" give clear continuations, though the post omits /pricing and related self-host/architecture blog cross-links.
+C9: 0.200 — Post asset paths resolve at 609a086, but flaw-register.md contains zero pinned-SHA file:line entries for posts/agro-getting-started.md.
+C10: 0.150 — Shared template flaws are logged, but no Post 3 flaws (video reduced-motion/controls, Console funnel bridge, legacy author frontmatter, AEO table) or open operator editorial decisions are recorded.
+top_gaps:
+1. C10 — Add a Post 3 section to flaw-register.md logging all observed P1/P2 flaws with exact locations/fixes and separating autonomous edits from operator editorial decisions (such as recapturing 0.18.1 screenshots).
+2. C9 — Ground every Post 3 current-state claim and flaw entry in flaw-register.md with exact file:line citations at the pinned commit SHA.
+3. C3 — Add a natural onboarding bridge in the intro and closing sections naming Mifune Console's 12 free hours (no card), Pay-As-You-Go from $10, and direct links to /pricing and console.mifune.dev alongside the self-host path.
+citation_errors: none

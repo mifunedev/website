@@ -292,7 +292,7 @@ export default function CompareTable({
         />
       ))}
 
-      <div className="mt-6 flex flex-col items-start gap-4">
+      <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <a
           href={startUrl}
           target="_blank"
@@ -309,6 +309,7 @@ export default function CompareTable({
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
         </a>
+        <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
       </div>
       <p className="mt-3 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">
         {START_PATH_NOTE}{" "}
@@ -348,10 +349,6 @@ export default function CompareTable({
           </ul>
         </details>
       ) : null}
-
-      <div className="mt-6">
-        <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
-      </div>
     </div>
   );
 }

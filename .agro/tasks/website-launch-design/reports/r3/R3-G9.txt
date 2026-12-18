@@ -1,0 +1,29 @@
+grader: R3-G9
+score: 0.952
+C1: 0.950 — Above-the-fold copy on /, /pricing, /services, and /blog states dedicated VMs, BYO harness/subscription, idle auto-pause, and Apache-2.0 self-hosting clearly, with only the / self-host card sitting slightly below the fold on shorter viewports.
+C2: 0.960 — ConsoleHeroPreview, BrainAndHandsGraphic, PricingMeterPreview, SupportScopePreview, OpenSourceShowcase, and HarnessCardsGrid give immediate interactive feedback with explicit vCPU/RAM/SSD/hourly units and qualified $56/mo 8 GB cap labels.
+C3: 0.930 — All routes including /blog/[slug], /pricing/compare, and /docs/agro/harnesses/overview have clear single primary CTAs, zero dead-ends, and no self-links; minor wording split remains in START_PATH_NOTE (closed-beta application vs short access review, held for operator).
+C4: 0.970 — All rates, $0 queued/building time, 3 free paused days/mo, $56/UTC month 8 GB cap, spend alerts, auto top-up limits, zero per-seat fees, and paid-node SSH key rules match @mifunedev/pricing and docs across estimator, compare table, and FAQs.
+C5: 0.950 — Unique titles, descriptions, canonicals, OG/Twitter tags, valid JSON-LD (including multi-author BlogPosting and docs BreadcrumbList), clean heading hierarchy, Next.js Links, and archived-post filtering in sitemap.ts; Organization schema still holds areaServed US for operator review.
+C6: 0.950 — Dual public/llms.txt and public/llm.txt are identical, share canonical 12-harness data from src/config/harnesses.ts, align SSH-key and pricing facts, and split most rules into quotable bullets, though Funding and Metering bullets remain ~75-word multi-sentence blocks.
+C7: 0.950 — Touch targets meet 44px (min-h-11) including OpenSourceShowcase and FleetCalculator slider, focus rings and light-mode contrast are clean, and reduced-motion guards cover Framer Motion and CSS hover/progress transitions (minor transition-all unguarded on HeroSection dev-hand button).
+C8: 0.920 — Active, scannable prose with distinct section roles and inline docs links; hero summaries on /services and /blog and the Funding bullet in llms.txt pack several differentiators into slightly long multi-clause sentences.
+C9: 0.980 — All 16 spot-checked baseline file:line claims in flaw-register.md accurately match ff8e05a624d2edb75f9a7efc81523fba79f40edc with zero citation errors.
+C10: 0.970 — flaw-register.md catalogs P0/P1/P2 flaws with severity, route/viewport, impact, and concrete fixes, cleanly separating applied autonomous fixes from 5 open operator decisions.
+top_gaps:
+1. C3 — Onboarding start-path wording still diverges on /pricing/compare (START_PATH_NOTE uses "closed-beta application" vs "short access review" elsewhere) and buyCreditLink() stays verbose on mobile (held for operator approval).
+2. C1 — On /, the self-hosted Apache-2.0 install card sits below the two-column hero grid (mt-10), which can fall below the fold on 1280x720 desktop and 375px mobile viewports.
+3. C6 — The Funding and Metering bullets in public/llms.txt remain ~75-word multi-sentence blocks instead of short single-claim declarative bullets.
+citation_errors: none
+
+flaws:
+- Severity: P2
+  Route & viewport: /llms.txt (all viewports / AI crawlers)
+  Observed flaw: public/llms.txt `- Funding:` and `- Metering:` bullets each pack 3-4 sentences (~75-85 words) into one bullet.
+  User / conversion impact: Slightly reduces verbatim single-fact extractability for AI answer engines compared to the atomic bullets below them.
+  Recommended fix: Split Funding into PAYG wallet packs vs. team/org sharing and split Metering into rate rule vs. 10-minute worked example. Autonomous fix.
+- Severity: P2
+  Route & viewport: / (desktop 1280x720 & mobile 375px, light & dark)
+  Observed flaw: src/sections/HeroSection.tsx:239 uses `transition-all` on the interactive hand-dev-api button without `motion-reduce:transition-none`, and the self-hosted Apache-2.0 card (`mt-10`) sits below the fold on shorter viewports.
+  User / conversion impact: Minor reduced-motion inconsistency and slightly delayed visibility of the self-hosted Apache-2.0 path on compact screens.
+  Recommended fix: Add `motion-reduce:transition-none` on line 239 and optionally add a compact inline "or self-host Apache-2.0" anchor cue near the hero CTA row. Autonomous fix.

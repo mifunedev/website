@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G6
+score: 0.717
+C1: 0.850 — Title, 156-char excerpt, and opening two paragraphs establish the voice-to-supervisor setup quickly in an authentic voice, though who benefits and the RAM-separation problem only surface later.
+C2: 0.750 — The n4 spec (2 vCPUs, 4 GB RAM) and internal doc/blog links are accurate, but line 41 conflates the node-page Terminal tile with the Nodes-page Browser terminal menu and line 55 shifts from Grokbot to Grok Bot.
+C3: 0.650 — The template provides Next Steps and free-hours CTA, but the article body omits contextual links to /pricing, 12 free hours (no card), Console getting-started docs, or a self-host curl command.
+C4: 0.900 — Frontmatter, 156-char excerpt, existing coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and h1-to-h2 structure are solid, though setup steps 1–4 use bold paragraphs instead of h3 headings.
+C5: 0.650 — Uses canonical entity names and clear h2 headings, but lacks a declarative summary table or bulleted takeaways and relies on first-person narrative and Mermaid diagrams that lose context when quoted.
+C6: 0.880 — Template delivers high-contrast typography, 44px copyable code blocks, reading time, overflow-safe tables/diagrams, and reduced-motion safety, missing only a TOC/jump nav and light-mode Mermaid theming.
+C7: 0.780 — Mostly crisp prose with helpful diagrams and bash snippets, slowed slightly by a dense Docker/Herdr paragraph (line 35), awkward mid-paragraph link placement (line 100), and Grokbot/Grok Bot drift.
+C8: 0.900 — Template surfaces 3 category-matched Keep reading posts and a Next steps bar (docs, pricing, blog) alongside 3 in-body internal links, lacking only a support link and a closing Console/pricing link.
+C9: 0.350 — Linked n4 spec and paths match 1b73bf6, but line 41's Console UI path is imprecise vs content/docs/console/connect.md and no companion flaw register grounds current-state claims at the pinned SHA.
+C10: 0.000 — No P0/P1/P2 flaw callout register or separation of autonomous fixes from operator-owned editorial choices is present in the artifact at 1b73bf6.
+top_gaps:
+1. C10 — No proactive P0/P1/P2 flaw register or separation of autonomous fixes from operator-owned editorial decisions exists at 1b73bf6.
+2. C3 — Article body lacks contextual onboarding bridges to /pricing, Mifune Console's 12 free hours (no card), and self-host curl/docs links at natural decision points.
+3. C9 — No companion flaw register grounds current-state claims at 1b73bf6, and line 41's Console UI path (`Connect → Browser terminal` on the node page) is imprecise vs `content/docs/console/connect.md`.
+citation_errors: posts/voice-control-coding-agents-tailscale-ssh.md:41 ("select the running Brain node and open Connect → Browser terminal") is imprecise vs content/docs/console/connect.md:9,29,34 (node page Connect card has a Terminal tile; Nodes page Connect button has Browser terminal (Ghostty))

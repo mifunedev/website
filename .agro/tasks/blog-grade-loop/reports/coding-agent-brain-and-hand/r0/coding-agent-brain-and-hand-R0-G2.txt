@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R0-G2
+score: 0.660
+C1: 0.880 — Title, 150-char excerpt, and opening two paragraphs define brain/hand RAM isolation clearly with an authentic engineering voice, though the concrete migration payoff appears only after the fold.
+C2: 0.580 — Core Brain+Hands lifecycle is sound, but line 53 links a stale GitHub `development` path (`.agro/skills/sandbox/references/hands.md`), line 38 targets `development` instead of `main`/on-site docs, and no `agro hands` CLI commands are shown.
+C3: 0.520 — Template provides the "Next steps" bar and `freeHoursFirst` CTA, but the article body lacks contextual bridges to self-hosting AGRO (`curl`/`/docs/agro/intro`) or Mifune Console (`12 free hours`, Pay-As-You-Go from `$10`, `/pricing`), ending only with a bare link on line 72.
+C4: 0.800 — Frontmatter (title, 150-char excerpt, categories, coverImage), canonical URL, `BlogPosting`/`BreadcrumbList` JSON-LD, and `<h1>`→`<h2>` hierarchy are clean, but the body has only one bare internal link and sends docs links off-site to GitHub `development`.
+C5: 0.540 — Opening defines brain and hand clearly, but the post has no structured tables or bulleted step lists (e.g., Brain vs. Hand or Worktree vs. Hand Fork) and mixes lowercase `brain`/`hand` and "Mifune" instead of canonical `Mifune Console`, `Brain`, `Hands`, and `AGRO`.
+C6: 0.900 — Upgraded template delivers reading time, `44px+` touch targets, copyable code blocks, reduced-motion safety, and scrollable Mermaid containers; minor polish gap is Mermaid's hardcoded dark card (`MermaidDiagram.tsx:13,90`) in light mode.
+C7: 0.700 — Prose is crisp and concise (~470 words), but four bare trailing/standalone links (lines 32, 38, 53, 72) and two dense multi-step paragraphs (lines 38, 53) slow scannability.
+C8: 0.780 — Template surfaces 3 category-matched "Keep reading" posts and the "Next steps" strip, while the post body ends with an unframed bare link (line 72) and omits contextual links to `/docs/console/nodes` or `/blog/agro-getting-started`.
+C9: 0.350 — Two body citations target mutable GitHub `development` URLs (one stale path at line 53), and `.agro/tasks/blog-grade-loop/flaw-register.md` at `35338f26` has no grounded section for this post yet.
+C10: 0.250 — Shared template flaws (T-1–T-3) are logged in `flaw-register.md`, but zero post-specific `P0`/`P1`/`P2` flaws or operator-owned editorial choices (first-person hypothetical workflows on lines 51, 53) are recorded for `coding-agent-brain-and-hand`.
+top_gaps:
+1. C2 — Replace stale/mutable GitHub `development` links (lines 38, 53) with verified on-site `/docs/...` or `main` links and include accurate `agro hands` CLI commands.
+2. C3 — Add natural in-body onboarding bridges to self-hosting AGRO (`/docs/agro/intro` or `curl`) and evaluating Mifune Console (`12 free hours`, no card, `/pricing`, `/blog/run-agro-on-mifune-console`).
+3. C5 — Add self-contained structured lists or a Brain vs. Hand / Worktree vs. Hand Fork comparison table using canonical `AGRO`, `Mifune Console`, `Brain`, and `Hands` entity names.
+citation_errors: posts/coding-agent-brain-and-hand.md:53 (links to stale path `.agro/skills/sandbox/references/hands.md#choose-when` on mutable `development` branch; hands skill lives at `.agro/skills/hands/SKILL.md`); posts/coding-agent-brain-and-hand.md:38 (links to mutable `development` branch `docs/lifecycle-commands.md` instead of `main` or `/docs/agro/lifecycle-commands`).

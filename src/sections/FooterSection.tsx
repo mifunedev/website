@@ -6,7 +6,7 @@ import { socialIcons } from "@/config/app";
 import { OFFERING_URLS } from "@/config/offerings";
 
 const footerLinkClass =
-  "inline-flex min-h-9 items-center gap-1.5 rounded-md font-montserrat text-sm text-muted-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-md font-montserrat text-sm text-muted-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
 
 const FooterSection = () => {
   return (

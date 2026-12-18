@@ -1,0 +1,30 @@
+grader: R2-G6
+score: 0.938
+C1: 0.950 — Above-the-fold copy on /, /pricing, /services, and /blog clearly states dedicated VMs, BYO subscription, idle auto-pause, and Apache-2.0 self-host vs. managed Console paths; / headline remains slightly poetic before the subhead.
+C2: 0.960 — Interactive previews and diagrams across /, /pricing, /services, and /docs/agro/harnesses/overview teach Brain+Hands, auto-pause, worktrees, and support scope with explicit vCPU/RAM/SSD/hourly units; only one node row in ConsoleHeroPreview is interactive.
+C3: 0.920 — Primary and secondary CTAs, 3-stage onboarding cues, and docs/blog conversion paths are consistent with no dead-ends or self-links; minor friction remains in operator-locked wording ("closed-beta application" vs. "short access review" and long buy-credit button label on mobile).
+C4: 0.960 — All rates, $56/mo 8 GB ceiling, $0 queued/building time, 3 free paused days, spend alerts, and SSH key rules align with @mifunedev/pricing and pricing-copy.ts; FleetCalculator models running hours accurately but does not model optional extra disk or paused storage.
+C5: 0.950 — All evaluated routes emit unique title/description, canonical, OG/Twitter, valid JSON-LD, clean headings, internal <Link> navigation, and archived-filtered sitemap; organizationSchema still retains operator-pending areaServed: "US".
+C6: 0.950 — public/llms.txt and public/llm.txt match identically with shared 12-harness data, atomic billing/free-tier bullets, /services and /docs/agro/harnesses/overview links, and aligned SSH key FAQs; a few llms.txt bullets remain multi-clause.
+C7: 0.830 — Touch targets (min-h-11), focus rings, light/dark WCAG AA tokens, and scoped .blog-content CSS are strong across routes, but BlogCard.tsx still falls back to missing /images/placeholder-blog.jpg and omits motion-reduce guards on hover transforms, and FleetCalculator's range slider has a thin h-2 touch height.
+C8: 0.920 — Copy is concise, active-voice, non-repetitive across sections, and linked to docs via inline links and reference pills; a few dense multi-sentence FAQ and llms.txt bullets can still be tightened.
+C9: 1.000 — Spot check of 10+ baseline citations in flaw-register.md against ff8e05a (generate-llm-txt.mjs, next.config.mjs, faqs.ts, nodes.md, blog/[slug]/page.tsx, schema.ts, globals.css, CTASection.tsx) confirmed every file and line range is accurate.
+C10: 0.930 — flaw-register.md logs P0/P1/P2 flaws with route, viewport, file:line, impact, and fixes, and cleanly separates 5 open operator decisions; missed the parallel BlogCard.tsx fallback-image and motion-reduce defects when auditing BlogDirectory.tsx.
+top_gaps:
+1. C7 — src/components/cards/BlogCard.tsx:54,57,67 still falls back to nonexistent /images/placeholder-blog.jpg and omits motion-reduce guards on hover:-translate-y-0.5 and group-hover:scale-[1.03]; FleetCalculator range slider lacks a 44px touch wrapper.
+2. C3 — Onboarding wording still diverges on /pricing/compare ("closed-beta application" in START_PATH_NOTE vs. "short access review" elsewhere) and buyCreditLink() ("Add a payment method and buy credit from $10") is long for 375px mobile buttons (both flagged as open operator decisions).
+3. C1 — Homepage H1 ("A portable home for autonomous coding agents.") leaves "dedicated cloud VMs" and "auto-pause" to the lead paragraph below it, and /pricing/compare omits an above-the-fold mention of Apache-2.0 self-hostable AGRO.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+  - **Route & viewport:** `/blog` (all viewports, light & dark, `prefers-reduced-motion: reduce`)
+  - **Observed flaw:** `src/components/cards/BlogCard.tsx:54` falls back to nonexistent `"/images/placeholder-blog.jpg"`, and lines `57` (`hover:-translate-y-0.5`) and `67` (`group-hover:scale-[1.03]`) lack `motion-reduce:transition-none motion-reduce:transform-none` guards (unlike `BlogDirectory.tsx:78,82`).
+  - **User / conversion impact:** Coverless posts render a broken image in grid cards, and hover transforms still animate for users with reduced motion enabled.
+  - **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and add `motion-reduce:transition-none motion-reduce:transform-none` to the `<article>` and `<Image>` classes. Autonomous fix.
+
+- **Severity:** `P2`
+  - **Route & viewport:** `/pricing` (mobile `375px`, light & dark)
+  - **Observed flaw:** `src/components/pricing/FleetCalculator.tsx` renders `<input id="hand-hours-slider" type="range" className="h-2 flex-1 cursor-pointer accent-green-500" />` with a thin `8px` height and no `min-h-11` hit area.
+  - **User / conversion impact:** Harder to drag accurately on touch screens compared with the `min-h-11` buttons and steppers around it.
+  - **Recommended fix:** Add `min-h-11` (or vertical padding) on the range input to meet the `44px` touch-target minimum. Autonomous fix.

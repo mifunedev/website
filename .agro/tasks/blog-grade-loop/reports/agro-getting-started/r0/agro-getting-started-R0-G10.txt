@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G10
+score: 0.778
+C1: 0.900 — Title, 153-char excerpt, and opening 3 paragraphs clearly state what AGRO does, who the self-host path serves, and the full-lifecycle takeaway with zero throat-clearing.
+C2: 0.950 — All `agro`, `herdr`, `gh`, and `curl` commands, `/home/sandbox/harness` paths, and v0.24.0 notes pass drift/pricing guards with all 8 local media assets present; screenshots are from v0.18.1 (transparently noted).
+C3: 0.720 — Self-host `npm`/`curl` and `/docs/agro/*` links are thorough, but the body omits a contextual Mifune Console evaluation bridge (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) at lines 17 and 158–163.
+C4: 0.850 — Excerpt (153 chars), categories, coverImage, canonical URL, `<h1>`→`<h2>` hierarchy, and JSON-LD are solid, but legacy inline `author:` frontmatter (lines 7–10) drops `author.url` in `BlogPosting` JSON-LD and the byline link.
+C5: 0.780 — Crisp declarative STE prose and numbered how-to headings aid extraction, but the post lacks a self-contained command or Self-host-vs-Console summary table and Steps 4 and 8 open directly into code blocks.
+C6: 0.740 — Shared template delivers high-contrast typography, copyable code, reading time, TOC, and `44px+` targets, but `posts/agro-getting-started.md:106-108` uses `<video autoplay muted loop>` without `controls` or reduced-motion handling.
+C7: 0.920 — Short, scannable paragraphs, clear host-vs-sandbox heading signposting, and high code-to-prose ratio; minor visual stacking of video and screenshot in Step 6 (lines 106–112).
+C8: 0.850 — Template "Keep reading" + "Next steps" and the post's `Where to go next` list offer strong continuation, though the direct sequel `/blog/daily-work-with-agro` and `/pricing` are omitted from `Where to go next`.
+C9: 0.500 — All media paths and claims in `posts/agro-getting-started.md` exist at `609a086`, but `.agro/tasks/blog-grade-loop/flaw-register.md` has no pinned-SHA entries for `agro-getting-started` yet.
+C10: 0.150 — Shared template entries exist in `flaw-register.md`, but zero post-specific flaws (`<video autoplay>`, legacy `author:`, Console bridge, AEO table) or open editorial decisions (0.18.1 screenshots) are logged for `agro-getting-started`.
+top_gaps:
+1. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md` has no severity-tagged flaw callouts or open operator decisions for `posts/agro-getting-started.md`.
+2. C3 — Article body links `/blog/run-agro-on-mifune-console` but omits the Mifune Console evaluation bridge (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) at natural decision points (lines 17 and 158–163).
+3. C6 — `posts/agro-getting-started.md:106-108` embeds `<video autoplay muted loop playsinline preload="none" width="1200" height="440">` without `controls` or `prefers-reduced-motion` safety, and `src/components/ui/MarkdownContent.tsx` lacks a responsive/reduced-motion `video` handler.
+citation_errors: none

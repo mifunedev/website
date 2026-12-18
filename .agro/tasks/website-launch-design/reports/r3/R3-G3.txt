@@ -1,0 +1,30 @@
+grader: R3-G3
+score: 0.955
+C1: 0.960 — All evaluated routes state product value, BYO subscription, idle auto-pause, and Apache-2.0 self-host vs. Console paths above the fold, with minor density on /services and /blog hero leads.
+C2: 0.960 — Interactive diagrams and previews label vCPU, GB RAM, GB SSD, and $/hr units from cloud-pricing.ts and respond immediately; ConsoleHeroPreview toggles one of three sample nodes.
+C3: 0.940 — Consistent primary/secondary CTAs, 3-stage onboarding cues, and zero dead-ends across routes, with minor operator-held wording variance ("closed-beta application" vs. "short access review") and long buy-credit label on mobile.
+C4: 0.960 — All rates, $0 build/queue time, 3 free paused days, $56/UTC mo 8 GB cap, spend alerts, and SSH key rules align with @mifunedev/pricing and /pricing/compare trade-offs.
+C5: 0.960 — Unique metadata, canonical/OG/Twitter tags, valid JSON-LD (including multi-author BlogPosting and docs BreadcrumbList), archived-post sitemap filtering, and clean heading hierarchy; areaServed remains "US" pending operator decision.
+C6: 0.950 — Dual public/llms.txt and public/llm.txt emit atomic declarative facts with canonical 12-harness parity and SSH key consistency; a couple of bullets (Funding, Persistent hands) remain multi-clause.
+C7: 0.940 — Touch targets raised to min-h-11, global h3/h4 leak scoped, fallback images fixed, light-mode contrast improved, and motion-reduce guards added; dropdown-menu.tsx retains unguarded animate-in/out classes.
+C8: 0.920 — Sections are non-repetitive and scannable in active voice; /services and /blog hero intros and two llms.txt bullets pack multiple concepts into longer sentences.
+C9: 1.000 — Spot-checked 20+ ff8e05a file:line citations across flaw-register.md and verified every citation accurately supports its claim.
+C10: 0.980 — flaw-register.md categorizes P0/P1/P2 flaws with route, viewport, impact, and fix status, and cleanly separates 5 open operator decisions from autonomous fixes.
+top_gaps:
+1. C3 — Unify "closed-beta application" (START_PATH_NOTE on /pricing/compare) with "short access review" and shorten the mobile buy-credit CTA label once operator approves.
+2. C1 — Tighten /services and /blog hero lead paragraphs so all four differentiators scan in short clauses without feeling dense on mobile.
+3. C6 — Break the longer Funding and Persistent hands bullets in public/llms.txt into shorter single-fact sentences for cleaner verbatim AI citation.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** Global navigation dropdown (`src/components/ui/dropdown-menu.tsx:50,69`) (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `DropdownMenuSubContent` and `DropdownMenuContent` apply `animate-in`/`animate-out` zoom and slide animations without `motion-reduce:animate-none`.
+- **User / conversion impact:** Users with `prefers-reduced-motion: reduce` still experience menu zoom/slide transitions when opening the mobile navigation or theme menu.
+- **Recommended fix:** Add `motion-reduce:animate-none` to both class strings in `src/components/ui/dropdown-menu.tsx` (autonomous fix).
+
+- **Severity:** `P2`
+- **Route & viewport:** `/pricing/compare` (mobile `375px` & desktop `1440px`)
+- **Observed flaw:** `src/config/pricing-copy.ts:58` uses `"closed-beta application"` in `START_PATH_NOTE`, while `/`, `/pricing`, and `public/llms.txt` use `"short access review"`.
+- **User / conversion impact:** Minor terminology drift across onboarding stages can raise unnecessary doubt about whether `/pricing/compare` requires a separate waitlist step.
+- **Recommended fix:** Unify on `"short access review"` after operator approval (tracked as open operator decision #5 in `flaw-register.md`).

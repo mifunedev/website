@@ -1,7 +1,7 @@
 ---
 title: "Your first sandbox: signing in gh, Claude, Pi, and Hermes"
 date: "2026-07-06"
-excerpt: "The image contains no agent CLI. You install Claude Code, Codex, Pi, or Hermes yourself. This post walks the first run of a sandbox and shows what a second sandbox on the same host inherits."
+excerpt: "Start an AGRO sandbox, install Claude Code, Pi, and Hermes, sign in gh and each agent inside /home/sandbox, and isolate or share a second sandbox."
 categories: ["AGRO", "Docker", "Sandbox", "Auth", "Multi-Agent"]
 coverImage: "/blog/first-sandbox-agent-auth/cover.png"
 authors: ["ryan"]
@@ -11,9 +11,9 @@ authors: ["ryan"]
 >
 > Updated on 2026-10-08. Open Harness is now AGRO. This post uses the current names and commands.
 
-AGRO gives each repository one sandbox. The sandbox is an isolated Docker container, and the image contains no agent CLI. The image pins Node and `gh`. Each agent CLI enters through one command, `agro harness install <id>`. The catalog includes Claude Code, Codex, Pi, OpenCode, Hermes, and Grok Build.
+AGRO gives each repository one sandbox inside an isolated Docker container. Agent CLIs and credentials stay off the host and survive container recreates inside one `/home/sandbox` mount. The published image pins Node and `gh` and contains no agent CLI. Each agent CLI enters through `agro harness install <id>` from a catalog that includes Claude Code, Codex, Pi, OpenCode, Hermes, and Grok Build.
 
-A useful sandbox needs three steps. First, start the container. Next, install the tools that you use. Then, sign in each agent. This post walks the full first run: start, attach, install, and sign in to `gh`, Claude, Pi, and Hermes. Then the post starts a **second** sandbox on the same host and shows what the second sandbox inherits.
+A useful sandbox needs three steps: start the container, install your tools, and sign in each agent. This post walks the full first run for `gh`, Claude, Pi, and Hermes. Next, the post starts a **second** sandbox on the same host and shows how that sandbox isolates or shares `/home/sandbox`. You can self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` (see [Self-host AGRO](/blog/agro-getting-started)). You can also skip Docker setup with **Mifune Console** **Brain** and **Hands** VMs. Mifune Console includes **12 free hours** with no credit card required, and Pay-As-You-Go from `$10` afterward. See [Mifune Console pricing](/pricing) and [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
 
 ## 1. Start your first sandbox
 
@@ -125,7 +125,7 @@ Then `agro gateway pi` starts the bridge with the tokens. Run `/msg-bridge` insi
 
 ### Hermes
 
-Hermes is the self-improving agent CLI from Nous Research. Hermes is a harness like each other harness. The published image `ghcr.io/mifunedev/agro:latest` does not contain Hermes or any other agent CLI.
+Hermes is the self-improving agent CLI from Nous Research. Hermes installs like each other harness.
 
 In July 2026, Hermes needed a custom image with a `--build-arg`. Today, Hermes uses the same command as each other harness. The install block above already ran it:
 
@@ -148,7 +148,14 @@ Hermes can also run on **OpenAI Codex**. Select Codex in `hermes model`. Hermes 
 
 Hermes writes its login to `/home/sandbox/harness/.hermes/auth.json`. That file is in the repository directory, not in a dotfile directory of your home. Each login above, Hermes included, belongs to one sandbox, because each login is in that sandbox's home mount.
 
-`agro-a` now has a full set of logins. Start any agent (`claude`, `codex`, `pi`, `hermes`) and work.
+`agro-a` now has a full set of logins. Start any installed agent (`claude`, `pi`, or `hermes`) and work.
+
+| Tool / Harness | Install command | Login flow | Credential path (in `/home/sandbox`) |
+| --- | --- | --- | --- |
+| GitHub CLI (`gh`) | Pinned in base image | `gh auth login` and `gh auth setup-git` | `~/.config/gh` and `~/.ssh` |
+| Claude Code (`claude`) | `agro harness install claude` | `claude auth login` (Anthropic OAuth) | `~/.claude/.credentials.json` |
+| Pi (`pi`) | `agro harness install pi` | `pi`, then `/login` (device code or `localhost:1455`) | `~/.pi` |
+| Hermes (`hermes`) | `agro harness install hermes` | `hermes setup` (wizard or `--portal`) | `/home/sandbox/harness/.hermes/auth.json` |
 
 ## 4. Add tools from the CLI with no rebuild
 
@@ -215,7 +222,7 @@ To remove the containers and keep the volumes, run `docker rm` on the host:
 docker rm -f agro-a agro-b
 ```
 
-Warning: the next command deletes the workspaces *and* the logins. The command has no undo.
+> **Warning: data loss.** The next command deletes the workspaces *and* the logins. The command has no undo.
 
 ```bash
 docker volume rm agro-a_workspace agro-b_workspace
@@ -225,7 +232,7 @@ docker volume rm agro-a_workspace agro-b_workspace
 
 This scenario fits a shared company setup. Each developer runs the same `ghcr.io/mifunedev/agro:<tag>`, so the whole team has the same base. The image pins Node and `gh` down to the layer hash.
 
-The image contains no agent CLI. Each sandbox installs its agent CLIs with `agro harness install <id>`, and the installs stay in that sandbox's home mount. Each morning, each developer pulls the current image and recreates the container:
+Each sandbox installs its agent CLIs with `agro harness install <id>`, and those installs stay in that sandbox's home mount. Each morning, each developer pulls the current image and recreates the container:
 
 ```bash
 docker pull ghcr.io/mifunedev/agro:latest
@@ -233,6 +240,12 @@ docker rm -f agro-a
 # Then run the step-1 command again. agro-a_workspace (work and logins) survives the recreate.
 ```
 
-A daily pull is safe, because **the image version changes the tools, not your work**. Your work and your logins live in the home mount, not in the image. A newer image changes the tools and keeps both. For a fixed baseline, pin an `X.Y.Z` release tag, and change the tag on your own schedule. One company image serves each developer, and each developer signs in once per sandbox home.
+A daily pull is safe, because **the image version changes the base runtime, not your work or installed CLIs**. Your work, your logins, and your installed CLIs live in the home mount, not in the image. A newer image updates the base runtime and keeps all three. For a fixed baseline, pin an `X.Y.Z` release tag, and change the tag on your own schedule. One company image serves each developer, and each developer signs in once per sandbox home.
 
 The full run has three steps: start, attach, and sign in. Do the steps once per sandbox home. After that, a daily image pull keeps your work and your logins.
+
+## Where to go next
+
+- **Self-host AGRO locally:** Run `curl -fsSL https://mifune.dev/install.sh | bash`, then follow [Self-host AGRO](/blog/agro-getting-started) and the [AGRO docs](/docs/agro/intro).
+- **Evaluate Mifune Console:** Run managed **Brain** and **Hands** VMs with **12 free hours**, no credit card required, and Pay-As-You-Go from `$10` afterward. Start at [Mifune Console](https://console.mifune.dev), review [pricing](/pricing), or read [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
+- **Continue the workflow:** Read [Daily work with AGRO](/blog/daily-work-with-agro), explore the [Brain + Hands architecture](/blog/coding-agent-brain-and-hand), or check the [Harnesses overview](/docs/agro/harnesses/overview).

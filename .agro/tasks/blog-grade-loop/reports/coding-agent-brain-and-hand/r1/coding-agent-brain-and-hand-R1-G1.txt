@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G1
+score: 0.944
+C1: 0.950 — Title, 150-char excerpt, and opening two paragraphs clearly state the Brain + Hands problem, RAM/lifecycle isolation, and migration-rehearsal benefit in an authentic engineering voice, with only minor density in paragraph 2.
+C2: 0.975 — Persistent vs. disposable Hand rules, `agro hands fork/pause/resume/destroy` commands, `curl` self-host command, and Console pricing (`12 free hours`, Pay-As-You-Go from `$10`, no monthly-plan leakage) all match `content/docs/console/nodes.md` and `src/config/pricing-copy.ts`.
+C3: 0.950 — Contextual docs links appear at natural decision points (lines 47, 64) and `## Start with Brain + Hands` cleanly bridges both Mifune Console (`12 free hours`, `/pricing`, walkthrough) and self-hosted AGRO (`curl`, docs), lacking only a direct Console signup URL in the body.
+C4: 0.975 — Valid frontmatter (`title`, 150-char `excerpt`, `categories`, `date`, verified `coverImage`, `authors: ["ryan"]` with `author.url`), canonical `/blog/coding-agent-brain-and-hand`, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>` → `<h2>` hierarchy, and descriptive internal links.
+C5: 0.900 — Self-contained opening definitions, 5-row canonical Brain/Hand/Worktree/Fork comparison table, and 3-step rehearsal extract cleanly, while the two-sentence third `<h2>` and speculative paragraph on line 64 are slightly less quotable out of context.
+C6: 0.950 — Shared template and `MarkdownContent`/`MermaidDiagram` provide reading time, "On this page" TOC (4 `<h2>`s), copyable code blocks, responsive table wrappers, `44px+` touch targets, reduced-motion safety, and serialized light/dark `viewBox`-normalized Mermaid rendering.
+C7: 0.875 — Comparison table, numbered steps, diagrams, and code blocks aid scanning, but dense multi-sentence paragraphs on lines 12 and 64 and mixed `Brain`/`Hand` vs. lowercase `brain`/`hand` capitalization slightly slow reading.
+C8: 0.975 — Combines curated "Keep reading" related posts, "Next steps" strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), and contextual in-body links to `/blog/run-agro-on-mifune-console` and `/blog/agro-getting-started`.
+C9: 0.950 — All Post 2 and template line-range citations in `.agro/tasks/blog-grade-loop/flaw-register.md` match `4782d4a` with zero errors; only the Post 2 commit SHA in `T-3` is omitted as an in-flight commit note.
+C10: 0.925 — Flaw register logs `T-3` (P0) and `P2-1`–`P2-5` (P1/P2) with locations and fixes and cleanly separates operator-owned `ED-3`, omitting only a P2 note on `Brain`/`Hand` capitalization inconsistency.
+top_gaps:
+1. C7 — Split dense paragraphs on lines 12 and 64 and standardize `Brain`/`Hand` capitalization across prose for faster scanning.
+2. C5 — Tighten the third `<h2>` into a concise declarative/how-to heading and keep parallel-work takeaways self-contained for AI answer extraction.
+3. C3 — Add a direct Mifune Console launch link alongside `/pricing` in `## Start with Brain + Hands` so ready readers do not need to scroll to the footer CTA.
+citation_errors: none

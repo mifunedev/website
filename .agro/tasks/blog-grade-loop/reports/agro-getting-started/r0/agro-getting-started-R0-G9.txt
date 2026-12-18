@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G9
+score: 0.774
+C1: 0.920 — Title, 152-char excerpt, and opening paragraphs (`posts/agro-getting-started.md:13-19`) clearly state the self-host scope, host-isolation benefit, and lifecycle takeaway in under 15 seconds.
+C2: 0.920 — All `agro`, `herdr`, `npm`, `curl`, and `gh` commands pass `check:docs-drift` and all 8 local media assets exist at `609a086`, though screenshots (`:63`) show earlier release `0.18.1`.
+C3: 0.740 — Self-host `npm`/`curl` install and AGRO docs links are thorough, but the body (`:17`, `:158-163`) omits Mifune Console's `12 free hours` (no card) and Pay-As-You-Go (`$10`) bridge and `/pricing` link.
+C4: 0.800 — Excerpt (152 chars), cover image, headings (`h1`->`h2`), and JSON-LD work, but legacy inline `author:` frontmatter (`:7-10`) omits `author.url` in `BlogPosting` JSON-LD (`src/lib/schema.ts:138-143`) and renders an unlinked byline.
+C5: 0.750 — Declarative STE prose and numbered `##` steps are clean, but the post lacks a structured command/lifecycle reference table or self-host-vs-Console comparison table, and steps 4 and 8 start with bare code blocks.
+C6: 0.780 — Shared template delivers copyable code, reading time, TOC, and `44px+` targets, but raw `<video autoplay muted loop>` (`:106-108`) lacks `controls`, a `prefers-reduced-motion` guard, and a responsive `MarkdownContent.tsx` video wrapper.
+C7: 0.900 — Crisp, scannable STE prose with clear host/sandbox heading signposts and clean links; only minor visual density where video and static screenshot stack back-to-back (`:106-112`) and two steps lack lead-in lines.
+C8: 0.850 — Template surfaces related posts and Next Steps strip and `:158-163` links key docs and Console guide, but omits the direct sequel `/blog/daily-work-with-agro` and `/pricing` in `Where to go next`.
+C9: 0.500 — All media paths in `posts/agro-getting-started.md` exist at `609a086` and prior register entries are grounded, but `.agro/tasks/blog-grade-loop/flaw-register.md` has no grounded section for `agro-getting-started` yet.
+C10: 0.150 — Shared template flaws (`T-1`–`T-3`) are logged, but `.agro/tasks/blog-grade-loop/flaw-register.md` contains no `P0`/`P1`/`P2` entries or editorial-decision boundaries for `posts/agro-getting-started.md`.
+top_gaps:
+1. C10 — Add a `Post 3: agro-getting-started` section to `.agro/tasks/blog-grade-loop/flaw-register.md` logging all observed flaws (`author:` frontmatter, unguarded `<video autoplay>`, missing Console `12 free hours`/`/pricing` bridge, missing AEO table) and operator decisions (e.g., keeping `0.18.1` screenshots).
+2. C3 — Add a contextual Mifune Console evaluation bridge (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) at `:17` and/or `:158-163` alongside the self-host `curl`/docs path.
+3. C9 — Ground every `posts/agro-getting-started.md` and `MarkdownContent.tsx` finding in `.agro/tasks/blog-grade-loop/flaw-register.md` with exact file paths and line ranges at the pinned commit SHA.
+citation_errors: none

@@ -54,7 +54,7 @@ export default function ConsoleFactorySection() {
             return (
               <li
                 key={role.title}
-                className="relative flex flex-col rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink shadow-md shadow-black/5 ring-1 ring-oh-rule/60 transition-all hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-lg dark:shadow-black/35"
+                className="relative flex flex-col rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink shadow-md shadow-black/5 ring-1 ring-oh-rule/60 transition-all hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-lg motion-reduce:transition-none motion-reduce:transform-none dark:shadow-black/35"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">

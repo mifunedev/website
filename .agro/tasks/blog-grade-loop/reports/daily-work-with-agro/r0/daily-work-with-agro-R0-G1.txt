@@ -1,0 +1,17 @@
+grader: daily-work-with-agro-R0-G1
+score: 0.730
+C1: 0.900 — Title, excerpt, advisor-vs-worker core rule, and 7-step roadmap deliver the takeaway in under 15 seconds, though the underlying parallel-agent collision pain is left implicit until sections 2–3.
+C2: 0.920 — AGRO v0.24.0 banner, worktree/Herdr commands, skill descriptions, and tmux boundaries are accurate with zero pricing or CLI drift; `$WORKTREES_ROOT` on line 68 is used without inline definition.
+C3: 0.550 — Template has Next steps and CTASection, and the post links setup blog posts, but the article body omits Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) and self-host `curl`/`/docs/agro/intro` bridges.
+C4: 0.680 — Valid coverImage, canonical URL, clean H1→H2 hierarchy, and JSON-LD, but `excerpt` is 189 chars (over 120–160) and legacy `author:` frontmatter drops `author.url` in `BlogPosting` JSON-LD and renders an unlinked byline.
+C5: 0.750 — Strong `The loop in one view` summary table and clear advisor/worker rule, but lacks canonical `Brain`/`Hands` context and relies on quoted skill descriptions rather than standalone declarative answers.
+C6: 0.760 — Shared template delivers copyable code, TOC, reading time, responsive wrappers, and 44px+ targets, but `posts/daily-work-with-agro.md:81` embeds `<video autoplay muted loop playsinline preload="none">` without `aria-label`, fallback text, or reduced-motion safety.
+C7: 0.850 — Crisp, scannable prose and concrete commands throughout; line 85 repeats "The skill ..." three times and section 3 packs keybindings, media, CLI commands, guardrails, and tmux rules under one heading without `###` signposts.
+C8: 0.820 — Template provides "Keep reading" and Next steps, while `## Read more` links both setup posts and GitHub docs but omits sequel/related posts (`/blog/coding-agent-brain-and-hand`), `/docs/agro/intro`, and `/pricing`.
+C9: 0.450 — Shared template entries (`T-1`–`T-5`) in `flaw-register.md` match commit `89b2348`, but no post-specific current-state claims or file:line citations for `daily-work-with-agro.md` are grounded in the register yet.
+C10: 0.250 — `flaw-register.md` tracks shared template fixes but has no section calling out `daily-work-with-agro` flaws (P1 `<video>` autoplay/loop, P1 onboarding bridge, P1 legacy `author:`, P2 189-char excerpt) or open operator editorial decisions (`v0.24.0` pin, meta-example references).
+top_gaps:
+1. C3 — Add contextual onboarding bridges in the article body and closing section for Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) and self-hosted AGRO (`curl` / `/docs/agro/intro`).
+2. C10 — Add a `daily-work-with-agro` section to `.agro/tasks/blog-grade-loop/flaw-register.md` listing every verified P1/P2 flaw with exact locations/fixes and separating operator-owned editorial decisions (`v0.24.0` banner, `feat/88-us-004` meta-example).
+3. C9 — Ground all `daily-work-with-agro.md` current-state claims and line-range citations at the pinned commit SHA in `flaw-register.md`.
+citation_errors: none

@@ -1,0 +1,36 @@
+grader: R1-G2
+score: 0.866
+C1: 0.900 — Home, /pricing, /services, and /blog explain dedicated cloud VMs and primary paths above the fold, though /services and /blog omit BYO-subscription and Apache-2.0 self-hosting cues above the fold.
+C2: 0.920 — BrainAndHandsGraphic, HeroSection, PricingMeterPreview, SupportScopePreview, OpenSourceShowcase, and HarnessCardsGrid clearly model the system with explicit vCPU/RAM/SSD/hourly units and cap qualification.
+C3: 0.890 — Single primary CTA hierarchy, 3-stage onboarding cue on Home, linked Start free on /services, and /blog/[slug] CTASection close prior dead-ends; minor closed-beta wording drift on /pricing/compare remains.
+C4: 0.950 — Hourly rates, $0 queued/building time, 3 free paused days/mo, $56/UTC month 8 GB ceiling, spend alerts, zero per-seat fees, FleetCalculator, and /pricing/compare align with @mifunedev/pricing and pricing-copy.ts.
+C5: 0.890 — Route-specific OG/Twitter metadata, BreadcrumbList/CollectionPage JSON-LD, archived-post sitemap filtering, Next.js Links, and docs cross-links are in place; areaServed: "US" and inconsistent OG title suffixes remain.
+C6: 0.920 — public/llms.txt and public/llm.txt are generated identically with 12 shared harnesses, atomic billing bullets, and fixed paid-node SSH key parity; Brain-and-hands and free-tier blocks remain multi-sentence.
+C7: 0.880 — Touch targets raised to min-h-11 across primary routes, reduced motion honored, contrast/font fixed on /blog/[slug], and CSS heading leak scoped; OpenSourceShowcase repo buttons and blog author links lack min-h-11.
+C8: 0.880 — Active-voice STE copy, plain-English subheads on /blog and /services, and deduplicated /pricing auto-pause breakdown read cleanly; llms.txt Brain-and-hands paragraph still has a long run-on sentence.
+C9: 0.250 — Ten baseline citations in flaw-register.md verify cleanly at ff8e05a, but five file:line citations are wrong (including src/app/services/page.tsx:206-209 pointing 43 lines away from supportStartPath).
+C10: 0.900 — flaw-register.md follows the P0/P1/P2 protocol across routes and cleanly separates applied autonomous fixes from five open operator decisions, missing only a few minor remaining touch-target/prose items.
+top_gaps:
+1. C9 — Fix five inaccurate ff8e05a line-number citations in `.agro/tasks/website-launch-design/flaw-register.md` (especially `src/app/services/page.tsx:206-209` -> `163-165` and `scripts/generate-llm-txt.mjs:80,103` -> `84,107`) and add line ranges to item 7.
+2. C3 — Align `/pricing/compare` `START_PATH_NOTE` ("closed-beta application" vs "short access review" after operator decision #5) and ensure consistent end-of-page conversion continuity across all pricing routes.
+3. C1 — Surface BYO-subscription and Apache-2.0 self-host cues concisely on `/services` and `/blog` heroes so first-time visitors on any entry route see both core differentiators above the fold.
+citation_errors: flaw-register.md at e244dbdf cites `src/app/services/page.tsx:206-209` for `supportStartPath` (actual ff8e05a lines: 163-165; lines 206-209 are inside `supportAreas.map`); `scripts/generate-llm-txt.mjs:80` for hardcoded 10 harnesses (actual ff8e05a line: 84; line 80 is `## Category and value`); `scripts/generate-llm-txt.mjs:103` for paid-node SSH key rule and 350-word paragraph (actual ff8e05a line: 107; line 103 is `- Mifune Console: https://console.mifune.dev`); `src/app/blog/[slug]/page.tsx:37` for `/static/social-default.png` (actual ff8e05a line: 39; line 37 is blank); `src/app/docs/layout.tsx:12` for `links={[{ text: "Blog", url: "/blog" }]}` (actual ff8e05a line: 13; line 12 is `nav=...`).
+
+flaws:
+- **Severity:** P1
+  **Route & viewport:** `.agro/tasks/website-launch-design/flaw-register.md` (evidence audit)
+  **Observed flaw:** Five `ff8e05a` line-number citations in Section 1 and Section 2 are inaccurate (`src/app/services/page.tsx:206-209` vs `163-165`, `scripts/generate-llm-txt.mjs:80` vs `84`, `scripts/generate-llm-txt.mjs:103` vs `107`, `src/app/blog/[slug]/page.tsx:37` vs `39`, `src/app/docs/layout.tsx:12` vs `13`), and item 7 omits line ranges.
+  **User / conversion impact:** Weakens auditability of current-state grounding under C9.
+  **Recommended fix:** Update the five line ranges and add line ranges to item 7 directly in `flaw-register.md` (autonomous fix; no operator decision required).
+
+- **Severity:** P2
+  **Route & viewport:** `/` (`OpenSourceShowcase.tsx:120-128`) & `/blog/[slug]` (`src/app/blog/[slug]/page.tsx:148-163`), mobile `375px`, light & dark
+  **Observed flaw:** `OpenSourceShowcase` repo switcher `<button>` elements use `py-2.5` without `min-h-11`, and `/blog/[slug]` author `<a>` links lack `min-h-11` and explicit `focus-visible:ring-2 focus-visible:ring-oh-focus`.
+  **User / conversion impact:** Interactive targets can fall below the 44px touch-target threshold and author links lack consistent keyboard focus rings.
+  **Recommended fix:** Add `min-h-11` to `OpenSourceShowcase` repo buttons and `min-h-11 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus` to `/blog/[slug]` author links (autonomous fix; no operator decision required).
+
+- **Severity:** P2
+  **Route & viewport:** `/llms.txt` (`scripts/generate-llm-txt.mjs` lines 109-111, 121)
+  **Observed flaw:** The `Brain and hands:` paragraph contains a 52-word run-on sentence (`A typical journey: ...`) and combines architecture, orchestration, journey, and pricing facts into one dense block.
+  **User / conversion impact:** Harder for AI answer engines to extract clean, self-contained declarative snippets verbatim.
+  **Recommended fix:** Split `Brain and hands` into 3–4 short atomic bullets matching the billing section style (autonomous fix; no operator decision required).

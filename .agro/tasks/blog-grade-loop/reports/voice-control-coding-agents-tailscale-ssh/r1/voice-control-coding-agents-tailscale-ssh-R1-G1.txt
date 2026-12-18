@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G1
+score: 0.945
+C1: 0.940 — Title, 155-char excerpt, and opening two paragraphs clearly frame the voice-to-Herdr workflow and Hand RAM isolation benefit while keeping an authentic engineering voice, with only a brief gloss missing for first-time Grokbot readers.
+C2: 0.960 — Verified n4 spec (2 vCPU / 4 GB RAM), 12 free hours no-card and $10+ Pay-As-You-Go rules, Console Terminal/Nodes connect paths, and curl install command against repo docs with zero drift or monthly-plan leakage.
+C3: 0.940 — Natural in-body bridges at lines 37 and 131 connect readers to self-hosting AGRO (curl + /docs/agro/intro + /blog/agro-getting-started) and Mifune Console (12 free hours, $10+ Pay-As-You-Go, /pricing), alongside template Next steps and CTASection.
+C4: 0.970 — Valid frontmatter (155-char excerpt, existing coverImage, categories, date), canonical URL, BlogPosting + BreadcrumbList JSON-LD, clean H1->H2->H3 hierarchy, and descriptive internal links.
+C5: 0.920 — Strong declarative how-to subheadings and a self-contained 4-row Local vs. Mifune Console comparison table using canonical AGRO/Mifune Console/Brain/Hand/Herdr terms, though the final setup takeaway is folded into the example section rather than a standalone recap.
+C6: 0.920 — Template delivers max-w-4xl typography, reading time, copyable code blocks, On-this-page TOC with scroll-mt-24 anchors, responsive tables/images, 44px+ touch targets, and reduced-motion safety, with MermaidDiagram still hardcoded to a dark card in light mode.
+C7: 0.930 — Crisp 2–4 sentence paragraphs, clear H2/H3 signposting, diagrams, and verified links throughout, with minor link clustering at the end of line 37.
+C8: 0.980 — Template surfaces 3 category-matched "Keep reading" cards plus Next steps (/docs/agro/intro, /pricing, /services, /blog), complemented by 3 relevant in-body sibling blog links and 3 docs links.
+C9: 0.950 — Every cited post and docs line range in flaw-register.md matches ce68280 with zero citation errors; template rows T-1..T-3 omit line ranges and T-2 cites the fix commit by label rather than short SHA.
+C10: 0.950 — flaw-register.md logs template and post flaws with P1/P2 severity, locations, and fix status while cleanly isolating operator-owned editorial choices (ED-1, ED-2) without altering personal voice.
+top_gaps:
+1. C6 — MermaidDiagram.tsx hardcodes dark theme and bg-slate-950 in light mode, leaving a dark-box visual mismatch on light-theme pages.
+2. C5 — Separating the closing setup takeaway from the worked failing-build example into a concise recap block would improve standalone AI answer extraction.
+3. C3 — Adding a direct Console start or /docs/console/getting-started link alongside /pricing in the closing bridge would shorten the path for readers ready to launch a Brain immediately.
+citation_errors: none

@@ -1,0 +1,17 @@
+grader: run-agro-on-mifune-console-R0-G3
+score: 0.734
+C1: 0.850 — Title, 146-char excerpt, and intro clearly explain Mifune Console and guide scope, though the problem framing and 12-free-hours hook wait until Section 2.
+C2: 0.900 — All n2–n64 rates, free-tier rules, PAYG packs, and agro CLI commands match cloud-pricing.ts and docs; minor v1.26.0 Connect-card drift (separate Mobile tile and Hand Editor omission vs. content/docs/console/connect.md).
+C3: 0.800 — Strong Console sign-in, 12-free-hours, PAYG ($10+), and /pricing links, but links off-site to GitHub docs instead of on-site /docs/console/* and /docs/agro/intro.
+C4: 0.750 — Clean headings, 146-char excerpt, valid coverImage, and schema template, but legacy inline author: frontmatter (lines 7–10) drops author.url in BlogPosting JSON-LD and header byline.
+C5: 0.800 — Clear declarative definitions, spec table, and canonical AGRO/Mifune Console/Brain/Hands terms, but Section 2 packs free-tier, PAYG, ceiling, and extra-disk rules under one heading without ### subheadings.
+C6: 0.700 — Template ergonomics are strong and all 10 media assets exist, but line 80 <video> uses autoplay and loop (violating reduced-motion safety) with preload="none" and no fallback text.
+C7: 0.850 — Crisp, active-voice STE prose and clean examples throughout, slowed mainly by the dense 35-line Section 2 whose heading only names free-tier terms.
+C8: 0.780 — Template provides Keep reading and Next steps, but Further reading (lines 189–194) omits follow-up posts (daily-work-with-agro, coding-agent-brain-and-hand) and on-site /docs/console/* links.
+C9: 0.400 — Post pricing and asset claims match aba8104, but the companion flaw register has no grounded Post 5 citations at pinned SHA aba8104 yet.
+C10: 0.000 — Companion flaw register at aba8104 has no Post 5 entry calling out P1/P2 flaws or separating autonomous fixes from operator editorial choices (v1.26.0/v0.24.0 pin, 2026-10-18 date).
+top_gaps:
+1. C10 — Flaw register has no Post 5 section logging observed P1/P2 flaws or open operator editorial decisions (v1.26.0/v0.24.0 version banner, 2026-10-18 date).
+2. C6 — Line 80 <video> uses autoplay and loop (violating reduced-motion safety) with preload="none" and no HTML5 fallback text.
+3. C9 — Companion flaw register does not yet ground Post 5 current-state claims with file:line citations at pinned SHA aba8104.
+citation_errors: none

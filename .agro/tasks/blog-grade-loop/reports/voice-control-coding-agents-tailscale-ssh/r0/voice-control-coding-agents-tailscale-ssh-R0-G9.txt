@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G9
+score: 0.766
+C1: 0.900 — Title, 155-char excerpt, and opening two paragraphs immediately frame the architecture and key choices in an authentic voice, only lightly implying who benefits.
+C2: 0.800 — Node spec (`n4`: 2 vCPUs, 4 GB RAM), Tailscale SSH commands, and security notes are accurate, but Step 1's "Connect → Browser terminal" label drifts slightly from the node page's "Terminal" tile (`connect.md`) and Step 2 alternates between "Grokbot" and "Grok Bot".
+C3: 0.650 — Template provides strong "Next steps" and `CTASection` (`12 free hours`), but the article body lacks contextual links to `/pricing`, Mifune Console's 12 free hours, or self-host `curl`/AGRO docs beyond a single closing blog link.
+C4: 0.950 — Valid frontmatter, 155-char excerpt, existing cover/social image, canonical `/blog/<slug>`, valid `BlogPosting` and `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>` hierarchy, and descriptive internal links.
+C5: 0.700 — Uses canonical entity names and clear `<h2>` headings, but lacks a comparison table or bulleted takeaways and formats the 4 setup steps as bold paragraphs rather than semantic lists or `<h3>` headings.
+C6: 0.850 — Template delivers high-contrast light/dark typography, copyable code blocks, reading time, responsive tables/images/Mermaid diagrams, `44px+` touch targets, and reduced-motion safety, but lacks heading anchors and a TOC/jump nav.
+C7: 0.850 — Crisp, low-filler prose supported by three diagrams and concrete examples, slowed slightly by bold-prefixed setup steps and one dense QA workflow paragraph.
+C8: 0.925 — Template surfaces 3 category-matched related posts ("Keep reading"), a "Next steps" bar (`/docs/agro/intro`, `/pricing`, `/blog`), and `CTASection`, plus three contextual in-body links.
+C9: 0.700 — Product specs, cover image, and internal links match `1b73bf6`, but Step 1's Console UI path is slightly imprecise against `content/docs/console/connect.md` and no companion flaw register exists.
+C10: 0.000 — No proactive `P0`/`P1`/`P2` flaw callouts, fix recommendations, or separation of autonomous fixes from operator-owned editorial choices are present in the artifact.
+top_gaps:
+1. C10 — Add a companion flaw register calling out observed UX, copy, factual, SEO/AEO, and conversion flaws with `P0`/`P1`/`P2` severity, locations, fixes, and operator-owned editorial boundaries.
+2. C3 — Add a natural in-body onboarding bridge to Mifune Console (`12 free hours`, no card, `/pricing`) and/or self-hosted AGRO (`curl` or `/docs/agro/intro`) at the provisioning and closing decision points.
+3. C5 — Add a concise structured summary or Brain-vs-Hand comparison table and convert the 4 bold-prefixed setup steps into semantic `<h3>` headings or an ordered list for clean AI extraction.
+citation_errors: none (no explicit file:line citations in artifact; note minor UI-label drift in posts/voice-control-coding-agents-tailscale-ssh.md:47 vs content/docs/console/connect.md:11)

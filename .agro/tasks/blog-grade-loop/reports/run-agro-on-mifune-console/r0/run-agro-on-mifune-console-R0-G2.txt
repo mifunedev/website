@@ -1,0 +1,17 @@
+grader: run-agro-on-mifune-console-R0-G2
+score: 0.721
+C1: 0.800 — Clear title, 147-char excerpt, and intro scope, but the opening omits the core problem solved and the 12-free-hours no-card hook above the fold.
+C2: 0.800 — Pricing table, free-tier rules, specs, and CLI commands match repo sources, but lines 99–104 drift from `content/docs/console/connect.md:11,17` (omitting Editor on hands and splitting Mobile from the T3 menu).
+C3: 0.850 — Strong Mifune Console sign-in, 12-free-hours, PAYG `$10+`, and `/pricing` bridges plus self-host post link, but lacks on-site `/docs/console/*` and `/docs/agro/*` links and a direct self-host `curl`/docs pointer.
+C4: 0.750 — Valid 147-char excerpt, cover image, clean `h1`–`h3` hierarchy, and JSON-LD, but legacy inline `author:` (`posts/run-agro-on-mifune-console.md:7-10`) drops `author.url` in `BlogPosting` schema and header byline, and line 21 uses a raw URL anchor.
+C5: 0.800 — Good declarative intro, pricing table, bullet lists, and canonical entity names, but `## 2. Know the free-tier terms` conflates paid billing/caps/disk rules under a free-tier heading and lacks a CLI quick-reference table.
+C6: 0.750 — Shared template delivers copyable code, reading time, TOC, and responsive tables/images, but `posts/run-agro-on-mifune-console.md:80` uses `<video autoplay muted loop playsinline preload="none">` without reduced-motion safety or fallback text.
+C7: 0.750 — Clean, disciplined step-by-step prose overall, but Section 2's long paid-billing detour before Step 3 and a dense 6-sentence bullet on line 74 slow quickstart scanning.
+C8: 0.800 — Template renders "Keep reading" and "Next steps", but `## Further reading` (lines 189–194) omits forward-journey posts (`coding-agent-brain-and-hand`, `daily-work-with-agro`, `voice-control-coding-agents-tailscale-ssh`) and on-site Console docs.
+C9: 0.350 — Shared-template and prior-post citations exist in `flaw-register.md`, but `run-agro-on-mifune-console` has no grounded entry at `aba8104` and lines 99–104 drift from `content/docs/console/connect.md:11,17`.
+C10: 0.100 — `flaw-register.md` at `aba8104` contains no section for `run-agro-on-mifune-console`, leaving its UX, SEO, docs-drift flaws and operator-owned version-pin/screenshot decisions unlogged.
+top_gaps:
+1. C10 — Add a `run-agro-on-mifune-console` section to `.agro/tasks/blog-grade-loop/flaw-register.md` logging P1/P2 flaws (`<video autoplay loop>`, legacy `author:`, Connect-card drift, off-site GitHub doc links, Section 2 conflation) and operator-owned editorial decisions (`v1.26.0`/`v0.24.0` pin and screenshot recapture).
+2. C9 — Ground every `run-agro-on-mifune-console` claim and flaw citation at the pinned SHA in `flaw-register.md` and reconcile lines 99–104 with `content/docs/console/connect.md:11,17`.
+3. C6 — Replace `<video autoplay muted loop playsinline preload="none">` on `posts/run-agro-on-mifune-console.md:80` with user-controlled `<video controls muted playsinline preload="metadata">` and HTML5 fallback text for reduced-motion safety.
+citation_errors: posts/run-agro-on-mifune-console.md:104 claims a hand shows only Terminal, Desktop, and SSH (missing Editor per content/docs/console/connect.md:17); posts/run-agro-on-mifune-console.md:99-100 lists Mobile as a separate Connect tile rather than inside the T3 menu per content/docs/console/connect.md:11.

@@ -1,0 +1,17 @@
+grader: containers-microvms-vms-R0-G3
+score: 0.690
+C1: 0.880 — Title, excerpt, and opening two paragraphs deliver the core question, verdict ("no"), and 3-box mental model immediately in an authentic engineering voice, though line 16 is slightly dense.
+C2: 0.900 — Isolation mechanics, Firecracker specs, MicroSandbox catalog status, and drift-guard compliance are solid, with minor imprecision on line 130 ("Docker as its only dependency") and `--checkout` vs `--repo` / `v0.18.1` aging on line 60.
+C3: 0.450 — Shared template footer CTA and body links to `/docs/agro/installation` and `/docs/agro/quickstart` exist, but `## Where to run it` and `## Try it` (lines 128-134) omit Mifune Console (`12 free hours`, `$10` PAYG, `/pricing`) and the self-host `curl` command.
+C4: 0.750 — Valid `BlogPosting`/`BreadcrumbList` JSON-LD, canonical URL, cover image, categories, and H1->H2 hierarchy, but `excerpt` on line 4 is 212 chars (target 120-160) and internal links are sparse.
+C5: 0.700 — Strong 7-row comparison table, Mermaid diagrams, and declarative prose, but omits canonical `Mifune Console`, `Brain`, and `Hands` entities and uses conversational H2s (`So which box?`, `Try it`).
+C6: 0.920 — Hardened `/blog/[slug]` template, responsive tables, TOC, reading time, 44px+ targets, and theme-aware `MermaidDiagram` shine; only post-level gap is keeping CLI commands inline instead of copyable fenced blocks.
+C7: 0.650 — Clear structure and valid links, but six dense multi-sentence paragraphs (especially lines 16, 60, 67, 75, 126, and the 13-sentence wall on line 130) with repetitive noun phrasing slow scanning.
+C8: 0.750 — Template surfaces 3 "Keep reading" cards and the "Next steps" strip, but the post body contains zero contextual cross-links to related blog posts or Console docs/pricing.
+C9: 0.400 — Post links resolve, but `.agro/tasks/blog-grade-loop/flaw-register.md` at `6a4ba3e` has no Post 8 section or pinned-SHA citations yet.
+C10: 0.000 — `.agro/tasks/blog-grade-loop/flaw-register.md` at `6a4ba3e` stops at Post 7 and logs no Post 8 flaws (`P0`/`P1`/`P2`) or open operator-owned editorial decisions.
+top_gaps:
+1. C3 — `posts/containers-microvms-vms.md:128-134` discusses hosting AGRO on an always-on VM and ends with `## Try it` without bridging to Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`, `/docs/console/nodes`) or the self-host `curl -fsSL https://mifune.dev/install.sh | bash` command.
+2. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md:1-152` has no Post 8 section logging verified flaws (missing onboarding bridge, 212-char excerpt, dense paragraphs, imprecise VM dependency claim, zero post cross-links) or operator-owned editorial choices (`2026-10-08` banner, first-person voice).
+3. C9 — `.agro/tasks/blog-grade-loop/flaw-register.md:1-152` omits Post 8 entirely, leaving Post 8 current-state claims ungrounded by pinned-SHA citations in the companion register.
+citation_errors: none

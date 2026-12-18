@@ -1,0 +1,17 @@
+grader: statusline-context-rot-R0-G2
+score: 0.644
+C1: 0.850 — Title, 135-char excerpt, and lines 12–18 deliver a sharp, authentic engineering hook in under 15 seconds, only slightly cluttered by the duplicate body H1 at line 10 and undefined "Ralph loops" shorthand.
+C2: 0.820 — Zero AGRO/pricing drift and accurate `/statusline` mechanics, with minor script imprecisions in `posts/statusline-context-rot.md:95-102` (comment says `< 50`/`< 75` while `(( CTX > 50 ))`/`(( CTX > 75 ))` uses `<=`, and integer bash arithmetic/`%d` breaks if `used_percentage` is a float).
+C3: 0.450 — Shared template footer (`src/app/blog/[slug]/page.tsx:301-338`) provides generic Next steps and CTA, but `posts/statusline-context-rot.md:1-139` has zero body bridge to self-hosting AGRO (`curl`/`/docs/agro/intro`) or Mifune Console (`12 free hours`, no card, `$10+` PAYG, `/pricing`).
+C4: 0.550 — Frontmatter, 135-char excerpt, existing `cover.png`, canonical URL, and `BlogPosting`/`BreadcrumbList` JSON-LD are valid, but `posts/statusline-context-rot.md:10` duplicates the template `<h1>` (`src/app/blog/[slug]/page.tsx:170-172`) and the body has zero internal links.
+C5: 0.580 — Clear definition/how-to headings, declarative lines, and a 7-row field table (`posts/statusline-context-rot.md:119-127`) aid extraction, but canonical entities (`AGRO`, `Mifune Console`, `Brain`, `Hands`) never appear in the body despite the `"AGRO"` tag (`posts/statusline-context-rot.md:5`).
+C6: 0.860 — Shared template provides `max-w-4xl` measure, reading time, 4-item "On this page" TOC, copyable code blocks, responsive tables, `44px+` touch targets, and reduced-motion safety, with minor post-level blemish from the duplicate visible `<h1>` at line 10 and `jsonc` fence at line 26.
+C7: 0.880 — Crisp, scannable prose with tight paragraphs and code carrying the weight, marred only by UK/US spelling drift (`colour-coded` at line 84 vs. `colors` at line 137) and a bare JSON fragment at lines 66–68.
+C8: 0.680 — Template renders a 3-card "Keep reading" grid and Next steps strip (`src/app/blog/[slug]/page.tsx:273-336`), but `posts/statusline-context-rot.md:1-139` contains zero in-article links to related posts, docs, or pricing.
+C9: 0.250 — No erroneous citations exist in the post, but `.agro/tasks/blog-grade-loop/flaw-register.md:1-209` omits Post 11 entirely, leaving zero Post 11 current-state claims grounded at `cd7facd602af5dda5c4408529063dafdfca799e7`.
+C10: 0.000 — `.agro/tasks/blog-grade-loop/flaw-register.md:1-209` has no Post 11 section calling out P0/P1/P2 flaws or separating autonomous fixes from operator-owned editorial choices (first-person voice, Ralph loops framing, closing anecdote).
+top_gaps:
+1. C3 — Missing contextual onboarding bridge in `posts/statusline-context-rot.md:1-139` (no self-host AGRO `curl`/`/docs/agro/intro` path and no Mifune Console `12 free hours`/Pay-As-You-Go from `$10`/`/pricing` bridge despite `"AGRO"` category on line 5).
+2. C10 — Missing Post 11 (`statusline-context-rot`) section in `.agro/tasks/blog-grade-loop/flaw-register.md:1-209` to log P0/P1/P2 flaws and open operator-owned editorial decisions at the pinned SHA.
+3. C4 — Duplicate `<h1>` at `posts/statusline-context-rot.md:10` colliding with `src/app/blog/[slug]/page.tsx:170-172` and zero internal cross-links anywhere in `posts/statusline-context-rot.md:1-139`.
+citation_errors: none

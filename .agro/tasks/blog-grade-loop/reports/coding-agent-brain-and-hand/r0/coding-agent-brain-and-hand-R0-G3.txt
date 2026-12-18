@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R0-G3
+score: 0.679
+C1: 0.880 — Title, 150-char excerpt, and opening two paragraphs clearly define Brain + Hands and the RAM-isolation takeaway in under 15 seconds, though the target audience is only implied.
+C2: 0.650 — Core Brain + Hands architecture is accurate and passes drift rules, but lines 43 and 59 link to the mutable `development` branch (including a stale `.agro/skills/sandbox/references/hands.md` path) and omit concrete `agro hands` CLI commands.
+C3: 0.550 — Shared template provides a strong footer Next steps bar and `CTASection`, but the post body lacks contextual bridges to self-hosting AGRO (`curl`/docs) or Mifune Console (`12 free hours`, `/pricing`), ending with a bare link on line 77.
+C4: 0.800 — Valid frontmatter, 150-char excerpt, existing cover image, canonical URL, and `BlogPosting`/`BreadcrumbList` JSON-LD are present, but inline `author:` drops `linkedin` from schema and the body has only one internal link.
+C5: 0.600 — Opening definitions use canonical entities (`AGRO`, `Mifune Console`, `brain`, `hand`), but the post lacks structured comparison tables, checklists, or query-style subheadings for out-of-context AI quoting.
+C6: 0.900 — Shared template delivers high-contrast typography, reading time, 44px+ touch targets, reduced-motion safety, copyable code blocks, and overflow-safe Mermaid diagrams, though Mermaid hardcodes a dark card in light mode.
+C7: 0.700 — Prose is concise and diagrams aid comprehension, but zero lists or CLI blocks break up narrative text and external links are appended as bare phrases at paragraph ends plus an unintroduced trailing link.
+C8: 0.850 — Template surfaces 3 category-matched "Keep reading" cards plus docs/pricing/support Next steps, while the body adds one internal link to `/blog/run-agro-on-mifune-console` without lead-in context.
+C9: 0.500 — Local cover image and internal post target resolve at `35338f26d652c0a71b5b38ce861804e1e936f1d5`, but two external GitHub citations point to the unpinned `development` branch and one points to a stale skill path.
+C10: 0.000 — No proactive flaw callout (`P0`/`P1`/`P2`) or separation of autonomous fixes from operator-owned editorial choices is stated in the R0 artifact.
+top_gaps:
+1. C10 — No proactive flaw register or editorial-boundary separation exists for the post's stale links, missing CLI examples, bare trailing CTA, and personal-voice workflow paragraphs.
+2. C3 — Article body omits contextual onboarding links to self-hosting AGRO (`curl`/docs) and Mifune Console (`12 free hours`, no card, `/pricing`), relying solely on the generic footer and a bare trailing link.
+3. C2 — External GitHub links target the mutable `development` branch with a stale `.agro/skills/sandbox/references/hands.md#choose-when` path, and no `agro hands` commands are shown.
+citation_errors: posts/coding-agent-brain-and-hand.md:59 (stale `.agro/skills/sandbox/references/hands.md#choose-when` on `development` branch); posts/coding-agent-brain-and-hand.md:43 (unpinned `development` branch link instead of `main` or `/docs/agro/lifecycle-commands`)

@@ -52,10 +52,9 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
     });
   }, [posts, selectedCategory, normalizedQuery]);
 
-  const showFeatured =
-    selectedCategory === "All" &&
-    normalizedQuery.length === 0 &&
-    filteredPosts.length > 0;
+  const hasActiveFilters =
+    selectedCategory !== "All" || normalizedQuery.length > 0;
+  const showFeatured = !hasActiveFilters && filteredPosts.length > 0;
 
   const featuredPost = showFeatured ? filteredPosts[0] : null;
   const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
@@ -75,11 +74,11 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
               className="relative block aspect-video w-full overflow-hidden border-b border-border bg-muted/40 lg:aspect-auto lg:min-h-80 lg:border-b-0 lg:border-r focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oh-focus"
             >
               <Image
-                src={featuredPost.coverImage || "/images/placeholder-blog.jpg"}
+                src={featuredPost.coverImage || "/brand/mifune/og-1200x630.png"}
                 alt={featuredPost.title}
                 fill
                 priority
-                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
                 sizes="(max-width: 1024px) 100vw, 55vw"
               />
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-oh-solid px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-black shadow-md">
@@ -129,7 +128,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                 />
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-oh-solid px-4 py-2 font-montserrat text-sm font-semibold text-black shadow-sm transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-background px-4 py-2.5 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
                 >
                   Read article
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -153,14 +152,14 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search articles, topics, or authors..."
               aria-label="Search blog articles"
-              className="min-h-11 w-full rounded-xl border border-border bg-background pl-10 pr-9 font-montserrat text-sm text-foreground placeholder:text-foreground/50 transition-colors focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+              className="min-h-11 w-full rounded-xl border border-border bg-background pl-10 pr-12 font-montserrat text-sm text-foreground placeholder:text-foreground/50 transition-colors focus-visible:border-oh-focus focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
             />
             {query ? (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-foreground/60 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                className="absolute right-0 top-1/2 flex h-11 w-11 min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl text-foreground/60 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -176,7 +175,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
               type="button"
               aria-pressed={selectedCategory === "All"}
               onClick={() => setSelectedCategory("All")}
-              className={`min-h-9 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+              className={`min-h-11 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
                 selectedCategory === "All"
                   ? "border-green-500/55 bg-green-500/15 text-oh-accent shadow-xs ring-1 ring-green-500/25"
                   : "border-border bg-background/60 text-foreground/75 hover:border-green-500/40 hover:text-foreground"
@@ -194,7 +193,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                   onClick={() =>
                     setSelectedCategory(active ? "All" : category)
                   }
-                  className={`min-h-9 rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                  className={`min-h-11 rounded-lg border px-3.5 py-2 font-mono text-xs font-semibold transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
                     active
                       ? "border-green-500/55 bg-green-500/15 text-oh-accent shadow-xs ring-1 ring-green-500/25"
                       : "border-border bg-background/60 text-foreground/75 hover:border-green-500/40 hover:text-foreground"
@@ -207,7 +206,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
           </div>
         </div>
 
-        {(selectedCategory !== "All" || normalizedQuery) ? (
+        {hasActiveFilters ? (
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 font-mono text-xs text-foreground/70">
             <span>
               Showing {filteredPosts.length} of {posts.length} articles
@@ -218,7 +217,7 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
                 setSelectedCategory("All");
                 setQuery("");
               }}
-              className="font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+              className="inline-flex min-h-11 items-center px-2 font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
             >
               Reset filters
             </button>
@@ -240,17 +239,22 @@ export default function BlogDirectory({ posts }: BlogDirectoryProps) {
               setSelectedCategory("All");
               setQuery("");
             }}
-            className="mt-5 inline-flex min-h-10 items-center rounded-xl bg-oh-solid px-4 py-2 font-montserrat text-sm font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-oh-solid px-4 py-2 font-montserrat text-sm font-semibold text-black transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
           >
             Show all articles
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {gridPosts.map((post) => (
-            <BlogCard key={post.slug} post={post} />
-          ))}
-        </div>
+        <>
+          <h2 className="sr-only">
+            {hasActiveFilters ? "Matching articles" : "All articles"}
+          </h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {gridPosts.map((post) => (
+              <BlogCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </>
       )}
     </div>
   );

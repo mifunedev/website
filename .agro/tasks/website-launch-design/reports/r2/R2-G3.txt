@@ -1,0 +1,24 @@
+grader: R2-G3
+score: 0.946
+C1: 0.950 — Above-the-fold copy on /, /pricing, /services, and /blog clearly states product value, BYO subscription, and Apache-2.0 self-hosting, with only idle auto-pause omitted from the /blog hero lead.
+C2: 0.960 — All interactive previews (Console hero, Brain + Hands, billing meter, support scope, multi-repo workspace, 12-harness grid) teach accurately with explicit vCPU/RAM/SSD/hourly units.
+C3: 0.940 — Primary and secondary CTAs and 3-stage onboarding are consistent across all routes including /blog/[slug] and /docs/agro/harnesses/overview, leaving only two operator-owned copy discrepancies on /pricing/compare.
+C4: 0.970 — All rates, caps, spend alerts, paused-storage rules, FleetCalculator, and /pricing/compare trade-offs stay derived from @mifunedev/pricing with consistent paid-node SSH key terms.
+C5: 0.950 — Every evaluated public route has unique metadata, canonical, OG/Twitter tags, valid JSON-LD, clean heading hierarchy, Next.js Link navigation, and archived-post sitemap filtering; areaServed remains "US" pending operator review.
+C6: 0.950 — public/llms.txt and public/llm.txt are generated identically from canonical 12-harness and pricing modules with atomic declarative bullets and zero fact drift across FAQs and docs.
+C7: 0.860 — Touch targets (min-h-11), focus rings, contrast, and scoped blog CSS are strong, but src/components/cards/BlogCard.tsx:59,62,71 still uses nonexistent /images/placeholder-blog.jpg and omits motion-reduce guards on hover transforms.
+C8: 0.930 — Copy across routes is concise, active-voice, and scannable with minimal repetition; a few llms.txt bullets and the /pricing/compare paid-upgrade CTA remain slightly wordy.
+C9: 1.000 — Spot-checked 15+ baseline citations in flaw-register.md against ff8e05a624d2edb75f9a7efc81523fba79f40edc and every file:line claim matched verbatim.
+C10: 0.940 — flaw-register.md categorizes P0/P1/P2 flaws with route/viewport and cleanly separates 5 open operator decisions, missing only the duplicate fallback-image/reduced-motion flaw in BlogCard.tsx.
+top_gaps:
+1. C7 — src/components/cards/BlogCard.tsx:59,62,71 still falls back to missing /images/placeholder-blog.jpg and lacks motion-reduce:transition-none motion-reduce:transform-none guards on hover transforms.
+2. C3 — /pricing/compare still surfaces "closed-beta application" (START_PATH_NOTE) instead of "short access review" and a long paid-upgrade button label (both pending operator approval).
+3. C1 — /blog hero copy omits the idle auto-pause differentiator, and / places auto-pause inside the right-hand preview card rather than the left-column summary.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/blog` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/components/cards/BlogCard.tsx:59` still falls back to nonexistent `"/images/placeholder-blog.jpg"`, and lines `62` (`hover:-translate-y-0.5`) and `71` (`group-hover:scale-[1.03]`) omit `motion-reduce:transition-none motion-reduce:transform-none` guards (which were fixed in `BlogDirectory.tsx:78,82` and `ConsoleFactorySection.tsx:57`).
+- **User / conversion impact:** Coverless blog cards render a broken image icon, and users with `prefers-reduced-motion` still receive card lift and image zoom transforms on hover.
+- **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and add `motion-reduce:transition-none motion-reduce:transform-none` on lines `62` and `71`. Autonomous fix (no operator decision required).

@@ -1,0 +1,17 @@
+grader: first-sandbox-agent-auth-R1-G2
+score: 0.926
+C1: 0.930 — Title, 146-char excerpt, and opening two paragraphs state host isolation, /home/sandbox persistence, and the first-run walkthrough clearly; the 2026-10-08 note sits above the hook and line 16 is slightly dense.
+C2: 0.880 — CLI commands, credential paths, and Console free-tier/PAYG terms match current product truth, but line 46 ("A harness never needed a --build-arg") directly contradicts lines 130 and 162 ("In July 2026, Hermes needed a custom image with a --build-arg").
+C3: 0.960 — Opening (line 16) and closing "Where to go next" (lines 247–251) bridge naturally to self-hosting AGRO (curl + docs) and Mifune Console (12 free hours, no card, $10 PAYG, /pricing) alongside mid-article docs links and template CTA.
+C4: 0.950 — Frontmatter (146-char excerpt, valid coverImage, authors: ["ryan"]), canonical URL, BlogPosting/BreadcrumbList JSON-LD, clean h1->h2->h3 hierarchy, and descriptive internal links are solid; BlogPosting dateModified still mirrors original 2026-07-06 date despite the 2026-10-08 update note.
+C5: 0.900 — Opening declarative definition, numbered steps, canonical entity names, and the 4-row credential-persistence table (lines 153–158) are highly quotable, but Section 5's current isolation vs. sharing rules sit inside a July 2026 retraction warning blockquote (lines 206–217).
+C6: 0.960 — Shared /blog/[slug] template and MarkdownContent provide light/dark contrast, copyable code blocks, reading time, 2-column "On this page" jump nav, responsive tables/images, 44px+ touch targets, and reduced-motion safety.
+C7: 0.880 — Prose is crisp and code-driven, but line 16 ("start, install, sign in") disagrees with line 245 ("start, attach, sign in"), lines 64/136/173 repeat ~/.local recreate wording, and line 16 packs the roadmap and conversion bridge into one paragraph.
+C8: 0.970 — Body links to 4 related posts and 9 targeted AGRO docs pages, and the template adds 3 related "Keep reading" cards plus the "Next steps" strip (/docs/agro/intro, /pricing, /services, /blog).
+C9: 0.980 — Every Post 6 file and line citation in flaw-register.md (P6-1 through P6-4 and ED-7) and the 146-char excerpt count match posts/first-sandbox-agent-auth.md at 4ee69a09 with zero citation errors.
+C10: 0.850 — Flaw register logs P6-1 through P6-4 with severities and separates ED-7 as an operator-owned editorial choice, but misses the line 46 vs. lines 130/162 --build-arg contradiction and the line 16 vs. line 245 three-step mismatch.
+top_gaps:
+1. C2 — Line 46 claims "A harness never needed a --build-arg", directly contradicting lines 130 and 162 which state that in July 2026 Hermes and tools required a --build-arg.
+2. C7 — Line 16 lists the three steps as start, install, sign in while line 245 lists start, attach, sign in; lines 64, 136, and 173 repeat ~/.local persistence/recreate phrasing, and line 16 packs the roadmap and onboarding bridge into one dense paragraph.
+3. C5 — Section 5's current two-sandbox isolation vs. sharing rules are buried inside a July 2026 retraction warning blockquote (lines 206–217) instead of a clean declarative subsection or comparison table for AI extraction.
+citation_errors: none

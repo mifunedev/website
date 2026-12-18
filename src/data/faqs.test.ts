@@ -106,6 +106,16 @@ test("the pricing FAQ states the n8 monthly ceiling terms", () => {
   assert.ok(!ceiling.answer.includes("keeps running"));
 });
 
+test("the pricing FAQ states both free and paid SSH key rules", () => {
+  const sshKeyFaq = buildPricingFaqs(false).find(
+    (faq) => faq.question === "Do I need an SSH key?",
+  );
+  assert.ok(sshKeyFaq);
+  assert.match(sshKeyFaq.answer, /free nodes.*SSH key is optional/i);
+  assert.match(sshKeyFaq.answer, /Paid nodes require at least one SSH key/);
+  assert.match(sshKeyFaq.answer, /Tailscale SSH/);
+});
+
 test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use", () => {
   for (const monthlyPlans of [false, true]) {
     const alwaysOn = buildPricingFaqs(monthlyPlans).find(

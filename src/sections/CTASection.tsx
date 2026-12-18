@@ -18,11 +18,15 @@ const fieldClassName =
 type CTASectionProps = {
   referrer?: string;
   freeHoursFirst?: boolean;
+  freeHoursLink?: { href: string; label: string } | null;
+  hideSupportLink?: boolean;
 };
 
 export default function CTASection({
   referrer = "agro-deployment-form",
   freeHoursFirst = false,
+  freeHoursLink = { href: OFFERING_URLS.pricing, label: "See pricing" },
+  hideSupportLink = false,
 }: CTASectionProps) {
   const [Name, setName] = useState("");
   const [Email, setEmail] = useState("");
@@ -92,14 +96,22 @@ export default function CTASection({
                 {compareStartPath(monthlyPlansEnabled())}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-4">
-                <ConsoleStartButton link={consoleStartLink()} />
-                <Link
-                  href={OFFERING_URLS.pricing}
-                  className="inline-flex min-h-11 items-center gap-1.5 font-montserrat text-sm font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
-                >
-                  See pricing
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </Link>
+                <ConsoleStartButton
+                  link={consoleStartLink()}
+                  variant="secondary"
+                />
+                {freeHoursLink ? (
+                  <Link
+                    href={freeHoursLink.href}
+                    className="inline-flex min-h-11 items-center gap-1.5 font-montserrat text-sm font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+                  >
+                    {freeHoursLink.label}
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ) : null}
               </div>
             </div>
           ) : null}
@@ -118,18 +130,23 @@ export default function CTASection({
           <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
             <a
               href={`mailto:${OFFERING_URLS.supportEmail}`}
-              className="inline-flex min-h-9 items-center gap-2 font-montserrat font-medium text-oh-ink transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+              className="inline-flex min-h-11 items-center gap-2 font-montserrat font-medium text-oh-ink transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
             >
               <Mail className="h-4 w-4 text-oh-accent" aria-hidden="true" />
               {OFFERING_URLS.supportEmail}
             </a>
-            <Link
-              href={OFFERING_URLS.support}
-              className="inline-flex min-h-9 items-center gap-1.5 font-montserrat font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
-            >
-              Engineering support
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </Link>
+            {!hideSupportLink ? (
+              <Link
+                href={OFFERING_URLS.support}
+                className="inline-flex min-h-11 items-center gap-1.5 font-montserrat font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+              >
+                Engineering support
+                <ArrowRight
+                  className="h-3.5 w-3.5 shrink-0"
+                  aria-hidden="true"
+                />
+              </Link>
+            ) : null}
           </div>
         </div>
 

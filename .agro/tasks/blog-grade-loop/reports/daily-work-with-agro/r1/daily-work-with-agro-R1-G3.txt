@@ -1,0 +1,17 @@
+grader: daily-work-with-agro-R1-G3
+score: 0.945
+C1: 0.950 — Clear title, 141-char excerpt, explicit collision/self-approval problem, advisor/worker rule, and 7-step roadmap in the opening; setup paragraph slightly precedes the problem statement.
+C2: 0.960 — Accurate CLI/worktree/Herdr commands, pricing/free-tier rules (12 free hours, PAYG from $10, zero monthly-plan leakage), verified assets/routes, and explicit v0.24.0 version pin.
+C3: 0.920 — Strong opening and closing bridges to self-host curl/docs and Mifune Console (12 free hours, PAYG from $10, /pricing) plus template CTA; lacks a mid-body bridge during the 5-worker /delegate section.
+C4: 0.970 — Crisp 141-char excerpt, normalized authors: ["ryan"] with author.url in BlogPosting JSON-LD, BreadcrumbList JSON-LD, canonical URL, valid cover image, and clean h1-to-h2 hierarchy.
+C5: 0.910 — Quotable advisor/worker definitions, 7-step overview, structured dispatch/CI lists, summary table, and canonical entity names; a few context-dependent references ("The skill", "in the clip above").
+C6: 0.960 — High-contrast light/dark typography, copyable code blocks, reading time, bulleted "On this page" TOC with matching anchors, responsive video with controls and reduced-motion safety, and 44px+ touch targets.
+C7: 0.910 — Scannable paragraphs, concrete examples, numbered signposting, and working links; mild repetition of "The skill description reads:" across four sections and repeated prd.md path in section 5.
+C8: 0.970 — Curated Read more links to companion posts, docs, and pricing paired with the template's 3-card Keep reading grid and Next steps strip (/docs/agro/intro, /pricing, /services, /blog).
+C9: 0.960 — Every Post 4 file:line citation in flaw-register.md matches 3ecde54 accurately; P4-3 location column omits in-body Herdr link line 71 while accurately citing lines 12 and 169-177.
+C10: 0.940 — Documents P4-1 through P4-4 with severities, locations, and fixes, and cleanly separates operator-owned ED-5 (v0.24.0 banner and real-session meta-example).
+top_gaps:
+1. C3 — Add a brief mid-article contextual bridge in section 6 (/delegate parallel workers) connecting 5-worker worktree concurrency to Mifune Console Brain + Hands isolation.
+2. C5 — Replace context-dependent references ("The skill", "in the clip above") with explicit entity names and add a one-line AGRO-named summary above the "The loop in one view" table.
+3. C7 — Vary the repeated "The skill description reads:" phrasing across sections 1, 4, 6, and 7 and remove the duplicate .agro/tasks/<slug>/prd.md mention in section 5.
+citation_errors: none

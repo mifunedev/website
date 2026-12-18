@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G3
+score: 0.943
+C1: 0.960 — Opening two paragraphs immediately define Brain vs. Hands, separate memory/lifecycle, persistent vs. disposable rules, and the migration-rehearsal payoff in an authentic engineering voice.
+C2: 0.960 — All agro hands commands, persistent/disposable rules, 12-free-hours/PAYG-$10 pricing, and on-site docs links match the evidence base at 4782d4a with zero drift.
+C3: 0.930 — Natural mid-post docs links and a dedicated Start with Brain + Hands section bridge both Mifune Console and self-hosted AGRO, though the closed-beta account review note is omitted.
+C4: 0.960 — Frontmatter has a 150-char excerpt, valid coverImage, authors: ["ryan"] with URL in BlogPosting JSON-LD, BreadcrumbList, canonical URL, and clean h1-to-h2 hierarchy.
+C5: 0.910 — Strong declarative intro, 5-row comparison table, and 3-step procedure aid extraction, though mixed Brain/Hand vs. brain/hand casing and speculative phrasing in section 2 soften quotability.
+C6: 0.940 — Template delivers max-w-4xl measure, 4-item On this page TOC, copyable code blocks, 44px+ targets, and theme-aware serialized Mermaid rendering; client-only Mermaid hydration can still cause minor CLS.
+C7: 0.920 — Crisp structure with diagrams, table, and numbered steps; minor capitalization drift (Brain/Hand vs. brain/hand) and a slightly denser 6-sentence paragraph on line 64 slow scanning slightly.
+C8: 0.970 — Combines template Keep reading cards and Next steps bar with contextual sibling post links (/blog/run-agro-on-mifune-console, /blog/agro-getting-started) and docs/pricing links.
+C9: 0.950 — Every file and line citation in flaw-register.md matches 4782d4a accurately; T-3 omits the commit SHA where the Mermaid fix landed.
+C10: 0.930 — Flaw register records P0/P1/P2 fixes (T-3, P2-1..P2-5) and isolates operator-owned ED-3 cleanly, missing only minor casing inconsistency and the closed-beta review note.
+top_gaps:
+1. C5 — Normalize Brain/Hand capitalization across body prose and diagrams so quoted excerpts use canonical entity casing consistently.
+2. C3 — Note the brief closed-beta review before the 12 free hours (matching pricing-copy.ts) or add a direct Console evaluation link in the closing section.
+3. C7 — Split the 6-sentence paragraph at posts/coding-agent-brain-and-hand.md:64 into two shorter paragraphs and align entity casing for cleaner scanning.
+citation_errors: none

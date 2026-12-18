@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G4
+score: 0.924
+C1: 0.940 — Title, 155-char excerpt, and opening two paragraphs establish the voice-to-supervisor workflow and Brain/Hand RAM isolation benefit immediately while preserving authentic engineering voice.
+C2: 0.950 — All Tailscale SSH commands, n4 spec (2 vCPUs, 4 GB RAM), Console connect paths, curl installer, and 12 free hours / $10 Pay-As-You-Go rules match repo docs with zero drift; minor simplification omits the closed-beta access-review note inline.
+C3: 0.930 — Natural mid-post (line 37) and closing (line 131) bridges link self-host AGRO and Mifune Console 12 free hours plus template CTA, with a minor gap of no direct link to /docs/console/getting-started in the body.
+C4: 0.960 — Complete frontmatter (56-char title, 155-char excerpt, valid date/categories/coverImage), canonical URL, BlogPosting + BreadcrumbList JSON-LD, clean H1→H2→H3 hierarchy, and descriptive internal links.
+C5: 0.880 — Canonical entity names, declarative definitions, H3 setup steps, and the 4-row Local vs. Mifune Console table support AI extraction well, though worktree/QA takeaways remain narrative rather than bulleted and there is no standalone TL;DR or FAQ block.
+C6: 0.910 — Template provides reading time, 44px+ touch targets, copyable code blocks, On-this-page TOC with scroll-mt-24, responsive tables/images, and reduced-motion safety; Mermaid diagrams still render inside a dark-only slate-950 container in light mode.
+C7: 0.880 — Clear section signposting, concise code/diagrams, and clean links throughout, though line 35 packs six concepts into one dense paragraph and line 37 ends with a five-link cluster.
+C8: 0.950 — Keep-reading section surfaces 3 related posts alongside a 4-link Next steps bar (/docs/agro/intro, /pricing, /services, /blog) plus rich in-body cross-links to 3 posts and 3 docs pages.
+C9: 0.900 — Every file:line citation for Post 1 in flaw-register.md matches commit ce68280 with zero errors, but Shared Template rows (T-1 to T-3) omit line ranges and the register header does not pin commit ce68280.
+C10: 0.920 — Flaw register categorizes P1/P2 findings with locations and fixes while cleanly separating operator-owned editorial decisions (ED-1, ED-2); T-3 lacks a concrete fix recommendation and minor line-37 link-clustering is unlogged.
+top_gaps:
+1. C5 — Narrative paragraphs in the local Docker and worktree QA sections lack concise bulleted takeaways or a standalone TL;DR/FAQ summary for out-of-context AI engine quoting.
+2. C7 — Line 35 is a dense 6-sentence paragraph and line 37 ends with a cluttered five-link cluster that slightly slows scanning.
+3. C6 — MermaidDiagram.tsx hardcodes dark theme and bg-slate-950 so diagrams do not adapt to light mode.
+citation_errors: none

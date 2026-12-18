@@ -1,0 +1,29 @@
+grader: R2-G7
+score: 0.934
+C1: 0.940 — All four primary routes clearly present product value, BYO subscription, Apache-2.0 self-hosting, and managed Console above the fold, with minor fold-height pressure on the homepage self-host bar and auto-pause omitted from the /services lead sentence.
+C2: 0.950 — Interactive components (ConsoleHeroPreview, BrainAndHandsGraphic, PricingMeterPreview, SupportScopePreview, OpenSourceShowcase, FleetCalculator, HarnessCardsGrid) teach the mental model with explicit vCPU/RAM/SSD/hourly units derived from cloud-pricing.ts.
+C3: 0.930 — Consistent primary/secondary CTA hierarchy and three-stage funnel across all routes including /blog/[slug] and /docs/agro/harnesses/overview, with minor remaining phrasing drift ("closed-beta application" vs "short access review") and long paid-upgrade button text pending operator decisions.
+C4: 0.960 — All rates, caps, free paused days, $0 queued/building time, spend alerts, and SSH key rules align with @mifunedev/pricing and pricing-copy.ts, backed by FleetCalculator and honest trade-offs on /pricing/compare.
+C5: 0.930 — Every public route has unique metadata, canonical URL, OG/Twitter tags, valid JSON-LD, BreadcrumbList, Next.js Link navigation, and archived-post exclusion in sitemap.ts, with areaServed="US" pending operator confirmation and a leftover placeholder image fallback in BlogCard.tsx.
+C6: 0.950 — Both public/llms.txt and public/llm.txt share the canonical 12-harness registry in src/config/harnesses.ts, split billing/lifecycle facts into self-contained bullets, align on the paid-node SSH key rule, and list /services and /docs/agro/harnesses/overview.
+C7: 0.850 — Most touch targets meet 44px with visible focus rings and reduced-motion guards, but BlogCard.tsx retains unguarded hover transforms and a missing /images/placeholder-blog.jpg fallback, and FleetCalculator's range slider lacks min-h-11 and focus-visible ring styling.
+C8: 0.920 — Copy is concise, active, and scannable with differentiated pricing examples and doc reference pills, with minor multi-sentence density in a few llms.txt bullets and repeated free-hours reminders in CTASection.
+C9: 0.980 — Spot-checking 10+ file:line citations in flaw-register.md against baseline ff8e05a (generate-llm-txt.mjs, next.config.mjs, nodes.md, faqs.ts, blog/[slug]/page.tsx, globals.css, schema.ts, CTASection.tsx, SupportScopePreview.tsx, pricing-copy.ts) confirms every citation is accurate.
+C10: 0.910 — flaw-register.md systematically classifies P0/P1/P2 flaws with route, viewport, impact, and fix status and cleanly separates 5 open operator decisions, missing only the remaining BlogCard.tsx and FleetCalculator range-slider hygiene items.
+top_gaps:
+1. C7 — BlogCard.tsx still uses unguarded hover transforms (lines 58, 67) and missing /images/placeholder-blog.jpg fallback (line 55), and FleetCalculator.tsx range slider (lines 266-277) lacks a 44px touch target and visible focus ring.
+2. C3 — "closed-beta application" in START_PATH_NOTE on /pricing/compare still diverges from "short access review" elsewhere and buyCreditLink() stays verbose on narrow mobile buttons (both gated on open operator decisions).
+3. C1 — On /, the Apache-2.0 self-host bar sits below the primary hero grid near the bottom of the fold, and /services does not mention idle auto-pause in its opening hero paragraph.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+  **Route & viewport:** `/blog` (all viewports, light & dark)
+  **Observed flaw:** `src/components/cards/BlogCard.tsx:55` still falls back to nonexistent `"/images/placeholder-blog.jpg"` (unlike `BlogDirectory.tsx:78`, which was updated to `"/brand/mifune/og-1200x630.png"`), and `BlogCard.tsx:58,67` apply `hover:-translate-y-0.5` and `group-hover:scale-[1.03]` without `motion-reduce:transition-none motion-reduce:transform-none`.
+  **User / conversion impact:** Non-featured posts without a cover image render a broken thumbnail, and users with `prefers-reduced-motion` still see hover movement on blog cards.
+  **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and add `motion-reduce:transition-none motion-reduce:transform-none` to both elements in `BlogCard.tsx` (autonomous fix).
+- **Severity:** `P2`
+  **Route & viewport:** `/pricing` (mobile `375px` & keyboard navigation, light & dark)
+  **Observed flaw:** `src/components/pricing/FleetCalculator.tsx:266-277` renders `<input id="hand-hours-slider" type="range" ... className="h-2 flex-1 cursor-pointer accent-green-500" />` without a `min-h-11` touch area or `focus-visible:ring-2 focus-visible:ring-oh-focus`.
+  **User / conversion impact:** Narrow vertical hit target on touch devices and weaker keyboard focus visibility compared to adjacent estimator controls.
+  **Recommended fix:** Add `min-h-11` (or padded touch wrapper) and `focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus rounded-md` to the range input (autonomous fix).

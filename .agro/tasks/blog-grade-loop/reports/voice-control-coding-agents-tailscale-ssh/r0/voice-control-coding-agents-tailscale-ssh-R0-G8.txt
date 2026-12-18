@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G8
+score: 0.750
+C1: 0.880 — Title, 155-char excerpt, and opening two paragraphs clearly state the voice-to-supervisor workflow and RAM tradeoff in an authentic voice, though target reader benefit is slightly implicit.
+C2: 0.840 — The n4 spec (2 vCPUs, 4 GB RAM), Tailscale SSH commands, and internal links match the evidence base, with minor imprecision in "Connect → Browser terminal" (vs. Connect → Terminal / Browser terminal (Ghostty)) and inconsistent "Grokbot"/"Grok Bot" spelling.
+C3: 0.650 — Template includes Next steps (/docs/agro/intro, /pricing with 12 free hours) and CTA, and post links node specs and getting-started, but the body lacks an inline onboarding bridge to Mifune Console evaluation (12 free hours, no card, /pricing) or self-host AGRO install.
+C4: 0.920 — Strong frontmatter (155-char excerpt, valid coverImage, categories, author), canonical URL, BlogPosting and BreadcrumbList JSON-LD, clean h1→h2 hierarchy, and descriptive internal links, with numbered setup steps using bold paragraphs rather than h3/ordered lists.
+C5: 0.700 — Clear declarative definitions of AGRO Brain and Herdr with canonical entity names and strong h2 headings, but lacks a summary comparison table, structured ordered/bulleted lists, or standalone quotable takeaway blocks outside Mermaid diagrams.
+C6: 0.850 — Template provides light/dark contrast, copyable code blocks with 44px targets, reading time, reduced-motion safety, and scrollable Mermaid diagrams, but lacks an on-page TOC/jump nav and hardcodes dark Mermaid styling in light mode.
+C7: 0.860 — Crisp, scannable engineering prose with effective diagrams and bash snippets; minor friction from bold-prefixed step paragraphs instead of lists, trailing middot link clusters, unexplained "mifunetu" example name, and "Grokbot"/"Grok Bot" drift.
+C8: 0.900 — Template surfaces 3 related posts ("Keep reading") plus Next steps to AGRO docs, pricing, and all posts, and the body cross-links 2 related posts and node specs, missing only a support/services or Console connect docs link.
+C9: 0.450 — Post's internal docs, blog, and coverImage paths resolve at 1b73bf6 (with one minor UI-label imprecision vs. content/docs/console/connect.md), but no companion flaw register with pinned-SHA file:line citations exists at this commit.
+C10: 0.000 — No flaw register, P0/P1/P2 severity callouts, fix recommendations, or separation of autonomous fixes from operator-owned editorial choices exist in the artifact at 1b73bf6.
+top_gaps:
+1. C10 — Missing companion flaw register with P0/P1/P2 severity ratings, exact locations, fix recommendations, and explicit separation of autonomous fixes from operator-owned editorial choices.
+2. C3 — Article body lacks a natural inline bridge to trying Mifune Console (12 free hours, no card, /pricing or /docs/console/getting-started) or self-hosting AGRO (/docs/agro/intro or curl install) at decision points.
+3. C9 — Missing pinned-SHA file:line grounding in a companion flaw register, plus one imprecise UI path ("Connect → Browser terminal" vs. Connect → Terminal / Browser terminal (Ghostty) in content/docs/console/connect.md).
+citation_errors: none

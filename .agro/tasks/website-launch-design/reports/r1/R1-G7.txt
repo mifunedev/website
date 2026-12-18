@@ -1,0 +1,36 @@
+grader: R1-G7
+score: 0.875
+C1: 0.910 — Strong above-the-fold clarity on `/` and `/pricing` with BYO harness, auto-pause, and self-host paths; `/blog` and `/services` omit some differentiators above the fold.
+C2: 0.930 — Interactive Console preview, Brain + Hands topology, billing lifecycle meter, support scope tabs, multi-repo card, and 12-harness grid all label units explicitly and give immediate feedback.
+C3: 0.880 — Clear primary/secondary CTAs, zero dead-ends on `/blog/[slug]`, and no self-links in `CTASection`; minor friction remains from `"closed-beta application"` vs `"short access review"` and a second `bg-oh-solid` CTA inside `CompareTable`.
+C4: 0.950 — All rates, caps, spend alerts, auto-pause rules, SSH-key parity, estimator, and `/pricing/compare` trade-offs align cleanly with `@mifunedev/pricing` and `pricing-copy.ts`.
+C5: 0.920 — Every public route defines canonical, OG/Twitter metadata, structured JSON-LD, clean `sitemap.ts` (`!post.archived`), and Next.js `<Link>` cross-links; minor `Home` vs `Mifune` breadcrumb root mismatch on `/blog/[slug]` and `areaServed: "US"` in `schema.ts`.
+C6: 0.900 — `public/llms.txt` and `public/llm.txt` are identical with all 12 harnesses, bulleted billing rules, and SSH-key parity; `Brain and hands` and `personal free tier` blocks remain dense multi-sentence paragraphs.
+C7: 0.880 — High-contrast light/dark tokens, scoped `.blog-content` headings, global `prefers-reduced-motion`, focus rings, and `min-h-11` across most controls; `OpenSourceShowcase` repo buttons and `/blog/[slug]` author link still fall under `44px`.
+C8: 0.880 — Short declarative prose and differentiated `/pricing` auto-pause sections; minor verbosity remains in `public/llms.txt` long paragraphs and inconsistent review wording across routes.
+C9: 0.350 — Nine baseline citations in `flaw-register.md` check out, but five cited line numbers at `ff8e05a` are wrong (`services/page.tsx:206-209`, `generate-llm-txt.mjs:80`, `generate-llm-txt.mjs:103`, `blog/[slug]/page.tsx:37`, `docs/layout.tsx:12`).
+C10: 0.920 — `flaw-register.md` categorizes P0/P1/P2 flaws with route, impact, and fixes, and cleanly separates 5 open operator decisions; misses two remaining `<44px` targets and two dense `llms.txt` paragraphs.
+top_gaps:
+1. C9 — Five baseline file:line citations in `.agro/tasks/website-launch-design/flaw-register.md` point to wrong lines at `ff8e05a`.
+2. C3 — `/pricing/compare` still uses `"closed-beta application"` in `START_PATH_NOTE` (diverging from `"short access review"`) and repeats a `bg-oh-solid` `Start free` button in `CompareTable` below the hero CTA.
+3. C1 — Above-the-fold copy on `/blog` and `/services` omits key differentiators (BYO subscription, idle auto-pause, and self-hosted Apache-2.0 path on `/blog`).
+citation_errors: `src/app/services/page.tsx:206-209` (actually lines 163-165 at `ff8e05a`; lines 206-209 render `supportAreas` icon/step); `scripts/generate-llm-txt.mjs:80` (actually line 84; line 80 is `## Category and value`); `scripts/generate-llm-txt.mjs:103` (actually line 107; line 103 is `- Mifune Console: https://console.mifune.dev`); `src/app/blog/[slug]/page.tsx:37` (actually line 39; line 37 is blank); `src/app/docs/layout.tsx:12` (actually line 13; line 12 is the `nav` prop).
+
+flaws:
+- **Severity:** `P1`
+  - **Route & viewport:** `/` (`mobile 375px` & `desktop 1440px`, light & dark)
+  - **Observed flaw:** `src/sections/OpenSourceShowcase.tsx:114-126` renders the interactive workspace repo `<button>` controls with `px-3.5 py-2.5` and no `min-h-11` class.
+  - **User / conversion impact:** Interactive repo buttons can render below the `44px` mobile touch-target minimum.
+  - **Recommended fix:** Add `min-h-11` to the repo selector buttons in `src/sections/OpenSourceShowcase.tsx`. Autonomous fix.
+
+- **Severity:** `P2`
+  - **Route & viewport:** `/llms.txt` (all viewports / AI crawlers)
+  - **Observed flaw:** `public/llms.txt` lines 42 and 52 keep the `Brain and hands` description (~150 words) and `personal free tier` rules (~110 words) as dense single paragraphs rather than atomic bullets.
+  - **User / conversion impact:** AI answer engines extract and cite short declarative bullets more reliably than multi-clause paragraphs.
+  - **Recommended fix:** Split `Brain and hands` and `Free tier` in `scripts/generate-llm-txt.mjs` into concise labeled bullets matching the billing section above them. Autonomous fix.
+
+- **Severity:** `P2`
+  - **Route & viewport:** `/blog/[slug]` (`mobile 375px`, light & dark)
+  - **Observed flaw:** `src/app/blog/[slug]/page.tsx:140-156` renders the author link with a `40px` avatar and no `min-h-11`, and line 106 sets breadcrumb root `name: "Home"` instead of `"Mifune"` used on all other routes.
+  - **User / conversion impact:** Minor mobile touch-target miss and inconsistent `BreadcrumbList` root entity naming.
+  - **Recommended fix:** Add `min-h-11` to the author link and align breadcrumb root `name` to `"Mifune"`. Autonomous fix.

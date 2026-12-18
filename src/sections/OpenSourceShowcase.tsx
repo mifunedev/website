@@ -121,7 +121,7 @@ export default function OpenSourceShowcase({
                         type="button"
                         onClick={() => setSelectedPath(repo.path)}
                         aria-pressed={isSelected}
-                        className={`flex w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                        className={`flex min-h-11 w-full flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
                           isSelected
                             ? "border-green-500/55 bg-background ring-1 ring-green-500/20"
                             : "border-border/90 bg-background/90 hover:border-green-500/40 dark:bg-background/75"

@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G1
+score: 0.815
+C1: 0.920 — Title, 153-char excerpt, and opening three paragraphs state the self-host problem, harness choice, and full-lifecycle takeaway clearly; only the top version-caveat blockquote slightly delays the hook.
+C2: 0.940 — All `agro`, `herdr`, `gh`, `npm`, and `curl` commands and paths are accurate with zero docs or pricing drift; minor deduction for v0.18.1 screenshots in a v0.24.0 walkthrough (transparently disclosed).
+C3: 0.750 — Self-host `npm`/`curl` and `/docs/agro/*` paths are thorough and template footer includes `/pricing`, but the article body mentions Mifune Console without stating 12 free hours, no-card evaluation, Pay-As-You-Go from $10, or linking `/pricing` or `console.mifune.dev`.
+C4: 0.880 — Strong title, 153-char excerpt, valid cover image, `BlogPosting`/`BreadcrumbList` JSON-LD, and clean `<h1>`→`<h2>` hierarchy, but legacy inline `author:` frontmatter drops `author.url` in JSON-LD and header byline link.
+C5: 0.780 — Crisp declarative definitions and host-vs-sandbox step headings aid extraction, but the post lacks a structured lifecycle-command or self-host-vs-Console comparison table for direct AEO quoting.
+C6: 0.840 — Shared template delivers copyable code blocks, reading time, responsive tables/images, `44px+` touch targets, and TOC, but the post's raw `<video autoplay muted loop>` lacks `controls`, accessible fallback text, and reduced-motion protection, and 12 `<h2>` headings make the mobile TOC tall.
+C7: 0.930 — Short declarative sentences, active voice, clear host/sandbox signposting, and working links keep scanning fast; step 6's stacked video plus screenshot is mildly redundant.
+C8: 0.900 — Template "Keep reading" cards and "Next steps" strip plus the post's 4-link "Where to go next" list provide strong continuity; adding a direct `/pricing` or daily-workflow post link would tighten the path.
+C9: 0.650 — Existing citations in `posts/agro-getting-started.md` and `flaw-register.md` have zero errors, but `flaw-register.md` contains no pinned-SHA current-state entries for `agro-getting-started` yet.
+C10: 0.200 — Shared template flaws are logged, but `flaw-register.md` has no `agro-getting-started` section calling out post-specific flaws (`author:` frontmatter, `<video autoplay>`, Console bridge, AEO table) or operator editorial decisions (v0.18.1 screenshots, future publish date).
+top_gaps:
+1. C10 — Add a grounded `agro-getting-started` section to `flaw-register.md` with P0/P1/P2 severities, exact locations, fixes, and open operator editorial decisions.
+2. C3 — Add contextual Mifune Console onboarding details (12 free hours, no card, Pay-As-You-Go from $10, `/pricing` and `console.mifune.dev` links) in the intro split and "Where to go next" section.
+3. C5 — Add a compact structured quick-reference table (host vs. sandbox lifecycle commands and/or self-host AGRO vs. Mifune Console) using canonical entity names for AI answer-engine extraction.
+citation_errors: none

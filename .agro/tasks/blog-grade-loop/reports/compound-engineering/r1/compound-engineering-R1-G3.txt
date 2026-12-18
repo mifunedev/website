@@ -1,0 +1,17 @@
+grader: compound-engineering-R1-G3
+score: 0.956
+C1: 0.960 — Title, 153-char excerpt, and opening paragraphs (posts/compound-engineering.md:14-18) name AGRO and preview all four mechanisms and two failure modes clearly; only the operator-owned update note (lines 10-12) sits above the hook.
+C2: 0.970 — Install commands, AGRO file paths, /delegate and /worktrees semantics, and Console free-tier/PAYG rules (12 free hours after access review, no card, $10 PAYG) are accurate and drift-free, with v0.18.1 permalinks tracked in ED-10.
+C3: 0.950 — Lines 81-92 bridge naturally to self-hosting (copyable curl + agro sandbox install docker, docs links) and Mifune Console (Brain/Hands, 12 free hours, $10 PAYG, /pricing), though no mid-article cue appears inside the parallel-orchestration section.
+C4: 0.960 — Valid frontmatter, 153-char excerpt, verified cover image, canonical URL, BlogPosting + BreadcrumbList JSON-LD, clean H1->H2->H3 hierarchy, and descriptive internal links; blogPostingSchema dateModified still reflects post.date (2026-06-04) despite the 2026-10-08 update note.
+C5: 0.950 — Strong AEO structure with a 4-row summary table (lines 30-35), canonical entity names (AGRO, Mifune Console, Brain, Hands), and semantic H2/H3 sections; only "## A note on the name" (line 20) is slightly narrative rather than definitional.
+C6: 0.950 — Template (page.tsx, MarkdownContent.tsx) delivers copyable code blocks, reading time, On this page jump nav, responsive tables, 44px+ touch targets, and reduced-motion safety; line 101's closing punchline sits awkwardly under "### Related reading" (lines 94-99).
+C7: 0.940 — Crisp, scannable prose with all internal doc and post links resolving to active pages; line 22 (89 words) is slightly dense and line 101 is stranded below the related-reading list.
+C8: 0.980 — Inline link to /blog/daily-work-with-agro (line 59), four curated active posts in "### Related reading" (lines 94-99), template "Keep reading" grid, and Next steps strip (/docs/agro/intro, /pricing, /services, /blog).
+C9: 0.960 — Every Post 9 citation in .agro/tasks/blog-grade-loop/flaw-register.md:175-190 verifies against posts/compound-engineering.md at 6a8076c9efc6c3ca9b572ab270c31bce49c4c694 with zero errors; P9-3 Location cites :51,57 while the edited sentences are on :53,59 (covered in Fix Applied).
+C10: 0.940 — flaw-register.md:175-190 logs P9-1 through P9-4 with severities, locations, and fixes and cleanly isolates ED-10 editorial choices; omits the P2 closing-line placement under "### Related reading" (line 101) and the BlogPosting dateModified mismatch.
+top_gaps:
+1. C6 — Closing punchline at posts/compound-engineering.md:101 sits inside "### Related reading" (posts/compound-engineering.md:94-99) instead of closing the prose before the related-links list.
+2. C7 — History paragraph at posts/compound-engineering.md:22 (89 words) is the densest prose block in the post, and the essay's closing line (posts/compound-engineering.md:101) is stranded below the related-reading bullets.
+3. C3 — Self-host and Mifune Console onboarding bridges appear only in the closing section (posts/compound-engineering.md:81-92), with no mid-article cue inside "### Parallel and long-running orchestration" (posts/compound-engineering.md:55-59).
+citation_errors: none

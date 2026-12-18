@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R0-G4
+score: 0.787
+C1: 0.880 — Title, excerpt, and opening two paragraphs clearly state the voice-to-Herdr setup and workspace/machine split with authentic voice, though who benefits and the QA/triage payoff are only implied.
+C2: 0.920 — Node specs (`n4`: 2 vCPUs, 4 GB RAM), Tailscale SSH commands, and internal doc/post paths match `1b73bf6`, with minor `Grokbot`/`Grok Bot` naming drift and `mifunetu` not explicitly labeled as an example project name.
+C3: 0.650 — Template provides `Next steps` and a `freeHoursFirst` CTA, and the body links to node specs and `/blog/agro-getting-started`, but the article body lacks a contextual bridge to self-hosting AGRO (`curl`/docs) or trying Mifune Console (`12 free hours`, no card, `/pricing`).
+C4: 0.950 — Frontmatter `title`, 155-char `excerpt`, `categories`, valid `date`, existing `coverImage`, canonical URL, `BlogPosting`+`BreadcrumbList` JSON-LD, clean `h1`→`h2` hierarchy, and descriptive internal links are all in place.
+C5: 0.700 — Clear how-to `h2` headings and canonical `AGRO Brain`/`Mifune Console`/`Herdr` naming aid extraction, but first-person narrative, bold-paragraph steps instead of Markdown lists/`h3`s, and no summary/comparison table reduce out-of-context quotability.
+C6: 0.850 — Template delivers light/dark typography, copyable code blocks with `44px` buttons, reading time, responsive tables/images, and scrollable Mermaid diagrams, but lacks an in-page TOC/jump nav for this 5-section tutorial.
+C7: 0.860 — Short paragraphs, three Mermaid diagrams, and concrete bash/voice examples scan well and all internal links resolve, with minor friction from bold-paragraph numbered steps and `Grokbot`/`Grok Bot` inconsistency.
+C8: 0.920 — Template surfaces 3 category-matched `Keep reading` cards, `Next steps` links to AGRO docs and `/pricing`, and in-body cross-links to Brain/Hand and getting-started posts.
+C9: 0.800 — Every product claim and internal link in the post matches `1b73bf6` (`content/docs/console/nodes.md`, linked posts, cover image) with zero citation errors, though no companion pinned-SHA flaw register exists yet.
+C10: 0.000 — No proactive `P0`/`P1`/`P2` flaw register or separation of autonomous fixes from operator-owned editorial choices is present in the R0 artifact.
+top_gaps:
+1. C10 — Add a companion flaw register with `P0`/`P1`/`P2` severities, exact file/line locations, fix recommendations, and explicit separation of autonomous edits vs. operator-owned personal-voice choices.
+2. C3 — Add a natural in-body onboarding bridge at the Mifune Brain/closing decision points linking to self-host AGRO docs and Mifune Console evaluation (`12 free hours`, no card, `/pricing`).
+3. C5 — Add a concise, self-contained declarative summary or comparison table (e.g., Local Brain vs. Mifune Brain/Hand) and convert the bolded `1.`–`4.` setup paragraphs into structured subheadings or ordered list items for AEO extraction.
+citation_errors: none

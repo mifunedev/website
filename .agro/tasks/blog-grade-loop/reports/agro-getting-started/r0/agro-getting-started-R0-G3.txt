@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G3
+score: 0.752
+C1: 0.920 — Title, 153-char excerpt, and opening paragraphs clearly state what AGRO does, who benefits from self-hosting, and the full lifecycle takeaway within seconds.
+C2: 0.850 — Core `agro`/`herdr`/`curl`/`npm` commands and paths pass drift checks, but line 65 cites `--checkout <dir>` where `scripts/check-docs-drift.mjs:71,113` specifies `--repo <dir>`, and screenshots show v0.18.1.
+C3: 0.700 — Self-host install commands and docs links are thorough, but the body omits a contextual Mifune Console evaluation bridge (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`).
+C4: 0.850 — Frontmatter title, 153-char excerpt, coverImage, canonical URL, and `<h1>`→`<h2>` hierarchy are solid, but legacy inline `author:` (lines 7–10) drops `author.url` in `BlogPosting` JSON-LD and header byline.
+C5: 0.800 — Declarative STE prose and host/sandbox-labeled numbered `<h2>` steps are highly quotable, but the post lacks structured summary/comparison tables (e.g., command cheatsheet or self-host vs. Mifune Console).
+C6: 0.800 — Shared `/blog/[slug]` template ergonomics are strong, but raw `<video autoplay muted loop playsinline preload="none">` (line 106) lacks playback controls, reduced-motion handling, and a `MarkdownContent.tsx` responsive wrapper.
+C7: 0.950 — Crisp 1–3 sentence paragraphs, clear host-vs-sandbox signposting, concise copyable command blocks, and verified local media assets make scanning effortless.
+C8: 0.850 — Template "Keep reading" and "Next steps" strip plus the post's "Where to go next" list work well, though the post omits a direct forward link to `/blog/daily-work-with-agro` and `/pricing`.
+C9: 0.250 — No false citations appear in the post itself, but `.agro/tasks/blog-grade-loop/flaw-register.md` contains no grounded current-state file:line entries for `agro-getting-started` at `609a086`.
+C10: 0.000 — `.agro/tasks/blog-grade-loop/flaw-register.md` has no section for `agro-getting-started`, so none of its UX, conversion, SEO, or editorial-decision items are called out.
+top_gaps:
+1. C10 — Add an `agro-getting-started` section to `.agro/tasks/blog-grade-loop/flaw-register.md` with P1/P2 severities, exact file:line locations, fix recommendations, and open operator editorial decisions (such as v0.18.1 screenshots and v0.24.0 version pinning).
+2. C9 — Ground every current-state claim and finding for `agro-getting-started` in `.agro/tasks/blog-grade-loop/flaw-register.md` with verified `file:line` citations at the pinned SHA.
+3. C3 — Add a natural Mifune Console evaluation bridge (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) in the article body alongside the existing self-host path.
+citation_errors: none

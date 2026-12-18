@@ -7,9 +7,7 @@ coverImage: "/blog/statusline-context-rot/cover.png"
 authors: ["ryan"]
 ---
 
-# Claude Code hides your context window. /statusline is the fix.
-
-If you know Ralph loops, you know the punchline: **context rot silently kills productivity**. The quality of the model does not matter. After the working window fills past ~70%, output quality drops off a cliff. When you notice the regression, you have lost half the session.
+If you know Ralph loops (long, iterative agent loops), you know the punchline: **context rot silently kills productivity**. The quality of the model does not matter. After the working window fills past ~70%, output quality drops off a cliff. When you notice the regression, you have lost half the session.
 
 Few people mention the next fact: **Claude Code does not show context usage by default.**
 
@@ -46,6 +44,14 @@ Claude Code hides `context_window.used_percentage` from you. You have driven wit
 
 ## Three sizes: pick the smallest one that does the job
 
+The shell snippets below require `jq` (`brew install jq` or `apt install jq`).
+
+| Size | Setup | Best for |
+|------|-------|----------|
+| **Tiny** | One JSON block in `~/.claude/settings.json` | Context gauge in ten seconds, no script file |
+| **Lazy** | One `/statusline` prompt inside Claude Code | Letting Claude write and wire the script for you |
+| **Full** | Standalone `~/.claude/bin/statusline.sh` | Color-coded context threshold, worktree, model, and 5h limit |
+
 ### Tiny: one line, just the gauge
 
 Paste this block into `~/.claude/settings.json`. You need no script file, no PATH change, and no chmod:
@@ -54,7 +60,7 @@ Paste this block into `~/.claude/settings.json`. You need no script file, no PAT
 {
   "statusLine": {
     "type": "command",
-    "command": "printf 'ctx %s%%' $(jq -r '.context_window.used_percentage // 0')"
+    "command": "printf 'ctx %s%%' $(jq -r '(.context_window.used_percentage // 0) | round')"
   }
 }
 ```
@@ -64,7 +70,12 @@ Reload Claude Code. The TUI now shows `ctx 67%` at the bottom. The change takes 
 To add the 5-hour gauge, use the same shape:
 
 ```json
-"command": "jq -r '\"ctx \\(.context_window.used_percentage // 0)% | 5h \\(.rate_limits.five_hour.used_percentage // 0)%\"'"
+{
+  "statusLine": {
+    "type": "command",
+    "command": "jq -r '\"ctx \\((.context_window.used_percentage // 0) | round)% | 5h \\((.rate_limits.five_hour.used_percentage // 0) | round)%\"'"
+  }
+}
 ```
 
 (The `\\(` is the JSON escape for the backslash. jq receives `\(...)`.)
@@ -81,7 +92,7 @@ Claude Code starts a `statusline-setup` sub-agent. The sub-agent writes the scri
 
 Share this size with teammates who will not read the whole post.
 
-### Full: the colour-coded script
+### Full: the color-coded script
 
 When the one-liner is too small, save the script below at `~/.claude/bin/statusline.sh`:
 
@@ -89,14 +100,14 @@ When the one-liner is too small, save the script below at `~/.claude/bin/statusl
 #!/usr/bin/env bash
 JSON=$(cat)
 
-MODEL=$(jq -r '.model.display_name'                              <<<"$JSON")
-DIR=$(jq -r   '.workspace.current_dir | sub("^"+env.HOME; "~")'  <<<"$JSON")
-WT=$(jq -r    '.workspace.git_worktree // ""'                    <<<"$JSON")
-CTX=$(jq -r   '.context_window.used_percentage // 0'             <<<"$JSON")
-RL5=$(jq -r   '.rate_limits.five_hour.used_percentage // empty'  <<<"$JSON")
+MODEL=$(jq -r '.model.display_name'                                     <<<"$JSON")
+DIR=$(jq -r   '.workspace.current_dir | sub("^"+env.HOME; "~")'         <<<"$JSON")
+WT=$(jq -r    '.workspace.git_worktree // ""'                           <<<"$JSON")
+CTX=$(jq -r   '(.context_window.used_percentage // 0) | round'          <<<"$JSON")
+RL5=$(jq -r   '(.rate_limits.five_hour.used_percentage // empty) | round' <<<"$JSON")
 
-# Green < 50, yellow < 75, red beyond.
-C=$'\e[32m'; (( CTX > 50 )) && C=$'\e[33m'; (( CTX > 75 )) && C=$'\e[31m'
+# Green < 50, yellow 50-74, red >= 75.
+C=$'\e[32m'; (( CTX >= 50 )) && C=$'\e[33m'; (( CTX >= 75 )) && C=$'\e[31m'
 R=$'\e[0m'
 
 printf "%s | %s%s | ctx %s%d%%%s" \
@@ -104,7 +115,7 @@ printf "%s | %s%s | ctx %s%d%%%s" \
 [ -n "$RL5" ] && printf " | 5h %s%%" "$RL5"
 ```
 
-Run `chmod +x` on the script. Then point `/statusline` at the script, or set the `command` key in `settings.json`. The bar now shows this line in real time:
+Make the script executable with `chmod +x ~/.claude/bin/statusline.sh`. Then point `/statusline` at the script, or set `"command": "~/.claude/bin/statusline.sh"` in `~/.claude/settings.json`. The bar now shows this line in real time:
 
 ```
 Claude Opus 4.7 | ~/repo @feat/foo | ctx 67% | 5h 23%
@@ -137,3 +148,23 @@ Rule of thumb: each fact that you once guessed wrong deserves a slot. Examples: 
 The whole setup is one shell script. I spent more time on the colors than on the script.
 
 Do you run Ralph loops or other multi-session agent work without a statusline? Then you drive with the speedometer covered. Uncover the speedometer.
+
+## Running Claude Code in AGRO
+
+If you run Claude Code inside an **AGRO** sandbox, `~/.claude/settings.json` and `~/.claude/bin/statusline.sh` live on the persistent `/home/sandbox` home volume. Your statusline and Claude Code auth survive container recreates without re-applying your setup ([Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth), [AGRO harnesses overview](/docs/agro/harnesses/overview)).
+
+To self-host AGRO locally with Docker:
+
+```bash
+curl -fsSL https://mifune.dev/install.sh | bash
+agro hands create --provider docker --name <name> --docker-socket
+```
+
+Read the [AGRO intro docs](/docs/agro/intro) for the full local workflow. Need always-on **Brain** and **Hands** cloud nodes instead of keeping a laptop awake? [Mifune Console](https://console.mifune.dev) runs the same sandboxed environment in the cloud ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
+
+### Related reading
+
+- [Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth)
+- [Daily work with AGRO](/blog/daily-work-with-agro)
+- [Tokenmaxxing is how you build the harness, not how you measure the work](/blog/tokenmaxxing-openharness)
+- [Four words that made multi-agent click: Operator, Sandbox, Orchestrator, Harness.](/blog/four-words-multi-agent)

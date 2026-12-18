@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G6
+score: 0.947
+C1: 0.950 — Title, 153-character excerpt, and opening three paragraphs immediately define AGRO, the self-host vs. Console split, and the full lifecycle scope in an authentic engineering voice.
+C2: 0.940 — CLI commands, paths, and $10/12-free-hour pricing pass drift and monthly-plan guards, though line 14 omits the short closed-beta access review documented in content/docs/console/free-tier.md:7.
+C3: 0.960 — Natural decision-point bridge on line 14 connects self-host (npm/curl) and Mifune Console (12 free hours, no card, Pay-As-You-Go from $10, /pricing), reinforced by Where to go next and CTASection.
+C4: 0.980 — Complete frontmatter (title, 153-char excerpt, categories, date, verified coverImage, authors: ["ryan"]), canonical URL, BlogPosting + BreadcrumbList JSON-LD, clean h1->h2 hierarchy, and descriptive internal links.
+C5: 0.910 — Strong declarative opening, canonical entity names (AGRO, Mifune Console, Brain, Hands, Herdr), and a 7-row host/sandbox lifecycle table, though the table omits Step 2 (agro CLI install) and Step 7 (gh auth).
+C6: 0.950 — High-contrast light/dark prose and code-highlight.css, copyable code blocks, reading time, bulleted TOC, 44px+ touch targets, responsive table/image/video overrides, and reduced-motion-safe video controls; inline screenshots lack click-to-preview zoom on mobile.
+C7: 0.960 — Crisp STE-aligned sentences, explicit host-vs.-sandbox signposting on every heading, concise code blocks, and clean internal/external links throughout.
+C8: 0.980 — Where to go next curates the sequel, Brain + Hands, Console guide, pricing, and docs alongside the template's Keep reading related-post grid and Next steps strip.
+C9: 0.900 — All Post 3 line citations (P3-1 to P3-4, ED-4) match posts/agro-getting-started.md at 3012367 with zero errors, though T-4 and T-5 omit line ranges and the Post 3 register does not pin 3012367.
+C10: 0.920 — Post 3 flaw register catalogs T-4, T-5, and P3-1 to P3-4 with severities and isolates ED-4 for operator approval, leaving only minor secondary nuances (access-review phrasing, table Step 2 omission) unlogged.
+top_gaps:
+1. C5 — Quick-reference lifecycle table (posts/agro-getting-started.md:22-30) starts at Step 3 and omits Step 2 (agro CLI install) and optional Step 7 (gh auth), leaving standalone AEO extraction of the setup sequence incomplete.
+2. C2 — Line 14 states every new account starts with 12 free hours without noting the short closed-beta access review in content/docs/console/free-tier.md:7 and src/config/pricing-copy.ts:63.
+3. C9 — Companion flaw-register.md entries T-4 and T-5 omit line ranges in MarkdownContent.tsx and page.tsx, and the Post 3 section does not pin the current commit SHA (3012367).
+citation_errors: none

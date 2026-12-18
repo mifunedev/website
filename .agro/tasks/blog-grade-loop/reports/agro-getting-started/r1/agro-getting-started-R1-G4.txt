@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G4
+score: 0.944
+C1: 0.950 — Title, 153-char excerpt, and opening three paragraphs deliver the problem, self-host vs. Console choice, and full-lifecycle scope clearly in an authentic voice, with only the leading version callout delaying the hook by one line.
+C2: 0.950 — All AGRO/Herdr/gh CLI commands, paths, and free-tier/PAYG figures are accurate and drift-free; line 14 slightly simplifies the Console start path by omitting the short closed-beta access review (`content/docs/console/free-tier.md:7`).
+C3: 0.960 — Natural onboarding bridges at line 14 and `## Where to go next` connect self-host (`npm`/`curl` + docs) and Mifune Console (`12 free hours`, no card, PAYG from `$10`, `/pricing`) without interrupting the walkthrough.
+C4: 0.975 — Strong title, 153-char excerpt, verified `coverImage`, normalized `authors: ["ryan"]` with `url` in `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>` hierarchy, and descriptive internal links.
+C5: 0.920 — Declarative definitions, canonical entity names (`AGRO`, `Mifune Console`, `Brain`, `Hands`, `Herdr`), and a 7-row Host vs. Sandbox lifecycle table support standalone AEO quoting, though the table omits Step 2 (`agro` CLI install).
+C6: 0.930 — High-contrast light/dark styles, `44px+` copy buttons, reading time, bulleted TOC, responsive tables/images, and reduced-motion-safe `<video controls>` with fallback text; a 12-item uncollapsed TOC is tall on mobile and inline screenshots lack lightbox preview.
+C7: 0.950 — Crisp STE-style prose, short paragraphs, host/sandbox signposting on every heading, clean lead-ins on Steps 4 and 8, and verified internal links/assets.
+C8: 0.975 — Curated `## Where to go next` links the sequel, Brain + Hands, Console guide, pricing, and docs alongside the template's 3-card "Keep reading" grid and Next steps strip.
+C9: 0.900 — Every line-range citation for Post 3 in `flaw-register.md` matches `3012367`, though `T-4` and `T-5` cite template files without line ranges or commit SHAs.
+C10: 0.900 — `flaw-register.md` logs six P1/P2 fixes and separates `ED-4` (`0.18.1` screenshots vs. `v0.24.0` text) for operator review, omitting only minor P2 notes on the closed-beta review phrasing and Step 2 table coverage.
+top_gaps:
+1. C6 — The 12-item "On this page" TOC expands to a tall vertical stack on mobile viewports before the intro, and inline tutorial screenshots lack click-to-zoom preview.
+2. C5 — The Host vs. Sandbox quick-reference table (lines 22–30) omits Step 2 (`agro` CLI install via `npm`/`curl`), leaving standalone table quotes incomplete.
+3. C2 — Line 14 states "Every new account starts with 12 free hours (no credit card required)" without mentioning the short closed-beta access review in `content/docs/console/free-tier.md:7`.
+citation_errors: none
