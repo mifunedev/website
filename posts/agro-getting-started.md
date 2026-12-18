@@ -94,7 +94,7 @@ See [Herdr](/docs/agro/integrations/herdr) for panes, worktrees, and the optiona
 The image contains no agent CLI. Install the one you want, then sign in:
 
 ```bash
-agro harness install claude-code
+agro harness install claude
 claude auth login
 claude auth status
 ```
@@ -107,7 +107,7 @@ Run `agro harness list` to see every harness id. Each install goes into `~/.loca
 
 *A real recording with the v0.24.0 CLI: `agro --version` prints `0.24.0`, and `agro harness list` shows each harness and its install status.*
 
-![A Herdr pane runs agro harness install claude-code and reports a successful claude-code install, with a link to its authentication guide.](/blog/agro-getting-started/quickstart-harness-install.png)
+![A Herdr pane installs Claude Code with an earlier AGRO release and reports a successful install, with a link to its authentication guide.](/blog/agro-getting-started/quickstart-harness-install.png)
 
 On a remote or headless sandbox, use device login: start the agent, run `/login`, and choose device mode. Open the printed URL on any device. Each [harness guide](/docs/agro/harnesses/overview) gives its own login command.
 

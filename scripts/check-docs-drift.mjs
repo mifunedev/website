@@ -171,6 +171,11 @@ export const RETIRED = [
       "`agro hands list`, `agro hands pause <name>` then `agro hands resume <name>`; Herdr panes and named tmux sessions hold the process output — see https://mifune.dev/docs/agro/lifecycle-commands#removed-verbs",
   },
   {
+    pattern: /\bagro harness install claude-code\b/g,
+    name: "agro harness install claude-code",
+    instead: "`agro harness install claude`",
+  },
+  {
     pattern: /\bagro node create\b.*\s--name\b/g,
     name: "agro node create --name",
     instead: "`agro hands create --provider console --operator --name <name> --spec n4` after `agro auth login`",
@@ -190,7 +195,6 @@ export const RETIRED = [
 
 export const ALLOW = [
   { file: "posts/byoh.md", token: "agro sandbox install|list|upgrade" },
-  { file: "posts/containers-microvms-vms.md", token: "agro sandbox install|list|upgrade" },
 ];
 
 const LEGACY_IDENTITY = {

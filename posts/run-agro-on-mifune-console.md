@@ -115,14 +115,14 @@ In the browser terminal, list the supported harnesses, then install one on the n
 
 ```bash
 agro harness list
-agro harness install claude-code --host
+agro harness install claude --host
 ```
 
 The install puts the CLI under `~/.local` and prints the command that starts the agent in the AGRO workspace:
 
-<img src="/blog/run-agro-on-mifune-console/terminal-harness-install.png" alt="The browser terminal after agro harness install claude-code --host. The output shows Claude Code at /home/sandbox/.local and the command that starts Claude Code in the AGRO workspace" width="1280" height="720" />
+<img src="/blog/run-agro-on-mifune-console/terminal-harness-install.png" alt="The browser terminal after a host install of Claude Code with an earlier AGRO release. The output shows Claude Code at /home/sandbox/.local and the command that starts Claude Code in the AGRO workspace" width="1280" height="720" />
 
-Replace `claude-code` with any id from `agro harness list`, such as `codex` or `pi`. You can install two or more agents on one node. They work side by side in the same workspace. Start the agent and sign in to your AI provider with your own account.
+Replace `claude` with any id from `agro harness list`, such as `codex` or `pi`. You can install two or more agents on one node. They work side by side in the same workspace. Start the agent and sign in to your AI provider with your own account.
 
 [Harnesses overview](https://github.com/mifunedev/agro/blob/main/docs/harnesses/overview.md) describes each harness and the install flags.
 
