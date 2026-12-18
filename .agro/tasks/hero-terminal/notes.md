@@ -1,0 +1,35 @@
+# W8 hero terminal — branch notes
+
+This branch ports the approved hero mock (`projects/ryaneggz/pages/agro-website-hero`) with placeholder output. Until the AGRO release that adds `agro node` gives real transcripts, the branch does not merge, and `PLACEHOLDER_OUTPUT` stays `true`.
+
+## Decisions
+
+- The hero is always dark. The operator accepted this on 2026-12-17. The mock contrast model uses a dark backing. In the light theme, the node names and the region title are not readable.
+- The hero uses the mock grid: `max-w-7xl`, columns `0.9fr 1.1fr`, and a 72px gap from 1024px. From 1024px, the diagram frame has 144px top padding and 128px bottom padding. The eyebrow and the h1 together are the headline for the layout.
+- The port removes the story-only code: the fork and prod nodes, the fork edge, the story events, and the story timings. W8a adds this code again.
+- The port removes the `?step=` dev URL. The chapter markers jump the session.
+- The terminal uses the site system mono font. The mock README keeps this as open decision 2.
+- The compact diagram reserves 486px before the first measure. The reserved height prevents a layout shift on load below 1024px.
+- The faint text color is an inline value, `hsl(240 4% 56%)`. The site has no matching token.
+- The session speed is 1.532, from the mock code. The mock README states 1.331.
+- `motion@15` is the only added dependency.
+- The hero keeps the site headline, subtitle, and CTAs. The port does not include the mock line "give each repository an isolated hand" (spec open item 7).
+
+## Known limits
+
+- Under reduced motion, the text column fade and the open-source card slide-in play once after hydration.
+- From 1024px to 1039px with a classic scrollbar, no diagram shows. The mock has the same gap.
+- The layout tests use the mock dimensions, not measured site dimensions.
+- Under reduced motion, `BrainAndHandsGraphic` causes a hydration mismatch. The mismatch exists on master. `BrainAndHandsGraphic` is a W1 surface.
+
+## Verification
+
+- The 5 hero test files pass: 4257 tests, 0 failures.
+- `npm run lint` passes.
+- `node scripts/check-docs-drift.mjs` reports PASS.
+- The advisor recorded the hero with agent-browser at 1280x720 and 414x896, with normal motion and with reduced motion. The recordings are local evidence that the advisor holds. In each recording:
+  - Each chapter marker gets `aria-current="step"`.
+  - The session ends with Replay.
+  - Replay restarts the session from step 0.
+  - CLS is 0.0.
+  - The page shows no errors, except the `BrainAndHandsGraphic` mismatch under reduced motion.
