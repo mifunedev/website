@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
   CAP_PUBLISHED,
+  checkAlwaysOnCatalogSync,
   checkComparison,
   COMPARISON,
   checkRepo,
@@ -111,4 +112,107 @@ test("the comparison's Mifune cells match the package figures, and a drifted fig
   assert.equal(findings.length, 1);
   assert.equal(findings[0].file, COMPARISON);
   assert.equal(findings[0].figure, "$35.19");
+});
+
+test("knownFigures pins Always On $29 to n4 and $45 to n8", () => {
+  assert.ok(capped.bySpec.get("n4").has(29_000_000));
+  assert.ok(capped.bySpec.get("n8").has(45_000_000));
+  assert.ok(!capped.bySpec.get("n8").has(29_000_000));
+  assert.ok(!capped.bySpec.get("n4").has(45_000_000));
+
+  assert.deepEqual(
+    checkText("pricing.md", "An `n4` Always On reservation is $29/mo.", capped),
+    [],
+  );
+  assert.deepEqual(
+    checkText("pricing.md", "An `n8` Always On reservation is $45/mo.", capped),
+    [],
+  );
+  assert.equal(
+    checkText("pricing.md", "An `n8` Always On reservation is $29/mo.", capped)[0]?.figure,
+    "$29",
+  );
+  assert.equal(
+    checkText("pricing.md", "An `n4` Always On reservation is $30/mo.", capped)[0]?.figure,
+    "$30",
+  );
+  assert.equal(
+    checkText("pricing.md", "An `n8` Always On reservation is $46/mo.", capped)[0]?.figure,
+    "$46",
+  );
+});
+
+test("checkAlwaysOnCatalogSync validates provider-catalog.yaml priceVersion and monthlyCustomerPriceUsd", () => {
+  const validCatalog = [
+    'priceVersion: "2026-12-always-on-v1"',
+    "plans:",
+    "  n2:",
+    "    hourlyCustomerPriceUsd: 0.0230",
+    "  n4:",
+    "    hourlyCustomerPriceUsd: 0.0450",
+    "    monthlyCustomerPriceUsd: 29",
+    "  n8:",
+    "    hourlyCustomerPriceUsd: 0.0800",
+    "    monthlyCustomerPriceUsd: 45",
+  ].join("\n");
+  assert.deepEqual(
+    checkAlwaysOnCatalogSync({ catalogText: validCatalog, requireExternal: true }),
+    [],
+  );
+
+  const driftedPriceCatalog = validCatalog.replace(
+    "monthlyCustomerPriceUsd: 29",
+    "monthlyCustomerPriceUsd: 30",
+  );
+  const priceFindings = checkAlwaysOnCatalogSync({
+    catalogText: driftedPriceCatalog,
+    requireExternal: true,
+  });
+  assert.equal(priceFindings.length, 1);
+  assert.equal(priceFindings[0].figure, "$30");
+
+  const driftedVersionCatalog = validCatalog.replace(
+    'priceVersion: "2026-12-always-on-v1"',
+    'priceVersion: "2026-11-always-on-v0"',
+  );
+  const versionFindings = checkAlwaysOnCatalogSync({
+    catalogText: driftedVersionCatalog,
+    requireExternal: true,
+  });
+  assert.equal(versionFindings.length, 1);
+  assert.equal(versionFindings[0].figure, "2026-11-always-on-v0");
+});
+
+test("checkAlwaysOnCatalogSync validates rates.v1.json monthlyPriceUsd per spec", () => {
+  const validRatesJson = JSON.stringify({
+    specs: {
+      n2: { monthlyPriceUsd: null },
+      n4: { monthlyPriceUsd: 29 },
+      n8: { monthlyPriceUsd: 45 },
+      n16: { monthlyPriceUsd: null },
+      n32: { monthlyPriceUsd: null },
+      n64: { monthlyPriceUsd: null },
+    },
+  });
+  assert.deepEqual(
+    checkAlwaysOnCatalogSync({ ratesJsonText: validRatesJson, requireExternal: true }),
+    [],
+  );
+
+  const driftedRatesJson = JSON.stringify({
+    specs: {
+      n2: { monthlyPriceUsd: null },
+      n4: { monthlyPriceUsd: 29 },
+      n8: { monthlyPriceUsd: 46 },
+      n16: { monthlyPriceUsd: null },
+      n32: { monthlyPriceUsd: null },
+      n64: { monthlyPriceUsd: null },
+    },
+  });
+  const findings = checkAlwaysOnCatalogSync({
+    ratesJsonText: driftedRatesJson,
+    requireExternal: true,
+  });
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0].figure, "$46");
 });

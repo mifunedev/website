@@ -1,9 +1,12 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
+import { RATES_V1 } from "@mifunedev/pricing";
 
 import {
+  ALWAYS_ON_PRICE_VERSION,
+  alwaysOnMonthlyUsd,
   cloudNodePlans,
   COLD_PAUSED_DISK_USD_PER_GB_MONTH,
   DISPOSABLE_BOOT_STORAGE_HOURLY_USD,
@@ -61,6 +64,7 @@ export function knownFigures({
   const bySpec = new Map();
   for (const plan of cloudNodePlans) {
     const cap = monthlyRunningCapUsd(plan, capPublished);
+    const alwaysOn = alwaysOnMonthlyUsd(plan);
     const figures = new Set([
       toMicros(plan.computeHourlyUsd),
       toMicros(plan.storageHourlyUsd),
@@ -69,6 +73,7 @@ export function knownFigures({
       centsMicros(nodeMonthUsd(plan, HOURS_PER_31_DAY_MONTH, capPublished)),
       centsMicros(pausedMonthlyUsd(plan)),
       ...(cap === null ? [] : [toMicros(cap)]),
+      ...(alwaysOn === null ? [] : [toMicros(alwaysOn)]),
     ]);
     bySpec.set(plan.spec, figures);
   }
@@ -171,10 +176,214 @@ export function scannedFiles(root = ROOT) {
   return [...SCANNED_FILES, ...fromDirs].sort();
 }
 
-export function checkRepo(root = ROOT, capPublished = CAP_PUBLISHED) {
+function parseProviderCatalogAlwaysOn(text) {
+  let priceVersion = null;
+  let priceVersionLine = 0;
+  const monthlyPrices = new Map();
+  let inPlans = false;
+  let plansIndent = -1;
+  let currentSpec = null;
+  let specIndent = -1;
+
+  text.split(/\r?\n/).forEach((rawLine, index) => {
+    const line = rawLine.replace(/#.*$/, "");
+    if (!line.trim()) return;
+    const indent = line.search(/\S/);
+    const trimmed = line.trim();
+
+    const versionMatch = trimmed.match(/^priceVersion:\s*(.+)$/);
+    if (versionMatch && priceVersion === null) {
+      priceVersion = versionMatch[1].trim().replace(/^["']|["']$/g, "");
+      priceVersionLine = index + 1;
+    }
+
+    if (trimmed === "plans:" && (!inPlans || indent <= plansIndent)) {
+      inPlans = true;
+      plansIndent = indent;
+      currentSpec = null;
+      specIndent = -1;
+      return;
+    }
+
+    if (!inPlans) return;
+
+    if (indent <= plansIndent) {
+      inPlans = false;
+      currentSpec = null;
+      specIndent = -1;
+      return;
+    }
+
+    const specMatch = trimmed.match(/^(n(?:2|4|8|16|32|64)):$/);
+    if (specMatch && (specIndent === -1 || indent <= specIndent)) {
+      currentSpec = specMatch[1];
+      specIndent = indent;
+      return;
+    }
+
+    if (currentSpec && indent <= specIndent) {
+      currentSpec = null;
+      specIndent = -1;
+      return;
+    }
+
+    if (currentSpec) {
+      const priceMatch = trimmed.match(/^monthlyCustomerPriceUsd:\s*(.+)$/);
+      if (priceMatch) {
+        const rawValue = priceMatch[1].trim();
+        const parsed =
+          rawValue === "null" || rawValue === "~" ? null : Number(rawValue);
+        if (parsed === null || Number.isFinite(parsed)) {
+          monthlyPrices.set(currentSpec, {
+            value: parsed,
+            line: index + 1,
+          });
+        }
+      }
+    }
+  });
+
+  return { priceVersion, priceVersionLine, monthlyPrices };
+}
+
+function compareRatesMonthlyPrices(file, specs, requirePopulated) {
+  const findings = [];
+  if (!specs || typeof specs !== "object") {
+    if (requirePopulated) {
+      findings.push({
+        file,
+        line: 0,
+        figure: "missing",
+        reason: "Always On specs map is missing",
+      });
+    }
+    return findings;
+  }
+
+  const hasNumeric = Object.values(specs).some(
+    (rate) => typeof rate?.monthlyPriceUsd === "number",
+  );
+  if (!hasNumeric && !requirePopulated) return findings;
+
+  for (const plan of cloudNodePlans) {
+    const raw = specs[plan.spec]?.monthlyPriceUsd;
+    const actual = typeof raw === "number" ? raw : null;
+    const expected = alwaysOnMonthlyUsd(plan);
+    if (actual !== expected) {
+      findings.push({
+        file,
+        line: 0,
+        figure: actual === null ? "missing" : `$${actual}`,
+        reason: `Always On monthlyPriceUsd for ${plan.spec} does not match cloud-pricing.ts (${expected === null ? "null" : `$${expected}`})`,
+      });
+    }
+  }
+  return findings;
+}
+
+export function checkAlwaysOnCatalogSync({
+  rates = RATES_V1,
+  catalogText,
+  catalogPath,
+  ratesJsonText,
+  ratesJsonPath,
+  requireExternal = false,
+} = {}) {
+  const findings = [
+    ...compareRatesMonthlyPrices("@mifunedev/pricing", rates?.specs, false),
+  ];
+
+  let resolvedCatalogText = catalogText;
+  if (resolvedCatalogText === undefined && catalogPath) {
+    if (existsSync(catalogPath)) {
+      resolvedCatalogText = readFileSync(catalogPath, "utf8");
+    } else if (requireExternal) {
+      findings.push({
+        file: catalogPath,
+        line: 0,
+        figure: "missing",
+        reason: "Always On provider-catalog.yaml path does not exist",
+      });
+    }
+  }
+
+  if (resolvedCatalogText !== undefined) {
+    const file = catalogPath ?? "provider-catalog.yaml";
+    const parsed = parseProviderCatalogAlwaysOn(resolvedCatalogText);
+    if (
+      parsed.priceVersion !== null &&
+      parsed.priceVersion !== ALWAYS_ON_PRICE_VERSION
+    ) {
+      findings.push({
+        file,
+        line: parsed.priceVersionLine,
+        figure: parsed.priceVersion,
+        reason: `does not match ALWAYS_ON_PRICE_VERSION (${ALWAYS_ON_PRICE_VERSION}) in cloud-pricing.ts`,
+      });
+    }
+    const hasNumeric = [...parsed.monthlyPrices.values()].some(
+      (entry) => typeof entry.value === "number",
+    );
+    if (hasNumeric || requireExternal) {
+      for (const plan of cloudNodePlans) {
+        const entry = parsed.monthlyPrices.get(plan.spec);
+        const actual = entry ? entry.value : null;
+        const expected = alwaysOnMonthlyUsd(plan);
+        if (actual !== expected) {
+          findings.push({
+            file,
+            line: entry?.line ?? 0,
+            figure: actual === null ? "missing" : `$${actual}`,
+            reason: `Always On monthlyCustomerPriceUsd for ${plan.spec} does not match cloud-pricing.ts (${expected === null ? "null" : `$${expected}`})`,
+          });
+        }
+      }
+    }
+  }
+
+  let resolvedRatesJsonText = ratesJsonText;
+  if (resolvedRatesJsonText === undefined && ratesJsonPath) {
+    if (existsSync(ratesJsonPath)) {
+      resolvedRatesJsonText = readFileSync(ratesJsonPath, "utf8");
+    } else if (requireExternal) {
+      findings.push({
+        file: ratesJsonPath,
+        line: 0,
+        figure: "missing",
+        reason: "Always On rates.v1.json path does not exist",
+      });
+    }
+  }
+
+  if (resolvedRatesJsonText !== undefined) {
+    const file = ratesJsonPath ?? "rates.v1.json";
+    const parsed = JSON.parse(resolvedRatesJsonText);
+    findings.push(
+      ...compareRatesMonthlyPrices(file, parsed?.specs, requireExternal),
+    );
+  }
+
+  return findings;
+}
+
+export function checkRepo(
+  root = ROOT,
+  capPublished = CAP_PUBLISHED,
+  syncOptions = {},
+) {
   const figures = knownFigures({ capPublished });
   const competitors = JSON.parse(readFileSync(join(root, COMPARISON), "utf8"));
+  const envCatalogPath = process.env.AGRO_CONSOLE_CATALOG_PATH;
+  const envRatesPath = process.env.AGRO_CONSOLE_RATES_PATH;
+  const hasEnvExternal = Boolean(envCatalogPath || envRatesPath);
+  const mergedSyncOptions = {
+    ...(envCatalogPath ? { catalogPath: envCatalogPath } : {}),
+    ...(envRatesPath ? { ratesJsonPath: envRatesPath } : {}),
+    ...(hasEnvExternal ? { requireExternal: true } : {}),
+    ...syncOptions,
+  };
   return [
+    ...checkAlwaysOnCatalogSync(mergedSyncOptions),
     ...checkComparison(competitors, billingExamples, capPublished),
     ...scannedFiles(root).flatMap((file) =>
       checkText(file, readFileSync(join(root, file), "utf8"), figures),

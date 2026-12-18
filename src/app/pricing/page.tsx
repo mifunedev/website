@@ -32,6 +32,7 @@ import {
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
+  alwaysOnCardCopy,
   autoPausedBrainExample,
   autoPausedBrainExampleSentence,
   billingLimits,
@@ -89,6 +90,7 @@ export const metadata: Metadata = {
 const plans = planCards(monthlyPlans);
 const plansSection = plansSectionCopy(monthlyPlans);
 const payg = paygCardCopy(monthlyPlans);
+const alwaysOn = alwaysOnCardCopy();
 const seatBullet = payg.bullets[1];
 const heroStats = pricingHeroStats(monthlyPlans);
 const meter = billingMeter(monthlyPlans);
@@ -304,6 +306,88 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
   );
 }
 
+function AlwaysOnCard() {
+  return (
+    <article
+      aria-labelledby="always-on-heading"
+      className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-md shadow-black/5 ring-1 ring-border/70 dark:shadow-black/35 sm:p-8"
+    >
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start">
+        <div className="min-w-0">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-accent">
+            {alwaysOn.eyebrow}
+          </p>
+          <h3
+            id="always-on-heading"
+            className="mt-2 font-montserrat text-2xl font-semibold text-foreground sm:text-3xl"
+          >
+            {alwaysOn.heading}
+          </h3>
+          <p className="mt-4 font-montserrat text-sm leading-relaxed text-foreground/80 sm:text-base">
+            {alwaysOn.summary}
+          </p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {alwaysOn.tiers.map((tier) => (
+              <div
+                key={tier.spec}
+                className="flex min-w-0 flex-col justify-between rounded-xl border border-border bg-background/70 p-5"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-montserrat text-base font-semibold text-foreground">
+                      {tier.label}
+                    </span>
+                    <span className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs font-semibold text-oh-accent">
+                      {tier.spec}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-xs text-foreground/70">
+                    {tier.specsSummary}
+                  </p>
+                  <p className="mt-4 flex items-baseline gap-1 font-montserrat text-foreground">
+                    <span className="text-3xl font-bold tabular-nums">
+                      {tier.price}
+                    </span>
+                    <span className="font-mono text-xs text-foreground/70">
+                      {tier.cadence}
+                    </span>
+                  </p>
+                </div>
+                <p className="mt-3 border-t border-border pt-3 font-mono text-xs leading-relaxed text-foreground/75">
+                  {tier.comparison}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <ConsoleStartButton link={alwaysOn.cta} variant="secondary" />
+            <span className="font-mono text-xs text-foreground/70">
+              {alwaysOn.regionLabel}
+            </span>
+          </div>
+        </div>
+
+        <ul className="space-y-3 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          {alwaysOn.disclosures.map((disclosure) => (
+            <li
+              key={disclosure}
+              className="flex items-start gap-2.5 font-montserrat text-sm text-foreground/85"
+            >
+              <Check
+                className="mt-0.5 h-4 w-4 shrink-0 text-oh-accent"
+                aria-hidden="true"
+              />
+              <span>{disclosure}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
 export default function PricingPage() {
   return (
     <>
@@ -408,6 +492,7 @@ export default function PricingPage() {
                 <PaygCard layout="column" />
               </div>
             )}
+            <AlwaysOnCard />
           </div>
         </section>
 

@@ -13,9 +13,18 @@ export type CloudNodePlan = {
   computeHourlyUsd: number;
   storageHourlyUsd: number;
   monthlyRunningCapUsd?: number;
+  alwaysOnMonthlyUsd?: number;
 };
 
 export const DEFAULT_NODE_SPEC: NodeSpec = "n4";
+export const ALWAYS_ON_PRICE_VERSION = "2026-12-always-on-v1";
+export const ALWAYS_ON_PILOT_REGION = "US-EAST-VA-1";
+export const ALWAYS_ON_PILOT_REGION_LABEL = "US East (US-EAST-VA-1)";
+export const ALWAYS_ON_SWITCH_FEE_USD = 0;
+export const ALWAYS_ON_MONTHLY_USD: Readonly<Partial<Record<NodeSpec, number>>> = {
+  n4: 29,
+  n8: 45,
+};
 
 function toTenThousandths(usd: number): number {
   return Math.round(usd * 10000);
@@ -34,18 +43,28 @@ function withAllInRate(plan: NodePlanRates): CloudNodePlan {
 }
 
 const nodePlanRates: NodePlanRates[] = Object.entries(RATES_V1.specs).map(
-  ([spec, rate]) => ({
-    spec: spec as NodeSpec,
-    label: rate.label,
-    vcpu: rate.vcpu,
-    ramGb: rate.ramGb,
-    diskGb: rate.diskGb,
-    computeHourlyUsd: rate.computeUsdPerHour,
-    storageHourlyUsd: rate.storageUsdPerHour,
-    ...(rate.monthlyRunningCapUsd === null
-      ? {}
-      : { monthlyRunningCapUsd: rate.monthlyRunningCapUsd }),
-  }),
+  ([spec, rate]) => {
+    const rateMonthlyPriceUsd = (
+      rate as { monthlyPriceUsd?: number | null }
+    ).monthlyPriceUsd;
+    const alwaysOn =
+      typeof rateMonthlyPriceUsd === "number"
+        ? rateMonthlyPriceUsd
+        : ALWAYS_ON_MONTHLY_USD[spec as NodeSpec];
+    return {
+      spec: spec as NodeSpec,
+      label: rate.label,
+      vcpu: rate.vcpu,
+      ramGb: rate.ramGb,
+      diskGb: rate.diskGb,
+      computeHourlyUsd: rate.computeUsdPerHour,
+      storageHourlyUsd: rate.storageUsdPerHour,
+      ...(rate.monthlyRunningCapUsd === null
+        ? {}
+        : { monthlyRunningCapUsd: rate.monthlyRunningCapUsd }),
+      ...(alwaysOn === undefined ? {} : { alwaysOnMonthlyUsd: alwaysOn }),
+    };
+  },
 );
 
 export const cloudNodePlans: CloudNodePlan[] =
@@ -171,6 +190,20 @@ export function monthlyRunningCapUsd(
 export const cappedPlans: CloudNodePlan[] = cloudNodePlans.filter(
   (plan) => monthlyRunningCapUsd(plan) !== null,
 );
+
+export function alwaysOnMonthlyUsd(plan: CloudNodePlan): number | null {
+  return plan.alwaysOnMonthlyUsd ?? null;
+}
+
+export const alwaysOnPlans: CloudNodePlan[] = cloudNodePlans.filter(
+  (plan) => alwaysOnMonthlyUsd(plan) !== null,
+);
+
+export function alwaysOnBreakEvenHours(plan: CloudNodePlan): number | null {
+  const monthlyUsd = alwaysOnMonthlyUsd(plan);
+  if (monthlyUsd === null) return null;
+  return Math.round(monthlyUsd / plan.hourlyUsd);
+}
 
 export function withoutRunningCaps(rates: RatesV1): RatesV1 {
   return {
