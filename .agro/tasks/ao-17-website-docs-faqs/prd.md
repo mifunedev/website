@@ -107,3 +107,7 @@ None.
 - [ ] All GitHub Actions CI checks pass on the PR targeting `master`.
 
 ## Lessons
+
+- **Pricing-drift coupling with parallel PR #163**: Adding `$29` and `$45` Always On figures to `billing.md`, `nodes.md`, and `faqs.ts` before PR #163 merges causes `scripts/check-pricing-drift.mjs` to fail on `master`. Adding `ALWAYS_ON_MONTHLY_USD = { n4: 29, n8: 45 }` in `scripts/check-pricing-drift.mjs` keeps CI green on `master` without touching `src/config/cloud-pricing.ts` or `src/app/pricing/page.tsx`. Outcome: fixed in this PR.
+- **Scope discipline on `MONTHLY_PLAN_COPY` negative lookbehind**: Code review caught an unnecessary edit in `nodes.md` changing `your own subscription` to `your own account`. `MONTHLY_PLAN_COPY` in `src/config/pricing-copy.ts` already exempts `own subscription` via `(?<!\bown )[Ss]ubscri(?:be|ption)`. Outcome: fixed in this PR.
+- **Local `@mifunedev/pricing` auth in sandbox**: `npm ci` requires a GitHub Packages token that is unavailable in the local sandbox, so `npm test`, `npm run lint`, `npm run check:pricing-drift`, and `npm run build` rely on GitHub Actions CI for execution while `npm run check:docs-drift` and `ste-check.sh` run locally. Outcome: dropped (sandbox tooling constraint; verified in CI).

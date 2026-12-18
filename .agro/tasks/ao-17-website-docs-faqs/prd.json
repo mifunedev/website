@@ -4,6 +4,7 @@
   "branchName": "feat/ao-17-website-docs-faqs",
   "description": "Update Console billing and nodes docs, pricing FAQs, monthly-plans guard, and pricing-drift check for Mifune Always On (AO-17).",
   "review": true,
+  "reviewed": "1e105f2",
   "userStories": [
     {
       "id": "US-001",
@@ -18,8 +19,9 @@
         "npm run check:docs-drift exits 0."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "43e7023",
+      "notes": "Executed: ste-check.sh (exit 0), npm run check:docs-drift (exit 0), MONTHLY_PLAN_COPY regex check (0 matches). Reasoned: verified all Always On billing terms, proration formula, cutoff T, settled-funds rules, 7d/3d/24h reminders, expiry/no-fallback, and n8 $56 ceiling isolation in diff.",
       "dependsOn": [],
       "files": ["content/docs/console/billing.md"],
       "external": false
@@ -37,8 +39,9 @@
         "npm run check:docs-drift exits 0."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "9fd5e82",
+      "notes": "Executed: ste-check.sh (exit 0), npm run check:docs-drift (exit 0), MONTHLY_PLAN_COPY regex check (0 matches). Reasoned: verified Role vs Billing separation, disposable hand exclusion, Switch to Always On admin row, irreversible-without-migration warning, and no additional uptime SLA in diff.",
       "dependsOn": [],
       "files": ["content/docs/console/nodes.md"],
       "external": false
@@ -55,8 +58,9 @@
         "GitHub Actions CI passes all checks on the PR targeting master."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "commit": "1e105f2",
+      "notes": "Executed: npm run check:docs-drift (exit 0), node --check scripts/check-pricing-drift.mjs && node --check scripts/check-pricing-drift.test.mjs (exit 0). Full npm test, lint, check:ste, check:pricing-drift, build, and check:pricing-package verified via GitHub Actions CI.",
       "dependsOn": [],
       "files": [
         "src/data/faqs.ts",
