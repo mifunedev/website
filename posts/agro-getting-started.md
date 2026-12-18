@@ -4,23 +4,30 @@ date: "2026-10-18"
 excerpt: "Install the agro CLI, create a Docker sandbox, open Herdr, install a coding harness, and tear the sandbox down again. A self-host guide for AGRO v0.24.0."
 categories: ["AGRO", "Getting Started", "AI Infrastructure", "Developer Guide"]
 coverImage: "/blog/agro-getting-started/cover.png"
-author:
-  name: "Ryan Eggleston"
-  picture: "https://avatars.githubusercontent.com/u/40816745?s=96&v=4"
-  linkedin: https://www.linkedin.com/in/ryan-eggleston
+authors: ["ryan"]
 ---
 
 > **As of AGRO v0.24.0.** AGRO ships often. If a command here disagrees with the [quickstart](/docs/agro/quickstart), the quickstart wins.
 
 AGRO gives AI coding agents a workspace you control. It packages a Docker sandbox and shared agent procedures. You choose the coding harness: Claude Code, Codex, Pi, or another. Your host stays clean, because the project toolchain and every agent CLI live inside the sandbox.
 
-This guide is the self-host path: you run Docker on your own laptop or VM. If you want Mifune to run the machine for you, use **Mifune Console** instead. See [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
+This guide is the self-host path: you run Docker on your own laptop or VM. If you want Mifune to run AGRO **Brain** and **Hands** VMs for you, use [Mifune Console](https://console.mifune.dev) instead. Every new account starts with **12 free hours** (no credit card required), with Pay-As-You-Go from `$10` afterward on the [pricing](/pricing) page. See [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
 
 The guide walks the full lifecycle once, from a bare host to an agent in a sandbox, and back to nothing. It links to the [AGRO docs](/docs/agro/intro) for detail instead of copying it.
 
 ## Where you type each command
 
 Each step says **on the host** or **inside the sandbox**. The host is the machine that runs Docker. The sandbox is the container that AGRO creates. `agro sandbox install` works only on the host. `agro shell` runs on the host and puts you inside the sandbox.
+
+| Step | Command | Where it runs | Purpose |
+| --- | --- | --- | --- |
+| 3 | `agro sandbox install docker` | On the host | Create and start a Docker sandbox container and persistent home volume |
+| 4 | `agro shell <name>` | On the host | Open a `zsh` shell inside the sandbox as the `sandbox` user |
+| 5 | `agro tool install herdr && herdr` | Inside the sandbox | Install and start Herdr for persistent terminal panes |
+| 6 | `agro harness install <id>` | Inside the sandbox | Install a coding agent CLI (for example `claude-code`) into `~/.local` |
+| 8 | `agro ps <name>` | On the host | Check container status and health |
+| 9 | `agro stop <name>` | On the host | Stop the sandbox container while keeping its volumes |
+| 10 | `agro destroy <name>` | On the host | Delete the sandbox container, home volume, and registry entry |
 
 ## 1. Check the host prerequisites — on the host
 
@@ -66,6 +73,8 @@ Without `--checkout <dir>`, the sandbox runs the published image and needs no pr
 
 ## 4. Enter the sandbox — on the host
 
+Open a shell inside the running sandbox container:
+
 ```bash
 agro shell <name>
 ```
@@ -103,8 +112,9 @@ claude auth status
 
 Run `agro harness list` to see every harness id. Each install goes into `~/.local` in the persistent home volume, so it survives a container restart.
 
-<video autoplay muted loop playsinline preload="none" poster="/blog/agro-getting-started/agro-cli-poster.png" width="1200" height="440">
+<video controls muted playsinline preload="metadata" poster="/blog/agro-getting-started/agro-cli-poster.png" width="1200" height="440" aria-label="AGRO v0.24.0 CLI recording showing agro --version and agro harness list">
   <source src="/blog/agro-getting-started/agro-cli.mp4" type="video/mp4" />
+  Your browser does not support HTML5 video. The recording runs <code>agro --version</code> (0.24.0) and <code>agro harness list</code> to show each harness and its install status.
 </video>
 
 *A real recording with the v0.24.0 CLI: `agro --version` prints `0.24.0`, and `agro harness list` shows each harness and its install status.*
@@ -127,6 +137,8 @@ gh auth status
 Confirm that `gh auth status` names the account you intend to use.
 
 ## 8. Check the container — on the host
+
+From a host terminal outside the sandbox, inspect the container status:
 
 ```bash
 agro ps <name>
@@ -157,7 +169,10 @@ agro destroy <name>
 
 ## Where to go next
 
+- [Daily work with AGRO](/blog/daily-work-with-agro): the next guide in the series for day-to-day workflows
+- [Brain + Hands architecture](/blog/coding-agent-brain-and-hand): separate always-on agent sessions from disposable or persistent sandbox VMs
+- [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console): the managed path, with no Docker host to run
+- [Mifune Console pricing](/pricing): start with 12 free hours (no credit card required), then Pay-As-You-Go from `$10`
 - [Quickstart](/docs/agro/quickstart): the canonical version of these steps
 - [Connecting to the sandbox](/docs/agro/connecting): VS Code, SSH, and mobile access
 - [Harnesses overview](/docs/agro/harnesses/overview): every supported agent and how to sign in
-- [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console): the managed path, with no Docker host to run

@@ -51,3 +51,24 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-3 | First-person speculative workflow & `$120` invoice anecdote | `posts/coding-agent-brain-and-hand.md:43,58,62-64` | Preserved the author's first-person hypothetical workflow ("I'd use worktrees...", "One workflow I'd try...") and `$120` invoice rehearsal example verbatim. Operator to decide if speculative phrasing should later be updated once that workflow is standardized. |
+
+---
+
+## Post 3: `agro-getting-started`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| T-4 | P1 | `src/components/ui/MarkdownContent.tsx` | Embedded HTML `<video>` elements lacked a responsive component override and default `controls` enforcement. | Added responsive `video` component override (`my-6 h-auto w-full max-w-full rounded-lg border border-border`, `controls={controls ?? true}`). |
+| T-5 | P2 | `src/app/blog/[slug]/page.tsx` | "On this page" TOC rendered `<ol>` with numeric indices, double-numbering posts with numbered `## 1.`–`## 10.` headings off-by-one. | Switched TOC list to `<ul>` with decorative bullet markers (`aria-hidden="true"`). |
+| P3-1 | P1 | `posts/agro-getting-started.md:115-118` (was `:106-108` at `609a086`) | Raw `<video autoplay muted loop playsinline preload="none">` lacked `controls`, accessible label/fallback text, and `prefers-reduced-motion` safety. | Removed `autoplay` and `loop`, added `controls`, `preload="metadata"`, `aria-label`, and HTML5 fallback text. |
+| P3-2 | P1 | `posts/agro-getting-started.md:14,170-178` (was `:17,158-163` at `609a086`) | Body mentioned Mifune Console without stating `12 free hours` (no card), Pay-As-You-Go from `$10`, or linking `/pricing` / `https://console.mifune.dev`; `## Where to go next` omitted `/blog/daily-work-with-agro`, `/blog/coding-agent-brain-and-hand`, and `/pricing`. | Added contextual Mifune Console bridge on line 14 and expanded `## Where to go next` (lines 170–178) with sequel, Brain + Hands, and pricing links. |
+| P3-3 | P1 | `posts/agro-getting-started.md:7` (was `:7-10` at `609a086`) | Legacy inline `author:` frontmatter dropped `author.url` in `BlogPosting` JSON-LD and rendered an unlinked header byline. | Normalized to `authors: ["ryan"]`. |
+| P3-4 | P1 | `posts/agro-getting-started.md:22-30,76,141` | Missing a structured quick-reference lifecycle table for standalone AEO quoting; Steps 4 and 8 opened abruptly with bare code blocks. | Added 7-row Host vs. Sandbox lifecycle table (lines 22–30) and 1-sentence lead-ins for Steps 4 (line 76) and 8 (line 141). |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-4 | Release `0.18.1` screenshots vs. `v0.24.0` walkthrough text | `posts/agro-getting-started.md:10,70` | Preserved the transparent `0.18.1` screenshot disclosure and `v0.24.0` version banner. Operator to decide if/when to recapture screenshots on a newer release or remove the version pin. |

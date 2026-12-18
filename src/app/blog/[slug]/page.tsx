@@ -246,21 +246,22 @@ export default async function BlogPost({ params }: Props) {
               <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 On this page
               </p>
-              <ol className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-                {headings.map((heading, index) => (
+              <ul className="grid list-none grid-cols-1 gap-1 sm:grid-cols-2">
+                {headings.map((heading) => (
                   <li key={heading.id}>
                     <a
                       href={`#${heading.id}`}
                       className="inline-flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 py-2 font-montserrat text-sm text-foreground/85 transition-colors hover:bg-muted/60 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus motion-reduce:transition-none"
                     >
-                      <span className="font-mono text-xs text-muted-foreground">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-oh-accent/60"
+                      />
                       <span className="leading-snug">{heading.text}</span>
                     </a>
                   </li>
                 ))}
-              </ol>
+              </ul>
             </nav>
           )}
 

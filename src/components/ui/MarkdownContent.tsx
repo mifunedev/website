@@ -204,6 +204,22 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
         />
       );
     },
+    video({ className, controls, children, ...props }) {
+      return (
+        <video
+          {...props}
+          controls={controls ?? true}
+          className={[
+            "my-6 h-auto w-full max-w-full rounded-lg border border-border",
+            className,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          {children}
+        </video>
+      );
+    },
     a({ className, children, ...props }) {
       return (
         <a
