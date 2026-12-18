@@ -288,3 +288,35 @@ Verified findings:
 - P1 (C10/C9): No `daily-work-with-agro` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.718 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/daily-work-with-agro.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `3ecde54cf1f47b200858c9b0fbdf6b32c19ab696`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Tightened excerpt from 189 to 141 chars; normalized `authors: ["ryan"]`; replaced autoplay `<video>` with accessible `controls muted playsinline preload="metadata"` + `aria-label` + fallback text and removed duplicate `herdr-two-panes.png` image; added intro and closing self-host (`curl`/docs) + Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) bridges; made parallel-checkout collision / self-approval pain explicit; defined `$WORKTREES_ROOT` and `$BASE`; switched Herdr and directory-layout links to on-site `/docs/agro/*`; tightened `/herdr` prose; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| daily-work-with-agro-R1-G1 | 1 | 0.934 |
+| daily-work-with-agro-R1-G2 | 1 | 0.954 |
+| daily-work-with-agro-R1-G3 | 1 | 0.945 |
+
+```text
+n: 3
+mean: 0.944
+min: 0.934
+max: 0.954
+sd: 0.010
+mean_prev: 0.718
+sd_prev: 0.013
+spread: 0.013
+delta: 0.226
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.945`, max deviation `0.011 <= 0.050`).
+Mean per criterion: C1 0.940 · C2 0.963 · C3 0.923 · C4 0.963 · C5 0.913 · C6 0.960 · C7 0.920 · C8 0.967 · C9 0.953 · C10 0.940
+First-gap counts: C3 3/3
+Top gaps: C3 (0.009), C5 (0.009), C7 (0.008), C1 (0.007), C2 (0.005), C6 (0.005), C4 (0.004), C10 (0.004), C9 (0.003), C8 (0.003)
+Verified findings: none (only minor P2 polish: optional mid-article scaling bridge in Step 6 and naming skills explicitly over "The skill").
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.944 >= 0.900`, min criterion `C5 0.913 >= 0.800`, zero P0/P1 flaws; advancing to Post 5 per advisor brief § 3.3).
