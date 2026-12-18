@@ -1,0 +1,17 @@
+grader: run-agro-on-mifune-console-R0-G1
+score: 0.715
+C1: 0.800 — Title, 147-char excerpt, and intro clearly define Mifune Console and scope, but leave the core developer problem and 12-free-hours/no-card hook below the fold in Section 2.
+C2: 0.880 — Pricing table, free-tier rules, PAYG packs, and n8 $56 ceiling match cloud-pricing.ts and billing.md with zero monthly-plan leakage, but Step 4 Connect tiles (separate Mobile tile, Hands lacking Editor) drift from content/docs/console/connect.md:11,19.
+C3: 0.750 — Links console.mifune.dev, /pricing, and /blog/agro-getting-started alongside template CTAs, but sends harness/CLI links off-site to GitHub instead of on-site /docs/console/* or /docs/agro/intro and lacks a self-host curl bridge or closing next-step CTA after Step 7.
+C4: 0.720 — Valid title, 147-char excerpt, coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and heading hierarchy, but legacy inline author: frontmatter (lines 7–10) drops author.url from schema/metadata and renders an unlinked byline, plus off-site GitHub links and generic "Pricing" anchor text.
+C5: 0.760 — Includes a complete spec/pricing table, canonical entity names (AGRO, Mifune Console, Brain, Hands), and worked billing math, but bundles PAYG pricing under the "Know the free-tier terms" H2 and lacks a standalone Brain vs. Hands / UI vs. CLI comparison table.
+C6: 0.720 — Shared template delivers copyable code blocks, reading time, TOC, responsive tables/images, and 44px+ touch targets, but line 80 uses a raw autoplay loop <video> without fallback text that violates reduced-motion safety.
+C7: 0.780 — Crisp active-voice steps, clear code examples, and helpful screenshots, but Section 2 (lines 29–64) packs free-tier terms, PAYG billing, paused storage, and extra disk into one un-subheaded block with repeated /pricing links.
+C8: 0.750 — Template surfaces 3 related posts and Next steps links, but the post's Further reading section (lines 189–194) omits companion posts (/blog/coding-agent-brain-and-hand, /blog/daily-work-with-agro) and on-site Console docs.
+C9: 0.350 — Shared template entries in flaw-register.md are grounded, but posts/run-agro-on-mifune-console.md has no section or pinned-SHA file:line citations in flaw-register.md at aba8104 yet.
+C10: 0.200 — flaw-register.md tracks shared template flaws (T-1–T-5), but logs zero post-specific P0/P1/P2 flaws or open operator editorial decisions (such as the v1.26.0/v0.24.0 version pin and screenshots) for run-agro-on-mifune-console.
+top_gaps:
+1. C10 — Add a Post 5 section to .agro/tasks/blog-grade-loop/flaw-register.md logging all verified P1/P2 flaws (autoplay loop video at line 80, legacy author frontmatter at lines 7–10, Connect tile drift vs connect.md, off-site GitHub links) and open operator decisions (v1.26.0/v0.24.0 pin).
+2. C9 — Ground every current-state claim and flaw entry for posts/run-agro-on-mifune-console.md in flaw-register.md with exact file:line citations verified at the pinned commit SHA.
+3. C6 — Replace the raw autoplay loop <video> on posts/run-agro-on-mifune-console.md:80 with a user-controlled <video controls muted playsinline preload="metadata"> including <source> and fallback text for reduced-motion safety.
+citation_errors: none

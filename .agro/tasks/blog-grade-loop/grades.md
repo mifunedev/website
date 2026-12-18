@@ -320,3 +320,40 @@ Top gaps: C3 (0.009), C5 (0.009), C7 (0.008), C1 (0.007), C2 (0.005), C6 (0.005)
 Verified findings: none (only minor P2 polish: optional mid-article scaling bridge in Step 6 and naming skills explicitly over "The skill").
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.944 >= 0.900`, min criterion `C5 0.913 >= 0.800`, zero P0/P1 flaws; advancing to Post 5 per advisor brief § 3.3).
+
+---
+
+# Post 5: `run-agro-on-mifune-console`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/run-agro-on-mifune-console.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `aba8104edda624713705ce36243f02f9110c813f`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| run-agro-on-mifune-console-R0-G1 | 1 | 0.715 |
+| run-agro-on-mifune-console-R0-G2 | 1 | 0.721 |
+| run-agro-on-mifune-console-R0-G3 | 1 | 0.734 |
+
+```text
+n: 3
+mean: 0.723
+min: 0.715
+max: 0.734
+sd: 0.010
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.721`, max deviation `0.013 <= 0.050`).
+Mean per criterion: C1 0.817 · C2 0.860 · C3 0.800 · C4 0.740 · C5 0.787 · C6 0.723 · C7 0.793 · C8 0.777 · C9 0.367 · C10 0.100
+First-gap counts: C10 3/3
+Top gaps: C10 (0.054), C9 (0.038), C6 (0.033), C4 (0.026), C3 (0.024), C1 (0.022), C5 (0.021), C7 (0.021), C2 (0.020), C8 (0.018)
+Verified findings:
+- P1 (C2/C9): `posts/run-agro-on-mifune-console.md:99-104` lists **Mobile** as a separate tile instead of inside **T3** (**Web** and **Mobile**), and says a hand shows only **Terminal**, **Desktop**, and **SSH** (omitting **Editor**), drifting from `content/docs/console/connect.md:13,19`.
+- P1 (C6): `posts/run-agro-on-mifune-console.md:80` embeds `<video ... autoplay muted loop playsinline preload="none">` without `controls`, reduced-motion safety, or HTML5 fallback text.
+- P1 (C4): `posts/run-agro-on-mifune-console.md:7-10` uses legacy inline `author:` frontmatter instead of `authors: ["ryan"]` (dropping `author.url` in `BlogPosting` JSON-LD and header byline); line 21 uses a raw URL anchor (`https://console.mifune.dev`).
+- P1 (C3/C8): Links off-site to GitHub (`lines 127, 191, 192`) instead of on-site `/docs/agro/harnesses/overview`, `/docs/agro/lifecycle-commands`, and `/docs/console/*`; `## Further reading` omits forward-journey posts (`/blog/daily-work-with-agro`, `/blog/coding-agent-brain-and-hand`, `/blog/voice-control-coding-agents-tailscale-ssh`) and a self-host `curl` pointer.
+- P2 (C1/C5/C7): Opening defers the `12 free hours` / no-card hook to Section 2; Section 2 bundles free-tier terms, PAYG billing, node specs, and `n8` monthly ceiling under one `## 2. Know the free-tier terms` heading without `###` subheadings.
+- P1 (C10/C9): No `run-agro-on-mifune-console` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.723 < 0.900` and P1 findings present)
