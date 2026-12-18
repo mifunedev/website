@@ -661,3 +661,38 @@ Top gaps: C7 (0.008), C6 (0.006), C5 (0.006), C1 (0.006), C3 (0.006), C4 (0.006)
 Verified findings: none (minor P2 polish: 97-word paragraph on line 148, `dateModified` schema parity, and `ED-9` tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.949 >= 0.900`, min criterion `C7 0.920 >= 0.800`, zero P0/P1 flaws; advancing to Post 9 per advisor brief § 3.3).
+
+---
+
+# Post 9: `compound-engineering`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/compound-engineering.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `a986c54a4798e3651dac4d2856c563e95eb52ccd`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| compound-engineering-R0-G1 | 1 | 0.678 |
+| compound-engineering-R0-G2 | 1 | 0.687 |
+| compound-engineering-R0-G3 | 1 | 0.673 |
+
+```text
+n: 3
+mean: 0.679
+min: 0.673
+max: 0.687
+sd: 0.007
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.678`, max deviation `0.009 <= 0.050`).
+Mean per criterion: C1 0.800 · C2 0.890 · C3 0.550 · C4 0.830 · C5 0.550 · C6 0.900 · C7 0.603 · C8 0.717 · C9 0.417 · C10 0.067
+First-gap counts: C10 2/3, C3 1/3
+Top gaps: C10 (0.056), C3 (0.054), C5 (0.045), C7 (0.040), C9 (0.035), C1 (0.024), C8 (0.023), C4 (0.017), C2 (0.015), C6 (0.012)
+Verified findings:
+- P1 (C3/C8): `posts/compound-engineering.md:50-54` lacks a copyable self-host install block (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`), omits any contextual Mifune Console bridge (`Brain` + `Hands` nodes, `12 free hours` on the personal free tier after access review, no card, Pay-As-You-Go from `$10`, `/pricing`), and links zero related blog posts.
+- P1 (C5/C4/C7): `posts/compound-engineering.md:14-48` buries the four AGRO mechanisms and two failure modes in dense 73–115-word bold-lead prose paragraphs with repetitive sentence stems (`"The post..."`, `"The idea..."`, `"The fix..."`), zero summary tables or `###` subheadings, conversational `##` headings, and no canonical `AGRO` naming in the opening or `Mifune Console`/`Brain`/`Hands` context.
+- P1 (C2/C9): Line 28 promises a file pointer for each mechanism, but line 34 leaves the load-bearing-paths regression guardrail without a pointer (or clarification that it lives in the harness audit/skill guardrails); line 30 omits that agents never create follow-up issues autonomously (operator decides).
+- P1 (C10/C9): No `compound-engineering` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.679 < 0.900` and P1 findings present)

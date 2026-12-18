@@ -1,0 +1,17 @@
+grader: compound-engineering-R0-G1
+score: 0.678
+C1: 0.800 — Strong hook and clear problem/payoff in 3 short paragraphs (lines 14-18), though AGRO is not named until line 26 and line 18 repeats "The post".
+C2: 0.900 — Zero docs/pricing drift and accurate AGRO/delegate/memory details (lines 28-46), minor gap on line 34 lacking the promised file pointer and line 30 omitting operator-only issue creation.
+C3: 0.550 — Links /docs/agro/installation and /docs/agro/quickstart (line 52), but omits a copyable self-host curl command and any contextual Mifune Console bridge (12 free hours, PAYG from $10, /pricing).
+C4: 0.820 — Valid frontmatter, 153-char excerpt, coverImage, canonical URL, and BlogPosting/BreadcrumbList JSON-LD; thin internal linking (2 links) and bold-text pseudo-headings on lines 30-36.
+C5: 0.580 — Clear core definitions, but mechanisms and failure modes sit in bold-lead prose with no summary table, lists, or ### headings, conversational H2s, and "the harness" instead of AGRO in the intro.
+C6: 0.880 — Shared template delivers high-contrast typography, TOC, reading time, copyable code, and 44px+ targets; post itself has zero code blocks, lists, or tables for visual rhythm.
+C7: 0.650 — Concise ~1,057-word length, but 85-115-word prose blocks (lines 22, 30, 34, 48) and repetitive sentence stems ("The post...", "The guide...", "A lesson...") slow scanning.
+C8: 0.650 — Template surfaces "Keep reading" cards and "Next steps" strip, but the article body contains zero curated links to related blog posts or Console pricing/docs.
+C9: 0.450 — Post links and AGENTS.md quote verify cleanly, but .agro/tasks/blog-grade-loop/flaw-register.md has no grounded Post 9 section at a986c54 and line 34 omits a file pointer.
+C10: 0.000 — .agro/tasks/blog-grade-loop/flaw-register.md ends at Post 8 (line 171) with zero P0/P1/P2 flaw callouts or operator-owned editorial decisions logged for Post 9.
+top_gaps:
+1. C10 — .agro/tasks/blog-grade-loop/flaw-register.md:171 has no Post 9 (`compound-engineering`) flaw callouts (P0/P1/P2) or open operator-owned editorial decisions (first-person voice, 2026-10-08 banner, v0.18.1 GitHub permalinks).
+2. C3 — posts/compound-engineering.md:50-54 omits a copyable self-host install block (`curl -fsSL https://mifune.dev/install.sh | bash`) and any contextual Mifune Console bridge (12 free hours, no card, Pay-As-You-Go from $10, `/pricing`).
+3. C5 — posts/compound-engineering.md:14-48 buries the 4 mechanisms and 2 failure modes in dense bold-lead paragraphs without `###` subheadings, lists, or a quotable summary table, uses conversational H2s, and omits canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` naming in the opening.
+citation_errors: none

@@ -1,0 +1,17 @@
+grader: compound-engineering-R0-G2
+score: 0.687
+C1: 0.800 — Title, 153-char excerpt, and opening (posts/compound-engineering.md:2-18) hook clearly with Every's core thesis and failure-mode promise, but defer naming AGRO and the concrete four mechanisms until lines 28-36.
+C2: 0.920 — Zero check:docs-drift or pricing-drift violations and accurate memory, /delegate (max 5 workers/wave), agro destroy, and AGENTS.md claims, with minor nuance on follow-up issue creation and an unlinked file claim at :34.
+C3: 0.550 — Template footer CTA and Try it links (/docs/agro/installation, /docs/agro/quickstart at :52) exist, but the post lacks a copyable curl self-host block and any in-body bridge to Mifune Console (12 free hours, Pay-As-You-Go from $10, /pricing).
+C4: 0.820 — Valid frontmatter, 153-char excerpt, existing coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and clean H1->H2 hierarchy, but bold-lead paragraphs replace H3 subheadings and only 2 internal links appear in the body.
+C5: 0.520 — Strong core insights are buried in dense narrative paragraphs with zero tables, bullet lists, or H3 headings, conversational H2s (:20, :40), and no canonical Mifune Console/Brain/Hands entity framing.
+C6: 0.900 — Shared /blog/[slug] template delivers light/dark contrast, reading time, On this page TOC (4 H2s), copyable code blocks, 44px+ touch targets, and responsive media, though the post itself has no visual/code anchors.
+C7: 0.580 — Concise overall length (~900 words), but long 73-115-word paragraphs (:22, :30, :32, :34, :44, :48) and repetitive noun starts (:16, :18, :22, :30, :34, :38) slow scanning.
+C8: 0.750 — Template renders 3 category-matched Keep reading cards and Next steps links (src/app/blog/[slug]/page.tsx:273-336), but posts/compound-engineering.md has zero curated in-body cross-links to related posts.
+C9: 0.400 — Flaw register (.agro/tasks/blog-grade-loop/flaw-register.md) has no Post 9 entries grounded at a986c54 yet, and posts/compound-engineering.md:34 omits the file pointer promised at :28.
+C10: 0.200 — Shared template flaws T-1 to T-3 are logged in flaw-register.md:9-13, but Post 9 has zero P0/P1/P2 flaws or operator editorial decisions (update banner, voice, v0.18.1 links) recorded yet.
+top_gaps:
+1. C3 — posts/compound-engineering.md:36,50-54 omits a copyable self-host install block (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`) and any contextual Mifune Console bridge (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) for running multi-wave `/delegate` sessions.
+2. C5 — posts/compound-engineering.md:20-48 lacks a scannable mechanism-to-file table, bullet lists, and semantic `###` subheadings for the four mechanisms and two failure modes, uses conversational `##` titles (`A note on the name`, `The part the hype skips`), and omits canonical `Mifune Console`, `Brain`, and `Hands` entity framing.
+3. C10 — .agro/tasks/blog-grade-loop/flaw-register.md:1-171 has no Post 9 (`compound-engineering`) section recording verified P0/P1/P2 flaws or operator-owned editorial decisions (`2026-10-08` update banner at `:10-12`, first-person voice/Every anecdote at `:14-24,48`, and `v0.18.1` GitHub permalinks at `:30,32`).
+citation_errors: none
