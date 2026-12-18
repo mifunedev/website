@@ -58,17 +58,17 @@ export const RETIRED = [
   {
     pattern: /\boh init\b|\bopenharness init\b/g,
     name: "oh init",
-    instead: "`agro vendor` to equip a checkout with .agro/ + crons/, or `agro sandbox install docker` to create a sandbox",
+    instead: "`agro vendor` to equip a checkout with .agro/, or `agro hands create --provider docker --name <name> --docker-socket` on the host to create a sandbox",
   },
   {
     pattern: /\boh runtime\b/g,
     name: "oh runtime",
-    instead: "`agro sandbox --help` (catalog), `agro sandbox install docker` (provision), `agro tool install microsandbox` (msb)",
+    instead: "`agro hands create --provider docker --name <name> --docker-socket` on the host; Docker is the only provisionable runtime — see https://mifune.dev/docs/agro/runtimes/overview",
   },
   {
     pattern: /\boh sandbox\b(?!\s+(?:install|list)\b|\s+--help\b|\s+<)/g,
     name: "bare `oh sandbox`",
-    instead: "`agro sandbox install docker [--name <name>] [--repo <dir>]`, or `agro sandbox list`",
+    instead: "`agro hands create --provider docker --name <name> --docker-socket` on the host, or `agro hands list`",
   },
   {
     pattern: /--persist-only\b|--no-persist\b/g,
@@ -105,12 +105,12 @@ export const RETIRED = [
   {
     pattern: /\bgvisor\b|\brunsc\b/gi,
     name: "gvisor",
-    instead: "the catalog is docker (provisionable) and microsandbox (planned) — see https://mifune.dev/docs/agro/runtimes/overview",
+    instead: "Docker, the only provisionable runtime — see https://mifune.dev/docs/agro/runtimes/overview",
   },
   {
     pattern: /\bFlavor [AB]\b/g,
     name: "Flavor A/B",
-    instead: "`agro sandbox install docker` (published image) versus `--repo <dir>` (bind-mounted checkout)",
+    instead: "`agro hands create --provider docker --name <name> --docker-socket`, which runs the published image with no project checkout",
   },
   {
     pattern: /\bpre-?installed\b|\binstalled by default\b/gi,
@@ -151,12 +151,29 @@ export const RETIRED = [
   {
     pattern: /\bagro migrate\b/g,
     name: "agro migrate",
-    instead: "`agro sandbox upgrade <name> --version <X.Y.Z>` — see https://mifune.dev/docs/agro/lifecycle-commands",
+    instead: "`agro update` in the node, `agro hands update <hand>` for a hand, or `agro hands recreate <name>` for a new baselayer — see https://mifune.dev/docs/agro/lifecycle-commands",
   },
   {
     pattern: /\bagro start\b/g,
     name: "agro start",
-    instead: "`agro sandbox install docker` to create a sandbox, or `agro restart [name]`",
+    instead: "`agro hands resume <name>`, or `agro hands create --provider docker --name <name> --docker-socket` on the host to create a sandbox",
+  },
+  {
+    pattern: /\bagro sandbox\s+(?:install|list|upgrade)\b/g,
+    name: "agro sandbox install|list|upgrade",
+    instead:
+      "`agro hands create --provider docker --name <name> --docker-socket` on the host, `agro hands list`, or `agro hands recreate <name>` — see https://mifune.dev/docs/agro/lifecycle-commands#removed-verbs",
+  },
+  {
+    pattern: /\bagro\s+(?:ps|stop|logs)\b(?!-)/g,
+    name: "agro ps|stop|logs",
+    instead:
+      "`agro hands list`, `agro hands pause <name>` then `agro hands resume <name>`; Herdr panes and named tmux sessions hold the process output — see https://mifune.dev/docs/agro/lifecycle-commands#removed-verbs",
+  },
+  {
+    pattern: /\bagro node create\b.*\s--name\b/g,
+    name: "agro node create --name",
+    instead: "`agro hands create --provider console --operator --name <name> --spec n4` after `agro auth login`",
   },
   {
     pattern: /\boh-sbx\b/g,
@@ -171,7 +188,10 @@ export const RETIRED = [
   },
 ];
 
-export const ALLOW = [];
+export const ALLOW = [
+  { file: "posts/byoh.md", token: "agro sandbox install|list|upgrade" },
+  { file: "posts/containers-microvms-vms.md", token: "agro sandbox install|list|upgrade" },
+];
 
 const LEGACY_IDENTITY = {
   pattern: /\boh\.mifune\.dev\b|(?<!ghcr\.io\/)\bmifunedev\/openharness(?:-web)?\b/g,

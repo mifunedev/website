@@ -139,8 +139,16 @@ const names = (rel, text) => findDrift(rel, text).map((v) => v.name);
 
 for (const { name, hit, miss } of [
   { name: "get-agro.sh", hit: "curl -fsSL https://mifune.dev/get-agro.sh | bash", miss: "curl -fsSL https://mifune.dev/install.sh | bash" },
-  { name: "agro migrate", hit: "Run `agro migrate` after the upgrade.", miss: "Run `agro sandbox upgrade <name> --version 0.18.1`." },
-  { name: "agro start", hit: "Run `agro start my-box` to boot it.", miss: "Run `agro stop my-box` and then `agro restart my-box`." },
+  { name: "agro migrate", hit: "Run `agro migrate` after the upgrade.", miss: "Run `agro hands update my-box` after the upgrade." },
+  { name: "agro start", hit: "Run `agro start my-box` to boot it.", miss: "Run `agro hands pause my-box` and then `agro hands resume my-box`." },
+  { name: "agro sandbox install|list|upgrade", hit: "Run `agro sandbox install docker --name my-box`.", miss: "Run `agro hands create --provider docker --name x --docker-socket`." },
+  { name: "agro sandbox install|list|upgrade", hit: "`agro sandbox list` shows every sandbox.", miss: "`agro hands list` shows every node." },
+  { name: "agro sandbox install|list|upgrade", hit: "Run `agro sandbox upgrade my-box --version 0.18.1`.", miss: "Run `agro hands recreate my-box`." },
+  { name: "agro ps|stop|logs", hit: "Run `agro ps my-box`.", miss: "Run `agro hands list --provider docker`." },
+  { name: "agro ps|stop|logs", hit: "`agro stop` keeps the home volume.", miss: "`agro hands pause` keeps the home volume." },
+  { name: "agro ps|stop|logs", hit: "Run `agro logs my-box`.", miss: "Run `agro clipboard stop` and `agro stop-watch`." },
+  { name: "agro node create --name", hit: "agro node create --spec n4 --free-tier --name demo", miss: "agro node create demo --profile brain" },
+  { name: "agro node create --name", hit: "agro node create --name demo", miss: "agro hands create --provider console --operator --name demo --spec n4" },
   { name: "oh-sbx", hit: "The default name is `oh-sbx-1`.", miss: "The default name is `agro-sbx-1`." },
   { name: "oh <verb>", hit: "<code>oh harness install claude-code</code>", miss: "<code>agro harness install claude-code</code>, oh well" },
 ]) {
@@ -151,6 +159,13 @@ for (const { name, hit, miss } of [
     assert.ok(!names("content/docs/console/getting-started.md", miss).includes(name), miss);
   });
 }
+
+test("ALLOW exempts the archived posts/byoh.md and no other post", () => {
+  const line = "agro sandbox install docker --name my-agent";
+  assert.deepEqual(names("posts/byoh.md", line), []);
+  assert.ok(names("posts/agro-getting-started.md", line).includes("agro sandbox install|list|upgrade"));
+  assert.ok(names("posts/byoh.md", "Run `agro stop my-agent`.").includes("agro ps|stop|logs"));
+});
 
 test("the oh <verb> rule applies to src and posts but not public", () => {
   const line = 'text: "oh sandbox install docker && oh shell"';
