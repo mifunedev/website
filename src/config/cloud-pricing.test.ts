@@ -2,6 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estimate, RATES_V1 } from "@mifunedev/pricing";
 import {
+  ALWAYS_ON_MONTHLY_USD,
+  ALWAYS_ON_PILOT_REGION,
+  ALWAYS_ON_PILOT_REGION_LABEL,
+  ALWAYS_ON_PRICE_VERSION,
+  ALWAYS_ON_SWITCH_FEE_USD,
+  alwaysOnBreakEvenHours,
+  alwaysOnMonthlyUsd,
+  alwaysOnPlans,
   AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
   AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
   cloudNodePlans,
@@ -190,4 +198,24 @@ test("every spec's month at 730 h and 744 h equals estimate() of the package", (
   }
   assert.equal(nodeMonthUsd(planBySpec("n32"), HOURS_PER_31_DAY_MONTH), 280.94);
   assert.equal(nodeMonthUsd(planBySpec("n8"), HOURS_PER_31_DAY_MONTH, false), 56.1);
+});
+
+test("Always On reservation pricing exports n4 and n8 monthly rates, pilot metadata, and break-even hours", () => {
+  assert.equal(ALWAYS_ON_PRICE_VERSION, "2026-12-always-on-v1");
+  assert.equal(ALWAYS_ON_PILOT_REGION, "US-EAST-VA-1");
+  assert.equal(ALWAYS_ON_PILOT_REGION_LABEL, "US East (US-EAST-VA-1)");
+  assert.equal(ALWAYS_ON_SWITCH_FEE_USD, 0);
+  assert.deepEqual(ALWAYS_ON_MONTHLY_USD, { n4: 29, n8: 45 });
+  assert.deepEqual(
+    alwaysOnPlans.map((plan) => plan.spec),
+    ["n4", "n8"],
+  );
+  assert.equal(alwaysOnMonthlyUsd(planBySpec("n4")), 29);
+  assert.equal(alwaysOnMonthlyUsd(planBySpec("n8")), 45);
+  for (const spec of ["n2", "n16", "n32", "n64"] as const) {
+    assert.equal(alwaysOnMonthlyUsd(planBySpec(spec)), null, spec);
+    assert.equal(alwaysOnBreakEvenHours(planBySpec(spec)), null, spec);
+  }
+  assert.equal(alwaysOnBreakEvenHours(planBySpec("n4")), 602);
+  assert.equal(alwaysOnBreakEvenHours(planBySpec("n8")), 597);
 });

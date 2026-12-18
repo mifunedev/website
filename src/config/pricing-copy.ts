@@ -1,5 +1,10 @@
 import { estimate } from "@mifunedev/pricing";
 import {
+  ALWAYS_ON_PILOT_REGION_LABEL,
+  ALWAYS_ON_SWITCH_FEE_USD,
+  alwaysOnBreakEvenHours,
+  alwaysOnMonthlyUsd,
+  alwaysOnPlans,
   AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
   AUTO_PAUSED_BRAIN_HOURS_PER_MONTH,
   AUTO_PAUSED_BRAIN_PAUSED_HOURS_PER_MONTH,
@@ -452,10 +457,10 @@ export function plansSectionCopy(monthlyPlans: boolean): PlansSectionCopy {
           "Pick a monthly plan for a predictable bill, or prepay credit that scales with your team.",
       }
     : {
-        eyebrow: "Free tier · Pay-As-You-Go",
-        heading: "Start free. Scale with Pay-As-You-Go.",
+        eyebrow: "Free tier · Pay-As-You-Go · Always On",
+        heading: "Start free. Scale hourly or reserve Always On.",
         intro:
-          "Try the Console on the free tier, then prepay credit that scales from one solo developer to a whole org.",
+          "Try the Console on the free tier, prepay Pay-As-You-Go credit for intermittent and team workloads, or reserve Always On nodes for continuous use.",
       };
 }
 
@@ -604,6 +609,79 @@ export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
         bullets: [...sharedBullets, `All sizes from ${entryHourlyLabel}`],
         capNote: monthlyCapNote(),
       };
+}
+
+export type AlwaysOnTierCopy = {
+  spec: CloudNodePlan["spec"];
+  label: string;
+  specsSummary: string;
+  price: string;
+  cadence: string;
+  breakEvenHours: number;
+  comparison: string;
+  capNote?: string;
+};
+
+export type AlwaysOnCardCopy = {
+  eyebrow: string;
+  heading: string;
+  summary: string;
+  regionLabel: string;
+  cta: CopyLink;
+  tiers: AlwaysOnTierCopy[];
+  disclosures: string[];
+};
+
+export function alwaysOnCardCopy(): AlwaysOnCardCopy {
+  const switchFee = formatCapUsd(ALWAYS_ON_SWITCH_FEE_USD);
+  const tiers: AlwaysOnTierCopy[] = alwaysOnPlans.flatMap((plan) => {
+    const monthlyUsd = alwaysOnMonthlyUsd(plan);
+    const breakEvenHours = alwaysOnBreakEvenHours(plan);
+    if (monthlyUsd === null || breakEvenHours === null) return [];
+    const paygCap = monthlyRunningCapUsd(plan);
+    const tier: AlwaysOnTierCopy = {
+      spec: plan.spec,
+      label: plan.label,
+      specsSummary: `${plan.vcpu} vCPU · ${plan.ramGb} GB RAM · ${plan.diskGb} GB disk`,
+      price: formatCapUsd(monthlyUsd),
+      cadence: "/mo",
+      breakEvenHours,
+      comparison: `Break-even ~${breakEvenHours}h vs ${formatHourlyUsd(fullHourUsd(plan))}/hr Pay-As-You-Go`,
+      ...(paygCap === null
+        ? {}
+        : {
+            capNote: `The ${formatCapUsd(paygCap)} per UTC month running cap on ${plan.label} (${plan.spec}) nodes applies to Pay-As-You-Go only.`,
+          }),
+    };
+    return [tier];
+  });
+
+  const cappedAlwaysOnNotes = tiers
+    .map((tier) => tier.capNote)
+    .filter((note): note is string => Boolean(note));
+
+  return {
+    eyebrow: `Always On reservation · ${ALWAYS_ON_PILOT_REGION_LABEL} pilot`,
+    heading: "Always On reservations",
+    summary:
+      "Flat UTC-month reservations for continuous nodes that stay awake past break-even.",
+    regionLabel: `${ALWAYS_ON_PILOT_REGION_LABEL} pilot availability`,
+    cta: {
+      href: OFFERING_URLS.cloud,
+      label: "Reserve in Console",
+    },
+    tiers,
+    disclosures: [
+      `Pilot region: ${ALWAYS_ON_PILOT_REGION_LABEL} pilot availability.`,
+      "UTC calendar proration on entry, renewing on the 1st at 00:00 UTC.",
+      `${switchFee} in-place switch fee from hourly to Always On.`,
+      "Settled wallet funds only (pending payments cannot fund a term).",
+      "Idle auto-pause is disabled during the reservation; no additional uptime SLA.",
+      "No automatic hourly fallback on expiry; returning to hourly requires migration.",
+      "Intermittent-use workloads should stay on Pay-As-You-Go with auto-pause.",
+      ...cappedAlwaysOnNotes,
+    ],
+  };
 }
 
 export type LlmTxtBillingCopy = {
