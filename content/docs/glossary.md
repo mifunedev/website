@@ -30,7 +30,7 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **Herdr** — The interactive terminal workspace for agents in the sandbox. Run `agro tool install herdr`, then run `herdr`. See [Herdr](/docs/agro/integrations/herdr).
 
-- **home volume** — The one mount at `/home/sandbox`. The home volume holds the agent logins, the installs, and the workspace at `/home/sandbox/harness`. `agro stop` keeps the home volume. `agro destroy` deletes the home volume. See [Installation](/docs/agro/installation).
+- **home volume** — The one mount at `/home/sandbox`. The home volume holds the agent logins, the installs, and the workspace at `/home/sandbox/harness`. `agro hands pause` keeps the home volume. `agro destroy` deletes the home volume. See [Installation](/docs/agro/installation).
 
 - **hook** — A script in `.agro/hooks/` that runs before each tool call. A hook can deny a tool call, for example an environment dump. See [Security considerations](/docs/agro/security-considerations).
 

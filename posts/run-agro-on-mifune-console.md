@@ -115,20 +115,20 @@ In the browser terminal, list the supported harnesses, then install one on the n
 
 ```bash
 agro harness list
-agro harness install claude-code --host
+agro harness install claude --host
 ```
 
 The install puts the CLI under `~/.local` and prints the command that starts the agent in the AGRO workspace:
 
-<img src="/blog/run-agro-on-mifune-console/terminal-harness-install.png" alt="The browser terminal after agro harness install claude-code --host. The output shows Claude Code at /home/sandbox/.local and the command that starts Claude Code in the AGRO workspace" width="1280" height="720" />
+<img src="/blog/run-agro-on-mifune-console/terminal-harness-install.png" alt="The browser terminal after a host install of Claude Code with an earlier AGRO release. The output shows Claude Code at /home/sandbox/.local and the command that starts Claude Code in the AGRO workspace" width="1280" height="720" />
 
-Replace `claude-code` with any id from `agro harness list`, such as `codex` or `pi`. You can install two or more agents on one node. They work side by side in the same workspace. Start the agent and sign in to your AI provider with your own account.
+Replace `claude` with any id from `agro harness list`, such as `codex` or `pi`. You can install two or more agents on one node. They work side by side in the same workspace. Start the agent and sign in to your AI provider with your own account.
 
 [Harnesses overview](https://github.com/mifunedev/agro/blob/main/docs/harnesses/overview.md) describes each harness and the install flags.
 
 ## 6. Manage nodes from the `agro` CLI
 
-`agro node` creates, lists, and deletes Console nodes from any terminal. `agro auth`, new in AGRO v0.24.0, signs the CLI in to the Console. Run both on the same machine.
+`agro hands --provider console --operator` creates, lists, and deletes Console nodes from any terminal. `agro auth` signs the CLI in to the Console. Run both on the same machine. The commands in this section are as of AGRO v0.51.2.
 
 ### Sign in
 
@@ -144,23 +144,25 @@ The CLI uses `https://console.mifune.dev` by default. In CI, set `AGRO_CONSOLE_T
 ### Create a node
 
 ```bash
-agro node create --spec n4 --free-tier --name demo
+agro hands create --provider console --operator --name demo --spec n4
 ```
 
-`agro node create` creates a node with the profile **`sandbox`**. In the Console, the profile is the **Hands** role, and the node list shows the node as a hand. A hand is not the **Brain** node from step 3, which runs no sandbox container.
+`agro hands create` requests a node with the profile **`sandbox`**. In the Console, the profile is the **Hands** role, and the node list shows the node as a hand. A hand is not the **Brain** node from step 3, which runs no sandbox container.
 
-- `--free-tier` requests the free tier.
+- `--provider console` selects Mifune Console.
+- `--operator` selects operator authority. The command reads the token and the URL from `agro auth login`, or from `AGRO_CONSOLE_TOKEN` and `AGRO_CONSOLE_URL`. If no token resolves, the command exits 2.
 - `--name` sets the node name.
-- Without `--ssh-key`, the command reads `~/.ssh/id_ed25519.pub`. It reuses the matching Console SSH key, or registers the key as `agro-cli@<hostname>`. If the file does not exist, the command exits 1.
-- The command waits up to 15 minutes for the status `running`. Then it prints the node id, the status, and the SSH command.
+- `--spec` sets the node spec. If the free tier does not offer the spec, the command prints `spec <spec> is not in the free tier; creating n4` and creates `n4`.
+- Without `--ssh-key`, the command reads `~/.ssh/id_ed25519.pub`. It reuses the matching Console SSH key, or registers the key as `agro-cli@<host>`. If the file does not exist, the command exits 1.
+- The command waits up to 15 minutes for the status `running`. Then it prints the index, the alias, and the SSH host.
 
 ### List nodes
 
 ```bash
-agro node list
+agro hands list --provider console --operator
 ```
 
-The command prints one row for each node: id, name, profile, status, and IPv4 address. Add `--json` for machine-readable output. With no nodes, it prints `no nodes`.
+The command prints one table with the columns `NAME`, `PROVIDER`, `STATUS`, and `DESC`. Add `--json` for machine-readable output. With no nodes, it prints `no hands`.
 
 ## 7. Delete the node
 
@@ -171,10 +173,10 @@ A node that you no longer need still uses free hours or money while it runs. Del
 From the CLI:
 
 ```bash
-agro node delete <id>
+agro hands destroy <hand> --provider console --operator
 ```
 
-The command asks for a confirmation. `--yes` skips it. Destroy needs the admin role in your Console organization. Without it, the command exits 1 and prints `destroy needs the admin role in agro-console`.
+`<hand>` is the index, the alias, or the uuid of the node. The command asks for a confirmation. `--yes` skips it. Destroy needs the admin role in your Console organization. Without it, the command exits 1 and prints `destroy needs the admin role in agro-console`.
 
 In the Console, select **Destroy** on the node page. The dialog warns that the destroy deletes the VM, stops billing, and has no undo. A node can keep its latest snapshot after a destroy, but on a free node, Destroy also deletes the snapshot. Select **Destroy node** to confirm.
 
@@ -184,11 +186,11 @@ The destroyed node leaves the active list. Select **Show archived** to see it wi
 
 <img src="/blog/run-agro-on-mifune-console/nodes-after-delete.png" alt="The Nodes page after the delete: Total 0 and Running 0, with the archived list showing blog-capture as Destroyed" width="1024" height="660" />
 
-From the CLI, run `agro node list` again to confirm that the node is gone.
+From the CLI, run `agro hands list --provider console --operator` again to confirm that the node is gone.
 
 ## Further reading
 
-- [Lifecycle commands: `agro auth` and `agro node`](https://github.com/mifunedev/agro/blob/main/docs/lifecycle-commands.md)
+- [Lifecycle commands: `agro auth` and `agro hands`](https://github.com/mifunedev/agro/blob/main/docs/lifecycle-commands.md)
 - [Harnesses overview](https://github.com/mifunedev/agro/blob/main/docs/harnesses/overview.md)
 - [Self-host AGRO](/blog/agro-getting-started)
 - [Pricing](/pricing)
