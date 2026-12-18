@@ -1,0 +1,17 @@
+grader: tokenmaxxing-openharness-R2-G3
+score: 0.945
+C1: 0.940 — Strong title, 154-char excerpt, and clear AGRO five-part split on line 20; four press links on line 14 slightly delay the thesis.
+C2: 0.940 — Canonical curl installer, `agro harness install hermes`, and free-tier/PAYG rules match repo truth; line 69 slightly overstates `/docs/model-selection` as "full routing criteria" and line 22 omits "after access review".
+C3: 0.950 — Natural above-the-fold and closing self-host + Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`) bridges; linking `/blog/run-agro-on-mifune-console` would add a guided Console walkthrough.
+C4: 0.950 — Clean 154-char excerpt, updated categories, valid cover image, canonical URL, `BlogPosting`/`BreadcrumbList` JSON-LD, clean `h1`→`h2`→`h3`, and descriptive links; `dateModified` in `src/lib/schema.ts:161` still emits `2026-06-16` instead of `2026-10-08`.
+C5: 0.930 — Quotable thesis sentences, 5-row routing table (`:71-77`), `###` role headings, 5-step loop, and canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` naming; a few first-person sentences are less standalone for extraction.
+C6: 0.950 — Reading time, 6-item "On this page" jump nav, copyable code blocks, responsive table wrapper, `44px+` touch targets, reduced-motion safety, and theme-aware serialized Mermaid rendering with overflow scroll.
+C7: 0.910 — Crisp sections, table, diagrams, and working links, but minor noun-phrase repetition (`the tokens`, `the spec`, `Do not spend frontier tokens`) remains on lines 14, 18, 59, and 139.
+C8: 0.960 — `## Where to go next` curates 4 related posts and 2 docs, paired with template "Keep reading" cards and "Next steps" strip; adding `/blog/run-agro-on-mifune-console` would round out Console discovery.
+C9: 1.000 — Every file and line citation in `.agro/tasks/blog-grade-loop/flaw-register.md:136-152` (P7-1–P7-5, ED-8) matches `posts/tokenmaxxing-openharness.md` at `a98a6ed` with zero errors.
+C10: 0.940 — Flaw register accurately logs P7-1–P7-5 (`P0`/`P1`/`P2`) and isolates operator editorial choices in ED-8; minor omissions are `dateModified` schema drift and line 69's link description.
+top_gaps:
+1. C7 — Repeated noun phrases (`posts/tokenmaxxing-openharness.md:14,18,59,139`) slightly slow scanning compared to the crisp table and section leads.
+2. C2 — `posts/tokenmaxxing-openharness.md:69` describes `/docs/model-selection` as "full routing criteria" although `content/docs/model-selection.md:11-20` is a single-model selection checklist, and `posts/tokenmaxxing-openharness.md:22` omits "after access review" stated on line 167.
+3. C1 — `posts/tokenmaxxing-openharness.md:10-14` stacks the update note and four press links ahead of the thesis and AGRO benefit on lines 16–20.
+citation_errors: none

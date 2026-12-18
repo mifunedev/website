@@ -1,0 +1,17 @@
+grader: tokenmaxxing-openharness-R2-G2
+score: 0.961
+C1: 0.960 — Sharp title, 154-char excerpt, and opening (lines 14–22) deliver the contrarian thesis and AGRO 5-part routing split in under 15 seconds while keeping an authentic engineering voice.
+C2: 0.975 — Canonical installer (`https://mifune.dev/install.sh | bash`), `agro harness install hermes`, `/prd`, Brain/Hands framing, and free-tier/PAYG rules match docs with zero drift; line 22 only omits the "after access review" qualifier included on line 167.
+C3: 0.960 — Natural self-host and Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`) bridges at lines 22, 67, 89, and 159–176 plus template Next steps and CTA; line 22 places the full CTA slightly early before the main argument.
+C4: 0.960 — Crisp 154-char excerpt, updated categories, valid cover image (`/blog/tokenmaxxing-openharness/cover.png`), clean `<h1>` → `<h2>` → `<h3>` hierarchy, descriptive anchors, and valid `BlogPosting`/`BreadcrumbList` JSON-LD (template `dateModified` still mirrors `post.date`).
+C5: 0.950 — Self-contained definitions (lines 26, 57, 67, 137), 5-row routing table (lines 71–77), `###` role headings, and 5-step loop (lines 141–147) with canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` names; minor pronoun/deictic phrasing on lines 81, 99, 108.
+C6: 0.960 — Strong `/blog/[slug]` ergonomics (`max-w-4xl`, reading time, "On this page" TOC, `44px+` targets, `motion-reduce`, copyable code blocks, responsive tables) and serialized light/dark `MermaidDiagram` rendering with scroll overflow handling for both flowcharts.
+C7: 0.920 — Crisp paragraphs, clear signposts, and clean links throughout, with mild noun repetition in a few sentences (`lines 18, 28, 61, 157`) that reads slightly stiff.
+C8: 0.980 — Strong `## Where to go next` (lines 159–176) linking 4 active AGRO blog posts and 3 docs pages, paired with template 3-card "Keep reading" grid and Next steps bar.
+C9: 1.000 — Every Post 7 citation in `.agro/tasks/blog-grade-loop/flaw-register.md` (`P7-1`–`P7-5`, `ED-8`) matches `posts/tokenmaxxing-openharness.md` at `a98a6ed` with zero errors.
+C10: 0.960 — Flaw register proactively logs `P7-1`–`P7-5` (including the R1 `P0` regression) with severities and exact line ranges while isolating operator-owned choices (`ED-8`: legacy slug, update banner, first-person routing opinions).
+top_gaps:
+1. C7 — Mild noun repetition (`the tokens`, `the counters`, `Codex xhigh`, `those tokens`) slows prose rhythm slightly at `posts/tokenmaxxing-openharness.md:18,28,61,157`.
+2. C5 — Subsections at `posts/tokenmaxxing-openharness.md:81,99,108` use `"In this harness"` and pronoun references (`Use it`, `it should not rent`) instead of naming `AGRO` or the model explicitly for out-of-context AEO quoting.
+3. C3 — Above-the-fold CTA at `posts/tokenmaxxing-openharness.md:22` lands before the core argument and omits the `"after access review"` / `"one-time"` free-tier qualifier used at `posts/tokenmaxxing-openharness.md:167`.
+citation_errors: none

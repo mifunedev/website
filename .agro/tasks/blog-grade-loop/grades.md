@@ -528,3 +528,35 @@ Verified findings:
 - P2 (C4/C5/C7): `posts/tokenmaxxing-openharness.md:20,165` uses raw path anchor text `[/pricing](/pricing)` instead of descriptive text; `:20` says "Brain and Hands sandboxes" instead of "nodes" and packs the routing summary and onboarding CTA into one dense paragraph.
 Rejected findings: none
 Decision: continue (`mean 0.798 < 0.900`, P0 installer URL bug present — running Round 2)
+
+## Round 2 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/tokenmaxxing-openharness.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `a98a6ed88bdb7e018a4da03e9edaf040ad0f7325`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Replaced broken `curl -fsSL https://agro.sh/install.sh | sh` with canonical `curl -fsSL https://mifune.dev/install.sh | bash` (lines 22, 164); split lines 20 and 22 into two crisp paragraphs using `"Brain and Hands nodes"`; aligned free-tier wording to personal accounts after access review (line 167); replaced raw `[/pricing](/pricing)` with `[Mifune Console pricing](/pricing)` (lines 22, 167); added `[Getting started with AGRO](/blog/agro-getting-started)` to curated links; updated `flaw-register.md` (`P7-5` + shifted line numbers).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| tokenmaxxing-openharness-R2-G1 | 1 | 0.953 |
+| tokenmaxxing-openharness-R2-G2 | 1 | 0.961 |
+| tokenmaxxing-openharness-R2-G3 | 1 | 0.945 |
+
+```text
+n: 3
+mean: 0.953
+min: 0.945
+max: 0.961
+sd: 0.008
+mean_prev: 0.798
+sd_prev: 0.021
+spread: 0.021
+delta: 0.155
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.953`, max deviation `0.008 <= 0.050`).
+Mean per criterion: C1 0.950 · C2 0.963 · C3 0.957 · C4 0.953 · C5 0.943 · C6 0.953 · C7 0.913 · C8 0.960 · C9 1.000 · C10 0.950
+First-gap counts: C7 3/3
+Top gaps: C7 (0.009), C1 (0.006), C5 (0.006), C6 (0.006), C2 (0.005), C3 (0.005), C4 (0.005), C10 (0.003), C8 (0.003), C9 (0.000)
+Verified findings: none (minor P2 polish: mild STE noun repetition on lines 14–28, line 22 omitting "after access review", and `ED-8` tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.953 >= 0.900`, min criterion `C7 0.913 >= 0.800`, zero P0/P1 flaws; advancing to Post 8 per advisor brief § 3.3).
