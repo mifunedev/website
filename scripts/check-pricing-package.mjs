@@ -51,8 +51,15 @@ export function compareSemver(left, right) {
   return sign(a.prerelease.length - b.prerelease.length);
 }
 
+export function isPrerelease(version) {
+  return parse(version).prerelease.length > 0;
+}
+
 export function newerVersions(pinned, published) {
-  return published.filter((version) => compareSemver(version, pinned) > 0);
+  const candidates = isPrerelease(pinned)
+    ? published
+    : published.filter((version) => !isPrerelease(version));
+  return candidates.filter((version) => compareSemver(version, pinned) > 0);
 }
 
 export function pinnedVersion(manifest) {
@@ -99,5 +106,6 @@ if (invokedDirectly) {
     );
     process.exit(1);
   }
-  console.log(`[pricing-package] PASS — ${PACKAGE}@${pinned} is the newest published version`);
+  const newest = isPrerelease(pinned) ? "version" : "release";
+  console.log(`[pricing-package] PASS — ${PACKAGE}@${pinned} is the newest published ${newest}`);
 }

@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   compareSemver,
+  isPrerelease,
   newerVersions,
   PACKAGE,
   pinnedVersion,
@@ -57,6 +58,24 @@ test("newer published versions are listed", () => {
   );
 });
 
+test("a stable pin ignores newer prereleases", () => {
+  assert.deepEqual(
+    newerVersions("1.28.1", ["1.28.0-rc.25", "1.28.0", "1.28.1", "1.29.0-rc.1"]),
+    [],
+  );
+});
+
+test("a stable pin still flags a newer stable release", () => {
+  assert.deepEqual(newerVersions("1.28.1", ["1.28.1", "1.29.0-rc.1", "1.29.0"]), ["1.29.0"]);
+});
+
+test("a prerelease pin compares with every published version", () => {
+  assert.deepEqual(
+    newerVersions("1.28.0-rc.25", ["1.28.0-rc.25", "1.28.0-rc.26", "1.28.1", "1.29.0-rc.1"]),
+    ["1.28.0-rc.26", "1.28.1", "1.29.0-rc.1"],
+  );
+});
+
 test("the pin is read from package.json as an exact version", () => {
   assert.equal(pinnedVersion({ dependencies: { [PACKAGE]: "1.28.0-rc.22" } }), "1.28.0-rc.22");
   assert.throws(() => pinnedVersion({ dependencies: { [PACKAGE]: "^1.28.0" } }));
@@ -88,12 +107,22 @@ function runWithPublished(versions) {
 }
 
 test("the check exits 1 when the registry has a newer version and 0 otherwise", () => {
-  const stale = runWithPublished([PINNED, "99.0.0-rc.1"]);
+  const stale = runWithPublished([PINNED, "99.0.0"]);
   assert.equal(stale.status, 1, stale.stderr);
-  assert.match(stale.stderr, /99\.0\.0-rc\.1/);
+  assert.match(stale.stderr, /99\.0\.0/);
   const fresh = runWithPublished(["0.0.1", PINNED]);
   assert.equal(fresh.status, 0, fresh.stderr);
 });
+
+test(
+  "the check exits 0 for a stable pin when the registry has only a newer prerelease",
+  { skip: isPrerelease(PINNED) && "the pin is a prerelease" },
+  () => {
+    const result = runWithPublished([PINNED, "99.0.0-rc.1"]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /newest published release/);
+  },
+);
 
 test("empty registry output fails with a message that names the command", () => {
   const empty = runWithPublished(null);
