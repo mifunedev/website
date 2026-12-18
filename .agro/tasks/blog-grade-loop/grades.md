@@ -763,3 +763,35 @@ Verified findings:
 - P1 (C10/C9): No `four-words-multi-agent` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.645 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/four-words-multi-agent.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `67c84a3063bf6818bae0bbe5cdb4d5c87ccc48ee`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Removed duplicate body `<h1>` on line 10; previewed AGRO above the fold and added a 4-row quick-reference summary table (lines 20–25); smoothed repetitive noun-led sentence starts across lines 27–49; added `[AGRO intro docs](/docs/agro/intro)`, `[AGRO glossary](/docs/glossary)`, Mifune Console `Brain`/`Hands` cloud VM mapping (`[Console nodes docs](/docs/console/nodes)`), and `Harness` vs. AGRO `coding harness` + `/delegate` worker disambiguation (lines 76–81); added `## Try it and where to go next` (lines 89–107) with copyable self-host `curl` + `agro sandbox install docker`, Mifune Console (`12 free hours`, `$10` PAYG, `[Mifune Console pricing](/pricing)`), and 4 curated related posts while keeping the closing challenge prose ahead of the CTA (lines 85–87); updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| four-words-multi-agent-R1-G1 | 1 | 0.949 |
+| four-words-multi-agent-R1-G2 | 1 | 0.939 |
+| four-words-multi-agent-R1-G3 | 1 | 0.953 |
+
+```text
+n: 3
+mean: 0.947
+min: 0.939
+max: 0.953
+sd: 0.007
+mean_prev: 0.645
+sd_prev: 0.011
+spread: 0.011
+delta: 0.302
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.949`, max deviation `0.010 <= 0.050`).
+Mean per criterion: C1 0.943 · C2 0.957 · C3 0.957 · C4 0.940 · C5 0.937 · C6 0.937 · C7 0.937 · C8 0.933 · C9 1.000 · C10 0.943
+First-gap counts: C1 1/3, C2 1/3, C6 1/3
+Top gaps: C6 (0.008), C1 (0.007), C7 (0.006), C5 (0.006), C4 (0.006), C2 (0.006), C8 (0.005), C3 (0.005), C10 (0.003), C9 (0.000)
+Verified findings: none (minor P2 polish: non-overflowing Mermaid `aria-label`, `dateModified` schema parity, Console VM untrusted-code caveat on line 79, and `ED-11` tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.947 >= 0.900`, min criterion `C8 0.933 >= 0.800`, `C9 1.000`, zero P0/P1 flaws; advancing to Post 11 per advisor brief § 3.3).

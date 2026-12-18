@@ -1,0 +1,17 @@
+grader: four-words-multi-agent-R1-G1
+score: 0.949
+C1: 0.940 — Sharp title, 141-char excerpt, authentic whiteboard hook, and immediate 4-role AGRO table above the fold; only the pre-hook update banner (lines 10–12) and implicit audience slightly soften the opening.
+C2: 0.960 — All CLI commands (`curl`, `agro sandbox install docker`), paths (`/home/sandbox/harness`, `.worktrees/`), harness names, and Console free-tier/PAYG figures match docs with zero drift; minor nuance where line 79 lists Console VMs under Sandbox without the `content/docs/console/nodes.md:9` untrusted-code caveat.
+C3: 0.970 — Seamless contextual bridges to AGRO intro/glossary docs, Console nodes docs, copyable self-host install commands, and Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`) without disrupting the narrative.
+C4: 0.940 — Valid frontmatter, 141-char excerpt, verified cover image, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>`→`<h3>` hierarchy, and descriptive internal links; `dateModified` in `src/lib/schema.ts:161` still mirrors `datePublished` (`2026-05-19`) despite the `2026-10-08` update note.
+C5: 0.940 — Strong AEO extraction via the 4-row quick-reference table, bolded declarative principles, and canonical `AGRO`/`Mifune Console`/`Brain`/`Hands`/`coding harness` naming; single-word headings and second-person framing slightly trim standalone quotability in a few spots.
+C6: 0.940 — High-contrast light/dark template, copyable code blocks, reading-time badge, `On this page` TOC, `44px+` touch targets, responsive tables, and theme-aware serialized `MermaidDiagram`; diagram lacks a non-overflow `<figcaption>` or accessible `aria-label`.
+C7: 0.930 — Crisp short paragraphs, clear section signposting, and 100% verified internal links; lines 72 and 83 lightly repeat the recursive-shape summary from lines 55–57.
+C8: 0.940 — Curated 4-link `### Related reading` section plus template `Keep reading` cards and `Next steps` strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`); minor potential duplication between inline related links and template `Keep reading` cards.
+C9: 1.000 — Every file path and line range cited in `flaw-register.md:194-209` (P10-1 through P10-4, ED-11, and `src/app/blog/[slug]/page.tsx:170-172`) matches pinned commit `67c84a3063bf6818bae0bbe5cdb4d5c87ccc48ee` exactly.
+C10: 0.940 — `flaw-register.md:194-209` documents P10-1 through P10-4 with severities/locations and cleanly separates operator-owned ED-11 decisions; omits secondary notes on `dateModified` schema parity and the Console VM untrusted-code caveat.
+top_gaps:
+1. C1 — `posts/four-words-multi-agent.md:10-16` — the `2026-10-08` update banner sits ahead of the opening hook (operator-owned ED-11) and the target reader ("who benefits") is implied rather than named explicitly above the fold.
+2. C6 — `src/components/ui/MermaidDiagram.tsx:214-248` — the Mermaid `<figure>` for `posts/four-words-multi-agent.md:59-70` omits an accessible `aria-label` or `<figcaption>` when the diagram does not overflow horizontally.
+3. C7 — `posts/four-words-multi-agent.md:55-57,72,83` — lines 72 and 83 restate the same recursive-shape-and-sandbox summary already established in lines 55–57, with minor repeated sentence stems.
+citation_errors: none

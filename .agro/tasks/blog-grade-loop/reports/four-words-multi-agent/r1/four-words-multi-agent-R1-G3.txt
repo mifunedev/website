@@ -1,0 +1,17 @@
+grader: four-words-multi-agent-R1-G3
+score: 0.953
+C1: 0.950 — Punchy title, 141-char excerpt, immediate whiteboard problem hook, and 4-row AGRO summary table deliver the takeaway fast; only the operator-owned update note precedes the hook.
+C2: 0.970 — All AGRO commands, `/home/sandbox/harness`, `.worktrees/`, Herdr, coding harness vs. `/delegate` worker, and Mifune Console free-tier/PAYG rules match source docs with zero drift; minor singular/plural nit ("each Brain or Hands node" at line 79).
+C3: 0.960 — Natural contextual docs/Console links in the AGRO mapping section plus a clean dual-path `## Try it and where to go next` section (copyable `curl` + `agro sandbox install docker`, and Console 12 free hours + `$10` PAYG `/pricing`).
+C4: 0.940 — Strong frontmatter, verified cover image, valid `BlogPosting`/`BreadcrumbList` JSON-LD, clean H1→H2→H3 hierarchy, and descriptive internal links; `dateModified` in JSON-LD still mirrors `post.date` (`2026-05-19`) instead of the `2026-10-08` update, and title is 81 chars.
+C5: 0.940 — Self-contained 4-row summary table, bolded declarative role definitions, and canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` entities make extraction easy; `## Harness` (lines 45–49) defers the `coding harness` disambiguation to line 81.
+C6: 0.940 — Template provides reading time, 7-item On-this-page TOC, copyable code block, responsive table wrapper, `44px+` touch targets, reduced-motion safety, and themed Mermaid rendering; non-overflowing Mermaid `<figure>` lacks an accessible caption/aria-label.
+C7: 0.950 — Crisp 1–3 sentence paragraphs, clear section signposting, and 100% resolving internal/external links; minor micro-copy nit ("each Brain or Hands node" on line 79) and repeated intro/glossary links at lines 76 and 98.
+C8: 0.940 — Curated 4-post `### Related reading` list plus template `Keep reading` cards, `Next steps` strip, and CTA eliminate dead ends; category-based `Keep reading` cards can slightly overlap the inline related-reading list.
+C9: 1.000 — Every file path, line range, and current-state claim in Post 10 and `.agro/tasks/blog-grade-loop/flaw-register.md:194-209` matches pinned commit `67c84a3063bf6818bae0bbe5cdb4d5c87ccc48ee` with zero citation errors.
+C10: 0.950 — Flaw register documents P10-1 through P10-4 with severities, exact locations, and fixes while cleanly separating operator editorial choices in ED-11; minor template-level `dateModified` and Mermaid a11y items are unlogged.
+top_gaps:
+1. C6 — Non-overflowing Mermaid `<figure>` elements lack an accessible label or caption (`src/components/ui/MermaidDiagram.tsx:214-226`) and the overflow fade uses `from-card` over `bg-muted/30` (`src/components/ui/MermaidDiagram.tsx:215,239`).
+2. C4 — `BlogPosting` JSON-LD sets `dateModified: post.date` (`2026-05-19`) rather than reflecting the `2026-10-08` update note (`src/lib/schema.ts:160-161`, `posts/four-words-multi-agent.md:3,12`), and the 81-char title exceeds typical SERP truncation limits (`posts/four-words-multi-agent.md:2`).
+3. C5 — `## Harness` (`posts/four-words-multi-agent.md:45-49`) defines the general leaf role without noting AGRO's `coding harness` distinction until line 81, so standalone AI snippets from lines 45–49 can conflate the two terms.
+citation_errors: none
