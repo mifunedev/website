@@ -629,3 +629,35 @@ Verified findings:
 - P1 (C9): `.agro/tasks/blog-grade-loop/flaw-register.md:162` (`P8-1`) cited line `146` for Docker, Git, and Node 22+ host prerequisites instead of line `148`.
 Rejected findings: none
 Decision: continue (`C9 mean 0.550 < 0.800` due to 2-line citation typo in `flaw-register.md:162`; fixing `flaw-register.md` and running Round 2)
+
+## Round 2 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/containers-microvms-vms.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `685341c171ce285711d97aa0f105a43bea702cb1`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Fixed `P8-1` line citation in `.agro/tasks/blog-grade-loop/flaw-register.md:162` (`line 146` → `line 148` for Docker, Git, and Node 22+ host prerequisites).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| containers-microvms-vms-R2-G1 | 1 | 0.948 |
+| containers-microvms-vms-R2-G2 | 1 | 0.959 |
+| containers-microvms-vms-R2-G3 | 1 | 0.941 |
+
+```text
+n: 3
+mean: 0.949
+min: 0.941
+max: 0.959
+sd: 0.009
+mean_prev: 0.920
+sd_prev: 0.007
+spread: 0.009
+delta: 0.029
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.948`, max deviation `0.011 <= 0.050`).
+Mean per criterion: C1 0.953 · C2 0.963 · C3 0.950 · C4 0.943 · C5 0.940 · C6 0.950 · C7 0.920 · C8 0.957 · C9 0.970 · C10 0.947
+First-gap counts: C7 3/3
+Top gaps: C7 (0.008), C6 (0.006), C5 (0.006), C1 (0.006), C3 (0.006), C4 (0.006), C2 (0.005), C10 (0.003), C8 (0.003), C9 (0.002)
+Verified findings: none (minor P2 polish: 97-word paragraph on line 148, `dateModified` schema parity, and `ED-9` tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.949 >= 0.900`, min criterion `C7 0.920 >= 0.800`, zero P0/P1 flaws; advancing to Post 9 per advisor brief § 3.3).
