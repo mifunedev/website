@@ -130,3 +130,22 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-7 | `2026-10-08` update banner & July 2026 historical callouts | `posts/first-sandbox-agent-auth.md:10-12,130,162,179,206-217` | Preserved the `2026-10-08` Open Harness → AGRO update note and July 2026 historical callouts (including the Section 5 retraction warning) to maintain historical transparency. Operator to decide if those historical notes should eventually be folded into clean evergreen prose. |
+
+---
+
+## Post 7: `tokenmaxxing-openharness`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P7-1 | P1 | `posts/tokenmaxxing-openharness.md:20,157-173` (was `:14-129` at `a6b0e18`) | Body contained zero internal links and zero contextual onboarding bridges to self-hosting AGRO (`curl` / docs) or evaluating Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`), and ended at line 129 with no `## Where to go next` section. | Added an above-the-fold AGRO + Mifune Console (`Brain` + `Hands`) bridge on line 20 and appended `## Where to go next` (lines 157–173) linking self-host `curl`, `/docs/agro/intro`, Mifune Console (`12 free hours`, `$10` PAYG, `/pricing`), `/blog/daily-work-with-agro`, `/blog/compound-engineering`, `/blog/first-sandbox-agent-auth`, `/docs/model-selection`, and `/docs/agro/harnesses/overview`. |
+| P7-2 | P1 | `posts/tokenmaxxing-openharness.md:4-5` (at `a6b0e18`) | Frontmatter `excerpt` was 195 chars (exceeding 120–160 target), and `categories` retained retired `"Open Harness"` despite the rename to AGRO. | Tightened `excerpt` to 154 chars (line 4) and replaced `"Open Harness"` with `"Model Routing"` in `categories` (line 5). |
+| P7-3 | P1 | `posts/tokenmaxxing-openharness.md:65-107` (was `:61-82` at `a6b0e18`) | `## The AGRO split` presented the 5-part routing split only as bold-lead paragraphs without `###` subheadings or a quotable AEO summary table, omitted canonical `Mifune Console` / `Brain` / `Hands` framing, kept `agro harness install hermes` inline, and repeated noun phrases. | Added a 5-row routing summary table (lines 69–75), converted the five roles into `###` subheadings (lines 77–107), placed `agro harness install hermes` in a copyable `bash` block (lines 89–91), broadened line 65 to mention local or Mifune Console `Brain` and `Hands` nodes, trimmed noun repetition, and added contextual links to `/docs/model-selection`, `/docs/agro/harnesses/overview`, `/docs/agro/lifecycle-commands`, and `/blog/first-sandbox-agent-auth`. |
+| P7-4 | P2 | `posts/tokenmaxxing-openharness.md:16-20` (was `:14-18` at `a6b0e18`) | Opening deferred naming AGRO and the 5-part routing split until lines 57–80 and repeated `"The leaderboard"` three times on line 16. | Trimmed `"The leaderboard"` repetition on line 16 and surfaced AGRO and the 5-part routing split in the above-the-fold bridge on line 20. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-8 | Legacy slug `tokenmaxxing-openharness`, `2026-10-08` banner & personal model-routing opinions | `posts/tokenmaxxing-openharness.md:10-12,77-107` | Preserved the `tokenmaxxing-openharness` URL slug (to avoid breaking external links), the `2026-10-08` Open Harness → AGRO update note, and the author's first-person opinions on `Codex xhigh`, `Pi`, `Hermes`, `Claude`, and Haiku-class routing. Operator to decide if any redirect/slug rename or update-note cleanup is wanted later. |
