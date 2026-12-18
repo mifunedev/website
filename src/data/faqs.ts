@@ -136,6 +136,11 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     ...monthlyCapFaqs(),
     {
+      question: "When should I choose Always On vs Pay-As-You-Go?",
+      answer:
+        "Always On reservations provide flat UTC-month billing for persistent n4 ($29/mo) and n8 ($45/mo) nodes in the US-EAST-VA-1 pilot, funded from settled PAYG wallet funds with a $0 in-place switch fee and idle auto-pause disabled (no additional uptime SLA). Always On beats hourly PAYG above ~602 hours/month on n4 ($29/mo vs $0.0482/hr) and above ~597 hours/month on n8 ($45/mo vs $0.0754/hr). For intermittent or part-time workloads below those break-even hours, stay on Pay-As-You-Go with idle auto-pause so you pay only while running. Disposable hands cannot reserve Always On, the n8 $56 PAYG ceiling does not combine with Always On, and there is no automatic hourly fallback on opt-out or expiry (returning to hourly requires migration).",
+    },
+    {
       question: "How do I control spend?",
       answer: `Credit is prepaid. Idle nodes auto-pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes by default. Auto top-up takes a monthly limit. Spend alerts email each org admin and verified billing account manager when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.${ceilingScopeSentence}`,
     },

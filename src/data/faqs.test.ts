@@ -105,3 +105,28 @@ test("the pricing FAQ states the n8 monthly ceiling terms", () => {
   }
   assert.ok(!ceiling.answer.includes("keeps running"));
 });
+
+test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use", () => {
+  for (const monthlyPlans of [false, true]) {
+    const alwaysOn = buildPricingFaqs(monthlyPlans).find(
+      (faq) =>
+        faq.question === "When should I choose Always On vs Pay-As-You-Go?",
+    );
+    assert.ok(alwaysOn);
+    for (const term of [
+      "~602",
+      "~597",
+      "$29/mo",
+      "$45/mo",
+      "US-EAST-VA-1",
+      "intermittent",
+      "Pay-As-You-Go",
+    ]) {
+      assert.ok(alwaysOn.answer.includes(term), term);
+    }
+    if (!monthlyPlans) {
+      assert.doesNotMatch(alwaysOn.question, MONTHLY_PLAN_COPY);
+      assert.doesNotMatch(alwaysOn.answer, MONTHLY_PLAN_COPY);
+    }
+  }
+});
