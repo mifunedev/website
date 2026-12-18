@@ -57,7 +57,12 @@ An orchestrator delegates to harnesses. An orchestrator can also delegate to oth
 Sandboxes wrap each level independently. The main orchestrator runs in one sandbox. A sub-orchestrator can run in its own sandbox. A harness can share the sandbox of its orchestrator. A harness gets its own sandbox when a sub-task needs full isolation.
 
 ```mermaid
-flowchart TB
+---
+config:
+  flowchart:
+    nodeSpacing: 90
+---
+flowchart LR
     Op([Operator])
     Op --> O1
     subgraph SBX1[Sandbox]
@@ -92,7 +97,7 @@ To self-host open-source AGRO locally, install the CLI and initialize the Docker
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
-agro sandbox install docker
+agro hands create --provider docker --name <name> --docker-socket
 ```
 
 Walk through the setup in the [AGRO intro docs](/docs/agro/intro) and keep the [AGRO glossary](/docs/glossary) handy as you draw your own stack.

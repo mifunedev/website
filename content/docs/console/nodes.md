@@ -42,6 +42,7 @@ Your role in the current context sets the actions that you can take. The roles a
 | Edit alias of a node with a published or taken-down app | `admin` |
 | Remove the app | `admin` |
 | Promote the app to a fork | `admin` |
+| Switch to Always On | `admin` |
 | Destroy | `admin` |
 
 A `viewer` sees no action buttons. An `operator` sees **Destroy**, but the button stays disabled.
@@ -65,7 +66,9 @@ The all-in rate is compute plus running storage. The all-in rate is an estimate 
 
 While a paid node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For example, a 10-minute `n8` run inside one clock hour costs $0.0114 compute plus $0.0070 storage, $0.0184 in total.
 
-A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr on pay-as-you-go (PAYG). PAYG running charges for the node stop at $56 per UTC month. The ceiling applies only to PAYG running charges and does not combine with Always On reservations. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
+
+Always On reservations cover persistent `n4` ($29/mo) and `n8` ($45/mo) nodes in the `US-EAST-VA-1` pilot. Your settled PAYG wallet funds pay for each reservation. A disposable hand cannot use an Always On reservation. Always On disables idle auto-pause and adds no uptime SLA. For proration, renewal reminders, and expiry rules, read [Billing](/docs/console/billing#always-on-reservations).
 
 Extra disk costs $0.14 per GB-month, and bills with running storage for each started hour. A disposable hand has no data volume. It pays a boot storage fee of $0.003 for each started hour instead of running storage.
 
@@ -74,10 +77,10 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 ## Create
 
 1. On the **Nodes** page, select **Create node**.
-2. If the **Billing** choice shows, select **Free** or **Paid hourly**.
-3. In **Role**, select **Brain** or **Hands**. A brain is your persistent workspace. Hands are an environment for heavy work, apart from the brain.
+2. In **Billing**, select **Free**, **Pay-as-you-go**, or **Always On**. **Always On** covers persistent `n4` ($29/mo) and `n8` ($45/mo) nodes in `US-EAST-VA-1`. **Always On** needs the `admin` role and settled wallet funds.
+3. In **Role**, select **Brain** or **Hands**. A brain is your persistent workspace. Hands are an environment for heavy work, apart from the brain. Both a **Brain** and persistent **Hands** can reserve **Always On**.
 4. In **Tools**, select the tools for the node: **Agro**, **Docker**, or **Desktop**.
-5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume. It cannot pause or fork.
+5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume and cannot pause or fork. A disposable hand cannot reserve **Always On** and uses **Pay-as-you-go** or **Free**.
 6. Optional: type a **Name**. If you leave the name blank, the Console shows the [generated alias](/docs/glossary). To set a short name later, read [Edit alias](#edit-alias).
 7. In **SSH keys**, select one or more SSH keys. A paid node needs at least one SSH key. On a free node, an SSH key is optional. You can always connect in the browser. Direct SSH to the public address needs an SSH key. A brain in the same tailnet can reach a hand over [Tailscale SSH](/docs/console/connect#connect-over-tailscale) with no key.
 8. In **Size and hourly price**, select a spec. A free node shows **Size** and uses the `n2` or `n4` spec.
@@ -86,6 +89,21 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 11. Select **Create free node**, or **Create 1 node** for paid nodes.
 
 The node status goes from **Queued** to **Running**. The Console adds the selected SSH keys when it creates the node. A later change to the SSH keys of your context does not change the node.
+
+## Switch to Always On
+
+> **Warning:** Switching a node to Always On is irreversible without migration. The node never falls back to hourly billing on its own. Returning to hourly billing needs migration.
+
+You can switch a persistent `n4` ($29/mo) or `n8` ($45/mo) PAYG node in `US-EAST-VA-1` to Always On in place. A disposable hand cannot switch to Always On.
+
+Before you switch, check these conditions:
+
+- You have the `admin` role.
+- Your wallet holds settled PAYG funds for the reservation.
+
+The switch has a $0 switch fee. The node keeps its VM, IPv4 address, disk, SSH keys, and [app URL](/docs/console/apps) in place.
+
+Always On disables idle auto-pause and adds no uptime SLA. For proration, renewal reminders, and expiry rules, read [Billing](/docs/console/billing#always-on-reservations).
 
 ## Brain and hands
 
@@ -336,7 +354,7 @@ The **Lifecycle** card on the node page sets when the Console pauses the node, m
 - **Pause at node age** pauses the node one time when the node reaches this age in hours. The node pauses even if the node is active.
 - **Wake on request** lets you wake a paused node from its terminal address. A signed-in visit to the terminal address of the paused node opens a page where an `operator` can wake the node. You cannot wake a node whose disk is in cold storage.
 
-Auto-pause and **Pause at node age** do not apply to a disposable hand or to a node with monthly billing. On these nodes, the two settings show **Off**.
+Auto-pause and **Pause at node age** do not apply to a disposable hand or to an Always On node. On these nodes, the two settings show **Off**.
 
 While the node runs, the card shows the auto-pause status of the node:
 

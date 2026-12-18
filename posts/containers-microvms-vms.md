@@ -59,15 +59,7 @@ A container is the opposite bet. A container has no second kernel and no emulate
 - **cgroups**: the process gets bounded CPU and memory.
 - **seccomp and AppArmor**: the kernel denies dangerous syscalls.
 
-With no hardware to emulate and no OS to boot, a container starts in milliseconds and adds almost no memory overhead. You can pack hundreds of them onto a single host.
-
-For a coding agent, one feature matters most: you can **bind-mount your working directory straight in**. The agent edits files, and you see each change instantly in your editor with no sync layer in between. AGRO relies on this directly—on the host, pointing a sandbox at a checkout bind-mounts it at `/home/sandbox/harness` ([`.devcontainer/docker-compose.yml`](https://github.com/mifunedev/agro/blob/v0.18.1/.devcontainer/docker-compose.yml)):
-
-```bash
-agro sandbox install docker --checkout <dir>
-```
-
-An opt-in setting also passes the host Docker socket through, so the agent can build and run its own containers.
+A container has no hardware to emulate and no OS to boot. So a container starts in milliseconds and adds almost no memory overhead. You pack hundreds of containers on a host. For a coding agent, one feature matters most: you can **bind-mount your working directory straight in**. The agent edits files, and you see each edit instantly in your editor. No sync layer sits between the agent and you. AGRO uses this feature. The `checkout` field in `agro.json` bind-mounts your host checkout at `/home/sandbox/harness` ([`.devcontainer/docker-compose.yml`](https://github.com/mifunedev/agro/blob/v0.18.1/.devcontainer/docker-compose.yml)). An opt-in setting also passes the host Docker socket through, so the agent can run its own containers.
 
 The weak point is the shared kernel. A container is a fence, not a wall. Two specific cracks matter:
 
@@ -137,15 +129,11 @@ flowchart TB
 
 AGRO stays on a container. That choice is deliberate, not an unexamined default. AGRO centers on one developer, in a terminal, running a trusted agent against their own code. For that case, a container is the best box on the board. A container is instant, live-editable, and full-powered, and contains the only failure mode that shows up in practice.
 
-A microVM does not replace the container; it remains a future **added isolation tier** for when the trust assumption flips, such as running untrusted agents. Today, AGRO's runtime catalog is Docker-only (`agro sandbox install docker`), and passing any other runtime to `agro sandbox install` exits 1 with `unknown runtime "<runtime>" — the only runtime is docker`. See [Runtimes Overview](/docs/agro/runtimes/overview).
-
-Any future microVM tier that gives up live editing has to earn its place against what containers already give for free. The principle stays simple: pick the box that matches the threat. For the threat most developers have, the container wins.
+The microVM does not replace the container. The microVM is an **added isolation tier** for the case where the trust assumption flips, for example untrusted agents. AGRO runs on a Docker container. Docker is the only provisionable runtime, and no configuration field selects another runtime. See [Runtimes Overview](/docs/agro/runtimes/overview). A microVM that breaks live editing must earn its place against each feature that the container already gives for free. The principle stays clear: pick the box that matches the threat. For the threat that most people have, the container wins.
 
 ## Where to run it
 
-This post sets one more axis aside on purpose: *where the container runs*. Isolation is the box around the agent, while the host is the machine under that box. The two choices are independent.
-
-Your laptop is the fastest way to start: run `agro sandbox install docker` and install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker, Git, and Node 22+ as its only host prerequisites. Move the same sandbox there, and the agent keeps working with your laptop lid shut, survives reboots, and stays reachable over SSH from any machine. Note the role of the VM here: the VM is the *host that runs Docker*, not a per-agent isolation wall. The container is still the box; the VM only keeps the container powered on.
+This post sets one more axis aside on purpose: *where the container runs*. Isolation is the box around the agent. The host is the machine under that box. The two choices are independent. Your laptop is the fastest way to start, and the best first move. On the laptop, run `agro hands create --provider docker --name <name> --docker-socket`. Then install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker as its only dependency. Move the same sandbox to that VM. The agent then keeps working on a long task with your laptop lid shut. The agent survives a reboot, and you can reach the agent from each machine that you SSH in from. Note the role of the VM here. The VM is the *host that runs Docker*, not a per-agent isolation wall. The word is the same as for the heavy box above, but the job is the opposite. The container is still the box. The VM only keeps the box powered on.
 
 If you do not want to manage that always-on VM yourself, [Mifune Console](https://console.mifune.dev) runs managed **Brain** and **Hands** nodes for AGRO ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
 
@@ -155,7 +143,7 @@ The container sandbox is open source today. Install AGRO on your host and spin u
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
-agro sandbox install docker
+agro hands create --provider docker --name <name> --docker-socket
 ```
 
 Follow the [installation guide](/docs/agro/installation) or the [quickstart](/docs/agro/quickstart) to install a coding harness and watch an agent work. If you prefer hosted always-on nodes, start with [Mifune Console](https://console.mifune.dev) and review [Mifune Console pricing](/pricing). Research on a future microVM tier continues in the open, and the trade-offs above are why it stays an added tier rather than a replacement.

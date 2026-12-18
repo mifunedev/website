@@ -1,13 +1,13 @@
 ---
 title: "Self-host AGRO: Your Coding-Agent Workspace in Docker"
 date: "2026-10-18"
-excerpt: "Install the agro CLI, create a Docker sandbox, open Herdr, install a coding harness, and tear the sandbox down again. A self-host guide for AGRO v0.24.0."
+excerpt: "Install the agro CLI, create a Docker sandbox, open Herdr, install a coding harness, and tear the sandbox down again. A self-host guide for AGRO v0.51.2."
 categories: ["AGRO", "Getting Started", "AI Infrastructure", "Developer Guide"]
 coverImage: "/blog/agro-getting-started/cover.png"
 authors: ["ryan"]
 ---
 
-> **As of AGRO v0.24.0.** AGRO ships often. If a command here disagrees with the [quickstart](/docs/agro/quickstart), the quickstart wins.
+> **As of AGRO v0.51.2.** AGRO ships often. If a command here disagrees with the [quickstart](/docs/agro/quickstart), the quickstart wins. The screenshots come from the AGRO docs and show an earlier release (0.18.1).
 
 AGRO gives AI coding agents a workspace you control. It packages a Docker sandbox and shared agent procedures. You choose the coding harness: Claude Code, Codex, Pi, or another. Your host stays clean, because the project toolchain and every agent CLI live inside the sandbox.
 
@@ -17,16 +17,16 @@ The guide walks the full lifecycle once, from a bare host to an agent in a sandb
 
 ## Where you type each command
 
-Each step says **on the host** or **inside the sandbox**. The host is the machine that runs Docker. The sandbox is the container that AGRO creates. `agro sandbox install` works only on the host. `agro shell` runs on the host and puts you inside the sandbox.
+Each step says **on the host** or **inside the sandbox**. The host is the machine that runs Docker. The sandbox is the container that AGRO creates. Run `agro hands create` and `agro destroy` on the host. `agro shell` runs on the host and puts you inside the sandbox.
 
 | Step | Command | Where it runs | Purpose |
 | --- | --- | --- | --- |
-| 3 | `agro sandbox install docker` | On the host | Create and start a Docker sandbox container and persistent home volume |
+| 3 | `agro hands create --provider docker --name <name> --docker-socket` | On the host | Create and start a Docker sandbox container and persistent home volume |
 | 4 | `agro shell <name>` | On the host | Open a `zsh` shell inside the sandbox as the `sandbox` user |
 | 5 | `agro tool install herdr && herdr` | Inside the sandbox | Install and start Herdr for persistent terminal panes |
-| 6 | `agro harness install <id>` | Inside the sandbox | Install a coding agent CLI (for example `claude-code`) into `~/.local` |
-| 8 | `agro ps <name>` | On the host | Check container status and health |
-| 9 | `agro stop <name>` | On the host | Stop the sandbox container while keeping its volumes |
+| 6 | `agro harness install <id>` | Inside the sandbox | Install a coding agent CLI (for example `claude`) into `~/.local` |
+| 8 | `agro hands list --provider docker` | On the host | Check container status and health |
+| 9 | `agro hands pause <name>` | On the host | Stop the sandbox container while keeping its volumes |
 | 10 | `agro destroy <name>` | On the host | Delete the sandbox container, home volume, and registry entry |
 
 ## 1. Check the host prerequisites — on the host
@@ -35,13 +35,13 @@ The host needs three programs:
 
 - [Docker](https://docs.docker.com/get-docker/) with the Compose plugin
 - [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) 20 or newer
+- [Node.js](https://nodejs.org/) 22 or newer
 
 The host needs nothing else. pnpm, Python, and every agent CLI run inside the sandbox. See [Installation → Prerequisites](/docs/agro/installation#prerequisites).
 
 ## 2. Install the `agro` CLI — on the host
 
-With Node 20 or newer, install the npm package:
+With Node 22 or newer, install the npm package:
 
 ```bash
 npm install -g @mifune/agro
@@ -60,16 +60,14 @@ To read the script before it runs, download it first, then run `bash install.sh`
 Run the command from any directory. You do not need a checkout of AGRO:
 
 ```bash
-agro sandbox install docker
+agro hands create --provider docker --name <name> --docker-socket
 ```
 
-The wizard asks for the sandbox name, the timezone, your git identity, SSH, the host Docker socket, and the host path for `/home/sandbox`. Press Enter to keep each default, or pass `--yes` to keep all of them. The default name is `agro-sbx-<n>`.
+`--name` sets the sandbox name. `--docker-socket` mounts the host Docker socket into the sandbox.
 
-![The terminal runs agro sandbox install docker, accepts each default in the wizard, starts the agro-sbx-1 container, and prints the next command: agro shell agro-sbx-1.](/blog/agro-getting-started/quickstart-sandbox-install.png)
+> **Warning:** Socket access is host root. An agent with the socket can start a privileged container that mounts the host filesystem. See [Security considerations](/docs/agro/security-considerations).
 
-*The wizard with every default. Screenshots in this post come from the AGRO docs and show an earlier release (0.18.1). The commands are the same in v0.24.0.*
-
-Without `--checkout <dir>`, the sandbox runs the published image and needs no project checkout. To bind your own checkout instead, see [Installation → Create the sandbox](/docs/agro/installation#create-the-sandbox).
+The sandbox runs the published image and needs no project checkout. See [Installation → Create the sandbox](/docs/agro/installation#create-the-sandbox).
 
 ## 4. Enter the sandbox — on the host
 
@@ -79,7 +77,7 @@ Open a shell inside the running sandbox container:
 agro shell <name>
 ```
 
-You get `zsh` inside the container, as the `sandbox` user, in `/home/sandbox/harness`. You can omit `<name>` when you have only one sandbox. `agro sandbox list` shows every sandbox you created.
+You get `zsh` inside the container, as the `sandbox` user, in `/home/sandbox/harness`. You can omit `<name>` when the registry holds one sandbox. `agro hands list` shows every node.
 
 ![The agro shell banner for agro-sbx-1 lists the onboarding status of gh and each harness. The banner tells you to run herdr next and ends at a zsh prompt inside the sandbox.](/blog/agro-getting-started/quickstart-shell.png)
 
@@ -105,7 +103,7 @@ See [Herdr](/docs/agro/integrations/herdr) for panes, worktrees, and the optiona
 The image contains no agent CLI. Install the one you want, then sign in:
 
 ```bash
-agro harness install claude-code
+agro harness install claude
 claude auth login
 claude auth status
 ```
@@ -119,7 +117,7 @@ Run `agro harness list` to see every harness id. Each install goes into `~/.loca
 
 *A real recording with the v0.24.0 CLI: `agro --version` prints `0.24.0`, and `agro harness list` shows each harness and its install status.*
 
-![A Herdr pane runs agro harness install claude-code and reports a successful claude-code install, with a link to its authentication guide.](/blog/agro-getting-started/quickstart-harness-install.png)
+![A Herdr pane installs Claude Code with an earlier AGRO release and reports a successful install, with a link to its authentication guide.](/blog/agro-getting-started/quickstart-harness-install.png)
 
 On a remote or headless sandbox, use device login: start the agent, run `/login`, and choose device mode. Open the printed URL on any device. Each [harness guide](/docs/agro/harnesses/overview) gives its own login command.
 
@@ -141,20 +139,18 @@ Confirm that `gh auth status` names the account you intend to use.
 From a host terminal outside the sandbox, inspect the container status:
 
 ```bash
-agro ps <name>
+agro hands list --provider docker
 ```
 
-![The terminal runs agro ps agro-sbx-1 and shows one container, agro-sbx-1, with status Up and healthy.](/blog/agro-getting-started/lifecycle-commands-ps.png)
-
-`agro ps` shows the sandbox container and its health. [Lifecycle commands](/docs/agro/lifecycle-commands) lists every verb.
+The command prints one table with the columns `NAME`, `PROVIDER`, `STATUS`, and `DESC`. [Lifecycle commands](/docs/agro/lifecycle-commands) lists every verb.
 
 ## 9. Stop the sandbox — on the host
 
-`agro stop` stops the containers and keeps the volumes. Your logins and installs stay in the home volume:
+`agro hands pause` stops the sandbox and keeps its home volume. Your logins and installs stay in the home volume:
 
 ```bash
-agro stop <name>
-agro sandbox install docker --name <name>   # start it again
+agro hands pause <name>
+agro hands resume <name>   # start it again
 ```
 
 ## 10. Destroy the sandbox — on the host
@@ -165,7 +161,7 @@ agro sandbox install docker --name <name>   # start it again
 agro destroy <name>
 ```
 
-`agro destroy` names the volumes that the command will delete and asks you to type the sandbox name. Any other input aborts and removes nothing. After the delete, `agro destroy` removes the registry entry, so the name is free again.
+`agro destroy` asks you to type the sandbox name. Any other input aborts and removes nothing. After the confirmation, `agro destroy` removes the sandbox container and its home volume.
 
 ## Where to go next
 

@@ -11,20 +11,13 @@ A coding session should outlive its sandbox. In **AGRO** on **Mifune Console**, 
 
 Each machine has its own memory and lifecycle. If a build exhausts a Hand’s RAM, the agent on the Brain can still investigate. A **persistent** Hand keeps a data volume, so you can fork the Hand to try a change or pause the Hand for reuse. A **disposable** Hand has no data volume. A disposable Hand runs one task, and you destroy the Hand without pausing or forking. The same agent session can work with the next Hand. You can rehearse a risky database migration on a forked copy. Then you can verify live data side by side before touching your working workspace.
 
-```mermaid
-flowchart TB
-    subgraph brain ["Brain VM · always on"]
-        session["Coding agent and project history"]
-        investigate["Agent can investigate"]
-    end
-    subgraph hand ["Hand VM · separate memory"]
-        build["Build in the working checkout"]
-        failure["Build exhausts hand RAM"]
-    end
-    session -->|Run over SSH| build
-    build --> failure
-    failure -.->|Failure stays on the hand| investigate
-```
+<figure class="not-prose hand-flow" aria-label="Build failure isolation">
+  <div><strong>Brain VM · always on</strong>Coding agent and project history</div>
+  <span>Run over SSH</span>
+  <div><strong>Hand VM · separate memory</strong>Build in the working checkout<span>Build exhausts hand RAM</span></div>
+  <span>Failure stays on the hand</span>
+  <div><strong>Agent can investigate on the brain</strong></div>
+</figure>
 
 The names come from Anthropic’s research on [Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/research/managed-agents). In that model, the brain is Claude and its harness. The hands are the tools and sandboxes Claude uses.
 
@@ -46,14 +39,12 @@ A migration can finish successfully and still mark a paid invoice as unpaid. Sup
 
 AGRO manages Hands on Mifune Console or exe.dev; see the [AGRO lifecycle commands](/docs/agro/lifecycle-commands) and [Brain and hands docs](/docs/console/nodes#brain-and-hands) for the full command reference.
 
-```mermaid
-flowchart TB
-    source["Hand with seeded invoice data"]
-    source -->|Keep original disk| original["Current app and schema"]
-    source -->|Fork disk| fork["New app and migrated schema"]
-    original --> compare["Open the same invoice in both apps"]
-    fork --> compare
-```
+<figure class="not-prose hand-flow" aria-label="Compare the original and migrated invoice">
+  <strong>Hand with seeded invoice data</strong>
+  <div class="hand-path"><span>Keep original disk</span>Current app and schema</div>
+  <div class="hand-path"><span>Fork disk</span>New app and migrated schema</div>
+  <div><span>Open the same invoice in both apps</span>Compare the line items, $120 total and Paid status.</div>
+</figure>
 
 Open the recorded invoice ID on both hands. Do the line items still match? Does the migrated app still show $120 and **Paid**? If the total matches but the status reads **Unpaid**, you’ve found a regression that a row-count check would miss.
 
@@ -76,16 +67,11 @@ agro hands resume <hand>
 agro hands destroy migration-test --yes
 ```
 
-```mermaid
-flowchart TB
-    brain["Brain stays online"]
-    brain --> original["Original hand"]
-    brain --> fork["Migration fork"]
-    original -->|Pause when idle| paused["Seeded database preserved"]
-    paused -->|Resume| ready["Original workspace ready"]
-    fork -->|Reject migration| results["Record the invoice discrepancy"]
-    results --> disposed["Dispose of the fork"]
-```
+<figure class="not-prose hand-flow" aria-label="Reuse the original hand and dispose of the rejected fork">
+  <strong>Brain stays online</strong>
+  <div class="hand-path"><strong>Original hand</strong><span>Pause when idle</span>Seeded database preserved<span>Resume</span>Original workspace ready</div>
+  <div class="hand-path"><strong>Migration fork</strong><span>Reject migration</span>Record the invoice discrepancy<span>Dispose of the fork</span></div>
+</figure>
 
 ## Start with Brain + Hands
 

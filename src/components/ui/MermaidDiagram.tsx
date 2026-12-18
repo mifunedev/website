@@ -21,7 +21,7 @@ const DARK_THEME_VARIABLES = {
   clusterBkg: "#111827",
   clusterBorder: "#334155",
   edgeLabelBackground: "#0f172a",
-  fontSize: "14px",
+  fontSize: "16px",
 };
 
 const LIGHT_THEME_VARIABLES = {
@@ -36,8 +36,11 @@ const LIGHT_THEME_VARIABLES = {
   clusterBkg: "#f1f5f9",
   clusterBorder: "#cbd5e1",
   edgeLabelBackground: "#f8fafc",
-  fontSize: "14px",
+  fontSize: "16px",
 };
+
+const LABEL_PX = 16;
+const MIN_LABEL_PX = 12;
 
 let renderQueue: Promise<void> = Promise.resolve();
 
@@ -54,66 +57,19 @@ function subscribeToNothing() {
   return () => {};
 }
 
-function normalizeSvg(rawSvg: string): string {
-  const doc = new DOMParser().parseFromString(rawSvg, "image/svg+xml");
-  const svgEl = doc.querySelector("svg");
-  if (!svgEl) {
-    return rawSvg;
-  }
-
-  let vbWidth = 0;
-  let vbHeight = 0;
-  let hasValidViewBox = false;
-
-  const rawViewBox = svgEl.getAttribute("viewBox");
-  if (rawViewBox) {
-    const parts = rawViewBox.trim().split(/[\s,]+/).map(Number);
-    if (
-      parts.length === 4 &&
-      parts.every(Number.isFinite) &&
-      parts[2] > 0 &&
-      parts[3] > 0
-    ) {
-      vbWidth = parts[2];
-      vbHeight = parts[3];
-      hasValidViewBox = true;
-    }
-  }
-
-  if (!hasValidViewBox) {
-    const attrWidth = Number.parseFloat(svgEl.getAttribute("width") ?? "");
-    const attrHeight = Number.parseFloat(svgEl.getAttribute("height") ?? "");
-    if (
-      Number.isFinite(attrWidth) &&
-      attrWidth > 0 &&
-      Number.isFinite(attrHeight) &&
-      attrHeight > 0
-    ) {
-      vbWidth = attrWidth;
-      vbHeight = attrHeight;
-      svgEl.setAttribute("viewBox", `0 0 ${vbWidth} ${vbHeight}`);
-    }
-  }
-
-  svgEl.setAttribute("preserveAspectRatio", "xMidYMid meet");
-
-  if (vbWidth > 0 && vbHeight > 0) {
-    svgEl.setAttribute("width", String(vbWidth));
-    svgEl.setAttribute("height", String(vbHeight));
-    svgEl.setAttribute(
-      "style",
-      `display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:560px;aspect-ratio:${vbWidth} / ${vbHeight};`,
-    );
-  } else {
-    svgEl.removeAttribute("width");
-    svgEl.removeAttribute("height");
-    svgEl.setAttribute(
-      "style",
-      "display:block;margin:0 auto;width:auto;max-width:100%;height:auto;max-height:560px;",
-    );
-  }
-
-  return new XMLSerializer().serializeToString(svgEl);
+function sizedForReading(svg: string) {
+  return svg.replace(/<svg\b[^>]*>/, (tag) => {
+    const viewBox = /viewBox="([^"]+)"/.exec(tag);
+    if (!viewBox) return tag;
+    const [, , width, height] = viewBox[1].trim().split(/[\s,]+/).map(Number);
+    const minWidth = Math.ceil((width * MIN_LABEL_PX) / LABEL_PX);
+    const style = `display:block;margin:0 auto;width:100%;max-width:${width}px;min-width:${minWidth}px;height:auto;`;
+    return tag
+      .replace(/\swidth="[^"]*"/, "")
+      .replace(/\sheight="[^"]*"/, "")
+      .replace(/\sstyle="[^"]*"/, "")
+      .replace(/^<svg/, `<svg width="${width}" height="${height}" style="${style}"`);
+  });
 }
 
 export function MermaidDiagram({ chart, className = "" }: MermaidDiagramProps) {
@@ -141,24 +97,20 @@ export function MermaidDiagram({ chart, className = "" }: MermaidDiagramProps) {
     const renderDiagram = async () => {
       try {
         const renderedSvg = await enqueueMermaidRender(async () => {
+          const family = getComputedStyle(document.body).fontFamily;
+          await document.fonts.load(`${LABEL_PX}px ${family}`, chart).catch(() => undefined);
           const id = `mermaid-${Math.random().toString(36).slice(2, 11)}`;
           mermaid.initialize({
             startOnLoad: false,
             securityLevel: "loose",
-            fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif",
-            flowchart: {
-              useMaxWidth: true,
-              htmlLabels: true,
-              padding: 16,
-              curve: "basis",
-            },
+            fontFamily: "inherit",
             theme: "base",
             themeVariables: isDark ? DARK_THEME_VARIABLES : LIGHT_THEME_VARIABLES,
           });
 
           try {
             const { svg: rawSvg } = await mermaid.render(id, chart);
-            return normalizeSvg(rawSvg);
+            return sizedForReading(rawSvg);
           } finally {
             document.getElementById(`d${id}`)?.remove();
           }

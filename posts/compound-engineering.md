@@ -84,7 +84,7 @@ Do you want to see compound engineering as running code instead of a manifesto? 
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
-agro sandbox install docker
+agro hands create --provider docker --name <name> --docker-socket
 ```
 
 Walk through the [installation guide](/docs/agro/installation) or jump straight to the [quickstart](/docs/agro/quickstart). Read the root `AGENTS.md` and the files in `.agro/memories/`, then look at what the agent leaves behind after a session. That residue is the whole idea.

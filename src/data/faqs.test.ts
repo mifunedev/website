@@ -115,3 +115,28 @@ test("the pricing FAQ states both free and paid SSH key rules", () => {
   assert.match(sshKeyFaq.answer, /Paid nodes require at least one SSH key/);
   assert.match(sshKeyFaq.answer, /Tailscale SSH/);
 });
+
+test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use", () => {
+  for (const monthlyPlans of [false, true]) {
+    const alwaysOn = buildPricingFaqs(monthlyPlans).find(
+      (faq) =>
+        faq.question === "When should I choose Always On vs Pay-As-You-Go?",
+    );
+    assert.ok(alwaysOn);
+    for (const term of [
+      "~602",
+      "~597",
+      "$29/mo",
+      "$45/mo",
+      "US-EAST-VA-1",
+      "intermittent",
+      "Pay-As-You-Go",
+    ]) {
+      assert.ok(alwaysOn.answer.includes(term), term);
+    }
+    if (!monthlyPlans) {
+      assert.doesNotMatch(alwaysOn.question, MONTHLY_PLAN_COPY);
+      assert.doesNotMatch(alwaysOn.answer, MONTHLY_PLAN_COPY);
+    }
+  }
+});
