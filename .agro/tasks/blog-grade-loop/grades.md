@@ -252,3 +252,39 @@ Top gaps: C5 (0.008), C2 (0.007), C6 (0.007), C1 (0.006), C10 (0.004), C3 (0.004
 Verified findings: none (only minor P2 polish: 12-item TOC mobile height, lifecycle table omitting Step 2/7, and `ED-4` 0.18.1 screenshots tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.951 >= 0.900`, min criterion `C5 0.925 >= 0.800`, zero P0/P1 flaws; advancing to Post 4 per advisor brief § 3.3).
+
+---
+
+# Post 4: `daily-work-with-agro`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/daily-work-with-agro.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `89b234813e1dacbd6e548e0822ccb9f8397d1632`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| daily-work-with-agro-R0-G1 | 1 | 0.730 |
+| daily-work-with-agro-R0-G2 | 1 | 0.721 |
+| daily-work-with-agro-R0-G3 | 1 | 0.704 |
+
+```text
+n: 3
+mean: 0.718
+min: 0.704
+max: 0.730
+sd: 0.013
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.721`, max deviation `0.017 <= 0.050`).
+Mean per criterion: C1 0.860 · C2 0.927 · C3 0.550 · C4 0.677 · C5 0.760 · C6 0.733 · C7 0.850 · C8 0.820 · C9 0.417 · C10 0.200
+First-gap counts: C3 3/3
+Top gaps: C3 (0.054), C10 (0.048), C9 (0.035), C4 (0.032), C6 (0.032), C5 (0.024), C1 (0.017), C7 (0.015), C8 (0.014), C2 (0.010)
+Verified findings:
+- P1 (C6): `posts/daily-work-with-agro.md:78` embeds `<video ... autoplay muted loop playsinline preload="none">` without `controls`, `aria-label`, fallback text, or reduced-motion safety, and immediately duplicates its poster (`herdr-two-panes.png`) on line 80.
+- P1 (C4): `posts/daily-work-with-agro.md:4` excerpt is 189 chars (over 120–160 target), and lines 7–10 use legacy inline `author:` frontmatter instead of `authors: ["ryan"]` (dropping `author.url` in `BlogPosting` JSON-LD and header byline).
+- P1 (C3/C8): `posts/daily-work-with-agro.md:15,167-173` lacks contextual onboarding bridges to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `https://console.mifune.dev`) and self-hosted AGRO (`curl` / `/docs/agro/intro`), and `## Read more` omits `/blog/coding-agent-brain-and-hand` and on-site `/docs/agro/*` links.
+- P2 (C1/C2/C5/C7): Opening leaves parallel-checkout collision / self-approval pain slightly implicit; lines 64–65 use `$WORKTREES_ROOT` and `$BASE` without 1-line inline gloss; line 82 repeats "The skill ..." three times; missing `Brain`/`Hands` canonical framing where Mifune Console is referenced.
+- P1 (C10/C9): No `daily-work-with-agro` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.718 < 0.900` and P1 findings present)

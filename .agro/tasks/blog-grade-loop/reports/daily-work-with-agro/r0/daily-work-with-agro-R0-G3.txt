@@ -1,0 +1,17 @@
+grader: daily-work-with-agro-R0-G3
+score: 0.704
+C1: 0.800 — Clear title, audience, advisor/worker thesis, and 7-step roadmap above the fold, but the concrete problem solved (checkout collisions, self-approving agents) is implied rather than stated explicitly.
+C2: 0.920 — Commands, paths, Herdr bindings, and skill flow are accurate and transparently pinned to AGRO v0.24.0 with zero pricing/docs drift; minor deduction for uncontextualized $WORKTREES_ROOT and $BASE variables in lines 64–65.
+C3: 0.550 — Template footer and Next steps strip cover pricing/docs and lines 15/169–170 link setup posts, but the article body lacks contextual bridges to /docs/agro/intro, /pricing, 12 free hours (no card), Pay-As-You-Go from $10, or self-host curl.
+C4: 0.650 — Valid BlogPosting/BreadcrumbList JSON-LD, coverImage, canonical, and heading hierarchy, but excerpt is 189 chars (over 120–160 target), legacy author: frontmatter (lines 7–10) drops author.url in JSON-LD/byline, and internal links are sparse.
+C5: 0.750 — Strong advisor/worker rule, clear numbered how-to headings, and a quotable 7-row summary table, but repeated meta-quoting ("The skill description reads...") and missing Mifune Console/Brain/Hands entity framing reduce standalone extractability.
+C6: 0.750 — Upgraded template provides copyable code blocks, reading time, TOC, responsive wrappers, and 44px+ touch targets, but line 78 raw <video autoplay muted loop playsinline preload="none"> violates reduced-motion safety, lacks aria-label/fallback text, and duplicates its poster image on line 80.
+C7: 0.850 — Crisp, scannable, well-paced prose with concrete prompts and valid links; minor deduction for repetitive "The skill description reads..." transitions and back-to-back phrasing repetition in sections 3 and 5.
+C8: 0.820 — Template surfaces 3 related posts and Next steps links cleanly, while the post's Read more section links only prerequisite setup posts and GitHub docs rather than forward-journey posts (such as Brain + Hands) or internal docs/pricing.
+C9: 0.400 — Shared template entries in flaw-register.md match current code and the post has no false repo citations, but flaw-register.md contains no grounded section or pinned-SHA line citations for posts/daily-work-with-agro.md yet.
+C10: 0.150 — Shared template flaws T-1 through T-5 are logged in flaw-register.md, but none of the post-specific P0/P1/P2 flaws or open operator editorial decisions for daily-work-with-agro are recorded yet.
+top_gaps:
+1. C3 — Add contextual onboarding bridges in the article body linking Mifune Console (12 free hours, no card, Pay-As-You-Go from $10, /pricing) and self-hosted AGRO (curl / /docs/agro/intro) at natural decision points.
+2. C10 — Add a Post 4 section in .agro/tasks/blog-grade-loop/flaw-register.md logging all verified P0/P1/P2 flaws (autoplay video, 189-char excerpt, legacy author:, missing onboarding bridge) and open operator editorial decisions (v0.24.0 pin, meta-example phrasing, 2026-10-18 date).
+3. C9 — Ground every Post 4 current-state claim and flaw entry in flaw-register.md with exact file:line citations pinned to the evaluated commit SHA.
+citation_errors: none
