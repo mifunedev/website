@@ -596,3 +596,36 @@ Verified findings:
 - P1 (C10/C9): No `containers-microvms-vms` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.663 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/containers-microvms-vms.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `efca0dbdf16d4eb4813836302983964e42e924fe`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Tightened excerpt to 141 chars; replaced stale MicroSandbox catalog claim with current Docker-only runtime catalog truth (`docs/runtimes/overview.md`) and updated host prerequisites to Docker, Git, and Node 22+; split six dense paragraphs and trimmed noun repetition; renamed `## So which box?` to `## How to choose: VM, container, or microVM` and added `Dimension` table header; added copyable `bash` blocks (`agro sandbox install docker --checkout <dir>` and `curl -fsSL https://mifune.dev/install.sh | bash`); bridged `## Where to run it` and `## Try it and where to go next` to Mifune Console (`Brain` + `Hands`, `12 free hours`, `$10` PAYG, `/pricing`, `/docs/console/nodes`) and 4 curated related posts; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| containers-microvms-vms-R1-G1 | 1 | 0.926 |
+| containers-microvms-vms-R1-G2 | 1 | 0.913 |
+| containers-microvms-vms-R1-G3 | 1 | 0.921 |
+
+```text
+n: 3
+mean: 0.920
+min: 0.913
+max: 0.926
+sd: 0.007
+mean_prev: 0.663
+sd_prev: 0.030
+spread: 0.030
+delta: 0.257
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.921`, max deviation `0.008 <= 0.050`).
+Mean per criterion: C1 0.953 · C2 0.970 · C3 0.950 · C4 0.947 · C5 0.907 · C6 0.957 · C7 0.920 · C8 0.953 · C9 0.550 · C10 0.907
+First-gap counts: C9 3/3
+Top gaps: C9 (0.027), C5 (0.009), C7 (0.008), C1 (0.006), C3 (0.006), C10 (0.006), C4 (0.005), C6 (0.005), C2 (0.004), C8 (0.003)
+Verified findings:
+- P1 (C9): `.agro/tasks/blog-grade-loop/flaw-register.md:162` (`P8-1`) cited line `146` for Docker, Git, and Node 22+ host prerequisites instead of line `148`.
+Rejected findings: none
+Decision: continue (`C9 mean 0.550 < 0.800` due to 2-line citation typo in `flaw-register.md:162`; fixing `flaw-register.md` and running Round 2)
