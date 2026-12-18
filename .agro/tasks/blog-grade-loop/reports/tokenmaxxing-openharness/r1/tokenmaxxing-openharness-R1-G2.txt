@@ -1,0 +1,17 @@
+grader: tokenmaxxing-openharness-R1-G2
+score: 0.812
+C1: 0.900 — Title, 154-char excerpt, and lines 14-20 establish the problem, AGRO's 5-part routing split, and next paths quickly, though line 14 stacks four press links before the thesis and line 20 is dense.
+C2: 0.450 — `agro harness install hermes`, no-boot-install rule, `$10` PAYG, and drift checks hold, but `posts/tokenmaxxing-openharness.md:20,162` gives a broken/wrong-domain installer (`curl -fsSL https://agro.sh/install.sh | sh` instead of `https://mifune.dev/install.sh | bash`), and `:165` loosely says "Every account" for personal closed-beta free hours.
+C3: 0.750 — Above-the-fold (`:20`), inline (`:65,87`), and `## Where to go next` (`:157-173`) bridges cover self-hosting and Mifune Console (`12 free hours`, `$10` PAYG), but the wrong `agro.sh` command breaks self-host conversion.
+C4: 0.880 — Frontmatter (`excerpt` 154 chars, clean `categories`, verified `coverImage`), `BlogPosting`/`BreadcrumbList` JSON-LD, and `h1->h2->h3` hierarchy are solid, but `:20,165` use raw path anchor text `[/pricing](/pricing)`.
+C5: 0.860 — Declarative definitions, 5-row routing table (`:69-75`), `###` role headings (`:77-106`), and 5-step loop (`:141-145`) are highly quotable, though `:20` says "Brain and Hands sandboxes" instead of "nodes" and quotes the wrong `agro.sh` command.
+C6: 0.950 — Shared template delivers `max-w-4xl` measure, reading time, "On this page" nav, copyable code blocks, `44px+` touch targets, and light/dark `MermaidDiagram` rendering; only the long inline `curl` on `:20` risks awkward mobile wrapping.
+C7: 0.880 — Prose is crisp and scannable with working internal links, with minor leftover noun repetition (`:18,26,59,108,137`) and a dense 70-word bridge paragraph at `:20`.
+C8: 0.960 — `## Where to go next` (`:167-173`) links three active related posts and two docs alongside inline doc links and the template's "Keep reading" grid and Next steps bar.
+C9: 0.980 — Every line range cited in `.agro/tasks/blog-grade-loop/flaw-register.md:136-151` matches `posts/tokenmaxxing-openharness.md` at `b816610` with zero citation errors.
+C10: 0.650 — `.agro/tasks/blog-grade-loop/flaw-register.md:136-151` cleanly separates autonomous fixes (`P7-1`–`P7-4`) from operator decisions (`ED-8`), but misses the P0 `agro.sh` installer bug (`:20,162`) and raw `[/pricing](/pricing)` anchor text (`:20,165`).
+top_gaps:
+1. C2 — `posts/tokenmaxxing-openharness.md:20,162` instructs `curl -fsSL https://agro.sh/install.sh | sh` instead of the canonical `curl -fsSL https://mifune.dev/install.sh | bash` (`src/components/pricing/SelfHostCommand.tsx:6`, `scripts/check-docs-drift.mjs:134`), and `:165` says "Every account starts with 12 free hours" without noting personal-account/access-review scope (`content/docs/console/free-tier.md:7,26`).
+2. C3 — The broken `agro.sh` install command at `posts/tokenmaxxing-openharness.md:20,162` breaks the self-host onboarding path, and `:20` packs both the routing summary and onboarding CTA into one dense opening paragraph.
+3. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md:142` does not surface the P0 `agro.sh` install command error introduced in `posts/tokenmaxxing-openharness.md:20,162` or the raw `[/pricing](/pricing)` anchor text at `:20,165`.
+citation_errors: none

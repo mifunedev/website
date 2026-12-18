@@ -493,3 +493,38 @@ Verified findings:
 - P1 (C10/C9): No `tokenmaxxing-openharness` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.668 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/tokenmaxxing-openharness.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `b8166105abdafa13c7e0c0439178b2b865d406d7`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Tightened excerpt to 154 chars and replaced `"Open Harness"` with `"Model Routing"` in `categories`; added above-the-fold AGRO 5-part routing summary and onboarding bridge; added 5-row routing summary table, `###` role headings, and copyable `agro harness install hermes` block; added `## Where to go next`; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| tokenmaxxing-openharness-R1-G1 | 1 | 0.808 |
+| tokenmaxxing-openharness-R1-G2 | 1 | 0.812 |
+| tokenmaxxing-openharness-R1-G3 | 1 | 0.773 |
+
+```text
+n: 3
+mean: 0.798
+min: 0.773
+max: 0.812
+sd: 0.021
+mean_prev: 0.668
+sd_prev: 0.029
+spread: 0.029
+delta: 0.130
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.808`, max deviation `0.035 <= 0.050`).
+Mean per criterion: C1 0.903 · C2 0.417 · C3 0.667 · C4 0.893 · C5 0.867 · C6 0.953 · C7 0.880 · C8 0.960 · C9 0.943 · C10 0.650
+First-gap counts: C2 3/3
+Top gaps: C2 (0.082), C3 (0.040), C10 (0.021), C5 (0.013), C1 (0.012), C7 (0.012), C4 (0.011), C6 (0.006), C9 (0.003), C8 (0.003)
+Verified findings:
+- P0 (C2/C3/C10): `posts/tokenmaxxing-openharness.md:20,162` published wrong installer URL/shell `curl -fsSL https://agro.sh/install.sh | sh` instead of the canonical `curl -fsSL https://mifune.dev/install.sh | bash` (`src/components/pricing/SelfHostCommand.tsx:6`, `scripts/check-docs-drift.mjs:134`).
+- P1 (C2): `posts/tokenmaxxing-openharness.md:165` says "Every account starts with 12 free hours" instead of matching personal-account free-tier scope (`content/docs/console/free-tier.md:7,26`).
+- P2 (C4/C5/C7): `posts/tokenmaxxing-openharness.md:20,165` uses raw path anchor text `[/pricing](/pricing)` instead of descriptive text; `:20` says "Brain and Hands sandboxes" instead of "nodes" and packs the routing summary and onboarding CTA into one dense paragraph.
+Rejected findings: none
+Decision: continue (`mean 0.798 < 0.900`, P0 installer URL bug present — running Round 2)
