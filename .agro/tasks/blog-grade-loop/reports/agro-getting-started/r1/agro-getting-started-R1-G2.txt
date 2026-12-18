@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G2
+score: 0.960
+C1: 0.960 — Title, 153-char excerpt, and opening three paragraphs state the problem, self-host vs. Console choice, and full lifecycle promise in under 15 seconds.
+C2: 0.950 — All agro/herdr/curl commands, paths, and Console free-tier/PAYG rules are accurate with zero drift; screenshots remain from AGRO 0.18.1 (disclosed) alongside v0.24.0 prose.
+C3: 0.970 — Natural onboarding bridges link both self-host install/docs and Mifune Console (12 free hours, no card, PAYG from $10, /pricing) in the intro and closing without disrupting the walkthrough.
+C4: 0.980 — Frontmatter, 153-char excerpt, authors:["ryan"], coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, H1→H2 hierarchy, and descriptive internal links are all clean and valid.
+C5: 0.935 — Strong declarative sentences, canonical entity names, and a Host-vs-Sandbox quick-reference table, though the table skips steps 1, 2, and 7 (3, 4, 5, 6, 8, 9, 10) without explaining the omission.
+C6: 0.955 — Light/dark contrast, copyable code blocks, 44px+ touch targets, responsive table/image/video overrides, and non-autoplay video are solid; the 12-item TOC is tall on narrow mobile screens and `<video>` keeps `muted` without `autoplay`.
+C7: 0.960 — Crisp STE-style prose, clear on-host/in-sandbox heading signposting, concise step lead-ins, and all internal links and media paths resolve cleanly.
+C8: 0.980 — Closing "Where to go next" links the sequel, Brain + Hands, Console guide, pricing, and docs, complemented by the template's "Keep reading" cards and "Next steps" strip.
+C9: 0.960 — All Post 3 line-range claims in flaw-register.md match commit 3012367 exactly, though Post 3 rows omit an explicit current-SHA label alongside the prior-SHA references.
+C10: 0.950 — Flaw register logs T-4, T-5, and P3-1 through P3-4 with severities and cleanly separates operator-owned ED-4 (0.18.1 screenshots and v0.24.0 pin), missing only the minor table step-numbering gap.
+top_gaps:
+1. C2 — Screenshots show AGRO 0.18.1 while the walkthrough targets v0.24.0 (disclosed and tracked in ED-4, awaiting operator recapture decision).
+2. C5 — Quick-reference lifecycle table omits steps 1, 2, and 7 (jumping 3, 4, 5, 6, 8, 9, 10) without a brief scope note for standalone AEO quoting.
+3. C6 — The 12-heading "On this page" TOC stacks vertically on 375px viewports, and the `<video>` tag retains `muted` even after removing `autoplay`.
+citation_errors: none

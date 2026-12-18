@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G1
+score: 0.936
+C1: 0.950 — Title, 153-char excerpt, and opening three paragraphs state the self-host scope, host-cleanliness benefit, and managed alternative clearly in an authentic engineering voice.
+C2: 0.920 — All agro/herdr/curl commands, media assets, and PAYG/free-tier rules pass drift checks, though line 14 omits the short closed-beta access review before the 12 free hours and screenshots remain from 0.18.1 (disclosed on line 70).
+C3: 0.950 — Natural self-host install commands and docs links pair cleanly with contextual Mifune Console bridges (12 free hours, no card, Pay-As-You-Go from $10, /pricing) on lines 14 and 174-175 plus template CTAs.
+C4: 0.960 — Complete frontmatter (153-char excerpt, categories, coverImage, authors: ["ryan"]), canonical URL, valid BlogPosting and BreadcrumbList JSON-LD, clean H1-to-H2 hierarchy, and descriptive internal links.
+C5: 0.920 — Direct declarative definitions, canonical entity names (AGRO, Mifune Console, Brain, Hands, Herdr), host/sandbox heading suffixes, and a 7-row lifecycle table enable accurate standalone quoting, though the table skips Step 2 CLI install.
+C6: 0.930 — High-contrast light/dark styles, 44px+ touch targets, copyable code blocks, responsive table/img/video overrides, controls-enabled video without autoplay/loop, and unnumbered ul TOC; minor mobile TOC height and no aria-live copy confirmation.
+C7: 0.940 — Crisp STE-style prose, active voice, clear host-vs-sandbox signposting, explicit destroy warning, and all linked assets/posts resolve; minor step-number jump (3-6, 8-10) in the summary table.
+C8: 0.960 — Curated "Where to go next" links (sequel post, Brain + Hands, Console guide, pricing, 3 docs pages) pair with the template's "Keep reading" cards and "Next steps" bar.
+C9: 0.920 — Every Post 3 file:line citation in flaw-register.md matches commit 3012367f exactly; T-4 and T-5 cite file paths without line ranges or fix commit SHAs.
+C10: 0.900 — Flaw register documents T-4, T-5, and P3-1 through P3-4 with severities and cleanly isolates operator editorial decision ED-4, missing only the minor line 14 access-review simplification and table step-number gap.
+top_gaps:
+1. C2 — Line 14 omits the short closed-beta access review before Mifune Console's 12 free hours (content/docs/console/free-tier.md:7), and screenshots remain from release 0.18.1 (disclosed on line 70).
+2. C6 — The 12-item "On this page" TOC adds vertical height above the opening prose on mobile, and CodeBlockWithCopy lacks an aria-live announcement or visible "Copied" cue.
+3. C5 — The quick-reference lifecycle table (posts/agro-getting-started.md:22-30) skips Step 2 (agro CLI install) and Step 7, so standalone AI quoting of the table omits installation.
+citation_errors: none

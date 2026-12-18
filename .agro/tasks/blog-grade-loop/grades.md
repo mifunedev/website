@@ -213,3 +213,42 @@ Verified findings:
 Rejected findings:
 - `G3`, `G5`, `G7` flagged `--checkout <dir>` (line 65) vs. `--repo <dir>` in `scripts/check-docs-drift.mjs:71,113`: rejected after verifying `agro sandbox install --help`, which explicitly documents `--checkout <dir>` as the current canonical flag and `--repo <dir>` as a deprecated alias.
 Decision: continue (`mean 0.763 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1)
+
+Artifact: `posts/agro-getting-started.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `3012367f19ed8d4030c1c99c6d47f48290171c0b`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Normalized `authors: ["ryan"]`; removed `autoplay`/`loop` from Step 6 `<video>`, added `controls`, `preload="metadata"`, `aria-label`, and fallback text, plus a responsive `video` renderer in `MarkdownContent.tsx`; switched the shared "On this page" TOC to `<ul>` to eliminate off-by-one double-numbering; added Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `console.mifune.dev`) bridges in intro and `## Where to go next` along with `/blog/daily-work-with-agro` and `/blog/coding-agent-brain-and-hand`; added a 7-row Host vs. Sandbox quick-reference lifecycle table and Step 4/8 lead-in sentences; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| agro-getting-started-R1-G1 | 1 | 0.936 |
+| agro-getting-started-R1-G2 | 1 | 0.960 |
+| agro-getting-started-R1-G3 | 1 | 0.952 |
+| agro-getting-started-R1-G4 | 1 | 0.944 |
+| agro-getting-started-R1-G5 | 1 | 0.945 |
+| agro-getting-started-R1-G6 | 2 | 0.947 |
+| agro-getting-started-R1-G7 | 2 | 0.955 |
+| agro-getting-started-R1-G8 | 2 | 0.967 |
+| agro-getting-started-R1-G9 | 2 | 0.941 |
+| agro-getting-started-R1-G10 | 2 | 0.958 |
+
+```text
+n: 10
+mean: 0.951
+min: 0.936
+max: 0.967
+sd: 0.010
+mean_prev: 0.763
+sd_prev: 0.027
+spread: 0.027
+delta: 0.188
+decision: continue
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000`), zero outliers (median `0.950`, max deviation `0.017 <= 0.050`).
+Mean per criterion: C1 0.954 · C2 0.947 · C3 0.964 · C4 0.973 · C5 0.925 · C6 0.939 · C7 0.958 · C8 0.975 · C9 0.935 · C10 0.926
+First-gap counts: C6 4/10, C2 3/10, C5 3/10
+Top gaps: C5 (0.008), C2 (0.007), C6 (0.007), C1 (0.006), C10 (0.004), C3 (0.004), C7 (0.004), C9 (0.004), C4 (0.003), C8 (0.002)
+Verified findings: none (only minor P2 polish: 12-item TOC mobile height, lifecycle table omitting Step 2/7, and `ED-4` 0.18.1 screenshots tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.951 >= 0.900`, min criterion `C5 0.925 >= 0.800`, zero P0/P1 flaws; advancing to Post 4 per advisor brief § 3.3).
