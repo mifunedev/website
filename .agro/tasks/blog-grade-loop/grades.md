@@ -457,3 +457,39 @@ Top gaps: C7 (0.012), C5 (0.011), C2 (0.010), C1 (0.010), C3 (0.007), C10 (0.006
 Verified findings: none (minor P2 polish noted: line 46 historical wording vs. lines 130/162, line 16 vs. 245 step-verb consistency, Section 5 isolation summary inside retraction blockquote, and `ED-7` historical callout rewrite tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.930 >= 0.900`, min criterion `C7 0.878 >= 0.800`, zero P0 flaws; advancing to Post 7 per advisor brief § 3.3).
+
+---
+
+# Post 7: `tokenmaxxing-openharness`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/tokenmaxxing-openharness.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `a6b0e188711a990118156f3e942e12ccf63bff14`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| tokenmaxxing-openharness-R0-G1 | 1 | 0.686 |
+| tokenmaxxing-openharness-R0-G2 | 1 | 0.635 |
+| tokenmaxxing-openharness-R0-G3 | 1 | 0.684 |
+
+```text
+n: 3
+mean: 0.668
+min: 0.635
+max: 0.686
+sd: 0.029
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.684`, max deviation `0.049 <= 0.050`).
+Mean per criterion: C1 0.800 · C2 0.853 · C3 0.483 · C4 0.590 · C5 0.650 · C6 0.932 · C7 0.760 · C8 0.713 · C9 0.383 · C10 0.050
+First-gap counts: C3 3/3
+Top gaps: C3 (0.062), C10 (0.057), C4 (0.041), C9 (0.037), C5 (0.035), C1 (0.024), C7 (0.024), C8 (0.023), C2 (0.021), C6 (0.008)
+Verified findings:
+- P1 (C3/C8): `posts/tokenmaxxing-openharness.md:14-129` contains zero internal links and zero contextual onboarding bridges to self-hosting AGRO (`curl` / `/docs/agro/intro`, `/docs/agro/harnesses/overview`, `/docs/model-selection`) or evaluating Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `https://console.mifune.dev`), and ends at line 129 with no `## Where to go next` section.
+- P1 (C4/C2): `posts/tokenmaxxing-openharness.md:4` excerpt is 195 chars (exceeding 120–160 target), and line 5 retains legacy `"Open Harness"` in `categories` (drift vs. `"AGRO"` rename noted on line 12).
+- P1 (C5/C7): `posts/tokenmaxxing-openharness.md:65-80` presents the 5-part AGRO routing split only as bold-lead paragraphs without `###` subheadings or a quotable AEO summary table (`Stage` / `Model or harness` / `Job` / `Install or boundary`), and omits canonical `Mifune Console` / `Brain` / `Hands` entity framing; prose repeats noun phrases (`Codex xhigh`, `Hermes`, `The leaderboard`).
+- P2 (C1/C6): Opening (lines 14–18) defers naming AGRO and the 5-part routing split until lines 57–80; `agro harness install hermes` on line 71 is inline rather than a copyable fenced block.
+- P1 (C10/C9): No `tokenmaxxing-openharness` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.668 < 0.900` and P1 findings present)

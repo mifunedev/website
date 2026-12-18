@@ -1,0 +1,17 @@
+grader: tokenmaxxing-openharness-R0-G3
+score: 0.684
+C1: 0.800 — Strong, authentic hook and clear thesis in lines 14–18, though who benefits and the 5-part AGRO routing takeaway are deferred until lines 57–80.
+C2: 0.880 — Commands (`agro harness install hermes`), `/prd`, and drift checks are accurate, with only minor staleness from the `"Open Harness"` category pill (`posts/tokenmaxxing-openharness.md:5`) and narrow "single-developer harness" framing (`:63`).
+C3: 0.500 — Generic template "Next steps" and `CTASection` exist (`src/app/blog/[slug]/page.tsx:301-338`), but the article body has zero contextual onboarding bridges to self-hosting AGRO (`curl`/docs) or Mifune Console (`12 free hours`, `/pricing`).
+C4: 0.600 — Valid `BlogPosting`/`BreadcrumbList` JSON-LD, canonical URL, `authors: ["ryan"]`, and existing cover image, but `excerpt` is 195 chars (`:4`, over 120–160), `"Open Harness"` remains in `categories` (`:5`), and the body has zero internal links.
+C5: 0.650 — Crisp declarative lines (`:22,:53,:109`) and a 5-step numbered loop (`:115-119`), but lacks a quotable role-routing table, `###` subheadings under `## The AGRO split` (`:67-80`), and canonical `Mifune Console`/`Brain`/`Hands` framing.
+C6: 0.925 — Shared template delivers high-contrast light/dark typography, reading time, 5-item "On this page" TOC, `44px+` touch targets, reduced-motion safety, and theme-aware responsive `MermaidDiagram` rendering for both flowcharts (`:30-49,:84-105`).
+C7: 0.800 — Concise paragraphs and well-placed diagrams aid scanning, but bold-prefixed role blocks (`:67-80`), stacked press links (`:14`), and repetitive sentence cadence (`:16,:111`) add mild friction.
+C8: 0.700 — Template renders "Keep reading" related posts and "Next steps" (`src/app/blog/[slug]/page.tsx:273-336`), but the post body contains zero cross-links to related posts or docs and no closing further-reading section.
+C9: 0.400 — Shared template entries (`T-1`–`T-3`) in `.agro/tasks/blog-grade-loop/flaw-register.md:11-13` match `a6b0e18`, but Post 7 has zero grounded current-state entries in the flaw register yet.
+C10: 0.150 — Only shared-template flaws are logged; `.agro/tasks/blog-grade-loop/flaw-register.md` omits Post 7 entirely, surfacing none of its flaws or operator-owned editorial decisions (voice, `2026-10-08` banner, `"Open Harness"` tag).
+top_gaps:
+1. C3 — `posts/tokenmaxxing-openharness.md:61-82,123-129` lacks any contextual in-body bridge to self-host AGRO (`curl` / `/docs/agro/intro`, `/docs/agro/harnesses/overview`) or evaluate Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`).
+2. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md:1-132` has no Post 7 (`tokenmaxxing-openharness`) section recording `P1`/`P2` flaws or separating autonomous fixes from operator-owned editorial choices (first-person voice, `2026-10-08` note, `"Open Harness"` tag).
+3. C4 — `posts/tokenmaxxing-openharness.md:4-5,14-129` has a 195-character `excerpt` (exceeding 120–160), retains retired `"Open Harness"` in `categories`, and contains zero descriptive internal links anywhere in the post body.
+citation_errors: none
