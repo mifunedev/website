@@ -169,3 +169,22 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-9 | `2026-10-08` update banner, first-person research framing & `v0.18.1` GitHub link | `posts/containers-microvms-vms.md:10-12,14-18,64` | Preserved the `2026-10-08` Open Harness → AGRO update note, the author's first-person Firecracker research voice, and the pinned `v0.18.1` `.devcontainer/docker-compose.yml` GitHub permalink. Operator to decide if/when to refresh the `v0.18.1` tag link or fold the update banner. |
+
+---
+
+## Post 9: `compound-engineering`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P9-1 | P1 | `posts/compound-engineering.md:81-99` (was `:50-54` at `a986c54`) | `## Try it` lacked a copyable self-host install block (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`), omitted any contextual Mifune Console bridge (`Brain` + `Hands` nodes, `12 free hours`, Pay-As-You-Go from `$10`, `/pricing`), and linked zero related blog posts. | Upgraded to `## Try it and where to go next` (lines 81–101) with a copyable `bash` block (lines 85–88), `[installation guide](/docs/agro/installation)` + `[quickstart](/docs/agro/quickstart)` (line 90), Mifune Console (`Brain` + `Hands` nodes, `/docs/console/nodes`, `12 free hours` after access review, no card, `$10` PAYG on `[Mifune Console pricing](/pricing)`) on line 92, and four curated `### Related reading` posts (lines 94–99) while preserving the closing punchline (line 101). |
+| P9-2 | P1 | `posts/compound-engineering.md:26-79` (was `:26-48` at `a986c54`) | Four mechanisms and two failure modes sat in dense 73–115-word bold-lead paragraphs without `###` subheadings or a quotable AEO summary table; `## The part the hype skips` was conversational and paragraph 48 was a 115-word block. | Added a 4-row AEO summary table (lines 30–35), converted the four mechanisms into `###` subheadings (lines 37–59), renamed the failure-mode section to `## Two failure modes the hype skips` (line 63) with `###` subheadings (lines 67–79), and split dense paragraphs (including lines 77–79). |
+| P9-3 | P1 | `posts/compound-engineering.md:28,39,51,57` (was `:28,30,34,36` at `a986c54`) | Line 28 promised a file pointer for each mechanism while Mechanism 3 had no pointer; line 30 omitted that agents never create follow-up issues autonomously; line 36 over-generalized worktree usage for single-story work. | Aligned line 28 and Mechanism 3 (lines 49–53) to state that load-bearing path checks live in AGRO's harness audit checks and root `AGENTS.md` rules; clarified operator-decided proposed follow-up issues (line 39); clarified parallel isolated worktrees vs. single-story main checkout per `/worktrees` with a link to `/blog/daily-work-with-agro` (lines 55–59). |
+| P9-4 | P2 | `posts/compound-engineering.md:14-18` (at `a986c54`) | Opening deferred naming AGRO until line 26 and repeated `"The idea..."` and `"The post..."` stems. | Named **AGRO** and previewed the four mechanisms and two failure modes in lines 16–18 while trimming repetitive sentence stems. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-10 | `2026-10-08` update banner, Every/Klaassen personal narrative & `v0.18.1` GitHub permalinks | `posts/compound-engineering.md:10-12,14-24,39,45,77-79` | Preserved the `2026-10-08` Open Harness → AGRO update note, the author's first-person Every/Klaassen discovery story and "honest test" anecdote, and the pinned `v0.18.1` GitHub permalinks. Operator to decide if/when to refresh the `v0.18.1` links or fold the update banner. |
