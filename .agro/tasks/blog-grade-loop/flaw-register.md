@@ -72,3 +72,22 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-4 | Release `0.18.1` screenshots vs. `v0.24.0` walkthrough text | `posts/agro-getting-started.md:10,70` | Preserved the transparent `0.18.1` screenshot disclosure and `v0.24.0` version banner. Operator to decide if/when to recapture screenshots on a newer release or remove the version pin. |
+
+---
+
+## Post 4: `daily-work-with-agro`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P4-1 | P1 | `posts/daily-work-with-agro.md:77-82` (was `:78-80` at `89b2348`) | Raw `<video autoplay muted loop playsinline preload="none">` violated reduced-motion safety and lacked `controls`, `aria-label`, and fallback text; line 80 immediately duplicated the video poster image (`herdr-two-panes.png`). | Replaced with user-controlled `<video controls muted playsinline preload="metadata">` with `aria-label`, `<source>`, fallback text, and a 1-line italicized caption (removing the duplicate image). |
+| P4-2 | P1 | `posts/daily-work-with-agro.md:4,7` (was `:4,7-10` at `89b2348`) | Excerpt was 189 chars (exceeding 120–160 target), and legacy inline `author:` frontmatter dropped `author.url` in `BlogPosting` JSON-LD and header byline. | Tightened excerpt to 141 chars and normalized to `authors: ["ryan"]`. |
+| P4-3 | P1 | `posts/daily-work-with-agro.md:12,169-177` (was `:15,167-173` at `89b2348`) | Body lacked contextual onboarding bridges to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `https://console.mifune.dev`) and self-hosted AGRO (`curl` / `/docs/agro/intro`); Herdr and directory layout linked off-site to GitHub instead of `/docs/agro/*`, and `## Read more` omitted forward-journey posts. | Added intro self-host + Mifune Console (`Brain` + `Hands`) bridge on line 12, switched Herdr/directory-layout links to `/docs/agro/integrations/herdr` and `/docs/agro/agro-directory-layout`, and expanded `## Read more` (lines 169–177) with Brain + Hands, voice control, and pricing links. |
+| P4-4 | P2 | `posts/daily-work-with-agro.md:14,65,84` | Opening left parallel-checkout collision / self-approval pain implicit; `$WORKTREES_ROOT` and `$BASE` lacked inline definitions; line 84 (was `:82`) repeated "The skill ..." three times. | Made collision/self-approval pain explicit on line 14, defined `$WORKTREES_ROOT` and `$BASE` on line 65, and tightened `/herdr` prose on line 84. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-5 | `v0.24.0` version banner & `feat/88-us-004` real-session meta-example | `posts/daily-work-with-agro.md:10,26,75,140` | Preserved the `v0.24.0` pin banner and the real-session `feat/88-us-004` / `agro-console-blog-refresh` meta-example framing verbatim. Operator to decide if/when to refresh the version banner. |

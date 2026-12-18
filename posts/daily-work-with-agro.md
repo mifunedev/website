@@ -1,20 +1,17 @@
 ---
 title: "Daily work with AGRO: worktrees, Herdr panes, and planned delegation"
 date: "2026-10-18"
-excerpt: "A day inside an AGRO sandbox: clone a project, isolate each change in a worktree, run parallel agents in Herdr panes, and move a task from /council to /prd to /delegate to a green CI run."
+excerpt: "Inside an AGRO sandbox: isolate work in git worktrees, run parallel agents in Herdr panes, and ship from /council to /prd to /delegate to CI."
 categories: ["AGRO", "Workflow", "AI Agents", "Developer Guide"]
 coverImage: "/blog/daily-work-with-agro/cover.png"
-author:
-  name: "Ryan Eggleston"
-  picture: "https://avatars.githubusercontent.com/u/40816745?s=96&v=4"
-  linkedin: https://www.linkedin.com/in/ryan-eggleston
+authors: ["ryan"]
 ---
 
 > **As of AGRO v0.24.0.** AGRO releases often. If a command or a skill differs from this post, the [AGRO repository](https://github.com/mifunedev/agro) is the source of truth.
 
-This guide starts where the setup guides stop. You have a running sandbox, Herdr, and a coding harness. If you do not, read [Self-host AGRO](/blog/agro-getting-started) or [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console) first.
+This guide starts where the setup guides stop: you have a running sandbox, Herdr, and a coding harness. If you do not, self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` ([Self-host AGRO](/blog/agro-getting-started) · [AGRO docs](/docs/agro/intro)), or run AGRO **Brain** and **Hands** VMs on [Mifune Console](https://console.mifune.dev) with **12 free hours** and no credit card required, then Pay-As-You-Go from `$10` ([pricing](/pricing) · [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)).
 
-The workflow has one rule at its center: **the active session decides, and bounded workers implement.** The AGRO repository calls the active session the *advisor*. The advisor owns scope, plans, verification, and acceptance. A *worker* implements one assignment in its own worktree and never accepts its own result.
+The workflow prevents parallel agents from colliding in one checkout or silently approving their own work with one central rule: **the active session decides, and bounded workers implement.** The AGRO repository calls the active session the *advisor*. The advisor owns scope, plans, verification, and acceptance. A *worker* implements one assignment in its own worktree and never accepts its own result.
 
 This post follows that flow in order:
 
@@ -65,21 +62,26 @@ git worktree add -b <prefix>/<issue#>-<short-desc> \
   "$WORKTREES_ROOT/<prefix>/<issue#>-<short-desc>" $BASE
 ```
 
+Here `$WORKTREES_ROOT` is `.worktrees` inside the target repository, and `$BASE` is the base branch, such as `main`.
+
 A new worktree has no `node_modules`. When the worktree has a `package.json`, install dependencies in the worktree before you start work. After the pull request merges, ask the agent to clean up the merged worktree and keep any uncommitted work.
 
 ## 3. Run parallel agents in Herdr panes
 
-[Herdr](https://github.com/mifunedev/agro/blob/main/docs/integrations/herdr.md) is the interactive workspace of AGRO. It runs as a server inside the sandbox, so your panes survive a terminal disconnect. Detach with `Ctrl-b q`. Run `herdr` again to reattach.
+[Herdr](/docs/agro/integrations/herdr) is the interactive workspace of AGRO. It runs as a server inside the sandbox, so your panes survive a terminal disconnect. Detach with `Ctrl-b q`. Run `herdr` again to reattach.
 
 A Herdr session holds workspaces, tabs, and panes. Use one pane for each agent, test run, or development server. With the default keys, `Ctrl-b v` splits a pane side by side, and `Ctrl-b -` splits top and bottom. Run `herdr --default-config` to see every default binding. From a script, use `herdr pane split --current --direction right` or `--direction down`.
 
 The clip below is a real Herdr session in this sandbox. The left pane lists the worktrees of the task that produced this post: one integration branch and four story branches. The right pane opens in the `feat/88-us-004` worktree and reads the plan. A third pane checks the CLI version and lists the AGRO skills.
 
-<video src="/blog/daily-work-with-agro/herdr-panes.mp4" poster="/blog/daily-work-with-agro/herdr-two-panes.png" autoplay muted loop playsinline preload="none" style="width:100%;height:auto"></video>
+<video controls muted playsinline preload="metadata" poster="/blog/daily-work-with-agro/herdr-two-panes.png" aria-label="Herdr session showing task worktrees, feat/88-us-004 plan stories, and AGRO skills">
+  <source src="/blog/daily-work-with-agro/herdr-panes.mp4" type="video/mp4" />
+  Your browser does not support HTML5 video. The recording shows a Herdr session with task worktrees on the left, the feat/88-us-004 plan on the right, and AGRO CLI skills in a third pane.
+</video>
 
-![A Herdr session with two panes. The left pane lists four story worktrees and the feat/88 branches. The right pane, in the feat/88-us-004 worktree, shows the five user stories of the plan.](/blog/daily-work-with-agro/herdr-two-panes.png)
+*A Herdr session in this sandbox: task worktrees on the left, the `feat/88-us-004` plan stories on the right, and AGRO CLI skills in a third pane.*
 
-Herdr detects agents in panes without extra setup. The `/herdr` skill lets one agent inspect other panes from the command line. The skill drives the Herdr terminal workspace manager from the CLI inside the AGRO sandbox. The skill inspects and controls workspaces, tabs, panes, agents, and git worktrees over the Herdr socket API. The skill also reads or steers other running agents headlessly.
+Herdr detects agents in panes without extra setup. Through the `/herdr` skill, an agent drives the Herdr workspace manager from the sandbox CLI over the Herdr socket API to inspect and control workspaces, tabs, panes, agents, and git worktrees, and to read or steer other running agents headlessly.
 
 Two commands do most of the work:
 
@@ -166,8 +168,10 @@ If one condition is false, the pull request stays in draft.
 
 ## Read more
 
+- [Brain + Hands architecture](/blog/coding-agent-brain-and-hand): run always-on agents on a Brain VM and isolate heavy builds on Hands
+- [How I control coding agents by voice with Tailscale SSH](/blog/voice-control-coding-agents-tailscale-ssh): drive Herdr supervisor tabs remotely
+- [Mifune Console pricing](/pricing): start with 12 free hours (no credit card required), then Pay-As-You-Go from `$10`
+- [AGRO docs](/docs/agro/intro), [Herdr in AGRO](/docs/agro/integrations/herdr), and [Directory layout](/docs/agro/agro-directory-layout)
 - [Self-host AGRO](/blog/agro-getting-started)
 - [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)
-- [Herdr in AGRO](https://github.com/mifunedev/agro/blob/main/docs/integrations/herdr.md)
-- [Directory layout and shared skills](https://github.com/mifunedev/agro/blob/main/docs/agro-directory-layout.md)
 - [The canonical skills](https://github.com/mifunedev/agro/tree/main/.agro/skills)
