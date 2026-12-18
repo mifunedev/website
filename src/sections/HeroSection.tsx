@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import { monthlyPlansEnabled } from "@/config/features";
@@ -73,9 +73,17 @@ const InstallCommand = () => {
 const focusRingClassName =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
+const subscribeToNothing = () => () => {};
+
 const HeroSection = () => {
   const consoleCard = homeConsoleCard(monthlyPlansEnabled());
-  const reduceMotion = useReducedMotion() ?? false;
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const reduceMotion = hydrated && prefersReducedMotion;
   const [stageHost, setStageHost] = useState<HTMLElement | null>(null);
 
   return (
