@@ -795,3 +795,39 @@ Top gaps: C6 (0.008), C1 (0.007), C7 (0.006), C5 (0.006), C4 (0.006), C2 (0.006)
 Verified findings: none (minor P2 polish: non-overflowing Mermaid `aria-label`, `dateModified` schema parity, Console VM untrusted-code caveat on line 79, and `ED-11` tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.947 >= 0.900`, min criterion `C8 0.933 >= 0.800`, `C9 1.000`, zero P0/P1 flaws; advancing to Post 11 per advisor brief § 3.3).
+
+---
+
+# Post 11: `statusline-context-rot`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/statusline-context-rot.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `cd7facd602af5dda5c4408529063dafdfca799e7`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| statusline-context-rot-R0-G1 | 1 | 0.670 |
+| statusline-context-rot-R0-G2 | 1 | 0.644 |
+| statusline-context-rot-R0-G3 | 1 | 0.646 |
+
+```text
+n: 3
+mean: 0.653
+min: 0.644
+max: 0.670
+sd: 0.014
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.646`, max deviation `0.024 <= 0.050`).
+Mean per criterion: C1 0.860 · C2 0.807 · C3 0.450 · C4 0.600 · C5 0.603 · C6 0.893 · C7 0.880 · C8 0.660 · C9 0.250 · C10 0.000
+First-gap counts: C3 3/3
+Top gaps: C3 (0.066), C10 (0.060), C9 (0.045), C4 (0.040), C5 (0.040), C2 (0.027), C8 (0.027), C1 (0.017), C6 (0.013), C7 (0.012)
+Verified findings:
+- P1 (C4/C6/C1): `posts/statusline-context-rot.md:10` renders a duplicate `# Claude Code hides your context window. /statusline is the fix.` `<h1>` beneath the template's `<h1>` (`src/app/blog/[slug]/page.tsx:170-172`), and the body (`lines 1-139`) contains zero internal links.
+- P1 (C2): `posts/statusline-context-rot.md:95-103` has a comment/code boundary mismatch (`< 50`/`< 75` vs. `(( CTX > 50 ))`/`(( CTX > 75 ))`), breaks in bash integer arithmetic and `printf "%d"` if `used_percentage` is a float (needs `| floor` or `| round` in `jq`), and omits noting `jq` as a prerequisite.
+- P1 (C3/C5/C8): Despite tagging `"AGRO"` on line 5, the body (`lines 1-139`) never mentions `AGRO`, `Mifune Console`, `Brain`, or `Hands`, has zero contextual onboarding bridge (self-host `curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker` / `/docs/agro/intro`, or Mifune Console `12 free hours`, Pay-As-You-Go from `$10`, `/pricing`), and ends with zero curated links to related posts or docs.
+- P2 (C1/C5/C7): "Ralph loops" on line 12 lacks a 4-word inline gloss; `colour-coded` (line 84) vs. `colors` (line 137) mixes UK/US spelling; lacks a compact Tiny/Lazy/Full comparison table.
+- P1 (C10/C9): No `statusline-context-rot` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.653 < 0.900` and P1 findings present)

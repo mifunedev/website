@@ -1,0 +1,17 @@
+grader: statusline-context-rot-R0-G3
+score: 0.646
+C1: 0.850 — Title, 135-char excerpt, and opening paragraphs (`posts/statusline-context-rot.md:2-18`) state the context-rot problem and `/statusline` fix immediately, with minor drag from a duplicate `<h1>` on line 10 and undefined "Ralph loops" jargon.
+C2: 0.800 — Zero AGRO/Console docs or pricing drift and accurate Claude Code `/statusline` JSON schema, but the bash script (`posts/statusline-context-rot.md:95-103`) has a `< 50`/`< 75` vs. `> 50`/`> 75` boundary mismatch, breaks on float percentages in `(( CTX > 50 ))`/`printf "%d"`, and omits the `jq` prerequisite.
+C3: 0.450 — Generic template CTA and Next steps strip render (`src/app/blog/[slug]/page.tsx:301-338`), but `posts/statusline-context-rot.md:1-139` has zero contextual links to AGRO self-hosting (`curl`, `/docs/agro/intro`) or Mifune Console (`12 free hours`, no card, `/pricing`).
+C4: 0.600 — Frontmatter (`title`, 135-char `excerpt`, `categories`, `date`, verified `coverImage`, `authors`), canonical URL, and `BlogPosting`/`BreadcrumbList` JSON-LD are valid, but line 10 duplicates the template `<h1>` (`src/app/blog/[slug]/page.tsx:170-172`) and the body contains zero internal links.
+C5: 0.550 — Strong declarative `/statusline` explanation and 7-row field table (`posts/statusline-context-rot.md:20-22,119-127`), but zero mentions of canonical entities (`AGRO`, `Mifune Console`, `Brain`, `Hands`) in the body despite tagging `"AGRO"` on line 5.
+C6: 0.900 — Shared template delivers high-contrast typography, reading time, 4-item "On this page" TOC, copyable code blocks, responsive table wrapper, `44px+` touch targets, and reduced-motion safety (`src/app/blog/[slug]/page.tsx:146-270`, `src/components/ui/MarkdownContent.tsx:81-238`); only the duplicate body `<h1>` at line 10 mars layout hierarchy.
+C7: 0.880 — Crisp 1–3 sentence paragraphs, strong H2/H3 signposting, and code-first pacing, with only a minor `colour-coded` vs. `colors` spelling mismatch (`posts/statusline-context-rot.md:84,137`) and duplicate line-10 heading.
+C8: 0.650 — Template renders automated 3-card "Keep reading" and "Next steps" links (`src/app/blog/[slug]/page.tsx:273-336`), but the article body ends abruptly at line 139 with zero curated links to related posts or docs.
+C9: 0.250 — Shared template entries in `.agro/tasks/blog-grade-loop/flaw-register.md:7-13` match `cd7facd`, but Post 11 (`statusline-context-rot`) has no pinned-SHA entry or grounded current-state citations in `flaw-register.md` (which ends at line 209, Post 10).
+C10: 0.000 — `.agro/tasks/blog-grade-loop/flaw-register.md:1-209` has zero flaw callouts (`P0`/`P1`/`P2`) and zero open operator-owned editorial decisions recorded for Post 11 (`statusline-context-rot`).
+top_gaps:
+1. C3 — `posts/statusline-context-rot.md:131-139` lacks any contextual onboarding bridge connecting Claude Code `/statusline` to self-hosting AGRO (`curl` / `/docs/agro/intro`) or evaluating Mifune Console (`12 free hours`, no card, `$10` PAYG on `/pricing`).
+2. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md:205-209` omits Post 11 entirely, leaving verified flaws (duplicate `<h1>` at `:10`, zero internal links, bash float/threshold bug at `:95-103`) and operator editorial decisions unlogged.
+3. C5 — `posts/statusline-context-rot.md:1-139` never mentions canonical entities `AGRO`, `Mifune Console`, `Brain`, or `Hands` in the body despite the `"AGRO"` frontmatter category (`:5`), severing AEO entity linkage.
+citation_errors: none
