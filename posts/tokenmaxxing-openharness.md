@@ -17,7 +17,9 @@ The obvious lesson: tokens are not output. A leaderboard that rewards the person
 
 But the opposite lesson is also wrong. "Tokenmaxxing is dead" becomes nonsense if the phrase means "stop spending frontier tokens." The useful version is narrower. Spend the expensive tokens where the tokens improve the harness, not where the tokens become the scoreboard.
 
-For engineers building agent workflows, **AGRO** puts that rule into a five-part routing split: Codex `xhigh` for comparison, Pi for implementation, Hermes for memory-heavy workflows, Claude for audit and durable memory, and Haiku-class models for bounded cleanup. You can self-host open-source AGRO with `curl -fsSL https://agro.sh/install.sh | sh` (see the [AGRO intro docs](/docs/agro/intro)), or run persistent Brain and Hands sandboxes on [Mifune Console](https://console.mifune.dev) starting with 12 free hours (no credit card required) and Pay-As-You-Go from $10 on [/pricing](/pricing).
+For engineers building agent workflows, **AGRO** puts that rule into a five-part routing split: Codex `xhigh` for comparison, Pi for implementation, Hermes for memory-heavy workflows, Claude for audit and durable memory, and Haiku-class models for bounded cleanup.
+
+You can self-host open-source AGRO via the [AGRO intro docs](/docs/agro/intro) (`curl -fsSL https://mifune.dev/install.sh | bash`), or run persistent **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev) — personal accounts get 12 free hours on the free tier (no credit card required), with Pay-As-You-Go top-ups from $10 on [Mifune Console pricing](/pricing).
 
 ## Bad tokenmaxxing
 
@@ -159,13 +161,14 @@ I want this version of tokenmaxxing. The goal is not maximum token burn as a met
 If you want to run this split on your own machine, self-host open-source AGRO with a single command and follow the [AGRO intro docs](/docs/agro/intro):
 
 ```bash
-curl -fsSL https://agro.sh/install.sh | sh
+curl -fsSL https://mifune.dev/install.sh | bash
 ```
 
-If you want persistent cloud sandboxes without managing host infrastructure, start on [Mifune Console](https://console.mifune.dev). Mifune Console gives you persistent **Brain** nodes (your projects, history, and orchestration) and **Hands** nodes (isolated worker sandboxes for builds and agent runs). Every account starts with **12 free hours** with no credit card required, followed by Pay-As-You-Go from **$10**—see full details on [/pricing](/pricing).
+If you want persistent cloud sandboxes without managing host infrastructure, start on [Mifune Console](https://console.mifune.dev). Mifune Console gives you persistent **Brain** nodes (your projects, history, and orchestration) and **Hands** nodes (isolated worker sandboxes for builds and agent runs). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required) and scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
 
 Continue reading:
 
+- [Getting started with AGRO](/blog/agro-getting-started)
 - [Daily work with AGRO](/blog/daily-work-with-agro)
 - [Compound engineering](/blog/compound-engineering)
 - [Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth)
