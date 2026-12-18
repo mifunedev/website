@@ -4,21 +4,18 @@ date: "2026-10-18"
 excerpt: "Sign in to Mifune Console with GitHub, create a free n4 node, connect from the browser, install a coding agent, and manage nodes from the agro CLI."
 categories: ["Mifune Console", "AGRO", "Developer Guide"]
 coverImage: "/blog/run-agro-on-mifune-console/cover.png"
-author:
-  name: "Ryan Eggleston"
-  picture: "https://avatars.githubusercontent.com/u/40816745?s=96&v=4"
-  linkedin: https://www.linkedin.com/in/ryan-eggleston
+authors: ["ryan"]
 ---
 
 > **As of Mifune Console v1.26.0 and AGRO v0.24.0.** Both products release often. Check the linked docs when a step does not match what you see.
 
-Mifune Console is the control plane for dedicated AGRO nodes. You pick a node spec, and the Console creates a dedicated cloud VM for you. The node then builds its own workspace: it installs the `agro` CLI, creates an AGRO workspace, and adds the browser apps and tools that you select.
+Mifune Console gives you a dedicated cloud VM for persistent coding-agent workspaces without host Docker or VM setup. You pick a node spec, and the Console creates the VM. The node installs the `agro` CLI, builds an AGRO workspace, and adds the browser apps and tools that you select. Every new account starts with **12 free hours** and no credit card required, with Pay-As-You-Go from `$10` afterward ([Mifune Console pricing](/pricing)).
 
-This guide takes you from sign-in to a running node, then shows the same work from the `agro` CLI. To run AGRO on your own machine or VM instead, read [Self-host AGRO](/blog/agro-getting-started).
+This guide takes you from sign-in to a running node, then shows the same work from the `agro` CLI. To self-host AGRO on your own machine or VM instead, run `curl -fsSL https://mifune.dev/install.sh | bash`, or read [Self-host AGRO](/blog/agro-getting-started) and the [AGRO docs](/docs/agro/intro).
 
 ## 1. Sign in with GitHub
 
-Open [https://console.mifune.dev](https://console.mifune.dev) and select **Continue with GitHub**. Your first GitHub sign-in creates your account. There is no separate sign-up form.
+Open [Mifune Console](https://console.mifune.dev) and select **Continue with GitHub**. Your first GitHub sign-in creates your account. There is no separate sign-up form.
 
 <img src="/blog/run-agro-on-mifune-console/console-sign-in.png" alt="The Mifune Console sign-in card with the Continue with GitHub button" width="560" height="330" />
 
@@ -26,7 +23,9 @@ Mifune Console is in a closed beta with operator review. Expect rough edges and 
 
 The free tier belongs to your personal context. If you also belong to an organization, use the context switcher in the sidebar to select your personal context before you create a free node. In an organization context, the create form shows "The free tier is not available for this account."
 
-## 2. Know the free-tier terms
+## 2. Free-tier terms and Pay-As-You-Go pricing
+
+### Free-tier limits (12 starter hours)
 
 The free tier lets you try a node without a card during the closed beta. The terms are:
 
@@ -39,6 +38,8 @@ The free tier lets you try a node without a card during the closed beta. The ter
 - When the 12-hour starter allowance runs out, cutoff pause pauses each running free node. A pause keeps the node's files. No process state and no memory state survive a pause.
 - A paused free node keeps its workspace for **7 days** at $0 paused storage. After 7 days without a resume, the Console deletes the files.
 - A paused free node still counts toward the limit of two. Destroy a free node to free its place. Manual snapshots are paid-only.
+
+### Pay-As-You-Go wallets and node specs
 
 Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet. **Pay-As-You-Go** packs (**$10, $25, $50, $75, $100, $250, or $500**) serve solo developers, small teams, agencies, and orgs, with no monthly commitment. An org scales across multiple brains and invited members with one shared wallet. PAYG uses a non-expiring wallet with manual snapshots. Each paid node gets 3 free paused days each UTC calendar month.
 
@@ -54,6 +55,8 @@ After the free paused days, the whole paused disk costs $0.14 per GB-month in wa
 | `n16` | 4 | 16 GB | 25 GB SSD | $0.1888 | $0.0070 | $0.1958 |
 | `n32` | 8 | 32 GB | 25 GB SSD | $0.3706 | $0.0070 | $0.3776 |
 | `n64` | 8 | 64 GB | 25 GB SSD | $0.4613 | $0.0070 | $0.4683 |
+
+### Monthly ceiling and extra disk
 
 An `n8` node that runs without a stop costs $55.04 for 730 hours. A 31-day month has 744 hours. For a 31-day month, the `n8` node costs $56.00 because of the monthly ceiling.
 
@@ -77,7 +80,10 @@ On the **Nodes** page, select **Create node**. The form has these parts:
 
 For this guide, select the **Brain** role, keep **Agro** and **Docker**, select the `n4` size, and name the node. Then select **Create free node**.
 
-<video src="/blog/run-agro-on-mifune-console/create-free-node.mp4" poster="/blog/run-agro-on-mifune-console/create-free-node-poster.png" autoplay muted loop playsinline preload="none" width="1032" height="720" aria-label="Filling the free node form: the Brain role, the node name, then Create free node"></video>
+<video controls muted playsinline preload="metadata" poster="/blog/run-agro-on-mifune-console/create-free-node-poster.png" width="1032" height="720" aria-label="Filling the free node form: the Brain role, the node name, then Create free node">
+  <source src="/blog/run-agro-on-mifune-console/create-free-node.mp4" type="video/mp4" />
+  Your browser does not support HTML5 video. The recording walks through selecting Free billing, the Brain role, Agro and Docker tools, the n4 size, and selecting Create free node.
+</video>
 
 The node page opens at once and shows the status. The capture node for this guide went from **Bootstrapping** to **Running** in less than a minute. A cold build can take longer.
 
@@ -96,12 +102,11 @@ The node page shows a **Connect** card with one tile for each way in. A brain sh
 
 - **Terminal**: the browser terminal (Ghostty). The terminal runs on a persistent zmx session, so a closed tab does not end your shell.
 - **Editor**: the browser editor (code-server).
-- **T3**: agent chat in the browser.
-- **Mobile**: T3 on your phone, after you pair it.
+- **T3**: opens a menu with **Web** (T3 Code agent chat in your browser) and **Mobile** (T3 on your phone over your tailnet). Pair your phone first. The `v1.26.0` screenshot below shows the earlier tile layout with **Mobile** as a separate tile.
 - **Desktop**: the remote desktop, after you set it up.
 - **SSH**: a connection from your own terminal.
 
-A hand shows only **Terminal**, **Desktop**, and **SSH**.
+A hand shows the **Terminal**, **Editor**, **Desktop**, and **SSH** tiles (see [Connect to a node](/docs/console/connect)).
 
 <img src="/blog/run-agro-on-mifune-console/connect-menu.png" alt="The Connect card of a brain with the Terminal, Editor, T3, Mobile, Desktop, and SSH tiles" width="1024" height="720" />
 
@@ -124,7 +129,7 @@ The install puts the CLI under `~/.local` and prints the command that starts the
 
 Replace `claude-code` with any id from `agro harness list`, such as `codex` or `pi`. You can install two or more agents on one node. They work side by side in the same workspace. Start the agent and sign in to your AI provider with your own account.
 
-[Harnesses overview](https://github.com/mifunedev/agro/blob/main/docs/harnesses/overview.md) describes each harness and the install flags.
+[Harnesses overview](/docs/agro/harnesses/overview) describes each harness and the install flags.
 
 ## 6. Manage nodes from the `agro` CLI
 
@@ -188,7 +193,9 @@ From the CLI, run `agro node list` again to confirm that the node is gone.
 
 ## Further reading
 
-- [Lifecycle commands: `agro auth` and `agro node`](https://github.com/mifunedev/agro/blob/main/docs/lifecycle-commands.md)
-- [Harnesses overview](https://github.com/mifunedev/agro/blob/main/docs/harnesses/overview.md)
-- [Self-host AGRO](/blog/agro-getting-started)
-- [Pricing](/pricing)
+- [Daily work with AGRO](/blog/daily-work-with-agro): worktrees, Herdr panes, and `/council` → `/prd` → `/delegate`
+- [Brain + Hands architecture](/blog/coding-agent-brain-and-hand): separate always-on agent sessions from forked or paused Hands
+- [How I control coding agents by voice with Tailscale SSH](/blog/voice-control-coding-agents-tailscale-ssh): drive a Console Brain remotely
+- [Console docs: Nodes](/docs/console/nodes), [Connect to a node](/docs/console/connect), and [Billing](/docs/console/billing)
+- [AGRO lifecycle commands](/docs/agro/lifecycle-commands) and [Harnesses overview](/docs/agro/harnesses/overview)
+- [Self-host AGRO](/blog/agro-getting-started) and [Mifune Console pricing](/pricing)

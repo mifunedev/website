@@ -91,3 +91,23 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-5 | `v0.24.0` version banner & `feat/88-us-004` real-session meta-example | `posts/daily-work-with-agro.md:10,26,75,140` | Preserved the `v0.24.0` pin banner and the real-session `feat/88-us-004` / `agro-console-blog-refresh` meta-example framing verbatim. Operator to decide if/when to refresh the version banner. |
+
+---
+
+## Post 5: `run-agro-on-mifune-console`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P5-1 | P1 | `posts/run-agro-on-mifune-console.md:105-109` (was `:99-104` at `aba8104`) | Connect card list separated **Mobile** from **T3** and omitted **Editor** from Hands, drifting from `content/docs/console/connect.md:13,19`. | Updated **T3** to describe its **Web** + **Mobile** menu (with a transparent note on the earlier `v1.26.0` screenshot) and updated Hands to list **Terminal**, **Editor**, **Desktop**, and **SSH** with a link to `/docs/console/connect`. |
+| P5-2 | P1 | `posts/run-agro-on-mifune-console.md:83-86` (was `:80` at `aba8104`) | Raw `<video autoplay muted loop playsinline preload="none">` violated reduced-motion safety and lacked `controls` and HTML5 fallback text. | Replaced with `<video controls muted playsinline preload="metadata">` with `<source type="video/mp4" />` and fallback text. |
+| P5-3 | P1 | `posts/run-agro-on-mifune-console.md:7,18` (was `:7-10,21` at `aba8104`) | Legacy inline `author:` frontmatter dropped `author.url` in `BlogPosting` JSON-LD and header byline; line 21 used a raw URL anchor. | Normalized to `authors: ["ryan"]` (line 7) and descriptive `[Mifune Console](https://console.mifune.dev)` anchor (line 18). |
+| P5-4 | P1 | `posts/run-agro-on-mifune-console.md:12-14,194-201` (was `:15-17,127,189-194` at `aba8104`) | Opening deferred the `12 free hours` / no-card hook to Section 2; docs links pointed off-site to GitHub instead of `/docs/agro/*` and `/docs/console/*`; `## Further reading` omitted forward-journey posts and self-host `curl`. | Surfaced `12 free hours`, `$10` PAYG, and self-host `curl` in lines 12–14; switched docs links to on-site `/docs/agro/harnesses/overview`, `/docs/agro/lifecycle-commands`, and `/docs/console/*`; expanded `## Further reading` (lines 194–201). |
+| P5-5 | P2 | `posts/run-agro-on-mifune-console.md:26-68` | Section 2 bundled free-tier limits, PAYG wallets/specs, and `n8` monthly ceiling under one free-tier heading without `###` subheadings. | Renamed heading to `## 2. Free-tier terms and Pay-As-You-Go pricing` and added three `###` subheadings while keeping every pricing figure verbatim. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-6 | `v1.26.0` / `v0.24.0` version banner & earlier Connect-card screenshot | `posts/run-agro-on-mifune-console.md:10,105,111` | Preserved the `v1.26.0` / `v0.24.0` pin banner and `connect-menu.png` screenshot (with an inline note that the screenshot reflects the earlier separate **Mobile** tile layout). Operator to decide if/when to recapture `connect-menu.png` and refresh the version pin. |
