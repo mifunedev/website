@@ -1,0 +1,17 @@
+grader: four-words-multi-agent-R0-G3
+score: 0.654
+C1: 0.850 — Title, 141-char excerpt, and opening paragraphs (`posts/four-words-multi-agent.md:2-20`) deliver a crisp, authentic engineering hook, though the opening does not preview the AGRO worked example and sits below a duplicate H1 (`:10`).
+C2: 0.900 — Zero docs-drift or pricing-drift issues and accurate AGRO details (`:73-77` match `content/docs/glossary.md:31,37,51,61`), with only minor precision room to distinguish the post's general "Harness" from AGRO's "coding harness" (`glossary.md:11`) and note Mifune Console VM sandboxes.
+C3: 0.450 — Only the generic template "Next steps" strip (`src/app/blog/[slug]/page.tsx:301-333`) and `CTASection` (`:338`) exist; the article body (`posts/four-words-multi-agent.md:69-82`) has zero self-host install commands, docs links, or Mifune Console (`12 free hours`, `/pricing`) bridges.
+C4: 0.550 — Valid frontmatter, 141-char excerpt, existing cover image, canonical URL, and `BlogPosting`/`BreadcrumbList` JSON-LD, but `posts/four-words-multi-agent.md:10` creates a duplicate `<h1>` below `src/app/blog/[slug]/page.tsx:170-172` and the body contains zero internal links.
+C5: 0.620 — Four crisp declarative `##` role definitions and a 4-bullet AGRO mapping aid extraction, but the post lacks a quick-reference comparison table, omits canonical `Mifune Console`/`Brain`/`Hands` entities, and uses a conversational heading at `:46`.
+C6: 0.850 — The shared template (`page.tsx`, `MarkdownContent.tsx`, `MermaidDiagram.tsx`) provides light/dark parity, reading time, jump nav, `44px+` touch targets, and responsive Mermaid rendering, marred only by the duplicate `<h1>` title at `posts/four-words-multi-agent.md:10`.
+C7: 0.850 — Short (~450 words), crisp 2–4 sentence paragraphs and a clean Mermaid diagram make scanning effortless, with minor deductions for repetitive noun-led sentences (`:24-38`) and unlinked references (`:73-77`).
+C8: 0.550 — The template surfaces 3 "Keep reading" cards and "Next steps" (`page.tsx:273-333`), but `posts/four-words-multi-agent.md:1-82` includes zero in-body related-post, docs, or pricing links.
+C9: 0.250 — `.agro/tasks/blog-grade-loop/flaw-register.md` ends at Post 9 (`:190`) with no Post 10 pinned-SHA citations yet, and the post's current-state AGRO claims (`:73-77`) lack doc links or pinned grounding.
+C10: 0.150 — `.agro/tasks/blog-grade-loop/flaw-register.md` contains no Post 10 section logging verified `P0`/`P1`/`P2` flaws (duplicate H1, zero internal links, missing onboarding bridge, missing AEO table) or open operator editorial decisions.
+top_gaps:
+1. C3 — `posts/four-words-multi-agent.md:69-82` lacks any contextual onboarding bridge (self-host `curl` / `agro sandbox install docker` + `/docs/agro/intro`, or Mifune Console `Brain`/`Hands` with `12 free hours`, Pay-As-You-Go from `$10`, and `/pricing`).
+2. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md:190` omits a Post 10 (`four-words-multi-agent`) section separating autonomous `P0`/`P1`/`P2` fixes from operator-owned editorial decisions (update banner, first-person whiteboard narrative, general "Harness" framing).
+3. C4 — `posts/four-words-multi-agent.md:10` renders a duplicate `#` `<h1>` beneath `src/app/blog/[slug]/page.tsx:170-172`, and `posts/four-words-multi-agent.md:1-82` has zero internal links.
+citation_errors: none

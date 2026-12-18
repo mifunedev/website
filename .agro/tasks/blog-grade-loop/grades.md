@@ -728,3 +728,38 @@ Top gaps: C3 (0.008), C5 (0.007), C1 (0.007), C7 (0.007), C2 (0.007), C6 (0.006)
 Verified findings: none (minor P2 polish: optional mid-article docs cue, narrative `## A note on the name` heading, closing line below `### Related reading`, and `ED-10` tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.943 >= 0.900`, min criterion `C5 0.927 >= 0.800`, zero P0/P1 flaws; advancing to Post 10 per advisor brief § 3.3).
+
+---
+
+# Post 10: `four-words-multi-agent`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/four-words-multi-agent.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `30a016d23d45cd2cbf09337a2146120e217eb1d8`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| four-words-multi-agent-R0-G1 | 1 | 0.649 |
+| four-words-multi-agent-R0-G2 | 1 | 0.633 |
+| four-words-multi-agent-R0-G3 | 1 | 0.654 |
+
+```text
+n: 3
+mean: 0.645
+min: 0.633
+max: 0.654
+sd: 0.011
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.649`, max deviation `0.016 <= 0.050`).
+Mean per criterion: C1 0.807 · C2 0.867 · C3 0.433 · C4 0.550 · C5 0.640 · C6 0.850 · C7 0.800 · C8 0.600 · C9 0.317 · C10 0.117
+First-gap counts: C3 3/3
+Top gaps: C3 (0.068), C10 (0.053), C4 (0.045), C9 (0.041), C5 (0.036), C8 (0.032), C1 (0.023), C7 (0.020), C2 (0.019), C6 (0.018)
+Verified findings:
+- P1 (C4/C6/C1): `posts/four-words-multi-agent.md:10` renders a duplicate `# Four words that made multi-agent click...` `<h1>` beneath the template's `<h1>` (`src/app/blog/[slug]/page.tsx:170-172`), and the body (`lines 1-82`) contains zero internal links.
+- P1 (C3/C8): `posts/four-words-multi-agent.md:69-82` lacks a copyable self-host install block (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`), omits any contextual Mifune Console bridge (`Brain` + `Hands` nodes, `12 free hours` on the personal free tier after access review, no card, Pay-As-You-Go from `$10`, `/pricing`, `/docs/console/nodes`), and ends with zero links to docs, glossary, or related posts.
+- P1 (C5/C2/C7): Missing a 4-role quick-reference summary table and canonical `Mifune Console`/`Brain`/`Hands` mapping; line 76 does not disambiguate the post's general `"Harness"` role from AGRO's `coding harness` (`content/docs/glossary.md:11`) vs. `/delegate` worker; repetitive noun-led sentence starts across lines 24–38.
+- P1 (C10/C9): No `four-words-multi-agent` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.645 < 0.900` and P1 findings present)
