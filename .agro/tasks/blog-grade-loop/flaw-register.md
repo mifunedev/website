@@ -188,3 +188,22 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-10 | `2026-10-08` update banner, Every/Klaassen personal narrative & `v0.18.1` GitHub permalinks | `posts/compound-engineering.md:10-12,14-24,39,45,77-79` | Preserved the `2026-10-08` Open Harness → AGRO update note, the author's first-person Every/Klaassen discovery story and "honest test" anecdote, and the pinned `v0.18.1` GitHub permalinks. Operator to decide if/when to refresh the `v0.18.1` links or fold the update banner. |
+
+---
+
+## Post 10: `four-words-multi-agent`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P10-1 | P1 | `posts/four-words-multi-agent.md:10` (at `30a016d`) | Duplicate `# Four words that made multi-agent click...` `<h1>` in the markdown body clashed with the template's `<h1>` (`src/app/blog/[slug]/page.tsx:170-172`), and the body had zero internal links. | Removed the duplicate body `<h1>` (shifting the update note to lines 10–12) and added descriptive internal links across lines 76–107. |
+| P10-2 | P1 | `posts/four-words-multi-agent.md:89-107` (was `:69-82` at `30a016d`) | Post ended with zero self-host `curl` install snippet, zero docs/glossary links, no contextual Mifune Console bridge (`Brain`/`Hands`, `12 free hours`, Pay-As-You-Go from `$10`, `/pricing`), and zero related-post links. | Added `## Try it and where to go next` (lines 89–107) with a copyable `bash` block (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`, lines 93–96), `[AGRO intro docs](/docs/agro/intro)` + `[AGRO glossary](/docs/glossary)` + Mifune Console (`12 free hours` after access review, no card, `$10` PAYG on `[Mifune Console pricing](/pricing)`, lines 98–100), and four curated `### Related reading` posts (lines 102–107), keeping the closing challenge prose ahead of the CTA (lines 85–87). |
+| P10-3 | P1 | `posts/four-words-multi-agent.md:18-25,76-81` (was `:20,73-76` at `30a016d`) | Missing a 4-role quick-reference summary table and canonical `Mifune Console`/`Brain`/`Hands` mapping; line 76 did not disambiguate the post's general `"Harness"` role from AGRO's `coding harness` vs. `/delegate` worker. | Previewed AGRO on line 18, added a 4-row AEO summary table (`Role` / `Job` / `Can touch code directly?` / `Example in AGRO`, lines 20–25), added Mifune Console `Brain`/`Hands` cloud VM mapping (`[Console nodes docs](/docs/console/nodes)`, line 79), and disambiguated general `"Harness"` vs. AGRO `coding harness` + `/delegate` worker (line 81). |
+| P10-4 | P2 | `posts/four-words-multi-agent.md:27-49` (was `:22-45` at `30a016d`) | Consecutive repeated noun-led sentence starts across the four role definitions (e.g., 7× `"A/The sandbox"` in lines 30–32) slowed scanning. | Lightly smoothed consecutive sentence stems across lines 27–49 while preserving every bolded principle and crisp definition. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-11 | `2026-10-08` update banner, whiteboard first-person narrative & general `"Harness"` terminology | `posts/four-words-multi-agent.md:10-12,14-18,45-49,85-87` | Preserved the `2026-10-08` Open Harness → AGRO update note, the author's first-person whiteboard story and closing challenge, and the general `"Harness"` leaf-role framing (with an inline disambiguation against AGRO's `coding harness` on line 81). Operator to decide if/when to fold the update banner. |
