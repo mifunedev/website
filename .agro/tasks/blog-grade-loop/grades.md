@@ -560,3 +560,39 @@ Top gaps: C7 (0.009), C1 (0.006), C5 (0.006), C6 (0.006), C2 (0.005), C3 (0.005)
 Verified findings: none (minor P2 polish: mild STE noun repetition on lines 14–28, line 22 omitting "after access review", and `ED-8` tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.953 >= 0.900`, min criterion `C7 0.913 >= 0.800`, zero P0/P1 flaws; advancing to Post 8 per advisor brief § 3.3).
+
+---
+
+# Post 8: `containers-microvms-vms`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/containers-microvms-vms.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `src/components/ui/MermaidDiagram.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `6a4ba3e9b3003fbc307cb0295fcf3ecd4e774a0b`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| containers-microvms-vms-R0-G1 | 1 | 0.668 |
+| containers-microvms-vms-R0-G2 | 1 | 0.631 |
+| containers-microvms-vms-R0-G3 | 1 | 0.690 |
+
+```text
+n: 3
+mean: 0.663
+min: 0.631
+max: 0.690
+sd: 0.030
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.668`, max deviation `0.037 <= 0.050`).
+Mean per criterion: C1 0.860 · C2 0.767 · C3 0.483 · C4 0.717 · C5 0.683 · C6 0.893 · C7 0.650 · C8 0.717 · C9 0.333 · C10 0.083
+First-gap counts: C3 3/3
+Top gaps: C3 (0.062), C10 (0.055), C9 (0.040), C7 (0.035), C2 (0.033), C5 (0.032), C4 (0.028), C8 (0.023), C1 (0.017), C6 (0.013)
+Verified findings:
+- P1 (C2/C9): `posts/containers-microvms-vms.md:126` claims AGRO lists MicroSandbox in its runtime catalog as a planned microVM runtime, contradicting AGRO's current `docs/runtimes/overview.md:41-52` (Docker is the only runtime; any other runtime exits 1 with `unknown runtime "<runtime>" — the only runtime is docker`). Also line 130 loosely says "Docker as its only dependency" (host prerequisites are Docker, Git, and Node 22+).
+- P1 (C3/C8): `posts/containers-microvms-vms.md:128-134` recommends an always-on VM host and ends with `## Try it` without bridging to Mifune Console (`Brain` + `Hands` nodes, `12 free hours` on the personal free tier after access review, no card, Pay-As-You-Go from `$10`, `/pricing`, `/docs/console/nodes`) or giving the canonical self-host command `curl -fsSL https://mifune.dev/install.sh | bash`, and links zero related blog posts.
+- P1 (C4): `posts/containers-microvms-vms.md:4` excerpt is 212 chars (exceeding 120–160 target).
+- P1 (C5/C6/C7): Six dense multi-sentence paragraphs (`lines 16, 60, 67, 75, 126, 130`), blank first header cell in the comparison table (`line 87`), inline CLI commands instead of copyable fenced blocks (`lines 60, 130`), and missing canonical `Mifune Console`/`Brain`/`Hands` entities.
+- P1 (C10/C9): No `containers-microvms-vms` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.663 < 0.900` and P1 findings present)
