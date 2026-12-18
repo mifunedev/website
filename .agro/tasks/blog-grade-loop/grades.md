@@ -696,3 +696,35 @@ Verified findings:
 - P1 (C10/C9): No `compound-engineering` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.679 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/compound-engineering.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `6a8076c9efc6c3ca9b572ab270c31bce49c4c694`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Named AGRO and previewed the four mechanisms and two failure modes in lines 16–18 while trimming repetitive sentence stems; added a 4-row AEO summary table (lines 30–35) and converted the four mechanisms and two failure modes into `###` subheadings with crisp paragraphs; aligned Mechanism 3 pointer accuracy, operator-decided proposed follow-up issues, and parallel isolated worktrees vs. single-story main checkout; upgraded `## Try it and where to go next` with a copyable `bash` block (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`), Mifune Console (`Brain` + `Hands` nodes, `12 free hours`, `$10` PAYG, `/pricing`), and four curated related posts; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| compound-engineering-R1-G1 | 1 | 0.944 |
+| compound-engineering-R1-G2 | 1 | 0.929 |
+| compound-engineering-R1-G3 | 1 | 0.956 |
+
+```text
+n: 3
+mean: 0.943
+min: 0.929
+max: 0.956
+sd: 0.014
+mean_prev: 0.679
+sd_prev: 0.007
+spread: 0.014
+delta: 0.264
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.944`, max deviation `0.015 <= 0.050`).
+Mean per criterion: C1 0.940 · C2 0.953 · C3 0.937 · C4 0.943 · C5 0.927 · C6 0.947 · C7 0.933 · C8 0.967 · C9 0.953 · C10 0.933
+First-gap counts: C3 1/3, C5 1/3, C6 1/3
+Top gaps: C3 (0.008), C5 (0.007), C1 (0.007), C7 (0.007), C2 (0.007), C6 (0.006), C4 (0.006), C10 (0.004), C9 (0.003), C8 (0.002)
+Verified findings: none (minor P2 polish: optional mid-article docs cue, narrative `## A note on the name` heading, closing line below `### Related reading`, and `ED-10` tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.943 >= 0.900`, min criterion `C5 0.927 >= 0.800`, zero P0/P1 flaws; advancing to Post 10 per advisor brief § 3.3).
