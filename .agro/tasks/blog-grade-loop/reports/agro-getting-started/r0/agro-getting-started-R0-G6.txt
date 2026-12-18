@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G6
+score: 0.734
+C1: 0.850 — Clear title, 153-char excerpt, and crisp opening deliver the takeaway quickly; version disclaimer precedes the hook and problem framing is mild.
+C2: 0.920 — Commands, paths, and media assets are accurate for AGRO v0.24.0 and pass drift guards; minor imprecision on Node 20 vs. Node 22+ and 0.18.1 screenshots.
+C3: 0.650 — Strong self-host install and docs path, but article body omits Mifune Console evaluation details (12 free hours, no card, PAYG from $10) and /pricing link.
+C4: 0.820 — Strong metadata, 153-char excerpt, valid coverImage, and heading hierarchy, but legacy inline author: frontmatter drops author.url from BlogPosting JSON-LD.
+C5: 0.720 — Declarative STE definitions and numbered how-to headings aid extraction, but it lacks a quick-reference lifecycle or self-host-vs-Console comparison table.
+C6: 0.720 — Shared template ergonomics are strong, but raw autoplay loop <video> lacks controls/reduced-motion handling and the 12-item TOC double-numbers steps off-by-one.
+C7: 0.900 — Crisp, scannable STE prose with short paragraphs, clear host-vs-sandbox signposting, and clean links; Step 6 media stack is slightly dense.
+C8: 0.850 — Template surfaces related posts and Next steps strip alongside a good Where to go next list, missing only the direct sequel /blog/daily-work-with-agro and /pricing.
+C9: 0.250 — Post asset paths match 609a086 and shared-template entries exist, but flaw-register.md has no section or pinned-SHA citations for agro-getting-started yet.
+C10: 0.200 — Shared-template flaws are logged, but flaw-register.md omits all agro-getting-started-specific flaws and operator editorial decisions (e.g., 0.18.1 screenshots).
+top_gaps:
+1. C10 — Add a dedicated agro-getting-started section to flaw-register.md logging all P1/P2 flaws with exact locations and separating operator-owned editorial choices.
+2. C9 — Ground every agro-getting-started finding and current-state claim in flaw-register.md with exact file:line citations at the pinned commit SHA.
+3. C3 — Add contextual Mifune Console onboarding bridges (12 free hours, no card, Pay-As-You-Go from $10, /pricing) in the intro and closing decision points.
+citation_errors: none

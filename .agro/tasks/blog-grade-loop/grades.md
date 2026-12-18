@@ -168,3 +168,48 @@ Top gaps: C7 (0.010), C5 (0.009), C3 (0.007), C1 (0.006), C6 (0.006), C2 (0.006)
 Verified findings: none (only minor P2 polish: `Brain`/`Hand` casing consistency in lines 58–70 and paragraph density on line 64).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.944 >= 0.900`, min criterion `C7 0.902 >= 0.800`, zero P0/P1 flaws; advancing to Post 3 per advisor brief § 3.3).
+
+---
+
+# Post 3: `agro-getting-started`
+
+## Round 0 (rubric v1)
+
+Artifact: `posts/agro-getting-started.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `609a0862a2a3aabe74e1cc4fa27e8ab63b929075`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| agro-getting-started-R0-G1 | 1 | 0.815 |
+| agro-getting-started-R0-G2 | 1 | 0.758 |
+| agro-getting-started-R0-G3 | 1 | 0.752 |
+| agro-getting-started-R0-G4 | 1 | 0.769 |
+| agro-getting-started-R0-G5 | 1 | 0.778 |
+| agro-getting-started-R0-G6 | 2 | 0.734 |
+| agro-getting-started-R0-G7 | 2 | 0.715 |
+| agro-getting-started-R0-G8 | 2 | 0.759 |
+| agro-getting-started-R0-G9 | 2 | 0.774 |
+| agro-getting-started-R0-G10 | 2 | 0.778 |
+
+```text
+n: 10
+mean: 0.763
+min: 0.715
+max: 0.815
+sd: 0.027
+```
+
+Arithmetic check: all 10 reports ok (`diff 0.000`). Outlier check: `G1` (`0.815`) is `+0.051` from median `0.764`; reviewed per-criterion reasons — all adhere to rubric anchors without breaking the rubric, so `G1` stands.
+Mean per criterion: C1 0.897 · C2 0.889 · C3 0.701 · C4 0.842 · C5 0.763 · C6 0.786 · C7 0.923 · C8 0.871 · C9 0.400 · C10 0.105
+First-gap counts: C10 10/10
+Top gaps: C10 (0.054), C9 (0.036), C3 (0.036), C6 (0.026), C5 (0.024), C4 (0.016), C2 (0.016), C1 (0.012), C8 (0.010), C7 (0.008)
+Verified findings:
+- P1 (C6): `posts/agro-getting-started.md:106-108` embeds `<video autoplay muted loop playsinline preload="none">` without `controls` or `prefers-reduced-motion` safety, and `src/components/ui/MarkdownContent.tsx` lacks a responsive/reduced-motion `video` component override.
+- P1 (C3/C8): `posts/agro-getting-started.md:17,158-163` mentions Mifune Console without stating `12 free hours` (no card), Pay-As-You-Go from `$10`, or linking `/pricing` / `https://console.mifune.dev`, and `## Where to go next` omits the sequel `/blog/daily-work-with-agro`.
+- P1 (C4): `posts/agro-getting-started.md:7-10` uses legacy inline `author:` frontmatter instead of `authors: ["ryan"]`, dropping `author.url` in `BlogPosting` JSON-LD and rendering an unlinked byline.
+- P1 (C5): Missing a compact structured quick-reference table (host vs. sandbox lifecycle commands and/or self-host AGRO vs. Mifune Console) for standalone AEO quoting; Steps 4 and 8 open with bare code blocks without a 1-sentence lead-in.
+- P2 (C6): `src/app/blog/[slug]/page.tsx` renders `<ol>` around TOC links, which double-numbers headings that already start with `1.`–`10.` (off-by-one because `Where you type each command` is item 1).
+- P1 (C10/C9): No `agro-getting-started` section exists in `flaw-register.md` yet.
+Rejected findings:
+- `G3`, `G5`, `G7` flagged `--checkout <dir>` (line 65) vs. `--repo <dir>` in `scripts/check-docs-drift.mjs:71,113`: rejected after verifying `agro sandbox install --help`, which explicitly documents `--checkout <dir>` as the current canonical flag and `--repo <dir>` as a deprecated alias.
+Decision: continue (`mean 0.763 < 0.900` and P1 findings present)

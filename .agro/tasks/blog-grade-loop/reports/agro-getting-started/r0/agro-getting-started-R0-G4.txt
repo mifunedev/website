@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G4
+score: 0.769
+C1: 0.900 — Title, 152-char excerpt, and opening three paragraphs clearly state what AGRO does, who benefits, and the full lifecycle scope in under 15 seconds, though the persistent/unattended benefit is deferred to Step 5.
+C2: 0.920 — All CLI verbs (`agro`, `herdr`, `curl`, `gh`), media paths under `public/blog/agro-getting-started/`, and product claims are accurate with zero docs-drift or pricing-drift violations; screenshots are transparently noted as `0.18.1`.
+C3: 0.700 — Self-host install paths (`npm`, `curl`, docs links) are thorough, but the article body (`posts/agro-getting-started.md:17,158-163`) omits Mifune Console's `12 free hours` (no card), Pay-As-You-Go from `$10`, `/pricing`, and direct Console link.
+C4: 0.820 — Frontmatter `title`, 152-char `excerpt`, `categories`, `date`, `coverImage`, heading hierarchy, and JSON-LD are clean, but legacy inline `author:` (`posts/agro-getting-started.md:7-10`) drops `author.url` from `BlogPosting` JSON-LD and header byline link (`src/lib/schema.ts:144-149`, `src/app/blog/[slug]/page.tsx:177-189`).
+C5: 0.750 — Declarative prose, clear numbered how-to `##` headings, and explicit host/sandbox/Herdr definitions aid extraction, but the post lacks a structured summary/comparison table (host vs. sandbox or self-host vs. Console) and `Brain`/`Hands` framing.
+C6: 0.800 — Shared template provides light/dark contrast, copyable code blocks, reading time, TOC, and `44px+` touch targets, but `<video autoplay muted loop>` (`posts/agro-getting-started.md:106-108`) lacks `controls`, `prefers-reduced-motion` safety, and a responsive `video` renderer in `src/components/ui/MarkdownContent.tsx`.
+C7: 0.920 — Prose is crisp, concise, and well-signposted with `— on the host` / `— inside the sandbox` headings, descriptive alt text, and clean links; only a couple of steps open directly with a code block without a lead-in sentence.
+C8: 0.880 — Template renders "Keep reading" related posts, "Next steps" links (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), and CTA, while `## Where to go next` (`posts/agro-getting-started.md:158-163`) links key docs and the Console guide but omits `/pricing`.
+C9: 0.450 — All 8 media references and internal doc/blog routes in `posts/agro-getting-started.md` verify cleanly at `609a0862`, but `.agro/tasks/blog-grade-loop/flaw-register.md` has no grounded citations or section for `agro-getting-started`.
+C10: 0.100 — `.agro/tasks/blog-grade-loop/flaw-register.md` logs shared-template flaws (`T-1`–`T-3`) but has no `agro-getting-started` flaw entries (`P0`/`P1`/`P2`) or open operator editorial decisions (`0.18.1` screenshots, `v0.24.0` version pin).
+top_gaps:
+1. C10 — `.agro/tasks/blog-grade-loop/flaw-register.md` omits `agro-getting-started` completely, leaving post-specific flaws (`<video autoplay loop>` reduced-motion/controls, legacy `author:` frontmatter, missing Console pricing/free-tier bridge, missing AEO summary table) and open editorial decisions unlogged.
+2. C3 — `posts/agro-getting-started.md:17,158-163` lacks contextual onboarding bridges to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, or `console.mifune.dev`) for readers who prefer the managed path.
+3. C9 — `.agro/tasks/blog-grade-loop/flaw-register.md` contains no pinned-SHA file:line citations grounding current-state findings for `posts/agro-getting-started.md`.
+citation_errors: none
