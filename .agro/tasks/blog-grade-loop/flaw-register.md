@@ -207,3 +207,22 @@ This companion register tracks every verified UX, copy, factual, SEO/AEO, and co
 | ID | Topic | Location | Decision Needed |
 | --- | --- | --- | --- |
 | ED-11 | `2026-10-08` update banner, whiteboard first-person narrative & general `"Harness"` terminology | `posts/four-words-multi-agent.md:10-12,14-18,45-49,85-87` | Preserved the `2026-10-08` Open Harness → AGRO update note, the author's first-person whiteboard story and closing challenge, and the general `"Harness"` leaf-role framing (with an inline disambiguation against AGRO's `coding harness` on line 81). Operator to decide if/when to fold the update banner. |
+
+---
+
+## Post 11: `statusline-context-rot`
+
+### Verified Flaws (Autonomous Fixes)
+
+| ID | Severity | Location | Finding | Fix Applied |
+| --- | --- | --- | --- | --- |
+| P11-1 | P1 | `posts/statusline-context-rot.md:10` (at `cd7facd`) | Duplicate `# Claude Code hides your context window. /statusline is the fix.` `<h1>` in the markdown body clashed with the template's `<h1>` (`src/app/blog/[slug]/page.tsx:170-172`), and the body had zero internal links. | Removed the duplicate body `<h1>` (opening now starts at line 10 with a 4-word gloss for Ralph loops) and added descriptive internal links across lines 154–170. |
+| P11-2 | P1 | `posts/statusline-context-rot.md:45-53,59-79,95-118` (was `:47-107` at `cd7facd`) | Full bash script had a `< 50`/`< 75` comment vs. `> 50`/`> 75` code threshold mismatch, broke on float percentages in bash integer arithmetic/`printf "%d"`, omitted the `jq` prerequisite, used a bare JSON fragment for the 5h Tiny snippet, and mixed UK/US spelling (`colour-coded` vs. `colors`). | Added `jq` prerequisite and 3-row Tiny/Lazy/Full table (lines 47–53); rounded `used_percentage` in `jq` across Tiny, 5h Tiny (wrapped in valid JSON), and Full scripts (lines 63, 76, 106–107); aligned comment and thresholds (`< 50`, `50-74`, `>= 75`, lines 109–110); normalized to `color-coded` (line 95); made `chmod +x ~/.claude/bin/statusline.sh` explicit (line 118). |
+| P11-3 | P1 | `posts/statusline-context-rot.md:152-170` (was `:131-139` at `cd7facd`) | Body never mentioned canonical entities `AGRO`, `Mifune Console`, `Brain`, or `Hands` despite the `"AGRO"` frontmatter category, had no self-host `curl`/CLI install block or Console bridge (`12 free hours`, Pay-As-You-Go from `$10`, `/pricing`), and had zero curated related-reading links. | Added `## Running Claude Code in AGRO` (lines 152–163) explaining `/home/sandbox` persistence for `~/.claude/settings.json` and `statusline.sh`, copyable canonical self-host commands (`curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`, lines 158–161), Mifune Console (`Brain` + `Hands`, `/docs/console/nodes`, `12 free hours` after access review, no card, `$10` PAYG on `[Mifune Console pricing](/pricing)`, line 163), and `### Related reading` (lines 165–170) while keeping the closing speedometer prose before the CTA (lines 148–150). |
+| P11-4 | P2 | `posts/statusline-context-rot.md:10` (was `:12` at `cd7facd`) | Opening referenced `"Ralph loops"` without a brief inline gloss for readers unfamiliar with the term. | Added a 4-word parenthetical gloss (`long, iterative agent loops`) on line 10. |
+
+### Open Operator-Owned Editorial Decisions (Not Changed Autonomously)
+
+| ID | Topic | Location | Decision Needed |
+| --- | --- | --- | --- |
+| ED-12 | First-person "Ralph loops" framing & speedometer closing voice | `posts/statusline-context-rot.md:10,148-150` | Preserved the author's "Ralph loops" framing, personal color-tuning quip, and "Uncover the speedometer" closing voice verbatim. Operator to decide if any future framing changes are desired. |
