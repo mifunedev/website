@@ -6,8 +6,10 @@ import {
   clampCount,
   clampHours,
   defaultFleetInputs,
+  fleetBillingSummary,
   fleetEstimateConfig,
   fleetPresets,
+  proratedAlwaysOnCharge,
   type FleetInputs,
 } from "./fleet-estimate.ts";
 import { pricingRates } from "../../config/cloud-pricing.ts";
@@ -105,4 +107,62 @@ test("with the cap unpublished the rates carry no running cap", () => {
     nodes: [{ spec: "n8", count: 1, hoursPerMonth: 730, ...hourly }],
   };
   assert.equal(estimate(n8, pricingRates(true)).totalUsd, 55.04);
+});
+
+test("fleetBillingSummary prices Always On brain reservations at $29/mo and computes savings vs hourly", () => {
+  const summary = fleetBillingSummary(
+    "brain-plus-hands",
+    { ...defaultFleetInputs, brainBilling: "always-on" },
+    pricingRates(),
+  );
+  assert.equal(summary.hasAlwaysOn, true);
+  assert.equal(summary.alwaysOnTotalUsd, 29);
+  assert.equal(summary.hourlyTotalUsd, 7.23);
+  assert.equal(summary.totalUsd, 36.23);
+  assert.equal(summary.allHourlyTotalUsd, 42.42);
+  assert.equal(summary.savingsVsHourlyUsd, 6.19);
+});
+
+test("fleetBillingSummary surfaces potential Always On savings when hourly usage exceeds break-even", () => {
+  const summary = fleetBillingSummary(
+    "brain-only",
+    { ...defaultFleetInputs, brainBilling: "hourly", brainHours: 730 },
+    pricingRates(),
+  );
+  assert.equal(summary.hasAlwaysOn, false);
+  assert.equal(summary.totalUsd, 35.19);
+  assert.equal(summary.potentialAlwaysOnSavingsUsd, 6.19);
+});
+
+test("fleetBillingSummary supports custom Always On rows for n4 and n8", () => {
+  const summary = fleetBillingSummary(
+    "custom",
+    {
+      ...defaultFleetInputs,
+      custom: {
+        ...defaultFleetInputs.custom,
+        n4: { count: 1, hours: 730, alwaysOn: true },
+        n8: { count: 2, hours: 730, alwaysOn: true },
+      },
+    },
+    pricingRates(),
+  );
+  assert.equal(summary.hasAlwaysOn, true);
+  assert.equal(summary.alwaysOnTotalUsd, 119);
+  assert.equal(summary.hourlyTotalUsd, 0);
+  assert.equal(summary.totalUsd, 119);
+  assert.equal(summary.savingsVsHourlyUsd, 26.27);
+});
+
+test("proratedAlwaysOnCharge matches half-up UTC day proration", () => {
+  const midMonthN4 = proratedAlwaysOnCharge(29, 16, 30);
+  assert.equal(midMonthN4.elapsedDays, 15);
+  assert.equal(midMonthN4.remainingDays, 15);
+  assert.equal(midMonthN4.chargeUsd, 14.5);
+  assert.equal(midMonthN4.nextRenewalUsd, 29);
+
+  const dayOneN8 = proratedAlwaysOnCharge(45, 1, 30);
+  assert.equal(dayOneN8.elapsedDays, 0);
+  assert.equal(dayOneN8.remainingDays, 30);
+  assert.equal(dayOneN8.chargeUsd, 45);
 });

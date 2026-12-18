@@ -19,6 +19,7 @@ import { FaGithub } from "react-icons/fa6";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
+import AlwaysOnMathExplainer from "@/components/pricing/AlwaysOnMathExplainer";
 import FleetCalculator from "@/components/pricing/FleetCalculator";
 import PricingMeterPreview from "@/components/pricing/PricingMeterPreview";
 import SelfHostCommand from "@/components/pricing/SelfHostCommand";
@@ -379,6 +380,8 @@ function AlwaysOnCard() {
           ))}
         </ul>
       </div>
+
+      <AlwaysOnMathExplainer />
     </article>
   );
 }
