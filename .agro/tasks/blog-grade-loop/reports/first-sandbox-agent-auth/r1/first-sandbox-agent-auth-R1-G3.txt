@@ -1,0 +1,17 @@
+grader: first-sandbox-agent-auth-R1-G3
+score: 0.925
+C1: 0.900 — Title, 146-char excerpt, and lines 14–16 clearly state host isolation, /home/sandbox persistence, and the 3-step roadmap; the update banner above line 14 and dense parentheticals on line 16 slightly slow the first scan.
+C2: 0.950 — All AGRO/herdr/gh/agent CLI commands, paths, harness names, and Console free-tier/PAYG terms are accurate and drift-free; minor caveat that `export HERMES_HOME` on line 141 is session-scoped without noting persistence across new shells.
+C3: 0.925 — Opening (line 16) and `## Where to go next` (lines 247–251) bridge naturally to self-host `curl`, `/docs/agro/intro`, and Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`) without interrupting the tutorial.
+C4: 0.925 — Frontmatter, 146-char excerpt, verified cover image, `authors: ["ryan"]`, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, heading hierarchy, and internal links are solid; `dateModified` in JSON-LD stays `2026-07-06` despite the `2026-10-08` update note.
+C5: 0.875 — Declarative takeaways, canonical entity names (`AGRO`, `Mifune Console`, `Brain`, `Hands`), and the 4-row credential table support AEO quoting, but the table sits under `### Hermes` without its own heading and Section 5's isolation summary lives inside a historical warning blockquote.
+C6: 0.950 — Template delivers high-contrast light/dark typography, copyable code blocks with `44px+` touch targets, reading time, "On this page" TOC with `scroll-mt-24`, responsive table/image wrappers, `overflow-x-clip`, and reduced-motion safety.
+C7: 0.875 — Short STE sentences and code-forward steps scan well, though base-image and recreate facts repeat across lines 14, 64, 136, and 171–173 and line 16 is parenthetically dense.
+C8: 0.950 — "Keep reading" related posts, the template Next steps bar (docs, pricing, support, all posts), and `## Where to go next` give readers clear continuation paths.
+C9: 1.000 — Every file and line citation for Post 6 in `.agro/tasks/blog-grade-loop/flaw-register.md` (`P6-1` through `P6-4` and `ED-7`) matches commit `4ee69a0931f2a23c609f6bab50fa29d502c7e885` with zero errors.
+C10: 0.925 — All P1 fixes (`P6-1`–`P6-4`) and the operator-owned historical-callout boundary (`ED-7`) are clearly documented with severities and locations; two minor P2 items (`dateModified` schema lag and table subheading placement) are omitted.
+top_gaps:
+1. C5 — Credential-persistence table sits under `### Hermes` without its own `###` subheading, and Section 5's image-only vs. checkout-path isolation rules are nested inside a historical retraction blockquote instead of a standalone quotable block.
+2. C7 — Base-image and container-recreate facts repeat across lines 14, 64, 136, and 171–173, and line 16 packs two long parenthetical link groups into one sentence.
+3. C1 — The `Updated on 2026-10-08` banner sits above the opening hook and paragraph 2 (line 16) is dense, slightly slowing the under-15-second scan.
+citation_errors: none

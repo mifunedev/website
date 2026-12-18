@@ -425,3 +425,35 @@ Verified findings:
 - P1 (C10/C9): No `first-sandbox-agent-auth` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.707 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/first-sandbox-agent-auth.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `4ee69a0931f2a23c609f6bab50fa29d502c7e885`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Tightened excerpt from 190 to 146 chars and removed retracted second-sandbox inheritance claim; added host-isolation and `/home/sandbox` persistence opening plus self-host `curl` and Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`) bridges; removed un-installed `codex` from Step 3 and tightened line 243 to "base runtime"; added 4-row credential-persistence summary table (`gh`, Claude Code, Pi, Hermes); formatted Section 5 data-loss warning as blockquote; added `## Where to go next`; updated `flaw-register.md` (`P6-1`–`P6-4`, `ED-7`).
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| first-sandbox-agent-auth-R1-G1 | 1 | 0.940 |
+| first-sandbox-agent-auth-R1-G2 | 1 | 0.926 |
+| first-sandbox-agent-auth-R1-G3 | 1 | 0.925 |
+
+```text
+n: 3
+mean: 0.930
+min: 0.925
+max: 0.940
+sd: 0.008
+mean_prev: 0.707
+sd_prev: 0.015
+spread: 0.015
+delta: 0.223
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.926`, max deviation `0.014 <= 0.050`).
+Mean per criterion: C1 0.920 · C2 0.927 · C3 0.945 · C4 0.945 · C5 0.892 · C6 0.957 · C7 0.878 · C8 0.967 · C9 0.983 · C10 0.898
+First-gap counts: C7 1/3, C2 1/3, C5 1/3
+Top gaps: C7 (0.012), C5 (0.011), C2 (0.010), C1 (0.010), C3 (0.007), C10 (0.006), C4 (0.006), C6 (0.005), C8 (0.003), C9 (0.001)
+Verified findings: none (minor P2 polish noted: line 46 historical wording vs. lines 130/162, line 16 vs. 245 step-verb consistency, Section 5 isolation summary inside retraction blockquote, and `ED-7` historical callout rewrite tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.930 >= 0.900`, min criterion `C7 0.878 >= 0.800`, zero P0 flaws; advancing to Post 7 per advisor brief § 3.3).

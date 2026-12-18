@@ -1,0 +1,17 @@
+grader: first-sandbox-agent-auth-R1-G1
+score: 0.940
+C1: 0.930 — Title, 146-char excerpt, and opening two paragraphs clearly state host isolation, /home/sandbox persistence, and the 3-step run; only the top update note (ED-7) and a dense line-16 paragraph slightly slow the hook.
+C2: 0.950 — AGRO CLI commands, harness catalog, credential paths, and Console free-tier/PAYG terms (12 free hours, no card, $10+) match current docs with zero drift; minor nit is root docker exec on line 202.
+C3: 0.950 — Strong self-host curl and Mifune Console (12 free hours, $10+ PAYG, /pricing) bridges in the opener and Where to go next, plus contextual /docs/agro/* links; no mid-article Console bridge in the 251-line walkthrough.
+C4: 0.960 — Clean title, 146-char excerpt, valid coverImage, authors: ["ryan"], canonical /blog/first-sandbox-agent-auth, BlogPosting + BreadcrumbList JSON-LD, and strict h1->h2->h3 hierarchy; dateModified stays 2026-07-06 despite 2026-10-08 update note.
+C5: 0.900 — Declarative opening, canonical entity names, and 4-row credential-persistence table (lines 153–158) support clean AEO quoting, but Section 5's July 2026 retraction blockquote (lines 206–217) lacks a clean current-state isolation/sharing table.
+C6: 0.960 — Shared template and MarkdownContent deliver high-contrast light/dark prose, 44px+ touch targets, copyable code blocks, reading time, 7-item On this page TOC, responsive tables/images, overflow-x-clip, and reduced-motion safety.
+C7: 0.880 — Crisp STE-style prose and clear step signposting overall, but lines 14 and 64 still repeat "contains no agent CLI" / agro harness install <id>, lines 136 and 173 repeat the new-volume recreate note, and line 147 packs six sentences into one paragraph.
+C8: 0.980 — Where to go next links four related posts, AGRO docs, /pricing, and Console, backed by the template's Keep reading grid, Next steps strip (/services included), and freeHoursFirst CTA.
+C9: 0.970 — Every Post 6 file:line claim in flaw-register.md (P6-1..P6-4 and ED-7) matches 4ee69a0931f2a23c609f6bab50fa29d502c7e885 with zero citation errors; P6-2/P6-4 omit the pre-fix SHA tag.
+C10: 0.920 — Flaw register accurately logs P6-1..P6-4 with P1 severities and isolates operator-owned ED-7, missing only minor P2 notes on dateModified schema lag, line 14/64 repetition, and root docker exec on line 202.
+top_gaps:
+1. C7 — Trim remaining repetition between lines 14 and 64 (and 136/173) and split the dense 6-sentence Hermes paragraph on line 147.
+2. C5 — Add a compact current-state comparison table for Section 5's second-sandbox isolation vs. shared-home vs. checkout-path modes so AI engines can quote it cleanly without the July 2026 retraction framing.
+3. C1 — Split line 16 so the 3-step roadmap stands apart from the self-host/Console onboarding pitch above the fold.
+citation_errors: none
