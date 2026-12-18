@@ -1,0 +1,17 @@
+grader: run-agro-on-mifune-console-R1-G2
+score: 0.935
+C1: 0.950 — Title, 147-char excerpt, and lines 12–14 clearly state the problem, 12 free hours/no-card offer, $10 PAYG path, and self-host alternative above the fold.
+C2: 0.930 — All specs, PAYG/free-tier rules, monthly ceiling, and CLI commands match Console docs with zero drift, though connect-menu.png lags the T3 menu UI and line 109 inherits an upstream connect.md:12 vs :19 Editor-on-Hands mismatch.
+C3: 0.960 — Intro, body steps, Further reading, and template Next steps/CTASection cleanly bridge both Mifune Console evaluation and self-hosting AGRO with curl.
+C4: 0.940 — Frontmatter, 147-char excerpt, authors: ["ryan"], canonical URL, BlogPosting/BreadcrumbList JSON-LD, and heading hierarchy are valid; lines 48 and 67 still use generic 1-word [Pricing](/pricing) anchors.
+C5: 0.920 — Declarative answers, numbered how-to/sub-headings, pricing table, and canonical entity names support AEO extraction; line 77 and dense Section 2 billing prose are slightly harder to quote cleanly.
+C6: 0.930 — Template delivers reading time, TOC, copyable code blocks, responsive tables, 44px+ targets, and reduced-motion-safe video controls; create-form.png (712x1310) is unconstrained vertically and connect-menu.png lags current UI.
+C7: 0.880 — Crisp numbered steps and valid links throughout, but 42 lines of dense pricing/billing rules in Section 2 sit before Step 3 node creation and line 77 packs seven sentences into one bullet.
+C8: 0.970 — Further reading curates four forward-journey posts plus Console/AGRO docs and pricing, complemented by the template Keep reading grid and Next steps strip.
+C9: 0.980 — Every Post 5 citation in flaw-register.md (P5-1 through P5-5 and ED-6) matches posts/run-agro-on-mifune-console.md and content/docs/console/connect.md at 5cc3401.
+C10: 0.900 — Flaw register logs P5-1–P5-5 with severities and cleanly separates ED-6 for operator decision, but omits the upstream connect.md:12 vs :19 Editor-tile contradiction and remaining generic Pricing anchors.
+top_gaps:
+1. C7 — Section 2 places 42 lines of dense billing/pricing rules before Step 3 node creation, and the Node 1 bullet (line 77) packs seven sentences into one bullet.
+2. C2 — connect-menu.png (line 111) still depicts the older separate Mobile tile layout, and line 109 inherits an upstream content/docs/console/connect.md:12 vs :19 contradiction on whether Hands show the Editor tile.
+3. C6 — Tall screenshot create-form.png (712x1310, line 79) has no vertical height constraint in MarkdownContent and connect-menu.png (line 111) visually lags the current T3 Web/Mobile menu.
+citation_errors: none

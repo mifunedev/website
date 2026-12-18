@@ -1,0 +1,17 @@
+grader: run-agro-on-mifune-console-R1-G3
+score: 0.936
+C1: 0.950 — Title, 147-char excerpt, and opening two paragraphs state the cloud-VM problem, 12 free hours / $10 PAYG entry, and self-host alternative immediately without throat-clearing.
+C2: 0.940 — All pricing figures, free-tier rules, spec table rates, Connect tiles, and CLI commands match current docs with zero monthly-plan leakage; only connect-menu.png still shows the older v1.26.0 layout (transparently noted).
+C3: 0.960 — Natural decision-point bridges cover both Console (12 free hours, no card, $10 PAYG, /pricing, console.mifune.dev) and self-hosted AGRO (curl installer, /blog/agro-getting-started, /docs/agro/intro).
+C4: 0.950 — Valid frontmatter, 147-char excerpt, authors: ["ryan"] with URL in BlogPosting + BreadcrumbList JSON-LD, canonical URL, clean H1->H2->H3 hierarchy, and verified media; only two body links use short "Pricing" anchor text.
+C5: 0.900 — Strong declarative definitions, canonical entity names, and spec table aid AI extraction, though Connect tiles and agro node CLI commands lack compact summary tables and some lines rely on "step 3" cross-references.
+C6: 0.920 — Template delivers reading time, On-this-page TOC, copyable code blocks, responsive table/image wrappers, 44px+ targets, and user-controlled video; tall inline create-form.png (712x1310) lacks max-height or preview zoom.
+C7: 0.910 — Crisp, scannable prose with clear numbered steps and working links, though placing the full pricing reference before node creation slows onboarding momentum and lines 61 and 63 repeat the n8 $56 monthly ceiling.
+C8: 0.960 — Strong post-to-post continuity via curated Further reading links plus template Keep reading cards, Next steps bar, and free-hours-first CTA section.
+C9: 0.950 — Every Post 5 file:line citation in flaw-register.md matches commit 5cc3401 with zero errors, though the Post 5 section does not explicitly print the current pinned SHA alongside its ranges.
+C10: 0.920 — Flaw register documents P5-1 through P5-5 with severities, locations, and fixes and separates operator-owned ED-6, omitting only the tall create-form.png ergonomics and lines 61/63 ceiling repetition.
+top_gaps:
+1. C5 — Add compact reference tables for Connect tiles and agro node CLI commands and make step cross-references self-contained for standalone AI quoting.
+2. C6 — Constrain or enable click-to-preview on tall inline screenshots like create-form.png (712x1310) so they do not dominate vertical scroll.
+3. C7 — Deduplicate the n8 $56 monthly ceiling across lines 61 and 63 and tighten Section 2 so readers reach node creation faster.
+citation_errors: none

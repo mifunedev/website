@@ -357,3 +357,35 @@ Verified findings:
 - P1 (C10/C9): No `run-agro-on-mifune-console` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.723 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/run-agro-on-mifune-console.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `5cc3401eae003748d418ad0265a3eec19538d1da`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Normalized `authors: ["ryan"]` and descriptive Mifune Console link anchor; surfaced the cloud-VM value, `12 free hours` / no-card / `$10` PAYG offer, and self-host `curl` alternative above the fold; added `###` subheadings in Section 2 while keeping all pricing numbers verbatim; replaced autoplay `<video>` with accessible user-controlled markup and fallback text; reconciled Connect-card tiles with `content/docs/console/connect.md:13,19` (with transparent note on `v1.26.0` screenshot); switched off-site GitHub links to on-site `/docs/agro/*` and `/docs/console/*` and expanded `## Further reading`; updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| run-agro-on-mifune-console-R1-G1 | 1 | 0.943 |
+| run-agro-on-mifune-console-R1-G2 | 1 | 0.935 |
+| run-agro-on-mifune-console-R1-G3 | 1 | 0.936 |
+
+```text
+n: 3
+mean: 0.938
+min: 0.935
+max: 0.943
+sd: 0.004
+mean_prev: 0.723
+sd_prev: 0.010
+spread: 0.010
+delta: 0.215
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.936`, max deviation `0.007 <= 0.050`).
+Mean per criterion: C1 0.950 · C2 0.940 · C3 0.957 · C4 0.950 · C5 0.907 · C6 0.927 · C7 0.900 · C8 0.970 · C9 0.963 · C10 0.923
+First-gap counts: C5 2/3, C7 1/3
+Top gaps: C7 (0.010), C5 (0.009), C6 (0.009), C2 (0.008), C1 (0.006), C3 (0.005), C4 (0.005), C10 (0.005), C8 (0.002), C9 (0.002)
+Verified findings: none (only minor P2 polish: tall inline `create-form.png` vertical framing, Section 2 placement ahead of Step 3, and `ED-6` screenshot recapture tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.938 >= 0.900`, min criterion `C7 0.900 >= 0.800`, zero P0/P1 flaws; advancing to Post 6 per advisor brief § 3.3).
