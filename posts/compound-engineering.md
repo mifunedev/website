@@ -13,9 +13,9 @@ authors: ["ryan"]
 
 A few weeks ago, I read [Every's compound-engineering guide](https://every.to/guides/compound-engineering). The guide gave a name to a practice that I had built without a name. That discovery deflated me a little. The guide states the core idea: **"each unit of engineering work should make subsequent units easier—not harder."** Most codebases drift the other way. Each feature adds complexity. The more you ship into a codebase, the worse the codebase gets.
 
-I read that line and thought: that is the entire point of **AGRO**. It is not a feature to tack onto the harness—it is the constraint that already shapes every file in it.
+I read the line and thought: compound engineering is the entire point of **AGRO**. Compound engineering is not a feature to tack onto the harness. That constraint already shapes every file in the harness.
 
-This post skips the abstract philosophy and walks through a working instance of compound engineering inside AGRO: the four mechanisms that make each session improve the next (dated memory, built-in safety nets, regression guardrails, and parallel orchestration) and the two documented failure modes that can derail it (codified wrong lessons and context bloat). I want to be useful, not breathless.
+This post skips abstract philosophy and walks through compound engineering inside AGRO. Four mechanisms make each session improve the next: dated memory, built-in safety nets, regression guardrails, and parallel orchestration. Two documented failure modes can derail the loop: codified wrong lessons and context bloat. I want to be useful, not breathless.
 
 ## A note on the name
 
@@ -25,7 +25,7 @@ The guide also puts a number on the discipline. About **half** of engineering ti
 
 ## Where compound engineering lives in AGRO
 
-AGRO gives a coding agent an isolated Docker sandbox, and an orchestrator manages that sandbox. The four mechanisms below make "each unit of work improves the harness" concrete in code and workflow rules, with direct repository pointers so you can check my work.
+AGRO gives a coding agent an isolated Docker sandbox, and an orchestrator manages that sandbox. The four mechanisms below turn "each unit of work improves the harness" into code and workflow rules. Direct repository pointers let you check each claim.
 
 | Mechanism | What it enforces | Where it lives in AGRO |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ AGRO gives a coding agent an isolated Docker sandbox, and an orchestrator manage
 
 ### Dated memory
 
-A session that finishes work worth remembering writes a dated entry to [`.agro/memories/MEMORY.md`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/MEMORY.md). Each entry states an action and the evidence that proves it. A lesson graduates through the `## Lessons` section of the task plan at `.agro/tasks/<slug>/prd.md`, where it gets one outcome: a fix in the PR, a proposed follow-up issue for the operator to decide (agents never create follow-up issues autonomously), or a drop with a reason.
+A session that finishes work worth remembering writes a dated entry to [`.agro/memories/MEMORY.md`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/MEMORY.md). Each entry states an action and the evidence behind that action. A lesson graduates through the `## Lessons` section of the task plan at `.agro/tasks/<slug>/prd.md`. Each lesson receives one outcome: a PR fix, a proposed follow-up issue for the operator, or a drop with a reason. Agents never create follow-up issues autonomously.
 
 Any lesson a command can prove becomes a test, and the [memory contract](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/memories/AGENTS.md) enforces those rules. That turns Klaassen's advice into an operational checklist: teach the harness instead of repeating the work yourself. The session that produced *this* post left a lesson in memory about this post—the loop closed on itself.
 
@@ -54,7 +54,7 @@ The fix was not "be more careful." The fix was a tracked list of load-bearing pa
 
 ### Parallel and long-running orchestration
 
-Every's guide recommends "long-running orchestration." In AGRO, that advice maps to the [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) skill, which runs the stories of a plan as bounded workers in dependency waves, with at most 5 workers per wave.
+Every's guide recommends "long-running orchestration." In AGRO, that advice maps to the [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) skill. The skill runs the stories of a plan as bounded workers in dependency waves, with at most 5 workers per wave.
 
 Parallel workers each receive an isolated git worktree so two workers never share one checkout, while single-story work may stay in the main checkout per `/worktrees`. For a walkthrough of how those waves run day to day, see [Daily work with AGRO](/blog/daily-work-with-agro).
 
@@ -68,7 +68,7 @@ Compound engineering has failure modes. They are well documented, and denying th
 
 A self-improving harness that learns the wrong lesson improves in the wrong direction, fast. A bad rule in memory does not stay idle—every future run inherits it.
 
-AGRO puts two gates *between* observation and codification. A lesson must survive the graduation step before it becomes a default, and a worker result must survive the advisor's verification before it ships.
+AGRO puts two gates *between* observation and codification. A lesson must survive the graduation step before the lesson becomes a default. A worker result must survive the advisor's verification before that result ships.
 
 ### 2. Context bloat
 
@@ -89,7 +89,7 @@ agro sandbox install docker
 
 Walk through the [installation guide](/docs/agro/installation) or jump straight to the [quickstart](/docs/agro/quickstart). Read the root `AGENTS.md` and the files in `.agro/memories/`, then look at what the agent leaves behind after a session. That residue is the whole idea.
 
-When you want to run long-running, multi-wave `/delegate` sessions without tying up a laptop, [Mifune Console](https://console.mifune.dev) hosts AGRO on managed **Brain** and **Hands** nodes (see the [Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review with no credit card required, and scale with Pay-As-You-Go top-ups starting from **$10** on [Mifune Console pricing](/pricing).
+To run long-running, multi-wave `/delegate` sessions without tying up a laptop, use [Mifune Console](https://console.mifune.dev). Mifune Console hosts AGRO on managed **Brain** and **Hands** nodes; see the [Console nodes docs](/docs/console/nodes). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups starting from **$10** on [Mifune Console pricing](/pricing).
 
 ### Related reading
 

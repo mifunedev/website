@@ -9,7 +9,7 @@ authors: ["ryan"]
 
 A coding session should outlive its sandbox. In **AGRO** on **Mifune Console**, the **Brain** is the always-on VM that runs your coding agents and keeps the project history. **Hands** are sandbox VMs that hold the working checkout and dependencies. Agents on the Brain send commands over SSH to build, test, and run the app on a Hand.
 
-Each machine has its own memory and lifecycle. If a build exhausts a Hand’s RAM, the agent on the Brain can still investigate. A **persistent** Hand keeps a data volume so you can fork it to try a change or pause it for reuse, while a **disposable** Hand has no data volume—it runs one task and gets destroyed without pausing or forking. The same agent session can work with the next Hand, letting you rehearse a risky database migration on a forked copy and verify live data side by side before touching your working workspace.
+Each machine has its own memory and lifecycle. If a build exhausts a Hand’s RAM, the agent on the Brain can still investigate. A **persistent** Hand keeps a data volume, so you can fork the Hand to try a change or pause the Hand for reuse. A **disposable** Hand has no data volume. A disposable Hand runs one task, and you destroy the Hand without pausing or forking. The same agent session can work with the next Hand. You can rehearse a risky database migration on a forked copy. Then you can verify live data side by side before touching your working workspace.
 
 ```mermaid
 flowchart TB
@@ -26,7 +26,7 @@ flowchart TB
     failure -.->|Failure stays on the hand| investigate
 ```
 
-The names come from Anthropic’s research on [Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/research/managed-agents), where the brain is Claude and its harness and the hands are the tools and sandboxes it uses.
+The names come from Anthropic’s research on [Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/research/managed-agents). In that model, the brain is Claude and its harness. The hands are the tools and sandboxes Claude uses.
 
 | Layer | Role in AGRO + Mifune Console | What it isolates | Lifecycle |
 |---|---|---|---|
@@ -40,7 +40,7 @@ The names come from Anthropic’s research on [Scaling Managed Agents: Decouplin
 
 A migration can finish successfully and still mark a paid invoice as unpaid. Suppose you’re changing how your app stores payment status:
 
-1. **Record a baseline.** Pick a paid invoice in the Hand’s seeded development database. Open the invoice in the app and record its ID, line items, and $120 total so you have an exact check after the migration.
+1. **Record a baseline.** Pick a paid invoice in the Hand’s seeded development database. Open the invoice in the app. Record its ID, line items, and $120 total so you have an exact check after the migration.
 2. **Quiesce and fork the persistent Hand.** Stop writes and shut down the Hand’s local database cleanly. With your approval, the Brain forks the Hand with `agro hands fork <hand> --name migration-test`, copying its disk—including the database files and any credentials stored there.
 3. **Migrate the fork alone.** Start each Hand’s database and point each app at its own local copy. Apply the migration and run the new app revision on `migration-test` while leaving the original Hand untouched.
 
@@ -91,7 +91,7 @@ flowchart TB
 
 To try Brain + Hands on hosted VMs, evaluate **Mifune Console** with **12 free hours**—no credit card required, and Pay-As-You-Go from `$10` afterward. See [Mifune Console pricing](/pricing), walk through [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console), or check the [Brain and hands docs](/docs/console/nodes#brain-and-hands).
 
-To self-host AGRO locally on your own machine, install it directly:
+To self-host AGRO locally on your own machine, install AGRO directly:
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash

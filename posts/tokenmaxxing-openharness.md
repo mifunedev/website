@@ -17,9 +17,9 @@ The obvious lesson: tokens are not output. A leaderboard that rewards the person
 
 But the opposite lesson is also wrong. "Tokenmaxxing is dead" becomes nonsense if the phrase means "stop spending frontier tokens." The useful version is narrower. Spend the expensive tokens where the tokens improve the harness, not where the tokens become the scoreboard.
 
-For engineers building agent workflows, **AGRO** puts that rule into a five-part routing split: Codex `xhigh` for comparison, Pi for implementation, Hermes for memory-heavy workflows, Claude for audit and durable memory, and Haiku-class models for bounded cleanup.
+For engineers building agent workflows, **AGRO** puts that rule into a five-part routing split. Use Codex `xhigh` for comparison, Pi for implementation, and Hermes for memory-heavy workflows. Use Claude for audit and durable memory, and Haiku-class models for bounded cleanup.
 
-You can self-host open-source AGRO via the [AGRO intro docs](/docs/agro/intro) (`curl -fsSL https://mifune.dev/install.sh | bash`), or run persistent **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev) — personal accounts get 12 free hours on the free tier (no credit card required), with Pay-As-You-Go top-ups from $10 on [Mifune Console pricing](/pricing).
+Self-host open-source AGRO via the [AGRO intro docs](/docs/agro/intro) (`curl -fsSL https://mifune.dev/install.sh | bash`). You can also run persistent **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev). Personal accounts get 12 free hours on the free tier (no credit card required). Pay-As-You-Go top-ups start from $10 on [Mifune Console pricing](/pricing).
 
 ## Bad tokenmaxxing
 
@@ -86,13 +86,13 @@ Pi is the main coding harness when implementation behavior matters. It holds the
 
 ### Hermes for memory-heavy workflows
 
-Hermes is optional, but it is the right primary harness for memory-heavy operator workflows. AGRO installs no coding harness at boot, and Hermes is no exception—see the [AGRO harnesses overview](/docs/agro/harnesses/overview) and [AGRO lifecycle commands](/docs/agro/lifecycle-commands) for harness setup, or [first sandbox and agent auth](/blog/first-sandbox-agent-auth) for initial container auth. Install Hermes explicitly with:
+Hermes is optional, and Hermes is the right primary harness for memory-heavy operator workflows. AGRO installs no coding harness at boot, and Hermes is no exception. See the [AGRO harnesses overview](/docs/agro/harnesses/overview) and [AGRO lifecycle commands](/docs/agro/lifecycle-commands) for harness setup, or [first sandbox and agent auth](/blog/first-sandbox-agent-auth) for initial container auth. Install Hermes explicitly with:
 
 ```bash
 agro harness install hermes
 ```
 
-Some workflows want persistent memory, self-improving skills, scheduled automation, or Slack and chat operator surfaces. Hermes has a native shape for those workflows. It is not "better than Pi"; it has a different center of gravity.
+Some workflows want persistent memory, self-improving skills, scheduled automation, or Slack and chat operator surfaces. Hermes has a native shape for those workflows. Hermes is not "better than Pi"; Hermes has a different center of gravity.
 
 ### Claude for audit and memory
 
@@ -105,7 +105,7 @@ In this harness, I still trust Claude for audit, compound, compress, eval, and h
 
 ### Haiku-class models for cleanup
 
-Cleanup means summaries, formatting, low-risk polish, changelog drafts, small transformations, and mechanical copy passes. When a task has a narrow input, a narrow output, and a cheap way to verify the result, it should not rent the biggest brain in the building.
+Cleanup means summaries, formatting, low-risk polish, changelog drafts, small transformations, and mechanical copy passes. Some tasks have a narrow input, a narrow output, and a cheap verification step. Those tasks should not rent the biggest brain in the building.
 
 That split can change. That split should change. A harness that cannot route work differently as the tools improve is not a harness. That harness is a habit.
 
@@ -158,13 +158,13 @@ I want this version of tokenmaxxing. The goal is not maximum token burn as a met
 
 ## Where to go next
 
-If you want to run this split on your own machine, self-host open-source AGRO with a single command and follow the [AGRO intro docs](/docs/agro/intro):
+To run the AGRO routing split on your own machine, self-host open-source AGRO with a single command. Follow the [AGRO intro docs](/docs/agro/intro) for setup:
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
 ```
 
-If you want persistent cloud sandboxes without managing host infrastructure, start on [Mifune Console](https://console.mifune.dev). Mifune Console gives you persistent **Brain** nodes (your projects, history, and orchestration) and **Hands** nodes (isolated worker sandboxes for builds and agent runs). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required) and scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
+If you want persistent cloud sandboxes without managing host infrastructure, start on [Mifune Console](https://console.mifune.dev). Mifune Console gives you persistent **Brain** nodes (your projects, history, and orchestration) and **Hands** nodes (isolated worker sandboxes for builds and agent runs). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
 
 Continue reading:
 

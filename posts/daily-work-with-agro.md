@@ -9,9 +9,9 @@ authors: ["ryan"]
 
 > **As of AGRO v0.24.0.** AGRO releases often. If a command or a skill differs from this post, the [AGRO repository](https://github.com/mifunedev/agro) is the source of truth.
 
-This guide starts where the setup guides stop: you have a running sandbox, Herdr, and a coding harness. If you do not, self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` ([Self-host AGRO](/blog/agro-getting-started) · [AGRO docs](/docs/agro/intro)), or run AGRO **Brain** and **Hands** VMs on [Mifune Console](https://console.mifune.dev) with **12 free hours** and no credit card required, then Pay-As-You-Go from `$10` ([pricing](/pricing) · [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)).
+This guide starts where the setup guides stop: you have a running sandbox, Herdr, and a coding harness. If you do not, self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` ([Self-host AGRO](/blog/agro-getting-started) · [AGRO docs](/docs/agro/intro)). You can also run AGRO **Brain** and **Hands** VMs on [Mifune Console](https://console.mifune.dev) with **12 free hours** and no credit card required. After the free tier, Pay-As-You-Go starts from `$10` ([pricing](/pricing) · [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)).
 
-The workflow prevents parallel agents from colliding in one checkout or silently approving their own work with one central rule: **the active session decides, and bounded workers implement.** The AGRO repository calls the active session the *advisor*. The advisor owns scope, plans, verification, and acceptance. A *worker* implements one assignment in its own worktree and never accepts its own result.
+The workflow prevents parallel agents from colliding in one checkout or silently approving their own work. One central rule governs the flow: **the active session decides, and bounded workers implement**. The AGRO repository calls the active session the *advisor*. The advisor owns scope, plans, verification, and acceptance. A *worker* implements one assignment in its own worktree and never accepts its own result.
 
 This post follows that flow in order:
 
@@ -76,12 +76,12 @@ The clip below is a real Herdr session in this sandbox. The left pane lists the 
 
 <video controls muted playsinline preload="metadata" poster="/blog/daily-work-with-agro/herdr-two-panes.png" aria-label="Herdr session showing task worktrees, feat/88-us-004 plan stories, and AGRO skills">
   <source src="/blog/daily-work-with-agro/herdr-panes.mp4" type="video/mp4" />
-  Your browser does not support HTML5 video. The recording shows a Herdr session with task worktrees on the left, the feat/88-us-004 plan on the right, and AGRO CLI skills in a third pane.
+  Your browser does not support HTML5 video. The recording shows a Herdr session with task worktrees on the left and the feat/88-us-004 plan on the right. A third pane shows AGRO CLI skills.
 </video>
 
 *A Herdr session in this sandbox: task worktrees on the left, the `feat/88-us-004` plan stories on the right, and AGRO CLI skills in a third pane.*
 
-Herdr detects agents in panes without extra setup. Through the `/herdr` skill, an agent drives the Herdr workspace manager from the sandbox CLI over the Herdr socket API to inspect and control workspaces, tabs, panes, agents, and git worktrees, and to read or steer other running agents headlessly.
+Herdr detects agents in panes without extra setup. Through the `/herdr` skill, an agent drives the Herdr workspace manager from the sandbox CLI over the Herdr socket API. The agent can inspect and control workspaces, tabs, panes, agents, and git worktrees, and read or steer other running agents headlessly.
 
 Two commands do most of the work:
 

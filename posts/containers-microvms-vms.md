@@ -74,9 +74,9 @@ The weak point is the shared kernel. A container is a fence, not a wall. Two spe
 - **The socket is root**. The `access.dockerSocket` setting in `agro.json` mounts `/var/run/docker.sock`, so the agent can build and run containers. The setting is off by default. A process with that socket can `docker run` a privileged container that mounts the host's `/`. That one command gives root on your machine.
 - **A kernel bug is a host bug.** Each container shares the host kernel. So one kernel CVE or one seccomp bypass hits the host directly. No second boundary stands behind the first boundary.
 
-People recoil at those cracks and miss one point: **for the real job of AGRO, neither crack is a problem**. You run *your own* agent, on *your own* machine, against *your own* code. The threat is not a malicious attacker—it is a confused agent that runs `rm` on the wrong directory, and the container contains that mistake completely.
+People recoil at those cracks and miss one point: **for the real job of AGRO, neither crack is a problem**. You run *your own* agent, on *your own* machine, against *your own* code. The threat is not a malicious attacker. The real threat is a confused agent that runs `rm` on the wrong directory, and the container contains that mistake completely.
 
-Kernel-grade isolation buys nothing here. It costs you the live bind-mount, instant boot, and optional Docker passthrough that make the sandbox pleasant to use. For this use case, the container is not a compromise; it is the right answer.
+Kernel-grade isolation buys nothing here. Kernel-grade isolation costs you the live bind-mount, instant boot, and optional Docker passthrough that make the sandbox pleasant to use. For this use case, the container is not a compromise. The container is the right answer.
 
 The trust assumptions break only when one assumption flips: the code is not yours, or the machine is not only yours.
 
@@ -135,7 +135,7 @@ flowchart TB
 
 ## Where this leaves AGRO
 
-AGRO stays on a container. That choice is deliberate, not an unexamined default. AGRO centers on one developer, in a terminal, running a trusted agent against their own code—and for that case, a container is the best box on the board. It is instant, live-editable, full-powered, and contains the only failure mode that shows up in practice.
+AGRO stays on a container. That choice is deliberate, not an unexamined default. AGRO centers on one developer, in a terminal, running a trusted agent against their own code. For that case, a container is the best box on the board. A container is instant, live-editable, and full-powered, and contains the only failure mode that shows up in practice.
 
 A microVM does not replace the container; it remains a future **added isolation tier** for when the trust assumption flips, such as running untrusted agents. Today, AGRO's runtime catalog is Docker-only (`agro sandbox install docker`), and passing any other runtime to `agro sandbox install` exits 1 with `unknown runtime "<runtime>" — the only runtime is docker`. See [Runtimes Overview](/docs/agro/runtimes/overview).
 
@@ -145,9 +145,9 @@ Any future microVM tier that gives up live editing has to earn its place against
 
 This post sets one more axis aside on purpose: *where the container runs*. Isolation is the box around the agent, while the host is the machine under that box. The two choices are independent.
 
-Your laptop is the fastest way to start: run `agro sandbox install docker` and install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker, Git, and Node 22+ as its only host prerequisites. Move the same sandbox there, and the agent keeps working with your laptop lid shut, survives reboots, and stays reachable over SSH from any machine. Note the role of the VM here—it is the *host that runs Docker*, not a per-agent isolation wall. The container is still the box; the VM only keeps it powered on.
+Your laptop is the fastest way to start: run `agro sandbox install docker` and install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker, Git, and Node 22+ as its only host prerequisites. Move the same sandbox there, and the agent keeps working with your laptop lid shut, survives reboots, and stays reachable over SSH from any machine. Note the role of the VM here: the VM is the *host that runs Docker*, not a per-agent isolation wall. The container is still the box; the VM only keeps the container powered on.
 
-If you do not want to manage that always-on VM yourself, [Mifune Console](https://console.mifune.dev) runs managed **Brain** and **Hands** nodes for AGRO ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required), and scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
+If you do not want to manage that always-on VM yourself, [Mifune Console](https://console.mifune.dev) runs managed **Brain** and **Hands** nodes for AGRO ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
 
 ## Try it and where to go next
 

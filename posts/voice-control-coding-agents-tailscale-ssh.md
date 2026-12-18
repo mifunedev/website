@@ -34,7 +34,7 @@ Herdr manages the dev environment`"]
 
 For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s development environment. For example, a Herdr tab can keep the dev server running while I use another tab to run tests. In this example, `mifunetu`, `postgres`, and `redis` share a user-defined Docker bridge network on the local laptop. Applications in the Hand connect to `postgres` and `redis` by name over that network. From the Hand, I use `/var/run/docker.sock` to manage the containers through the host Docker daemon. The socket grants control over the host daemon, so I reserve this sandbox for trusted work. [Docker bridge networks](https://docs.docker.com/engine/network/drivers/bridge/) · [Docker Engine security](https://docs.docker.com/engine/security/)
 
-**On Mifune**, the Brain and Hand each run on their own node. For a small Brain, the `n4` spec provides 2 vCPUs and 4 GB of RAM for Herdr and the coding agent. I run builds and tests on the Hand node so a test suite can use its memory while the Brain stays available for voice requests. You can evaluate an `n4` Brain on Mifune Console with **12 free hours** and no credit card required ([Mifune Console pricing](/pricing) · [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)), or self-host AGRO locally ([AGRO docs](/docs/agro/intro)). [Mifune node specs](/docs/console/nodes#node-specs) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
+**On Mifune**, the Brain and Hand each run on their own node. For a small Brain, the `n4` spec provides 2 vCPUs and 4 GB of RAM for Herdr and the coding agent. I run builds and tests on the Hand node so a test suite can use its memory while the Brain stays available for voice requests. Evaluate an `n4` Brain on Mifune Console with **12 free hours** and no credit card required. See [Mifune Console pricing](/pricing) and [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console), or self-host AGRO locally ([AGRO docs](/docs/agro/intro)). [Mifune node specs](/docs/console/nodes#node-specs) · [How AGRO Brains and Hands work](/blog/coding-agent-brain-and-hand)
 
 | Component / Role | Local Docker setup | Mifune Console setup |
 |---|---|---|
@@ -47,7 +47,7 @@ For most projects, I run Herdr **inside `mifunetu`** to manage the Hand’s deve
 
 ### 1. Enable incoming SSH on each Brain
 
-In Mifune Console, open the running Brain node and select the **Terminal** tile on its **Connect** card (or use **Connect → Browser terminal (Ghostty)** from the **Nodes** page) to get a shell ([Connect to a node](/docs/console/connect)). Start with Tailscale installed and `tailscaled` running in both environments. Run these commands with administrator privileges. In the local Docker command, replace the container name after `-u 0` with your actual container name. Keep `--hostname=brain-local` for the tailnet name.
+In Mifune Console, open the running Brain node and select the **Terminal** tile on its **Connect** card to get a shell. You can also use **Connect → Browser terminal (Ghostty)** from the **Nodes** page ([Connect to a node](/docs/console/connect)). Start with Tailscale installed and `tailscaled` running in both environments. Run these commands with administrator privileges. In the local Docker command, replace the container name after `-u 0` with your actual container name. Keep `--hostname=brain-local` for the tailnet name.
 
 ```bash
 # On the local laptop, run Tailscale inside the Brain container.
@@ -114,7 +114,7 @@ flowchart TD
 
 QA takes one queued revision at a time in the Hand’s main checkout. For UI QA, the reviewer uses [agent-browser](https://github.com/vercel-labs/agent-browser) against the app running from that checkout. For a cache fix, the reviewer updates a record through the UI, reloads the page, and checks the displayed value.
 
-The reviewer saves a screenshot with the expected value, observed value, and commit SHA. If the old value still appears, QA sends the reproduction steps and evidence back to the worker, who fixes, builds, and tests in the original worktree before queuing the new SHA.
+The reviewer saves a screenshot with the expected value, observed value, and commit SHA. If the old value still appears, QA sends the reproduction steps and evidence back to the worker. The worker fixes, builds, and tests in the original worktree before queuing the new SHA.
 
 On the local laptop, QA reuses one environment in `mifunetu` with `postgres` and `redis`. Queuing QA avoids starting a full service stack for every change and keeps simultaneous QA runs from interfering with each other’s data. Workers can keep building and testing in their own worktrees while QA collects evidence.
 
@@ -128,4 +128,4 @@ Grokbot connects to `brain-mifune` and sends the request to `supervisor` in the 
 
 The supervisor already has the branch name and test output. My next voice request can be short. “Which commit changed the expected value?”
 
-To try this with your own project, start with one Brain, one Herdr workspace, and a tab named `supervisor`. Give it a request you can verify, such as reporting a failing test by name, and choose a Hand on a separate VM when the build needs its own memory budget. You can self-host AGRO locally (`curl -fsSL https://mifune.dev/install.sh | bash` or [Get started with AGRO](/blog/agro-getting-started)), or start on Mifune Console with **12 free hours** and Pay-As-You-Go from `$10` afterward ([Mifune Console pricing](/pricing)).
+To try this setup with your own project, start with one Brain, one Herdr workspace, and a tab named `supervisor`. Give the supervisor a request you can verify, such as reporting a failing test by name. Choose a Hand on a separate VM when the build needs its own memory budget. You can self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` ([Get started with AGRO](/blog/agro-getting-started)). You can also start on Mifune Console with **12 free hours** and Pay-As-You-Go from `$10` afterward ([Mifune Console pricing](/pricing)).

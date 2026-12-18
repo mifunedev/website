@@ -34,7 +34,7 @@ You do not write code or run commands directly; you *direct* the layer below. On
 
 A sandbox is a property, not a component. It defines the isolation boundary around an agent layer: a container, a worktree, a VM, or a separate machine. Its job is singular: **a change inside the sandbox cannot affect the outside until a layer promotes the change explicitly.**
 
-Sandboxes are orthogonal to the rest of the stack. Any layer can wear one, and different layers can use different isolation boundaries. It does not *do* work — it limits what the wrapped layer can break.
+Sandboxes are orthogonal to the rest of the stack. Any layer can wear one, and different layers can use different isolation boundaries. A sandbox does not *do* work. A sandbox limits what the wrapped layer can break.
 
 ## Orchestrator
 
@@ -44,9 +44,9 @@ Its defining property: **the orchestrator does not do the work itself.** It coor
 
 ## Harness
 
-The harness is the leaf. It combines an *agent* — the LLM doing the thinking — with the *environment engineering* around it: prompts, tools, context, memory, filesystem, and network access. This is the layer that touches reality.
+The harness is the leaf. A harness combines an *agent* — the LLM doing the thinking — with *environment engineering*: prompts, tools, context, memory, filesystem, and network access. This layer touches reality.
 
-A harness has no children. If you want to give it sub-agents, it should have been an orchestrator.
+A harness has no children. If you want to give a harness sub-agents, use an orchestrator instead.
 
 ## The unlock: orchestrator and harness are the same shape
 
@@ -78,7 +78,7 @@ AGRO gives me the clearest worked example — see the [AGRO intro docs](/docs/ag
 - **Operator**: me at the keyboard, with the goal.
 - **Sandbox**: locally, AGRO uses a Docker container plus isolated git worktrees under `.worktrees/` for parallel tasks. On [Mifune Console](https://console.mifune.dev), each **Brain** or **Hands** node runs as a dedicated cloud VM ([Console nodes docs](/docs/console/nodes)).
 - **Orchestrator**: the agent in the first Herdr pane at `/home/sandbox/harness`. The root `AGENTS.md` tells the orchestrator *"do not write application code at the root."* It manages git, the sandbox lifecycle, and the shared agent setup.
-- **Harness**: in this post, "harness" means the general leaf execution role. AGRO also uses the narrower term **coding harness** for the agent runtime installed inside the sandbox (Claude Code, Codex, Pi, or Hermes). In AGRO, each bounded `/delegate` worker runs inside your chosen coding harness with a constrained tool list and a focused assignment, and it is the layer that touches code.
+- **Harness**: in this post, "harness" means the general leaf execution role. AGRO also uses the narrower term **coding harness** for the agent runtime installed inside the sandbox (Claude Code, Codex, Pi, or Hermes). In AGRO, each bounded `/delegate` worker runs inside your chosen coding harness with a constrained tool list and a focused assignment. This worker layer touches code.
 
 The orchestrator is a harness for *me*. A worker is a harness for the orchestrator. Each layer has the same shape at a different depth, and a sandbox wraps each layer.
 
@@ -97,11 +97,11 @@ agro sandbox install docker
 
 Walk through the setup in the [AGRO intro docs](/docs/agro/intro) and keep the [AGRO glossary](/docs/glossary) handy as you draw your own stack.
 
-Prefer managed cloud infrastructure instead of maintaining local containers? Run dedicated **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required) and scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
+Prefer managed cloud infrastructure instead of maintaining local containers? Run dedicated **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
 
 ### Related reading
 
 - [The Brain and Hands model for coding agents](/blog/coding-agent-brain-and-hand)
 - [Daily work with AGRO](/blog/daily-work-with-agro)
 - [How AGRO embodies compound engineering](/blog/compound-engineering)
-- [Containers, microVMs, and VMs: where should an AI agent actually run?](/blog/containers-microvms-vms)
+- [Containers, microVMs, and VMs: where should an AI agent run?](/blog/containers-microvms-vms)
