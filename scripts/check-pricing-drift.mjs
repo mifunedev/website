@@ -53,6 +53,7 @@ const SPEC_TOKEN = /\bn(2|4|8|16|32|64)\b/g;
 
 const toMicros = (usd) => Math.round(usd * 1_000_000);
 const centsMicros = (usd) => Math.round(usd * 100) * 10_000;
+const ALWAYS_ON_MONTHLY_USD = { n4: 29, n8: 45 };
 
 export function knownFigures({
   examples = billingExamples,
@@ -61,6 +62,7 @@ export function knownFigures({
   const bySpec = new Map();
   for (const plan of cloudNodePlans) {
     const cap = monthlyRunningCapUsd(plan, capPublished);
+    const alwaysOn = ALWAYS_ON_MONTHLY_USD[plan.spec];
     const figures = new Set([
       toMicros(plan.computeHourlyUsd),
       toMicros(plan.storageHourlyUsd),
@@ -69,6 +71,7 @@ export function knownFigures({
       centsMicros(nodeMonthUsd(plan, HOURS_PER_31_DAY_MONTH, capPublished)),
       centsMicros(pausedMonthlyUsd(plan)),
       ...(cap === null ? [] : [toMicros(cap)]),
+      ...(alwaysOn === undefined ? [] : [toMicros(alwaysOn)]),
     ]);
     bySpec.set(plan.spec, figures);
   }

@@ -60,3 +60,36 @@ test("pricing sources render plan copy only through pricing-copy helpers", () =>
     );
   }
 });
+
+test("Always On reservation copy passes plan guards while legacy monthly plan copy stays blocked", () => {
+  const alwaysOnCopy = [
+    "Always On",
+    "Always On reservation",
+    "$29/mo",
+    "$45/mo",
+    "US-EAST-VA-1",
+    "Flat UTC-month Always On reservations for n4 ($29/mo) and n8 ($45/mo) in US-EAST-VA-1.",
+  ];
+  for (const sample of alwaysOnCopy) {
+    assert.doesNotMatch(sample, MONTHLY_PLAN_COPY, sample);
+    assert.doesNotMatch(sample, INLINE_PLAN_COPY, sample);
+  }
+
+  const blockedInlineTokens = [
+    "Plus",
+    "Pro (monthly)",
+    "Max (monthly)",
+    "$20/mo",
+    "$50/mo",
+    "$100/mo",
+    "Bucket",
+  ];
+  for (const sample of blockedInlineTokens) {
+    assert.match(sample, MONTHLY_PLAN_COPY, sample);
+    assert.match(sample, INLINE_PLAN_COPY, sample);
+  }
+
+  for (const sample of ["monthly plan", "subscription"]) {
+    assert.match(sample, MONTHLY_PLAN_COPY, sample);
+  }
+});

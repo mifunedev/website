@@ -112,3 +112,28 @@ test("the comparison's Mifune cells match the package figures, and a drifted fig
   assert.equal(findings[0].file, COMPARISON);
   assert.equal(findings[0].figure, "$35.19");
 });
+
+test("Always On monthly rates pass for matching specs and fail for wrong spec or amount", () => {
+  assert.deepEqual(
+    checkText("billing.md", "An `n4` Always On reservation is $29/mo.", capped),
+    [],
+  );
+  assert.deepEqual(
+    checkText("billing.md", "An `n8` Always On reservation is $45/mo.", capped),
+    [],
+  );
+  const wrongSpec = checkText(
+    "billing.md",
+    "An `n8` Always On reservation is $29/mo.",
+    capped,
+  );
+  assert.equal(wrongSpec.length, 1);
+  assert.equal(wrongSpec[0].figure, "$29");
+  const wrongAmount = checkText(
+    "billing.md",
+    "An `n4` Always On reservation is $30/mo.",
+    capped,
+  );
+  assert.equal(wrongAmount.length, 1);
+  assert.equal(wrongAmount[0].figure, "$30");
+});
