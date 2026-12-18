@@ -664,7 +664,7 @@ export function alwaysOnCardCopy(): AlwaysOnCardCopy {
     eyebrow: `Always On reservation · ${ALWAYS_ON_PILOT_REGION_LABEL} pilot`,
     heading: "Always On reservations",
     summary:
-      "Flat UTC-month reservations for continuous nodes that stay awake past break-even. Intermittent-use workloads should stay on Pay-As-You-Go with auto-pause.",
+      "Flat UTC-month reservations for continuous nodes that stay awake past break-even.",
     regionLabel: `${ALWAYS_ON_PILOT_REGION_LABEL} pilot availability`,
     cta: {
       href: OFFERING_URLS.cloud,
