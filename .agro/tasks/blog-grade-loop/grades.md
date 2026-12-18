@@ -831,3 +831,55 @@ Verified findings:
 - P1 (C10/C9): No `statusline-context-rot` section exists in `flaw-register.md` yet.
 Rejected findings: none
 Decision: continue (`mean 0.653 < 0.900` and P1 findings present)
+
+## Round 1 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/statusline-context-rot.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `1a663af9eb1f04e257de5701101256c30bc14ee5`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: Removed duplicate body `<h1>` on line 10 and added 4-word gloss for Ralph loops; added `jq` prerequisite and 3-row Tiny/Lazy/Full comparison table (lines 47–53); rounded float percentages in `jq` across Tiny, valid-JSON 5h Tiny, and Full bash scripts (lines 63, 76, 106–107) and aligned color thresholds (`< 50`, `50-74`, `>= 75`, lines 109–110); normalized `color-coded` spelling (line 95) and explicit `chmod +x ~/.claude/bin/statusline.sh` (line 118); kept speedometer closing prose ahead of CTA (lines 148–150); added `## Running Claude Code in AGRO` (lines 152–163) with `/home/sandbox` persistence, copyable `curl -fsSL https://mifune.dev/install.sh | bash` + `agro sandbox install docker`, Mifune Console (`Brain` + `Hands`, `12 free hours`, `$10` PAYG, `[Mifune Console pricing](/pricing)`), and `### Related reading` (lines 165–170); updated `flaw-register.md`.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| statusline-context-rot-R1-G1 | 1 | 0.953 |
+| statusline-context-rot-R1-G2 | 1 | 0.963 |
+| statusline-context-rot-R1-G3 | 1 | 0.945 |
+
+```text
+n: 3
+mean: 0.954
+min: 0.945
+max: 0.963
+sd: 0.009
+mean_prev: 0.653
+sd_prev: 0.014
+spread: 0.014
+delta: 0.301
+decision: continue
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.953`, max deviation `0.010 <= 0.050`).
+Mean per criterion: C1 0.960 · C2 0.953 · C3 0.960 · C4 0.970 · C5 0.927 · C6 0.940 · C7 0.943 · C8 0.957 · C9 1.000 · C10 0.940
+First-gap counts: C6 2/3, C5 1/3
+Top gaps: C5 (0.007), C6 (0.007), C2 (0.007), C7 (0.006), C1 (0.005), C3 (0.005), C10 (0.004), C8 (0.003), C4 (0.003), C9 (0.000)
+Verified findings: none (minor P2 polish: `jsonc`/untagged code fences, idiomatic H2 on line 142, `mkdir -p ~/.claude/bin`, and `ED-12` tracked for operator decision).
+Rejected findings: none
+Decision: stop: PASS-THRESHOLD (`mean 0.954 >= 0.900`, min criterion `C5 0.927 >= 0.800`, `C9 1.000`, zero P0/P1 flaws — ALL 11 ACTIVE BLOG POSTS COMPLETE!).
+
+---
+
+# Final 11-Post Summary Scorecard (Rubric v1 @ `45f09b0`)
+
+| # | Slug | Graders/Round | R0 Mean | Final Mean | Delta | Rounds | Min Criterion | Final Fix Commit | Status |
+| --- | --- | :---: | ---: | ---: | ---: | :---: | --- | --- | --- |
+| 1 | `voice-control-coding-agents-tailscale-ssh` | n=10 | 0.754 | 0.935 | +0.181 | R1 | C7 (0.897) | `ce68280` | PASS |
+| 2 | `coding-agent-brain-and-hand` | n=10 | 0.669 | 0.944 | +0.275 | R1 | C7 (0.902) | `4782d4a` | PASS |
+| 3 | `agro-getting-started` | n=10 | 0.763 | 0.951 | +0.188 | R1 | C5 (0.925) | `3012367` | PASS |
+| 4 | `daily-work-with-agro` | n=3 | 0.718 | 0.944 | +0.226 | R1 | C5 (0.913) | `3ecde54` | PASS |
+| 5 | `run-agro-on-mifune-console` | n=3 | 0.723 | 0.938 | +0.215 | R1 | C7 (0.900) | `5cc3401` | PASS |
+| 6 | `first-sandbox-agent-auth` | n=3 | 0.707 | 0.930 | +0.223 | R1 | C7 (0.878) | `4ee69a0` | PASS |
+| 7 | `tokenmaxxing-openharness` | n=3 | 0.668 | 0.953 | +0.285 | R2 | C7 (0.913) | `a98a6ed` | PASS |
+| 8 | `containers-microvms-vms` | n=3 | 0.663 | 0.949 | +0.286 | R2 | C7 (0.920) | `efca0db` / `685341c` | PASS |
+| 9 | `compound-engineering` | n=3 | 0.679 | 0.943 | +0.264 | R1 | C5 (0.927) | `6a8076c` | PASS |
+| 10 | `four-words-multi-agent` | n=3 | 0.645 | 0.947 | +0.302 | R1 | C8 (0.933) | `67c84a3` | PASS |
+| 11 | `statusline-context-rot` | n=3 | 0.653 | 0.954 | +0.301 | R1 | C5 (0.927) | `1a663af` | PASS |
+
+**Portfolio Average:** R0 `0.695` → Final `0.944` (`+0.250` mean gain across all 11 active posts; all 11/11 >= `0.930`; zero P0 flaws; zero archived posts modified; live preview verified HTTP `200` on `/blog` and all 11 `/blog/<slug>` routes on `agro-sbx-dev-001:3000`).
