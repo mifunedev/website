@@ -389,3 +389,39 @@ Top gaps: C7 (0.010), C5 (0.009), C6 (0.009), C2 (0.008), C1 (0.006), C3 (0.005)
 Verified findings: none (only minor P2 polish: tall inline `create-form.png` vertical framing, Section 2 placement ahead of Step 3, and `ED-6` screenshot recapture tracked for operator decision).
 Rejected findings: none
 Decision: stop: PASS-THRESHOLD (`mean 0.938 >= 0.900`, min criterion `C7 0.900 >= 0.800`, zero P0/P1 flaws; advancing to Post 6 per advisor brief § 3.3).
+
+---
+
+# Post 6: `first-sandbox-agent-auth`
+
+## Round 0 (rubric v1, n=3 per operator override)
+
+Artifact: `posts/first-sandbox-agent-auth.md`, `src/app/blog/[slug]/page.tsx`, `src/components/ui/MarkdownContent.tsx`, `.agro/tasks/blog-grade-loop/flaw-register.md` at `58b64201c3a9706dc712e7665a6f6a4cbc482180`. Rubric: v1 at `45f09b0d828c5103d192379134b1cd5a4deec613`.
+Edits since the previous round: none (baseline)
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| first-sandbox-agent-auth-R0-G1 | 1 | 0.724 |
+| first-sandbox-agent-auth-R0-G2 | 1 | 0.699 |
+| first-sandbox-agent-auth-R0-G3 | 1 | 0.698 |
+
+```text
+n: 3
+mean: 0.707
+min: 0.698
+max: 0.724
+sd: 0.015
+```
+
+Arithmetic check: all 3 reports ok (`diff 0.000`), zero outliers (median `0.699`, max deviation `0.025 <= 0.050`).
+Mean per criterion: C1 0.770 · C2 0.868 · C3 0.550 · C4 0.793 · C5 0.670 · C6 0.938 · C7 0.783 · C8 0.733 · C9 0.350 · C10 0.167
+First-gap counts: C3 3/3
+Top gaps: C3 (0.054), C10 (0.050), C9 (0.039), C5 (0.033), C1 (0.028), C7 (0.022), C8 (0.021), C4 (0.021), C2 (0.018), C6 (0.007)
+Verified findings:
+- P1 (C3/C8): `posts/first-sandbox-agent-auth.md` omits self-host `curl` install and any contextual bridge to Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `https://console.mifune.dev`) and ends abruptly on line 238 with no `## Where to go next` section or companion post links.
+- P1 (C4/C1): Excerpt (line 4) is 190 chars (exceeding 120–160 target) and teases second-sandbox inheritance ("shows what a second sandbox on the same host inherits") that Section 5 later retracts; opening defers durable-auth / host-isolation benefit.
+- P1 (C2): Line 151 tells readers to start `codex` (`claude`, `codex`, `pi`, `hermes`) even though Step 3 never installs `codex`; line 236 loosely says the image changes "the tools" rather than the base runtime.
+- P1 (C5/C7): Missing an AEO credential-persistence summary table (`gh`, Claude Code, Pi, Hermes -> login flow + credential path + persistence scope) and missing `Mifune Console` / `Brain` / `Hands` framing; repeats "image contains no agent CLI" and `~/.local` explanation multiple times; line 218 warning is plain text instead of a blockquote.
+- P1 (C10/C9): No `first-sandbox-agent-auth` section exists in `flaw-register.md` yet.
+Rejected findings: none
+Decision: continue (`mean 0.707 < 0.900` and P1 findings present)

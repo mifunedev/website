@@ -1,0 +1,17 @@
+grader: first-sandbox-agent-auth-R0-G2
+score: 0.699
+C1: 0.750 — Opening states the 3-step workflow clearly, but leaves reader pain/benefit mostly implicit until the end and teases second-sandbox login inheritance that Section 5 later retracts.
+C2: 0.875 — Commands, mounts, and systemd flags pass docs-drift with zero retired syntax, but line 151 tells readers to start `codex` without ever installing or signing in `codex` in Step 3.
+C3: 0.550 — Body links AGRO docs and template has footer CTA/Next steps, but body omits the self-host `curl` installer and any contextual bridge to Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`).
+C4: 0.800 — Valid frontmatter, `authors: ["ryan"]`, cover image, JSON-LD, and clean H1->H2->H3 hierarchy, but `excerpt` is 191 chars (exceeding 120–160 target) and body lacks internal post/pricing links.
+C5: 0.650 — Crisp declarative sentences and numbered how-to headings aid extraction, but lacks a structured agent-auth/persistence summary table, omits `Mifune Console`/`Brain`/`Hands`, and interleaves July 2026 caveats.
+C6: 0.925 — Shared template delivers copyable code blocks, reading time, 6-item jump nav, contrast, responsive layout, and 44px touch targets; only minor visual inconsistency is plain-text warning on line 218.
+C7: 0.800 — Short STE paragraphs and high code-to-prose ratio scan well, but key lines ("The image contains no agent CLI", `~/.local` persistence) repeat 3–4 times and Section 5's retraction warning adds friction.
+C8: 0.750 — Template renders "Keep reading" related posts and the "Next steps" strip, but the article ends abruptly at line 238 with no in-body `Further reading` or cross-links to companion posts.
+C9: 0.250 — Shared template entries in `flaw-register.md` match, but `flaw-register.md` at `58b6420` has no grounded file:line section for `posts/first-sandbox-agent-auth.md`.
+C10: 0.150 — Template flaws T-1..T-3 are logged, but none of this post's P1/P2 flaws or operator-owned editorial choices (e.g., July/Oct 2026 historical notes and Section 5 warning) are recorded in `flaw-register.md`.
+top_gaps:
+1. C3 — Add natural in-body onboarding bridges for both self-hosted AGRO (`curl` / `agro sandbox install docker`) and Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) at remote-host and team-pull decision points.
+2. C10 — Add a `first-sandbox-agent-auth` section to `.agro/tasks/blog-grade-loop/flaw-register.md` logging all P1/P2 flaws with locations/fixes and flagging operator editorial decisions (historical July/Oct 2026 callouts and Section 5 framing).
+3. C9 — Ground every current-state claim and flaw citation for `posts/first-sandbox-agent-auth.md` with verified `file:line` references at the pinned SHA in `flaw-register.md`.
+citation_errors: none
