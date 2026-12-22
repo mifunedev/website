@@ -49,3 +49,12 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 - Still in force: the communication boundary and the guard rule, for the advisor and each worker.
 - The advisor does not run `next.sh --claim`. The claim arms a Stop hook that escalates to the supervisor, and the communication boundary forbids that message.
 - After approval, the advisor closed these round 3 gaps in `prd.md`: the commit and push steps, the GitHub access prerequisite, and the numbered browser check in US-002. This edit is not graded.
+
+## Blocked: production build memory, 2026-12-22
+
+- US-001 is accepted at `d59b42e`. The US-002 code is at `4744273` and is not accepted. US-004 did not start.
+- `npm run build` was killed for memory three times (exit 137): two worker runs with a 1536 MB heap cap, and one advisor run with a 1024 MB heap cap. The kernel log shows `next-build` at 1.5 GB to 1.8 GB. The host has 3.9 GB and no swap, and other sessions hold about 1.4 GB.
+- This is not a code failure. The checks that need no build pass.
+- Needed decision: allow temporary swap, free memory on the host, or name a larger machine for the build and browser checks.
+- Next step after the decision: run the US-002 build and serve cycles on `4744273`, then US-004, the review, and the pull request.
+- Nothing is pushed.
