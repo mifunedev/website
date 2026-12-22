@@ -32,3 +32,10 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 - Scratch files in `/tmp/claude-1000/s/229386665579/scratchpad`: `tojson.py` (`prd.md` to `prd.json`; run with the task folder as its argument), `extract.py` (grader reports to files), `fix-r1.md` (fix brief shape), and `grader-brief-r1.md` (replace the artifact SHA for round 2).
 - Deviations to report: `branchName` has no issue number, because `brief.md` sets it. The fix rounds are not stories in `prd.json`. The secret guard blocked one advisor command that included `.npmrc`. The advisor dropped that read and did not retry it.
 - No push, no pull request, and no application code edit.
+
+## Advisor state after convergence
+
+- `/grade` outcome: `STOP-CONVERGED` in round 3. Final mean 0.960, rubric v1, one baseline and three improvement rounds. The graded revision is `df7c390`.
+- The spec waits for operator approval. No implementation started.
+- Added deviation: the secret guard blocked one advisor command, because a fix brief sent through a Python stdin script quoted a configuration line that names the process environment. The command read no secret. The advisor removed the quotation and wrote plain files. One worker started without its brief and was stopped before any edit.
+- `grades.md` lists the remaining completeness gaps from round 3.

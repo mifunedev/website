@@ -152,3 +152,45 @@ Rejected findings:
 Decision: continue — delta 0.014 is more than spread 0.006.
 
 Dispatch note: the secret guard blocked the advisor command that recorded this round and wrote the round 3 fix brief, because the brief quoted a configuration line that names the process environment. The command read no secret. The advisor removed the quotation and wrote plain files. One worker started without its brief. The advisor stopped it before any edit and dispatched a new worker.
+
+## Round 3 (rubric v1)
+
+Artifact: `council.md`, `prd.md`, `prd.json` at `df7c390319adfd3630e46d6b3fdb678aeaf222ed`. Rubric: v1 at `1dce44eab2aadad06ea8ea79d5e74b8f9bf8c198`.
+Edits since the previous round: fix worker commit `da897d4` closed the 8 items of the round 3 fix brief, and `df7c390` regenerated `prd.json`. Council size: 3 graders, by operator override.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.954 |
+| R3-G2 | 1 | 0.958 |
+| R3-G3 | 1 | 0.967 |
+
+```text
+n: 3
+mean: 0.960
+min: 0.954
+max: 0.967
+sd: 0.007
+mean_prev: 0.959
+sd_prev: 0.004
+spread: 0.007
+delta: 0.001
+decision: stop
+```
+
+Arithmetic check: all ok. No outlier is more than 0.050 from the median.
+Mean per criterion: C1 0.977 · C2 0.967 · C3 0.970 · C4 0.937 · C5 0.980 · C6 0.957 · C7 0.960 · C8 0.963 · C9 0.963 · C10 0.907
+First-gap counts: C4 3/3
+Top gaps: C4 (0.008), C10 (0.006), C6 (0.005), C2 (0.005), C3 (0.004), C8 (0.003)
+Verified findings (completeness gaps, not defects, so the correctness channel does not apply):
+
+- C6: The launch and rollback lists go from the edit to the pull request with no commit or push step.
+- C4: `check:ste` and `npm run build` read GitHub (`scripts/oh-source.mjs`, `scripts/check-ste.mjs:8`, `scripts/prebuild.mjs:5`). The prerequisites cover only `npm ci`.
+- C4: The US-002 browser check is not named in a numbered cycle step.
+- C10: The Option A rationale and the guard limit still repeat in some sections.
+
+Rejected findings:
+
+- "`prd.json` repeats the criteria", "US-003 appears before US-004", and "D6 relies on `brief.md`": rejected in earlier rounds for the same reasons.
+- "The cached-page delay has no duration": no source gives one, and the plan must not invent it.
+
+Decision: stop: STOP-CONVERGED — delta 0.001 is not more than spread 0.007.
