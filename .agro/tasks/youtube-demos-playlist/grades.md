@@ -194,3 +194,8 @@ Rejected findings:
 - "The cached-page delay has no duration": no source gives one, and the plan must not invent it.
 
 Decision: stop: STOP-CONVERGED — delta 0.001 is not more than spread 0.007.
+
+## Post-final edit (ungraded)
+
+Revision: the commit that adds this note. Gaps closed: the commit and push steps of US-003, the GitHub access prerequisite, and the numbered browser check of US-002.
+Reason for no graded round: the run converged, and the operator approved the plan with these fixes.

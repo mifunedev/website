@@ -1,6 +1,6 @@
 # PRD: YouTube demos playlist link
 
-Status: DRAFT
+Status: APPROVED by the operator on 2026-12-22, with each recommended default (D1 to D6)
 
 ## User Stories
 
@@ -72,10 +72,15 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 3. Start the server with `npm run start`.
 4. Run the checks for this value.
 5. Stop the server.
-6. Repeat steps 1 to 5 with the value `https://www.youtube.com/playlist?list=PLtest_demo-000`.
-7. Set the value to `https://www.youtube.com/@ryaneggz`.
-8. Run `npm run build`. The build fails, so do not start the server.
-9. Restore the value `""`.
+6. Set the value to `https://www.youtube.com/playlist?list=PLtest_demo-000`. Do not commit this value.
+7. Run `npm run build`.
+8. Start the server with `npm run start`.
+9. Run the `curl` checks for this value.
+10. Run the agent-browser check of the last criterion.
+11. Stop the server.
+12. Set the value to `https://www.youtube.com/@ryaneggz`. Do not commit this value.
+13. Run `npm run build`. The build fails, so do not start the server.
+14. Restore the value `""`.
 
 **Acceptance Criteria:**
 
@@ -86,7 +91,7 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 - [ ] After the last check, `git diff --exit-code src/config/demos.ts` exits 0.
 - [ ] `git grep -n "youtube.com/playlist" -- src content posts public scripts ':!src/config/demos.ts' ':!src/config/demos.test.ts'` prints nothing.
 - [ ] `npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `""`. CI runs `npm run check:pricing-package` (`.github/workflows/ci.yml:59-62`). The check needs a package token and the worker reads no credential, so the worker omits the check.
-- [ ] Verify in browser using agent-browser skill. With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.
+- [ ] Verify in browser using agent-browser skill (cycle step 10). With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.
 
 ### US-003: Launch the playlist (external)
 
@@ -146,11 +151,14 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 ```
 
 8. Run `node --test src/config/demos.test.ts`. The no-argument test in US-001 checks the shape of the new value.
-9. Open a pull request to `master`. CI runs the tests and the build. A value with the wrong shape fails the build.
-10. Merge the pull request.
-11. Wait for the Vercel deployment.
-12. Open `https://mifune.dev` in a new private browser window.
-13. Select **Watch demos on YouTube**. The playlist opens in a new tab.
+9. Run `git add src/config/demos.ts`.
+10. Run `git commit -m "feat: launch the demos playlist link"`.
+11. Run `git push -u origin <branch-name>`.
+12. Open a pull request to `master`. CI runs the tests and the build. A value with the wrong shape fails the build.
+13. Merge the pull request.
+14. Wait for the Vercel deployment.
+15. Open `https://mifune.dev` in a new private browser window.
+16. Select **Watch demos on YouTube**. The playlist opens in a new tab.
 
 The guard does not check the playlist content. After each change to the playlist or its videos, repeat the signed-out check in launch steps 2 to 4. If fewer than three videos play (decision D3), roll back the link.
 
@@ -167,11 +175,14 @@ The service worker can hold a cached page. After a launch or a rollback, a retur
 +export const DEMOS_PLAYLIST_URL: string = "";
 ```
 
-4. Open a pull request to `master`.
-5. Merge the pull request.
-6. Wait for the Vercel deployment.
-7. In a new private browser window, confirm that `https://mifune.dev` shows no demos link.
-8. Only after step 7 passes, make the playlist private or remove its videos.
+4. Run `git add src/config/demos.ts`.
+5. Run `git commit -m "fix: remove the demos playlist link"`.
+6. Run `git push -u origin <branch-name>`.
+7. Open a pull request to `master`.
+8. Merge the pull request.
+9. Wait for the Vercel deployment.
+10. In a new private browser window, confirm that `https://mifune.dev` shows no demos link.
+11. Only after step 10 passes, make the playlist private or remove its videos.
 
 **Acceptance Criteria:**
 
@@ -302,6 +313,8 @@ Write the US-001 tests first and confirm that they fail before you create the mo
 The `test` script lists only `node:test` files (`package.json:18`) and has no component test runner, so the build and browser checks cover the rendered link. CI runs test, lint, docs-drift, STE, pricing-drift, build, and pricing-package in `.github/workflows/ci.yml:37-62`. The STE check reads only `posts` and `content/docs` (`scripts/check-ste.mjs:12-13`), so that check does not cover the label.
 
 Prerequisite: `npm ci` needs read access to the `@mifunedev/pricing` package. CI supplies a token (`.github/workflows/ci.yml:32-35`). If the install fails for lack of access, set `blocked` and ask the operator. Do not read a credential file.
+
+Prerequisite: `npm run check:ste` and `npm run build` read the latest AGRO release from GitHub (`scripts/check-ste.mjs:8`, `scripts/prebuild.mjs:5`), so both need network access to GitHub. CI supplies a token. Without a token, a GitHub rate limit can fail either command. That failure is not a code failure. Run the command again after the limit resets.
 
 ## Design Principles
 

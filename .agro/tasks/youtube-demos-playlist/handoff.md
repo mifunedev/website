@@ -39,3 +39,13 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 - The spec waits for operator approval. No implementation started.
 - Added deviation: the secret guard blocked one advisor command, because a fix brief sent through a Python stdin script quoted a configuration line that names the process environment. The command read no secret. The advisor removed the quotation and wrote plain files. One worker started without its brief and was stopped before any edit.
 - `grades.md` lists the remaining completeness gaps from round 3.
+
+## Operator approval, 2026-12-22
+
+- The supervisor relayed the operator approval of the spec with each recommended default (D1 to D6). The approval ends the spec-only limit and the STOP-GRADED stop condition of `brief.md`.
+- Scope: build US-001, US-002, and US-004 through `/delegate`. Ship with `DEMOS_PLAYLIST_URL` empty. Never commit a placeholder or test URL.
+- US-003 stays open. The operator must first create the playlist and three videos.
+- Approved: the push of this branch and one non-draft pull request to `master`. Not approved: a merge or a deployment.
+- Still in force: the communication boundary and the guard rule, for the advisor and each worker.
+- The advisor does not run `next.sh --claim`. The claim arms a Stop hook that escalates to the supervisor, and the communication boundary forbids that message.
+- After approval, the advisor closed these round 3 gaps in `prd.md`: the commit and push steps, the GitHub access prerequisite, and the numbered browser check in US-002. This edit is not graded.
