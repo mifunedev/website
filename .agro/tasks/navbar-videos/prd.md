@@ -24,3 +24,9 @@ Add a "Videos" item with a YouTube icon after "Docs" and before "GitHub", in the
 ## Out of Scope
 
 A prop, page edits, environment variable work, documentation changes, Vercel settings, merge, and deployment.
+
+## Lessons
+
+- The first design needed a local install, and the install failed with E401 for `@mifunedev/pricing`. Evidence: two runs of `npm ci`, with no token set. Outcome: dropped, because the operator chose a plain link and CI as the gate. No token was used, and no guard blocked a command in this task.
+- The navbar item does not follow `DEMOS_PLAYLIST_URL`. Evidence: the item uses the default from `src/config/demos.ts`. Outcome: dropped, because the operator accepted this limit.
+- The independent review of `1ac5586` had no findings. Outcome: dropped, because no repair is necessary.
