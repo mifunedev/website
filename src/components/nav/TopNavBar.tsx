@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, Menu, X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaYoutube } from "react-icons/fa";
 import MifuneLockup from "@/components/brand/MifuneLockup";
 import { ModeToggle } from "@/components/mode-toggle";
 import {
@@ -13,6 +13,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { DEFAULT_DEMOS_PLAYLIST_URL } from "@/config/demos";
 import { OFFERING_URLS } from "@/config/offerings";
 
 const menuItems = [
@@ -29,10 +30,16 @@ const menuItems = [
     external: false,
   },
   {
+    href: DEFAULT_DEMOS_PLAYLIST_URL,
+    label: "Videos",
+    external: true,
+    icon: FaYoutube,
+  },
+  {
     href: OFFERING_URLS.openSource,
     label: "GitHub",
     external: true,
-    github: true,
+    icon: FaGithub,
   },
 ];
 
@@ -98,8 +105,8 @@ const TopNavbar = () => {
                     rel="noopener noreferrer"
                     className={linkClassName}
                   >
-                    {"github" in item && item.github ? (
-                      <FaGithub className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {"icon" in item && item.icon ? (
+                      <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                     ) : null}
                     {item.label}
                     <ExternalLink
@@ -178,8 +185,8 @@ const TopNavbar = () => {
                           className={itemClassName}
                         >
                           <span className="inline-flex items-center gap-2">
-                            {"github" in item && item.github ? (
-                              <FaGithub
+                            {"icon" in item && item.icon ? (
+                              <item.icon
                                 className="h-4 w-4 shrink-0"
                                 aria-hidden="true"
                               />
