@@ -263,7 +263,7 @@ Change line 1 of `src/config/demos.ts` only. The component and the tests stay th
 
 **Depends on:** US-005.
 
-Read the variable on the server during the build. Do not use the `NEXT_PUBLIC_` prefix. Do not read or edit a real env file, and do not change a Vercel setting.
+Read the variable on the server. Do not use the `NEXT_PUBLIC_` prefix. Do not read or edit a real env file, and do not change a Vercel setting.
 
 **Acceptance Criteria:**
 
@@ -394,9 +394,13 @@ No question blocks US-001, US-002, or US-004. Each decision has a default that a
 
 ## Lessons
 
-- **The independent review found no defect.** Evidence: the review of `a3468ba` reports no required fix and no optional finding. Outcome: dropped, because no fix is necessary.
+- **The first independent review found no defect.** Evidence: the review of `a3468ba` reports no required fix and no optional finding. Outcome: dropped, because no fix is necessary.
 - **Two pairs of images are byte-identical.** Evidence: the review compared `shipped-390.png` with `set-390.png`, and `shipped-1280.png` with `set-1280.png`. Only the invisible `href` differs between the two states. The `curl` and click results in `evidence/shipped-review.md` prove the shipped URL. Outcome: dropped, because the record states the correct proof.
 - **The placeholder does not match the link text.** Evidence: the playlist name is "Coding", and its videos are not Mifune demos. YouTube also hides 1 of its 7 videos as unavailable. Outcome: fixed in this PR. US-006 changes the text to `Watch on YouTube` while the placeholder is in use.
 - **A production build needs more memory than the host had.** Evidence: the kernel stopped three builds and two installs with exit 137. The builds passed after the supervisor added a temporary 2 GB swap file. Outcome: dropped, because the cause is a host limit and not a code defect.
 - **A leftover server can make browser evidence invalid.** Evidence: the US-004 worker recorded the wrong process ID. The server of the hidden state continued to run during the next build. The worker discarded that build and ran it again. Outcome: dropped, because the retained evidence comes from the clean run.
 - **The secret guard blocked two advisor commands.** Evidence: one command included `.npmrc`, and the advisor dropped that read. The other command was a script on stdin with a quoted configuration line that names the process environment. The advisor removed the quotation and wrote plain files. No command read a secret. Outcome: dropped, because the block is a process observation. This Lessons entry is the disclosure.
+- **The homepage is not purely static.** Evidence: the second independent review found that `src/lib/github.ts:73` gives the page a revalidate time of one hour. The build output shows the same time. In a forced test, the server read the variable again: an empty value removed the link, and an invalid value kept the last good page. Outcome: fixed in this PR, in the documentation and in the rollback steps.
+- **The second review found old text in the plan.** Evidence: five entries described the earlier guard, one lesson was out of date, and one criterion differed between `prd.md` and `prd.json`. Outcome: fixed in this PR.
+- **Vercel does not document an empty variable.** Evidence: the Vercel pages on environment variables do not state how a build or a server receives an empty value. Outcome: dropped, because the rollback steps check the result and give a second method.
+- **A leftover server made one advisor test invalid.** Evidence: a shortened pipe stopped the test script before it stopped its server. The advisor stopped that server and ran the test again. Outcome: dropped, because the record holds only the valid result.

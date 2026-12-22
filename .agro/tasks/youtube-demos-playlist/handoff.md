@@ -86,3 +86,9 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 - Not set: the committed default. Empty: no link. A playlist URL: the reduced URL. Any other value: a failed build.
 - The swap is a variable change and a redeploy. The rollback is an empty value and a redeploy. US-006 holds the work.
 - The supervisor verifies and merges. The communication boundary and the guard rule stay in force.
+
+## State at second close, 2026-12-22
+
+- US-006 is accepted. The second independent review confirmed each repair at `740673f`.
+- The supervisor verifies and merges pull request 169. The operator adds `DEMOS_PLAYLIST_URL` in Vercel.
+- US-003 stays open for the operator.

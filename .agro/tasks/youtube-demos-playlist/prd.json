@@ -133,7 +133,7 @@
         "With `DEMOS_PLAYLIST_URL` not set, `demosPlaylistUrl()` returns the committed default `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`.",
         "With `DEMOS_PLAYLIST_URL` set to an empty value, `demosPlaylistUrl()` returns `null`.",
         "With a playlist URL on `https://youtube.com` or `https://www.youtube.com`, with or without extra parameters such as `si`, `demosPlaylistUrl()` returns `https://www.youtube.com/playlist?list=<id>`.",
-        "With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, a different host, and text that is not a URL. A missing list ID and a placeholder ID also have tests.",
+        "With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, a different host, and plain text. A missing list ID and a placeholder ID also have tests.",
         "`src/config/demos.ts` is the only file in `src` that reads the variable or holds the playlist URL. The browser files in `.next/static` do not contain `DEMOS_PLAYLIST_URL`.",
         "`npm run build` passes with the variable not set, empty, and set to a `youtube.com` share link with `si`. The served homepage shows the default link, no link, and the reduced URL, in that order. `npm run build` exits nonzero with a channel URL and prints the error.",
         "The link text is `Watch on YouTube`, and the accessible name is `Watch on YouTube (opens in a new tab)`.",
@@ -178,5 +178,6 @@
       "replaces": "The one-line code edit as the swap and rollback"
     }
   },
-  "pr": 169
+  "pr": 169,
+  "reviewed": "740673fe0062807c6383bbf45ab471d63f0d80fa"
 }
