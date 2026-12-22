@@ -44,15 +44,16 @@
         "Verify in browser using agent-browser skill (cycle step 10). With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "Code commit 4744273, not accepted. Executed by the worker: npm test, lint, check:docs-drift, check:ste, check:pricing-drift, tsc, and the duplicate URL grep pass. Not executed: each criterion that needs a build, because npm run build exits 137.",
+      "passes": true,
+      "notes": "Advisor run on 4744273, all criteria executed. Empty value: build exit 0, HTTP 200, link count 0. Test value: build exit 0, href count 1, one tag with target=\"_blank\" and rel=\"noopener noreferrer\", and one link named \"Watch demos on YouTube (opens in a new tab)\" in section agents (agent-browser 0.38.1). Channel value: build exit 1 with DEMOS_PLAYLIST_URL must match. git diff --exit-code on demos.ts exit 0. Duplicate URL grep prints nothing. npm test (241 pass), lint (0 errors, 1 baseline warning), check:docs-drift, check:ste, and check:pricing-drift exit 0. check:pricing-package runs in CI only.",
       "dependsOn": [
         "US-001"
       ],
       "files": [
         "src/sections/ConsoleFactorySection.tsx"
       ],
-      "external": false
+      "external": false,
+      "commit": "4744273f3c954c2f02469d8e51592e04bd94a8a3"
     },
     {
       "id": "US-003",
