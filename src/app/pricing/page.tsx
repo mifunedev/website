@@ -26,6 +26,8 @@ import SelfHostCommand from "@/components/pricing/SelfHostCommand";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import {
+  ALWAYS_ON_SWITCH_FEE_USD,
+  formatCapUsd,
   formatUsdTotal,
   PAID_NODE_LIMIT_PER_ORG,
   TOP_UP_AMOUNTS_USD,
@@ -302,6 +304,78 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
   );
 }
 
+function AlwaysOnHeroCard() {
+  const switchFee = formatCapUsd(ALWAYS_ON_SWITCH_FEE_USD);
+  return (
+    <article
+      aria-labelledby="always-on-hero-heading"
+      className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/45 bg-card p-5 shadow-xl shadow-black/10 ring-1 ring-green-500/20 dark:shadow-black/40 sm:p-6"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
+          {alwaysOn.eyebrow}
+        </p>
+      </div>
+      <h2
+        id="always-on-hero-heading"
+        className="mt-2 font-montserrat text-2xl font-bold text-foreground sm:text-[1.65rem]"
+      >
+        {alwaysOn.heading}
+      </h2>
+      <p className="mt-1.5 font-montserrat text-sm leading-relaxed text-foreground/80">
+        {alwaysOn.summary}
+      </p>
+
+      <div className="mt-4 grid grid-cols-2 gap-3">
+        {alwaysOn.tiers.map((tier) => (
+          <div
+            key={tier.spec}
+            className="flex min-w-0 flex-col justify-between rounded-xl border border-green-500/30 bg-background/85 p-3.5 sm:p-4"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-1.5">
+                <span className="font-montserrat text-sm font-semibold text-foreground sm:text-base">
+                  {tier.label}
+                </span>
+                <span className="rounded-md border border-green-500/35 bg-green-500/12 px-2 py-0.5 font-mono text-xs font-semibold text-oh-accent">
+                  {tier.spec}
+                </span>
+              </div>
+              <p className="mt-2.5 flex items-baseline gap-1 font-montserrat text-foreground">
+                <span className="text-3xl font-bold tabular-nums sm:text-4xl">
+                  {tier.price}
+                </span>
+                <span className="font-mono text-xs text-foreground/70">
+                  {tier.cadence}
+                </span>
+              </p>
+              <p className="mt-1.5 font-mono text-[11px] leading-snug text-foreground/75">
+                {tier.specsSummary}
+              </p>
+            </div>
+            <p className="mt-2.5 border-t border-border pt-2 font-mono text-[11px] leading-snug text-oh-accent">
+              {tier.comparison}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <ConsoleStartButton link={alwaysOn.cta} variant="primary" />
+        <a href="#always-on-heading" className={docsLinkClassName}>
+          Terms &amp; pro-rata math
+          <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+
+      <p className="mt-3 border-t border-border pt-3 font-mono text-[11px] leading-relaxed text-foreground/75">
+        UTC calendar proration on entry · {switchFee} in-place switch fee ·
+        Intermittent workloads stay cheaper on Pay-As-You-Go.
+      </p>
+    </article>
+  );
+}
+
 function AlwaysOnCard() {
   return (
     <article
@@ -406,25 +480,34 @@ export default function PricingPage() {
         tabIndex={-1}
         className="scroll-mt-20 bg-background"
       >
-        <section className="relative overflow-hidden px-4 pb-16 pt-24 sm:pt-28 lg:pb-20">
+        <section className="relative overflow-hidden px-4 pb-14 pt-20 sm:pt-24 lg:pb-16 lg:pt-24">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_85%_60%_at_50%_0%,#000_65%,transparent_100%)]" />
           <div className="absolute left-1/2 top-1/4 h-100 w-[min(44rem,100vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green-500/15 blur-[120px]" />
 
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-12">
-            <div className="min-w-0">
+          <div className="relative mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-center lg:gap-x-12 lg:gap-y-6">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
                 Mifune Console pricing
               </p>
-              <h1 className="mt-4 text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem] lg:leading-[1.04]">
-                Pay for the time your{" "}
-                <span className="font-space text-oh-accent">node runs.</span>
+              <h1 className="mt-3 text-balance font-montserrat text-3xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.04]">
+                Reserve Always On, or{" "}
+                <span className="font-space text-oh-accent">
+                  pay per second.
+                </span>
               </h1>
-              <p className="mt-5 max-w-xl font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
-                Dedicated VMs for your coding agents. Idle nodes auto-pause and
-                compute stops. Bring your own AI account — no token markup.
+              <p className="mt-3.5 max-w-xl font-montserrat text-sm leading-relaxed text-foreground/80 sm:text-base md:text-lg">
+                Dedicated VMs for your coding agents. Lock in flat-rate Always
+                On nodes for continuous work, or use hourly Pay-As-You-Go with
+                idle auto-pause. Bring your own AI account — no token markup.
               </p>
+            </div>
 
-              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+              <AlwaysOnHeroCard />
+            </div>
+
+            <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <ConsoleStartButton link={consoleStartLink()} />
                 <a
                   href="#node-pricing-heading"
@@ -443,13 +526,13 @@ export default function PricingPage() {
                 </a>
               </p>
 
-              <dl className="mt-8 grid divide-y divide-border rounded-2xl border border-border bg-card/85 shadow-sm ring-1 ring-border/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <dl className="mt-6 grid divide-y divide-border rounded-2xl border border-border bg-card/85 shadow-sm ring-1 ring-border/60 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 {heroStats.map((stat) => (
                   <div
                     key={stat.value}
-                    className="flex items-baseline justify-between gap-4 px-4 py-3.5 sm:flex-col sm:items-start sm:justify-start sm:gap-1"
+                    className="flex items-baseline justify-between gap-4 px-4 py-3 sm:flex-col sm:items-start sm:justify-start sm:gap-1"
                   >
-                    <dt className="shrink-0 whitespace-nowrap font-montserrat text-2xl font-bold tabular-nums text-foreground">
+                    <dt className="shrink-0 whitespace-nowrap font-montserrat text-xl font-bold tabular-nums text-foreground sm:text-2xl">
                       {stat.value}
                     </dt>
                     <dd className="min-w-0 font-montserrat text-xs leading-snug text-foreground/75">
@@ -459,8 +542,6 @@ export default function PricingPage() {
                 ))}
               </dl>
             </div>
-
-            <PricingMeterPreview />
           </div>
         </section>
 
@@ -551,16 +632,23 @@ export default function PricingPage() {
           aria-labelledby="billing-mechanics-heading"
         >
           <div className="mx-auto max-w-6xl">
-            <div className="max-w-3xl">
-              <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                Transparent metering
-              </p>
-              <h2
-                id="billing-mechanics-heading"
-                className="text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl"
-              >
-                How billing works
-              </h2>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center lg:gap-12">
+              <div className="min-w-0">
+                <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                  Transparent metering
+                </p>
+                <h2
+                  id="billing-mechanics-heading"
+                  className="text-balance font-montserrat text-3xl font-bold text-foreground sm:text-4xl"
+                >
+                  How billing works
+                </h2>
+                <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80">
+                  For Pay-As-You-Go nodes, compute bills per second only while a
+                  node is running, and idle nodes auto-pause so compute stops.
+                </p>
+              </div>
+              <PricingMeterPreview />
             </div>
 
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
