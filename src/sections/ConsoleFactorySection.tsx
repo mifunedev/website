@@ -126,7 +126,7 @@ export default function ConsoleFactorySection() {
               rel="noopener noreferrer"
               className={linkClassName}
             >
-              Watch demos on YouTube
+              Watch on YouTube
               <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
