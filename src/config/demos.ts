@@ -1,4 +1,4 @@
-export const DEMOS_PLAYLIST_URL: string = "";
+export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_";
 
 const PLAYLIST_URL_PATTERN =
   /^https:\/\/www\.youtube\.com\/playlist\?list=[\w-]+$/;
