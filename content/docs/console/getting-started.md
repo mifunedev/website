@@ -4,7 +4,7 @@ title: "Getting started"
 
 # Getting started
 
-This guide takes you from sign-in to a running free node. You need a GitHub account. Mifune gives each new account one short access review. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card. When the 12 free hours run out, add a payment method and buy at least $10 of credit. An SSH key is optional for browser free nodes, and required for direct SSH to the public address of a node. `agro hands` on a brain in the same tailnet reaches a console hand over Tailscale SSH with no key.
+This guide takes you from sign-in to a running free node. You need a GitHub account. Mifune gives each new account one short access review. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card. When the 12 free hours run out, add a payment method and buy at least $10 of credit. Nodes run on an isolated private network with no public IPv4 address. You can open any node in your browser without an SSH key, or connect through `ssh ssh.mifune.dev` with browser key enrollment at `/auth/ssh-key`.
 
 ## Sign in with GitHub
 
@@ -51,7 +51,7 @@ Mifune reviews each new account first. The free tier is available only in your p
    Callouts: 1 is **Billing**. 2 is the **Free** option.
 
 4. Optional: in **Name**, enter a name for the node. If you leave the name blank, the Console shows the [generated alias](/docs/glossary). To set a short name later, read [Edit alias](/docs/console/nodes#edit-alias).
-5. Optional: open **SSH keys** and select an SSH key. A free node does not need an SSH key, because you connect in your browser. Direct SSH to the public address of the node needs an SSH key. To reach a hand over Tailscale SSH with no key, read [Connect over Tailscale](/docs/console/connect#connect-over-tailscale).
+5. Optional: open **SSH keys** and select an SSH key. A free node does not need an SSH key, because you connect in your browser. To connect by SSH later, run `ssh ssh.mifune.dev` and enroll your key at `/auth/ssh-key`. Read [Connect to a node](/docs/console/connect#ssh).
 6. Select **Create free node**. The Console opens the page of the new node.
 
    ![The bottom of the Create your free node page shows the Create free node button.](/docs/console/getting-started-4.png)

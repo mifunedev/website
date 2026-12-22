@@ -50,7 +50,7 @@ After the free paused days, the whole paused disk costs $0.14 per GB-month in wa
 | Spec | vCPU | RAM | Included disk | Compute (USD/hr, per second) | Running storage (USD per started hour) | All-in rate (USD/hr) |
 | --- | --- | --- | --- | --- | --- | --- |
 | `n2` | 1 | 2 GB | 20 GB SSD | $0.0241 | $0.0060 | $0.0301 |
-| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0412 | $0.0070 | $0.0482 |
+| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0380 | $0.0070 | $0.0450 |
 | `n8` | 4 | 8 GB | 25 GB SSD | $0.0684 | $0.0070 | $0.0754 |
 | `n16` | 4 | 16 GB | 25 GB SSD | $0.1888 | $0.0070 | $0.1958 |
 | `n32` | 8 | 32 GB | 25 GB SSD | $0.3706 | $0.0070 | $0.3776 |

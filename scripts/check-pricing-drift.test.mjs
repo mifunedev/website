@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { estimate, RATES_V1 } from "@mifunedev/pricing";
+import { estimate, LATEST_RATES } from "@mifunedev/pricing";
 import {
   CAP_PUBLISHED,
   checkAlwaysOnCatalogSync,
@@ -48,9 +48,9 @@ test("a seeded wrong rate in a spec row fails with file and line", () => {
 });
 
 test("a correct rate on the wrong spec row fails", () => {
-  const findings = checkText("nodes.md", "| `n8` | $0.0482 |", uncapped);
+  const findings = checkText("nodes.md", "| `n8` | $0.0450 |", uncapped);
   assert.equal(findings.length, 1);
-  assert.equal(findings[0].figure, "$0.0482");
+  assert.equal(findings[0].figure, "$0.0450");
 });
 
 test("a seeded wrong monthly figure without a spec fails", () => {
@@ -83,7 +83,7 @@ test("the scenario figures come from estimate() of the package, not a fixture", 
   for (const scenario of billingScenarios) {
     const config = scenarioConfig(scenario);
     assert.ok(
-      capped.generic.has(centsMicros(estimate(config, RATES_V1).totalUsd)),
+      capped.generic.has(centsMicros(estimate(config, LATEST_RATES).totalUsd)),
       scenario.id,
     );
     assert.ok(
@@ -94,12 +94,12 @@ test("the scenario figures come from estimate() of the package, not a fixture", 
 });
 
 test("the auto-paused brain example figures are known figures", () => {
-  for (const usd of [35.19, 8.36, 5.78, 2.58]) {
+  for (const usd of [32.85, 7.98, 5.4, 2.58]) {
     assert.ok(capped.generic.has(centsMicros(usd)), String(usd));
     assert.ok(uncapped.generic.has(centsMicros(usd)), String(usd));
   }
   assert.deepEqual(checkText("pricing", autoPausedBrainExampleSentence(), capped), []);
-  assert.equal(checkText("pricing", "With auto-pause it costs $8.37.", capped)[0].figure, "$8.37");
+  assert.equal(checkText("pricing", "With auto-pause it costs $7.99.", capped)[0].figure, "$7.99");
 });
 
 test("the comparison's Mifune cells match the package figures, and a drifted figure fails", () => {
@@ -107,53 +107,53 @@ test("the comparison's Mifune cells match the package figures, and a drifted fig
   assert.deepEqual(checkComparison(competitors, billingExamples, false), []);
   assert.deepEqual(checkComparison(competitors, billingExamples, true), []);
   const seeded = structuredClone(billingExamples);
-  seeded.scenarios.find((s) => s.id === "brain-4gb-730h").expectedUsd = 35.2;
+  seeded.scenarios.find((s) => s.id === "brain-4gb-730h").expectedUsd = 32.86;
   const findings = checkComparison(competitors, seeded, false);
   assert.equal(findings.length, 1);
   assert.equal(findings[0].file, COMPARISON);
-  assert.equal(findings[0].figure, "$35.19");
+  assert.equal(findings[0].figure, "$32.85");
 });
 
-test("knownFigures pins Always On $29 to n4 and $45 to n8", () => {
-  assert.ok(capped.bySpec.get("n4").has(29_000_000));
-  assert.ok(capped.bySpec.get("n8").has(45_000_000));
-  assert.ok(!capped.bySpec.get("n8").has(29_000_000));
-  assert.ok(!capped.bySpec.get("n4").has(45_000_000));
+test("knownFigures pins Always On $25 to n4 and $39 to n8", () => {
+  assert.ok(capped.bySpec.get("n4").has(25_000_000));
+  assert.ok(capped.bySpec.get("n8").has(39_000_000));
+  assert.ok(!capped.bySpec.get("n8").has(25_000_000));
+  assert.ok(!capped.bySpec.get("n4").has(39_000_000));
 
   assert.deepEqual(
-    checkText("pricing.md", "An `n4` Always On reservation is $29/mo.", capped),
+    checkText("pricing.md", "An `n4` Always On reservation is $25/mo.", capped),
     [],
   );
   assert.deepEqual(
-    checkText("pricing.md", "An `n8` Always On reservation is $45/mo.", capped),
+    checkText("pricing.md", "An `n8` Always On reservation is $39/mo.", capped),
     [],
   );
   assert.equal(
-    checkText("pricing.md", "An `n8` Always On reservation is $29/mo.", capped)[0]?.figure,
-    "$29",
+    checkText("pricing.md", "An `n4` Always On reservation is $39/mo.", capped)[0]?.figure,
+    "$39",
   );
   assert.equal(
-    checkText("pricing.md", "An `n4` Always On reservation is $30/mo.", capped)[0]?.figure,
-    "$30",
+    checkText("pricing.md", "An `n4` Always On reservation is $26/mo.", capped)[0]?.figure,
+    "$26",
   );
   assert.equal(
-    checkText("pricing.md", "An `n8` Always On reservation is $46/mo.", capped)[0]?.figure,
-    "$46",
+    checkText("pricing.md", "An `n8` Always On reservation is $40/mo.", capped)[0]?.figure,
+    "$40",
   );
 });
 
 test("checkAlwaysOnCatalogSync validates provider-catalog.yaml priceVersion and monthlyCustomerPriceUsd", () => {
   const validCatalog = [
-    'priceVersion: "2026-12-always-on-v1"',
+    'priceVersion: "2026-12-e9-v2"',
     "plans:",
     "  n2:",
     "    hourlyCustomerPriceUsd: 0.0230",
     "  n4:",
     "    hourlyCustomerPriceUsd: 0.0450",
-    "    monthlyCustomerPriceUsd: 29",
+    "    monthlyCustomerPriceUsd: 25",
     "  n8:",
     "    hourlyCustomerPriceUsd: 0.0800",
-    "    monthlyCustomerPriceUsd: 45",
+    "    monthlyCustomerPriceUsd: 39",
   ].join("\n");
   assert.deepEqual(
     checkAlwaysOnCatalogSync({ catalogText: validCatalog, requireExternal: true }),
@@ -161,18 +161,18 @@ test("checkAlwaysOnCatalogSync validates provider-catalog.yaml priceVersion and 
   );
 
   const driftedPriceCatalog = validCatalog.replace(
-    "monthlyCustomerPriceUsd: 29",
-    "monthlyCustomerPriceUsd: 30",
+    "monthlyCustomerPriceUsd: 25",
+    "monthlyCustomerPriceUsd: 26",
   );
   const priceFindings = checkAlwaysOnCatalogSync({
     catalogText: driftedPriceCatalog,
     requireExternal: true,
   });
   assert.equal(priceFindings.length, 1);
-  assert.equal(priceFindings[0].figure, "$30");
+  assert.equal(priceFindings[0].figure, "$26");
 
   const driftedVersionCatalog = validCatalog.replace(
-    'priceVersion: "2026-12-always-on-v1"',
+    'priceVersion: "2026-12-e9-v2"',
     'priceVersion: "2026-11-always-on-v0"',
   );
   const versionFindings = checkAlwaysOnCatalogSync({
@@ -183,12 +183,12 @@ test("checkAlwaysOnCatalogSync validates provider-catalog.yaml priceVersion and 
   assert.equal(versionFindings[0].figure, "2026-11-always-on-v0");
 });
 
-test("checkAlwaysOnCatalogSync validates rates.v1.json monthlyPriceUsd per spec", () => {
+test("checkAlwaysOnCatalogSync validates rates.v2.json monthlyPriceUsd per spec", () => {
   const validRatesJson = JSON.stringify({
     specs: {
       n2: { monthlyPriceUsd: null },
-      n4: { monthlyPriceUsd: 29 },
-      n8: { monthlyPriceUsd: 45 },
+      n4: { monthlyPriceUsd: 25 },
+      n8: { monthlyPriceUsd: 39 },
       n16: { monthlyPriceUsd: null },
       n32: { monthlyPriceUsd: null },
       n64: { monthlyPriceUsd: null },
@@ -202,8 +202,8 @@ test("checkAlwaysOnCatalogSync validates rates.v1.json monthlyPriceUsd per spec"
   const driftedRatesJson = JSON.stringify({
     specs: {
       n2: { monthlyPriceUsd: null },
-      n4: { monthlyPriceUsd: 29 },
-      n8: { monthlyPriceUsd: 46 },
+      n4: { monthlyPriceUsd: 25 },
+      n8: { monthlyPriceUsd: 40 },
       n16: { monthlyPriceUsd: null },
       n32: { monthlyPriceUsd: null },
       n64: { monthlyPriceUsd: null },
@@ -214,5 +214,5 @@ test("checkAlwaysOnCatalogSync validates rates.v1.json monthlyPriceUsd per spec"
     requireExternal: true,
   });
   assert.equal(findings.length, 1);
-  assert.equal(findings[0].figure, "$46");
+  assert.equal(findings[0].figure, "$40");
 });

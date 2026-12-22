@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
-import { RATES_V1 } from "@mifunedev/pricing";
+import { LATEST_RATES } from "@mifunedev/pricing";
 
 import {
   ALWAYS_ON_PRICE_VERSION,
@@ -282,7 +282,7 @@ function compareRatesMonthlyPrices(file, specs, requirePopulated) {
 }
 
 export function checkAlwaysOnCatalogSync({
-  rates = RATES_V1,
+  rates = LATEST_RATES,
   catalogText,
   catalogPath,
   ratesJsonText,

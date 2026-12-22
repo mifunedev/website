@@ -106,14 +106,16 @@ test("the pricing FAQ states the n8 monthly ceiling terms", () => {
   assert.ok(!ceiling.answer.includes("keeps running"));
 });
 
-test("the pricing FAQ states both free and paid SSH key rules", () => {
+test("the pricing FAQ states SSH gateway enrollment and private-network rules", () => {
   const sshKeyFaq = buildPricingFaqs(false).find(
     (faq) => faq.question === "Do I need an SSH key?",
   );
   assert.ok(sshKeyFaq);
-  assert.match(sshKeyFaq.answer, /free nodes.*SSH key is optional/i);
-  assert.match(sshKeyFaq.answer, /Paid nodes require at least one SSH key/);
-  assert.match(sshKeyFaq.answer, /Tailscale SSH/);
+  assert.match(sshKeyFaq.answer, /SSH key is optional for free nodes/i);
+  assert.match(sshKeyFaq.answer, /ssh ssh\.mifune\.dev/);
+  assert.match(sshKeyFaq.answer, /\/auth\/ssh-key/);
+  assert.match(sshKeyFaq.answer, /private network with no public IPv4/);
+  assert.match(sshKeyFaq.answer, /Brain-to-Hand SSH/);
 });
 
 test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use", () => {
@@ -124,10 +126,10 @@ test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use",
     );
     assert.ok(alwaysOn);
     for (const term of [
-      "~602",
-      "~597",
-      "$29/mo",
-      "$45/mo",
+      "~556",
+      "~517",
+      "$25/mo",
+      "$39/mo",
       "US-EAST-VA-1",
       "intermittent",
       "Pay-As-You-Go",

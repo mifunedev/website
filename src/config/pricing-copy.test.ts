@@ -126,14 +126,14 @@ test("the auto-paused brain example computes the always-on, running, and paused 
     runningHours: 120,
     pausedHours: 610,
     freePausedDays: 3,
-    alwaysOnUsd: 35.19,
-    autoPausedUsd: 8.36,
-    runningUsd: 5.78,
+    alwaysOnUsd: 32.85,
+    autoPausedUsd: 7.98,
+    runningUsd: 5.4,
     pausedDiskUsd: 2.58,
   });
   assert.equal(
     autoPausedBrainExampleSentence(),
-    "Example: a 4 GB brain that never pauses costs $35.19 a month. With auto-pause and 120 running hours, it costs $8.36: $5.78 running plus $2.58 paused disk after 3 free paused days.",
+    "Example: a 4 GB brain that never pauses costs $32.85 a month. With auto-pause and 120 running hours, it costs $7.98: $5.40 running plus $2.58 paused disk after 3 free paused days.",
   );
 });
 
@@ -359,7 +359,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
   });
   assert.deepEqual(pricingHeroStats(false), [
     { value: "$0", label: "Free tier, 12 free hours, no card" },
-    { value: "$35.19/mo", label: "4 GB node, 730 hours" },
+    { value: "$32.85/mo", label: "4 GB node, 730 hours" },
     { value: "$10", label: "Prepaid credit, never expires" },
   ]);
   assert.equal(
@@ -433,12 +433,12 @@ test("alwaysOnCardCopy lists n4 and n8 tiers, break-even hours, and all pilot di
       breakEvenHours: tier.breakEvenHours,
     })),
     [
-      { spec: "n4", price: "$29", cadence: "/mo", breakEvenHours: 602 },
-      { spec: "n8", price: "$45", cadence: "/mo", breakEvenHours: 597 },
+      { spec: "n4", price: "$25", cadence: "/mo", breakEvenHours: 556 },
+      { spec: "n8", price: "$39", cadence: "/mo", breakEvenHours: 517 },
     ],
   );
-  assert.match(copy.tiers[0].comparison, /~602h vs \$0\.0482\/hr/);
-  assert.match(copy.tiers[1].comparison, /~597h vs \$0\.0754\/hr/);
+  assert.match(copy.tiers[0].comparison, /~556h vs \$0\.0450\/hr/);
+  assert.match(copy.tiers[1].comparison, /~517h vs \$0\.0754\/hr/);
   assert.match(copy.tiers[1].capNote ?? "", /\$56.*Pay-As-You-Go only/);
 
   const joined = [copy.eyebrow, copy.summary, copy.regionLabel, ...copy.disclosures].join("\n");

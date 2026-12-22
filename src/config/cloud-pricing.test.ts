@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { estimate, RATES_V1 } from "@mifunedev/pricing";
+import { estimate, LATEST_RATES } from "@mifunedev/pricing";
 import {
   ALWAYS_ON_MONTHLY_USD,
   ALWAYS_ON_PILOT_REGION,
@@ -61,10 +61,10 @@ test("all six node rungs store catalog compute and running storage and derive th
     },
     {
       spec: "n4",
-      computeHourlyUsd: 0.0412,
+      computeHourlyUsd: 0.038,
       storageHourlyUsd: 0.007,
-      hourlyUsd: 0.0482,
-      formatted: "$0.0482",
+      hourlyUsd: 0.045,
+      formatted: "$0.0450",
       diskGb: 25,
     },
     {
@@ -150,17 +150,17 @@ test("fleet totals use the updated all-in running rates", () => {
   const alwaysOnBrain = { ...emptyFleet(), n4: 1 };
   assert.equal(
     formatUsdTotal(fleetTotalUsd(alwaysOnBrain, HOURS_PER_MONTH)),
-    "$35.19",
+    "$32.85",
   );
 });
 
-test("every rate equals RATES_V1 of @mifunedev/pricing", () => {
+test("every rate equals LATEST_RATES of @mifunedev/pricing", () => {
   assert.deepEqual(
     cloudNodePlans.map((plan) => plan.spec),
-    Object.keys(RATES_V1.specs),
+    Object.keys(LATEST_RATES.specs),
   );
   for (const plan of cloudNodePlans) {
-    const rate = RATES_V1.specs[plan.spec];
+    const rate = LATEST_RATES.specs[plan.spec];
     assert.equal(plan.label, rate.label, plan.spec);
     assert.equal(plan.vcpu, rate.vcpu, plan.spec);
     assert.equal(plan.ramGb, rate.ramGb, plan.spec);
@@ -169,13 +169,13 @@ test("every rate equals RATES_V1 of @mifunedev/pricing", () => {
     assert.equal(plan.storageHourlyUsd, rate.storageUsdPerHour, plan.spec);
     assert.equal(plan.monthlyRunningCapUsd ?? null, rate.monthlyRunningCapUsd, plan.spec);
   }
-  assert.equal(PAUSED_DISK_USD_PER_GB_MONTH, RATES_V1.disk.pausedUsdPerGbMonth);
-  assert.equal(COLD_PAUSED_DISK_USD_PER_GB_MONTH, RATES_V1.disk.coldUsdPerGbMonth);
-  assert.equal(EXTRA_DISK_USD_PER_GB_MONTH, RATES_V1.disk.extraUsdPerGbMonth);
-  assert.equal(FREE_PAUSED_DAYS, RATES_V1.disk.freePausedDays);
-  assert.deepEqual(TOP_UP_AMOUNTS_USD, RATES_V1.topUpAmountsUsd);
-  assert.equal(MINIMUM_BILLED_SECONDS, RATES_V1.minimumBilledSeconds);
-  assert.equal(HOURS_PER_MONTH, RATES_V1.hoursPerBillingMonth);
+  assert.equal(PAUSED_DISK_USD_PER_GB_MONTH, LATEST_RATES.disk.pausedUsdPerGbMonth);
+  assert.equal(COLD_PAUSED_DISK_USD_PER_GB_MONTH, LATEST_RATES.disk.coldUsdPerGbMonth);
+  assert.equal(EXTRA_DISK_USD_PER_GB_MONTH, LATEST_RATES.disk.extraUsdPerGbMonth);
+  assert.equal(FREE_PAUSED_DAYS, LATEST_RATES.disk.freePausedDays);
+  assert.deepEqual(TOP_UP_AMOUNTS_USD, LATEST_RATES.topUpAmountsUsd);
+  assert.equal(MINIMUM_BILLED_SECONDS, LATEST_RATES.minimumBilledSeconds);
+  assert.equal(HOURS_PER_MONTH, LATEST_RATES.hoursPerBillingMonth);
 });
 
 test("every spec's month at 730 h and 744 h equals estimate() of the package", () => {
@@ -189,7 +189,7 @@ test("every spec's month at 730 h and 744 h equals estimate() of the package", (
         extraDiskGb: 0,
         pausedHours: 0,
       };
-      const expected = estimate({ nodes: [node] }, RATES_V1);
+      const expected = estimate({ nodes: [node] }, LATEST_RATES);
       const label = `${plan.spec} ${hours} h`;
       assert.equal(nodeMonthUsd(plan, hours, true), expected.totalUsd, label);
       assert.equal(fleetTotalUsd({ ...emptyFleet(), [plan.spec]: 1 }, hours), expected.totalUsd, label);
@@ -201,21 +201,21 @@ test("every spec's month at 730 h and 744 h equals estimate() of the package", (
 });
 
 test("Always On reservation pricing exports n4 and n8 monthly rates, pilot metadata, and break-even hours", () => {
-  assert.equal(ALWAYS_ON_PRICE_VERSION, "2026-12-always-on-v1");
+  assert.equal(ALWAYS_ON_PRICE_VERSION, "2026-12-e9-v2");
   assert.equal(ALWAYS_ON_PILOT_REGION, "US-EAST-VA-1");
   assert.equal(ALWAYS_ON_PILOT_REGION_LABEL, "US East (US-EAST-VA-1)");
   assert.equal(ALWAYS_ON_SWITCH_FEE_USD, 0);
-  assert.deepEqual(ALWAYS_ON_MONTHLY_USD, { n4: 29, n8: 45 });
+  assert.deepEqual(ALWAYS_ON_MONTHLY_USD, { n4: 25, n8: 39 });
   assert.deepEqual(
     alwaysOnPlans.map((plan) => plan.spec),
     ["n4", "n8"],
   );
-  assert.equal(alwaysOnMonthlyUsd(planBySpec("n4")), 29);
-  assert.equal(alwaysOnMonthlyUsd(planBySpec("n8")), 45);
+  assert.equal(alwaysOnMonthlyUsd(planBySpec("n4")), 25);
+  assert.equal(alwaysOnMonthlyUsd(planBySpec("n8")), 39);
   for (const spec of ["n2", "n16", "n32", "n64"] as const) {
     assert.equal(alwaysOnMonthlyUsd(planBySpec(spec)), null, spec);
     assert.equal(alwaysOnBreakEvenHours(planBySpec(spec)), null, spec);
   }
-  assert.equal(alwaysOnBreakEvenHours(planBySpec("n4")), 602);
-  assert.equal(alwaysOnBreakEvenHours(planBySpec("n8")), 597);
+  assert.equal(alwaysOnBreakEvenHours(planBySpec("n4")), 556);
+  assert.equal(alwaysOnBreakEvenHours(planBySpec("n8")), 517);
 });
