@@ -381,3 +381,10 @@ No question blocks US-001, US-002, or US-004. Each decision has a default that a
 - [ ] The evidence folder holds the screenshots and `manual-review.md`.
 
 ## Lessons
+
+- **The independent review found no defect.** Evidence: the review of `a3468ba` reports no required fix and no optional finding. Outcome: dropped, because no fix is necessary.
+- **Two pairs of images are byte-identical.** Evidence: the review compared `shipped-390.png` with `set-390.png`, and `shipped-1280.png` with `set-1280.png`. Only the invisible `href` differs between the two states. The `curl` and click results in `evidence/shipped-review.md` prove the shipped URL. Outcome: dropped, because the record states the correct proof.
+- **The placeholder does not match the link text.** Evidence: the playlist name is "Coding", and its videos are not Mifune demos. YouTube also hides 1 of its 7 videos as unavailable. Outcome: dropped, because the operator chose the placeholder. US-003 replaces it.
+- **A production build needs more memory than the host had.** Evidence: the kernel stopped three builds and two installs with exit 137. The builds passed after the supervisor added a temporary 2 GB swap file. Outcome: dropped, because the cause is a host limit and not a code defect.
+- **A leftover server can make browser evidence invalid.** Evidence: the US-004 worker recorded the wrong process ID. The server of the hidden state continued to run during the next build. The worker discarded that build and ran it again. Outcome: dropped, because the retained evidence comes from the clean run.
+- **The secret guard blocked two advisor commands.** Evidence: one command included `.npmrc`, and the advisor dropped that read. The other command was a script on stdin with a quoted configuration line that names the process environment. The advisor removed the quotation and wrote plain files. No command read a secret. Outcome: dropped, because the block is a process observation. This Lessons entry is the disclosure.

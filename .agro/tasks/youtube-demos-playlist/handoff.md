@@ -71,3 +71,9 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 - The hidden behavior for an empty value stays, with its test. The link text stays.
 - US-003 is now the later swap to the Mifune Demos playlist, and stays open for the operator. US-005 is the config edit and its evidence.
 - The communication boundary, the guard rule, and the limit on a merge or a deployment stay in force.
+
+## State at close, 2026-12-22
+
+- US-001, US-002, US-004, and US-005 are accepted. The independent review of `a3468ba` has no finding.
+- Pull request 169 to `master` holds the work. The operator owns the merge.
+- US-003 stays open for the operator.
