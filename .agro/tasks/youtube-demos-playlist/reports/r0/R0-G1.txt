@@ -1,0 +1,17 @@
+grader: R0-G1
+score: 0.890
+C1: 0.950 — Goal, changed files, unchanged surfaces (Interface table) and explicit exclusions are all stated, though spread over several sections.
+C2: 0.780 — Most decision-bearing claims are cited and accurate, but the navigation citation omits the Console button it claims, the `CTASection.tsx` and `WatchSection.tsx` claims have no line range, and the claim that the channel has no Mifune demo rests only on operator context.
+C3: 0.950 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; some rejections ("the bar is full", "no room") are assertions.
+C4: 0.840 — Stories are small, ordered, mostly binary and labeled `external`, but "Verify in browser using agent-browser skill" has no pass result, and the "homepage HTML" checks give no command or output path.
+C5: 0.970 — One module and export, an exact launch diff, null/return/throw behavior, a duplicate grep, and the reasons that tests and `llms.txt` need no launch edit are all given.
+C6: 0.900 — Hidden-until-set rule, guard limit, signed-out check, rollback and full playlist settings are present; setup step 2 makes the first video public while the rollout table puts video publication in phase 3.
+C7: 0.800 — Insertion point, label, accessible name, attributes, icon, style, 44 px height and focus ring are given, but the narrow-screen layout is never described, only tested for no horizontal scroll.
+C8: 0.940 — Tests map to unset, valid and malformed values, gates are named, and the evidence story has both states, three widths, paths and a restore step; there are no commands for capture or theme switching.
+C9: 0.950 — Six decisions have defaults and timing, include the exact URL, and state that none blocks US-001, US-002 or US-004; D4 and D5 timing is loose.
+C10: 0.860 — Names, values, stories and criteria match across the files; minor mismatches are the video publication phase and US-003 depending only on US-002 while launch requires all of phase 1, including US-004.
+top_gaps:
+1. C2 — Correct the navigation citation to include the Console button (`src/components/nav/TopNavBar.tsx:132`), and add line ranges for the `CTASection.tsx` and `WatchSection.tsx` claims.
+2. C4 — Replace "Verify in browser using agent-browser skill" with an observation that has one pass result, and give the exact command or file for each homepage HTML check.
+3. C7 — State the narrow-screen behavior of the row (it stacks in a column below the `sm` breakpoint, `src/sections/ConsoleFactorySection.tsx:111`) and the expected link position and wrapping.
+citation_errors: `src/components/nav/TopNavBar.tsx:18-40` (council.md, Navigation row) supports the five links but not the "solid Console button", which is at lines 132 and 219. No other error found in the citations checked.

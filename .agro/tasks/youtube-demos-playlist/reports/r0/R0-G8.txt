@@ -1,0 +1,17 @@
+grader: R0-G8
+score: 0.911
+C1: 0.930 — Goal, changed files, unchanged surfaces and explicit exclusions are all stated, but the goal appears only after the four user stories.
+C2: 0.930 — About 18 citations checked at `b1cfc04` and all support their claims; the final call-to-action row cites a whole file with no line range, and the "no importer" and "no playlist URL" claims have no line citation or stated search command.
+C3: 0.940 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the placement falsifier has no threshold or method, and footer "visibility is low" is asserted without evidence.
+C4: 0.830 — Stories are small, ordered and mostly binary with exact code and `external` labels, but "Verify in browser using agent-browser skill" has no pass result, the homepage HTML checks name no command or output path, and `git diff --exit-code src/config/demos.ts` passes vacuously if the new file is not yet committed, a step that is not stated.
+C5: 0.970 — One module and export, exact launch diff, duplicate grep, unset/valid/malformed behavior, and the reasons that no test or generated file needs a second edit are all given.
+C6: 0.920 — Prevention, guard limit, signed-out check, rollback and ordered YouTube steps with all settings are present; setup step 2 makes the first video public while the rollout table puts video publication in the later phase 3, and rollback gives no diff or post-deploy check.
+C7: 0.850 — Insertion point, label, accessible name, attributes, icon, style class, 44-pixel height and focus are defined; narrow-screen behavior is only a no-scroll check, with no statement of how the row stacks or the label wraps.
+C8: 0.900 — Cases map to unset, valid and malformed values, with gates, both states, three widths, output folder and restore step; screenshot file names are not given, dark-theme focus has no required capture, and `check:pricing-package` is not in the worker's gate list although CI runs it.
+C9: 0.950 — Six decisions have defaults and timing, the playlist URL is D1, and the spec says none blocks US-001, US-002 or US-004; D2 and D6 need an answer at approval, but the blocking effect on launch is not marked for each decision.
+C10: 0.870 — Names, values, criteria and dependencies agree across files; the option comparison, `sameAs`, `deepEqual` and `llms.txt` rationale repeat in both documents, and US-003 depends only on US-002 in `prd.json` while the rollout table also requires US-004 before launch.
+top_gaps:
+1. C4 — Replace the bare "Verify in browser" criterion with an observable result, name the command that reads the homepage HTML, and state that `src/config/demos.ts` must be committed before the `git diff --exit-code` restore check.
+2. C7 — State the narrow-screen behavior of the row: stacking order, link width and alignment, and label wrapping at 390 pixels.
+3. C2 — Add a line range for the `src/sections/CTASection.tsx` claim, and give the search command that supports the "no importer" and "no playlist URL" claims.
+citation_errors: none

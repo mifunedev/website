@@ -1,0 +1,17 @@
+grader: R3-G2
+score: 0.958
+C1: 0.970 — Goal, changed files, unchanged surfaces (Interface Integration Points) and explicit exclusions are all stated; the goal and scope come only after the long story section.
+C2: 0.970 — Citations for about 25 code locations were checked and all support their claims, including both empty `git grep` results; the cached-page claim in US-003 has no citation where it is made (the source is cited only in US-004).
+C3: 0.960 — Three lenses, Options A to D, seven placements, tradeoffs, dissents with dispositions, unknowns, falsifiers and coverage limits are present; some placement verdicts (final call to action, embedded player) rest on brief assertion.
+C4: 0.940 — Stories are small, ordered, mostly command-checkable and labelled `external` where the operator owns them; `check:ste` and the build use release sources over the network with an optional GitHub token, and the prerequisites cover only `npm ci`.
+C5: 0.980 — One module and one export, exact launch diff, duplicate grep, unset/valid/malformed behavior, and a stated reason that no test or generated file needs a second edit; the build failure on a malformed value is an expectation until US-002 verifies it.
+C6: 0.960 — Hidden-until-set link, guard limit, signed-out check, link-first rollback, and ordered steps with title, description, visibility, order and minimum content; recovery is manual, with no owner or interval for rechecks when a video becomes unavailable without an operator change.
+C7: 0.950 — Insertion point, label, accessible name, attributes, icon, style source, 44-pixel height, focus ring and narrow layout are exact; the avoidance of competition with the Console button is spread over the Design text, Design Principles and council.md.
+C8: 0.960 — Tests map to unset, valid and malformed values, gates are named, and evidence covers both states, three widths, paths and restore; the component has no automated regression test, which the plan discloses.
+C9: 0.970 — D1 to D6 each have a default and a time, the exact URL is D1, and the spec states that no question blocks US-001, US-002 or US-004; D6 relies on `brief.md`, outside the three files.
+C10: 0.900 — All story criteria in `prd.json` match `prd.md` verbatim and values agree with `council.md`; the hidden-link rationale, guard limit and one-line-launch rule repeat in several sections, and US-003 is printed before US-004 although it runs after it.
+top_gaps:
+1. C4 — The prerequisites omit the network access and possible GitHub rate limit or token need of `check:ste` and `npm run build` (`scripts/check-ste.mjs`, `scripts/oh-source.mjs:60`), so a worker has no stated response if those gates fail for that reason.
+2. C10 — The Option A rationale, the guard limit and the one-line-launch rule repeat across council.md, Summary, Architectural Decisions and US-003, and the story print order differs from the execution order.
+3. C3 — The rejections of the final call to action and the embedded player rest on short assertions ("no room", "No member found a justification") rather than a comparison against the listed criteria.
+citation_errors: none

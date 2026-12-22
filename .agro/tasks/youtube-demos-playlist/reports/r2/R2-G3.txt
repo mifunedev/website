@@ -1,0 +1,17 @@
+grader: R2-G3
+score: 0.957
+C1: 0.980 — Goal, changed files, unchanged surfaces (Interface Integration Points) and explicit exclusions are all stated. The goal sits in a Summary that comes after the stories.
+C2: 0.960 — I checked more than 20 citations at `b1cfc04` and all support their claims. The build-failure expectation cites only `src/app/page.tsx:1-65` and not the layout, and no file notes that `next.config.mjs:8-16` enables a production service worker that affects the localhost checks.
+C3: 0.960 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present. The reasons for rejecting the embedded player and Option C are thin, and the critic was omitted.
+C4: 0.930 — Stories are small and ordered, name an exact insertion point and mostly use command-checkable criteria, with `external` labels. US-004 criteria point to "step 17" and "step 20", which `prd.json` does not contain, and "restores after each check" is only partly observable.
+C5: 0.980 — One module and one export hold the URL. The exact launch diff, the duplicate grep, the unset, valid and malformed behavior, and the reason no test or generated file changes are all given.
+C6: 0.950 — Hidden-until-set behavior, the guard limit, a signed-out check, a link-first rollback and ordered YouTube steps with all settings are present. The launch and rollback steps do not say to create a branch or run a local check, and they ignore cached pages for returning visitors.
+C7: 0.970 — Insertion point, label, accessible name, attributes, icon, style, 44-pixel height, focus ring, narrow layout and Console button hierarchy are all specified. Narrow-screen behavior is described only as a column.
+C8: 0.950 — Test cases map to behaviors, gates are named, and both states, three widths, output paths and a restore step are defined. The plan rebuilds between states in one browser with no fresh profile or service-worker clear, so a stale capture is possible.
+C9: 0.970 — Six questions each have a default and a timing, the playlist URL is D1, and the spec says that none blocks US-001, US-002 or US-004. D6 relies on `brief.md`, which is outside the spec.
+C10: 0.920 — The three files agree on names, values, stories and criteria. The Option A rationale, the `llms.txt` reason and the one-line-launch rule repeat across `council.md` and several `prd.md` sections, and US-003 appears before US-004 although it depends on it.
+top_gaps:
+1. C4 — US-004 focus criteria refer to step numbers that exist only in `prd.md`, so the `prd.json` criterion is not self-contained, and "restores the value after each check" has only one final check.
+2. C6 — The launch and rollback steps omit branch creation and a local test or build before the pull request, and do not address pages cached by the production service worker.
+3. C2 — The prerender and build-failure expectation is cited only to the page file, and the production service worker (`next.config.mjs:8-16`), which can affect the before-and-after checks, is not mentioned.
+citation_errors: none

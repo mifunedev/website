@@ -1,0 +1,17 @@
+grader: R3-G3
+score: 0.967
+C1: 1.000 — The goal, changed files, unchanged surfaces (`/socials`, footer, navigation, hero, `llms.txt`, docs) and explicit exclusions are all stated.
+C2: 0.970 — Decision-bearing claims cite `b1cfc04` lines, and more than 20 checked citations were accurate; the returning-visitor cache claim in US-003 has no citation at that place, and the build-throw behavior is an expectation that US-002 verifies.
+C3: 0.980 — Three lenses, Options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the rejections of Option C and of the embedded player are thinly argued.
+C4: 0.940 — Stories name files, order, dependencies and mostly command-level criteria, with `external` labels; the "observed result" lines in `manual-review.md` have no single pass result, and US-004 is a dense 29-step sequence with some criteria that rely on unstated agent-browser commands.
+C5: 0.980 — One module and export, the exact launch diff, a duplicate grep, defined unset, valid and malformed behavior, and a no-argument test that needs no launch edit; the one-line proof on a real launch branch is left to an external criterion.
+C6: 0.960 — Hidden-until-set gating, guard limits, a signed-out check, rollback and ordered YouTube steps with title, description, visibility, order and minimum content are present; the launch and rollback steps go from the edit to the pull request with no commit or push step.
+C7: 0.970 — Insertion point, label, accessible name, attributes, icon, style, 44-pixel height, focus ring, narrow layout and Console hierarchy are all given; the expected wrapping of four row items at mid widths is not described.
+C8: 0.970 — Cases map to unset, valid and malformed values, with gates, both states, three widths, output paths and restore steps; no automated test covers the rendered link, which the plan states openly.
+C9: 0.980 — D1 to D6 each have a default and a time, the exact URL is D1, and the spec states that no question blocks US-001, US-002 or US-004; D6 relies on `brief.md`, which is outside the three files.
+C10: 0.920 — Names, values, stories and criteria agree across the files; all criteria are repeated in full in `prd.md` and `prd.json`, and the release choice and rationale recur in the council brief, the Summary and D2.
+top_gaps:
+1. C4 — The `manual-review.md` "observed result" has no defined pass value, and US-004 packs 29 manual steps into one story without the agent-browser commands.
+2. C6 — The launch and rollback procedures omit the commit and push steps between the one-line edit and the pull request.
+3. C10 — Acceptance criteria are duplicated in full in `prd.md` and `prd.json`, and the Option A decision is restated in several places.
+citation_errors: none

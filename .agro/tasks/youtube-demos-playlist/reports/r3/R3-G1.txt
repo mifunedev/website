@@ -1,0 +1,17 @@
+grader: R3-G1
+score: 0.954
+C1: 0.960 — The goal, changed files, unchanged surfaces and exclusions are explicit in Summary, Interface Integration Points and Out of Scope, but the scope sits after about 230 lines of stories.
+C2: 0.960 — About 25 citations checked at b1cfc04 are accurate; a few minor claims lack a file:line, for example the content of `src/lib/youtube.ts` and the service-worker caching note in US-003.
+C3: 0.970 — Three lenses, Options A, B, C and no-change, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are all present; the critic was omitted, with a stated reason.
+C4: 0.930 — Stories are small, ordered and mostly command-checkable, with `external` labels; the US-002 browser check is not placed in a numbered step, and the `npm ci` token prerequisite appears only in the Test Plan.
+C5: 0.980 — One module holds the URL, with the exact launch diff, a duplicate check, defined unset, valid and malformed behavior, and no test or generated file that needs a second edit.
+C6: 0.950 — Hidden-until-set prevention, the guard limit, a signed-out check, a rollback and ordered YouTube steps with all settings are present; the upload step has no detail, and the cached-page delay has no duration or check before the playlist becomes private.
+C7: 0.960 — Insertion point, label, accessible name, attributes, icon, style, touch size, focus and narrow layout are exact, and the Console button stays the only solid button; the wrapped layout at 768 pixels is not described.
+C8: 0.960 — Unit cases, build checks, gates, both states, three widths, output paths and a restore step are defined; no automated test covers the rendered link, and the spec states this limit.
+C9: 0.940 — Six decisions have defaults and timing, and the playlist URL is D1; the spec says which stories are not blocked but does not say directly which decisions block US-003.
+C10: 0.900 — Names, values, criteria and dependencies agree across the files; the criteria are duplicated in full in `prd.json`, several facts repeat, and US-004 runs before US-003 despite its number.
+top_gaps:
+1. C4 — The US-002 browser check is not tied to a numbered build-and-serve step, and the `npm ci` token prerequisite is outside the stories and absent from `prd.json`.
+2. C6 — The rollback does not cover returning visitors with a cached page that still links to the playlist after it becomes private, and the upload step has no detail.
+3. C10 — Repeated guard-limit, Option A and channel-link text, plus the US-003 and US-004 number order, make the reader reconcile sections.
+citation_errors: none

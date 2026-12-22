@@ -1,0 +1,17 @@
+grader: R0-G9
+score: 0.920
+C1: 0.950 — The goal, changed files, unchanged surfaces (`/socials`, footer icons, navigation, hero, llm files, docs) and exclusions are explicit; the goal sits after the stories.
+C2: 0.880 — More than 10 file:line citations checked at `b1cfc04` are accurate, but the CTASection and WatchSection claims have no line range, the TopNavBar range omits the Console button, and "no Mifune demo on the channel" has no source beyond operator context.
+C3: 0.960 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the claim that no member justified an embedded player is thin.
+C4: 0.850 — Stories are small, ordered and mostly binary with exact code and `external` labels, but "Verify in browser using agent-browser skill" has no pass result, the homepage HTML checks name no command or output path, and `prd.md` does not state each dependency.
+C5: 0.980 — One module and export, an exact one-line diff, a duplicate grep, defined unset, valid and malformed behavior, and a test that does not pin the empty value.
+C6: 0.930 — Prevention, the guard limit, a signed-out check, rollback and ordered settings are present; setup step 2 makes videos public in the prepare phase, but the rollout table puts that in phase 3.
+C7: 0.850 — Insertion point, label, accessible name, attributes, icon, style, 44 px height and focus are exact; narrow-screen behavior is only a no-scroll check, with no statement of how the row stacks.
+C8: 0.930 — Cases map to behaviors, gates are named, and both states have widths, an output path and a restore step; the capture steps do not include the theme switch, focus or height measurements that the criteria require.
+C9: 0.970 — Six decisions have defaults and timing, the playlist URL is D1, and the spec states that none blocks the build stories; D6 relies on a brief that the reader does not have.
+C10: 0.930 — Names, values, stories and criteria agree across the files; the option comparison and the `socialIcons` and `homeFactoryCopy` constraints repeat in `council.md` and `prd.md`.
+top_gaps:
+1. C4 — Replace the bare agent-browser criterion with one observable pass result, name the command that checks the homepage HTML for each value, and state story dependencies in `prd.md`.
+2. C2 — Add line ranges for the CTASection and WatchSection claims, extend the TopNavBar range to the Console button, and label the channel-content claim as operator-supplied.
+3. C7 — State how the row and link behave on narrow screens (stacked column below `sm`, wrapped row above it).
+citation_errors: `src/components/nav/TopNavBar.tsx:18-40` supports the five links but not the solid Console button, which is outside the range; no other error found in the citations checked
