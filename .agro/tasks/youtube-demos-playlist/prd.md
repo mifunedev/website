@@ -65,18 +65,28 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 
 **Design:** The row is a column below the `sm` breakpoint and a wrapped row from `sm` (`src/sections/ConsoleFactorySection.tsx:111`). The solid Console button is first and is full width below `sm` (`src/components/ConsoleStartButton.tsx:5`). The demos link is last. `linkClassName` supplies the 44-pixel minimum height (`min-h-11`), the underline, and the focus ring (`src/sections/ConsoleFactorySection.tsx:22-23`).
 
-**HTML checks:** For each value, run `npm run build`, start the site on port 3000 with `npm run start`, run the check, and stop the server. The port rule in US-004 step 1 applies.
+**Build and serve cycles:** The site uses port 3000. The port rule in US-004 step 1 applies.
+
+1. Set `DEMOS_PLAYLIST_URL` to `""`.
+2. Run `npm run build`.
+3. Start the server with `npm run start`.
+4. Run the checks for this value.
+5. Stop the server.
+6. Repeat steps 1 to 5 with the value `https://www.youtube.com/playlist?list=PLtest_demo-000`.
+7. Set the value to `https://www.youtube.com/@ryaneggz`.
+8. Run `npm run build`. The build fails, so do not start the server.
+9. Restore the value `""`.
 
 **Acceptance Criteria:**
 
 - [ ] With the value `""`, `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/` prints `200`. After that result, `curl -s http://localhost:3000/ | grep -c 'Watch demos on YouTube'` prints `0`.
 - [ ] With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o 'href="https://www.youtube.com/playlist?list=PLtest_demo-000"' | wc -l` prints `1`.
-- [ ] With the same value, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href="https://www.youtube.com/playlist?list=PLtest_demo-000"[^>]*>'` prints one tag that contains `target="_blank"` and `rel="noopener noreferrer"`.
+- [ ] With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href="https://www.youtube.com/playlist?list=PLtest_demo-000"[^>]*>'` prints one tag that contains `target="_blank"` and `rel="noopener noreferrer"`.
 - [ ] With the value `https://www.youtube.com/@ryaneggz`, `npm run build` exits with a nonzero code and prints `DEMOS_PLAYLIST_URL must match`.
-- [ ] The worker restores the value `""` after each check, and `git diff --exit-code src/config/demos.ts` exits 0.
+- [ ] After the last check, `git diff --exit-code src/config/demos.ts` exits 0.
 - [ ] `git grep -n "youtube.com/playlist" -- src content posts public scripts ':!src/config/demos.ts' ':!src/config/demos.test.ts'` prints nothing.
 - [ ] `npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `""`. CI runs `npm run check:pricing-package` (`.github/workflows/ci.yml:59-62`). The check needs a package token and the worker reads no credential, so the worker omits the check.
-- [ ] Verify in browser using agent-browser skill. With the test value, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.
+- [ ] Verify in browser using agent-browser skill. With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.
 
 ### US-003: Launch the playlist (external)
 
@@ -126,33 +136,42 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 2. Open `https://www.youtube.com/playlist?list=<playlist-id>` in a private browser window with no YouTube sign-in.
 3. Confirm that the playlist shows three or more videos.
 4. Play each video.
-5. Change one line in `src/config/demos.ts`:
+5. Run `git fetch origin`.
+6. Run `git switch --no-track -c <branch-name> origin/master`.
+7. Change one line in `src/config/demos.ts`:
 
 ```diff
 -export const DEMOS_PLAYLIST_URL: string = "";
 +export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=<playlist-id>";
 ```
 
-6. Open a pull request to `master`. CI runs the tests and the build. A value with the wrong shape fails the build.
-7. Merge the pull request.
-8. Wait for the Vercel deployment.
-9. Open `https://mifune.dev`.
-10. Select **Watch demos on YouTube**. The playlist opens in a new tab.
+8. Run `node --test src/config/demos.test.ts`. The no-argument test in US-001 checks the shape of the new value.
+9. Open a pull request to `master`. CI runs the tests and the build. A value with the wrong shape fails the build.
+10. Merge the pull request.
+11. Wait for the Vercel deployment.
+12. Open `https://mifune.dev` in a new private browser window.
+13. Select **Watch demos on YouTube**. The playlist opens in a new tab.
+
+The guard does not check the playlist content. After each change to the playlist or its videos, repeat the signed-out check in launch steps 2 to 4. If fewer than three videos play (decision D3), roll back the link.
+
+The service worker can hold a cached page. After a launch or a rollback, a returning visitor can see the cached page for a time.
 
 **Roll back the link:** The site cannot detect an empty playlist, so remove the link first.
 
-1. Change one line in `src/config/demos.ts`:
+1. Run `git fetch origin`.
+2. Run `git switch --no-track -c <branch-name> origin/master`.
+3. Change one line in `src/config/demos.ts`:
 
 ```diff
 -export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=<playlist-id>";
 +export const DEMOS_PLAYLIST_URL: string = "";
 ```
 
-2. Open a pull request to `master`.
-3. Merge the pull request.
-4. Wait for the Vercel deployment.
-5. Confirm that `https://mifune.dev` shows no demos link.
-6. Only after step 5 passes, make the playlist private or remove its videos.
+4. Open a pull request to `master`.
+5. Merge the pull request.
+6. Wait for the Vercel deployment.
+7. In a new private browser window, confirm that `https://mifune.dev` shows no demos link.
+8. Only after step 7 passes, make the playlist private or remove its videos.
 
 **Acceptance Criteria:**
 
@@ -166,50 +185,55 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 
 **Depends on:** US-002.
 
-Do these steps in the task worktree. Use agent-browser for the page, and save each screenshot in `.agro/tasks/youtube-demos-playlist/evidence/`. Do not open the test link, because the playlist does not exist.
+Do these steps in the task worktree. Use a new agent-browser session for each state, and save each screenshot in `.agro/tasks/youtube-demos-playlist/evidence/`. Do not open the test link, because the playlist does not exist.
 
 1. Confirm that port 3000 is free. If the port is busy, report `BLOCKED`. Do not stop the process that holds the port.
 2. Run `npm run build` with the value `""`.
 3. Start the server with `npm run start`.
 4. Open `http://localhost:3000` at a width of 390 pixels.
-5. Select **Light** in the theme control of the navigation bar (`src/components/mode-toggle.tsx:42-70`). All six width captures use this theme.
+5. Select **Light** in the theme control of the navigation bar (`src/components/mode-toggle.tsx:42-71`). All six width captures use this theme.
 6. Capture the factory row as `unset-390.png`.
 7. Repeat steps 4 and 6 at 768 and 1280 pixels, with the width in the file name.
 8. Stop the server.
 9. Set the value to `https://www.youtube.com/playlist?list=PLtest_demo-000`. Do not commit this value.
 10. Run `npm run build` again.
 11. Start the server again.
-12. Open `http://localhost:3000` at a width of 390 pixels.
-13. Capture the factory row as `set-390.png`.
-14. Measure the page scroll width with `document.documentElement.scrollWidth`.
-15. Measure the link height with `getBoundingClientRect().height`.
-16. Repeat steps 12 to 15 at 768 and 1280 pixels, with the width in the file name. Keep the width at 1280 pixels for the focus captures.
-17. Record `getComputedStyle(link).boxShadow` before the link has the focus. In these steps, `link` is the demos link element.
-18. Press Tab until `document.activeElement` is the demos link.
-19. Wait until `link.getAnimations().length` is `0`, because the link has a CSS color transition.
-20. Record `link.matches(":focus-visible")` and `getComputedStyle(link).boxShadow`.
-21. Capture the link as `set-focus-light.png`.
-22. Select **Dark** in the theme control.
-23. Repeat steps 17 to 20.
-24. Capture the link as `set-focus-dark.png`.
-25. Stop the server.
-26. Restore the value `""`.
+12. Start a new agent-browser session. The production build enables a service worker (`next.config.mjs:8-16`), so the earlier session can show a page from the earlier build.
+13. Open `http://localhost:3000` at a width of 390 pixels.
+14. Select **Light** in the theme control, because a new session has no stored theme.
+15. Confirm that the name of the theme control is `Theme: Light`.
+16. Capture the factory row as `set-390.png`.
+17. Measure the page scroll width with `document.documentElement.scrollWidth`.
+18. Measure the link height with `getBoundingClientRect().height`.
+19. Repeat steps 13 and 16 to 18 at 768 and 1280 pixels, with the width in the file name. Keep the width at 1280 pixels for the focus captures.
+20. Record `getComputedStyle(link).boxShadow` before the link has the focus. In these steps, `link` is the demos link element.
+21. Press Tab until `document.activeElement` is the demos link.
+22. Wait until `link.getAnimations().length` is `0`, because the link has a CSS color transition.
+23. Record `link.matches(":focus-visible")` and `getComputedStyle(link).boxShadow`.
+24. Capture the link as `set-focus-light.png`.
+25. Select **Dark** in the theme control.
+26. Repeat steps 20 to 23.
+27. Capture the link as `set-focus-dark.png`.
+28. Stop the server.
+29. Restore the value `""`.
 
 **Acceptance Criteria:**
 
 - [ ] `.agro/tasks/youtube-demos-playlist/evidence/` holds these agent-browser screenshots: `unset-390.png`, `unset-768.png`, `unset-1280.png`, `set-390.png`, `set-768.png`, `set-1280.png`, `set-focus-light.png`, and `set-focus-dark.png`. Each number is the page width in pixels. The two focus captures use 1280 pixels.
-- [ ] In the set state, the page scroll width is not more than the viewport width at the three widths. The link is the last item in the row.
+- [ ] In the set state, the page scroll width is not more than the viewport width at 390, 768, and 1280 pixels.
+- [ ] In the set state, `link.parentElement.lastElementChild === link` is `true`, where `link` is the demos link element.
 - [ ] In the set state, the accessible name of the link contains `Watch demos on YouTube` and `(opens in a new tab)`.
-- [ ] In the set state, the Tab key moves the focus to the link in both themes. In each theme, `document.activeElement` is the link and `link.matches(":focus-visible")` is `true`. In each theme, the box shadow in step 20 is different from the box shadow in step 17. The link classes supply this ring (`src/sections/ConsoleFactorySection.tsx:22-23`).
-- [ ] In the set state, the link height is 44 pixels or more at the three widths.
+- [ ] In the set state, the Tab key moves the focus to the link in the light theme and in the dark theme. In each theme, `document.activeElement` is the link and `link.matches(":focus-visible")` is `true`.
+- [ ] In the set state, `getComputedStyle(link).boxShadow` before focus is different from its value with focus, in the light theme and in the dark theme. The link classes supply this ring (`src/sections/ConsoleFactorySection.tsx:22-23`).
+- [ ] In the set state, the link height is 44 pixels or more at 390, 768, and 1280 pixels.
 - [ ] `evidence/manual-review.md` lists each command with its result. The file has one line for each of the eight screenshots. Each line gives the file name, the state, the width, the theme, and the observed result.
 - [ ] `git diff --exit-code src/config/demos.ts` exits 0 after the capture.
 
 ## Summary
 
-The site needs one link to a "Mifune Demos" playlist. The operator states that the playlist and its videos do not exist yet. This plan ships the code now and keeps the link hidden until the operator sets the playlist URL.
+The site needs one link to a "Mifune Demos" playlist. The operator states that the playlist and its videos do not exist yet.
 
-The plan uses Option A, hidden until set. Option B, a channel link now, also needs a one-line launch edit. Option B shows visitors a demo link to a channel with no Mifune demo. The footer already links the channel, so Option B adds no new destination. `council.md` in this folder holds the full comparison, the evidence, and the dissent.
+The plan uses Option A: ship the code now and keep the link hidden until the operator sets the playlist URL. The footer already links the channel (`src/sections/FooterSection.tsx:142-157`), and the channel has no Mifune demo, so an earlier link adds nothing. `council.md` in this folder holds the full comparison, the evidence, and the dissent.
 
 Rollout order:
 
@@ -227,6 +251,7 @@ Current state at `b1cfc04`:
 - The channel URL is in `src/config/app.ts:14`, `src/app/socials/page.tsx:20`, and `src/lib/youtube.ts:2`. No playlist URL is in the site source: `git grep -n "youtube.com/playlist" b1cfc04 -- src content posts public scripts` prints nothing.
 - The homepage factory row has one solid Console button and text links (`src/sections/ConsoleFactorySection.tsx:111-119`).
 - The homepage order is hero, factory, open source, FAQ, call to action, and footer (`src/app/page.tsx:51-62`).
+- Vercel builds `master` and serves the site (`docs/deployment.md:3-5`). A rebuild workflow also calls a Vercel deploy hook (`.github/workflows/rebuild.yml:18-30`).
 
 ## Key Integration Points
 
@@ -244,7 +269,7 @@ Current state at `b1cfc04`:
 |---|---|---|
 | Homepage factory row | Conditional addition | The row shows one text link in the last position when the URL has a value |
 | `/socials`, footer icons, navigation, hero | None | This plan does not change the channel link |
-| `public/llm.txt`, `public/llms.txt` | None | A test compares both files with the generator output (`scripts/generate-llm-txt.test.mjs:28-40`). A link there would add files to the launch edit. |
+| `public/llm.txt`, `public/llms.txt` | None | A test compares both files with the generator output (`scripts/generate-llm-txt.test.mjs:28-40`). A link there would add two files to the launch edit. |
 | Docs | None | See decision D4 |
 
 ## Storage
@@ -274,7 +299,7 @@ Write the US-001 tests first and confirm that they fail before you create the mo
 | Build checks in US-002 | Empty, valid, and channel values | Rendered output and build failure |
 | Browser checks in US-004 | Both states at three widths | Layout, focus, and accessible name |
 
-The repository has no component test runner in its `test` script, so the build and browser checks cover the rendered link. CI runs test, lint, docs-drift, STE, pricing-drift, build, and pricing-package in `.github/workflows/ci.yml:37-62`. The STE check reads only `posts` and `content/docs` (`scripts/check-ste.mjs:12-13`), so that check does not cover the label.
+The `test` script lists only `node:test` files (`package.json:18`) and has no component test runner, so the build and browser checks cover the rendered link. CI runs test, lint, docs-drift, STE, pricing-drift, build, and pricing-package in `.github/workflows/ci.yml:37-62`. The STE check reads only `posts` and `content/docs` (`scripts/check-ste.mjs:12-13`), so that check does not cover the label.
 
 Prerequisite: `npm ci` needs read access to the `@mifunedev/pricing` package. CI supplies a token (`.github/workflows/ci.yml:32-35`). If the install fails for lack of access, set `blocked` and ask the operator. Do not read a credential file.
 

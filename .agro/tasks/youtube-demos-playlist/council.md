@@ -76,7 +76,7 @@
 
 - The link sits below the hero, so visitors who leave at the hero do not see it.
 - The guard checks the shape of the URL. It cannot detect a private, deleted, or empty playlist. The launch checklist covers that risk.
-- `llms.txt` does not get the link. Its test compares two committed files with the generator output (`scripts/generate-llm-txt.test.mjs:28-40`), so a link there would add two files to the launch edit.
+- `llms.txt` does not get the link. `prd.md` gives the reason in Interface Integration Points.
 
 **Constraints for the implementation:** `prd.md` holds the constraints and their evidence in Architectural Decisions. The launch must stay a one-line edit, so no test asserts that the shipped value is empty.
 
