@@ -35,12 +35,12 @@
       "acceptanceCriteria": [
         "With the value `\"\"`, `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/` prints `200`. After that result, `curl -s http://localhost:3000/ | grep -c 'Watch demos on YouTube'` prints `0`.",
         "With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o 'href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"' | wc -l` prints `1`.",
-        "With the same value, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"[^>]*>'` prints one tag that contains `target=\"_blank\"` and `rel=\"noopener noreferrer\"`.",
+        "With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"[^>]*>'` prints one tag that contains `target=\"_blank\"` and `rel=\"noopener noreferrer\"`.",
         "With the value `https://www.youtube.com/@ryaneggz`, `npm run build` exits with a nonzero code and prints `DEMOS_PLAYLIST_URL must match`.",
-        "The worker restores the value `\"\"` after each check, and `git diff --exit-code src/config/demos.ts` exits 0.",
+        "After the last check, `git diff --exit-code src/config/demos.ts` exits 0.",
         "`git grep -n \"youtube.com/playlist\" -- src content posts public scripts ':!src/config/demos.ts' ':!src/config/demos.test.ts'` prints nothing.",
         "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `\"\"`. CI runs `npm run check:pricing-package` (`.github/workflows/ci.yml:59-62`). The check needs a package token and the worker reads no credential, so the worker omits the check.",
-        "Verify in browser using agent-browser skill. With the test value, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`."
+        "Verify in browser using agent-browser skill. With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`."
       ],
       "priority": 2,
       "passes": false,
@@ -80,10 +80,12 @@
       "description": "As the operator, I want screenshots of both states so that I can review the change before launch.",
       "acceptanceCriteria": [
         "`.agro/tasks/youtube-demos-playlist/evidence/` holds these agent-browser screenshots: `unset-390.png`, `unset-768.png`, `unset-1280.png`, `set-390.png`, `set-768.png`, `set-1280.png`, `set-focus-light.png`, and `set-focus-dark.png`. Each number is the page width in pixels. The two focus captures use 1280 pixels.",
-        "In the set state, the page scroll width is not more than the viewport width at the three widths. The link is the last item in the row.",
+        "In the set state, the page scroll width is not more than the viewport width at 390, 768, and 1280 pixels.",
+        "In the set state, `link.parentElement.lastElementChild === link` is `true`, where `link` is the demos link element.",
         "In the set state, the accessible name of the link contains `Watch demos on YouTube` and `(opens in a new tab)`.",
-        "In the set state, the Tab key moves the focus to the link in both themes. In each theme, `document.activeElement` is the link and `link.matches(\":focus-visible\")` is `true`. In each theme, the box shadow in step 20 is different from the box shadow in step 17. The link classes supply this ring (`src/sections/ConsoleFactorySection.tsx:22-23`).",
-        "In the set state, the link height is 44 pixels or more at the three widths.",
+        "In the set state, the Tab key moves the focus to the link in the light theme and in the dark theme. In each theme, `document.activeElement` is the link and `link.matches(\":focus-visible\")` is `true`.",
+        "In the set state, `getComputedStyle(link).boxShadow` before focus is different from its value with focus, in the light theme and in the dark theme. The link classes supply this ring (`src/sections/ConsoleFactorySection.tsx:22-23`).",
+        "In the set state, the link height is 44 pixels or more at 390, 768, and 1280 pixels.",
         "`evidence/manual-review.md` lists each command with its result. The file has one line for each of the eight screenshots. Each line gives the file name, the state, the width, the theme, and the observed result.",
         "`git diff --exit-code src/config/demos.ts` exits 0 after the capture."
       ],
