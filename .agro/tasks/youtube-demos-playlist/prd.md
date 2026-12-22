@@ -4,13 +4,13 @@ Status: APPROVED by the operator on 2026-12-22, with each recommended default (D
 
 ## Amendment: placeholder playlist, 2026-12-22
 
-The operator decided to show the link now. The link uses the public playlist "Coding" of the operator as a placeholder until the Mifune Demos playlist exists.
+The operator decided to show the link now. The link opens the public playlist "Coding" of the operator. This placeholder stays until the Mifune Demos playlist exists.
 
 - The shipped value is `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`. The value has no `si` parameter, because the guard rejects that parameter.
 - This decision replaces three rules: the empty committed value, the ban on a placeholder URL, and D1 and D3 as conditions to show the link.
 - An empty value still hides the link, and a test still proves that behavior.
 - The link text stays `Watch demos on YouTube`. The playlist name is "Coding", so the name does not match the text yet.
-- US-001, US-002, and US-004 were built and accepted with the value `""`. Their text records that state. US-005 sets the shipped value.
+- The advisor accepted US-001, US-002, and US-004 with the value `""`. Their text records that state. US-005 sets the shipped value.
 - US-003 is now the later swap to the Mifune Demos playlist. The operator owns US-003.
 
 ## User Stories
