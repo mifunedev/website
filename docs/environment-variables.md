@@ -71,7 +71,9 @@ The site keeps only the `list` value and links to the accepted form.
 Keep the line commented to use the default. An uncommented
 `DEMOS_PLAYLIST_URL=` line with no value hides the link.
 
-The variable is server-side and needs no `NEXT_PUBLIC_` prefix. The homepage is
-static, so redeploy the site after you change the value. An invalid value fails
-each build until you correct it. During that time, the live site stays on its
-last good build.
+The variable is server-side and needs no `NEXT_PUBLIC_` prefix. The build
+prerenders the homepage, and the server renders it again about once an hour.
+Both renders read the variable. On Vercel, a deployment keeps the values that it
+was created with, so redeploy the site after you change the value. An invalid
+value fails each build until you correct it. During that time, the live site
+stays on its last good build.
