@@ -107,6 +107,5 @@
     "by": "operator",
     "decisions": "D1 to D6: each recommended default",
     "scope": "US-001, US-002, US-004, one pull request; US-003 stays open"
-  },
-  "blocked": "npm run build is killed for memory on this host (exit 137, three runs). US-002 and US-004 need a served production build. The operator must choose: temporary swap, more free memory, or a larger machine."
+  }
 }
