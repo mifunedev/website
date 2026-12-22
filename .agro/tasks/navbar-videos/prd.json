@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/navbar-videos",
+  "description": "Videos item in the website navbar. Read prd.md.",
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add the Videos item",
+      "description": "As a visitor, I want a Videos item in the navbar so that I can open the playlist from each page.",
+      "acceptanceCriteria": [
+        "menuItems has the order Docs, Videos, GitHub, and the Videos href is DEFAULT_DEMOS_PLAYLIST_URL imported from src/config/demos.ts.",
+        "The desktop bar and the mobile menu show the YouTube icon in the same way as the GitHub icon.",
+        "The diff changes no other site file and adds no dependency.",
+        "A simulation on the live page shows no wrap and no overflow at 1024, 1280, and 1440 pixels.",
+        "CI is green on the head commit of the PR."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/components/nav/TopNavBar.tsx"
+      ],
+      "external": false
+    }
+  ]
+}
