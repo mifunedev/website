@@ -1,0 +1,17 @@
+grader: R1-G1
+score: 0.942
+C1: 0.950 — The goal, changed files, unchanged surfaces table and explicit exclusions are all stated, but the goal sits in a Summary placed after the stories.
+C2: 0.950 — About 20 citations checked at `b1cfc04` are accurate; a few decision-bearing claims have no citation (the homepage calls the function during the build, the repository has no component test runner, the `min-h-11` row links stay last after wrapping).
+C3: 0.960 — Three lenses, four release options, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the third falsifier has no measure or threshold, and the critic was omitted with a stated reason.
+C4: 0.900 — Stories are small and ordered, with files, exact code and mostly command-based criteria; weak points are the undefined "annotated" screenshots, the visual judgment of focus-ring visibility, and the `grep -c` check that also prints `0` when the server is down.
+C5: 0.980 — One module holds the URL, with an exact one-line diff, unset/valid/malformed behavior, a duplicate check, and tests and `llms.txt` designed to need no launch edit; the duplicate check finds only the `youtube.com/playlist` form.
+C6: 0.920 — Hidden-until-set gating, the guard limit, a signed-out check, an ordered rollback and full playlist settings are present; the content of the three videos is given only as short topic names in the ordering step, and the upload step has no click path.
+C7: 0.940 — Insertion point, label, accessible name, attributes, icon, style, touch size, focus ring and narrow layout are exact; the reason that the link does not compete with the Console button is brief, and no visual mock of the row is given.
+C8: 0.950 — Cases map to behaviors for all value types, with gates, both states, three widths, output paths and a restore step; `check:pricing-package` is left to CI with a reason, and the default-theme state of the width screenshots is not specified.
+C9: 0.970 — Six decisions each have a default and a time, the exact URL is D1, and the spec states that no question blocks US-001, US-002 or US-004; D6 relies on `brief.md`, which is outside the three files.
+C10: 0.900 — Names, values, stories, dependencies and criteria agree across the files; the Option A/B rationale, guard limit and `llms.txt` reason repeat in `council.md` and `prd.md`, and the PRD summary comes after about 200 lines of stories.
+top_gaps:
+1. C4 — "Annotated" screenshots have no definition, focus-ring visibility has no measurable pass result, and the unset-state `grep -c` check passes falsely if the server does not respond; add an HTTP 200 check and a computed-style check.
+2. C6 — The minimum content of each of the three demo videos is not defined beyond topic names, and the upload step gives no click path.
+3. C2 — The build-time evaluation of the homepage, on which the malformed-value build failure depends, has no citation, and neither does the claim that no component test runner exists.
+citation_errors: none

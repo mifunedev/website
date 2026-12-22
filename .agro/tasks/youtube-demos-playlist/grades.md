@@ -57,3 +57,50 @@ Rejected findings:
 - "Pin the one-file proof before merge": US-002 already builds with a set value and restores the file.
 
 Decision: continue — baseline round.
+
+## Round 1 (rubric v1)
+
+Artifact: `council.md`, `prd.md`, `prd.json` at `97b2a53240a5560ed756d326bcd1a122a4e0dcc9`. Rubric: v1 at `1dce44eab2aadad06ea8ea79d5e74b8f9bf8c198`.
+Edits since the previous round: fix worker commit `612af05` closed the 13 items of the round 1 fix brief, and `97b2a53` regenerated `prd.json`. Council size: 3 graders, by operator override.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.942 |
+| R1-G2 | 1 | 0.952 |
+| R1-G3 | 1 | 0.941 |
+
+```text
+n: 3
+mean: 0.945
+min: 0.941
+max: 0.952
+sd: 0.006
+mean_prev: 0.902
+sd_prev: 0.013
+spread: 0.013
+delta: 0.043
+decision: continue
+```
+
+Arithmetic check: all ok. No outlier is more than 0.050 from the median.
+Mean per criterion: C1 0.963 · C2 0.958 · C3 0.950 · C4 0.907 · C5 0.982 · C6 0.925 · C7 0.953 · C8 0.942 · C9 0.967 · C10 0.907
+First-gap counts: C4 3/3
+Top gaps: C4 (0.012), C6 (0.009), C3 (0.007), C2 (0.006), C10 (0.006), C8 (0.005)
+Verified findings (input for the round 2 fix brief):
+
+- C4: The empty-value check `grep -c` also prints `0` when the server does not respond. Add an HTTP 200 check.
+- C4: "Annotated" screenshots have no definition. "The focus ring is visible" has no measurable pass result.
+- C4: The `git diff --stat` criterion in US-003 names no comparison base.
+- C8: The focus captures state no page width. The width captures state no theme.
+- C6: The guide gives only a topic name for each of the three demos. Add one line of minimum content for each demo.
+- C3: The placement falsifier has no sample, threshold, or method. The no-change option has a thin assessment.
+- C2: The claim that the homepage calls the function during the build has no citation. The plan must label the claim as an expectation that US-002 verifies.
+- C2: The pricing link in `CTASection.tsx` is conditional on `freeHoursFirst` and `freeHoursLink`. The homepage passes `freeHoursFirst` (`src/app/page.tsx:60`), so the link renders there.
+
+Rejected findings:
+
+- "The Lessons section is empty": the plan contract requires an empty section until Close.
+- "`prd.json` repeats the criteria of `prd.md`": the tracker contract requires a verbatim copy.
+- "US-003 runs after US-004 despite its number": `dependsOn` and `priority` state the order.
+
+Decision: continue — delta 0.043 is more than spread 0.013.

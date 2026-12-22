@@ -1,0 +1,17 @@
+grader: R1-G3
+score: 0.941
+C1: 0.970 — The goal, changed files, unchanged surfaces and an explicit Out of Scope list are all stated; the goal sits in a Summary that comes after the long story section.
+C2: 0.950 — Nearly every decision-bearing claim has a file:line citation, and all the citations I checked support their claims; small gaps are the uncited `WatchShowcase`/`VideoSection` removal exclusion and a "pricing link" in the final call to action that the code renders only conditionally.
+C3: 0.940 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the no-change option gets only a thin assessment, and the placement falsifier has no threshold or method.
+C4: 0.900 — Stories are small, ordered and mostly checkable by command, with `external` labels; weaker points are "annotated" screenshots with no definition, a judged "focus ring is visible" check, and no stated width for the focus captures.
+C5: 0.980 — One module and export, an exact launch diff, unset/valid/malformed behavior, a duplicate grep, and a test rule that avoids a second edit at launch are all given; the no-second-edit claim is reasoned, and only the external launch diff check confirms it.
+C6: 0.920 — Hidden-until-set gating, the guard's limit, a signed-out check, an ordered rollback and full playlist settings are given; the upload step has no sub-steps, and the videos have no titles or content definition beyond three short order labels.
+C7: 0.970 — Insertion point, label, accessible name, attributes, icon, style, 44-pixel height, focus ring, narrow layout and Console hierarchy are all specified; behavior when the row wraps at middle widths is left to the evidence story.
+C8: 0.930 — Tests map to unset, valid and malformed values, the gates are named, and both states have widths, paths and a restore step; the focus captures lack a width, and the malformed state is proven only by a build check.
+C9: 0.960 — Six decisions have defaults and timing, the playlist URL is included, and the spec says none blocks US-001, US-002 or US-004; D6 relies on `brief.md`, which is outside the graded spec.
+C10: 0.900 — The three files agree on names, values, stories and criteria; the prd.json criteria repeat prd.md verbatim, the option rationale appears in both council.md and prd.md, US-003 runs after US-004 despite its number, and the Lessons section is empty.
+top_gaps:
+1. C4 — "Annotated" screenshots and "focus ring is visible" have no exact pass definition, and the focus captures have no stated width.
+2. C6 — The operator guide does not explain how to upload a video, and gives no video titles or minimum content for each of the three demos.
+3. C3 — The no-change option has little evidence or tradeoff analysis, and the placement falsifier has no measurable threshold or test method.
+citation_errors: none

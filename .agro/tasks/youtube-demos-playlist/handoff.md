@@ -21,3 +21,14 @@ Same question, 3 lenses, read-only workers, reads pinned to the SHA above throug
 
 ## Git
 Local commits of task artifacts on the feature branch are allowed because `/grade` requires them. Do not push, open a PR, or edit application code.
+
+## Advisor state after grading round 1
+
+- Complete: `council.md`, `prd.md`, `prd.json`, `rubric.md` (v1, frozen at `1dce44e`), and rounds 0 and 1 in `grades.md`. The graded revision is `97b2a53`.
+- Gates at that revision: `ste-check.sh` on `prd.md` exits 0, and `jq empty` on `prd.json` exits 0.
+- Scores: round 0 mean 0.902 with 10 graders, round 1 mean 0.945 with 3 graders. The stop rule says continue. Two improvement rounds remain under the default cap of 3.
+- Operator decision: each round after round 0 uses 3 graders in 1 batch.
+- Next step: send one bounded worker the round 2 fix brief from the verified findings of round 1. The worker edits `council.md` and `prd.md` only. Then the advisor regenerates `prd.json`, runs the gates, commits, and grades round 2 with `--prev-scores 0.942,0.952,0.941`.
+- Scratch files in `/tmp/claude-1000/s/229386665579/scratchpad`: `tojson.py` (`prd.md` to `prd.json`; run with the task folder as its argument), `extract.py` (grader reports to files), `fix-r1.md` (fix brief shape), and `grader-brief-r1.md` (replace the artifact SHA for round 2).
+- Deviations to report: `branchName` has no issue number, because `brief.md` sets it. The fix rounds are not stories in `prd.json`. The secret guard blocked one advisor command that included `.npmrc`. The advisor dropped that read and did not retry it.
+- No push, no pull request, and no application code edit.
