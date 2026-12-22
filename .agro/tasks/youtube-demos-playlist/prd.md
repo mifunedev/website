@@ -69,7 +69,7 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 
 **Acceptance Criteria:**
 
-- [ ] With the value `""`, `curl -s http://localhost:3000/ | grep -c 'Watch demos on YouTube'` prints `0`.
+- [ ] With the value `""`, `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/` prints `200`. After that result, `curl -s http://localhost:3000/ | grep -c 'Watch demos on YouTube'` prints `0`.
 - [ ] With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o 'href="https://www.youtube.com/playlist?list=PLtest_demo-000"' | wc -l` prints `1`.
 - [ ] With the same value, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href="https://www.youtube.com/playlist?list=PLtest_demo-000"[^>]*>'` prints one tag that contains `target="_blank"` and `rel="noopener noreferrer"`.
 - [ ] With the value `https://www.youtube.com/@ryaneggz`, `npm run build` exits with a nonzero code and prints `DEMOS_PLAYLIST_URL must match`.
@@ -87,6 +87,12 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 The operator owns this story. This story does not block the merge of US-001, US-002, and US-004.
 
 The steps use the YouTube Help pages for [playlist creation](https://support.google.com/youtube/answer/57792), [playlist visibility](https://support.google.com/youtube/answer/3127309), and [playlist edits](https://support.google.com/youtube/answer/6083634).
+
+**Minimum content of each demo:** This content is a recommendation that the operator can change. Each line uses claims that the site source already makes.
+
+- **Overview:** Show that a brain plans and hands do the work, and that agents keep running after you close your laptop (`src/config/pricing-copy.ts:351-374`).
+- **First workspace:** Show a new node, its browser editor, and the start of an agent (`content/docs/console/getting-started.md:42-96`).
+- **Brain and hands:** Show a brain that creates a hand, gives it one task, checks the result, and destroys it (`content/docs/console/nodes.md:108-116`).
 
 **Set up the playlist (phase 2):**
 
@@ -151,7 +157,7 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 **Acceptance Criteria:**
 
 - [ ] `external`: A signed-out browser shows three or more playable videos at the playlist URL before the launch edit merges.
-- [ ] `external`: `git diff --stat` of the launch pull request shows one file, one insertion, and one deletion.
+- [ ] `external`: On the launch branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.
 - [ ] `external`: The link on `https://mifune.dev` opens the public playlist after the deployment.
 
 ### US-004: Capture the manual review evidence
@@ -166,34 +172,37 @@ Do these steps in the task worktree. Use agent-browser for the page, and save ea
 2. Run `npm run build` with the value `""`.
 3. Start the server with `npm run start`.
 4. Open `http://localhost:3000` at a width of 390 pixels.
-5. Capture the factory row as `unset-390.png`.
-6. Repeat steps 4 and 5 at 768 and 1280 pixels, with the width in the file name.
-7. Stop the server.
-8. Set the value to `https://www.youtube.com/playlist?list=PLtest_demo-000`. Do not commit this value.
-9. Run `npm run build` again.
-10. Start the server again.
-11. Open `http://localhost:3000` at a width of 390 pixels.
-12. Capture the factory row as `set-390.png`.
-13. Measure the page scroll width with `document.documentElement.scrollWidth`.
-14. Measure the link height with `getBoundingClientRect().height`.
-15. Repeat steps 11 to 14 at 768 and 1280 pixels, with the width in the file name.
-16. Select **Light** in the theme control of the navigation bar (`src/components/mode-toggle.tsx:42-70`).
-17. Press Tab until the focus is on the demos link.
-18. Capture the link as `set-focus-light.png`.
-19. Select **Dark** in the theme control.
-20. Press Tab until the focus is on the demos link.
-21. Capture the link as `set-focus-dark.png`.
-22. Stop the server.
-23. Restore the value `""`.
+5. Select **Light** in the theme control of the navigation bar (`src/components/mode-toggle.tsx:42-70`). All six width captures use this theme.
+6. Capture the factory row as `unset-390.png`.
+7. Repeat steps 4 and 6 at 768 and 1280 pixels, with the width in the file name.
+8. Stop the server.
+9. Set the value to `https://www.youtube.com/playlist?list=PLtest_demo-000`. Do not commit this value.
+10. Run `npm run build` again.
+11. Start the server again.
+12. Open `http://localhost:3000` at a width of 390 pixels.
+13. Capture the factory row as `set-390.png`.
+14. Measure the page scroll width with `document.documentElement.scrollWidth`.
+15. Measure the link height with `getBoundingClientRect().height`.
+16. Repeat steps 12 to 15 at 768 and 1280 pixels, with the width in the file name. Keep the width at 1280 pixels for the focus captures.
+17. Record `getComputedStyle(link).boxShadow` before the link has the focus. In these steps, `link` is the demos link element.
+18. Press Tab until `document.activeElement` is the demos link.
+19. Wait until `link.getAnimations().length` is `0`, because the link has a CSS color transition.
+20. Record `link.matches(":focus-visible")` and `getComputedStyle(link).boxShadow`.
+21. Capture the link as `set-focus-light.png`.
+22. Select **Dark** in the theme control.
+23. Repeat steps 17 to 20.
+24. Capture the link as `set-focus-dark.png`.
+25. Stop the server.
+26. Restore the value `""`.
 
 **Acceptance Criteria:**
 
-- [ ] `.agro/tasks/youtube-demos-playlist/evidence/` holds these annotated agent-browser screenshots: `unset-390.png`, `unset-768.png`, `unset-1280.png`, `set-390.png`, `set-768.png`, `set-1280.png`, `set-focus-light.png`, and `set-focus-dark.png`. Each number is the page width in pixels.
+- [ ] `.agro/tasks/youtube-demos-playlist/evidence/` holds these agent-browser screenshots: `unset-390.png`, `unset-768.png`, `unset-1280.png`, `set-390.png`, `set-768.png`, `set-1280.png`, `set-focus-light.png`, and `set-focus-dark.png`. Each number is the page width in pixels. The two focus captures use 1280 pixels.
 - [ ] In the set state, the page scroll width is not more than the viewport width at the three widths. The link is the last item in the row.
 - [ ] In the set state, the accessible name of the link contains `Watch demos on YouTube` and `(opens in a new tab)`.
-- [ ] In the set state, the Tab key moves the focus to the link. The focus ring is visible in `set-focus-light.png` and in `set-focus-dark.png`.
+- [ ] In the set state, the Tab key moves the focus to the link in both themes. In each theme, `document.activeElement` is the link and `link.matches(":focus-visible")` is `true`. In each theme, the box shadow in step 20 is different from the box shadow in step 17. The link classes supply this ring (`src/sections/ConsoleFactorySection.tsx:22-23`).
 - [ ] In the set state, the link height is 44 pixels or more at the three widths.
-- [ ] `evidence/manual-review.md` lists each command, each screenshot, and each observed result.
+- [ ] `evidence/manual-review.md` lists each command with its result. The file has one line for each of the eight screenshots. Each line gives the file name, the state, the width, the theme, and the observed result.
 - [ ] `git diff --exit-code src/config/demos.ts` exits 0 after the capture.
 
 ## Summary
@@ -246,7 +255,7 @@ N/A. The site stores no new data. The URL is a constant in the source.
 
 - **Source of truth:** `src/config/demos.ts` is the only file with the playlist URL. The module has no imports, so `node --test` can load it.
 - **Visibility rule:** The link renders only when `demosPlaylistUrl()` returns a string. There is no separate flag.
-- **Failure behavior:** A value with the wrong shape throws. The homepage calls the function during the build, so the build fails and the error names the required shape. US-002 verifies this behavior.
+- **Failure behavior:** A value with the wrong shape throws. The expected result is a failed build with an error that names the required shape, because the homepage sets no dynamic route option (`src/app/page.tsx:1-65`). The channel-URL build criterion in US-002 verifies this expectation.
 - **Limit of the guard:** The guard checks the shape of the URL only. The operator checks the content of the playlist in US-003.
 - **Copy location:** The label stays in the component. A `deepEqual` test pins `homeFactoryCopy()` (`src/config/pricing-copy.test.ts:197-246`), so do not add the link there.
 - **Social data:** Do not add the playlist to `socialIcons`. Each `http` entry there enters the Organization `sameAs` list (`src/lib/schema.ts:17-19`).

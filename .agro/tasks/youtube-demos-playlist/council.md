@@ -49,7 +49,7 @@
 | **A. Gated link** | Sees no demo link | One line | **Selected.** The site makes no false promise. |
 | **B. Channel link now** | Sees a demo link that opens a channel with no Mifune demo | One line | Rejected. The label is false until launch. The footer already links the channel (`src/config/app.ts:10-15`, `src/sections/FooterSection.tsx:142-157`), so B adds no new destination. |
 | **C. Text that promises later demos** | Sees a promise with no date | One line and a copy change | The advisor rejects this option. The text adds clutter and gives no value. |
-| **D. No change** | Sees no demo link | A full code change | Viable until videos exist. This option moves the code work to launch day. |
+| **D. No change** | Sees no demo link | A full code change | Not selected. The benefit is no unused code and no work before a video exists. The cost is that the code, the review, and the evidence move to launch day. Option A fits the operator goal better, because the change can land before the videos exist and the launch is a one-line edit. |
 
 ### Placement
 
@@ -59,7 +59,7 @@
 | Footer list | The AGRO column has an external-link pattern (`src/sections/FooterSection.tsx:73-84`). | Not selected. The change is simple, but visibility is low. |
 | Hero | The hero has a solid Console button and a "See pricing" link (`src/sections/HeroSection.tsx:362-371`). | Rejected. A third action competes with the Console button. |
 | Navigation | The bar has five links and a solid Console button (`src/components/nav/TopNavBar.tsx:18-37`; the button is at `:126-135` on desktop and `:213-222` on mobile). | Rejected. The bar is full, and a demo link sends visitors away from each page. |
-| Final call to action | The section has a Console button, a pricing link, an email link, and a support link (`src/sections/CTASection.tsx:99-148`), and a form (`:185-298`). | Rejected. The section has no room for one more action. |
+| Final call to action | The section has a Console button, a pricing link, an email link, and a support link (`src/sections/CTASection.tsx:99-148`), and a form (`:185-298`). The pricing link is conditional (`:90`, `:103`), and it renders here because the homepage passes `freeHoursFirst` (`src/app/page.tsx:60`) and `freeHoursLink` has a default (`:28`). | Rejected. The section has no room for one more action. |
 | Docs introduction | The docs page component has a page-specific branch (`src/app/docs/[[...slug]]/page.tsx:48-59`). | Deferred. The conversion member named it as the first placement to drop. |
 | Embedded player | `src/sections/WatchSection.tsx` has no importer. `git grep -nE "import.*WatchSection" b1cfc04 -- src` prints nothing. | Rejected. No member found a justification. |
 
@@ -101,7 +101,7 @@
 
 - If the channel already has public Mifune demos, Option B becomes viable.
 - If a launch edit needs a change in a second file, the config design is wrong.
-- If evaluators who look for a demo on the homepage do not find the link, the placement is wrong.
+- After launch, ask five developers who do not know the site to find a product demo from the homepage. If fewer than four find the link in 60 seconds, the placement is wrong and the footer is the fallback. These numbers are a judgment, and this test is not a launch gate.
 
 ## Next authorized step
 
