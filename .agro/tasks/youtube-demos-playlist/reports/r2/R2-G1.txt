@@ -1,0 +1,17 @@
+grader: R2-G1
+score: 0.956
+C1: 0.970 — Goal, changed files, unchanged surfaces (Interface Integration Points) and explicit exclusions are all stated; the scope sits late in prd.md, after the stories.
+C2: 0.950 — More than 20 citations checked at b1cfc04 are accurate; a few current-state claims carry no citation where they appear (footer already links the channel in the prd.md Summary, no component test runner, deployment through Vercel).
+C3: 0.960 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the critic was omitted and some rejections (embedded player, option C) rest on thin evidence.
+C4: 0.940 — Stories name files, insertion point, order, dependencies and `external` labels, and most criteria are commands with one result; "The link is the last item in the row" and the US-002 snapshot give no exact command, and US-002 needs three build and serve cycles that are described only in general terms.
+C5: 0.980 — One module and export, exact one-line diff, duplicate check, and unset, valid and malformed behavior are defined, with no test or generated file to edit at launch; the build failure on a malformed value is an expectation that US-002 verifies later.
+C6: 0.950 — Gating, guard limit, signed-out check, rollback order and ordered YouTube steps with title, description, visibility, order and minimum content are present; the publish steps and the description edit do not name the YouTube controls to use.
+C7: 0.960 — Insertion point, label, accessible name, attributes, icon, style, 44-pixel height, focus ring and narrow layout are exact; the Console button hierarchy is stated briefly and the wrapped layout with the added link is not predicted.
+C8: 0.960 — Cases map to unset, valid and malformed values, gates are named, and the evidence story has both states, three widths, paths and a restore step; the plan gives no exact agent-browser commands for width, theme or capture.
+C9: 0.970 — D1 to D6 are questions with defaults and timing, include the exact URL, and state that none blocks US-001, US-002 or US-004; the operator's phase 1 merge approval is outside the table.
+C10: 0.920 — The three files agree on names, values, stories and criteria; the Option A and B rationale, the llms.txt reason and the analytics limit repeat in council.md and prd.md, and the criteria are duplicated in full in prd.json.
+top_gaps:
+1. C4 — Some browser criteria (last item in the row, snapshot link count) have no exact command, and the three build and serve cycles in US-002 are not written as ordered steps.
+2. C2 — A few current-state claims in prd.md have no file:line citation where they appear, for example the footer channel link and the missing component test runner.
+3. C6 — The steps to publish the videos and the playlist and to enter the description do not name the YouTube controls, so the operator must find them.
+citation_errors: none

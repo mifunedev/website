@@ -104,3 +104,51 @@ Rejected findings:
 - "US-003 runs after US-004 despite its number": `dependsOn` and `priority` state the order.
 
 Decision: continue — delta 0.043 is more than spread 0.013.
+
+## Round 2 (rubric v1)
+
+Artifact: `council.md`, `prd.md`, `prd.json` at `62167cbe33542fb81166927c4999e46c2ebfa6e4`. Rubric: v1 at `1dce44eab2aadad06ea8ea79d5e74b8f9bf8c198`.
+Edits since the previous round: fix worker commit `640798c` closed the 10 items of the round 2 fix brief, and `62167cb` regenerated `prd.json`. Council size: 3 graders, by operator override.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.956 |
+| R2-G2 | 1 | 0.964 |
+| R2-G3 | 1 | 0.957 |
+
+```text
+n: 3
+mean: 0.959
+min: 0.956
+max: 0.964
+sd: 0.004
+mean_prev: 0.945
+sd_prev: 0.006
+spread: 0.006
+delta: 0.014
+decision: continue
+```
+
+Arithmetic check: all ok. No outlier is more than 0.050 from the median.
+Mean per criterion: C1 0.980 · C2 0.957 · C3 0.962 · C4 0.937 · C5 0.978 · C6 0.957 · C7 0.967 · C8 0.958 · C9 0.973 · C10 0.923
+First-gap counts: C4 3/3
+Top gaps: C4 (0.009), C2 (0.006), C3 (0.005), C6 (0.005), C10 (0.005), C8 (0.003)
+Verified findings (input for the round 3 fix brief):
+
+- C4: The US-004 focus criterion refers to steps 17 and 20. `prd.json` does not hold those steps.
+- C4: "The link is the last item in the row" has no command. The restore criterion in US-002 states "after each check" but has one final check. The build and serve cycles are not ordered steps.
+- C8: The production build enables a service worker (`next.config.mjs:8-16`). The evidence steps rebuild between states in one browser session, so a stale page is possible. The steps do not confirm the theme after the restart.
+- C6: The launch and rollback steps do not create a branch or run a local check. The confirmation steps do not exclude a cached page. No step rechecks the playlist after launch.
+- C2: The Vercel deployment and the missing component test runner have no citation. Sources: `.github/workflows/rebuild.yml:18-30` and `package.json:18`.
+- C10: The Option A rationale and the `llms.txt` reason repeat in `council.md` and `prd.md`.
+
+Rejected findings:
+
+- "The publish and description steps do not name the YouTube controls": the three Help pages do not state those names, and the plan must not invent them.
+- "The critic was omitted": the council skill permits this with a stated reason, and the brief states it.
+- "`prd.json` repeats the criteria" and "US-003 appears before US-004": rejected in round 1 for the same reasons.
+- "D6 relies on `brief.md`": that file is in the same folder and the plan names it.
+
+Decision: continue — delta 0.014 is more than spread 0.006.
+
+Dispatch note: the secret guard blocked the advisor command that recorded this round and wrote the round 3 fix brief, because the brief quoted a configuration line that names the process environment. The command read no secret. The advisor removed the quotation and wrote plain files. One worker started without its brief. The advisor stopped it before any edit and dispatched a new worker.

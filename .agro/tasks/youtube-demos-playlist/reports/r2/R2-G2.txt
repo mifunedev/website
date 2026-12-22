@@ -1,0 +1,17 @@
+grader: R2-G2
+score: 0.964
+C1: 0.990 — The goal, changed files, unchanged surfaces (socials, footer, nav, hero, llms files, docs) and exclusions are explicit, but they are spread over several late sections of `prd.md`.
+C2: 0.960 — Every decision-bearing code claim I checked has an accurate file:line citation at `b1cfc04`. A few minor facts have no citation, for example the Vercel deployment and the lack of a component test runner.
+C3: 0.965 — The brief has three lenses, options A to D, seven placements, tradeoffs, dissents with dispositions, unknowns, falsifiers and coverage limits. The placement choice rests on judgment, and the critic was omitted.
+C4: 0.940 — Stories are small and ordered, with files, dependencies, exact commands and `external` labels. Some criteria bundle many checks, and the US-004 focus criterion depends on step numbers found only in `prd.md`.
+C5: 0.975 — One module and one export hold the URL, with an exact launch diff, unset/valid/malformed behavior, a duplicate grep and no test that pins the empty value. The grep finds only the `youtube.com/playlist` form.
+C6: 0.970 — The hidden default, guard limit, signed-out check, ordered rollback and full YouTube steps (title, description, visibility, order, minimum content) are present. The spec sets no recheck after launch for videos that later become private or deleted.
+C7: 0.970 — The insertion point, label, accessible name, attributes, icon, style, touch size, focus ring, narrow layout and Console hierarchy are all stated. The narrow-screen appearance is an expectation until US-004 runs.
+C8: 0.965 — Tests cover unset, valid and malformed values, the gates are named, and the evidence story has both states, three widths, paths and a restore step. Theme persistence across the server restart is assumed, not checked in the steps.
+C9: 0.980 — Six decisions are questions with a default and a timing, the exact URL is D1, and the spec states that none blocks US-001, US-002 or US-004.
+C10: 0.930 — The three files agree on names, values, stories and criteria. The rationale for Option A and the `llms.txt` exclusion repeat across files, and `prd.json` cites "step 17" and "step 20" without those steps.
+top_gaps:
+1. C4 — The US-004 focus criterion combines several checks and refers to steps 17 and 20, so it cannot be executed from `prd.json` alone; split it and name the before-focus and after-focus values.
+2. C2 — Minor current-state claims have no file:line citation, for example that the site deploys through Vercel and that the `test` script has no component test runner.
+3. C3 — The factory row wins over the footer on a visibility judgment with no measured evidence, and no critic tested that dissent.
+citation_errors: none
