@@ -18,15 +18,16 @@
         "The `test` script in `package.json` lists `src/config/demos.test.ts`, and `npm test` exits 0."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Advisor rerun: npm test exit 0 (241 pass, 0 fail), npm run lint exit 0. Executed: criteria 2 to 6. Reasoned: criterion 1 value, read in the commit. The test failed with ERR_MODULE_NOT_FOUND before the module existed.",
       "dependsOn": [],
       "files": [
         "src/config/demos.ts",
         "src/config/demos.test.ts",
         "package.json"
       ],
-      "external": false
+      "external": false,
+      "commit": "d59b42e01181bdad5df3b15bd13925be53cdf389"
     },
     {
       "id": "US-002",
