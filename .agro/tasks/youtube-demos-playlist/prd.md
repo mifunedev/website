@@ -162,6 +162,17 @@ The site needs one link to a "Mifune Demos" playlist. The playlist and its video
 | What is the launch edit? | One line | One line |
 | Does the option add a new destination today? | No | No. The footer already links the channel. |
 
+Rollout order:
+
+| Phase | Owner | Action | Visitor sees | Start condition |
+| --- | --- | --- | --- | --- |
+| 1. Ship hidden | Worker, then operator merge | US-001, US-002, and US-004 | No demo link | Operator approval. No video is necessary. |
+| 2. Prepare | Operator | Record three demos and build the private playlist (US-003, setup steps) | No demo link | None. Phase 2 can start before phase 1 ends. |
+| 3. Publish | Operator | Make the videos and the playlist public, then do the signed-out check | No demo link on the site | Three demos are ready |
+| 4. Launch | Operator | Merge the one-line edit (US-003, launch steps) | The demo link | Phases 1 and 3 are complete |
+
+Phase 1 has no deadline that depends on the videos. If the videos are late, the site stays correct.
+
 Current state at `b1cfc04`:
 
 - The channel URL is in `src/config/app.ts:14`, `src/app/socials/page.tsx:20`, and `src/lib/youtube.ts:2`. No playlist URL is in the site source.
