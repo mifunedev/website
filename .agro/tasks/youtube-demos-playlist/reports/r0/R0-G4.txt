@@ -1,0 +1,17 @@
+grader: R0-G4
+score: 0.904
+C1: 0.950 — The goal, changed files, unchanged surfaces (`/socials`, footer, navigation, hero, llms files, docs) and explicit exclusions are all stated. They are split across the Summary, the two integration tables and Out of Scope.
+C2: 0.930 — More than 15 citations checked at `b1cfc04`, and all support their claims. Minor gaps: the `CTASection.tsx` and `WatchSection.tsx` claims have no line range, and the "bar is full" claim is a judgment.
+C3: 0.950 — Three lenses, options A to D including no-change, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present. The footer dissent gets a thin rebuttal that rests mostly on member count, and the critic was omitted.
+C4: 0.800 — Stories are small, ordered by `dependsOn`, name their files and label external criteria. The "homepage HTML" checks give no command or file to inspect. "Verify in browser" has no pass result. `git diff --exit-code src/config/demos.ts` passes falsely while the new file is untracked, and no commit step is stated.
+C5: 0.960 — One module and one export, an exact launch diff, a duplicate grep, and unset, valid and malformed behavior are defined. The tests do not pin the empty value, and the llms files are kept out of the launch edit. The one-file proof at launch is only an external check.
+C6: 0.890 — Hidden-until-set behavior, the guard limit, a signed-out check, a rollback and ordered YouTube steps with name, description, visibility, order and a three-video minimum are present. Setup step 13 does not say how to add the other demos. The setup steps make videos public in phase 2, but the rollout table puts that in phase 3.
+C7: 0.820 — Insertion point, label, link attributes, icon, style source, screen-reader text and the 44-pixel check are exact, and the Console button stays the only solid button. Narrow-screen stacking and the inherited focus ring are not described as design; they appear only as US-004 checks.
+C8: 0.880 — Test cases map to unset, valid and malformed values, gates are named, and evidence covers both states, three widths, an output folder and a restore step. Screenshot filenames, the theme for each capture and the HTML inspection method are not given.
+C9: 0.970 — D1 to D6 are questions with defaults and timing, include the exact playlist URL, and the spec says none blocks US-001, US-002 or US-004. D3 and D5 use only a loose "Before launch".
+C10: 0.900 — Names, values, stories and criteria match across the files. Minor issues: the video-publication phase mismatch, external US-003 has priority 3 ahead of worker story US-004 at priority 4, and the option comparison and constraints repeat between `council.md` and `prd.md`.
+top_gaps:
+1. C4 — The US-002 rendered-HTML checks name no command or output file, "Verify in browser" has no pass result, and the `git diff --exit-code` restore check is vacuous unless `demos.ts` is committed first, which the spec does not state.
+2. C7 — The spec does not describe the link's behavior on narrow screens (the row stacks in a column below `sm`) or state its focus style; both are left to evidence checks.
+3. C6 — The guide does not say how to add the second and third demos to the playlist, and the setup steps and rollout table disagree on when videos become public.
+citation_errors: none

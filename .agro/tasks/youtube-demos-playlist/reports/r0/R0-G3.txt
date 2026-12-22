@@ -1,0 +1,17 @@
+grader: R0-G3
+score: 0.917
+C1: 0.960 — Goal, changed files, unchanged surfaces (Interface Integration Points) and explicit exclusions are all stated; the goal sits in a Summary after the stories.
+C2: 0.890 — All spot-checked file:line citations are accurate, but the "no importer" claim for WatchSection, the CTASection contents and "no playlist URL in the site source" have no line range or check command, and the YouTube Help pages have no URLs.
+C3: 0.950 — Three lenses, options A to D, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; "the bar is full" and similar placement judgments are asserted, not evidenced.
+C4: 0.880 — Stories are small, ordered and mostly binary with exact code and `external` labels; "Verify in browser using agent-browser skill" has no pass result, and the homepage HTML checks in US-002 give no command or method.
+C5: 0.960 — One module and export, exact one-line diff, defined unset/valid/malformed behavior, a duplicate grep and a no-argument test that survives launch; the one-file proof is an external check at launch, not a rehearsal of `npm test` with a set value.
+C6: 0.920 — Hidden state, limit of the guard, signed-out check, rollback and ordered YouTube steps with all settings are present; the steps never say to upload the second and third demos, and rollback has no exact diff or verification step.
+C7: 0.880 — Insertion point, label, accessible name, attributes, icon, style, 44-pixel height, focus and Console hierarchy are given; narrow-screen behavior is only tested (no horizontal scroll), and the stacked layout is not described.
+C8: 0.900 — Cases map to unset, valid and malformed values, with gates, both states, three widths, an output folder and a restore step; screenshot file names are not given, and theme focus checks have no required screenshot.
+C9: 0.950 — Six questions have defaults and timing, the playlist URL is D1, and the spec states that none blocks US-001, US-002 or US-004; D2 repeats a choice that the plan already makes.
+C10: 0.880 — The three files agree on names, values, stories and criteria; the option comparison, `socialIcons`, `deepEqual`, `llms.txt` and guard-limit points repeat in council.md and prd.md.
+top_gaps:
+1. C4 — The US-002 browser criterion has no pass result, and the homepage HTML criteria name no command, server step or output file to inspect.
+2. C2 — Some current-state claims lack a line range or check command (WatchSection has no importer, CTASection contents, no playlist URL in source), and the YouTube Help sources have no URLs.
+3. C6 — The setup steps describe the upload of only the first demo before "Add two or more demos", and the rollback has no exact edit or post-deploy check (C7 ties on weight: narrow-screen layout is not described).
+citation_errors: none
