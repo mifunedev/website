@@ -165,7 +165,7 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 3. Confirm that the playlist shows three or more videos. Three is the recommended number for the swap (D3).
 4. Play each video.
 5. In the Vercel project, set `DEMOS_PLAYLIST_URL` to the share link for the Production environment.
-6. Redeploy production. The homepage is static, so the new value has no effect before a redeploy. If Vercel cancels the redeploy, repeat it with **Use project's Ignore Build Step** cleared.
+6. Redeploy production. A Vercel deployment keeps its first values, so a new value needs a redeploy. If Vercel cancels the redeploy, repeat the redeploy with **Use project's Ignore Build Step** cleared.
 7. Open `https://mifune.dev` in a new private browser window.
 8. Select the link. The Mifune Demos playlist opens in a new tab.
 9. Optional: restore the link text `Watch demos on YouTube` in `src/sections/ConsoleFactorySection.tsx` with a pull request.
@@ -180,9 +180,9 @@ The service worker can hold a cached page. After a swap or a rollback, a returni
 
 1. In the Vercel project, set `DEMOS_PLAYLIST_URL` to an empty value for the Production environment. If you delete the variable, the link returns to the "Coding" playlist.
 2. Redeploy production.
-3. In a new private browser window, confirm that `https://mifune.dev` shows no playlist link.
-4. If Vercel does not keep an empty value, delete the variable. Then set `DEFAULT_DEMOS_PLAYLIST_URL` in `src/config/demos.ts` to `""` with a pull request. The Vercel documentation does not state how a build receives an empty value.
-5. Only after step 3 passes, make the playlist private or remove its videos.
+3. In a new private browser window, confirm that `https://mifune.dev` shows no playlist link. The server renders the homepage again about once an hour and reads the variable then. Do this check again after more than one hour, and load the page two times.
+4. If the link is still there or comes back, Vercel does not keep an empty value. Delete the variable, then set `DEFAULT_DEMOS_PLAYLIST_URL` in `src/config/demos.ts` to `""` with a pull request. The Vercel documentation does not state how a build receives an empty value.
+5. Only after both checks in step 3 pass, make the playlist private or remove its videos.
 
 **Acceptance Criteria:**
 
@@ -270,7 +270,7 @@ Read the variable on the server during the build. Do not use the `NEXT_PUBLIC_` 
 - [ ] With `DEMOS_PLAYLIST_URL` not set, `demosPlaylistUrl()` returns the committed default `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`.
 - [ ] With `DEMOS_PLAYLIST_URL` set to an empty value, `demosPlaylistUrl()` returns `null`.
 - [ ] With a playlist URL on `https://youtube.com` or `https://www.youtube.com`, with or without extra parameters such as `si`, `demosPlaylistUrl()` returns `https://www.youtube.com/playlist?list=<id>`.
-- [ ] With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, and a different host. Tests also cover a missing list ID, a placeholder ID, and text that is not a URL.
+- [ ] With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, a different host, and plain text. A missing list ID and a placeholder ID also have tests.
 - [ ] `src/config/demos.ts` is the only file in `src` that reads the variable or holds the playlist URL. The browser files in `.next/static` do not contain `DEMOS_PLAYLIST_URL`.
 - [ ] `npm run build` passes with the variable not set, empty, and set to a `youtube.com` share link with `si`. The served homepage shows the default link, no link, and the reduced URL, in that order. `npm run build` exits nonzero with a channel URL and prints the error.
 - [ ] The link text is `Watch on YouTube`, and the accessible name is `Watch on YouTube (opens in a new tab)`.
@@ -304,7 +304,7 @@ Current state at `b1cfc04`:
 
 | File | Function(s) / Symbol(s) | Role |
 |---|---|---|
-| `src/config/demos.ts` (new) | `DEMOS_PLAYLIST_URL`, `demosPlaylistUrl` | The only source of the playlist URL, and its guard |
+| `src/config/demos.ts` (new) | `DEFAULT_DEMOS_PLAYLIST_URL`, `demosPlaylistUrl` | The default playlist URL, the read of `DEMOS_PLAYLIST_URL`, and the guard |
 | `src/config/demos.test.ts` (new) | `node:test` cases | Proof of the unset, set, and rejected values |
 | `package.json:18` | `scripts.test` | Explicit list of test files |
 | `src/sections/ConsoleFactorySection.tsx:111-119` | `ConsoleFactorySection`, `linkClassName` | The row that shows the link |
@@ -317,16 +317,16 @@ Current state at `b1cfc04`:
 | Homepage factory row | Conditional addition | The row shows one text link in the last position when the URL has a value |
 | `/socials`, footer icons, navigation, hero | None | This plan does not change the channel link |
 | `public/llm.txt`, `public/llms.txt` | None | A test compares both files with the generator output (`scripts/generate-llm-txt.test.mjs:28-40`). A link there would add two files to the launch edit. |
-| Docs | None | See decision D4 |
+| Docs | Addition | `docs/environment-variables.md` and `.example.env` describe `DEMOS_PLAYLIST_URL`. The docs introduction gets no link (decision D4). |
 
 ## Storage
 
-N/A. The site stores no new data. The URL is a constant in the source.
+N/A. The site stores no new data. The default URL is a constant in the source, and `DEMOS_PLAYLIST_URL` can replace it.
 
 ## Architectural Decisions
 
 - **Source of truth:** `src/config/demos.ts` is the only file with the default playlist URL, and the only file that reads `DEMOS_PLAYLIST_URL`. The module has no imports, so `node --test` can load it.
-- **Environment variable:** The homepage is static and the section is a server component, so the build reads the variable. The browser does not receive the variable.
+- **Environment variable:** The build prerenders the homepage. The server renders the homepage again about once an hour, because `src/lib/github.ts:73` sets `revalidate: 3600`. Both renders read the variable. The section is a server component, so the browser does not receive the variable.
 - **Visibility rule:** The link renders only when `demosPlaylistUrl()` returns a string. There is no separate flag.
 - **Failure behavior:** A value with the wrong shape throws. The expected result is a failed build with an error that names the required shape, because the homepage sets no dynamic route option (`src/app/page.tsx:1-65`). The channel-URL build criterion in US-002 verifies this expectation.
 - **Limit of the guard:** The guard checks the shape of the URL only. The operator checks the content of the playlist in US-003.
@@ -342,7 +342,8 @@ Write the US-001 tests first and confirm that they fail before you create the mo
 |---|---|---|
 | `src/config/demos.test.ts` | Empty value | The link stays hidden |
 | `src/config/demos.test.ts` | Exact playlist URL | The value passes unchanged |
-| `src/config/demos.test.ts` | Channel, watch, `http:`, `list=...`, and `&si=` values | The guard rejects each wrong shape |
+| `src/config/demos.test.ts` | Channel, watch, `http:`, `list=...`, and other wrong values | The guard rejects each wrong value |
+| `src/config/demos.test.ts` | `youtube.com` and `&si=` values | The guard reduces each share link |
 | `src/config/demos.test.ts` | Shipped value | The committed value is empty or valid |
 | Build checks in US-002 | Empty, valid, and channel values | Rendered output and build failure |
 | Browser checks in US-004 | Both states at three widths | Layout, focus, and accessible name |
@@ -358,7 +359,7 @@ Prerequisite: `npm run check:ste` and `npm run build` read the latest AGRO relea
 - Show the link only when the configured playlist has public videos.
 - Keep the Console button as the only solid button in the row.
 - Use the link style and the external-link pattern that the site already has.
-- Change four files or fewer.
+- Change only the files that the behavior and its documentation need.
 
 ## Out of Scope
 
@@ -395,7 +396,7 @@ No question blocks US-001, US-002, or US-004. Each decision has a default that a
 
 - **The independent review found no defect.** Evidence: the review of `a3468ba` reports no required fix and no optional finding. Outcome: dropped, because no fix is necessary.
 - **Two pairs of images are byte-identical.** Evidence: the review compared `shipped-390.png` with `set-390.png`, and `shipped-1280.png` with `set-1280.png`. Only the invisible `href` differs between the two states. The `curl` and click results in `evidence/shipped-review.md` prove the shipped URL. Outcome: dropped, because the record states the correct proof.
-- **The placeholder does not match the link text.** Evidence: the playlist name is "Coding", and its videos are not Mifune demos. YouTube also hides 1 of its 7 videos as unavailable. Outcome: dropped, because the operator chose the placeholder. US-003 replaces it.
+- **The placeholder does not match the link text.** Evidence: the playlist name is "Coding", and its videos are not Mifune demos. YouTube also hides 1 of its 7 videos as unavailable. Outcome: fixed in this PR. US-006 changes the text to `Watch on YouTube` while the placeholder is in use.
 - **A production build needs more memory than the host had.** Evidence: the kernel stopped three builds and two installs with exit 137. The builds passed after the supervisor added a temporary 2 GB swap file. Outcome: dropped, because the cause is a host limit and not a code defect.
 - **A leftover server can make browser evidence invalid.** Evidence: the US-004 worker recorded the wrong process ID. The server of the hidden state continued to run during the next build. The worker discarded that build and ran it again. Outcome: dropped, because the retained evidence comes from the clean run.
 - **The secret guard blocked two advisor commands.** Evidence: one command included `.npmrc`, and the advisor dropped that read. The other command was a script on stdin with a quoted configuration line that names the process environment. The advisor removed the quotation and wrote plain files. No command read a secret. Outcome: dropped, because the block is a process observation. This Lessons entry is the disclosure.

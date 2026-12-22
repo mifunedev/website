@@ -133,7 +133,7 @@
         "With `DEMOS_PLAYLIST_URL` not set, `demosPlaylistUrl()` returns the committed default `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`.",
         "With `DEMOS_PLAYLIST_URL` set to an empty value, `demosPlaylistUrl()` returns `null`.",
         "With a playlist URL on `https://youtube.com` or `https://www.youtube.com`, with or without extra parameters such as `si`, `demosPlaylistUrl()` returns `https://www.youtube.com/playlist?list=<id>`.",
-        "With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, and a different host. Tests also cover a missing list ID, a placeholder ID, and text that is not a URL.",
+        "With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, a different host, and text that is not a URL. A missing list ID and a placeholder ID also have tests.",
         "`src/config/demos.ts` is the only file in `src` that reads the variable or holds the playlist URL. The browser files in `.next/static` do not contain `DEMOS_PLAYLIST_URL`.",
         "`npm run build` passes with the variable not set, empty, and set to a `youtube.com` share link with `si`. The served homepage shows the default link, no link, and the reduced URL, in that order. `npm run build` exits nonzero with a channel URL and prints the error.",
         "The link text is `Watch on YouTube`, and the accessible name is `Watch on YouTube (opens in a new tab)`.",
@@ -142,8 +142,8 @@
         "`npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run check:pricing-drift` each exit 0."
       ],
       "priority": 5,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All criteria executed. Code commit 2186571, documentation repair 75d94de. The advisor ran one build for each case. Not set: exit 0, HTTP 200, the Coding URL. Empty: exit 0, HTTP 200, no link. https://youtube.com/playlist?list=PLtest_demo-000&si=AbC123: exit 0, href https://www.youtube.com/playlist?list=PLtest_demo-000. Channel URL: exit 1 with DEMOS_PLAYLIST_URL must be. No client file contains the variable name. npm test (255 pass), lint, tsc, check:docs-drift, check:ste, and check:pricing-drift exit 0. The 22 demos tests also pass with an invalid variable in the shell. Runtime check: the build output gives / a revalidate time of 1 hour. The advisor set that time to 1 second in the local build output. The server then rendered the page again and read the variable: an empty value removed the link, and an invalid value logged the error and kept the last good page. The worker measured the browser checks, and the advisor opened the four new images.",
       "dependsOn": [
         "US-005"
       ],
@@ -155,7 +155,9 @@
         ".example.env",
         ".agro/tasks/youtube-demos-playlist/evidence/"
       ],
-      "external": false
+      "external": false,
+      "rounds": 1,
+      "commit": "75d94debc1973c0fec6ec5c0b9b5be0bd6ed49ce"
     }
   ],
   "approval": {
