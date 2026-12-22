@@ -359,7 +359,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
   });
   assert.deepEqual(pricingHeroStats(false), [
     { value: "$0", label: "Free tier, 12 free hours, no card" },
-    { value: "$32.85/mo", label: "4 GB node, 730 hours" },
+    { value: "$0.0301/hr", label: "Hourly Pay-As-You-Go, auto-pauses idle" },
     { value: "$10", label: "Prepaid credit, never expires" },
   ]);
   assert.equal(

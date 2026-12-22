@@ -161,7 +161,6 @@ export type HeroStat = {
 };
 
 export function pricingHeroStats(monthlyPlans: boolean): HeroStat[] {
-  const brainPlan = planBySpec(BRAIN_PRESET_SPEC);
   const credit: HeroStat = monthlyPlans
     ? { value: `$${PLUS_PLAN_MONTHLY_USD}/mo`, label: "Plus plan credit" }
     : { value: `$${minTopUpUsd}`, label: "Prepaid credit, never expires" };
@@ -171,8 +170,8 @@ export function pricingHeroStats(monthlyPlans: boolean): HeroStat[] {
       label: `${freeTierCard.name}, ${FREE_TIER_STARTER_HOURS} free hours, no card`,
     },
     {
-      value: `${formatUsdTotal(nodeMonthUsd(brainPlan, HOURS_PER_MONTH))}/mo`,
-      label: `${brainPlan.label} node, ${HOURS_PER_MONTH} hours`,
+      value: entryHourlyLabel,
+      label: "Hourly Pay-As-You-Go, auto-pauses idle",
     },
     credit,
   ];
