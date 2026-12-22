@@ -14,6 +14,17 @@ The operator decided to show the link now. The link opens the public playlist "C
 - The advisor accepted US-001, US-002, and US-004 with the value `""`. Their text records that state. US-005 sets the shipped value.
 - US-003 is now the later swap to the Mifune Demos playlist. The operator owns US-003.
 
+## Amendment: environment variable and link text, 2026-12-22
+
+The operator approved pull request 169 for production with two changes. This amendment replaces each earlier statement that disagrees with it.
+
+- The link text is `Watch on YouTube` while the placeholder playlist is in use. The operator can restore `Watch demos on YouTube` when the Mifune Demos playlist exists.
+- The environment variable `DEMOS_PLAYLIST_URL` sets the playlist URL. The operator fixed this name.
+- The committed default stays the "Coding" playlist. The build uses the default when the variable is not set.
+- An empty variable hides the link.
+- The swap is now a variable change and a redeploy. The rollback is an empty value and a redeploy.
+- US-006 holds the work. US-003 stays open for the operator.
+
 ## User Stories
 
 ### US-001: Add the playlist URL config
@@ -107,9 +118,9 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 
 ### US-003: Swap to the Mifune Demos playlist (external)
 
-**Description:** As the operator, I want a setup guide and a one-line swap so that visitors reach Mifune demos in place of the placeholder playlist.
+**Description:** As the operator, I want a setup guide and a swap with no code change. Visitors then reach Mifune demos in place of the placeholder playlist.
 
-**Depends on:** US-005 for the swap. The setup can start earlier.
+**Depends on:** US-006 for the swap. The setup can start earlier.
 
 The operator owns this story. This story does not block the merge of the other stories.
 
@@ -149,57 +160,34 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 
 **Swap the link (phase 4):**
 
-1. Copy the `list` value from the address of the playlist page. Do not copy another parameter, for example `&si=<value>`.
-2. Open `https://www.youtube.com/playlist?list=<playlist-id>` in a private browser window with no YouTube sign-in.
+1. Copy the share link of the `Mifune Demos` playlist from YouTube. The build removes the `si` parameter.
+2. Open the link in a private browser window with no YouTube sign-in.
 3. Confirm that the playlist shows three or more videos. Three is the recommended number for the swap (D3).
 4. Play each video.
-5. Run `git fetch origin`.
-6. Run `git switch --no-track -c <branch-name> origin/master`.
-7. Change one line in `src/config/demos.ts`:
+5. In the Vercel project, set `DEMOS_PLAYLIST_URL` to the share link for the Production environment.
+6. Redeploy production. The homepage is static, so the new value has no effect before a redeploy. If Vercel cancels the redeploy, repeat it with **Use project's Ignore Build Step** cleared.
+7. Open `https://mifune.dev` in a new private browser window.
+8. Select the link. The Mifune Demos playlist opens in a new tab.
+9. Optional: restore the link text `Watch demos on YouTube` in `src/sections/ConsoleFactorySection.tsx` with a pull request.
 
-```diff
--export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_";
-+export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=<playlist-id>";
-```
+If the build fails with `DEMOS_PLAYLIST_URL must be`, the live site stays on its last good build. Correct the value, because each later build also fails until then.
 
-8. Run `node --test src/config/demos.test.ts`. The no-argument test in US-001 checks the shape of the new value.
-9. Run `git add src/config/demos.ts`.
-10. Run `git commit -m "feat: link the Mifune Demos playlist"`.
-11. Run `git push -u origin <branch-name>`.
-12. Open a pull request to `master`. CI runs the tests and the build. A value with the wrong shape fails the build.
-13. Merge the pull request.
-14. Wait for the Vercel deployment.
-15. Open `https://mifune.dev` in a new private browser window.
-16. Select **Watch demos on YouTube**. The playlist opens in a new tab.
-
-The guard does not check the playlist content. After each change to the playlist or its videos, repeat the signed-out check in swap steps 2 to 4. If the playlist is private or has no video that plays, roll back the link. This rule also applies to the placeholder playlist.
+The build does not check the playlist content. After each change to the playlist or its videos, repeat steps 2 to 4. If the playlist is private or has no video that plays, roll back the link. This rule also applies to the placeholder playlist.
 
 The service worker can hold a cached page. After a swap or a rollback, a returning visitor can see the cached page for a time.
 
-**Roll back the link:** The site cannot detect an empty playlist, so remove the link first. The value `""` hides the link.
+**Roll back the link:** The site cannot detect an empty playlist, so remove the link first.
 
-1. Run `git fetch origin`.
-2. Run `git switch --no-track -c <branch-name> origin/master`.
-3. Change one line in `src/config/demos.ts`:
-
-```diff
--export const DEMOS_PLAYLIST_URL: string = "<current-playlist-url>";
-+export const DEMOS_PLAYLIST_URL: string = "";
-```
-
-4. Run `git add src/config/demos.ts`.
-5. Run `git commit -m "fix: remove the demos playlist link"`.
-6. Run `git push -u origin <branch-name>`.
-7. Open a pull request to `master`.
-8. Merge the pull request.
-9. Wait for the Vercel deployment.
-10. In a new private browser window, confirm that `https://mifune.dev` shows no demos link.
-11. Only after step 10 passes, make the playlist private or remove its videos.
+1. In the Vercel project, set `DEMOS_PLAYLIST_URL` to an empty value for the Production environment. If you delete the variable, the link returns to the "Coding" playlist.
+2. Redeploy production.
+3. In a new private browser window, confirm that `https://mifune.dev` shows no playlist link.
+4. If Vercel does not keep an empty value, delete the variable. Then set `DEFAULT_DEMOS_PLAYLIST_URL` in `src/config/demos.ts` to `""` with a pull request. The Vercel documentation does not state how a build receives an empty value.
+5. Only after step 3 passes, make the playlist private or remove its videos.
 
 **Acceptance Criteria:**
 
-- [ ] `external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the swap merges.
-- [ ] `external`: On the swap branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.
+- [ ] `external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the redeploy.
+- [ ] `external`: The production build with the new value of `DEMOS_PLAYLIST_URL` passes.
 - [ ] `external`: The link on `https://mifune.dev` opens the Mifune Demos playlist after the deployment.
 
 ### US-004: Capture the manual review evidence
@@ -269,6 +257,27 @@ Change line 1 of `src/config/demos.ts` only. The component and the tests stay th
 - [ ] `evidence/` holds `shipped-390.png`, `shipped-1280.png`, `shipped-playlist.png`, and `shipped-review.md`. The review file lists each command with its result and one line for each screenshot.
 - [ ] `npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the committed value.
 
+### US-006: Set the playlist URL with an environment variable
+
+**Description:** As the operator, I want to change or hide the playlist link in Vercel so that a swap needs no code change.
+
+**Depends on:** US-005.
+
+Read the variable on the server during the build. Do not use the `NEXT_PUBLIC_` prefix. Do not read or edit a real env file, and do not change a Vercel setting.
+
+**Acceptance Criteria:**
+
+- [ ] With `DEMOS_PLAYLIST_URL` not set, `demosPlaylistUrl()` returns the committed default `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`.
+- [ ] With `DEMOS_PLAYLIST_URL` set to an empty value, `demosPlaylistUrl()` returns `null`.
+- [ ] With a playlist URL on `https://youtube.com` or `https://www.youtube.com`, with or without extra parameters such as `si`, `demosPlaylistUrl()` returns `https://www.youtube.com/playlist?list=<id>`.
+- [ ] With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, and a different host. Tests also cover a missing list ID, a placeholder ID, and text that is not a URL.
+- [ ] `src/config/demos.ts` is the only file in `src` that reads the variable or holds the playlist URL. The browser files in `.next/static` do not contain `DEMOS_PLAYLIST_URL`.
+- [ ] `npm run build` passes with the variable not set, empty, and set to a `youtube.com` share link with `si`. The served homepage shows the default link, no link, and the reduced URL, in that order. `npm run build` exits nonzero with a channel URL and prints the error.
+- [ ] The link text is `Watch on YouTube`, and the accessible name is `Watch on YouTube (opens in a new tab)`.
+- [ ] `docs/environment-variables.md` describes the variable, its four cases, and the redeploy rule. The tracked template `.example.env` lists the name as a comment.
+- [ ] `evidence/` holds new captures of `shipped-390.png` and `shipped-1280.png`, the captures `shipped-focus-light.png` and `shipped-focus-dark.png`, and an updated `shipped-review.md`.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run check:pricing-drift` each exit 0.
+
 ## Summary
 
 The site needs one link to a "Mifune Demos" playlist. That playlist does not exist yet, so the link opens the public playlist "Coding" as a placeholder (see the amendment).
@@ -279,10 +288,10 @@ Rollout order:
 
 | Phase | Owner | Action | Visitor sees | Start condition |
 | --- | --- | --- | --- | --- |
-| 1. Ship with the placeholder | Worker, then operator merge | US-001, US-002, US-004, and US-005 | The demo link to "Coding" | Operator approval |
+| 1. Ship with the placeholder | Worker, then operator merge | US-001, US-002, US-004, US-005, and US-006 | The demo link to "Coding" | Operator approval |
 | 2. Prepare | Operator | Record three demos, upload them as **Private**, and build the private playlist (US-003, phase 2 steps) | The demo link to "Coding" | None. Phase 2 can start before phase 1 ends. |
 | 3. Publish | Operator | Make the videos and the playlist public (US-003, phase 3 steps) | The demo link to "Coding" | Phase 2 is complete |
-| 4. Swap | Operator | Do the signed-out check, then merge the one-line edit (US-003, phase 4 steps) | The demo link to "Mifune Demos" | Phases 1 and 3 are complete |
+| 4. Swap | Operator | Do the signed-out check, set the variable, and redeploy (US-003, phase 4 steps) | The demo link to "Mifune Demos" | Phases 1 and 3 are complete |
 
 Current state at `b1cfc04`:
 
@@ -316,7 +325,8 @@ N/A. The site stores no new data. The URL is a constant in the source.
 
 ## Architectural Decisions
 
-- **Source of truth:** `src/config/demos.ts` is the only file with the playlist URL. The module has no imports, so `node --test` can load it.
+- **Source of truth:** `src/config/demos.ts` is the only file with the default playlist URL, and the only file that reads `DEMOS_PLAYLIST_URL`. The module has no imports, so `node --test` can load it.
+- **Environment variable:** The homepage is static and the section is a server component, so the build reads the variable. The browser does not receive the variable.
 - **Visibility rule:** The link renders only when `demosPlaylistUrl()` returns a string. There is no separate flag.
 - **Failure behavior:** A value with the wrong shape throws. The expected result is a failed build with an error that names the required shape, because the homepage sets no dynamic route option (`src/app/page.tsx:1-65`). The channel-URL build criterion in US-002 verifies this expectation.
 - **Limit of the guard:** The guard checks the shape of the URL only. The operator checks the content of the playlist in US-003.
@@ -352,6 +362,7 @@ Prerequisite: `npm run check:ste` and `npm run build` read the latest AGRO relea
 
 ## Out of Scope
 
+- A change of a Vercel setting. The operator sets the variable.
 - An embedded player, a thumbnail, or a video feed.
 - A demo link in the hero, the navigation, the final call to action, or the footer.
 - Consolidation of the three channel URL copies.
@@ -374,8 +385,8 @@ No question blocks US-001, US-002, or US-004. Each decision has a default that a
 
 ## Acceptance Criteria
 
-- [ ] The merged site shows the demo link with the placeholder URL. A build with the value `""` shows no demo link.
-- [ ] A one-line change to `src/config/demos.ts` swaps or hides the link, and no other file changes.
+- [ ] The merged site shows the demo link with the placeholder URL. A build with an empty `DEMOS_PLAYLIST_URL` shows no demo link.
+- [ ] A change of `DEMOS_PLAYLIST_URL` and a redeploy swaps or hides the link, and no file changes.
 - [ ] The site source holds the playlist URL in no file other than `src/config/demos.ts` and its test.
 - [ ] All CI checks pass on the pull request.
 - [ ] The evidence folder holds the screenshots and `manual-review.md`.

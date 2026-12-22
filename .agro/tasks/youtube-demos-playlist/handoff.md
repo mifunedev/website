@@ -77,3 +77,12 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 - US-001, US-002, US-004, and US-005 are accepted. The independent review of `a3468ba` has no finding.
 - Pull request 169 to `master` holds the work. The operator owns the merge.
 - US-003 stays open for the operator.
+
+## Operator decision: environment variable and link text, 2026-12-22
+
+- The supervisor relayed the operator approval of pull request 169 for production with two changes, both in this pull request.
+- The link text is `Watch on YouTube` while the placeholder playlist is in use.
+- `DEMOS_PLAYLIST_URL` sets the URL. The operator fixed this name and adds the variable in Vercel. The advisor changes no Vercel setting.
+- Not set: the committed default. Empty: no link. A playlist URL: the reduced URL. Any other value: a failed build.
+- The swap is a variable change and a redeploy. The rollback is an empty value and a redeploy. US-006 holds the work.
+- The supervisor verifies and merges. The communication boundary and the guard rule stay in force.

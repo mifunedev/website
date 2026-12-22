@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "mifunedev/website",
   "branchName": "feat/youtube-demos-playlist",
-  "description": "YouTube demos playlist link: one config value for the playlist URL and one homepage link. The shipped value is the public \"Coding\" playlist as a placeholder. An empty value hides the link. Read prd.md in this folder, and its amendment, for the exact code, steps, and constraints of each story.",
+  "description": "YouTube playlist link: one homepage link, with a URL from the environment variable DEMOS_PLAYLIST_URL or a committed default. The default is the public \"Coding\" playlist as a placeholder. An empty variable hides the link. Read prd.md in this folder, and its two amendments, for the exact behavior and steps of each story.",
   "review": true,
   "userStories": [
     {
@@ -58,21 +58,19 @@
     {
       "id": "US-003",
       "title": "Swap to the Mifune Demos playlist (external)",
-      "description": "As the operator, I want a setup guide and a one-line swap so that visitors reach Mifune demos in place of the placeholder playlist.",
+      "description": "As the operator, I want a setup guide and a swap with no code change. Visitors then reach Mifune demos in place of the placeholder playlist.",
       "acceptanceCriteria": [
-        "`external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the swap merges.",
-        "`external`: On the swap branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.",
+        "`external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the redeploy.",
+        "`external`: The production build with the new value of `DEMOS_PLAYLIST_URL` passes.",
         "`external`: The link on `https://mifune.dev` opens the Mifune Demos playlist after the deployment."
       ],
-      "priority": 5,
+      "priority": 6,
       "passes": false,
       "notes": "",
       "dependsOn": [
-        "US-005"
+        "US-006"
       ],
-      "files": [
-        "src/config/demos.ts"
-      ],
+      "files": [],
       "external": true
     },
     {
@@ -126,6 +124,38 @@
       ],
       "external": false,
       "commit": "a2409563f78df826b44acf4c1c643fc318418c41"
+    },
+    {
+      "id": "US-006",
+      "title": "Set the playlist URL with an environment variable",
+      "description": "As the operator, I want to change or hide the playlist link in Vercel so that a swap needs no code change.",
+      "acceptanceCriteria": [
+        "With `DEMOS_PLAYLIST_URL` not set, `demosPlaylistUrl()` returns the committed default `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`.",
+        "With `DEMOS_PLAYLIST_URL` set to an empty value, `demosPlaylistUrl()` returns `null`.",
+        "With a playlist URL on `https://youtube.com` or `https://www.youtube.com`, with or without extra parameters such as `si`, `demosPlaylistUrl()` returns `https://www.youtube.com/playlist?list=<id>`.",
+        "With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, and a different host. Tests also cover a missing list ID, a placeholder ID, and text that is not a URL.",
+        "`src/config/demos.ts` is the only file in `src` that reads the variable or holds the playlist URL. The browser files in `.next/static` do not contain `DEMOS_PLAYLIST_URL`.",
+        "`npm run build` passes with the variable not set, empty, and set to a `youtube.com` share link with `si`. The served homepage shows the default link, no link, and the reduced URL, in that order. `npm run build` exits nonzero with a channel URL and prints the error.",
+        "The link text is `Watch on YouTube`, and the accessible name is `Watch on YouTube (opens in a new tab)`.",
+        "`docs/environment-variables.md` describes the variable, its four cases, and the redeploy rule. The tracked template `.example.env` lists the name as a comment.",
+        "`evidence/` holds new captures of `shipped-390.png` and `shipped-1280.png`, the captures `shipped-focus-light.png` and `shipped-focus-dark.png`, and an updated `shipped-review.md`.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run check:pricing-drift` each exit 0."
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-005"
+      ],
+      "files": [
+        "src/config/demos.ts",
+        "src/config/demos.test.ts",
+        "src/sections/ConsoleFactorySection.tsx",
+        "docs/environment-variables.md",
+        ".example.env",
+        ".agro/tasks/youtube-demos-playlist/evidence/"
+      ],
+      "external": false
     }
   ],
   "approval": {
@@ -138,8 +168,13 @@
       "by": "operator",
       "decision": "Ship https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_ as a placeholder until the Mifune Demos playlist exists",
       "replaces": "The empty committed value, the ban on a placeholder URL, and D1 and D3 as conditions to show the link"
+    },
+    "amendment2": {
+      "date": "2026-12-22",
+      "by": "operator",
+      "decision": "Link text \"Watch on YouTube\" while the placeholder is in use; the environment variable DEMOS_PLAYLIST_URL sets the URL",
+      "replaces": "The one-line code edit as the swap and rollback"
     }
   },
-  "pr": 169,
-  "reviewed": "a3468ba848b12f9736c97f28d36ea0f5fa52ff9c"
+  "pr": 169
 }
