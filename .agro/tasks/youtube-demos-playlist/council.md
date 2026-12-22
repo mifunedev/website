@@ -6,7 +6,7 @@
 
 **Question:** What is the best place, design, and release configuration on `mifunedev/website` to link visitors to a "Mifune Demos" playlist on `https://www.youtube.com/@ryaneggz`?
 
-**Operator context:** No demo video and no playlist exist yet. The operator wants the best configuration for the change to land.
+**Operator context:** The operator states that no demo video and no playlist exist yet, so the channel has no Mifune demo. The operator wants the best configuration for the change to land.
 
 **Criteria:**
 
@@ -18,7 +18,11 @@
 
 **Exclusions:** an embedded player, video hosting, a new analytics platform, and a CMS.
 
-**Sources:** `mifunedev/website` at `b1cfc0427c4d279e156cd3fc3952a1185ea97b95`, and public YouTube Help pages. Each code citation below refers to that commit. No issue in the repository has an `ADR:` or `RFC:` title.
+**Sources:** `mifunedev/website` at `b1cfc0427c4d279e156cd3fc3952a1185ea97b95`, and three public YouTube Help pages. Each code citation below refers to that commit. No issue in the repository has an `ADR:` or `RFC:` title.
+
+- Create a playlist, add a video, and private visibility: https://support.google.com/youtube/answer/57792
+- Public and unlisted visibility: https://support.google.com/youtube/answer/3127309
+- Edit, description, and order: https://support.google.com/youtube/answer/6083634
 
 **Budget:** three members, about 25 tool calls and 500 words for each member.
 
@@ -54,10 +58,10 @@
 | **Homepage factory row** | The row has one solid Console button and text links (`src/sections/ConsoleFactorySection.tsx:111-119`). The row follows the brain-and-hands graphic and the three roles (`:48-109`). | **Selected.** The visitor has just read the concept, and proof answers the next question. |
 | Footer list | The AGRO column has an external-link pattern (`src/sections/FooterSection.tsx:73-84`). | Not selected. The change is simple, but visibility is low. |
 | Hero | The hero has a solid Console button and a "See pricing" link (`src/sections/HeroSection.tsx:362-371`). | Rejected. A third action competes with the Console button. |
-| Navigation | The bar has five links and a solid Console button (`src/components/nav/TopNavBar.tsx:18-40`). | Rejected. The bar is full, and a demo link sends visitors away from each page. |
-| Final call to action | The section has a Console button, a pricing link, an email link, a support link, and a form (`src/sections/CTASection.tsx`). | Rejected. The section has no room for one more action. |
+| Navigation | The bar has five links and a solid Console button (`src/components/nav/TopNavBar.tsx:18-37`; the button is at `:126-135` on desktop and `:213-222` on mobile). | Rejected. The bar is full, and a demo link sends visitors away from each page. |
+| Final call to action | The section has a Console button, a pricing link, an email link, and a support link (`src/sections/CTASection.tsx:99-148`), and a form (`:185-298`). | Rejected. The section has no room for one more action. |
 | Docs introduction | The docs page component has a page-specific branch (`src/app/docs/[[...slug]]/page.tsx:48-59`). | Deferred. The conversion member named it as the first placement to drop. |
-| Embedded player | `src/sections/WatchSection.tsx` has no importer. | Rejected. No member found a justification. |
+| Embedded player | `src/sections/WatchSection.tsx` has no importer. `git grep -nE "import.*WatchSection" b1cfc04 -- src` prints nothing. | Rejected. No member found a justification. |
 
 ## Recommendation and tradeoffs
 
@@ -74,12 +78,7 @@
 - The guard checks the shape of the URL. It cannot detect a private, deleted, or empty playlist. The launch checklist covers that risk.
 - `llms.txt` does not get the link. Its test compares two committed files with the generator output (`scripts/generate-llm-txt.test.mjs:28-40`), so a link there would add two files to the launch edit.
 
-**Constraints for the implementation:**
-
-- Do not add the link to `homeFactoryCopy().links`. A `deepEqual` test pins that object (`src/config/pricing-copy.test.ts:197-246`).
-- Do not add the playlist to `socialIcons`. Each `http` entry there enters the Organization `sameAs` list (`src/lib/schema.ts:17-19`) and the footer icons.
-- Add the new test file to the explicit list in `package.json:18`.
-- Do not assert in a test that the shipped value is empty. That assertion would add a second edit to the launch.
+**Constraints for the implementation:** `prd.md` holds the constraints and their evidence in Architectural Decisions. The launch must stay a one-line edit, so no test asserts that the shipped value is empty.
 
 ## Dissent and disposition
 
