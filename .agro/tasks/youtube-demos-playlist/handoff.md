@@ -63,3 +63,11 @@ Local commits of task artifacts on the feature branch are allowed because `/grad
 
 - The supervisor added a temporary 2 GB swap file (`/swapfile-advisors-temp`) and freed disk. The supervisor owns that file. Do not remove it.
 - The advisor removed `blocked` from `prd.json`. The next step is the US-002 build and serve cycles on `4744273`.
+
+## Operator decision: placeholder playlist, 2026-12-22
+
+- The supervisor relayed this decision during the US-004 check. Ship `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`, the public playlist "Coding" of the operator, until the Mifune Demos playlist exists. The `si` parameter is removed on purpose.
+- The decision replaces the empty committed value, the ban on a placeholder URL, and D1 and D3 as conditions to show the link. The link is visible when the pull request merges.
+- The hidden behavior for an empty value stays, with its test. The link text stays.
+- US-003 is now the later swap to the Mifune Demos playlist, and stays open for the operator. US-005 is the config edit and its evidence.
+- The communication boundary, the guard rule, and the limit on a merge or a deployment stay in force.

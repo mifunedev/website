@@ -1,6 +1,17 @@
 # PRD: YouTube demos playlist link
 
-Status: APPROVED by the operator on 2026-12-22, with each recommended default (D1 to D6)
+Status: APPROVED by the operator on 2026-12-22, with each recommended default (D1 to D6). Amended by the operator on 2026-12-22.
+
+## Amendment: placeholder playlist, 2026-12-22
+
+The operator decided to show the link now. The link uses the public playlist "Coding" of the operator as a placeholder until the Mifune Demos playlist exists.
+
+- The shipped value is `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`. The value has no `si` parameter, because the guard rejects that parameter.
+- This decision replaces three rules: the empty committed value, the ban on a placeholder URL, and D1 and D3 as conditions to show the link.
+- An empty value still hides the link, and a test still proves that behavior.
+- The link text stays `Watch demos on YouTube`. The playlist name is "Coding", so the name does not match the text yet.
+- US-001, US-002, and US-004 were built and accepted with the value `""`. Their text records that state. US-005 sets the shipped value.
+- US-003 is now the later swap to the Mifune Demos playlist. The operator owns US-003.
 
 ## User Stories
 
@@ -93,13 +104,13 @@ In `src/sections/ConsoleFactorySection.tsx`, add this element after the `links.m
 - [ ] `npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `""`. CI runs `npm run check:pricing-package` (`.github/workflows/ci.yml:59-62`). The check needs a package token and the worker reads no credential, so the worker omits the check.
 - [ ] Verify in browser using agent-browser skill (cycle step 10). With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.
 
-### US-003: Launch the playlist (external)
+### US-003: Swap to the Mifune Demos playlist (external)
 
-**Description:** As the operator, I want a setup guide and a one-line launch edit so that visitors reach a playlist with videos.
+**Description:** As the operator, I want a setup guide and a one-line swap so that visitors reach Mifune demos in place of the placeholder playlist.
 
-**Depends on:** US-002 and US-004 for the launch. The setup can start earlier.
+**Depends on:** US-005 for the swap. The setup can start earlier.
 
-The operator owns this story. This story does not block the merge of US-001, US-002, and US-004.
+The operator owns this story. This story does not block the merge of the other stories.
 
 The steps use the YouTube Help pages for [playlist creation](https://support.google.com/youtube/answer/57792), [playlist visibility](https://support.google.com/youtube/answer/3127309), and [playlist edits](https://support.google.com/youtube/answer/6083634).
 
@@ -135,24 +146,24 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 1. Set the visibility of each video to **Public**.
 2. Set the playlist privacy to **Public**. A public playlist can appear in search and on the channel. An unlisted playlist does not.
 
-**Launch the link (phase 4):**
+**Swap the link (phase 4):**
 
 1. Copy the `list` value from the address of the playlist page. Do not copy another parameter, for example `&si=<value>`.
 2. Open `https://www.youtube.com/playlist?list=<playlist-id>` in a private browser window with no YouTube sign-in.
-3. Confirm that the playlist shows three or more videos.
+3. Confirm that the playlist shows three or more videos. Three is the recommended number for the swap (D3).
 4. Play each video.
 5. Run `git fetch origin`.
 6. Run `git switch --no-track -c <branch-name> origin/master`.
 7. Change one line in `src/config/demos.ts`:
 
 ```diff
--export const DEMOS_PLAYLIST_URL: string = "";
+-export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_";
 +export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=<playlist-id>";
 ```
 
 8. Run `node --test src/config/demos.test.ts`. The no-argument test in US-001 checks the shape of the new value.
 9. Run `git add src/config/demos.ts`.
-10. Run `git commit -m "feat: launch the demos playlist link"`.
+10. Run `git commit -m "feat: link the Mifune Demos playlist"`.
 11. Run `git push -u origin <branch-name>`.
 12. Open a pull request to `master`. CI runs the tests and the build. A value with the wrong shape fails the build.
 13. Merge the pull request.
@@ -160,18 +171,18 @@ The steps use the YouTube Help pages for [playlist creation](https://support.goo
 15. Open `https://mifune.dev` in a new private browser window.
 16. Select **Watch demos on YouTube**. The playlist opens in a new tab.
 
-The guard does not check the playlist content. After each change to the playlist or its videos, repeat the signed-out check in launch steps 2 to 4. If fewer than three videos play (decision D3), roll back the link.
+The guard does not check the playlist content. After each change to the playlist or its videos, repeat the signed-out check in swap steps 2 to 4. If the playlist is private or has no video that plays, roll back the link. This rule also applies to the placeholder playlist.
 
-The service worker can hold a cached page. After a launch or a rollback, a returning visitor can see the cached page for a time.
+The service worker can hold a cached page. After a swap or a rollback, a returning visitor can see the cached page for a time.
 
-**Roll back the link:** The site cannot detect an empty playlist, so remove the link first.
+**Roll back the link:** The site cannot detect an empty playlist, so remove the link first. The value `""` hides the link.
 
 1. Run `git fetch origin`.
 2. Run `git switch --no-track -c <branch-name> origin/master`.
 3. Change one line in `src/config/demos.ts`:
 
 ```diff
--export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=<playlist-id>";
+-export const DEMOS_PLAYLIST_URL: string = "<current-playlist-url>";
 +export const DEMOS_PLAYLIST_URL: string = "";
 ```
 
@@ -186,9 +197,9 @@ The service worker can hold a cached page. After a launch or a rollback, a retur
 
 **Acceptance Criteria:**
 
-- [ ] `external`: A signed-out browser shows three or more playable videos at the playlist URL before the launch edit merges.
-- [ ] `external`: On the launch branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.
-- [ ] `external`: The link on `https://mifune.dev` opens the public playlist after the deployment.
+- [ ] `external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the swap merges.
+- [ ] `external`: On the swap branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.
+- [ ] `external`: The link on `https://mifune.dev` opens the Mifune Demos playlist after the deployment.
 
 ### US-004: Capture the manual review evidence
 
@@ -240,22 +251,37 @@ Do these steps in the task worktree. Use a new agent-browser session for each st
 - [ ] `evidence/manual-review.md` lists each command with its result. The file has one line for each of the eight screenshots. Each line gives the file name, the state, the width, the theme, and the observed result.
 - [ ] `git diff --exit-code src/config/demos.ts` exits 0 after the capture.
 
+### US-005: Show the placeholder playlist
+
+**Description:** As the operator, I want the link to open my public playlist now so that visitors see videos before the Mifune Demos playlist exists.
+
+**Depends on:** US-004.
+
+Change line 1 of `src/config/demos.ts` only. The component and the tests stay the same, so the evidence for the hidden state stays valid.
+
+**Acceptance Criteria:**
+
+- [ ] Line 1 of `src/config/demos.ts` is `export const DEMOS_PLAYLIST_URL: string = "https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_";`. The commit changes no other line in `src`.
+- [ ] With a build of the committed value, `http://localhost:3000/` returns `200`, and the HTML contains `href="https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_"` one time, on a tag with `target="_blank"` and `rel="noopener noreferrer"`.
+- [ ] Verify in browser using agent-browser skill. A snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.
+- [ ] In agent-browser with no YouTube sign-in, a click on the link opens a new tab. The address of the tab is `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`, and the page shows the playlist "Coding" with one or more videos.
+- [ ] `evidence/` holds `shipped-390.png`, `shipped-1280.png`, `shipped-playlist.png`, and `shipped-review.md`. The review file lists each command with its result and one line for each screenshot.
+- [ ] `npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the committed value.
+
 ## Summary
 
-The site needs one link to a "Mifune Demos" playlist. The operator states that the playlist and its videos do not exist yet.
+The site needs one link to a "Mifune Demos" playlist. That playlist does not exist yet, so the link opens the public playlist "Coding" as a placeholder (see the amendment).
 
-The plan uses Option A: ship the code now and keep the link hidden until the operator sets the playlist URL. The footer already links the channel (`src/sections/FooterSection.tsx:142-157`), and the channel has no Mifune demo, so an earlier link adds nothing. `council.md` in this folder holds the full comparison, the evidence, and the dissent.
+The first approval used Option A: ship the code and keep the link hidden until the operator sets the playlist URL. The amendment sets the placeholder URL now, so the link is visible after the merge. The reasons for Option A follow for the record. The footer already links the channel (`src/sections/FooterSection.tsx:142-157`), and the channel has no Mifune demo, so an earlier link adds nothing. `council.md` in this folder holds the full comparison, the evidence, and the dissent.
 
 Rollout order:
 
 | Phase | Owner | Action | Visitor sees | Start condition |
 | --- | --- | --- | --- | --- |
-| 1. Ship hidden | Worker, then operator merge | US-001, US-002, and US-004 | No demo link | Operator approval. No video is necessary. |
-| 2. Prepare | Operator | Record three demos, upload them as **Private**, and build the private playlist (US-003, phase 2 steps) | No demo link | None. Phase 2 can start before phase 1 ends. |
-| 3. Publish | Operator | Make the videos and the playlist public (US-003, phase 3 steps) | No demo link on the site | Phase 2 is complete |
-| 4. Launch | Operator | Do the signed-out check, then merge the one-line edit (US-003, phase 4 steps) | The demo link | Phases 1 and 3 are complete |
-
-Phase 1 has no deadline that depends on the videos. If the videos are late, the site stays correct.
+| 1. Ship with the placeholder | Worker, then operator merge | US-001, US-002, US-004, and US-005 | The demo link to "Coding" | Operator approval |
+| 2. Prepare | Operator | Record three demos, upload them as **Private**, and build the private playlist (US-003, phase 2 steps) | The demo link to "Coding" | None. Phase 2 can start before phase 1 ends. |
+| 3. Publish | Operator | Make the videos and the playlist public (US-003, phase 3 steps) | The demo link to "Coding" | Phase 2 is complete |
+| 4. Swap | Operator | Do the signed-out check, then merge the one-line edit (US-003, phase 4 steps) | The demo link to "Mifune Demos" | Phases 1 and 3 are complete |
 
 Current state at `b1cfc04`:
 
@@ -318,7 +344,7 @@ Prerequisite: `npm run check:ste` and `npm run build` read the latest AGRO relea
 
 ## Design Principles
 
-- Show a demo link only when demos exist.
+- Show the link only when the configured playlist has public videos.
 - Keep the Console button as the only solid button in the row.
 - Use the link style and the external-link pattern that the site already has.
 - Change four files or fewer.
@@ -338,17 +364,17 @@ No question blocks US-001, US-002, or US-004. Each decision has a default that a
 
 | ID | Operator decision | Recommended default | When |
 |---|---|---|---|
-| D1 | What is the exact playlist URL? | `""` until the playlist exists, then `https://www.youtube.com/playlist?list=<playlist-id>` | At launch |
-| D2 | Which release option applies? | Option A, hidden until set | At approval |
-| D3 | How many public videos must exist before launch? | Three. This number is a judgment, not a measurement. | Before phase 2 starts |
+| D1 | What is the exact playlist URL? | Replaced by the amendment: `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_` now, then the Mifune Demos URL | At the swap |
+| D2 | Which release option applies? | Option A, hidden until set. The amendment sets the value now. | At approval |
+| D3 | How many public videos must exist before launch? | Not a condition for the placeholder (amendment). Three for the swap. This number is a judgment, not a measurement. | Before phase 2 starts |
 | D4 | Does the docs introduction also get the link? | No. Decide again after launch. | After launch |
 | D5 | Does the playlist stay on the personal `@ryaneggz` channel? | Yes. The description names Mifune. | Before phase 2 starts |
 | D6 | Does the task need a GitHub issue and a numbered branch? | Keep `feat/youtube-demos-playlist`, as `brief.md` in this folder requires. The operator can open an issue at approval. | At approval |
 
 ## Acceptance Criteria
 
-- [ ] The merged site shows no demo link while `DEMOS_PLAYLIST_URL` is `""`.
-- [ ] A one-line change to `src/config/demos.ts` makes the link appear, and no other file changes.
+- [ ] The merged site shows the demo link with the placeholder URL. A build with the value `""` shows no demo link.
+- [ ] A one-line change to `src/config/demos.ts` swaps or hides the link, and no other file changes.
 - [ ] The site source holds the playlist URL in no file other than `src/config/demos.ts` and its test.
 - [ ] All CI checks pass on the pull request.
 - [ ] The evidence folder holds the screenshots and `manual-review.md`.

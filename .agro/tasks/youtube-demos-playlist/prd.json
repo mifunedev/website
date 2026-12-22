@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "mifunedev/website",
   "branchName": "feat/youtube-demos-playlist",
-  "description": "YouTube demos playlist link: add one config value for the Mifune Demos playlist URL and one homepage link that stays hidden until the operator sets the URL. Read prd.md in this folder for the exact code, steps, and constraints of each story.",
+  "description": "YouTube demos playlist link: one config value for the playlist URL and one homepage link. The shipped value is the public \"Coding\" playlist as a placeholder. An empty value hides the link. Read prd.md in this folder, and its amendment, for the exact code, steps, and constraints of each story.",
   "review": true,
   "userStories": [
     {
@@ -19,7 +19,7 @@
       ],
       "priority": 1,
       "passes": true,
-      "notes": "Advisor rerun: npm test exit 0 (241 pass, 0 fail), npm run lint exit 0. Executed: criteria 2 to 6. Reasoned: criterion 1 value, read in the commit. The test failed with ERR_MODULE_NOT_FOUND before the module existed.",
+      "notes": "Advisor rerun: npm test exit 0 (241 pass, 0 fail), npm run lint exit 0. Executed: criteria 2 to 6. Reasoned: criterion 1 value, read in the commit. The test failed with ERR_MODULE_NOT_FOUND before the module existed. Accepted with the value \"\". US-005 sets the shipped value.",
       "dependsOn": [],
       "files": [
         "src/config/demos.ts",
@@ -57,19 +57,18 @@
     },
     {
       "id": "US-003",
-      "title": "Launch the playlist (external)",
-      "description": "As the operator, I want a setup guide and a one-line launch edit so that visitors reach a playlist with videos.",
+      "title": "Swap to the Mifune Demos playlist (external)",
+      "description": "As the operator, I want a setup guide and a one-line swap so that visitors reach Mifune demos in place of the placeholder playlist.",
       "acceptanceCriteria": [
-        "`external`: A signed-out browser shows three or more playable videos at the playlist URL before the launch edit merges.",
-        "`external`: On the launch branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.",
-        "`external`: The link on `https://mifune.dev` opens the public playlist after the deployment."
+        "`external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the swap merges.",
+        "`external`: On the swap branch, after `git fetch origin`, `git diff --stat origin/master...HEAD` shows only `src/config/demos.ts`, with one insertion and one deletion.",
+        "`external`: The link on `https://mifune.dev` opens the Mifune Demos playlist after the deployment."
       ],
-      "priority": 4,
+      "priority": 5,
       "passes": false,
       "notes": "",
       "dependsOn": [
-        "US-002",
-        "US-004"
+        "US-005"
       ],
       "files": [
         "src/config/demos.ts"
@@ -92,12 +91,37 @@
         "`git diff --exit-code src/config/demos.ts` exits 0 after the capture."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All criteria executed. The advisor opened the eight images and repeated the measurements on a separate build with the test value: scroll width equals 390, 768, and 1280; height 44 at each width; lastElementChild true; Tab focus with :focus-visible true; box-shadow none before focus and a 4px ring with focus, in light and in dark (Theme: Dark confirmed). The accessible name is executed in US-002. git diff --exit-code on demos.ts exit 0.",
       "dependsOn": [
         "US-002"
       ],
       "files": [
+        ".agro/tasks/youtube-demos-playlist/evidence/"
+      ],
+      "external": false,
+      "commit": "e08cf3f1a05e8efa2a9b13a0ed14d8307d97917a"
+    },
+    {
+      "id": "US-005",
+      "title": "Show the placeholder playlist",
+      "description": "As the operator, I want the link to open my public playlist now so that visitors see videos before the Mifune Demos playlist exists.",
+      "acceptanceCriteria": [
+        "Line 1 of `src/config/demos.ts` is `export const DEMOS_PLAYLIST_URL: string = \"https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_\";`. The commit changes no other line in `src`.",
+        "With a build of the committed value, `http://localhost:3000/` returns `200`, and the HTML contains `href=\"https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_\"` one time, on a tag with `target=\"_blank\"` and `rel=\"noopener noreferrer\"`.",
+        "Verify in browser using agent-browser skill. A snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.",
+        "In agent-browser with no YouTube sign-in, a click on the link opens a new tab. The address of the tab is `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`, and the page shows the playlist \"Coding\" with one or more videos.",
+        "`evidence/` holds `shipped-390.png`, `shipped-1280.png`, `shipped-playlist.png`, and `shipped-review.md`. The review file lists each command with its result and one line for each screenshot.",
+        "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the committed value."
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-004"
+      ],
+      "files": [
+        "src/config/demos.ts",
         ".agro/tasks/youtube-demos-playlist/evidence/"
       ],
       "external": false
@@ -107,6 +131,12 @@
     "date": "2026-12-22",
     "by": "operator",
     "decisions": "D1 to D6: each recommended default",
-    "scope": "US-001, US-002, US-004, one pull request; US-003 stays open"
+    "scope": "US-001, US-002, US-004, one pull request; US-003 stays open",
+    "amendment": {
+      "date": "2026-12-22",
+      "by": "operator",
+      "decision": "Ship https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_ as a placeholder until the Mifune Demos playlist exists",
+      "replaces": "The empty committed value, the ban on a placeholder URL, and D1 and D3 as conditions to show the link"
+    }
   }
 }
