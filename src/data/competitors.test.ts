@@ -38,7 +38,7 @@ type Cell = [credit: string | null, newCash: string, commitment: string, estimat
 const EXPECTED: Record<string, Record<string, Cell>> = {
   "hand-4gb-50h": {
     agent37: ["$0.33", "$0.33", "$0.00", true],
-    mifune: ["$2.41", "$10.00", "$0.00", false],
+    mifune: ["$2.25", "$10.00", "$0.00", false],
     "exe-dev": [null, "$15.00", "$15.00", false],
     boat: ["$0.90", "$20.00", "$20.00", false],
     digitalocean: ["$1.79", "$1.79", "$0.00", false],
@@ -46,7 +46,7 @@ const EXPECTED: Record<string, Record<string, Cell>> = {
   },
   "brain-4gb-730h": {
     agent37: ["$4.76", "$4.76", "$0.00", true],
-    mifune: ["$35.19", "$35.19", "$0.00", false],
+    mifune: ["$32.85", "$32.85", "$0.00", false],
     "exe-dev": [null, "$15.00", "$15.00", false],
     boat: ["$13.14", "$20.00", "$20.00", false],
     digitalocean: ["$24.00", "$24.00", "$0.00", false],
@@ -54,7 +54,7 @@ const EXPECTED: Record<string, Record<string, Cell>> = {
   },
   "brain-4gb-730h-plus-hands-150h": {
     agent37: ["$5.74", "$5.74", "$0.00", true],
-    mifune: ["$42.42", "$42.42", "$0.00", false],
+    mifune: ["$39.60", "$39.60", "$0.00", false],
     "exe-dev": [null, "$35.00", "$35.00", true],
     boat: ["$15.84", "$20.00", "$20.00", false],
     digitalocean: ["$29.36", "$29.36", "$0.00", false],
@@ -145,7 +145,7 @@ test("the 730 h 4 GB column reproduces the #926 starting comparison", () => {
   );
   assert.deepEqual(usage, {
     agent37: 476,
-    mifune: 3519,
+    mifune: 3285,
     "exe-dev": 1500,
     boat: 1314,
     digitalocean: 2400,
@@ -221,8 +221,8 @@ test("the verdict counts every cheaper alternative, estimates included", () => {
     comparison.map((scenario) => mifuneVerdict(scenario).text),
     [
       "Mifune Console: $10.00 this month, no fixed fee. 3 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
-      "Mifune Console: $35.19 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
-      "Mifune Console: $42.42 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+      "Mifune Console: $32.85 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+      "Mifune Console: $39.60 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
       "Mifune Console: $55.04 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
       "Mifune Console: $56.00 this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
     ],
@@ -237,7 +237,7 @@ test("the verdict drops the estimates clause when no cheaper row is an estimate"
   };
   assert.equal(
     mifuneVerdict(withoutAgent37).text,
-    "Mifune Console: $35.19 this month, no fixed fee. 3 of 4 alternatives cost less; none is a managed AGRO workspace.",
+    "Mifune Console: $32.85 this month, no fixed fee. 3 of 4 alternatives cost less; none is a managed AGRO workspace.",
   );
 });
 
@@ -253,7 +253,7 @@ test("the verdict marks the Mifune figure as an estimate when its cost is one", 
   };
   assert.equal(
     mifuneVerdict(estimatedMifune).text,
-    "Mifune Console: $35.19 est. this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
+    "Mifune Console: $32.85 est. this month, no fixed fee. 4 of 5 alternatives cost less, estimates included; none is a managed AGRO workspace.",
   );
 });
 
@@ -268,7 +268,7 @@ test("the verdict says no alternative costs less when none does", () => {
   };
   assert.equal(
     mifuneVerdict(withoutCheaper).text,
-    "Mifune Console: $35.19 this month, no fixed fee. No alternative costs less this month.",
+    "Mifune Console: $32.85 this month, no fixed fee. No alternative costs less this month.",
   );
 });
 
@@ -302,7 +302,7 @@ test("provider names join with commas and a final and", () => {
 test("the compare page team example and wins hold the approved copy", () => {
   const scenarios = buildComparison(data, examples);
   const team =
-    "three teammates on one 4 GB brain and 150 h of hands pay $42.42 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h.";
+    "three teammates on one 4 GB brain and 150 h of hands pay $39.60 for 880 h on Mifune Console, no per-seat fee. Three boat seats cost at least $60 and include 1,665 h.";
   assert.equal(teamExample(scenarios), team);
   const footnote = "Each member joins through a short access review.";
   assert.deepEqual(mifuneWins(scenarios), [

@@ -65,10 +65,10 @@ test("Always On reservation copy passes both guards while legacy Plus, Pro, and 
   const allowedAlwaysOnCopy = [
     "Always On",
     "Always On reservation",
-    "$29/mo",
-    "$45/mo",
+    "$25/mo",
+    "$39/mo",
     "US-EAST-VA-1",
-    "Flat UTC-month Always On reservations for n4 ($29/mo) and n8 ($45/mo) in US-EAST-VA-1.",
+    "Flat UTC-month Always On reservations for n4 ($25/mo) and n8 ($39/mo) in US-EAST-VA-1.",
   ];
   for (const line of allowedAlwaysOnCopy) {
     assert.doesNotMatch(line, MONTHLY_PLAN_COPY, line);

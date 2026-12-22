@@ -45,8 +45,8 @@ A paused node incurs no compute charge and no running storage charge. Each paid 
 
 Always On reservations give an eligible persistent node flat UTC-month billing with idle auto-pause off. The `US-EAST-VA-1` pilot supports two persistent specs:
 
-- **Persistent `n4`**: $29 per UTC month for compute and the included 25 GB disk.
-- **Persistent `n8`**: $45 per UTC month for compute and the included 25 GB disk.
+- **Persistent `n4`**: $25 per UTC month for compute and the included 25 GB disk.
+- **Persistent `n8`**: $39 per UTC month for compute and the included 25 GB disk.
 
 Extra disk above 25 GB bills separately at $0.14 per GB-month. Disposable hands and other node specs cannot reserve Always On.
 
@@ -64,7 +64,7 @@ An approval for a partial month never turns into a full-month purchase.
 
 ### Switching a PAYG node in place
 
-Switching an eligible PAYG node to Always On costs a $0 switch fee. The switch keeps the VM, IPv4 address, disk, SSH keys, and app URL in place.
+Switching an eligible PAYG node to Always On costs a $0 switch fee. The switch keeps the VM, disk, SSH keys, and app URL in place.
 
 The Console applies one billing cutoff `T` to the switch. PAYG metering ends immediately before `T`, and the reservation starts at `T`. The Console splits the final meter interval at `T` with zero overlap and turns off idle auto-pause.
 

@@ -529,7 +529,7 @@ const monthlyPlanCards: PlanCard[] = [
     cadence: "/mo",
     summary: "A part-time brain with on-demand hands.",
     bullets: [
-      `$${PLUS_PLAN_MONTHLY_USD} credit each month (~415 h on n4)`,
+      `$${PLUS_PLAN_MONTHLY_USD} credit each month (~444 h on n4)`,
       `${PLAN_FREE_PAUSED_DAYS} free paused days per node`,
       "Manual snapshots",
       "Priority bare metal & direct SSH",
@@ -547,7 +547,7 @@ const monthlyPlanCards: PlanCard[] = [
     summary: "An always-on brain plus hands for daily work.",
     bullets: [
       `$${PRO_PLAN_MONTHLY_USD} credit each month`,
-      "Covers a 4 GB always-on brain + ~307 h of hands",
+      "Covers a 4 GB always-on brain + ~381 h of hands",
       `${PLAN_FREE_PAUSED_DAYS} free paused days per node`,
       "Manual snapshots & priority bare metal",
       "Overage draws from PAYG credit",
@@ -564,7 +564,7 @@ const monthlyPlanCards: PlanCard[] = [
     summary: "An always-on brain with heavy parallel hands.",
     bullets: [
       `$${MAX_PLAN_MONTHLY_USD} credit each month`,
-      "Brain + ~1,344 h of hands, or 2 brains + ~614 h",
+      "Brain + ~1,492 h of hands, or 2 brains + ~762 h",
       `${PLAN_FREE_PAUSED_DAYS} free paused days per node`,
       "Manual snapshots & priority bare metal",
       "Higher paid node cap",
@@ -697,7 +697,7 @@ const topUpAmountsText = `${TOP_UP_AMOUNTS_USD.slice(0, -1).join(", ")}, or ${ma
 export function llmTxtBillingCopy(monthlyPlans: boolean): LlmTxtBillingCopy {
   return monthlyPlans
     ? {
-        funding: `Paid nodes run from a solo monthly plan, a prepaid pay-as-you-go (PAYG) wallet, or both, each on a dedicated VM rather than shared infrastructure. Solo monthly plans provide predictable monthly billing: Plus at $${PLUS_PLAN_MONTHLY_USD}/mo ($${PLUS_PLAN_MONTHLY_USD} monthly credit, ~415 h n4 or ~664 h n2), Pro (recommended) at $${PRO_PLAN_MONTHLY_USD}/mo ($${PRO_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain at $35.19/mo plus ~307 h of 4 GB hands), and Max at $${MAX_PLAN_MONTHLY_USD}/mo ($${MAX_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain plus ~1,344 h of 4 GB hands, or 2 x 4 GB always-on brains plus ~614 h of 4 GB hands, plus a higher paid node cap). Each monthly plan includes ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month, manual snapshots, and priority bare metal. Pay-As-You-Go (PAYG) wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per node each UTC month and manual snapshots, with no monthly commitment) are built for small teams, agencies, and orgs scaling across multiple brains and invited members with a shared org wallet, and automatically act as Bucket 2 Overage Wallet above monthly plans. Usage drains Bucket 1 monthly plan credits first, then Bucket 2 prepaid PAYG wallet funds; monthly plan credits reset on each billing cycle, while prepaid wallet funds never expire.`,
+        funding: `Paid nodes run from a solo monthly plan, a prepaid pay-as-you-go (PAYG) wallet, or both, each on a dedicated VM rather than shared infrastructure. Solo monthly plans provide predictable monthly billing: Plus at $${PLUS_PLAN_MONTHLY_USD}/mo ($${PLUS_PLAN_MONTHLY_USD} monthly credit, ~444 h n4 or ~664 h n2), Pro (recommended) at $${PRO_PLAN_MONTHLY_USD}/mo ($${PRO_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain at $32.85/mo plus ~381 h of 4 GB hands), and Max at $${MAX_PLAN_MONTHLY_USD}/mo ($${MAX_PLAN_MONTHLY_USD} monthly credit: 1 x 4 GB always-on brain plus ~1,492 h of 4 GB hands, or 2 x 4 GB always-on brains plus ~762 h of 4 GB hands, plus a higher paid node cap). Each monthly plan includes ${PLAN_FREE_PAUSED_DAYS} free paused days per node each UTC month, manual snapshots, and priority bare metal. Pay-As-You-Go (PAYG) wallet packs of ${topUpAmountsText} (${FREE_PAUSED_DAYS} free paused days per node each UTC month and manual snapshots, with no monthly commitment) are built for small teams, agencies, and orgs scaling across multiple brains and invited members with a shared org wallet, and automatically act as Bucket 2 Overage Wallet above monthly plans. Usage drains Bucket 1 monthly plan credits first, then Bucket 2 prepaid PAYG wallet funds; monthly plan credits reset on each billing cycle, while prepaid wallet funds never expire.`,
         lowBalance: `When remaining plan credits and wallet funds cover less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, the org admins get an email; a negative balance or failed plan renewal starts a ${GRACE_WINDOW_HOURS}-hour grace window`,
         freePausedWindow: `Each paid node gets ${PLAN_FREE_PAUSED_DAYS} free paused days each UTC calendar month on Plus, Pro, and Max plans, and ${FREE_PAUSED_DAYS} on PAYG, summed across its pauses.`,
         nodeCapNote: " (Max includes a higher paid node cap)",

@@ -12,7 +12,7 @@ The node page has a **Connect** card. The card has one tile for each way to open
 | **Editor** | code-server in your browser. Only a brain has this tile. | `<alias>-editor.mifune.dev` | Not necessary |
 | **T3** | A menu with **Web** (T3 Code agent chat in your browser) and **Mobile** (T3 on your phone over your tailnet). Only a brain has this tile. | `<alias>-t3.mifune.dev` | Not necessary |
 | **Desktop** | A Linux desktop over RDP through your tailnet | — | Not necessary |
-| **SSH** | A shell from the terminal on your computer, and VS Code on your computer | `<node-name>` in your SSH config | Necessary |
+| **SSH** | A shell from the terminal on your computer, and VS Code on your computer | `ssh.mifune.dev` | Necessary |
 
 `<alias>` is the alias of the node. To change the alias, read [Edit alias](/docs/console/nodes#edit-alias). Each [tool hostname](/docs/glossary) stays on `mifune.dev`. The [app URL](/docs/console/apps) of the node is on `mifune.app`. A tool hostname always needs a Console sign-in. Open a tool hostname from the **Connect** card. Saved links to the older `term-`, `cs-`, and `t3-` hostnames keep working.
 
@@ -58,7 +58,7 @@ The **T3** tile opens a menu with **Web** and **Mobile**. The ⓘ button on the 
 
 ## Remote desktop
 
-The remote desktop runs over Tailscale. Port 3389 opens only over Tailscale. The public address of the node does not expose port 3389.
+The remote desktop runs over Tailscale. Port 3389 opens only over Tailscale. Nodes run on an isolated private network with no public IPv4 address.
 
 A device can connect only if your tailnet policy grants the device TCP port 3389 on the node. The policy is the same in every access mode of the node. The desktop grant is separate from the SSH grant. The desktop has no public fallback. Port 3389 accepts connections only from the node itself and over Tailscale. Port 3389 resets every other connection. Publishing an app or attaching a domain never exposes the desktop.
 
@@ -106,119 +106,89 @@ After a **Repair** in the dialog of the **Desktop** tile, a resume, or a fork, c
 
 ## SSH
 
-A paid node needs at least one SSH key when you create it. A free node does not need an SSH key. You can always use the browser tiles without a key. Direct SSH to the public address of the node needs an SSH key. `agro hands` can also reach a hand over Tailscale SSH with no key. Read [Connect over Tailscale](#connect-over-tailscale).
+Each node runs on an isolated private network with no public IPv4 address. East-west traffic between nodes stays blocked by default.
 
-A node with no SSH key accepts no SSH connection on its public address. The node does not accept a password for SSH.
+Connect to any node through the SSH gateway at `ssh.mifune.dev`. The gateway supports interactive node selection, direct alias access, and automatic wake-on-connect for paused nodes.
 
-The Console adds your SSH keys to a node only when you create the node. A key that you add later does not change an existing node. To use SSH on a node, add the key before you create the node.
+You can use the browser tiles without an SSH key. A node does not accept a password for SSH.
+
+### Connect with SSH
+
+Connect from a terminal on macOS, Linux, or WSL on Windows. Native Windows is not supported.
+
+1. Run the default SSH command in your terminal:
+
+   ```bash
+   ssh ssh.mifune.dev
+   ```
+
+2. If your SSH key is not enrolled, the gateway prints a clickable browser link at `https://console.mifune.dev/auth/ssh-key`.
+3. Open the link in your browser and approve the key. The Console enrolls the key on your account.
+4. Run `ssh ssh.mifune.dev` again. The interactive Node Picker opens in your terminal.
+5. Select a node from the picker. When you select a paused node, the gateway wakes the node automatically before opening the shell.
+
+To connect directly to one node by alias, run:
+
+```bash
+ssh <node-alias>@ssh.mifune.dev
+```
+
+Direct node SSH wakes a paused node automatically.
 
 ### Get a key
 
-Open **Keys** in the Console, then click **Add SSH key**. The dialog has two tabs.
+If you have no SSH key on your computer, create one before you connect to `ssh.mifune.dev`:
+
+1. On your computer, create an Ed25519 key. Press Enter at each prompt:
+
+   ```bash
+   ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -C you@host
+   ```
+
+2. Run `ssh ssh.mifune.dev` and approve the key at `https://console.mifune.dev/auth/ssh-key`.
+
+You can also add or generate keys in the Console. Open **Keys**, then select **Add SSH key**.
 
 ![The Add SSH key dialog shows the Use your own key tab.](/docs/console/connect-3.png)
 Callouts: 1 is the **Use your own key** tab. 2 is the **Generate one for me** tab. 3 is the **Add key** button.
 
-To use your own key, select **Use your own key**:
+To add an existing public key in the Console, select **Use your own key**. Paste the public key line, type a **Name**, and select **Add key**.
 
-1. On your computer, create a key. Press Enter at each prompt:
-
-   ```bash
-   ssh-keygen -t ed25519 -f ~/.ssh/YOUR_KEY_NAME -C you@host
-   ```
-
-2. Print the public key:
-
-   ```bash
-   cat ~/.ssh/YOUR_KEY_NAME.pub
-   ```
-
-3. Copy the full line. The line starts with `ssh-ed25519` or `ssh-rsa`.
-4. In **Name**, type a name for the key.
-5. In **Public key**, paste the line.
-6. Click **Add key**.
-
-To let the Console create a key, select **Generate one for me**:
-
-1. In **Name**, type a name for the key.
-2. Click **Generate key**. Your browser creates an Ed25519 key. The Console receives only the public key.
-3. Click **Download private key**. The Console keeps no copy of the private key. The Console does not show the key again.
-4. Move the file into your SSH folder:
-
-   ```bash
-   mv ~/Downloads/agro-<key-name>.key ~/.ssh/
-   ```
-
-5. Set the permissions of the file:
-
-   ```bash
-   chmod 600 ~/.ssh/agro-<key-name>.key
-   ```
-
-6. Click **Done**.
-
-On Windows, run these commands and the SSH steps in WSL. Native Windows is not supported.
-
-### Add the key to a node
-
-When you create a node, select your key in **SSH keys**. On a free node, open **SSH keys** first. The node page shows the keys of a node in **Keys on this node**.
-
-### Connect with SSH
-
-You connect to a node by its name, `<node-name>`. `<node-name>` is the name in the title of the **SSH** dialog, **SSH · `<node-name>`**. You do the setup one time for each node, on macOS or Linux. On Windows, run these steps in WSL. Native Windows is not supported.
-
-You need a personal API token. To create a token, read [API tokens](/docs/console/api-tokens). Your computer needs `ssh`, `curl`, and `nc`.
-
-1. Open the node page. Confirm that the node is running.
-2. On the **Connect** card, select the **SSH** tile. The **SSH** dialog opens. Open **SSH by name (recommended)**. The row has three steps.
-3. **Set your API token.** In a bash or zsh terminal on your computer, run the token command from the dialog. Paste the token, then press Enter:
-
-   ```bash
-   read -rs MIFUNE_TOKEN && export MIFUNE_TOKEN
-   ```
-
-   The token stays out of your shell history. The token lives only in that terminal.
-
-4. **Set up SSH for this node.** In the same terminal, run the setup command from the dialog. The command has this shape:
-
-   ```bash
-   curl -fsSL https://console.mifune.dev/api/ssh/setup.sh | sh -s -- <node-name>
-   ```
-
-   The script adds the node to `~/.ssh/config`, pins the host key of the node, and keeps a backup of your old `~/.ssh/config`. To read the script first, select **View script**.
-
-5. **Connect.** In the same terminal, run:
-
-   ```bash
-   ssh <node-name>
-   ```
-
-The SSH connection uses your SSH key. To use one key file for the node, add `--key` to the setup command:
-
-```bash
-curl -fsSL https://console.mifune.dev/api/ssh/setup.sh | sh -s -- --key ~/.ssh/<your-key-file> <node-name>
-```
-
-After a resume, run the setup command again. If `ssh` warns that the host key changed, compare the fingerprint in the warning with the expected fingerprint in the dialog. If the two fingerprints are different, stop and do not connect. If they match, remove the old key with the command in the dialog, then run the setup command again.
-
-The **Other clients / manual** row of the dialog has the download-first command, the `--key` command, and a `Host <node-name>` block to add to `~/.ssh/config` by hand.
-
-Each node also has an SSH name, `<node-name>.ssh.mifune.dev`. The SSH name is a DNS record that points to the address of the node.
+To generate a key in your browser, select **Generate one for me**, type a **Name**, and select **Generate key**. Download the private key, move it to `~/.ssh/`, and run `chmod 600` on the file. The Console keeps no copy of the private key.
 
 ### Connect with VS Code
 
-The **SSH** dialog also opens the node in VS Code. You need VS Code with the Remote - SSH extension on your computer. If the extension is missing, VS Code offers to install the extension.
+Use VS Code with the Remote - SSH extension, or Cursor, to open a node through `ssh.mifune.dev`.
 
-1. Do steps 1 to 4 of [Connect with SSH](#connect-with-ssh).
-2. Open VS Code from the same terminal, for example with `code`. VS Code then gets the token.
-3. In the **SSH** dialog, open the **VS Code** row.
-4. Select **Open in VS Code**. VS Code connects to the node and opens the home folder of the SSH user.
+1. Enroll your SSH key by running `ssh ssh.mifune.dev` once and approving the key at `https://console.mifune.dev/auth/ssh-key`.
+2. Add a host entry to `~/.ssh/config` on your computer:
 
-In Cursor and other editors, run **Remote-SSH: Connect to Host** and select `<node-name>`.
+   ```text
+   Host <node-alias>
+     HostName ssh.mifune.dev
+     User <node-alias>
+   ```
+
+3. In VS Code or Cursor, run **Remote-SSH: Connect to Host** and select `<node-alias>`.
+
+When the editor connects to a paused node, the gateway wakes the node automatically.
+
+### Brain-to-Hand SSH
+
+A brain connects to a private hand through `ssh.mifune.dev` with a scoped Brain SSH key.
+
+Brain-to-Hand SSH enforces least-privilege isolation with explicit per-hand grants. A brain cannot connect to a hand until you grant access to that hand.
+
+Grant or revoke Brain access in two ways:
+
+- On the private hand detail page in the Console, use the 1-click grant or revoke control.
+- During device-auth key enrollment on `https://console.mifune.dev/auth/ssh-key`, approve a scoped grant for specific hands.
+
+Revoking a grant takes effect immediately, even for a paused hand.
 
 ### Connect over Tailscale
 
-A brain can connect to its console hands over Tailscale SSH. The brain must be in the same tailnet as the hand.
+A brain can also connect to its console hands over Tailscale SSH. The brain must be in the same tailnet as the hand.
 
 - From the brain, `agro hands` connects to a console hand at `sandbox@<alias>` over Tailscale SSH.
 - The alias is the tailnet name of the hand.

@@ -1,4 +1,8 @@
 import {
+  ALWAYS_ON_PILOT_REGION,
+  ALWAYS_ON_SWITCH_FEE_USD,
+  alwaysOnBreakEvenHours,
+  alwaysOnMonthlyUsd,
   AUTO_PAUSE_DEFAULT_IDLE_MINUTES,
   cappedPlans,
   cloudNodePlans,
@@ -10,6 +14,7 @@ import {
   entryPlan,
   EXTRA_DISK_USD_PER_GB_MONTH,
   fleetTotalUsd,
+  formatCapUsd,
   formatHourlyUsd,
   formatPausedMonthlyList,
   formatSpecList,
@@ -28,10 +33,12 @@ import {
   MAX_DISK_GB,
   MAX_PLAN_MONTHLY_USD,
   MINIMUM_BILLED_SECONDS,
+  monthlyRunningCapUsd,
   NODE_LIMIT_SUPPORT_EMAIL,
   PAID_NODE_LIMIT_PER_ORG,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PLAN_FREE_PAUSED_DAYS,
+  planBySpec,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
@@ -137,8 +144,17 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     ...monthlyCapFaqs(),
     {
       question: "When should I choose Always On vs Pay-As-You-Go?",
-      answer:
-        "Always On reservations provide flat UTC-month billing for persistent n4 ($29/mo) and n8 ($45/mo) nodes in the US-EAST-VA-1 pilot, funded from settled PAYG wallet funds with a $0 in-place switch fee and idle auto-pause disabled (no additional uptime SLA). Always On beats hourly PAYG above ~602 hours/month on n4 ($29/mo vs $0.0482/hr) and above ~597 hours/month on n8 ($45/mo vs $0.0754/hr). For intermittent or part-time workloads below those break-even hours, stay on Pay-As-You-Go with idle auto-pause so you pay only while running. Disposable hands cannot reserve Always On, the n8 $56 PAYG ceiling does not combine with Always On, and there is no automatic hourly fallback on opt-out or expiry (returning to hourly requires migration).",
+      answer: (() => {
+        const n4 = planBySpec("n4");
+        const n8 = planBySpec("n8");
+        const n4Monthly = formatCapUsd(alwaysOnMonthlyUsd(n4)!);
+        const n8Monthly = formatCapUsd(alwaysOnMonthlyUsd(n8)!);
+        const n4BreakEven = alwaysOnBreakEvenHours(n4)!;
+        const n8BreakEven = alwaysOnBreakEvenHours(n8)!;
+        const n8Cap = formatCapUsd(monthlyRunningCapUsd(n8)!);
+        const switchFee = formatCapUsd(ALWAYS_ON_SWITCH_FEE_USD);
+        return `Always On reservations provide flat UTC-month billing for persistent n4 (${n4Monthly}/mo) and n8 (${n8Monthly}/mo) nodes in the ${ALWAYS_ON_PILOT_REGION} pilot, funded from settled PAYG wallet funds with a ${switchFee} in-place switch fee and idle auto-pause disabled (no additional uptime SLA). Always On beats hourly PAYG above ~${n4BreakEven} hours/month on n4 (${n4Monthly}/mo vs ${formatHourlyUsd(fullHourUsd(n4))}/hr) and above ~${n8BreakEven} hours/month on n8 (${n8Monthly}/mo vs ${formatHourlyUsd(fullHourUsd(n8))}/hr). For intermittent or part-time workloads below those break-even hours, stay on Pay-As-You-Go with idle auto-pause so you pay only while running. Disposable hands cannot reserve Always On, the n8 ${n8Cap} PAYG ceiling does not combine with Always On, and there is no automatic hourly fallback on opt-out or expiry (returning to hourly requires migration).`;
+      })(),
     },
     {
       question: "How do I control spend?",
@@ -175,7 +191,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     {
       question: "Do I need an SSH key?",
       answer:
-        "Not for free nodes: they open in your browser with a terminal and an editor, so an SSH key is optional. Paid nodes require at least one SSH key. Direct SSH to any node needs an SSH key, while agro hands over Tailscale SSH needs none.",
+        "Not for browser access: every node opens in your browser with a terminal and an editor, so an SSH key is optional for free nodes. To connect from your terminal, run ssh ssh.mifune.dev (or ssh <node-alias>@ssh.mifune.dev) and enroll your SSH key in the browser at /auth/ssh-key. Nodes run on an isolated private network with no public IPv4 address, and Brain-to-Hand SSH uses scoped Brain keys with explicit per-Hand grants (or optional Tailscale SSH).",
     },
     {
       question: "How many nodes can I run?",

@@ -2,7 +2,7 @@ import {
   estimate,
   type EstimateConfig,
   type EstimateNode,
-  type RatesV1,
+  type Rates,
 } from "@mifunedev/pricing";
 import {
   alwaysOnBreakEvenHours,
@@ -162,7 +162,7 @@ export type FleetBillingSummary = {
 export function fleetBillingSummary(
   preset: FleetPresetId,
   inputs: FleetInputs,
-  rates: RatesV1,
+  rates: Rates,
 ): FleetBillingSummary {
   const alwaysOnItems: AlwaysOnLineItem[] = [];
   const hourlyNodes: EstimateNode[] = [];
