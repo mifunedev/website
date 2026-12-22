@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "mifunedev/website",
   "branchName": "feat/youtube-demos-playlist",
-  "description": "YouTube demos playlist link: add one config value for the Mifune Demos playlist URL and one homepage link that stays hidden until the operator sets the URL.",
+  "description": "YouTube demos playlist link: add one config value for the Mifune Demos playlist URL and one homepage link that stays hidden until the operator sets the URL. Read prd.md in this folder for the exact code, steps, and constraints of each story.",
   "review": true,
   "userStories": [
     {
@@ -33,13 +33,14 @@
       "title": "Show the demos link in the homepage factory row",
       "description": "As a developer who evaluates Mifune, I want a demos link after the brain-and-hands explanation so that I can see the product work.",
       "acceptanceCriteria": [
-        "With the value `\"\"`, the homepage HTML does not contain `Watch demos on YouTube`.",
-        "With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, the homepage HTML contains exactly one link with that `href`, `target=\"_blank\"`, and `rel=\"noopener noreferrer\"`.",
+        "With the value `\"\"`, `curl -s http://localhost:3000/ | grep -c 'Watch demos on YouTube'` prints `0`.",
+        "With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o 'href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"' | wc -l` prints `1`.",
+        "With the same value, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"[^>]*>'` prints one tag that contains `target=\"_blank\"` and `rel=\"noopener noreferrer\"`.",
         "With the value `https://www.youtube.com/@ryaneggz`, `npm run build` exits with a nonzero code and prints `DEMOS_PLAYLIST_URL must match`.",
         "The worker restores the value `\"\"` after each check, and `git diff --exit-code src/config/demos.ts` exits 0.",
         "`git grep -n \"youtube.com/playlist\" -- src content posts public scripts ':!src/config/demos.ts' ':!src/config/demos.test.ts'` prints nothing.",
-        "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `\"\"`.",
-        "Verify in browser using agent-browser skill."
+        "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `\"\"`. CI runs `npm run check:pricing-package` (`.github/workflows/ci.yml:59-62`). The check needs a package token and the worker reads no credential, so the worker omits the check.",
+        "Verify in browser using agent-browser skill. With the test value, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`."
       ],
       "priority": 2,
       "passes": false,
@@ -61,11 +62,12 @@
         "`external`: `git diff --stat` of the launch pull request shows one file, one insertion, and one deletion.",
         "`external`: The link on `https://mifune.dev` opens the public playlist after the deployment."
       ],
-      "priority": 3,
+      "priority": 4,
       "passes": false,
       "notes": "",
       "dependsOn": [
-        "US-002"
+        "US-002",
+        "US-004"
       ],
       "files": [
         "src/config/demos.ts"
@@ -77,15 +79,15 @@
       "title": "Capture the manual review evidence",
       "description": "As the operator, I want screenshots of both states so that I can review the change before launch.",
       "acceptanceCriteria": [
-        "`.agro/tasks/youtube-demos-playlist/evidence/` holds annotated agent-browser screenshots of both states. Each state has one screenshot at each of these widths: 390, 768, and 1280 pixels.",
-        "In the set state, the page has no horizontal scroll at the three widths. The link is the last item in the row.",
+        "`.agro/tasks/youtube-demos-playlist/evidence/` holds these annotated agent-browser screenshots: `unset-390.png`, `unset-768.png`, `unset-1280.png`, `set-390.png`, `set-768.png`, `set-1280.png`, `set-focus-light.png`, and `set-focus-dark.png`. Each number is the page width in pixels.",
+        "In the set state, the page scroll width is not more than the viewport width at the three widths. The link is the last item in the row.",
         "In the set state, the accessible name of the link contains `Watch demos on YouTube` and `(opens in a new tab)`.",
-        "In the set state, the Tab key moves the focus to the link. The focus ring is visible in the light theme and in the dark theme.",
-        "In the set state, the link height is 44 pixels or more.",
+        "In the set state, the Tab key moves the focus to the link. The focus ring is visible in `set-focus-light.png` and in `set-focus-dark.png`.",
+        "In the set state, the link height is 44 pixels or more at the three widths.",
         "`evidence/manual-review.md` lists each command, each screenshot, and each observed result.",
         "`git diff --exit-code src/config/demos.ts` exits 0 after the capture."
       ],
-      "priority": 4,
+      "priority": 3,
       "passes": false,
       "notes": "",
       "dependsOn": [
