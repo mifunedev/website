@@ -115,8 +115,8 @@
         "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the committed value."
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "All criteria executed by the advisor on the committed value. The commit changes one line. npm test (241 pass), lint, tsc, check:docs-drift, check:ste, check:pricing-drift, and build exit 0. HTTP 200, href count 1, target and rel correct, one named link in the snapshot. A click with no sign-in opened a second tab at the exact URL with the title \"Coding - YouTube\". The worker captured the evidence in f7a00b0, and the advisor opened the three images. The playlist shows 6 of 7 videos, because 1 video is unavailable. No video was played.",
       "dependsOn": [
         "US-004"
       ],
@@ -124,7 +124,8 @@
         "src/config/demos.ts",
         ".agro/tasks/youtube-demos-playlist/evidence/"
       ],
-      "external": false
+      "external": false,
+      "commit": "a2409563f78df826b44acf4c1c643fc318418c41"
     }
   ],
   "approval": {
