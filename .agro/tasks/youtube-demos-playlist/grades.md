@@ -7,6 +7,7 @@ Method notes:
 - The fix worker edits `council.md` and `prd.md`. The advisor converts `prd.md` to `prd.json` with a script, because workers never write `prd.json`.
 - `branchName` is `feat/youtube-demos-playlist`, as the brief requires. The tracker pattern with an issue number does not apply, because no issue exists.
 - The repository-local STE check does not cover this folder. The advisor runs the harness checker.
+- **Operator override of the council size:** The supervisor relayed this decision after round 0 was complete. Each round after round 0 uses 3 graders in 1 batch, not 10 graders in 2 batches. Round 0 keeps its 10 reports. All other `/grade` rules stay in force, including the stop rule. `stats.mjs` compares lists of different lengths.
 
 ## Round 0 (rubric v1)
 
