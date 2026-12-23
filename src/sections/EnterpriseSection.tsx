@@ -202,10 +202,10 @@ export default function EnterpriseSection() {
                   <p className="font-montserrat text-sm text-red-400">
                     Something went wrong. Please try again, or email us at{" "}
                     <a
-                      href="mailto:hello@mifune.dev"
+                      href="mailto:support@mifune.dev"
                       className="font-semibold underline hover:text-red-300"
                     >
-                      hello@mifune.dev
+                      support@mifune.dev
                     </a>
                     .
                   </p>

@@ -86,7 +86,7 @@ The Apache-2.0 licensed project is for teams that want to inspect, adapt, and op
 Mifune engineers can work alongside a Console customer's team to plan, implement, integrate, troubleshoot, and hand off a Mifune Console deployment. An established deployment is not required before discussing a scope.
 
 - Support: https://mifune.dev/services
-- Contact: hello@mifune.dev
+- Contact: support@mifune.dev
 
 ## Website
 

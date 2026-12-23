@@ -96,7 +96,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email hello@mifune.dev for support.`,
+      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email support@mifune.dev for support.`,
     },
   ];
 }
