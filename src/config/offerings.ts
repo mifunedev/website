@@ -4,7 +4,7 @@ export const OFFERING_URLS = {
   docs: "/docs",
   pricing: "/pricing",
   support: "/services",
-  supportEmail: "hello@mifune.dev",
+  supportEmail: "support@mifune.dev",
   supportContact:
-    "mailto:hello@mifune.dev?subject=Discuss%20a%20Mifune%20Console%20deployment",
+    "mailto:support@mifune.dev?subject=Discuss%20a%20Mifune%20Console%20deployment",
 } as const;

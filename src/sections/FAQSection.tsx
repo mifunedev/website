@@ -32,7 +32,7 @@ const INLINE_RULES: InlineRule[] = [
     href: OFFERING_URLS.cloud,
     external: true,
   },
-  { match: "hello@mifune.dev", href: "mailto:hello@mifune.dev", external: true },
+  { match: "support@mifune.dev", href: "mailto:support@mifune.dev", external: true },
   {
     match: "Claude Code, Codex, Pi",
     href: "/docs/agro/harnesses/overview",
