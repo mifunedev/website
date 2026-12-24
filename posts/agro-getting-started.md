@@ -71,8 +71,7 @@ The default size `n4` needs about 5.4 GiB of host memory. On a smaller host, the
 
 ```text
 operator@host:~$ agro node create --provider docker --name agro-brain-e7 --profile brain
-agro node create: refusing n4: hand memory caps would total 4.0 GiB, above the 75% limit of 2.8 GiB of host memor
-y
+agro node create: refusing n4: hand memory caps would total 4.0 GiB, above the 75% limit of 2.8 GiB of host memory
 ```
 
 To fit a smaller host, set a lower memory cap with `--memory`, for example `--memory 1280m`.
