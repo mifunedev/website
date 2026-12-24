@@ -88,9 +88,9 @@ agro node shell <name>
 
 You get `zsh` inside the container, as the `sandbox` user, with the home `/home/sandbox`. The brain workspace is `~/.agro/workspaces/harness`. `agro node list` shows every node.
 
-![The agro node shell banner for agro-sbx-1 lists the onboarding status of gh and each harness. The banner tells you to run herdr next and ends at a zsh prompt inside the sandbox.](/blog/agro-getting-started/quickstart-shell.png)
+![The agro node shell banner of a hand named w7-shot-q7k3. The banner shows four fields: the name w7-shot-q7k3, the profile hand, the volume, and the next step agro workspace create. The volume agro-hand-w7-shot-q7k3 holds /home/sandbox and persists across recreate. The banner ends at a shell prompt inside the hand.](/blog/agro-getting-started/quickstart-shell.png)
 
-The banner lists each installed tool and its authentication status, and names the next step. To attach VS Code, or to connect from another machine, see [Connecting to the sandbox](/docs/agro/connecting).
+The banner has four lines: `name:`, `profile:`, `volume:`, and `next:`. The `volume:` line shows the volume that holds `/home/sandbox`. The `next:` line names the next step. The image shows the banner of a hand. The brain that you created in step 3 prints the same four fields, and its `profile:` line reads `brain`. To attach VS Code, or to connect from another machine, see [Connecting to the sandbox](/docs/agro/connecting).
 
 ## 5. Start Herdr — inside the sandbox
 
