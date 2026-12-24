@@ -111,21 +111,21 @@ A brain is a persistent n4 or larger node that runs your orchestrator agent. It 
 
 Agents on the brain and hands use your own subscription or API key with the [harness you choose](/docs/agro/harnesses/overview).
 
-1. On the brain, run `agro hands create --spec n4`, or `--spec n2` for a light task.
-2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result. A brain connects to a private hand through `ssh.mifune.dev` with a scoped Brain SSH key and an explicit per-hand grant. Read [Brain-to-Hand SSH](/docs/console/connect#brain-to-hand-ssh).
-3. Run `agro hands destroy <hand> --yes`.
+1. On the brain, run `agro node create --spec n4`, or `--spec n2` for a light task.
+2. Give the hand one task with `agro node exec <hand> -- <command>` and check the result. A brain connects to a private hand through `ssh.mifune.dev` with a scoped Brain SSH key and an explicit per-hand grant. Read [Brain-to-Hand SSH](/docs/console/connect#brain-to-hand-ssh).
+3. Run `agro node destroy <hand> --yes`.
 
-A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro hands create --project <owner>/<repo>` puts a project there. `agro hands exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
+A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro node create --project <owner>/<repo>` puts a project there. `agro node exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
 
-Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro hands` command. Hands belong to your org, so your team shares them.
+Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro node` command. Hands belong to your org, so your team shares them.
 
-Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to start the hand again, or `agro hands fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
+Run `agro node pause <hand>` to stop compute, `agro node resume <hand>` to start the hand again, or `agro node fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
 
 ### A typical journey
 
 1. On the brain, create a persistent hand and build your MVP there.
 2. Use that hand as your dev environment. Serve the MVP as an [app](/docs/console/apps) at its own app URL.
-3. Run `agro hands fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and a private copy of the app, and leaves the dev hand running.
+3. Run `agro node fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and a private copy of the app, and leaves the dev hand running.
 4. Set up CI/CD for the MVP.
 5. When the copy of the app on the prod hand is ready, [promote](#promote-a-fork) the app to the prod hand. The app URL then serves the prod hand.
 6. [Publish](/docs/console/apps#publish-the-app) the app, then attach your [custom domain](/docs/console/custom-domains). Each visitor opens the MVP on your own domain.
