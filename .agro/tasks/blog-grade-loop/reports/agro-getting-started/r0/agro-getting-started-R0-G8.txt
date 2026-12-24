@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G8
+score: 0.759
+C1: 0.880 — Title, 153-char excerpt, and opening paragraphs state the self-host Docker workspace benefit and lifecycle takeaway quickly, with only a version-caveat blockquote slightly delaying the hook.
+C2: 0.920 — CLI commands, paths, and docs links are accurate with zero docs-drift or pricing-drift violations; screenshots show v0.18.1 (honestly disclosed against v0.24.0 text).
+C3: 0.650 — Self-host npm/curl install and docs links are strong, but the article body omits Mifune Console evaluation details (12 free hours, no card, Pay-As-You-Go from $10, /pricing, or console.mifune.dev link).
+C4: 0.850 — Title, 153-char excerpt, coverImage, canonical, JSON-LD, and h1-to-h2 hierarchy are valid, but legacy inline author frontmatter (lines 7–10) drops author.url from BlogPosting JSON-LD and header byline.
+C5: 0.750 — Numbered host/sandbox how-to headings and concise declarative prose aid extraction, but the post lacks a structured command or self-host-vs-Console comparison table and canonical Brain/Hands framing.
+C6: 0.750 — Shared template delivers high-contrast typography, copyable code, TOC, and 44px+ targets, but raw <video autoplay loop width="1200" height="440"> (lines 106–108) lacks controls, responsive wrapper in MarkdownContent.tsx, and prefers-reduced-motion safety.
+C7: 0.920 — Crisp STE-style paragraphs, explicit host-vs-sandbox signposting, and code-first pacing make scanning effortless, with only stacked video-plus-screenshot media in step 6 adding minor visual density.
+C8: 0.900 — Template "Keep reading" related posts, "Next steps" strip, and closing "Where to go next" links provide strong journey continuity, though the body closing omits /pricing and Brain+Hands progression links.
+C9: 0.450 — Post media paths and claims match commit 609a0862, but .agro/tasks/blog-grade-loop/flaw-register.md contains no pinned-SHA entries grounding agro-getting-started findings.
+C10: 0.100 — Shared template flaws are logged in flaw-register.md, but zero P0/P1/P2 flaws or open operator editorial decisions (such as v0.18.1 screenshots) are recorded for agro-getting-started.
+top_gaps:
+1. C10 — Add an agro-getting-started section to .agro/tasks/blog-grade-loop/flaw-register.md logging all P0/P1/P2 flaws (video controls/reduced-motion/responsive wrapper, missing Console onboarding details, legacy author frontmatter, AEO summary table) and open editorial decisions (v0.18.1 screenshots).
+2. C3 — Add contextual Mifune Console evaluation bridges in the article body (12 free hours, no card, Pay-As-You-Go from $10, /pricing, and console.mifune.dev) alongside the self-host path.
+3. C9 — Ground every agro-getting-started current-state claim and flaw-register entry with verified file:line citations at the pinned commit SHA.
+citation_errors: none

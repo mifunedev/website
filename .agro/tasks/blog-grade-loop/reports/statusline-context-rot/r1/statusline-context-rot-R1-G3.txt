@@ -1,0 +1,17 @@
+grader: statusline-context-rot-R1-G3
+score: 0.945
+C1: 0.950 — Title, 135-char excerpt, and opening 3 paragraphs immediately frame context rot, gloss Ralph loops, and name `/statusline` with authentic voice.
+C2: 0.950 — All jq/bash snippets execute cleanly on floats and missing fields, AGRO/Console pricing and `/home/sandbox` rules are drift-free; only `current_dir` lacks a `// ""` null guard.
+C3: 0.950 — Natural post-tutorial AGRO section bridges both local Docker self-hosting (`curl` + `agro sandbox install docker`) and Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`).
+C4: 0.970 — Crisp 135-char excerpt, valid `coverImage` and `ryan` author, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>`→`<h3>` hierarchy, and descriptive internal links.
+C5: 0.910 — Strong declarative intro, Tiny/Lazy/Full and field-mapping tables, and canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` entities, but H2 `Why this punches above its weight` uses an ambiguous pronoun.
+C6: 0.940 — Shared template delivers light/dark contrast, copyable code blocks, reading time, "On this page" jump nav, responsive tables, `44px+` touch targets, and reduced-motion safety; minor `jsonc`/untagged fence polish remains.
+C7: 0.920 — Tight 1–3 sentence paragraphs, clear signposting, and working links throughout, with minor noun repetition on lines 14 and 91.
+C8: 0.940 — Curated `### Related reading` (4 posts) pairs with the template's `Keep reading` cards, `Next steps` strip, and `CTASection`, with only minor duplication of `/blog/first-sandbox-agent-auth` across lines 154 and 167.
+C9: 1.000 — Every file path and line range cited for Post 11 in `flaw-register.md:213-228` matches commit `1a663af9eb1f04e257de5701101256c30bc14ee5` with zero errors.
+C10: 0.940 — `flaw-register.md:213-228` logs `P11-1` through `P11-4` with severities, exact lines, and fixes, and cleanly separates `ED-12` voice/framing choices for the operator.
+top_gaps:
+1. C5 — `posts/statusline-context-rot.md:142` uses an ambiguous pronoun in `## Why this punches above its weight` instead of naming `/statusline` or context-window visibility for standalone AEO extraction.
+2. C7 — `posts/statusline-context-rot.md:14,91` has mild noun repetition (`context data ... the data` on line 14; `the script ... the script` on line 91) that slightly stiffens prose flow.
+3. C6 — `posts/statusline-context-rot.md:24,87,120` uses a `jsonc` fence (line 24) and untagged fences (lines 87, 120) instead of explicit `highlight.js`-supported language tags.
+citation_errors: none

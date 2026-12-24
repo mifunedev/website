@@ -1,7 +1,8 @@
-import { ArrowRight, Check, Cpu, Globe, Layers } from "lucide-react";
+import { ArrowRight, Check, Cpu, ExternalLink, Globe, Layers } from "lucide-react";
 import Link from "next/link";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import BrainAndHandsGraphic from "@/components/mocks/BrainAndHandsGraphic";
+import { demosPlaylistUrl } from "@/config/demos";
 import { homeFactoryCopy } from "@/config/pricing-copy";
 
 const {
@@ -23,6 +24,8 @@ const linkClassName =
   "inline-flex min-h-11 items-center gap-2 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-oh-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function ConsoleFactorySection() {
+  const demosUrl = demosPlaylistUrl();
+
   return (
     <section
       id="agents"
@@ -54,7 +57,7 @@ export default function ConsoleFactorySection() {
             return (
               <li
                 key={role.title}
-                className="relative flex flex-col rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink shadow-md shadow-black/5 ring-1 ring-oh-rule/60 transition-all hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-lg dark:shadow-black/35"
+                className="relative flex flex-col rounded-2xl border border-oh-rule bg-oh-raised p-6 text-oh-ink shadow-md shadow-black/5 ring-1 ring-oh-rule/60 transition-all hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-lg motion-reduce:transition-none motion-reduce:transform-none dark:shadow-black/35"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
@@ -116,6 +119,18 @@ export default function ConsoleFactorySection() {
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
           ))}
+          {demosUrl ? (
+            <a
+              href={demosUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClassName}
+            >
+              Watch on YouTube
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          ) : null}
         </div>
       </div>
     </section>

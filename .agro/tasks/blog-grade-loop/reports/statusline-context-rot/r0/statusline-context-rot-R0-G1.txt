@@ -1,0 +1,17 @@
+grader: statusline-context-rot-R0-G1
+score: 0.670
+C1: 0.880 — Crisp title, 135-char excerpt, and zero-fluff opening immediately state the context-rot problem and /statusline fix, slightly dulled by the duplicate body H1 (line 10) and unglossed "Ralph loops" / missing AGRO context.
+C2: 0.800 — Claude Code /statusline JSON contract and zero-drift copy are accurate, but posts/statusline-context-rot.md:98-99 has an off-by-one threshold vs. comment (<50/<75 vs >50/>75), lines 95/99/102 lack jq floor/round for float percentages, and jq is not noted as a prerequisite.
+C3: 0.450 — Shared template provides the generic Next steps strip and freeHoursFirst CTA (src/app/blog/[slug]/page.tsx:301-338), but posts/statusline-context-rot.md:10-139 has zero contextual links or onboarding bridge to AGRO self-hosting or Mifune Console (12 free hours, $10 PAYG, /pricing).
+C4: 0.650 — Strong frontmatter (135-char excerpt, valid cover.png, author, canonical URL, BlogPosting + BreadcrumbList JSON-LD), but penalized for the duplicate body H1 at posts/statusline-context-rot.md:10 clashing with src/app/blog/[slug]/page.tsx:170-172 and zero internal links in the body.
+C5: 0.680 — Clean declarative prose, how-to subheadings, and a quotable 7-row field table (lines 119-127), but completely omits canonical AGRO, Mifune Console, Brain, and Hands entity names and lacks a quick-reference Tiny/Lazy/Full comparison table.
+C6: 0.920 — Shared template delivers high-contrast typography, reading-time pill, On this page TOC, copyable code blocks with 44px+ touch targets, and overflow-safe tables/pre; only minor blemish is the duplicate H1 rendering below the cover image and TOC.
+C7: 0.880 — Exceptionally crisp, scannable short paragraphs and code-first structure, with minor deductions for the duplicate H1 (line 10) and British/US spelling mismatch ("colour-coded" on line 84 vs. "colors" on line 137).
+C8: 0.650 — Template renders automated "Keep reading" cards and Next steps strip (src/app/blog/[slug]/page.tsx:273-336), but the article body contains zero curated contextual links to related posts, docs, or pricing.
+C9: 0.250 — Shared-template entries exist in flaw-register.md, but Post 11 has zero entries or pinned-SHA file:line citations recorded in .agro/tasks/blog-grade-loop/flaw-register.md at cd7facd.
+C10: 0.000 — .agro/tasks/blog-grade-loop/flaw-register.md contains no Post 11 section at all, leaving all observed P1/P2 flaws and operator-owned editorial boundaries unlogged.
+top_gaps:
+1. C3 — Article body (posts/statusline-context-rot.md:10-139) has zero contextual onboarding bridge to AGRO (curl / /docs/agro/intro) or Mifune Console (12 free hours, no card, $10 PAYG, /pricing), relying solely on the generic footer CTA.
+2. C10 — Companion flaw register (.agro/tasks/blog-grade-loop/flaw-register.md:1-209) omits Post 11 completely, logging zero P1/P2 flaws and zero open operator-owned editorial decisions.
+3. C9 — Post 11 lacks pinned-SHA current-state citations in .agro/tasks/blog-grade-loop/flaw-register.md:1-209 grounding its observed flaws at cd7facd.
+citation_errors: none

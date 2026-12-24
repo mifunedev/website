@@ -1,0 +1,17 @@
+grader: compound-engineering-R1-G2
+score: 0.929
+C1: 0.920 — Title, 153-char excerpt, and lines 14–18 state the problem, name AGRO, and preview the four mechanisms and two failure modes clearly, with only a slight opening drag from the top update banner and 69-word lead.
+C2: 0.940 — All CLI commands, internal routes, free-tier/PAYG pricing rules (12 free hours, no card, $10+ PAYG), and AGRO rules are accurate and drift-free, with minor staleness on v0.18.1 GitHub permalinks (flagged in ED-10) and table row 4 condensing line 59's single-story worktree nuance.
+C3: 0.920 — Lines 81–93 pair a copyable self-host install block and docs links with a natural Mifune Console bridge (Brain/Hands, 12 free hours, $10 PAYG, /pricing), though the mid-article mechanism sections lack an inline docs bridge.
+C4: 0.920 — Frontmatter, 153-char excerpt, existing cover image, author resolution, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and H1→H2→H3 hierarchy are clean, except blogPostingSchema sets dateModified to 2026-06-04 despite the 2026-10-08 update note.
+C5: 0.900 — The 4-row summary table, declarative mechanism/failure-mode sections, and canonical entity names (AGRO, Mifune Console, Brain, Hands) are strongly quotable, though a few headings (lines 20, 49) remain narrative rather than direct query/definition headers.
+C6: 0.940 — Shared /blog/[slug] template and MarkdownContent deliver high-contrast typography, max-w-4xl measure, reading time, 4-item On this page TOC, copyable code block, 44px+ touch targets, and reduced-motion safety, with only minor horizontal table scroll on narrow mobile.
+C7: 0.920 — Crisp ~1,338-word essay with clear signposting, tight 2–3 sentence blocks, and working internal links; line 22 (89 words) is the only mildly dense paragraph left.
+C8: 0.970 — Combines an inline link to /blog/daily-work-with-agro, four curated Related reading links, the template's 3-card Keep reading grid, Next steps strip, and CTASection for seamless journey continuity.
+C9: 0.950 — All Post 9 citations in flaw-register.md (P9-1–P9-4, ED-10) match posts/compound-engineering.md at 6a8076c9, with two minor P9-3 location pointers (51, 57) pointing to section starts while Fix Applied gives the exact 49–53 and 55–59 ranges.
+C10: 0.920 — Flaw register documents P9-1–P9-4 with severities, locations, and fixes while separating operator-owned editorial choices in ED-10, missing only a note on the dateModified schema lag versus the 2026-10-08 banner.
+top_gaps:
+1. C5 — Narrative headings (`## A note on the name`, `### Regressions become permanent guardrails`) reduce direct AEO query matching compared to explicit definition/how-to phrasing (`posts/compound-engineering.md:20,49`).
+2. C3 — Mid-article mechanism walkthrough has no inline link to AGRO docs before the closing section for readers ready to inspect the workflow immediately (`posts/compound-engineering.md:26-61`).
+3. C1 — The `2026-10-08` update callout and 69-word narrative lead slightly delay naming AGRO and the concrete takeaway above the fold (`posts/compound-engineering.md:10-16`).
+citation_errors: none

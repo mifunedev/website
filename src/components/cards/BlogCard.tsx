@@ -56,10 +56,10 @@ interface BlogCardProps {
 }
 
 const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
-  const imageSrc = post.coverImage || "/images/placeholder-blog.jpg";
+  const imageSrc = post.coverImage || "/brand/mifune/og-1200x630.png";
 
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-md shadow-black/5 ring-1 ring-border/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-xl dark:shadow-black/35">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-md shadow-black/5 ring-1 ring-border/70 transition-all duration-200 hover:-translate-y-0.5 hover:border-green-500/45 hover:shadow-xl motion-reduce:transition-none motion-reduce:transform-none dark:shadow-black/35">
       <Link
         href={`/blog/${post.slug}`}
         className="relative block aspect-video w-full overflow-hidden border-b border-border bg-muted/40 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-oh-focus"
@@ -68,7 +68,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           src={imageSrc}
           alt={post.title}
           fill
-          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-border/80 bg-background/90 px-2.5 py-1 font-mono text-[11px] font-medium text-foreground backdrop-blur-xs">
@@ -117,7 +117,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
           <Link
             href={`/blog/${post.slug}`}
             aria-label={`Read ${post.title}`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-foreground/75 transition-colors group-hover:border-green-500/45 group-hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="inline-flex h-11 w-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background/70 text-foreground/75 transition-colors group-hover:border-green-500/45 group-hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
           >
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

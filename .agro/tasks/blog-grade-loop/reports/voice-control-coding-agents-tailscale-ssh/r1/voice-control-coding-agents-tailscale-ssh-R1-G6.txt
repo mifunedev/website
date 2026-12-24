@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G6
+score: 0.941
+C1: 0.920 — Title, 155-char excerpt, and opening two paragraphs clearly state the problem and Hand-VM RAM isolation takeaway in an authentic voice, though who benefits is slightly implicit.
+C2: 0.980 — All commands, `n4` specs (2 vCPUs / 4 GB RAM), Console Connect paths, `12 free hours`, and Pay-As-You-Go `$10` rules match current docs with zero drift.
+C3: 0.950 — Natural mid-article and closing bridges connect to Mifune Console (`12 free hours`, `/pricing`) and self-hosted AGRO (`curl` / `/docs/agro/intro`), without a direct Console app link in body copy.
+C4: 0.980 — Complete frontmatter, 155-char excerpt, existing cover image, canonical URL, valid `BlogPosting` + `BreadcrumbList` JSON-LD, clean `h1` → `h2` → `h3` hierarchy, and descriptive internal links.
+C5: 0.920 — Self-contained definitions, 4-row Local vs. Mifune Console table, and numbered `###` setup steps support AEO extraction; the closing walkthrough stays narrative rather than structured.
+C6: 0.910 — Dual-theme typography/code highlighting, copyable code blocks, reading time, "On this page" TOC, responsive tables/images, `44px+` touch targets, and reduced-motion safety are in place, while Mermaid diagrams stay dark-boxed in light mode (`MermaidDiagram.tsx`).
+C7: 0.880 — Crisp paragraphs, clear subheadings, and purposeful diagrams/examples carry the post, but line 37 packs five links (two trailing dot-separated groups) at the end of one paragraph.
+C8: 0.980 — Template renders "Keep reading" (3 category-matched posts), "Next steps" (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), and in-body cross-links to three related posts.
+C9: 0.950 — Every file and line-range citation in `flaw-register.md` matches `ce68280` accurately; minor omission of an explicit pinned SHA label on the `T-2` status row.
+C10: 0.940 — `flaw-register.md` logs template and post flaws with severities and cleanly separates `ED-1`/`ED-2` operator editorial choices, omitting only the minor line 37 link-density polish item.
+top_gaps:
+1. C7 — Line 37 packs five links across a parenthetical and trailing dot-separated pair, slightly slowing scannability.
+2. C6 — `src/components/ui/MermaidDiagram.tsx` hardcodes a dark slate container and Mermaid dark theme even in light mode (deferred as T-3).
+3. C1 — Opening paragraphs state the problem and takeaway quickly but leave the target reader audience slightly implicit behind first-person framing.
+citation_errors: none

@@ -1,4 +1,4 @@
-import { estimate, RATES_V1, type RatesV1 } from "@mifunedev/pricing";
+import { estimate, LATEST_RATES, type RatesV2 } from "@mifunedev/pricing";
 import { CAP_PUBLISHED } from "./billing-cap.ts";
 
 export type NodeSpec = "n2" | "n4" | "n8" | "n16" | "n32" | "n64";
@@ -13,9 +13,22 @@ export type CloudNodePlan = {
   computeHourlyUsd: number;
   storageHourlyUsd: number;
   monthlyRunningCapUsd?: number;
+  alwaysOnMonthlyUsd?: number;
 };
 
 export const DEFAULT_NODE_SPEC: NodeSpec = "n4";
+export const ALWAYS_ON_PRICE_VERSION = LATEST_RATES.priceVersion;
+export const ALWAYS_ON_PILOT_REGION = "US-EAST-VA-1";
+export const ALWAYS_ON_PILOT_REGION_LABEL = "US East (US-EAST-VA-1)";
+export const ALWAYS_ON_SWITCH_FEE_USD = 0;
+export const ALWAYS_ON_MONTHLY_USD: Readonly<Partial<Record<NodeSpec, number>>> =
+  Object.fromEntries(
+    Object.entries(LATEST_RATES.specs).flatMap(([spec, rate]) =>
+      typeof rate.monthlyPriceUsd === "number"
+        ? [[spec, rate.monthlyPriceUsd]]
+        : [],
+    ),
+  ) as Readonly<Partial<Record<NodeSpec, number>>>;
 
 function toTenThousandths(usd: number): number {
   return Math.round(usd * 10000);
@@ -33,32 +46,42 @@ function withAllInRate(plan: NodePlanRates): CloudNodePlan {
   };
 }
 
-const nodePlanRates: NodePlanRates[] = Object.entries(RATES_V1.specs).map(
-  ([spec, rate]) => ({
-    spec: spec as NodeSpec,
-    label: rate.label,
-    vcpu: rate.vcpu,
-    ramGb: rate.ramGb,
-    diskGb: rate.diskGb,
-    computeHourlyUsd: rate.computeUsdPerHour,
-    storageHourlyUsd: rate.storageUsdPerHour,
-    ...(rate.monthlyRunningCapUsd === null
-      ? {}
-      : { monthlyRunningCapUsd: rate.monthlyRunningCapUsd }),
-  }),
+const nodePlanRates: NodePlanRates[] = Object.entries(LATEST_RATES.specs).map(
+  ([spec, rate]) => {
+    const rateMonthlyPriceUsd = (
+      rate as { monthlyPriceUsd?: number | null }
+    ).monthlyPriceUsd;
+    const alwaysOn =
+      typeof rateMonthlyPriceUsd === "number"
+        ? rateMonthlyPriceUsd
+        : ALWAYS_ON_MONTHLY_USD[spec as NodeSpec];
+    return {
+      spec: spec as NodeSpec,
+      label: rate.label,
+      vcpu: rate.vcpu,
+      ramGb: rate.ramGb,
+      diskGb: rate.diskGb,
+      computeHourlyUsd: rate.computeUsdPerHour,
+      storageHourlyUsd: rate.storageUsdPerHour,
+      ...(rate.monthlyRunningCapUsd === null
+        ? {}
+        : { monthlyRunningCapUsd: rate.monthlyRunningCapUsd }),
+      ...(alwaysOn === undefined ? {} : { alwaysOnMonthlyUsd: alwaysOn }),
+    };
+  },
 );
 
 export const cloudNodePlans: CloudNodePlan[] =
   nodePlanRates.map(withAllInRate);
 
-export const MINIMUM_BILLED_SECONDS = RATES_V1.minimumBilledSeconds;
-export const PAUSED_DISK_USD_PER_GB_MONTH = RATES_V1.disk.pausedUsdPerGbMonth;
-export const COLD_PAUSED_DISK_USD_PER_GB_MONTH = RATES_V1.disk.coldUsdPerGbMonth;
-export const EXTRA_DISK_USD_PER_GB_MONTH = RATES_V1.disk.extraUsdPerGbMonth;
+export const MINIMUM_BILLED_SECONDS = LATEST_RATES.minimumBilledSeconds;
+export const PAUSED_DISK_USD_PER_GB_MONTH = LATEST_RATES.disk.pausedUsdPerGbMonth;
+export const COLD_PAUSED_DISK_USD_PER_GB_MONTH = LATEST_RATES.disk.coldUsdPerGbMonth;
+export const EXTRA_DISK_USD_PER_GB_MONTH = LATEST_RATES.disk.extraUsdPerGbMonth;
 export const DISK_SIZE_STEP_GB = 10;
 export const MAX_DISK_GB = 500;
 export const DISPOSABLE_BOOT_STORAGE_HOURLY_USD = 0.003;
-export const FREE_PAUSED_DAYS = RATES_V1.disk.freePausedDays;
+export const FREE_PAUSED_DAYS = LATEST_RATES.disk.freePausedDays;
 export const PLAN_FREE_PAUSED_DAYS = 7;
 export const PLUS_PLAN_MONTHLY_USD = 20;
 export const PRO_PLAN_MONTHLY_USD = 50;
@@ -68,7 +91,7 @@ export const FREE_TIER_PAUSED_NODE_CAP = 1;
 export const FREE_TIER_STARTER_HOURS = 12;
 export const FREE_TIER_RUNNING_HOURS_PER_MONTH = FREE_TIER_STARTER_HOURS;
 export const FREE_TIER_PAUSED_RETENTION_DAYS = 7;
-export const TOP_UP_AMOUNTS_USD: readonly number[] = RATES_V1.topUpAmountsUsd;
+export const TOP_UP_AMOUNTS_USD: readonly number[] = LATEST_RATES.topUpAmountsUsd;
 export const LOW_BALANCE_WARNING_HOURS = 24;
 export const GRACE_WINDOW_HOURS = 24;
 export const PAID_NODE_LIMIT_PER_ORG = 10;
@@ -144,7 +167,7 @@ export const entryPlan: CloudNodePlan = cloudNodePlans.reduce(
     fullHourUsd(plan) < fullHourUsd(cheapest) ? plan : cheapest,
 );
 
-export const HOURS_PER_MONTH = RATES_V1.hoursPerBillingMonth;
+export const HOURS_PER_MONTH = LATEST_RATES.hoursPerBillingMonth;
 export const HOURS_PER_31_DAY_MONTH = 744;
 
 export const BRAIN_PRESET_SPEC: NodeSpec = "n4";
@@ -172,7 +195,21 @@ export const cappedPlans: CloudNodePlan[] = cloudNodePlans.filter(
   (plan) => monthlyRunningCapUsd(plan) !== null,
 );
 
-export function withoutRunningCaps(rates: RatesV1): RatesV1 {
+export function alwaysOnMonthlyUsd(plan: CloudNodePlan): number | null {
+  return plan.alwaysOnMonthlyUsd ?? null;
+}
+
+export const alwaysOnPlans: CloudNodePlan[] = cloudNodePlans.filter(
+  (plan) => alwaysOnMonthlyUsd(plan) !== null,
+);
+
+export function alwaysOnBreakEvenHours(plan: CloudNodePlan): number | null {
+  const monthlyUsd = alwaysOnMonthlyUsd(plan);
+  if (monthlyUsd === null) return null;
+  return Math.round(monthlyUsd / plan.hourlyUsd);
+}
+
+export function withoutRunningCaps(rates: RatesV2): RatesV2 {
   return {
     ...rates,
     specs: Object.fromEntries(
@@ -184,8 +221,8 @@ export function withoutRunningCaps(rates: RatesV1): RatesV1 {
   };
 }
 
-export function pricingRates(capPublished: boolean = CAP_PUBLISHED): RatesV1 {
-  return capPublished ? RATES_V1 : withoutRunningCaps(RATES_V1);
+export function pricingRates(capPublished: boolean = CAP_PUBLISHED): RatesV2 {
+  return capPublished ? LATEST_RATES : withoutRunningCaps(LATEST_RATES);
 }
 
 function fleetMonth(

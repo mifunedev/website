@@ -1,87 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
+import { AGENTS, DOCS_BASE_URL, type Agent } from "@/config/harnesses";
 
-export const DOCS_BASE_URL = "/docs/agro";
-
-export type Agent = {
-  name: string;
-  docsPath: string;
-  logo:
-    | "claude-code"
-    | "codex"
-    | "opencode"
-    | "pi"
-    | "hermes"
-    | "grok-build"
-    | "muse-code"
-    | "antigravity-cli"
-    | "fx"
-    | "prime-agent"
-    | "t3-code"
-    | "openclaw";
-};
-
-export const AGENTS: Agent[] = [
-  {
-    name: "Claude Code",
-    docsPath: "/harnesses/claude-code",
-    logo: "claude-code",
-  },
-  {
-    name: "Antigravity",
-    docsPath: "/harnesses/antigravity-cli",
-    logo: "antigravity-cli",
-  },
-  {
-    name: "Pi",
-    docsPath: "/harnesses/pi",
-    logo: "pi",
-  },
-  {
-    name: "Codex",
-    docsPath: "/harnesses/codex",
-    logo: "codex",
-  },
-  {
-    name: "Hermes",
-    docsPath: "/harnesses/hermes",
-    logo: "hermes",
-  },
-  {
-    name: "T3 Code",
-    docsPath: "/harnesses/t3code",
-    logo: "t3-code",
-  },
-  {
-    name: "OpenCode",
-    docsPath: "/harnesses/opencode",
-    logo: "opencode",
-  },
-  {
-    name: "OpenClaw",
-    docsPath: "/harnesses/openclaw",
-    logo: "openclaw",
-  },
-  {
-    name: "Grok Build",
-    docsPath: "/harnesses/grok-build",
-    logo: "grok-build",
-  },
-  {
-    name: "Muse Code",
-    docsPath: "/harnesses/muse-code",
-    logo: "muse-code",
-  },
-  {
-    name: "fx",
-    docsPath: "/harnesses/fx",
-    logo: "fx",
-  },
-  {
-    name: "Prime Agent",
-    docsPath: "/harnesses/prime-agent",
-    logo: "prime-agent",
-  },
-];
+export { AGENTS, DOCS_BASE_URL, type Agent };
 
 const imageLogos = {
   "claude-code": "/brand/agents/claude-code.png",
@@ -203,7 +124,7 @@ export function HarnessCardsGrid({
     >
       {AGENTS.map((agent) => (
         <li key={agent.name} className="min-w-0">
-          <a
+          <Link
             href={`${DOCS_BASE_URL}${agent.docsPath}`}
             className="group flex h-full min-h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card p-3 text-foreground no-underline transition-colors hover:border-green-500/50 hover:bg-green-500/5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
@@ -216,7 +137,7 @@ export function HarnessCardsGrid({
             <span className="min-w-0 wrap-break-word font-montserrat text-sm font-semibold text-current transition-colors group-hover:text-oh-accent">
               {agent.name}
             </span>
-          </a>
+          </Link>
         </li>
       ))}
     </ul>

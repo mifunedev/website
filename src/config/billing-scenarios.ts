@@ -1,8 +1,8 @@
 import {
   estimate,
-  RATES_V1,
+  LATEST_RATES,
   type EstimateConfig,
-  type RatesV1,
+  type RatesV2,
 } from "@mifunedev/pricing";
 import { type NodeSpec, withoutRunningCaps } from "./cloud-pricing.ts";
 
@@ -62,7 +62,7 @@ export const billingScenarios: readonly BillingScenarioDefinition[] = [
   },
 ];
 
-export const UNCAPPED_RATES: RatesV1 = withoutRunningCaps(RATES_V1);
+export const UNCAPPED_RATES: RatesV2 = withoutRunningCaps(LATEST_RATES);
 
 export function scenarioConfig(
   scenario: BillingScenarioDefinition,
@@ -82,10 +82,10 @@ export function scenarioConfig(
 }
 
 export const billingExamples: BillingExamples = {
-  version: 1,
+  version: LATEST_RATES.version,
   scenarios: billingScenarios.map((scenario) => ({
     ...scenario,
-    expectedUsd: estimate(scenarioConfig(scenario), RATES_V1).totalUsd,
+    expectedUsd: estimate(scenarioConfig(scenario), LATEST_RATES).totalUsd,
     uncappedUsd: estimate(scenarioConfig(scenario), UNCAPPED_RATES).totalUsd,
   })),
 };

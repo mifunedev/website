@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G5
+score: 0.778
+C1: 0.900 — Title, 153-char excerpt, and opening paragraphs clearly state the self-host Docker lifecycle and audience in <15s, with only minor framing delay from the top version blockquote.
+C2: 0.850 — Core agro/herdr/install.sh commands pass docs-drift and pricing-drift checks, but posts/agro-getting-started.md:65 cites --checkout <dir> where scripts/check-docs-drift.mjs:71,113 specifies --repo <dir>, and screenshots are from 0.18.1.
+C3: 0.750 — Self-host npm/curl and docs links are thorough, but the body's Mifune Console bridge (lines 17, 163) omits 12 free hours (no card), Pay-As-You-Go from $10, and direct /pricing or console.mifune.dev links.
+C4: 0.850 — Crisp 153-char excerpt, valid coverImage, canonical URL, BlogPosting/BreadcrumbList JSON-LD, and clean H1-H2 hierarchy, but legacy inline author: frontmatter (lines 7–10) drops author.url in JSON-LD and header byline.
+C5: 0.800 — Direct declarative answers and numbered host/sandbox subheadings extract cleanly, but the post lacks a structured lifecycle command or self-host vs. Mifune Console comparison table for AEO quoting.
+C6: 0.825 — Upgraded template provides copyable code blocks, reading time, TOC, 44px+ targets, and light/dark contrast, but the raw <video autoplay muted loop> at lines 106–108 lacks controls, rounded styling, and prefers-reduced-motion safety.
+C7: 0.950 — Crisp STE-style prose, short paragraphs, clear host/sandbox signposting, and working links throughout, with only minor back-to-back media stacking in Step 6.
+C8: 0.900 — Template surfaces Keep reading related posts and Next steps links (/docs/agro/intro, /pricing, /services, /blog), and post ends with four targeted next-step links.
+C9: 0.500 — Existing flaw-register entries for template and Posts 1–2 are grounded, but agro-getting-started has no pinned-SHA flaw-register entries yet and line 65 disagrees with scripts/check-docs-drift.mjs:71,113.
+C10: 0.000 — .agro/tasks/blog-grade-loop/flaw-register.md contains no section, severity ratings, fix recommendations, or operator editorial decisions for agro-getting-started.
+top_gaps:
+1. C10 — Add a grounded agro-getting-started section to .agro/tasks/blog-grade-loop/flaw-register.md with P0/P1/P2 severities, exact file:line locations, and operator editorial decisions (e.g., v0.24.0 pinning and 0.18.1 screenshots).
+2. C3 — Strengthen the in-body Mifune Console onboarding bridge (lines 17 and 158–163) with 12 free hours (no card), Pay-As-You-Go from $10, and contextual links to /pricing and console.mifune.dev.
+3. C9 — Ground all agro-getting-started findings at the pinned SHA in flaw-register.md and reconcile --checkout <dir> (line 65) against --repo <dir> (scripts/check-docs-drift.mjs:71,113).
+citation_errors: posts/agro-getting-started.md:65 uses --checkout <dir> while scripts/check-docs-drift.mjs:71,113 specifies --repo <dir>

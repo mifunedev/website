@@ -8,24 +8,41 @@ import ConsoleStartButton from "@/components/ConsoleStartButton";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
 import { consoleStartLink } from "@/config/pricing-copy";
-import { getSortedPosts } from "@/lib/posts";
+import { estimateReadingMinutes, getSortedPosts } from "@/lib/posts";
 import { breadcrumbSchema } from "@/lib/schema";
 import CTASection from "@/sections/CTASection";
 import FooterSection from "@/sections/FooterSection";
 
+const BLOG_DESCRIPTION =
+  "Engineering notes on running coding agents in isolated workspaces and dedicated cloud VMs, covering AGRO, Mifune Console, and unattended workflows.";
+
 export const metadata: Metadata = {
   title: "Blog",
-  description:
-    "Engineering notes on coding agents, AGRO workspaces, brain-and-hands orchestration, and lights-out cloud sandboxes from the Mifune team.",
+  description: BLOG_DESCRIPTION,
   alternates: {
     canonical: "/blog",
   },
+  openGraph: {
+    type: "website",
+    url: "/blog",
+    title: "Blog | Mifune",
+    description: BLOG_DESCRIPTION,
+    images: [
+      {
+        url: "/brand/mifune/og-1200x630.png",
+        width: 1200,
+        height: 630,
+        alt: "Mifune Engineering Blog",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Mifune",
+    description: BLOG_DESCRIPTION,
+    images: ["/brand/mifune/og-1200x630.png"],
+  },
 };
-
-function estimateReadingMinutes(content: string): number {
-  const words = content.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 220));
-}
 
 export default function BlogIndex() {
   const posts = getSortedPosts();
@@ -40,8 +57,26 @@ export default function BlogIndex() {
     author: post.author,
   }));
 
+  const blogCollectionSchema = {
+    "@context": "https://schema.org",
+    "@type": ["CollectionPage", "Blog"],
+    "@id": `${SITE_URL}/blog#blog`,
+    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/blog` },
+    name: "Mifune Engineering Blog",
+    description: BLOG_DESCRIPTION,
+    url: `${SITE_URL}/blog`,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    blogPost: posts.slice(0, 10).map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: `${SITE_URL}/blog/${post.slug}`,
+      datePublished: post.date,
+    })),
+  };
+
   return (
     <>
+      <JsonLd data={blogCollectionSchema} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "Mifune", url: SITE_URL },
@@ -72,8 +107,11 @@ export default function BlogIndex() {
                 </span>
               </h1>
               <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80 md:text-lg">
-                Deep dives on AGRO workspaces, brain-and-hands orchestration,
-                sandbox isolation, and running coding agents unattended.
+                Engineering notes on running coding agents in isolated
+                workspaces and dedicated cloud VMs with idle auto-pause. Topics
+                cover Mifune Console, Apache-2.0 self-hosted AGRO, sandbox
+                security, and unattended workflows with your own harness and
+                subscription.
               </p>
             </div>
 

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/youtube-demos-playlist",
+  "description": "YouTube playlist link: one homepage link, with a URL from the environment variable DEMOS_PLAYLIST_URL or a committed default. The default is the public \"Coding\" playlist as a placeholder. An empty variable hides the link. Read prd.md in this folder, and its two amendments, for the exact behavior and steps of each story.",
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Add the playlist URL config",
+      "description": "As a maintainer, I want one config value for the demos playlist URL so that the launch is a one-line edit.",
+      "acceptanceCriteria": [
+        "`src/config/demos.ts` exports `DEMOS_PLAYLIST_URL` with the value `\"\"` and exports `demosPlaylistUrl`.",
+        "`src/config/demos.test.ts` proves that `demosPlaylistUrl(\"\")` returns `null`.",
+        "`src/config/demos.test.ts` proves that `demosPlaylistUrl(\"https://www.youtube.com/playlist?list=PLtest_demo-000\")` returns the same string.",
+        "`src/config/demos.test.ts` proves that `demosPlaylistUrl` throws for each of these values: `https://www.youtube.com/@ryaneggz`, `https://www.youtube.com/watch?v=abc`, `http://www.youtube.com/playlist?list=PLabc`, `https://www.youtube.com/playlist?list=...`, and `https://www.youtube.com/playlist?list=PLabc&si=xyz`.",
+        "`src/config/demos.test.ts` proves that a call to `demosPlaylistUrl()` with no argument returns without an error. The tests do not assert that the shipped value is empty.",
+        "The `test` script in `package.json` lists `src/config/demos.test.ts`, and `npm test` exits 0."
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Advisor rerun: npm test exit 0 (241 pass, 0 fail), npm run lint exit 0. Executed: criteria 2 to 6. Reasoned: criterion 1 value, read in the commit. The test failed with ERR_MODULE_NOT_FOUND before the module existed. Accepted with the value \"\". US-005 sets the shipped value.",
+      "dependsOn": [],
+      "files": [
+        "src/config/demos.ts",
+        "src/config/demos.test.ts",
+        "package.json"
+      ],
+      "external": false,
+      "commit": "d59b42e01181bdad5df3b15bd13925be53cdf389"
+    },
+    {
+      "id": "US-002",
+      "title": "Show the demos link in the homepage factory row",
+      "description": "As a developer who evaluates Mifune, I want a demos link after the brain-and-hands explanation so that I can see the product work.",
+      "acceptanceCriteria": [
+        "With the value `\"\"`, `curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/` prints `200`. After that result, `curl -s http://localhost:3000/ | grep -c 'Watch demos on YouTube'` prints `0`.",
+        "With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o 'href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"' | wc -l` prints `1`.",
+        "With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, `curl -s http://localhost:3000/ | grep -o '<a [^>]*href=\"https://www.youtube.com/playlist?list=PLtest_demo-000\"[^>]*>'` prints one tag that contains `target=\"_blank\"` and `rel=\"noopener noreferrer\"`.",
+        "With the value `https://www.youtube.com/@ryaneggz`, `npm run build` exits with a nonzero code and prints `DEMOS_PLAYLIST_URL must match`.",
+        "After the last check, `git diff --exit-code src/config/demos.ts` exits 0.",
+        "`git grep -n \"youtube.com/playlist\" -- src content posts public scripts ':!src/config/demos.ts' ':!src/config/demos.test.ts'` prints nothing.",
+        "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the value `\"\"`. CI runs `npm run check:pricing-package` (`.github/workflows/ci.yml:59-62`). The check needs a package token and the worker reads no credential, so the worker omits the check.",
+        "Verify in browser using agent-browser skill (cycle step 10). With the value `https://www.youtube.com/playlist?list=PLtest_demo-000`, a snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`."
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Advisor run on 4744273, all criteria executed. Empty value: build exit 0, HTTP 200, link count 0. Test value: build exit 0, href count 1, one tag with target=\"_blank\" and rel=\"noopener noreferrer\", and one link named \"Watch demos on YouTube (opens in a new tab)\" in section agents (agent-browser 0.38.1). Channel value: build exit 1 with DEMOS_PLAYLIST_URL must match. git diff --exit-code on demos.ts exit 0. Duplicate URL grep prints nothing. npm test (241 pass), lint (0 errors, 1 baseline warning), check:docs-drift, check:ste, and check:pricing-drift exit 0. check:pricing-package runs in CI only.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/sections/ConsoleFactorySection.tsx"
+      ],
+      "external": false,
+      "commit": "4744273f3c954c2f02469d8e51592e04bd94a8a3"
+    },
+    {
+      "id": "US-003",
+      "title": "Swap to the Mifune Demos playlist (external)",
+      "description": "As the operator, I want a setup guide and a swap with no code change. Visitors then reach Mifune demos in place of the placeholder playlist.",
+      "acceptanceCriteria": [
+        "`external`: A signed-out browser shows three or more playable videos at the Mifune Demos playlist URL before the redeploy.",
+        "`external`: The production build with the new value of `DEMOS_PLAYLIST_URL` passes.",
+        "`external`: The link on `https://mifune.dev` opens the Mifune Demos playlist after the deployment."
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-006"
+      ],
+      "files": [],
+      "external": true
+    },
+    {
+      "id": "US-004",
+      "title": "Capture the manual review evidence",
+      "description": "As the operator, I want screenshots of both states so that I can review the change before launch.",
+      "acceptanceCriteria": [
+        "`.agro/tasks/youtube-demos-playlist/evidence/` holds these agent-browser screenshots: `unset-390.png`, `unset-768.png`, `unset-1280.png`, `set-390.png`, `set-768.png`, `set-1280.png`, `set-focus-light.png`, and `set-focus-dark.png`. Each number is the page width in pixels. The two focus captures use 1280 pixels.",
+        "In the set state, the page scroll width is not more than the viewport width at 390, 768, and 1280 pixels.",
+        "In the set state, `link.parentElement.lastElementChild === link` is `true`, where `link` is the demos link element.",
+        "In the set state, the accessible name of the link contains `Watch demos on YouTube` and `(opens in a new tab)`.",
+        "In the set state, the Tab key moves the focus to the link in the light theme and in the dark theme. In each theme, `document.activeElement` is the link and `link.matches(\":focus-visible\")` is `true`.",
+        "In the set state, `getComputedStyle(link).boxShadow` before focus is different from its value with focus, in the light theme and in the dark theme. The link classes supply this ring (`src/sections/ConsoleFactorySection.tsx:22-23`).",
+        "In the set state, the link height is 44 pixels or more at 390, 768, and 1280 pixels.",
+        "`evidence/manual-review.md` lists each command with its result. The file has one line for each of the eight screenshots. Each line gives the file name, the state, the width, the theme, and the observed result.",
+        "`git diff --exit-code src/config/demos.ts` exits 0 after the capture."
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "All criteria executed. The advisor opened the eight images and repeated the measurements on a separate build with the test value: scroll width equals 390, 768, and 1280; height 44 at each width; lastElementChild true; Tab focus with :focus-visible true; box-shadow none before focus and a 4px ring with focus, in light and in dark (Theme: Dark confirmed). The accessible name is executed in US-002. git diff --exit-code on demos.ts exit 0.",
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/youtube-demos-playlist/evidence/"
+      ],
+      "external": false,
+      "commit": "e08cf3f1a05e8efa2a9b13a0ed14d8307d97917a"
+    },
+    {
+      "id": "US-005",
+      "title": "Show the placeholder playlist",
+      "description": "As the operator, I want the link to open my public playlist now so that visitors see videos before the Mifune Demos playlist exists.",
+      "acceptanceCriteria": [
+        "Line 1 of `src/config/demos.ts` is `export const DEMOS_PLAYLIST_URL: string = \"https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_\";`. The commit changes no other line in `src`.",
+        "With a build of the committed value, `http://localhost:3000/` returns `200`, and the HTML contains `href=\"https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_\"` one time, on a tag with `target=\"_blank\"` and `rel=\"noopener noreferrer\"`.",
+        "Verify in browser using agent-browser skill. A snapshot of `http://localhost:3000` shows exactly one link named `Watch demos on YouTube (opens in a new tab)` in the section with the ID `agents`.",
+        "In agent-browser with no YouTube sign-in, a click on the link opens a new tab. The address of the tab is `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`, and the page shows the playlist \"Coding\" with one or more videos.",
+        "`evidence/` holds `shipped-390.png`, `shipped-1280.png`, `shipped-playlist.png`, and `shipped-review.md`. The review file lists each command with its result and one line for each screenshot.",
+        "`npm test`, `npm run lint`, `npm run check:docs-drift`, `npm run check:ste`, `npm run check:pricing-drift`, and `npm run build` each exit 0 with the committed value."
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "All criteria executed by the advisor on the committed value. The commit changes one line. npm test (241 pass), lint, tsc, check:docs-drift, check:ste, check:pricing-drift, and build exit 0. HTTP 200, href count 1, target and rel correct, one named link in the snapshot. A click with no sign-in opened a second tab at the exact URL with the title \"Coding - YouTube\". The worker captured the evidence in f7a00b0, and the advisor opened the three images. The playlist shows 6 of 7 videos, because 1 video is unavailable. No video was played.",
+      "dependsOn": [
+        "US-004"
+      ],
+      "files": [
+        "src/config/demos.ts",
+        ".agro/tasks/youtube-demos-playlist/evidence/"
+      ],
+      "external": false,
+      "commit": "a2409563f78df826b44acf4c1c643fc318418c41"
+    },
+    {
+      "id": "US-006",
+      "title": "Set the playlist URL with an environment variable",
+      "description": "As the operator, I want to change or hide the playlist link in Vercel so that a swap needs no code change.",
+      "acceptanceCriteria": [
+        "With `DEMOS_PLAYLIST_URL` not set, `demosPlaylistUrl()` returns the committed default `https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_`.",
+        "With `DEMOS_PLAYLIST_URL` set to an empty value, `demosPlaylistUrl()` returns `null`.",
+        "With a playlist URL on `https://youtube.com` or `https://www.youtube.com`, with or without extra parameters such as `si`, `demosPlaylistUrl()` returns `https://www.youtube.com/playlist?list=<id>`.",
+        "With any other value, `demosPlaylistUrl()` throws. The error names `DEMOS_PLAYLIST_URL`, the accepted form, and the received value. Tests cover a channel URL, a watch URL, `http:`, a different host, and plain text. A missing list ID and a placeholder ID also have tests.",
+        "`src/config/demos.ts` is the only file in `src` that reads the variable or holds the playlist URL. The browser files in `.next/static` do not contain `DEMOS_PLAYLIST_URL`.",
+        "`npm run build` passes with the variable not set, empty, and set to a `youtube.com` share link with `si`. The served homepage shows the default link, no link, and the reduced URL, in that order. `npm run build` exits nonzero with a channel URL and prints the error.",
+        "The link text is `Watch on YouTube`, and the accessible name is `Watch on YouTube (opens in a new tab)`.",
+        "`docs/environment-variables.md` describes the variable, its four cases, and the redeploy rule. The tracked template `.example.env` lists the name as a comment.",
+        "`evidence/` holds new captures of `shipped-390.png` and `shipped-1280.png`, the captures `shipped-focus-light.png` and `shipped-focus-dark.png`, and an updated `shipped-review.md`.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, `npm run check:docs-drift`, `npm run check:ste`, and `npm run check:pricing-drift` each exit 0."
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "All criteria executed. Code commit 2186571, documentation repair 75d94de. The advisor ran one build for each case. Not set: exit 0, HTTP 200, the Coding URL. Empty: exit 0, HTTP 200, no link. https://youtube.com/playlist?list=PLtest_demo-000&si=AbC123: exit 0, href https://www.youtube.com/playlist?list=PLtest_demo-000. Channel URL: exit 1 with DEMOS_PLAYLIST_URL must be. No client file contains the variable name. npm test (255 pass), lint, tsc, check:docs-drift, check:ste, and check:pricing-drift exit 0. The 22 demos tests also pass with an invalid variable in the shell. Runtime check: the build output gives / a revalidate time of 1 hour. The advisor set that time to 1 second in the local build output. The server then rendered the page again and read the variable: an empty value removed the link, and an invalid value logged the error and kept the last good page. The worker measured the browser checks, and the advisor opened the four new images.",
+      "dependsOn": [
+        "US-005"
+      ],
+      "files": [
+        "src/config/demos.ts",
+        "src/config/demos.test.ts",
+        "src/sections/ConsoleFactorySection.tsx",
+        "docs/environment-variables.md",
+        ".example.env",
+        ".agro/tasks/youtube-demos-playlist/evidence/"
+      ],
+      "external": false,
+      "rounds": 1,
+      "commit": "75d94debc1973c0fec6ec5c0b9b5be0bd6ed49ce"
+    }
+  ],
+  "approval": {
+    "date": "2026-12-22",
+    "by": "operator",
+    "decisions": "D1 to D6: each recommended default",
+    "scope": "US-001, US-002, US-004, one pull request; US-003 stays open",
+    "amendment": {
+      "date": "2026-12-22",
+      "by": "operator",
+      "decision": "Ship https://www.youtube.com/playlist?list=PLjwsVPlDvIRhxrhwDtB5Gd7EVqsTWl8K_ as a placeholder until the Mifune Demos playlist exists",
+      "replaces": "The empty committed value, the ban on a placeholder URL, and D1 and D3 as conditions to show the link"
+    },
+    "amendment2": {
+      "date": "2026-12-22",
+      "by": "operator",
+      "decision": "Link text \"Watch on YouTube\" while the placeholder is in use; the environment variable DEMOS_PLAYLIST_URL sets the URL",
+      "replaces": "The one-line code edit as the swap and rollback"
+    }
+  },
+  "pr": 169,
+  "reviewed": "740673fe0062807c6383bbf45ab471d63f0d80fa"
+}

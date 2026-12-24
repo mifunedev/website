@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G8
+score: 0.948
+C1: 0.940 — Title, 155-char excerpt, and opening two paragraphs clearly frame voice control, Herdr supervisor routing, and Hand RAM isolation in under 15 seconds, though Grokbot and Herdr lack a brief first-mention gloss.
+C2: 0.980 — Every CLI command, Tailscale SSH step, n4 spec (2 vCPUs / 4 GB RAM), Console Connect UI path, 12 free hours, Pay-As-You-Go from $10, and self-host curl command matches the pinned repo with zero drift.
+C3: 0.950 — Contextual mid-post and closing bridges connect naturally to Mifune Console (12 free hours, /pricing) and self-hosting AGRO (curl, /docs/agro/intro, /blog/agro-getting-started) alongside the template Next steps and CTASection.
+C4: 0.980 — Valid frontmatter, 155-char excerpt, existing coverImage, canonical URL, BlogPosting and BreadcrumbList JSON-LD, clean H1->H2->H3 hierarchy, and seven descriptive internal links in the post body.
+C5: 0.910 — Canonical entity names, semantic H2/H3 setup headings, and the 4-row Local vs. Mifune Console table aid AI extraction, though the walkthrough and closing rely partly on first-person narrative without a standalone summary checklist.
+C6: 0.930 — Shared template delivers high-contrast light/dark prose, reading time, On this page jump nav, 44px+ copyable code blocks, responsive tables/images, and reduced-motion safety; Mermaid diagrams still render in dark-only slate-950 cards in light mode.
+C7: 0.920 — Crisp paragraphs, clear signposting, and high-value diagrams and commands keep scanning fast, with minor link density at the tail of line 37 (five links across two sentences) and a slightly longer six-sentence paragraph on line 35.
+C8: 0.980 — Template surfaces three category-matched Keep reading cards plus a four-link Next steps strip, complemented by three in-body related-post links and three docs links.
+C9: 0.950 — Every file and line citation in flaw-register.md matches ce68280c34eb151b774c17e0b0fc382b9cdd5223 with zero errors; only the shared-template table omits line ranges for T-1 through T-3.
+C10: 0.940 — Flaw register records P1/P2 template and post issues with exact locations and fixes while cleanly separating operator-owned editorial choices (ED-1, ED-2); minor P2 polish items (line 37 link density, first-mention gloss) are not listed.
+top_gaps:
+1. C5 — Add a brief standalone takeaway or quick-reference checklist using canonical entity names so AI engines can quote the end-to-end voice-to-Hand workflow without narrative context.
+2. C6 — Support light-mode theming in MermaidDiagram.tsx instead of hardcoding theme: "dark" and bg-slate-950 across all three embedded diagrams.
+3. C7 — Trim link crowding at the end of line 37 (five links in two sentences) and tighten the six-sentence local Docker paragraph on line 35.
+citation_errors: none

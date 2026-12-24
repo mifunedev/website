@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G2
+score: 0.935
+C1: 0.950 — Title, 150-char excerpt, and opening two paragraphs establish Brain/Hand roles, RAM isolation, and migration rehearsal immediately while keeping an authentic voice; line 12 packs four sentences densely.
+C2: 0.940 — All `agro hands` commands, persistent/disposable rules, `curl` install, pricing (`12 free hours`, no card, PAYG from `$10`), and doc links match `4782d4a`; minor omissions on the `nodes.md:9` untrusted-code caveat and `free-tier.md:7` closed-beta review.
+C3: 0.930 — Contextual doc links sit at natural decision points (lines 47, 64) and `## Start with Brain + Hands` (lines 90–100) bridges cleanly to Console evaluation and self-hosted AGRO, though a direct Console signup URL is left to the footer CTA.
+C4: 0.960 — Complete frontmatter (`excerpt` 150 chars, valid `date`, existing `coverImage`, normalized `authors: ["ryan"]`), valid `BlogPosting` with `author.url` + `BreadcrumbList` JSON-LD, canonical URL, clean `h1`→`h2` hierarchy (4 `h2`s), and descriptive internal links.
+C5: 0.900 — Strong declarative opening definitions, 5-row canonical comparison table, and 3-step rehearsal list, but line 64 blends current guide behavior with a speculative 6-sentence narrative and entity casing shifts from `Brain`/`Hand` to `brain`/`hand`.
+C6: 0.940 — Template delivers `max-w-4xl` measure, light/dark typography, reading time, "On this page" TOC, `44px+` touch targets, copyable code blocks, responsive tables, and serialized theme-aware `MermaidDiagram` with `DOMParser` sizing; non-overflowing diagrams lack accessible captions.
+C7: 0.900 — Clean section signposting, visuals, and copyable commands keep the post scannable, though lines 12 and 64 are slightly dense and capitalization shifts between `Brain`/`Hand` (lines 10–47) and `brain`/`hand` (lines 58–70).
+C8: 0.960 — Combines template "Keep reading" (3 category-matched posts) and "Next steps" strip with contextual in-body cross-links to two companion blog posts, three docs pages, and `/pricing`.
+C9: 0.930 — All Post 2 file/line citations in `flaw-register.md` (`P2-1`–`P2-5`, `ED-3`, `nodes.md:80,104`) match `4782d4a` accurately, with only minor imprecision (`60-65` includes blank line 65; `T-3` omits line ranges).
+C10: 0.940 — `flaw-register.md` logs `T-3` (P0) and `P2-1`–`P2-5` (P1/P2) with severities, locations, and fixes while preserving operator-owned editorial choice `ED-3`, omitting only minor P2 polish notes on `Brain`/`Hand` casing consistency.
+top_gaps:
+1. C5 — Line 64 mixes current AGRO guidance with a speculative 6-sentence workflow and shifts entity casing (`Brain`/`Hand` vs. `brain`/`hand`), reducing standalone AI-extraction clarity.
+2. C7 — Paragraphs on lines 12 and 64 are slightly dense (4–6 sentences) and alternate capitalization between `Brain`/`Hand` (lines 10–47) and `brain`/`hand` (lines 58–70).
+3. C2 — Line 10 calls Hands "sandbox VMs" without noting the `nodes.md:9` untrusted-code caveat, and line 92 omits the closed-beta access review noted in `free-tier.md:7`.
+citation_errors: none

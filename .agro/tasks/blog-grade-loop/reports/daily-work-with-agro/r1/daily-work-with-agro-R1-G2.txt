@@ -1,0 +1,17 @@
+grader: daily-work-with-agro-R1-G2
+score: 0.954
+C1: 0.940 — Title, 141-char excerpt, problem statement (line 14), and 7-step roadmap deliver fast clarity in an authentic voice, though line 12's dense setup/pricing bridge sits ahead of the core hook.
+C2: 0.970 — All CLI commands, paths, Herdr bindings, skill descriptions (pinned to v0.24.0), media paths, and Console free-tier/PAYG pricing (12 free hours, $10+, zero monthly-plan leakage) are accurate.
+C3: 0.930 — Strong self-host curl and Mifune Console bridges in the intro (line 12), Read more (lines 169–177), and template CTA, with a minor missed mid-article bridge when introducing 5-worker parallel waves in Section 6.
+C4: 0.960 — Complete frontmatter (141-char excerpt, authors: ["ryan"], valid coverImage), canonical URL, BlogPosting + BreadcrumbList JSON-LD, clean H1→H2 hierarchy, and descriptive internal links (minor terse "[pricing]" anchor on line 12).
+C5: 0.920 — Strong declarative definitions, canonical entity names (AGRO, Mifune Console, Brain, Hands), and 7-row summary table, though some paragraphs rely on "The skill"/"The workflow" pronouns and the summary heading omits "AGRO".
+C6: 0.970 — Shared template and post deliver high-contrast prose, copyable code blocks, reading time, bulleted TOC without double-numbering, 44px+ touch targets, responsive tables/media, and reduced-motion-safe controls-only video.
+C7: 0.940 — Crisp STE-aligned prose, clear numbered signposting, and concise command examples; minor wordiness in line 12's four-clause opener and mixed annotated/bare bullets in Read more (lines 171–177).
+C8: 0.980 — Curated Read more links to 4 related posts, docs, pricing, and canonical skills pair cleanly with the template's Keep reading cards and Next steps bar (including /services).
+C9: 1.000 — Every Post 4 and shared-template file/line citation in flaw-register.md (P4-1 through P4-4 and ED-5) matches commit 3ecde54 with zero citation errors.
+C10: 0.950 — Flaw register accurately logs P4-1..P4-4 with severities/locations/fixes and isolates ED-5 as an operator decision; only minor omission is flagging the future-dated frontmatter date ("2026-10-18") for operator confirmation.
+top_gaps:
+1. C3 — No mid-article onboarding bridge at a natural scaling decision point (e.g., Section 6's up-to-five parallel workers wave) between the intro (line 12) and Read more (line 169).
+2. C5 — Several paragraphs rely on context-dependent references ("The workflow", "The skill") and "## The loop in one view" omits "AGRO" from the heading, slightly reducing out-of-context AEO quotability.
+3. C1 — Opening body paragraph (line 12) leads with a dense prerequisite, curl, and pricing sentence before stating the core parallel-checkout collision and self-approval problem on line 14.
+citation_errors: none

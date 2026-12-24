@@ -1,0 +1,66 @@
+grader: R0-G2
+score: 0.682
+C1: 0.780 — Home (`/`) is strong above the fold, but `/pricing` buries self-host Apache-2.0 four sections down and `/blog` uses unexplained "agent runtime" / "brain-and-hands" jargon for cold visitors.
+C2: 0.840 — Interactive previews (`BrainAndHandsGraphic`, `ConsoleHeroPreview`, `PricingMeterPreview`, `FleetCalculator`, `SupportScopePreview`, `OpenSourceShowcase`, `HarnessCardsGrid`) teach the model well, with minor unit omissions (`4 GB node` without `RAM` in `pricing-copy.ts:170`, `FleetCalculator.tsx:270`) and only 1 of 3 nodes interactive in `ConsoleHeroPreview`.
+C3: 0.680 — `/pricing/compare` lacks an above-the-fold CTA and stacks 3 competing Console buttons below (`CompareTable.tsx:296,353`, `compare/page.tsx:229`); `CTASection` self-links to `/pricing` on `/pricing` and `/services` on `/services`; `services/page.tsx:208` leaves "Start free" unlinked.
+C4: 0.910 — Hourly rates, `$56` 8 GB UTC monthly ceiling, `$0` queued/building time, `3 free paused days`, spend alerts, auto top-up limits, and zero per-seat fees derive cleanly from `@mifunedev/pricing`, with honest `/pricing/compare` trade-offs.
+C5: 0.680 — `/blog` (`src/app/blog/page.tsx:16-23`) and all `/docs/*` routes (`src/app/docs/[[...slug]]/page.tsx:51-61`) omit `openGraph` and `twitter` metadata (inheriting homepage OG title/URL/description), and `/docs/*` omits `BreadcrumbList` JSON-LD.
+C6: 0.550 — `public/llms.txt` is missing (only `public/llm.txt` is generated at `scripts/generate-llm-txt.mjs:36` with no `/llms.txt` rewrite/redirect in `next.config.mjs`), and `public/llm.txt:12` lists 10 harnesses vs. 12 in `src/sections/AgentPickerSection.tsx:23-84` (omitting `T3 Code` and `Prime Agent`, plus `Antigravity` vs. `Antigravity CLI`).
+C7: 0.650 — Global `overflow-x-clip`, `prefers-reduced-motion`, `:focus-visible`, and light/dark contrast tokens are solid, but interactive touch targets fall below `44px` (`min-h-11`) across multiple routes (`HeroSection.tsx:60,314,326`, `SelfHostCommand.tsx:35`, `PricingMeterPreview.tsx:137`, `SupportScopePreview.tsx:112,179`, `services/page.tsx:304`, `CTASection.tsx:121,128`, `FAQSection.tsx:338`, `BlogDirectory.tsx:132,163,179,197,243`), and `globals.css:329-334` leaves `h3, h4` unscoped outside `.blog-content`.
+C8: 0.760 — Prose follows STE concision and active voice well, but repeats start-path and self-host pitches across sections (`HeroSection` vs. `OpenSourceShowcase`, `pricing/page.tsx` plans vs. `CTASection freeHoursFirst`, and 3 Console CTAs on `/pricing/compare`).
+C9: 0.550 — Pricing and competitor claims are grounded in `@mifunedev/pricing` and `competitors.v1.json`, but `scripts/generate-llm-txt.mjs:84` hardcodes a drifted 10-harness list, `pricing-copy.ts:389` hardcodes `"+5 more harnesses"`, `HeroSection.tsx:228` states "Monthly cap & spend alerts" without citing 8 GB-only cap scope, and `services/page.tsx` tracks 02–03 lack docs proof links.
+C10: 0.000 — Baseline commit `ff8e05a` contains no proactive UX/copy/visual/SEO/AEO/funnel flaw callout log or separated open operator decisions.
+top_gaps:
+1. C10 — No proactive flaw callout list or separation of autonomous fixes vs. open operator decisions exists in the baseline artifact.
+2. C3 — Onboarding funnel friction on `/pricing/compare` (no hero CTA, 3 redundant/competing Console buttons below), self-referencing links in `CTASection` on `/pricing` and `/services`, and unlinked "Start free" text on `/services`.
+3. C6 — Missing `public/llms.txt` (404 at standard `/llms.txt` path) and drifted harness inventory between `public/llm.txt` (10 harnesses) and `AgentPickerSection.tsx` (12 harnesses).
+citation_errors: none
+
+flaws:
+- **Severity:** P0
+  - **Route & viewport:** `/llms.txt` (all viewports / AI crawlers)
+  - **Observed flaw:** `scripts/generate-llm-txt.mjs:36` only writes `public/llm.txt` (singular), and `next.config.mjs:77-87` defines no redirect or rewrite for `/llms.txt`.
+  - **User / conversion impact:** AI answer engines and crawlers requesting the standard `/llms.txt` path receive a 404, losing AEO discovery and verified pricing/product citation.
+  - **Recommended fix:** Generate both `public/llms.txt` and `public/llm.txt` (or write `public/llms.txt` and add a permanent redirect/rewrite from `/llm.txt`), and keep tests covering both. Autonomous fix.
+
+- **Severity:** P1
+  - **Route & viewport:** `/llms.txt` & `/docs/agro/harnesses/overview` (all viewports)
+  - **Observed flaw:** `scripts/generate-llm-txt.mjs:84` hardcodes 10 harnesses (`Antigravity CLI`, omitting `T3 Code` and `Prime Agent`), whereas `src/sections/AgentPickerSection.tsx:23-84` renders 12 harnesses (`Antigravity`, `T3 Code`, `Prime Agent`), and `src/config/pricing-copy.ts:389` hardcodes `"+5 more harnesses"`.
+  - **User / conversion impact:** AI answer engines cite an incomplete harness list and inconsistent naming compared to the homepage and harness overview docs.
+  - **Recommended fix:** Derive the harness list in `scripts/generate-llm-txt.mjs` and the overflow count in `HeroSection.tsx` from a single canonical source shared with `AgentPickerSection.tsx`. Autonomous fix (confirm canonical display name `Antigravity` vs. `Antigravity CLI` if operator prefers one).
+
+- **Severity:** P1
+  - **Route & viewport:** `/blog` and `/docs/[[...slug]]` (including `/docs/agro/harnesses/overview`) (all viewports / social & search crawlers)
+  - **Observed flaw:** `src/app/blog/page.tsx:16-23` and `src/app/docs/[[...slug]]/page.tsx:51-61` omit `openGraph` and `twitter` metadata, inheriting `RootLayout`'s homepage title, description, and `og:url: https://mifune.dev`; docs pages also omit `BreadcrumbList` JSON-LD.
+  - **User / conversion impact:** Shared links and search/social previews for `/blog` and `/docs/*` display homepage metadata and URL instead of page-specific context.
+  - **Recommended fix:** Add page-specific `openGraph` (with exact route `url`) and `twitter` metadata to `/blog` and `docs/[[...slug]]/page.tsx`, plus `BreadcrumbList` JSON-LD on docs pages. Autonomous fix.
+
+- **Severity:** P1
+  - **Route & viewport:** `/pricing/compare` (mobile 375px & desktop 1440px, light & dark)
+  - **Observed flaw:** Hero section (`src/app/pricing/compare/page.tsx:117-134`) has no primary or secondary CTA, while the lower half stacks three Console buttons (`CompareTable.tsx:296`, `CompareTable.tsx:353`, `compare/page.tsx:229`) with competing hierarchy (`Start free` secondary at bottom after primary `Start free` and secondary `buy credit`).
+  - **User / conversion impact:** Visitors comparing costs cannot start or jump back to pricing from above the fold, and encounter redundant, competing buttons below the table.
+  - **Recommended fix:** Add one clear primary CTA (`Start free`) and secondary link (`Estimate your month` -> `/pricing#node-pricing-heading`) in the hero or immediately adjacent to the verdict, and consolidate the duplicate bottom Console buttons into one consistent closing CTA. Autonomous fix.
+
+- **Severity:** P1
+  - **Route & viewport:** `/pricing` and `/services` (mobile 375px & desktop 1440px, light & dark)
+  - **Observed flaw:** `CTASection` (`src/sections/CTASection.tsx:96-102, 126-132`) renders a `See pricing` link pointing to `/pricing` when rendered on `/pricing` (`src/app/pricing/page.tsx:656`), and an `Engineering support` link pointing to `/services` when rendered on `/services` (`src/app/services/page.tsx:357`); meanwhile `src/app/services/page.tsx:208` mentions `"Start free"` in plain unlinked text.
+  - **User / conversion impact:** Self-referencing links create minor dead-ends at the bottom of conversion pages, and unlinked "Start free" text on `/services` misses a direct evaluation path.
+  - **Recommended fix:** Conditionally omit or replace self-referencing links in `CTASection` based on the current route (or prop), and link `"Start free"` in `services/page.tsx:208` to `OFFERING_URLS.cloud`. Autonomous fix.
+
+- **Severity:** P1
+  - **Route & viewport:** `/`, `/pricing`, `/services`, `/blog` (mobile 375px, light & dark)
+  - **Observed flaw:** Multiple interactive controls are below the 44px touch target minimum (`min-h-11`): `HeroSection.tsx:60` (`min-h-9`), `HeroSection.tsx:314,326` (`min-h-8`), `SelfHostCommand.tsx:35` (`min-h-9`), `PricingMeterPreview.tsx:137` (`min-h-10`), `SupportScopePreview.tsx:112` (`min-h-10`) & `:179` (no min-height), `services/page.tsx:304` (`min-h-10`), `CTASection.tsx:121,128` (`min-h-9`), `FAQSection.tsx:338` (`min-h-9`), and `BlogDirectory.tsx:132,163,179,197,243` (`h-7 w-7` clear search button, `min-h-9` filters, `min-h-10` CTAs).
+  - **User / conversion impact:** Mobile users face cramped tap targets on high-intent controls (copy install command, harness links, billing state switcher, blog filters, clear search).
+  - **Recommended fix:** Upgrade interactive buttons and links on all primary routes to `min-h-11` (and `min-w-11` for icon-only controls). Autonomous fix.
+
+- **Severity:** P2
+  - **Route & viewport:** `/blog` (desktop 1440px & mobile 375px, light & dark)
+  - **Observed flaw:** `src/app/blog/page.tsx:69-77` uses unexplained jargon ("agent runtime", "brain-and-hands orchestration") in the hero without explaining what Mifune/AGRO does for cold organic search visitors, and `BlogDirectory.tsx:132` uses `bg-oh-solid` on "Read article", competing visually with the hero's `Start free` primary CTA.
+  - **User / conversion impact:** Cold visitors arriving on `/blog` from search may not understand Mifune's core product value in under 10 seconds, and two identical green solid CTAs compete in the same viewport.
+  - **Recommended fix:** Clarify the `/blog` subhead in plain language (dedicated cloud VMs / isolated AGRO workspaces for coding agents) and style the featured post "Read article" link as a secondary/outline CTA. Autonomous fix (operator decision if brand voice prefers keeping "Notes from the agent runtime." headline).
+
+- **Severity:** P2
+  - **Route & viewport:** Global (`src/app/globals.css:329-334`)
+  - **Observed flaw:** `.blog-content h2, h4, h3 { font-weight: 700; font-size: 1.5rem; }` leaves `h4` and `h3` unscoped to `.blog-content`.
+  - **User / conversion impact:** Risk of unintended heading size overrides on any `<h3>`/`<h4>` lacking explicit Tailwind font-size utilities.
+  - **Recommended fix:** Scope selectors to `.blog-content h2, .blog-content h3, .blog-content h4`. Autonomous fix.

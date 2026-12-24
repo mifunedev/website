@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G10
+score: 0.958
+C1: 0.950 — Title, 153-char excerpt, and opening paragraphs establish problem, self-host vs. Console choice, and full-lifecycle payoff in under 15 seconds.
+C2: 0.950 — Commands, paths, harness names, and pricing rules (12 free hours, PAYG from $10, zero monthly-plan leakage) are accurate; minor caveats are 0.18.1 screenshots on a v0.24.0 post and `--checkout` vs. `--repo` in check-docs-drift.mjs.
+C3: 0.975 — Natural, non-pushy bridges to both self-host (`npm`/`curl`/docs) and Mifune Console (`12 free hours`, no card, `/pricing`) at opening and closing decision points plus template CTA.
+C4: 0.980 — Complete frontmatter (`title`, 153-char `excerpt`, `categories`, `date`, verified `coverImage`, `authors: ["ryan"]`), canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `h1`→`h2` hierarchy, and descriptive internal links.
+C5: 0.940 — Declarative opening, canonical entities (`AGRO`, `Mifune Console`, `Brain`, `Hands`), clear how-to headings, and a quotable 7-row lifecycle table (omits Step 2 install and Step 7 `gh auth`).
+C6: 0.940 — High-contrast prose, copyable code blocks, reading time, bulleted TOC (`<ul>`), responsive tables/images/video with `controls` and reduced-motion safety; `ImageWithPreview` uses `<div onClick>` and a 40px close button.
+C7: 0.960 — Crisp STE-style paragraphs, consistent host/sandbox signposting, lead-ins before every code block, and all referenced media/links verified cleanly.
+C8: 0.980 — Strong `## Where to go next` section (sequel, Brain + Hands, Console, pricing, docs) paired with template "Keep reading" cards and "Next steps" strip.
+C9: 0.975 — All Post 3 and shared-template claims and line ranges in `flaw-register.md` match commit `3012367f19ed8d4030c1c99c6d47f48290171c0b` with zero citation errors.
+C10: 0.940 — `flaw-register.md` logs P1/P2 fixes (`T-4`, `T-5`, `P3-1`–`P3-4`) with exact locations and separates `ED-4` as an operator decision; omits minor `ImageWithPreview` a11y/touch-target note.
+top_gaps:
+1. C6 — `ImageWithPreview` used for the cover image relies on a non-keyboard `<div onClick>` trigger and a 40px modal close button below the 44px touch-target threshold.
+2. C2 — Screenshots remain from AGRO 0.18.1 on a v0.24.0 walkthrough (tracked in `ED-4`), and line 72 cites `--checkout <dir>` while `scripts/check-docs-drift.mjs` references `--repo <dir>`.
+3. C5 — The quick-reference lifecycle table (lines 22–30) omits Step 2 (`agro` CLI install) and Step 7 (`gh auth`), slightly reducing standalone AEO completeness.
+citation_errors: none

@@ -1,0 +1,17 @@
+grader: four-words-multi-agent-R1-G2
+score: 0.939
+C1: 0.940 — Strong title, 143-char excerpt, immediate whiteboard problem hook, and 4-role AGRO table above the fold; only the operator-owned update banner (`posts/four-words-multi-agent.md:10-12`) sits ahead of the hook.
+C2: 0.940 — Install commands, Console free-tier/PAYG terms, and `coding harness` vs. general `"Harness"` disambiguation match repo truth; line 79 maps Console VMs under **Sandbox** without noting `content/docs/console/nodes.md:9`'s untrusted-code caveat.
+C3: 0.940 — Natural inline links to AGRO docs/glossary/Console nodes (`lines 76-79`) plus a copyable self-host `curl`/`agro` block and 12-free-hours/$10 PAYG Console bridge (`lines 89-100`); could also link `/blog/agro-getting-started` or `/blog/run-agro-on-mifune-console`.
+C4: 0.940 — Valid frontmatter, 143-char excerpt, verified `cover.png`, canonical URL, `BlogPosting`/`BreadcrumbList` JSON-LD, single `<h1>`, and clean `h2`/`h3` hierarchy; `src/lib/schema.ts:161` emits `dateModified: post.date` (`2026-05-19`) rather than the `2026-10-08` update date.
+C5: 0.930 — Self-contained 4-role summary table (`lines 20-25`), crisp bolded invariants (`lines 35,43`), and canonical entity mapping (`AGRO`, `Mifune Console`, `Brain`, `Hands`); minor pronoun dependence on `lines 37,72` and no `<figcaption>` on the non-overflowing Mermaid diagram.
+C6: 0.930 — Copyable code blocks, responsive table/Mermaid wrappers with light/dark palettes, reading-time badge, `44px+` touch targets, and reduced-motion safety; `MermaidDiagram.tsx:214-226` lacks an accessible label when not overflowing and the 7-item TOC sits above a short ~3-min post.
+C7: 0.930 — Crisp 2–4 sentence paragraphs, clear section signposts, clean table/diagram pacing, and all internal links resolve; minor staccato noun repetition remains in `lines 55-57`.
+C8: 0.920 — Four curated in-article `### Related reading` links (`lines 102-107`) plus template "Keep reading" cards and "Next steps" strip; `getRelatedPosts()` (`src/lib/posts.ts:162-185`) can duplicate links already shown immediately above in `### Related reading`.
+C9: 1.000 — All Post 10 flaw-register citations (`P10-1`–`P10-4`, `ED-11` in `.agro/tasks/blog-grade-loop/flaw-register.md:194-209`) match `posts/four-words-multi-agent.md` and `src/app/blog/[slug]/page.tsx:170-172` at `67c84a3`.
+C10: 0.940 — `flaw-register.md:194-209` documents `P10-1`–`P10-4` with severities/locations and cleanly isolates operator-owned choices in `ED-11`; omits the minor `nodes.md:9` untrusted-code nuance and `dateModified` schema note.
+top_gaps:
+1. C2 — `posts/four-words-multi-agent.md:79` maps Mifune Console Brain/Hands cloud VMs under the **Sandbox** bullet without noting `content/docs/console/nodes.md:9`'s warning that a Console VM is not a sandbox for untrusted code.
+2. C6 — `src/components/ui/MermaidDiagram.tsx:214-226` omits an accessible diagram label/caption when the SVG does not overflow, and `src/app/blog/[slug]/page.tsx:241-266` renders a 7-item "On this page" TOC above a short ~3-minute post.
+3. C1 — `posts/four-words-multi-agent.md:10-12` places the `2026-10-08` Open Harness rename note ahead of the opening whiteboard hook (operator-owned decision `ED-11`).
+citation_errors: none

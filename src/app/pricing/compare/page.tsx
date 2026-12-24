@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import CompareTable, {
@@ -130,6 +131,16 @@ export default function ComparePage() {
               Pick a workload to see this month&apos;s cost on Mifune Console
               and {countWord(alternatives.length)} alternatives.
             </p>
+            <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <ConsoleStartButton link={consoleStartLink()} />
+              <Link
+                href="/pricing#node-pricing-heading"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 py-3 text-center font-montserrat text-base font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Estimate your month
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -225,8 +236,14 @@ export default function ComparePage() {
               ))}
             </ul>
             <PublishedTerms rows={scenarios[0].rows} />
-            <div className="mt-10">
-              <ConsoleStartButton link={consoleStartLink()} variant="secondary" />
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <Link
+                href="/pricing#node-pricing-heading"
+                className={docsLinkClassName}
+              >
+                Estimate a custom fleet on /pricing{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </section>

@@ -1,7 +1,7 @@
 ---
 title: "Containers, microVMs, and VMs: where should an AI agent actually run?"
 date: "2026-06-07"
-excerpt: "I spent last week on one question: should a Firecracker microVM replace the container that runs AGRO agents? The answer is no, and the question gives a clean way to reason about isolation for each agent platform."
+excerpt: "Should a Firecracker microVM replace the container that runs AGRO agents? No, and that question gives a clear way to compare agent isolation."
 categories: ["AGRO", "Agents", "Docker", "Firecracker", "Security"]
 coverImage: "/blog/containers-microvms-vms/cover.png"
 authors: ["ryan"]
@@ -13,7 +13,9 @@ authors: ["ryan"]
 
 AGRO runs each coding agent inside a Docker container. The agent can thrash around in the sandbox and never touch your laptop. The question "container or full VM?" had a settled answer: the container wins. Last week, I researched the next contender. Should a Firecracker **microVM** *replace* the container under the agent?
 
-The honest answer was no. The microVM is not weak. Firecracker exists for a job that AGRO does not do yet: untrusted agents for many tenants on shared hardware. For the job that AGRO does, the microVM fits worse. The research made the case for the container as the default even stronger. A microVM takes away the instant, live-editable sandbox that you get when you point the harness at a repo. The research also made me lay out three ways to box in an AI agent. The three boxes are a full VM, a container, and the microVM between the two. Here is the whole mental model.
+The honest answer was no. Firecracker is not weak—it exists for a job AGRO does not do yet: untrusted agents for many tenants on shared hardware. For the job AGRO does today, a microVM fits worse.
+
+The research made the case for containers as the default even stronger. A microVM takes away the instant, live-editable sandbox you get when you point the harness at a repo. It also forced me to lay out all three ways to box in an AI agent—a full VM, a container, and the microVM between them. Here is the whole mental model.
 
 ## Two axes, three boxes
 
@@ -57,14 +59,16 @@ A container is the opposite bet. A container has no second kernel and no emulate
 - **cgroups**: the process gets bounded CPU and memory.
 - **seccomp and AppArmor**: the kernel denies dangerous syscalls.
 
-A container has no hardware to emulate and no OS to boot. So a container starts in milliseconds and adds almost no memory overhead. You pack hundreds of containers on a host. For a coding agent, one feature matters most: you can **bind-mount your working directory straight in**. The agent edits files, and you see each edit instantly in your editor. No sync layer sits between the agent and you. AGRO uses this feature. On the host, `agro sandbox install docker --checkout <dir>` bind-mounts your checkout at `/home/sandbox/harness` ([`.devcontainer/docker-compose.yml`](https://github.com/mifunedev/agro/blob/v0.18.1/.devcontainer/docker-compose.yml)). An opt-in setting also passes the host Docker socket through, so the agent can run its own containers.
+A container has no hardware to emulate and no OS to boot. So a container starts in milliseconds and adds almost no memory overhead. You pack hundreds of containers on a host. For a coding agent, one feature matters most: you can **bind-mount your working directory straight in**. The agent edits files, and you see each edit instantly in your editor. No sync layer sits between the agent and you. AGRO uses this feature. The `checkout` field in `agro.json` bind-mounts your host checkout at `/home/sandbox/harness` ([`.devcontainer/docker-compose.yml`](https://github.com/mifunedev/agro/blob/v0.18.1/.devcontainer/docker-compose.yml)). An opt-in setting also passes the host Docker socket through, so the agent can run its own containers.
 
 The weak point is the shared kernel. A container is a fence, not a wall. Two specific cracks matter:
 
 - **The socket is root**. The `access.dockerSocket` setting in `agro.json` mounts `/var/run/docker.sock`, so the agent can build and run containers. The setting is off by default. A process with that socket can `docker run` a privileged container that mounts the host's `/`. That one command gives root on your machine.
 - **A kernel bug is a host bug.** Each container shares the host kernel. So one kernel CVE or one seccomp bypass hits the host directly. No second boundary stands behind the first boundary.
 
-People recoil at those cracks and miss one point. **For the real job of AGRO, neither crack is a problem**. You run *your own* agent, on *your own* machine, against *your own* code. The threat is not a malicious attacker. The threat is a confused agent that runs `rm` on the wrong directory, and the container contains that mistake completely. Kernel-grade isolation buys nothing here. The isolation costs you the live bind-mount, the instant boot, and the Docker passthrough. Those three features make the sandbox pleasant to use. For this use case, the container is not a compromise. The container is the right answer.
+People recoil at those cracks and miss one point: **for the real job of AGRO, neither crack is a problem**. You run *your own* agent, on *your own* machine, against *your own* code. The threat is not a malicious attacker. The real threat is a confused agent that runs `rm` on the wrong directory, and the container contains that mistake completely.
+
+Kernel-grade isolation buys nothing here. Kernel-grade isolation costs you the live bind-mount, instant boot, and optional Docker passthrough that make the sandbox pleasant to use. For this use case, the container is not a compromise. The container is the right answer.
 
 The trust assumptions break only when one assumption flips: the code is not yours, or the machine is not only yours.
 
@@ -72,7 +76,9 @@ The trust assumptions break only when one assumption flips: the code is not your
 
 AWS built [Firecracker](https://firecracker-microvm.github.io/) for that flip. Firecracker is the VMM behind AWS Lambda and Fargate. On that platform, Amazon runs millions of functions from strangers on shared hardware. One function must never reach another function.
 
-A Firecracker **microVM** is a real virtual machine. The microVM has its own kernel and a hardware boundary that KVM enforces. The microVM has the strong wall from the VM section. But the microVM drops each feature that made the VM slow. The microVM has no BIOS, no PCI, and no legacy device emulation. The guest gets a minimal set of `virtio` devices (a network interface, a block device, and a vsock pipe) and little else. The result is a VM that **boots in about 125 milliseconds and adds under 5 MB of memory overhead**. These numbers are container-class numbers behind a VM-class boundary. A `jailer` wraps the host-facing VMM process in its own cgroups, namespaces, chroot, and seccomp filter. So even a compromised hypervisor has another fence around it.
+A Firecracker **microVM** is a real virtual machine with its own kernel and a hardware boundary enforced by KVM. It keeps the strong wall from the full VM, but drops everything that made VMs slow: no BIOS, no PCI, and no legacy device emulation. The guest gets a minimal set of `virtio` devices (a network interface, a block device, and a vsock pipe) and little else.
+
+The result **boots in about 125 milliseconds and adds under 5 MB of memory overhead**—container-class numbers behind a VM-class boundary. A `jailer` wraps the host-facing VMM process in its own cgroups, namespaces, chroot, and seccomp filter, so even a compromised hypervisor has another fence around it.
 
 The microVM boundary closes exactly the cracks that the container left open. A separate kernel stops a guest kernel exploit at the KVM wall, before the exploit reaches the host. The microVM tier would not mount the Docker socket, so the root escape disappears. One VM per tenant means that a runaway agent of one tenant cannot read the memory or files of another tenant.
 
@@ -82,9 +88,9 @@ The microVM is not free. Most of my research went into a list of the costs:
 - **You need bare metal.** Firecracker requires `/dev/kvm`. Most standard cloud VMs do not expose nested virtualization. So the microVM tier needs a bare-metal host (Equinix, Hetzner dedicated, or an AWS `*.metal` machine). The cheap VPS that a hobbyist already has does not qualify.
 - **The microVM does not fix every risk.** A microVM walls off the kernel. A microVM does nothing about a poisoned base image. Supply-chain trust is a separate problem on each row of the table below.
 
-## So which box?
+## How to choose: VM, container, or microVM
 
-| | Full VM | Container | microVM |
+| Dimension | Full VM | Container | microVM |
 |---|---|---|---|
 | Isolation wall | Hardware (own kernel) | Shared kernel + namespaces | Hardware (own minimal kernel) |
 | Boot | Seconds–minutes | Milliseconds | ~125 ms |
@@ -121,14 +127,30 @@ flowchart TB
 
 ## Where this leaves AGRO
 
-AGRO stays on a container. That choice is deliberate, not a default that I never questioned. AGRO centers on one developer, in a terminal, who runs a trusted agent against their own code. For that case, the container is the best box on the board. The container is instant, live-editable, and full-powered. The container also contains the only failure mode that shows up in practice.
+AGRO stays on a container. That choice is deliberate, not an unexamined default. AGRO centers on one developer, in a terminal, running a trusted agent against their own code. For that case, a container is the best box on the board. A container is instant, live-editable, and full-powered, and contains the only failure mode that shows up in practice.
 
-The microVM does not replace the container. The microVM is an **added isolation tier** for the case where the trust assumption flips, for example untrusted agents. Since this post, AGRO lists MicroSandbox in its runtime catalog as a planned microVM runtime. `agro sandbox install microsandbox` still exits with an error, and no configuration field selects a runtime other than Docker. See [Runtimes Overview](/docs/agro/runtimes/overview). A microVM that breaks live editing must earn its place against each feature that the container already gives for free. The principle stays clear: pick the box that matches the threat. For the threat that most people have, the container wins.
+The microVM does not replace the container. The microVM is an **added isolation tier** for the case where the trust assumption flips, for example untrusted agents. AGRO runs on a Docker container. Docker is the only provisionable runtime, and no configuration field selects another runtime. See [Runtimes Overview](/docs/agro/runtimes/overview). A microVM that breaks live editing must earn its place against each feature that the container already gives for free. The principle stays clear: pick the box that matches the threat. For the threat that most people have, the container wins.
 
 ## Where to run it
 
-This post sets one more axis aside on purpose: *where the container runs*. Isolation is the box around the agent. The host is the machine under that box. The two choices are independent. Your laptop is the fastest way to start, and the best first move. On the laptop, run `agro sandbox install docker`. Then install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker as its only dependency. Move the same sandbox to that VM. The agent then keeps working on a long task with your laptop lid shut. The agent survives a reboot, and you can reach the agent from each machine that you SSH in from. Note the role of the VM here. The VM is the *host that runs Docker*, not a per-agent isolation wall. The word is the same as for the heavy box above, but the job is the opposite. The container is still the box. The VM only keeps the box powered on.
+This post sets one more axis aside on purpose: *where the container runs*. Isolation is the box around the agent. The host is the machine under that box. The two choices are independent. Your laptop is the fastest way to start, and the best first move. On the laptop, run `agro hands create --provider docker --name <name> --docker-socket`. Then install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker as its only dependency. Move the same sandbox to that VM. The agent then keeps working on a long task with your laptop lid shut. The agent survives a reboot, and you can reach the agent from each machine that you SSH in from. Note the role of the VM here. The VM is the *host that runs Docker*, not a per-agent isolation wall. The word is the same as for the heavy box above, but the job is the opposite. The container is still the box. The VM only keeps the box powered on.
 
-## Try it
+If you do not want to manage that always-on VM yourself, [Mifune Console](https://console.mifune.dev) runs managed **Brain** and **Hands** nodes for AGRO ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
 
-The container sandbox is open source today. Start at the [installation guide](/docs/agro/installation) or the [quickstart](/docs/agro/quickstart). Create a sandbox, install a coding harness, and watch an agent work in a box that starts in seconds. Research on the microVM tier continues in the open. The trade-offs above are the reason that the microVM is a tier and not a replacement.
+## Try it and where to go next
+
+The container sandbox is open source today. Install AGRO on your host and spin up a Docker sandbox in seconds:
+
+```bash
+curl -fsSL https://mifune.dev/install.sh | bash
+agro hands create --provider docker --name <name> --docker-socket
+```
+
+Follow the [installation guide](/docs/agro/installation) or the [quickstart](/docs/agro/quickstart) to install a coding harness and watch an agent work. If you prefer hosted always-on nodes, start with [Mifune Console](https://console.mifune.dev) and review [Mifune Console pricing](/pricing). Research on a future microVM tier continues in the open, and the trade-offs above are why it stays an added tier rather than a replacement.
+
+### Related posts
+
+- [Getting started with AGRO](/blog/agro-getting-started)
+- [Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth)
+- [The Brain and Hands model for coding agents](/blog/coding-agent-brain-and-hand)
+- [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)

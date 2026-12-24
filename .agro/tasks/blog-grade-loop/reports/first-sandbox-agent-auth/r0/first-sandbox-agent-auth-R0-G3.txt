@@ -1,0 +1,17 @@
+grader: first-sandbox-agent-auth-R0-G3
+score: 0.698
+C1: 0.780 — Direct, authentic opening states the 3-step roadmap quickly, but leaves the durable-auth benefit implicit above the fold and sets a misleading expectation that a second sandbox inherits logins.
+C2: 0.850 — Current AGRO CLI verbs, image path, and single /home/sandbox mount are accurate with zero docs-drift, but line 151 tells readers to run codex even though Step 3 never installs it, and line 236 loosely says the image changes "the tools".
+C3: 0.550 — Post links to seven /docs/agro/* pages and has the template footer CTA, but completely omits Mifune Console (12 free hours, no card, $10+ Pay-As-You-Go, /pricing) and the self-host curl install path in the body.
+C4: 0.780 — Template JSON-LD, canonical URL, valid coverImage, normalized authors: ["ryan"], and h1-to-h3 hierarchy are clean, but the frontmatter excerpt is 190 chars (exceeding 120–160) and there are no internal blog or pricing links.
+C5: 0.680 — Declarative prose and clear h2/h3 headings use canonical AGRO terminology, but the post lacks structured AEO reference tables (credential paths, isolation modes) and omits Mifune Console, Brain, and Hands entity context.
+C6: 0.940 — Shared template delivers copyable code blocks, reading time, ul TOC, 44px+ touch targets, overflow safety, and light/dark contrast; only minor post-level visual clutter from a 12-line warning blockquote and unformatted line 218 warning.
+C7: 0.720 — Short STE-style sentences and strong code examples aid scanning, but five repeats of "image contains no agent CLI", repeated ~/.local explanations, duplicate hermes install snippet, and retroactive July 2026 patches add friction.
+C8: 0.700 — Shared template renders "Keep reading" related posts and the Next steps strip, but the article body ends abruptly on line 238 with no closing next-step section or cross-links to sequel posts or /pricing.
+C9: 0.350 — Shared template entries in flaw-register.md are grounded, but first-sandbox-agent-auth has no section or SHA-pinned current-state citations in flaw-register.md yet.
+C10: 0.200 — Shared template flaws are logged, but none of first-sandbox-agent-auth's P1/P2 flaws or open operator editorial decisions (2026-10-08 banner and July 2026 historical callouts) are called out in flaw-register.md yet.
+top_gaps:
+1. C3 — Add contextual onboarding bridges in the article body for self-hosted AGRO (curl install + Quickstart) and Mifune Console (12 free hours, no card, Pay-As-You-Go from $10, /pricing) at natural decision points.
+2. C10 — Add a first-sandbox-agent-auth section to flaw-register.md logging all P1/P2 flaws with exact locations and separating autonomous fixes from operator editorial choices (retaining vs. rewriting the 2026-10-08 update note and July 2026 callouts).
+3. C9 — Ground every first-sandbox-agent-auth flaw-register claim with exact file:line ranges pinned to the target commit SHA.
+citation_errors: none

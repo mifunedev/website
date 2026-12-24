@@ -1,0 +1,17 @@
+grader: coding-agent-brain-and-hand-R1-G7
+score: 0.948
+C1: 0.940 — Strong opening hook and clear Brain/Hand mental model above the fold; paragraph 2 is slightly dense (94 words) packing RAM isolation, lifecycle, and migration preview together.
+C2: 0.950 — All `agro hands` CLI commands, persistent/disposable rules, `12 free hours`, and `$10` PAYG copy match repo docs with zero drift; calling Hands "sandbox VMs" is slightly loose relative to `nodes.md:9`.
+C3: 0.940 — Natural mid-article doc links and dual hosted/self-host closing section (`12 free hours`, `$10` PAYG, `curl`), though closing CTA omits a direct link to Mifune Console or `/docs/console/getting-started`.
+C4: 0.980 — Valid frontmatter (`150`-char excerpt, `authors: ["ryan"]`, verified `coverImage`), canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `<h1>`→`<h2>` hierarchy, and descriptive internal links.
+C5: 0.920 — Declarative opening definition, 5-row canonical comparison table, and numbered steps extract cleanly, but lowercase `brain`/`hand` drift and speculative phrasing on lines 62–64 reduce quotability.
+C6: 0.960 — High-contrast light/dark typography and Mermaid palettes, serialized `DOMParser`-normalized SVGs, copyable code blocks, reading time, 4-item TOC, `44px+` touch targets, and reduced-motion safety; non-overflowing Mermaid figures lack accessible labels.
+C7: 0.920 — Clear signposting, concise examples, and valid links throughout, with two denser paragraphs (lines 12 and 64) that slightly slow mobile scanning.
+C8: 0.980 — Curated "Keep reading" related posts, "Next steps" strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`), and contextual cross-links to related posts and docs provide clear continuity.
+C9: 0.970 — All Post 2 file and line citations in `flaw-register.md` match commit `4782d4ae` accurately; `T-3` omits line numbers and a commit SHA.
+C10: 0.930 — Flaw register logs `T-3` (`P0`) and `P2-1`–`P2-5` (`P1`/`P2`) with locations and cleanly isolates `ED-3` for operator review, omitting minor notes on "sandbox VM" wording and Mermaid figure accessibility.
+top_gaps:
+1. C5 — Mixed `Brain`/`Hands` casing in body prose and speculative first-person phrasing in lines 62–64 reduce out-of-context AI quotability.
+2. C7 — Paragraphs on line 12 (94 words) and line 64 (107 words) are denser than surrounding sections and would scan faster split or tightened.
+3. C3 — Closing `## Start with Brain + Hands` links `/pricing` and docs but lacks a direct launch link to Mifune Console or `/docs/console/getting-started`.
+citation_errors: none

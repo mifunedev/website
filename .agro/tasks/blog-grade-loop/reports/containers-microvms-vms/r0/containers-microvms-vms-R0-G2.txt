@@ -1,0 +1,17 @@
+grader: containers-microvms-vms-R0-G2
+score: 0.631
+C1: 0.820 — Strong title, excerpt, and opening thesis answer the container-vs-microVM question immediately, though line 16 is a dense 125-word paragraph with repetitive phrasing.
+C2: 0.750 — Passes check:docs-drift with accurate Docker/Firecracker mechanics and CLI flags, but line 126 claims MicroSandbox is listed in AGRO's runtime catalog while current AGRO docs/runtimes/overview.md lists Docker only, and line 60 links an older v0.18.1 tag.
+C3: 0.450 — Body links only /docs/agro/installation and /docs/agro/quickstart at line 134, omits the self-host curl install command, and completely misses bridging the always-on VM section (line 130) to Mifune Console (12 free hours, no card, Pay-As-You-Go from $10, /pricing).
+C4: 0.650 — Valid frontmatter, coverImage, author, JSON-LD, and clean H1→H2 hierarchy, but excerpt (line 4) is 212 chars (above 120–160 target) and the body has only 3 internal links with none to /pricing or sibling posts.
+C5: 0.650 — Comparison table (lines 87–95) and decision tree (lines 99–114) are quotable, but canonical Mifune Console/Brain/Hands entity names are absent and several headings/sentences rely on context-dependent pronouns.
+C6: 0.880 — Shared template delivers high-contrast typography, reading time, On-this-page TOC, light/dark Mermaid rendering, and 44px+ touch targets, but CLI commands (lines 60, 130) are inline rather than copyable code blocks and the table's first header cell (line 87) is blank.
+C7: 0.650 — Logical flow and clean links, but several unbroken 110–160-word paragraphs (lines 16, 60, 75, 126, 130) and repetitive noun openers ("The microVM", "The container") slow scanning.
+C8: 0.650 — Template surfaces Keep reading cards and Next steps strip, but the article body contains zero cross-links to related posts (such as /blog/coding-agent-brain-and-hand or /blog/agro-getting-started).
+C9: 0.250 — Template entries in flaw-register.md are grounded, but Post 8 has zero pinned-SHA citations in flaw-register.md and line 126 has a drifted runtime-catalog claim.
+C10: 0.100 — flaw-register.md has no Post 8 section logging verified P0/P1/P2 flaws or separating autonomous fixes from operator-owned editorial decisions (update banner, first-person voice).
+top_gaps:
+1. C3 — posts/containers-microvms-vms.md:130-134 omits any contextual Mifune Console bridge (12 free hours, no card, Pay-As-You-Go from $10, /pricing) at the always-on VM decision point and omits the self-host curl install command.
+2. C10 — .agro/tasks/blog-grade-loop/flaw-register.md:1-152 has no Post 8 (containers-microvms-vms) section logging verified flaws with severity or open operator-owned editorial decisions.
+3. C9 — .agro/tasks/blog-grade-loop/flaw-register.md:1-152 lacks pinned-SHA citations for Post 8, and posts/containers-microvms-vms.md:126 states AGRO lists MicroSandbox as a planned runtime in its catalog despite current AGRO docs/runtimes/overview.md:41-52 listing Docker only.
+citation_errors: posts/containers-microvms-vms.md:126 (claims AGRO lists MicroSandbox in its runtime catalog as a planned microVM runtime; current AGRO docs/runtimes/overview.md:41-52 lists Docker as the only runtime); .agro/tasks/blog-grade-loop/flaw-register.md has no Post 8 entries to verify.

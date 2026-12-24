@@ -1,0 +1,36 @@
+grader: R1-G4
+score: 0.877
+C1: 0.910 — Above-the-fold copy on /, /pricing, /services, and /blog clearly communicates dedicated cloud VMs, auto-pause, BYO harnesses, and self-host/managed paths, with minor room to sharpen the /blog H1 and surface self-host/BYO cues on /services and /blog.
+C2: 0.920 — Interactive previews (ConsoleHeroPreview, BrainAndHandsGraphic, PricingMeterPreview, SupportScopePreview, OpenSourceShowcase, HarnessCardsGrid) clearly teach the model with explicit vCPU/RAM/SSD/$/hr units and scoped $56/mo 8 GB cap labels, though only one node in ConsoleHeroPreview toggles state.
+C3: 0.900 — Primary/secondary CTA hierarchy, 3-stage onboarding cues, /pricing/compare hero CTA, /blog/[slug] CTASection, and CTASection self-link suppression remove dead-ends, leaving /docs/agro/harnesses/overview without an in-page next-step CTA and closed-beta vs. short-access-review wording still split.
+C4: 0.950 — Hourly rates, monthly estimates, $0 queued/building time, 3 free paused days/mo, $56/UTC month 8 GB cap, spend alerts, SSH key rules, and competitor trade-offs stay aligned with cloud-pricing.ts and pricing-copy.ts across all routes.
+C5: 0.910 — Unique titles, canonicals, OG/Twitter tags, BreadcrumbList on /docs/*, Blog/CollectionPage JSON-LD on /blog, archived-post sitemap filtering, and Next.js Links are in place; agroSoftwareSchema uses SoftwareSourceCode instead of SoftwareApplication and areaServed remains US pending operator confirmation.
+C6: 0.910 — public/llms.txt and public/llm.txt now share the canonical 12-harness list from src/config/harnesses.ts, split billing rules into declarative bullets, align SSH key rules, and include /services and /docs/agro/harnesses/overview, though the Brain-and-hands and free-tier paragraphs remain dense multi-sentence blocks.
+C7: 0.880 — Global CSS heading scoping, light-mode contrast on /blog/[slug], reduced-motion handling, and 44px touch targets are widely applied, but OpenSourceShowcase repo buttons and /blog/[slug] author/archived links still fall below min-h-11 or omit focus-visible rings.
+C8: 0.900 — Prose is concise, active, and scannable with the /pricing auto-pause duplication removed, leaving only two dense paragraphs in public/llms.txt and light free-tier repetition across /pricing sections.
+C9: 0.350 — Most claims in flaw-register.md cite ff8e05a accurately, but three decision-bearing line citations are wrong (services/page.tsx:206-209 is 40+ lines off; generate-llm-txt.mjs:80 and :103 point to a heading and URL bullet instead of the harness and billing lines) plus three off-by-1-to-2 line drifts.
+C10: 0.900 — flaw-register.md follows the P0/P1/P2 protocol thoroughly and cleanly separates applied autonomous fixes from five open operator decisions, missing only the remaining touch-target/focus-ring gaps in OpenSourceShowcase and /blog/[slug] and the missing in-page docs CTA.
+top_gaps:
+1. C9 — Fix inaccurate ff8e05a line citations in .agro/tasks/website-launch-design/flaw-register.md (services/page.tsx:163-165 instead of 206-209; generate-llm-txt.mjs:84 and :107 instead of :80 and :103; blog/[slug]/page.tsx:39 instead of :37; docs/layout.tsx:13 instead of :12; docs/[[...slug]]/page.tsx:51-60 instead of :46-58).
+2. C3 — Add an in-page next-step conversion block (Start free + self-host install) to /docs/agro/harnesses/overview and resolve the closed-beta vs. short-access-review terminology split once operator-approved.
+3. C1 — Tighten the /blog H1 ("Notes from the agent runtime.") into plainer benefit-led wording and ensure first-time visitors landing on /services or /blog immediately see the BYO-harness and Apache-2.0 self-host distinction.
+citation_errors: .agro/tasks/website-launch-design/flaw-register.md cites scripts/generate-llm-txt.mjs:80 for the 10-harness list (actual at ff8e05a is line 84; line 80 is "## Category and value"); scripts/generate-llm-txt.mjs:103 for the paid-node SSH key rule and ~350-word billing paragraph (actual at ff8e05a is line 107; line 103 is "- Mifune Console: https://console.mifune.dev"); src/app/services/page.tsx:206-209 for supportStartPath plain text (actual at ff8e05a is lines 163-165; lines 206-209 are the support-area card Icon and step badge); minor off-by-1/2 drifts at src/app/blog/[slug]/page.tsx:37 (actual line 39), src/app/docs/layout.tsx:12 (actual line 13), and src/app/docs/[[...slug]]/page.tsx:46-58 (actual lines 51-60).
+
+flaws:
+- **Severity:** `P1`
+- **Route & viewport:** `/docs/agro/harnesses/overview` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/app/docs/[[...slug]]/page.tsx:39-55` renders `<HarnessCardsGrid />` and MDX docs with no in-page conversion CTA (only header nav links in `src/app/docs/layout.tsx`).
+- **User / conversion impact:** Visitors arriving from search or hero harness links who finish checking harness compatibility have no direct in-page step to start free on Console or copy the self-host install command.
+- **Recommended fix:** Add a compact post-grid or bottom-of-page callout on `/docs/agro/harnesses/overview` linking to `Start free` (`console.mifune.dev`) and `/pricing`. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/` and `/blog/[slug]` (mobile `375px` & keyboard navigation, light & dark)
+- **Observed flaw:** `src/sections/OpenSourceShowcase.tsx:125` renders interactive repo selector buttons with `py-2.5` (below `min-h-11`), and `src/app/blog/[slug]/page.tsx:114-127,147-152` renders author external links and the archived-post `<Link>` without `min-h-11` or `focus-visible:ring-2`.
+- **User / conversion impact:** Slightly cramped mobile tap targets and inconsistent keyboard focus indicators compared to the rest of the site.
+- **Recommended fix:** Add `min-h-11` to `OpenSourceShowcase` repo buttons and add `min-h-11` + `focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus` to author and archived-notice links in `src/app/blog/[slug]/page.tsx`. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/llms.txt` (AI answer engines)
+- **Observed flaw:** `scripts/generate-llm-txt.mjs` still emits two ~140-word multi-sentence paragraphs for Auto-pause/Brain-and-hands and the personal free tier in `public/llms.txt`.
+- **User / conversion impact:** Dense paragraphs reduce verbatim quote accuracy for AI answer engines compared to the newly bulleted Console billing rules above them.
+- **Recommended fix:** Split the Auto-pause, Brain-and-hands, and Personal free tier facts into labeled single-fact bullets matching the billing section format. Autonomous fix.

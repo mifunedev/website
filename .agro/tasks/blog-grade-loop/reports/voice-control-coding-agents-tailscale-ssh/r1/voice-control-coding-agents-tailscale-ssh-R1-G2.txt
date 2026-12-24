@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G2
+score: 0.934
+C1: 0.930 — Title, 155-char excerpt, and opening two paragraphs state the Brain/Hand RAM-isolation takeaway clearly, with only Grokbot left unglossed on first mention.
+C2: 0.970 — All CLI commands, n4 spec (2 vCPUs/4 GB RAM), Console Connect UI paths, 12 free hours, and $10 Pay-As-You-Go rules match the pinned docs with zero monthly-plan drift.
+C3: 0.940 — Body links naturally to self-hosting (curl + docs/blog) and Mifune Console evaluation (12 free hours, /pricing) at mid-post and closing decision points, though it omits a direct Console sign-up link in prose.
+C4: 0.960 — Frontmatter (155-char excerpt, valid date/coverImage), canonical URL, BlogPosting + BreadcrumbList JSON-LD, H1→H2→H3 hierarchy, and descriptive internal links are all valid.
+C5: 0.910 — Canonical entity names, numbered H3 setup steps, and the 4-row Local vs. Mifune Console table support clean extraction, though the closing try-it-yourself paragraph lacks its own H2 heading.
+C6: 0.920 — Template provides max-w-4xl measure, reading time, On this page TOC, 44px+ copyable code blocks, and overflow-safe tables/images, while MermaidDiagram.tsx still hardcodes a dark slate-950 card in light mode.
+C7: 0.910 — Short paragraphs, diagrams, and code blocks scan cleanly, with minor density in line 50 and middot-separated trailing reference clusters on lines 35 and 37.
+C8: 0.960 — Page combines 3 in-body related blog links, 3 docs links, a 3-card Keep reading section, and a Next steps bar covering docs, pricing, services, and blog.
+C9: 0.880 — Every Post 1 and console/connect.md line citation in flaw-register.md matches ce68280 accurately, but template rows T-1–T-3 omit line ranges and the register does not pin the ce68280 SHA explicitly.
+C10: 0.930 — Flaw register categorizes P1/P2 fixes and separates operator-owned editorial choices (ED-1, ED-2), omitting only minor remaining P2 polish items.
+top_gaps:
+1. C6 — MermaidDiagram.tsx hardcodes theme="dark" and bg-slate-950 in light mode, causing a visual contrast jump.
+2. C5 — The closing try-it-yourself summary and onboarding CTA share the failing-build walkthrough section instead of having a dedicated quotable H2 heading.
+3. C7 — Line 50 packs five sentences before the bash commands, and lines 35 and 37 end with middot-separated trailing link clusters.
+citation_errors: none

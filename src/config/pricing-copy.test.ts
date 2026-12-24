@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  alwaysOnCardCopy,
   autoPausedBrainExample,
   autoPausedBrainExampleSentence,
   billingLimits,
@@ -125,14 +126,14 @@ test("the auto-paused brain example computes the always-on, running, and paused 
     runningHours: 120,
     pausedHours: 610,
     freePausedDays: 3,
-    alwaysOnUsd: 35.19,
-    autoPausedUsd: 8.36,
-    runningUsd: 5.78,
+    alwaysOnUsd: 32.85,
+    autoPausedUsd: 7.98,
+    runningUsd: 5.4,
     pausedDiskUsd: 2.58,
   });
   assert.equal(
     autoPausedBrainExampleSentence(),
-    "Example: a 4 GB brain that never pauses costs $35.19 a month. With auto-pause and 120 running hours, it costs $8.36: $5.78 running plus $2.58 paused disk after 3 free paused days.",
+    "Example: a 4 GB brain that never pauses costs $32.85 a month. With auto-pause and 120 running hours, it costs $7.98: $5.40 running plus $2.58 paused disk after 3 free paused days.",
   );
 });
 
@@ -282,6 +283,7 @@ test("the pricing description names auto-pause and the seat line after the first
 });
 
 function allCopy(monthlyPlans: boolean): string[] {
+  const alwaysOn = alwaysOnCardCopy();
   return [
     pricingPageDescription(monthlyPlans),
     ...pricingHeroStats(monthlyPlans).flatMap((stat) => [stat.value, stat.label]),
@@ -297,6 +299,20 @@ function allCopy(monthlyPlans: boolean): string[] {
       ...card.bullets,
     ]),
     ...Object.values(paygCardCopy(monthlyPlans)).flat(),
+    alwaysOn.eyebrow,
+    alwaysOn.heading,
+    alwaysOn.summary,
+    alwaysOn.regionLabel,
+    alwaysOn.cta.label,
+    ...alwaysOn.tiers.flatMap((tier) => [
+      tier.label,
+      tier.specsSummary,
+      tier.price,
+      tier.cadence,
+      tier.comparison,
+      ...(tier.capNote ? [tier.capNote] : []),
+    ]),
+    ...alwaysOn.disclosures,
     ...billingMeter(monthlyPlans).flatMap((step) => Object.values(step)),
     ...billingLimits().flatMap((limit) => Object.values(limit)),
     supportStartPath(monthlyPlans),
@@ -343,7 +359,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
   });
   assert.deepEqual(pricingHeroStats(false), [
     { value: "$0", label: "Free tier, 12 free hours, no card" },
-    { value: "$35.19/mo", label: "4 GB node, 730 hours" },
+    { value: "$0.0301/hr", label: "Hourly Pay-As-You-Go, auto-pauses idle" },
     { value: "$10", label: "Prepaid credit, never expires" },
   ]);
   assert.equal(
@@ -405,4 +421,37 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
     billingSourcePhrase(true),
     "your plan credit or Pay-As-You-Go balance",
   );
+});
+
+test("alwaysOnCardCopy lists n4 and n8 tiers, break-even hours, and all pilot disclosures", () => {
+  const copy = alwaysOnCardCopy();
+  assert.deepEqual(
+    copy.tiers.map((tier) => ({
+      spec: tier.spec,
+      price: tier.price,
+      cadence: tier.cadence,
+      breakEvenHours: tier.breakEvenHours,
+    })),
+    [
+      { spec: "n4", price: "$25", cadence: "/mo", breakEvenHours: 556 },
+      { spec: "n8", price: "$39", cadence: "/mo", breakEvenHours: 517 },
+    ],
+  );
+  assert.match(copy.tiers[0].comparison, /~556h vs \$0\.0450\/hr/);
+  assert.match(copy.tiers[1].comparison, /~517h vs \$0\.0754\/hr/);
+  assert.match(copy.tiers[1].capNote ?? "", /\$56.*Pay-As-You-Go only/);
+
+  const joined = [copy.eyebrow, copy.summary, copy.regionLabel, ...copy.disclosures].join("\n");
+  assert.match(joined, /US East \(US-EAST-VA-1\)/);
+  assert.match(joined, /UTC calendar proration.*1st at 00:00 UTC/);
+  assert.match(joined, /\$0 in-place switch fee/);
+  assert.match(joined, /Settled wallet funds only/);
+  assert.match(joined, /Idle auto-pause is disabled.*no additional uptime SLA/);
+  assert.match(joined, /No automatic hourly fallback.*requires migration/);
+  assert.match(joined, /Intermittent-use workloads should stay on Pay-As-You-Go/);
+  assert.match(joined, /\$56 per UTC month running cap on 8 GB \(n8\) nodes applies to Pay-As-You-Go only/);
+
+  const section = plansSectionCopy(false);
+  assert.match(section.eyebrow, /Free tier.*Pay-As-You-Go.*Always On/);
+  assert.match(section.intro, /Always On/);
 });

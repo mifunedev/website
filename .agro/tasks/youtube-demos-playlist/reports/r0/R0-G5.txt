@@ -1,0 +1,17 @@
+grader: R0-G5
+score: 0.912
+C1: 0.970 — The goal, changed files, unchanged surfaces and exclusions are explicit, but they are spread over the Summary, Interface and Out of Scope sections.
+C2: 0.800 — More than 15 citations were checked and nearly all are accurate. The navigation citation omits the Console button that it claims, and the "no importer", CTA section and "no playlist URL" claims have no line range.
+C3: 0.950 — Three lenses, options A to D, seven placements, dissent with dispositions, unknowns, falsifiers and coverage limits are present. The "evaluators do not find the link" falsifier has no measure or threshold.
+C4: 0.890 — Stories are small, ordered, and name files and dependencies, with external labels. "Verify in browser using agent-browser skill" has no pass result, and US-002 gives no command to get or count links in the homepage HTML.
+C5: 0.980 — One module, exact code, a one-line diff, a duplicate grep, unset/valid/malformed behavior, and a rule against tests that pin the empty value are all stated.
+C6: 0.920 — Hidden state, guard limit, signed-out check, rollback and ordered YouTube steps are complete. The setup does not say how to handle uploads two and three, and the rollback has no detailed steps.
+C7: 0.870 — Insertion point, label, accessible name, attributes, icon, style and focus are exact. Narrow-screen behavior appears only as a no-overflow check, with no statement of the stacked column layout.
+C8: 0.930 — Tests map to all value classes, gates are named, and evidence covers both states, three widths, a path and a restore step. Screenshot file names and the theme for each capture are not defined.
+C9: 0.960 — Six decisions have defaults and timing, the playlist URL is included, and the spec states that none blocks the build stories. D3 and D5 affect the setup but say only "Before launch".
+C10: 0.900 — Names, values, stories and criteria agree across the files. The option comparison, guard limit, `llms.txt` reason and `socialIcons` rule repeat in `council.md` and `prd.md`.
+top_gaps:
+1. C2 — Correct the navigation citation to include the Console button (`src/components/nav/TopNavBar.tsx:132`), and add line ranges or a search command for the CTA section, "no importer" and "no playlist URL" claims.
+2. C4 — Replace "Verify in browser using agent-browser skill" with a binary observation, and give the exact command that fetches the homepage HTML and counts the link.
+3. C7 — State the narrow-screen layout: the row stacks in a column below `sm`, with the full-width Console button first and the demos link last.
+citation_errors: `council.md` cites `src/components/nav/TopNavBar.tsx:18-40` for "five links and a solid Console button"; those lines show the five links but not the button, which is at line 132 (and 219). No other error found in the citations checked.

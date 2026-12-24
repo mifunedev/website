@@ -1,0 +1,30 @@
+grader: R3-G5
+score: 0.960
+C1: 0.960 — Above-the-fold copy on `/`, `/pricing`, `/services`, and `/blog` states dedicated VMs, idle auto-pause, BYO subscription, and Apache-2.0 self-hosting clearly; `/pricing` hero could name BYO harness explicitly alongside BYO AI account.
+C2: 0.970 — All interactive previews (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `SupportScopePreview`, `OpenSourceShowcase`, `HarnessCardsGrid`, `FleetCalculator`) label hardware/units (`vCPU`, `GB RAM`, `GB SSD`, `/hr`) explicitly and respond immediately.
+C3: 0.940 — Primary and secondary CTAs are consistent and free of self-links or dead-ends across all routes, but `/pricing/compare` still uses "closed-beta application" (open operator decision #5), `buyCreditLink()` is verbose on mobile (decision #4), and `/docs/agro/harnesses/overview` Next Steps omits the short-review and `$10` PAYG upgrade stages.
+C4: 0.980 — All hourly rates, monthly estimates, `$0` queued/building time, `3 free paused days/mo`, `8 GB` `$56/UTC month` ceiling, spend alerts, auto top-up limits, and zero per-seat fees derive from `@mifunedev/pricing` and `pricing-copy.ts`, paired with `FleetCalculator` and honest `/pricing/compare` trade-offs.
+C5: 0.960 — Every evaluated route defines unique title, description, canonical, OG/Twitter tags, valid JSON-LD (`Service`, `SoftwareSourceCode`, `FAQPage`, `BreadcrumbList`, `CollectionPage`/`Blog`, `BlogPosting` with `post.authors`), clean heading hierarchy, and filtered `sitemap.ts`; `organizationSchema()` still emits `areaServed: "US"` (open operator decision #2).
+C6: 0.950 — `public/llms.txt` and `public/llm.txt` are emitted identically with atomic declarative bullets, shared 12-harness inventory (`src/config/harnesses.ts`), and aligned paid-node SSH key rules; a few `faqs.ts` answers still start with context-dependent shorthand ("Yes,", "Not for the free tier.").
+C7: 0.950 — `min-h-11` (`44px`) targets, visible `focus-visible:ring-2` rings, `prefers-reduced-motion` guards, scoped `.blog-content` headings, light-mode `text-oh-accent` contrast, and valid OG fallback images are in place across primary routes.
+C8: 0.940 — Sections carry distinct information in short declarative sentences with inline doc links; minor cross-section repetition remains in the `START_PATH_NOTE` / `compareStartPath` conversion summaries.
+C9: 1.000 — All current-state claims in `.agro/tasks/website-launch-design/flaw-register.md` cite `ff8e05a` file:line ranges, and a 25+ citation spot check verified every single one accurate.
+C10: 0.960 — `flaw-register.md` categorizes P0/P1/P2 flaws with route, viewport, impact, and concrete fixes while cleanly separating 5 open operator decisions; a few P2 entries bundle multiple components and omit the minor `/docs/agro/harnesses/overview` 3-stage cue gap.
+top_gaps:
+1. C3 — `/pricing/compare` still says "closed-beta application" vs "short access review" (operator decision #5), `buyCreditLink()` is long on narrow mobile viewports (operator decision #4), and `/docs/agro/harnesses/overview` Next Steps mentions `12 free hours` but omits the short access review and `$10` PAYG upgrade step.
+2. C1 — `/pricing` above-the-fold subheadline states "BYO AI account" without explicitly naming BYO harness compatibility, and the `/` self-hosted AGRO card sits near or below the fold on `375px` mobile.
+3. C6 — Several answers in `src/data/faqs.ts` begin with question-dependent lead-ins ("Yes,", "Not for the free tier.") rather than fully standalone declarative sentences, and `Antigravity` vs `Antigravity CLI` naming awaits operator confirmation (decision #3).
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/docs/agro/harnesses/overview` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/app/docs/[[...slug]]/page.tsx:66-70` states `12 free hours and no card required` in the Next Steps block, but omits the short access review and `$10` PAYG upgrade path shown on `/` and `/pricing`.
+- **User / conversion impact:** Docs visitors moving from harness selection to Console see an abbreviated onboarding journey compared to marketing pages.
+- **Recommended fix:** Add a short clause noting the short access review and Pay-As-You-Go credit from `$10` (autonomous fix, no operator decision needed).
+
+- **Severity:** `P2`
+- **Route & viewport:** `/pricing` (mobile `375px` & desktop `1440px`, light & dark)
+- **Observed flaw:** `src/app/pricing/page.tsx:332-334` states "Bring your own AI account — no token markup" without explicitly naming BYO harness compatibility above the fold.
+- **User / conversion impact:** Visitors landing directly on `/pricing` from search must scroll or visit `/` to confirm they can bring their own coding-agent harness (Claude Code, Codex, Pi, etc.).
+- **Recommended fix:** Tighten the hero subheadline to "Bring your own harness and AI account — no token markup." (autonomous fix, no operator decision needed).

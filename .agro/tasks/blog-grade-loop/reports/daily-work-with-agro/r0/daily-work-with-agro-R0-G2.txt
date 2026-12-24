@@ -1,0 +1,17 @@
+grader: daily-work-with-agro-R0-G2
+score: 0.721
+C1: 0.880 — Title, advisor/worker rule, and 7-step roadmap clearly state the workflow and takeaway above the fold, though the 189-character excerpt is slightly long.
+C2: 0.940 — All AGRO v0.24.0 skills, git worktree commands, Herdr CLI flags, and tmux boundaries are accurate with zero drifted pricing or retired CLI syntax.
+C3: 0.550 — Template footer CTA and intro/outro links to setup posts exist, but the article body lacks contextual bridges to Mifune Console (12 free hours, no card, Pay-As-You-Go from $10, /pricing) or self-host curl/docs.
+C4: 0.700 — Valid JSON-LD, canonical URL, cover image, and h1-to-h2 hierarchy, but excerpt is 189 characters (over 120–160) and legacy inline author frontmatter drops author.url in BlogPosting schema and byline.
+C5: 0.780 — Numbered how-to headings, advisor/worker definition, and 7-row summary table extract cleanly, but Mifune Console/Brain/Hands entity relationships and standalone declarative section openers are missing.
+C6: 0.690 — Shared template delivers copyable code, TOC, reading time, and 44px touch targets, but line 78 embeds raw <video autoplay muted loop preload="none"> without aria-label/fallback text, violating reduced-motion safety and repeating herdr-two-panes.png on line 80.
+C7: 0.850 — Short paragraphs, crisp commands, and clean links make scanning easy, with only minor repetition of "skill description reads" phrases and consecutive "The skill" sentences on line 82.
+C8: 0.820 — Template provides Keep reading cards and Next steps links, while the post's Read more section omits /blog/coding-agent-brain-and-hand, on-site /docs/agro/intro, and /pricing.
+C9: 0.400 — Shared template and prior-post citations in flaw-register.md match the pinned SHA, but posts/daily-work-with-agro.md has zero grounded current-state entries in flaw-register.md at 89b2348.
+C10: 0.200 — Shared template flaws T-1 to T-5 are recorded, but no post-specific P0/P1/P2 flaws or operator-owned editorial boundaries for daily-work-with-agro are logged in flaw-register.md yet.
+top_gaps:
+1. C3 — Add contextual onboarding bridges in the article body to Mifune Console (12 free hours, no card, Pay-As-You-Go from $10, /pricing, console.mifune.dev) and self-hosted AGRO (curl / /docs/agro/intro).
+2. C10 — Log all verified daily-work-with-agro flaws (autoplay video, 189-char excerpt, legacy author block, missing onboarding bridges, duplicate poster/image) and operator editorial boundaries in flaw-register.md.
+3. C6 — Fix the raw <video> at posts/daily-work-with-agro.md:78 to remove autoplay/loop, add controls, preload="metadata", aria-label, and fallback text, and resolve the duplicate herdr-two-panes.png image on line 80.
+citation_errors: none

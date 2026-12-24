@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G5
+score: 0.945
+C1: 0.950 — Clear title, 153-char excerpt, and concise 3-paragraph opening state the clean-host benefit, self-host vs. Console choice, and full lifecycle immediately; minor 1-line version banner sits above the hook.
+C2: 0.950 — All AGRO CLI commands, paths, and Console free-tier/PAYG figures match current product rules with zero drift; minor omission of the short closed-beta access review note and 0.18.1 screenshots (disclosed in ED-4).
+C3: 0.960 — Naturally bridges self-host (`npm`/`curl` + AGRO docs) and Mifune Console (`12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`) above the fold and in `Where to go next`.
+C4: 0.970 — Valid frontmatter, 153-char excerpt, normalized `authors: ["ryan"]`, verified cover/media assets, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, and clean `h1`→`h2` hierarchy.
+C5: 0.920 — Strong declarative definitions, canonical entity names, and 7-row host-vs-sandbox table; table jumps Steps 3–6, 8–10 and omits Step 2's CLI install command from standalone extraction.
+C6: 0.920 — Copyable code blocks, responsive `<video>` with `controls`/fallback and no autoplay, `44px+` touch targets, `<ul>` TOC, and overflow guards; 12-item TOC stays expanded and tall on 375px mobile.
+C7: 0.960 — Crisp STE-style prose, explicit host/sandbox step headings, lead-in sentences before every command block, and clear data-loss warning before `agro destroy`.
+C8: 0.980 — Curated `Where to go next` links (sequel, Brain + Hands, Console, pricing, docs) pair cleanly with the template's 3-card "Keep reading" grid and Next steps bar.
+C9: 0.900 — Every cited line range in Post 3 of `flaw-register.md` matches `3012367` accurately, though `T-4`/`T-5` omit line ranges and the Post 3 table omits the post-fix commit SHA.
+C10: 0.920 — `flaw-register.md` logs `T-4`, `T-5`, and `P3-1`–`P3-4` with severities and cleanly separates operator-owned `ED-4`; minor P2s (mobile TOC height, omitted Step 2 table row) are not listed.
+top_gaps:
+1. C6 — The 12-item "On this page" TOC in `src/app/blog/[slug]/page.tsx:241-266` is always expanded, stacking ~580px of links above the opening prose on 375px mobile viewports.
+2. C5 — The quick-reference lifecycle table (`posts/agro-getting-started.md:22-30`) skips Steps 1, 2, and 7 (jumping 3–6, 8–10), omitting the `agro` CLI install command from the standalone quotable summary.
+3. C2 — Line 14 mentions Mifune Console's 12 free hours without noting the short closed-beta access review (`content/docs/console/free-tier.md:7`), and screenshots remain from AGRO 0.18.1 (disclosed on line 70, tracked in ED-4).
+citation_errors: none

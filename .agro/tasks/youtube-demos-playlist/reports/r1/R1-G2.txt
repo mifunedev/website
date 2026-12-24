@@ -1,0 +1,17 @@
+grader: R1-G2
+score: 0.952
+C1: 0.970 — Goal, changed files, unchanged surfaces (Interface Integration Points) and explicit exclusions are all stated; the goal sits in a Summary placed after the long stories.
+C2: 0.975 — Decision-bearing claims cite file:line at `b1cfc04`, and more than 15 citations checked were accurate; a few minor claims, such as the build-time evaluation of the homepage, have no citation.
+C3: 0.950 — Three lenses, options A to D, seven placements, tradeoffs, dissents with dispositions, unknowns, falsifiers and coverage limits are present; the placement falsifier has no threshold or method, and the critic was omitted.
+C4: 0.920 — Stories are small and ordered, with exact code, insertion point, commands and `external` labels; "annotated" screenshots and "focus ring is visible" have no exact pass rule, and `git diff --stat` names no base.
+C5: 0.985 — One module and export, exact launch diff, duplicate check, and unset, valid and malformed behavior are defined, with reasons why no test or generated file changes at launch.
+C6: 0.935 — Hidden-until-set rule, guard limit, signed-out check, ordered rollback and full playlist settings are given; the three demos have only short topic names, with no video titles or content minimum.
+C7: 0.950 — Insertion point, label, accessible name, attributes, icon, style, 44-pixel height, focus ring and narrow layout are exact; the effect of a third text link beside the two existing links is not discussed.
+C8: 0.945 — Cases map to unset, valid and malformed values, with gates, both states, three widths, paths and a restore step; the focus captures state no width, and the annotation content is undefined.
+C9: 0.970 — Six questions have defaults and timing, the playlist URL is D1, and the spec states that none blocks US-001, US-002 or US-004; D6 relies on a `brief.md` outside the spec.
+C10: 0.920 — Names, values, stories and criteria agree across the files; the Option A and B rationale, the `llms.txt` reason and the guard limit repeat, and US-003 appears before US-004 although it runs after it.
+top_gaps:
+1. C4 — "Annotated" screenshots and "focus ring is visible" lack an exact pass rule, and the `git diff --stat` criterion names no comparison base.
+2. C6 — The guide does not define the title or minimum content of each of the three demos, only the short names overview, first workspace, and brain and hands.
+3. C3 — The placement falsifier ("if evaluators do not find the link") has no sample, threshold or method, so it cannot be tested as written.
+citation_errors: none

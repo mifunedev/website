@@ -1,0 +1,17 @@
+grader: R0-G10
+score: 0.896
+C1: 0.950 — Goal, changed files, unchanged surfaces and exclusions are explicit, but they are spread over Summary, Interface Integration Points and Out of Scope.
+C2: 0.900 — About 17 citations checked and all are accurate; the final call-to-action and `WatchSection` "no importer" claims have no line range, and the Vercel deployment and "no component test runner" claims have no citation.
+C3: 0.960 — Three lenses, options A to D, seven placements, tradeoffs, dissents with dispositions, unknowns, falsifiers and coverage limits are present; the critic was omitted, and the sign-up and click effects are unmeasured.
+C4: 0.800 — Stories are small, ordered by `dependsOn`, and mostly binary, but "Verify in browser using agent-browser skill" has no pass result, the method to get the homepage HTML is not stated, and `git diff --exit-code src/config/demos.ts` proves the restore only after an unstated commit of the new file.
+C5: 0.960 — One module and export, an exact diff, a duplicate grep, defined unset, valid and malformed behavior, and no test that pins the empty value; the one-line proof is an operator check at launch, not a pre-merge check.
+C6: 0.880 — Hidden default, guard limit, signed-out check, rollback and ordered settings are present; the steps to add more videos and to edit the description lack exact controls, and the rollback has no pull request or verification steps.
+C7: 0.820 — Insertion point, label, code, attributes, icon, class and accessible name are exact; the narrow-screen layout is never described, and touch size and focus appear only as acceptance checks, not as design tied to `min-h-11` and the focus-ring classes.
+C8: 0.880 — Cases, gates, both states, widths, evidence folder and restore step are present; screenshot file names, the theme-switch method and dark-theme captures are not specified, and the HTML checks are manual.
+C9: 0.950 — Six questions have defaults and timing, the playlist URL is D1, and the spec states that none blocks US-001, US-002 or US-004; "Before launch" is loose for D3 and D5, which affect recording and setup.
+C10: 0.860 — Names, values, stories and criteria agree across the files; the option comparison, constraints and exclusions repeat between `council.md` and `prd.md`, and US-004 follows US-003 although it runs in phase 1.
+top_gaps:
+1. C4 — Replace the open-ended browser criterion with a binary observation, state the command that gets the rendered homepage HTML, and state that US-001 must be committed before the `git diff --exit-code` check.
+2. C6 — Give exact YouTube controls for adding the later videos and editing the description, and expand the rollback into ordered steps with a pull request, a deployment and a check that the link is gone.
+3. C7 — Describe the narrow-screen behavior (the row stacks in a column below `sm` and wraps above it), and state the 44-pixel touch size and focus ring as design facts from `linkClassName` at `src/sections/ConsoleFactorySection.tsx:22-23`.
+citation_errors: none

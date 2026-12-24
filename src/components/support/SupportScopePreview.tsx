@@ -109,7 +109,7 @@ export default function SupportScopePreview() {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setActiveId(track.id)}
-                className={`min-h-10 rounded-lg px-2.5 py-2 font-mono text-xs font-semibold transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
+                className={`min-h-11 rounded-lg px-2.5 py-2 font-mono text-xs font-semibold transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus ${
                   selected
                     ? "bg-green-500/15 text-oh-accent shadow-xs ring-1 ring-green-500/40"
                     : "text-foreground/70 hover:bg-muted/60 hover:text-foreground"
@@ -176,7 +176,7 @@ export default function SupportScopePreview() {
           </span>
           <a
             href="#deploy"
-            className="inline-flex items-center gap-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+            className="inline-flex min-h-11 items-center gap-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
           >
             Discuss this scope
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />

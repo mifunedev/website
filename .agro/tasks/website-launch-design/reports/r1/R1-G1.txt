@@ -1,0 +1,34 @@
+grader: R1-G1
+score: 0.876
+C1: 0.920 — Above-the-fold clarity is strong on `/` and `/pricing` with dedicated VMs, BYO, auto-pause, and Apache-2.0 self-host paths; `/blog` and `/services` clarify dedicated VMs in plain English but omit BYO/self-host cues above the fold.
+C2: 0.920 — Interactive previews (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `SupportScopePreview`) and the 12-harness grid label `vCPU`, `GB RAM`, `GB SSD`, and `/hr` explicitly; only one row in `ConsoleHeroPreview` is interactive.
+C3: 0.900 — Primary/secondary CTAs, 3-stage onboarding cues, and `/blog/[slug]`/`/docs` conversion paths are consistent with no dead-ends or self-links; `"closed-beta application"` on `/pricing/compare` still diverges from `"short access review"` pending operator approval.
+C4: 0.950 — All rates, `$0` queued/building time, `3 free paused days/mo`, `$56/mo` 8 GB ceiling, spend alerts, paid-node SSH key rule, estimator, and `/pricing/compare` trade-offs align with `@mifunedev/pricing` and `pricing-copy.ts`.
+C5: 0.920 — Unique titles, canonicals, OG/Twitter metadata, `sitemap.ts` archive filtering, Next `<Link>` nav, and JSON-LD (`Blog`, `CollectionPage`, `BreadcrumbList`, `FAQPage`, `Service`, `SoftwareSourceCode`) cover all public routes; `Organization` retains `areaServed: "US"` pending operator decision.
+C6: 0.930 — `public/llms.txt` and `public/llm.txt` are identical, share canonical 12-harness data via `src/config/harnesses.ts`, split billing rules into atomic bullets, and match FAQ/docs facts; two paragraphs (`Brain and hands` and free-tier summary) remain dense.
+C7: 0.900 — Touch targets are raised to `min-h-11`, `prefers-reduced-motion` and focus rings are wired across interactive components, and `.blog-content` heading leaks are scoped; `/blog/[slug]` author and archived-banner links still lack `min-h-11` and `focus-visible:ring-2`.
+C8: 0.880 — Sections are concise, scannable, and differentiated across routes; `public/llms.txt` retains one ~65-word multi-clause sentence in `Brain and hands` and minor `compareStartPath` overlap persists between `/services` and `CTASection`.
+C9: 0.250 — Underlying `ff8e05a` behaviors exist in the cited files, but six file:line citations in `flaw-register.md` point to wrong lines (including `services/page.tsx:206-209` vs `163-165` and `generate-llm-txt.mjs:80,103` vs `84,107`).
+C10: 0.900 — `flaw-register.md` categorizes `P0`/`P1`/`P2` flaws with route, impact, and fix recommendations and cleanly separates open operator decisions; misses `/blog/[slug]` link ergonomics and mislabels `areaServed: "US"` as `Service` instead of `Organization` JSON-LD.
+top_gaps:
+1. C9 — Fix the six shifted `ff8e05a` file:line citations in `.agro/tasks/website-launch-design/flaw-register.md` (`generate-llm-txt.mjs:80,103`, `services/page.tsx:206-209`, `blog/[slug]/page.tsx:37`, `docs/layout.tsx:12`, `docs/[[...slug]]/page.tsx:46-58`) and correct `areaServed: "US"` from `Service` to `Organization`.
+2. C3 — Resolve operator-owned start-path wording drift (`"closed-beta application"` on `/pricing/compare` vs `"short access review"` elsewhere) and long mobile secondary top-up CTA copy.
+3. C1 — Surface brief self-host or BYO differentiator cues above the fold on `/blog` and `/services` without crowding their primary focus.
+citation_errors: scripts/generate-llm-txt.mjs:80 (actual line 84; line 80 is "## Category and value"); scripts/generate-llm-txt.mjs:103 (actual line 107; line 103 is "- Mifune Console: https://console.mifune.dev"); src/app/services/page.tsx:206-209 (actual lines 163-165; lines 206-209 are inside supportAreas); src/app/blog/[slug]/page.tsx:37 (actual line 39; line 37 is blank); src/app/docs/layout.tsx:12 (actual line 13; line 12 is nav prop); src/app/docs/[[...slug]]/page.tsx:46-58 (actual generateMetadata is lines 51-61); src/lib/schema.ts areaServed: "US" is in organizationSchema() (line 53), not Service structured data.
+
+flaws:
+- **Severity:** `P2`
+  - **Route & viewport:** `/blog/[slug]` (mobile `375px` & desktop `1440px`, light & dark)
+  - **Observed flaw:** `src/app/blog/[slug]/page.tsx:139-145` author link wraps a `40px` avatar without `min-h-11` or `focus-visible:ring-2`, and the archived-post banner link (`line 167`) lacks `min-h-11` and `focus-visible:ring-2`.
+  - **User / conversion impact:** Sub-44px touch target and missing keyboard focus ring on article header/banner links.
+  - **Recommended fix:** Add `min-h-11 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus` to both links. Autonomous fix.
+- **Severity:** `P2`
+  - **Route & viewport:** `/llms.txt` (all viewports / AI crawlers)
+  - **Observed flaw:** `public/llms.txt` `Brain and hands:` paragraph (line 44) and personal free-tier paragraph (line 55) pack multiple distinct rules into ~140-word and ~100-word blocks.
+  - **User / conversion impact:** AI answer engines retrieve cleaner verbatim quotes from shorter atomic bullets.
+  - **Recommended fix:** Split `Brain and hands` and the free-tier summary in `scripts/generate-llm-txt.mjs` into short declarative bullets matching the billing section. Autonomous fix.
+- **Severity:** `P2`
+  - **Route & viewport:** `.agro/tasks/website-launch-design/flaw-register.md` (documentation / audit trail)
+  - **Observed flaw:** Six `ff8e05a` file:line citations are shifted from their actual lines, and Section 3 item 2 attributes `areaServed: "US"` to `Service` structured data rather than `organizationSchema()` (`src/lib/schema.ts:53`).
+  - **User / conversion impact:** Weakens auditability of current-state evidence and could confuse the operator reviewing the schema decision.
+  - **Recommended fix:** Update the six line references to exact `ff8e05a` lines and label `areaServed: "US"` as `Organization` JSON-LD. Autonomous fix.

@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Copy } from "lucide-react";
+import {
+  FREE_TIER_STARTER_HOURS,
+  TOP_UP_AMOUNTS_USD,
+} from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
@@ -16,11 +20,16 @@ import {
   homeConsoleCard,
   homeFactoryCopy,
 } from "@/config/pricing-copy";
-import { AgentLogo, AGENTS } from "@/sections/AgentPickerSection";
+import {
+  AgentLogo,
+  AGENTS,
+  DOCS_BASE_URL,
+} from "@/sections/AgentPickerSection";
 
 const FEATURED_HARNESSES = AGENTS.slice(0, 7);
 const { harnessesLabel, harnessesMoreLabel, harnessesMoreHref } =
   homeFactoryCopy();
+const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -51,7 +60,7 @@ const InstallCommand = () => {
       <button
         type="button"
         onClick={copyCommand}
-        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-3 font-montserrat text-[0.825rem] font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
+        className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-border px-3 font-montserrat text-[0.825rem] font-medium text-muted-foreground transition-colors hover:border-green-500/50 hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
       >
         {copied ? (
           <Check className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />
@@ -148,8 +157,8 @@ const HeroSection = () => {
                 {FEATURED_HARNESSES.map((harness) => (
                   <Link
                     key={harness.name}
-                    href={harnessesMoreHref}
-                    className={`inline-flex min-h-8 items-center gap-1.5 rounded-lg border border-border bg-background/85 px-2.5 py-1 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent ${focusRingClassName}`}
+                    href={`${DOCS_BASE_URL}${harness.docsPath}`}
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-background/85 px-2.5 py-1 font-montserrat text-xs font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent ${focusRingClassName}`}
                   >
                     <AgentLogo
                       logo={harness.logo}
@@ -161,7 +170,7 @@ const HeroSection = () => {
                 ))}
                 <Link
                   href={harnessesMoreHref}
-                  className={`inline-flex min-h-8 items-center gap-1 rounded-lg px-2 py-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground ${focusRingClassName}`}
+                  className={`inline-flex min-h-11 items-center gap-1 rounded-lg px-2 py-1 font-montserrat text-xs font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground ${focusRingClassName}`}
                 >
                   {harnessesMoreLabel}
                   <ArrowRight
@@ -182,6 +191,11 @@ const HeroSection = () => {
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </div>
+
+            <p className="mt-3 font-mono text-xs text-muted-foreground">
+              Short access review · {FREE_TIER_STARTER_HOURS} free hours, no
+              card · PAYG credit from ${minTopUpUsd}
+            </p>
           </motion.div>
 
           <TerminalSession reduceMotion={reduceMotion} stageHost={stageHost} />

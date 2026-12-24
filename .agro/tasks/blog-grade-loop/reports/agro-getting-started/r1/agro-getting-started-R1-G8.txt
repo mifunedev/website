@@ -1,0 +1,17 @@
+grader: agro-getting-started-R1-G8
+score: 0.967
+C1: 0.970 — Title, 153-char excerpt, version banner, and three crisp opening paragraphs establish the Docker sandbox benefit, self-host vs. Console split, and full-lifecycle scope in under 15 seconds.
+C2: 0.960 — All agro, herdr, curl, npm, and gh commands, paths, and Console free-tier/PAYG rules match product truth with zero drift; screenshots remain from 0.18.1 with transparent v0.24.0 disclosure.
+C3: 0.970 — Naturally bridges readers to both self-host install (npm/curl and docs) and Mifune Console (12 free hours, no card, PAYG from $10, /pricing) in the opening, closing list, and template CTA.
+C4: 0.980 — Valid title, 153-char excerpt, categories, date, existing coverImage, authors: ["ryan"] with JSON-LD author URL, canonical /blog/agro-getting-started, BlogPosting + BreadcrumbList schema, and clean h1-to-h2 hierarchy.
+C5: 0.940 — Strong declarative definitions, canonical entity names, host/sandbox step labels, and a 7-row quick-reference table, though the table omits Step 2 CLI install and optional Step 7.
+C6: 0.960 — High-contrast prose, copyable code blocks, reading time, ul-based TOC fixing double-numbering, responsive table/img/video controls without autoplay/loop, and 44px+ targets; 12-item TOC is slightly tall on mobile.
+C7: 0.970 — Crisp, scannable STE-style paragraphs, clear numbered host/sandbox signposting, concrete code examples with lead-ins on Steps 4 and 8, and clean internal/asset links.
+C8: 0.980 — Curated Where to go next links to the sequel, Brain + Hands, Console guide, pricing, and deep docs, paired with the template Keep reading grid and Next steps strip.
+C9: 1.000 — Every file and line citation in flaw-register.md for Post 3 (T-4, T-5, P3-1 to P3-4, ED-4) and all referenced media assets match pinned commit 3012367f19ed8d4030c1c99c6d47f48290171c0b exactly.
+C10: 0.950 — Flaw register logs all Post 3 and template fixes with severities and locations and isolates operator decision ED-4, with only minor omission of the excerpt's v0.24.0 version pin in ED-4.
+top_gaps:
+1. C5 — The Host vs. Sandbox quick-reference table omits Step 2 (npm/curl CLI install) and optional Step 7 (gh auth), slightly limiting standalone AI extraction of the full setup sequence.
+2. C2 — Walkthrough screenshots remain from release 0.18.1 rather than v0.24.0 (transparently disclosed and tracked as operator-owned decision ED-4).
+3. C6 — With 12 h2 sections, the "On this page" jump nav renders 12 entries above the body, adding vertical scroll height on mobile before the first command.
+citation_errors: none

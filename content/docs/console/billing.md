@@ -4,7 +4,7 @@ title: "Billing"
 
 # Billing
 
-The [Mifune Console](/docs) bills paid usage from a prepaid pay-as-you-go (PAYG) wallet. Compute bills by the second while a node status is **Running**, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For the rates of each node spec, read [Nodes](/docs/console/nodes#node-specs) or [mifune.dev/pricing](https://mifune.dev/pricing).
+The [Mifune Console](/docs) bills paid usage from a prepaid pay-as-you-go (PAYG) wallet. Persistent `n4` and `n8` nodes in the `US-EAST-VA-1` pilot can also use flat UTC-month Always On reservations. Settled PAYG wallet funds pay for each reservation. Compute bills by the second while a node status is **Running**, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For the rates of each node spec, read [Nodes](/docs/console/nodes#node-specs) or [mifune.dev/pricing](https://mifune.dev/pricing).
 
 AI usage is not included. Your AI provider bills you directly.
 
@@ -35,11 +35,54 @@ An `n8` node that runs without a stop costs $55.04 for 730 hours. A 31-day month
 
 ### Monthly ceiling
 
-A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling.
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr on PAYG. The $56 per UTC month ceiling applies only to PAYG running charges on a persistent `n8` node. The ceiling does not combine with Always On reservations. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling.
 
 ### Paused storage
 
 A paused node incurs no compute charge and no running storage charge. Each paid node gets 3 free paused days each UTC calendar month. The Console adds up the paused time of all the pauses of the node in the month. After the free paused days, the whole disk of the node bills at $0.14 per GB-month (warm storage). For an `n4` node with the included 25 GB disk, warm storage costs $3.50 a month. After a delay, the Console can move the paused disk to cold storage at $0.05 per GB-month. The default delay is 24 hours. The free paused days cover warm and cold storage together.
+
+## Always On reservations
+
+Always On reservations give an eligible persistent node flat UTC-month billing with idle auto-pause off. The `US-EAST-VA-1` pilot supports two persistent specs:
+
+- **Persistent `n4`**: $25 per UTC month for compute and the included 25 GB disk.
+- **Persistent `n8`**: $39 per UTC month for compute and the included 25 GB disk.
+
+Extra disk above 25 GB bills separately at $0.14 per GB-month. Disposable hands and other node specs cannot reserve Always On.
+
+### Proration and renewal
+
+The first term covers the time from the reservation start to the end of the UTC calendar month. The Console calculates the first-term charge with `monthly * remainingUtcSec / totalMonthSec`, rounded once half-up to cents. Each reservation renews on the 1st of each month at 00:00 UTC.
+
+Month-end protection blocks a new reservation in three cases:
+
+- The prorated charge rounds to $0.
+- Provider timing is uncertain.
+- Too little time remains to opt out of the next renewal.
+
+An approval for a partial month never turns into a full-month purchase.
+
+### Switching a PAYG node in place
+
+Switching an eligible PAYG node to Always On costs a $0 switch fee. The switch keeps the VM, disk, SSH keys, and app URL in place.
+
+The Console applies one billing cutoff `T` to the switch. PAYG metering ends immediately before `T`, and the reservation starts at `T`. The Console splits the final meter interval at `T` with zero overlap and turns off idle auto-pause.
+
+### Wallet funding and safeguards
+
+Always On terms draw only from settled PAYG wallet funds. Pending payments cannot fund a term. Adding wallet credit alone never buys a reservation.
+
+If your settled balance is short, an exact-shortfall top-up keeps the locked quote. Each reservation confirm uses an idempotency key. The Console allows only one open transition per node to prevent duplicate debits.
+
+### Renewal reminders
+
+The Console sends renewal reminders 7 days, 3 days, and 24 hours before the 1st of each month at 00:00 UTC. Organization admins and verified billing managers get these reminders.
+
+### Opt-out and unfunded expiry
+
+If you opt out of renewal or lack settled funds at renewal, the Console honors the paid term and stops the next provider charge. After the term ends, the Console keeps a recoverable copy with a disclosed restore cost and deletion date.
+
+Expired reservations do not fall back to hourly PAYG billing. Returning to hourly billing requires migration. Always On turns off idle auto-pause and adds no uptime SLA.
 
 ## Billing for each context
 
@@ -66,6 +109,7 @@ An `admin` can do these actions:
 
 - Buy a prepaid PAYG wallet pack ($10, $25, $50, $75, $100, $250, or $500).
 - Set auto top-up.
+- Manage Always On reservations and in-place switches.
 - Add or update the card.
 - Open the billing portal.
 - Read the usage and spend of the context.
@@ -163,6 +207,7 @@ A verified billing manager gets an email for these events:
 - A payment fails.
 - A payment succeeds.
 - The context balance drops below 24 hours of active run rate.
+- An Always On reservation renewal is 7 days, 3 days, or 24 hours away.
 
 ### Add a billing manager
 

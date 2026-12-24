@@ -1,0 +1,17 @@
+grader: agro-getting-started-R0-G7
+score: 0.715
+C1: 0.880 — Title, 153-char excerpt, and opening 3 paragraphs state the self-host scope and takeaway clearly, though the opening blockquote slightly softens the hook and host-pollution/disconnect pain is implicit until later.
+C2: 0.700 — Core CLI steps pass drift checks and all 8 media files exist, but line 65 cites `--checkout <dir>` where `scripts/check-docs-drift.mjs:71,113` specifies `--repo <dir>`, and line 145 uses `agro sandbox install docker --name` instead of `agro restart` (`check-docs-drift.mjs:159`).
+C3: 0.650 — Self-host npm/curl commands and `/docs/agro/*` links are strong, but the body never mentions Mifune Console's 12 free hours (no card), Pay-As-You-Go from $10, or `/pricing`, relying on the generic template footer.
+C4: 0.850 — Title, 153-char excerpt, coverImage, heading hierarchy, and JSON-LD are solid, but legacy inline `author:` frontmatter (lines 7-10) instead of `authors: ["ryan"]` drops `author.url` from `BlogPosting` JSON-LD (`src/lib/schema.ts:146-153`) and header byline link.
+C5: 0.750 — Numbered how-to headings and STE prose are clean and name AGRO, Mifune Console, and Herdr, but the post lacks a self-contained host-vs-sandbox or self-host-vs-Console summary table and omits canonical Brain/Hands framing.
+C6: 0.800 — Shared template delivers copyable code blocks, reading time, TOC, contrast, and 44px+ targets, but the raw `<video autoplay muted loop>` at lines 106-108 lacks `controls` and any `prefers-reduced-motion` pause guard.
+C7: 0.920 — Crisp, scannable STE paragraphs with clear host/sandbox signposts and code-first pacing; only minor stacking of video plus screenshot in Step 6.
+C8: 0.880 — Shared "Keep reading" cards, "Next steps" strip, and `## Where to go next` provide strong continuity, though the body closing omits `/pricing` and related posts like `/blog/byoh` or `/blog/coding-agent-brain-and-hand`.
+C9: 0.250 — `.agro/tasks/blog-grade-loop/flaw-register.md` at `609a086` contains no grounded entries for `agro-getting-started`, and line 65's `--checkout <dir>` claim conflicts with `scripts/check-docs-drift.mjs:71,113`.
+C10: 0.000 — `.agro/tasks/blog-grade-loop/flaw-register.md` has no section for `agro-getting-started`, leaving CLI drift, autoplay video reduced-motion/controls, legacy author frontmatter, Console funnel gap, and v0.18.1 screenshot editorial decision unlogged.
+top_gaps:
+1. C10 — Add a grounded `agro-getting-started` section to `.agro/tasks/blog-grade-loop/flaw-register.md` with P0/P1/P2 severities, exact file:line locations, and operator-owned editorial boundaries (such as keeping v0.18.1 screenshots).
+2. C9 — Ground every current-state claim and flaw citation for `agro-getting-started` at the pinned SHA and resolve the `--checkout <dir>` vs `--repo <dir>` mismatch against `scripts/check-docs-drift.mjs:71,113`.
+3. C2 — Fix CLI imprecisions (`--checkout <dir>` at line 65 vs `--repo <dir>`, and restart idiom at line 145 vs `agro restart <name>`) and pair with C3's missing body bridge to Mifune Console's 12 free hours, Pay-As-You-Go from $10, and `/pricing`.
+citation_errors: posts/agro-getting-started.md:65 cites `--checkout <dir>` which conflicts with `scripts/check-docs-drift.mjs:71,113` (`--repo <dir>`); `.agro/tasks/blog-grade-loop/flaw-register.md` has no citations for `posts/agro-getting-started.md`.

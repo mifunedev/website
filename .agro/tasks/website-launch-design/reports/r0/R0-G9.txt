@@ -1,0 +1,66 @@
+grader: R0-G9
+score: 0.663
+C1: 0.780 — Core value, BYO subscription, and auto-pause are clear above the fold on / and /pricing, but /pricing defers self-hosting to the page bottom, /blog hero lacks product context for cold visitors, and / omits access-review expectations above the fold.
+C2: 0.800 — Interactive previews exist across /, /pricing, and /services with clear feedback, but ConsoleHeroPreview and BrainAndHandsGraphic omit vCPU/SSD/hourly units and only one of three preview nodes on / is interactive.
+C3: 0.700 — Primary CTAs work across routes, but /services renders "Start free." as unlinked plain text, /pricing/compare stacks three competing start/buy CTAs without a support or docs escape hatch, and the long 51-character buy-credit CTA wraps poorly on mobile.
+C4: 0.840 — Rates, $56/UTC month 8 GB cap, auto-pause math, FleetCalculator, and /pricing/compare align with @mifunedev/pricing, but the paid-node SSH key requirement is omitted on /pricing and contradicted by the FAQ.
+C5: 0.650 — Clean sitemap.ts, robots.ts, canonicals, and headings across routes, but /blog and /docs/[[...slug]] omit Open Graph and Twitter metadata, docs emit no BreadcrumbList/TechArticle JSON-LD, and agroSoftwareSchema uses SoftwareSourceCode instead of SoftwareApplication.
+C6: 0.500 — public/llms.txt is missing (only public/llm.txt exists with no /llms.txt redirect in next.config.mjs), public/llm.txt omits 2 of 12 harnesses (T3 Code, Prime Agent), and the SSH-key FAQ contradicts public/llm.txt on paid nodes.
+C7: 0.650 — Light/dark tokens, overflow-x-clip, focus rings, and reduced-motion handling are solid, but interactive controls across HeroSection, SelfHostCommand, PricingMeterPreview, SupportScopePreview, BlogDirectory, FAQSection, FooterSection, and /services fall below 44px (min-h-8/9/10), and globals.css leaks unscoped h3/h4 styles.
+C8: 0.750 — Section copy is concise and declarative with inline doc links, but CTASection repeats the 12-free-hours pitch after pricing/compare sections and public/llm.txt packs key billing rules into dense 250-word paragraphs.
+C9: 0.550 — Pricing and competitor figures are backed by @mifunedev/pricing and sourceUrl/reviewedOn metadata, but the baseline codebase has harness-count drift, an SSH-key contradiction, and an unqualified "Monthly cap" badge on / without specifying the 8 GB persistent scope.
+C10: 0.000 — The baseline artifact at ff8e05a contains no proactive flaw callout log, severity classification, or separation of autonomous fixes from open operator decisions.
+top_gaps:
+1. C10 — No proactive flaw callout list with P0/P1/P2 severities or separated open operator decisions exists in the baseline artifact.
+2. C6 — Standard /llms.txt is absent (404), public/llm.txt omits T3 Code and Prime Agent, and the SSH-key FAQ contradicts public/llm.txt on paid-node SSH requirements.
+3. C3 — Onboarding flow has unlinked "Start free." text on /services, three competing CTAs on /pricing/compare, and inconsistent disclosure of the closed-beta access review across entry points.
+citation_errors: none
+
+flaws:
+- **Severity:** P0
+  **Route & viewport:** `/llms.txt` (all viewports, AI crawlers)
+  **Observed flaw:** `scripts/generate-llm-txt.mjs:153` writes `public/llm.txt` only; `public/llms.txt` does not exist and `next.config.mjs:75-85` defines no redirect or rewrite from `/llms.txt`.
+  **User / conversion impact:** AI answer engines requesting the standard `/llms.txt` endpoint receive a 404, reducing AEO citation coverage.
+  **Recommended fix:** Emit `public/llms.txt` alongside `public/llm.txt` (or add a permanent redirect/rewrite in `next.config.mjs`). Autonomous fix.
+
+- **Severity:** P0
+  **Route & viewport:** `/pricing` FAQ & `/llm.txt` (all viewports)
+  **Observed flaw:** `src/data/faqs.ts` ("Do I need an SSH key?") states "No. Free nodes open in your browser with a terminal and an editor. Add an SSH key only if you want direct SSH access", contradicting `public/llm.txt:30` which states "a paid node needs at least one SSH key".
+  **User / conversion impact:** Users upgrading from free to paid hit an unexpected SSH key requirement.
+  **Recommended fix:** Update the FAQ answer in `src/data/faqs.ts` to state that free nodes need no SSH key while paid nodes require at least one SSH key. Autonomous fix (verify against Console behavior if changed).
+
+- **Severity:** P1
+  **Route & viewport:** `/blog` and `/docs/agro/harnesses/overview` (all viewports, social/search crawlers)
+  **Observed flaw:** `src/app/blog/page.tsx:16-23` and `src/app/docs/[[...slug]]/page.tsx:46-56` omit `openGraph` and `twitter` metadata (inheriting root layout generic metadata), and docs pages emit no `BreadcrumbList` JSON-LD.
+  **User / conversion impact:** Social shares and search previews for `/blog` and `/docs/*` display generic homepage metadata instead of route-specific titles and descriptions.
+  **Recommended fix:** Add route-specific `openGraph` and `twitter` metadata to `/blog` and `generateMetadata` in `src/app/docs/[[...slug]]/page.tsx`, plus `BreadcrumbList` JSON-LD on docs pages. Autonomous fix.
+
+- **Severity:** P1
+  **Route & viewport:** `/llm.txt` vs `/docs/agro/harnesses/overview` (all viewports)
+  **Observed flaw:** `public/llm.txt:9` lists 10 supported harnesses, omitting `T3 Code` and `Prime Agent` present in `src/sections/AgentPickerSection.tsx:22-83`, and uses `Antigravity CLI` vs `Antigravity`.
+  **User / conversion impact:** AI answer engines under-report supported coding harnesses and cite inconsistent entity names.
+  **Recommended fix:** Derive the harness list in `scripts/generate-llm-txt.mjs` from a single canonical source shared with `AgentPickerSection.tsx`. Autonomous fix.
+
+- **Severity:** P1
+  **Route & viewport:** `/`, `/pricing`, `/services`, `/blog` (mobile `375px`, light & dark)
+  **Observed flaw:** Multiple interactive controls fall below the 44px (`min-h-11`) touch-target minimum: `HeroSection.tsx:54` (`min-h-9`), `HeroSection.tsx:313,325` (`min-h-8`), `SelfHostCommand.tsx:35` (`min-h-9`), `PricingMeterPreview.tsx:140` (`min-h-10`), `SupportScopePreview.tsx:101` (`min-h-10`) & `:161` (no `min-h-11`), `src/app/services/page.tsx:297` (`min-h-10`), `BlogDirectory.tsx:167,183,229` (`min-h-9`/`min-h-10`), `FAQSection.tsx:114,242` (`min-h-9`), and `FooterSection.tsx:8` (`min-h-9`).
+  **User / conversion impact:** Cramped tap targets increase mis-taps on mobile evaluation flows.
+  **Recommended fix:** Raise interactive button and link touch targets to `min-h-11` (and `min-w-11` for icon buttons). Autonomous fix.
+
+- **Severity:** P1
+  **Route & viewport:** `/services` and `/pricing/compare` (desktop `1440px` & mobile `375px`)
+  **Observed flaw:** `src/app/services/page.tsx:166-168` renders `supportStartPath` ("No Console account? Start free...") as plain unlinked text; `CompareTable.tsx:258,303` plus `src/app/pricing/compare/page.tsx:212` place three separate Console start/buy buttons on one page.
+  **User / conversion impact:** Adds friction for new visitors on `/services` and creates competing button hierarchy on `/pricing/compare`.
+  **Recommended fix:** Make "Start free" on `/services` an interactive link to Console, and consolidate `/pricing/compare` to one primary `Start free` CTA plus one clear secondary path. Operator decision if CTA labeling ("Add a payment method and buy credit from $10") is legally/product-locked.
+
+- **Severity:** P2
+  **Route & viewport:** All routes (`src/app/globals.css:311-315`)
+  **Observed flaw:** Selector `.blog-content h2, h4, h3` leaves `h4` and `h3` unscoped to `.blog-content`, applying `font-weight: 700; font-size: 1.5rem;` globally in `@layer utilities`.
+  **User / conversion impact:** Any `h3` or `h4` without explicit Tailwind size/weight utilities inherits unintended blog typography.
+  **Recommended fix:** Scope selector to `.blog-content :is(h2, h3, h4)`. Autonomous fix.
+
+- **Severity:** P2
+  **Route & viewport:** `/` (`src/sections/HeroSection.tsx:310-322`)
+  **Observed flaw:** All 7 featured harness pills in the homepage hero link to `/docs/agro/harnesses/overview` instead of each harness's dedicated docs route (`/docs/agro/harnesses/<slug>`), and `ConsoleHeroPreview` displays "Monthly cap & spend alerts" without clarifying that the cap applies only to persistent 8 GB nodes.
+  **User / conversion impact:** Clicking a specific harness (e.g., Claude Code) requires an extra hop, and the unqualified cap label can mislead buyers choosing 4 GB or 16 GB nodes.
+  **Recommended fix:** Link each hero harness pill to `${DOCS_BASE_URL}${harness.docsPath}` and qualify the preview label (e.g., `8 GB monthly cap & spend alerts`). Autonomous fix.

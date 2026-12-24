@@ -1,0 +1,17 @@
+grader: R0-G7
+score: 0.894
+C1: 0.970 — The goal, changed files, unchanged surfaces (`/socials`, footer, nav, hero, llms.txt, docs) and exclusions are explicit; the goal sits after the stories.
+C2: 0.780 — Nearly all decision-bearing claims have accurate file:line citations at `b1cfc04`, but the nav citation omits the Console button it claims, and the `CTASection.tsx` and `WatchSection.tsx` claims have no line range.
+C3: 0.950 — Three lenses, options A/B/C/no-change, seven placements, tradeoffs, dissent with dispositions, unknowns, falsifiers and coverage limits are present; the YouTube Help sources have no title or URL.
+C4: 0.800 — Stories are small, ordered and mostly command-checkable. "Verify in browser using agent-browser skill" has no pass result, the homepage HTML checks name no command or file, and `git diff --exit-code` on the new `demos.ts` passes trivially unless the file is committed first, which no step states.
+C5: 0.960 — One module and export, exact launch diff, duplicate grep, unset/valid/malformed behavior and a no-second-edit rule for tests and generated files are given; the one-line proof is confirmed only at launch by an external criterion.
+C6: 0.920 — Hidden-until-set gate, guard limit, signed-out check, rollback and ordered YouTube steps with title, description, visibility, order and minimum of three are present; the rollback is one sentence with no diff or verification, and the YouTube UI steps cite no source.
+C7: 0.900 — Insertion point, label, accessible name, attributes, icon, style and 44 px target are exact, and the text-link style avoids Console competition; narrow-screen stacking is only tested at 390 px, not described.
+C8: 0.880 — Cases map to unset, valid and malformed values, with gates, both states, three widths, output path and restore step; screenshot filenames, a light/dark theme capture and the capture commands are unspecified.
+C9: 0.960 — Six decisions have defaults and timing, the exact URL is D1, and the spec says none blocks US-001, US-002 or US-004; D6 cites a "brief" that the reader does not have.
+C10: 0.900 — Names, values, stories and criteria match across the three files; the option comparison, guard limit, `sameAs` and llms.txt reasons repeat in both documents, and `prd.json` does not point to the code and steps in `prd.md`.
+top_gaps:
+1. C2 — Correct the nav citation to include the Console button (`src/components/nav/TopNavBar.tsx:132` and `:219`), and add line ranges for the `CTASection.tsx` claim and evidence for the "no importer" claim.
+2. C4 — Replace "Verify in browser using agent-browser skill" with a binary observation, name the command that inspects the homepage HTML, and require a commit of `demos.ts` before the `git diff --exit-code` checks.
+3. C6 — Expand the rollback into ordered steps with the exact revert diff and a post-deploy check, and cite the YouTube Help pages behind the setup steps.
+citation_errors: council.md `src/components/nav/TopNavBar.tsx:18-40` is cited for "five links and a solid Console button"; those lines hold only the five links, and the Console button text is at lines 132 and 219. The other line-range citations checked support their claims.

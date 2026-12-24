@@ -1,0 +1,30 @@
+grader: R1-G3
+score: 0.886
+C1: 0.940 — All four primary routes state value, differentiators, and managed/self-hosted paths above the fold; `/blog` hero could distinguish AGRO vs. Console slightly faster.
+C2: 0.950 — Interactive previews across `/`, `/pricing`, `/services`, and `/docs/agro/harnesses/overview` explicitly label `vCPU`, `GB RAM`, `GB SSD`, `/hr`, and `$56/mo 8 GB` cap scope with clear feedback.
+C3: 0.920 — Primary/secondary CTA hierarchy, blog post funnels, and self-link removal are solid across routes; minor wording friction remains in operator-locked `START_PATH_NOTE` ("closed-beta application") and long `buyCreditLink()` label.
+C4: 0.960 — Hourly rates, `$0` queued/building time, `3 free paused days/mo`, `$56/UTC month` 8 GB cap, spend alerts, and honest competitor comparisons derive cleanly from `@mifunedev/pricing` and `pricing-copy.ts`.
+C5: 0.930 — Unique metadata, canonicals, OG/Twitter tags, JSON-LD, archived-post filtering in `sitemap.ts`, and `<Link>` navigation are in place; docs breadcrumbs omit intermediate segments and `organizationSchema()` retains `areaServed: "US"`.
+C6: 0.910 — `public/llms.txt` and `public/llm.txt` match identically, share canonical 12-harness data, align with the updated SSH-key FAQ, and use atomic billing bullets; two trailing `llms.txt` paragraphs remain dense.
+C7: 0.920 — Global CSS heading leak fixed, `/blog/[slug]` contrast and font repaired, `prefers-reduced-motion` honored, and touch targets raised to `min-h-11`; `BlogDirectory.tsx` still falls back to missing `/images/placeholder-blog.jpg`.
+C8: 0.900 — Plain-English subheads, distinct non-repeating sections, and scannable hierarchy hold across routes; an 85-word multi-clause sentence in `public/llms.txt` ("Brain and hands") adds mild wordiness.
+C9: 0.200 — Most underlying `ff8e05a` claims are factually accurate and 10+ citations match, but 6 file:line citations in `flaw-register.md` point to wrong lines, triggering the rubric's multi-error penalty.
+C10: 0.900 — `flaw-register.md` logs P0/P1/P2 flaws with route, impact, and fix and cleanly separates 5 open operator decisions; misses `/images/placeholder-blog.jpg` and attributes `areaServed: "US"` to `Service` instead of `Organization`.
+top_gaps:
+1. C9 — Six `ff8e05a` line-number citations in `.agro/tasks/website-launch-design/flaw-register.md` are wrong (`scripts/generate-llm-txt.mjs:80,103`, `src/app/services/page.tsx:206-209`, `src/app/blog/[slug]/page.tsx:37`, `src/app/docs/layout.tsx:12`, `src/app/docs/[[...slug]]/page.tsx:46-58`).
+2. C3 — Onboarding start-path wording diverges between `"closed-beta application"` on `/pricing/compare` and `"short access review"` elsewhere, and `buyCreditLink()` remains long on narrow mobile viewports (both awaiting operator decision).
+3. C6 — Two trailing paragraphs in `public/llms.txt` (`Auto-pause is on by default...` and `Brain and hands:...`) pack multiple rules into dense prose instead of atomic, verbatim-quotable bullets.
+citation_errors: `scripts/generate-llm-txt.mjs:80` (line 80 is `## Category and value`; hardcoded 10 harnesses are on line 84); `scripts/generate-llm-txt.mjs:103` (line 103 is `- Mifune Console: https://console.mifune.dev`; paid-node SSH key rule is on line 107); `src/app/blog/[slug]/page.tsx:37` (line 37 is blank; `/static/social-default.png` is on line 39); `src/app/services/page.tsx:206-209` (lines 206-209 are inside `supportAreas.map` icon/step markup; `supportStartPath` is on lines 163-165); `src/app/docs/layout.tsx:12` (line 12 is `nav=...`; `links={[{ text: "Blog", url: "/blog" }]}` is on line 13); `src/app/docs/[[...slug]]/page.tsx:46-58` (`generateMetadata` spans lines 51-61, not 46-58).
+
+flaws:
+- **Severity:** `P2`
+  - **Route & viewport:** `/blog` (all viewports, light & dark)
+  - **Observed flaw:** `src/components/blog/BlogDirectory.tsx:75` falls back to `"/images/placeholder-blog.jpg"`, which does not exist under `public/images/`.
+  - **User / conversion impact:** Any blog post published without a `coverImage` will render a broken featured image on `/blog`.
+  - **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` (autonomous fix).
+
+- **Severity:** `P2`
+  - **Route & viewport:** `.agro/tasks/website-launch-design/flaw-register.md` (review register / JSON-LD)
+  - **Observed flaw:** `flaw-register.md` §3 item 2 attributes `areaServed: "US"` in `src/lib/schema.ts` to `Service` structured data, whereas `src/lib/schema.ts:53` sets `areaServed: "US"` on `organizationSchema()` (`@type: "Organization"`).
+  - **User / conversion impact:** Operator reviewing the decision register could look in the wrong JSON-LD schema object.
+  - **Recommended fix:** Correct the register reference to `organizationSchema()` (`Organization` structured data) while keeping the operator decision open (autonomous fix to register).

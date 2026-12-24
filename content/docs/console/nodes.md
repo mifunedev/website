@@ -6,7 +6,7 @@ title: "Nodes"
 
 A node is one AGRO workspace on its own virtual machine (VM). The [Mifune Console](/docs) creates, starts, stops, and deletes each node for you.
 
-> **Warning:** A node is not a sandbox for untrusted code. Each node is a dedicated VM that Mifune operates. A port that a container publishes is open to the internet. No firewall rule closes the port by default. **Publish** in the Console makes the [app URL](/docs/console/apps#publish-the-app) public through Mifune. Publish opens no port of the VM. The SSH user has `sudo`. Do not use a node to run untrusted code.
+> **Warning:** A node is not a sandbox for untrusted code. Each node is a dedicated VM on an isolated private network with no public IPv4 address. East-west traffic between nodes stays blocked by default. **Publish** in the Console makes the [app URL](/docs/console/apps#publish-the-app) public through Mifune. Publish opens no port of the VM. The SSH user has `sudo`. Do not use a node to run untrusted code.
 
 The **Nodes** page lists the nodes of your current context. Select a node name to open the node page.
 
@@ -42,6 +42,7 @@ Your role in the current context sets the actions that you can take. The roles a
 | Edit alias of a node with a published or taken-down app | `admin` |
 | Remove the app | `admin` |
 | Promote the app to a fork | `admin` |
+| Switch to Always On | `admin` |
 | Destroy | `admin` |
 
 A `viewer` sees no action buttons. An `operator` sees **Destroy**, but the button stays disabled.
@@ -53,7 +54,7 @@ Each node has one spec. The spec sets the vCPU count, the RAM, the included disk
 | Spec | Label | vCPU | RAM | Included disk | Compute (USD/hr) | Running storage (USD per started hour) | All-in rate (USD/hr) |
 |---|---|---|---|---|---|---|---|
 | `n2` | 2 GB | 1 | 2 GB | 20 GB | $0.0241 | $0.0060 | $0.0301 |
-| `n4` | 4 GB | 2 | 4 GB | 25 GB | $0.0412 | $0.0070 | $0.0482 |
+| `n4` | 4 GB | 2 | 4 GB | 25 GB | $0.0380 | $0.0070 | $0.0450 |
 | `n8` | 8 GB | 4 | 8 GB | 25 GB | $0.0684 | $0.0070 | $0.0754 |
 | `n16` | 16 GB | 4 | 16 GB | 25 GB | $0.1888 | $0.0070 | $0.1958 |
 | `n32` | 32 GB | 8 | 32 GB | 25 GB | $0.3706 | $0.0070 | $0.3776 |
@@ -65,7 +66,9 @@ The all-in rate is compute plus running storage. The all-in rate is an estimate 
 
 While a paid node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For example, a 10-minute `n8` run inside one clock hour costs $0.0114 compute plus $0.0070 storage, $0.0184 in total.
 
-A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
+A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr on pay-as-you-go (PAYG). PAYG running charges for the node stop at $56 per UTC month. The ceiling applies only to PAYG running charges and does not combine with Always On reservations. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling. For the full rules, read [Billing](/docs/console/billing#monthly-ceiling).
+
+Always On reservations cover persistent `n4` ($25/mo) and `n8` ($39/mo) nodes in the `US-EAST-VA-1` pilot. Your settled PAYG wallet funds pay for each reservation. A disposable hand cannot use an Always On reservation. Always On disables idle auto-pause and adds no uptime SLA. For proration, renewal reminders, and expiry rules, read [Billing](/docs/console/billing#always-on-reservations).
 
 Extra disk costs $0.14 per GB-month, and bills with running storage for each started hour. A disposable hand has no data volume. It pays a boot storage fee of $0.003 for each started hour instead of running storage.
 
@@ -74,12 +77,12 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 ## Create
 
 1. On the **Nodes** page, select **Create node**.
-2. If the **Billing** choice shows, select **Free** or **Paid hourly**.
-3. In **Role**, select **Brain** or **Hands**. A brain is your persistent workspace. Hands are an environment for heavy work, apart from the brain.
+2. In **Billing**, select **Free**, **Pay-as-you-go**, or **Always On**. **Always On** covers persistent `n4` ($25/mo) and `n8` ($39/mo) nodes in `US-EAST-VA-1`. **Always On** needs the `admin` role and settled wallet funds.
+3. In **Role**, select **Brain** or **Hands**. A brain is your persistent workspace. Hands are an environment for heavy work, apart from the brain. Both a **Brain** and persistent **Hands** can reserve **Always On**.
 4. In **Tools**, select the tools for the node: **Agro**, **Docker**, or **Desktop**.
-5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume. It cannot pause or fork.
+5. Optional: for **Hands**, select **Disposable** in **Lifetime**. A disposable hand has no data volume and cannot pause or fork. A disposable hand cannot reserve **Always On** and uses **Pay-as-you-go** or **Free**.
 6. Optional: type a **Name**. If you leave the name blank, the Console shows the [generated alias](/docs/glossary). To set a short name later, read [Edit alias](#edit-alias).
-7. In **SSH keys**, select one or more SSH keys. A paid node needs at least one SSH key. On a free node, an SSH key is optional. You can always connect in the browser. Direct SSH to the public address needs an SSH key. A brain in the same tailnet can reach a hand over [Tailscale SSH](/docs/console/connect#connect-over-tailscale) with no key.
+7. In **SSH keys**, select one or more SSH keys, or enroll a key later at `/auth/ssh-key` when you run `ssh ssh.mifune.dev`. You can always connect in the browser without a key. For SSH details, read [Connect to a node](/docs/console/connect#ssh).
 8. In **Size and hourly price**, select a spec. A free node shows **Size** and uses the `n2` or `n4` spec.
 9. Optional: in **Disk size**, select a larger disk. Extra disk costs $0.14 per GB-month while the node runs. The disk can grow later, but it cannot shrink.
 10. Optional: on a paid node, select **Add another node** to create more nodes with the same role and tools.
@@ -87,27 +90,42 @@ A paused node incurs no compute charge. Each paid node gets 3 free paused days e
 
 The node status goes from **Queued** to **Running**. The Console adds the selected SSH keys when it creates the node. A later change to the SSH keys of your context does not change the node.
 
+## Switch to Always On
+
+> **Warning:** Switching a node to Always On is irreversible without migration. The node never falls back to hourly billing on its own. Returning to hourly billing needs migration.
+
+You can switch a persistent `n4` ($25/mo) or `n8` ($39/mo) PAYG node in `US-EAST-VA-1` to Always On in place. A disposable hand cannot switch to Always On.
+
+Before you switch, check these conditions:
+
+- You have the `admin` role.
+- Your wallet holds settled PAYG funds for the reservation.
+
+The switch has a $0 switch fee. The node keeps its VM, disk, SSH keys, and [app URL](/docs/console/apps) in place.
+
+Always On disables idle auto-pause and adds no uptime SLA. For proration, renewal reminders, and expiry rules, read [Billing](/docs/console/billing#always-on-reservations).
+
 ## Brain and hands
 
 A brain is a persistent n4 or larger node that runs your orchestrator agent. It creates hands for the heavy work, so the brain keeps its resources. A hand is disposable for one task, or persistent for your projects.
 
 Agents on the brain and hands use your own subscription or API key with the [harness you choose](/docs/agro/harnesses/overview).
 
-1. On the brain, run `agro hands create --spec n4`, or `--spec n2` for a light task.
-2. Give the hand one task with `agro hands exec <hand> -- <command>` and check the result. The brain must be in the same tailnet as the hand.
-3. Run `agro hands destroy <hand> --yes`.
+1. On the brain, run `agro node create --spec n4`, or `--spec n2` for a light task.
+2. Give the hand one task with `agro node exec <hand> -- <command>` and check the result. A brain connects to a private hand through `ssh.mifune.dev` with a scoped Brain SSH key and an explicit per-hand grant. Read [Brain-to-Hand SSH](/docs/console/connect#brain-to-hand-ssh).
+3. Run `agro node destroy <hand> --yes`.
 
-A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro hands create --project <owner>/<repo>` puts a project there. `agro hands exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
+A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro node create --project <owner>/<repo>` puts a project there. `agro node exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
 
-Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro hands` command. Hands belong to your org, so your team shares them.
+Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro node` command. Hands belong to your org, so your team shares them.
 
-Run `agro hands pause <hand>` to stop compute, `agro hands resume <hand>` to start the hand again, or `agro hands fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
+Run `agro node pause <hand>` to stop compute, `agro node resume <hand>` to start the hand again, or `agro node fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
 
 ### A typical journey
 
 1. On the brain, create a persistent hand and build your MVP there.
 2. Use that hand as your dev environment. Serve the MVP as an [app](/docs/console/apps) at its own app URL.
-3. Run `agro hands fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and a private copy of the app, and leaves the dev hand running.
+3. Run `agro node fork <hand> --name <name>` to make a prod hand. The fork copies the whole disk and a private copy of the app, and leaves the dev hand running.
 4. Set up CI/CD for the MVP.
 5. When the copy of the app on the prod hand is ready, [promote](#promote-a-fork) the app to the prod hand. The app URL then serves the prod hand.
 6. [Publish](/docs/console/apps#publish-the-app) the app, then attach your [custom domain](/docs/console/custom-domains). Each visitor opens the MVP on your own domain.
@@ -172,7 +190,7 @@ The generated alias keeps working after you claim a custom alias.
 
 ## Restart
 
-Restart reboots the VM of the node. The node keeps its IPv4 address. The workspace stays on the disk. Each running process stops. The Restart loses the data in memory.
+Restart reboots the VM of the node. The workspace stays on the disk. Each running process stops. The Restart loses the data in memory.
 
 Restart needs the node status **Running**. To restart the node, select **Restart**, then select **Restart node**.
 
@@ -186,7 +204,7 @@ Pause needs the node status **Running**. Pause is available on a free node and o
 
 ## Resume
 
-Resume starts a paused node again with its disk. The node gets a new IPv4 address. Other processes that ran before the pause do not start again. You must start your services again.
+Resume starts a paused node again with its disk. Connecting through `ssh ssh.mifune.dev` or `ssh <node-alias>@ssh.mifune.dev` also wakes a paused node automatically. Other processes that ran before the pause do not start again. You must start your services again.
 
 An older node without a data volume resumes on a new VM. Resume restores `/home/sandbox` from the snapshot, and the node gets a new SSH host key. If no prepared VM is ready, Resume takes more time.
 
@@ -196,7 +214,7 @@ After Resume, the [app URL](/docs/console/apps) returns `503 app_starting` until
 
 ## Fork
 
-Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new generated alias, a new IPv4 address, and new SSH host keys. The fork gets its own private [app URL](/docs/console/apps). The app URL of the source node continues to serve the source node.
+Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new generated alias, and new SSH host keys. The fork gets its own private [app URL](/docs/console/apps). The app URL of the source node continues to serve the source node.
 
 > **Warning:** The fork copies the credentials on the disk, for example git credentials, keys, and tokens.
 
@@ -336,7 +354,7 @@ The **Lifecycle** card on the node page sets when the Console pauses the node, m
 - **Pause at node age** pauses the node one time when the node reaches this age in hours. The node pauses even if the node is active.
 - **Wake on request** lets you wake a paused node from its terminal address. A signed-in visit to the terminal address of the paused node opens a page where an `operator` can wake the node. You cannot wake a node whose disk is in cold storage.
 
-Auto-pause and **Pause at node age** do not apply to a disposable hand or to a node with monthly billing. On these nodes, the two settings show **Off**.
+Auto-pause and **Pause at node age** do not apply to a disposable hand or to an Always On node. On these nodes, the two settings show **Off**.
 
 While the node runs, the card shows the auto-pause status of the node:
 
@@ -372,7 +390,7 @@ The node list and the node page show the status of each node.
 |---|---|
 | **Queued** | The Console accepted the node and waits to create the node. |
 | **Creating VM** | The Console creates the VM. A Restart also shows this status. |
-| **Waiting for IP** | The VM waits for its IPv4 address. |
+| **Waiting for IP** | The VM waits for its private network address. |
 | **Waiting for boot** | The VM starts its operating system. |
 | **Bootstrapping** | The VM runs the node setup. |
 | **Starting container** | The VM starts the AGRO container. |

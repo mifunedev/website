@@ -1,0 +1,30 @@
+grader: R2-G1
+score: 0.944
+C1: 0.940 — All primary routes clearly convey value, BYO harness/subscription, and managed vs. Apache-2.0 self-host paths above the fold, with minor omissions of idle auto-pause on `/services`/`/blog` and self-host cue on `/pricing/compare`.
+C2: 0.950 — All visual and interactive components (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `SupportScopePreview`, `OpenSourceShowcase`, `HarnessCardsGrid`, `FleetCalculator`) label hardware/rate units explicitly and respond immediately on interaction.
+C3: 0.930 — Consistent primary/secondary CTA hierarchy and zero dead-ends across all routes including `/blog/[slug]` and `/docs/agro/harnesses/overview`; minor wording drift (`closed-beta application` vs `short access review`, held for operator) and a second solid button inside `CompareTable.tsx:306` remain.
+C4: 0.960 — All rates, caps (`$56/UTC month` on 8 GB), spend alerts, paused-storage rules, and SSH key rules align with `@mifunedev/pricing`, `pricing-copy.ts`, FAQs, and `/pricing/compare` trade-offs.
+C5: 0.950 — Unique metadata, canonicals, OG/Twitter tags, valid JSON-LD (`Service`, `SoftwareSourceCode`, `FAQPage`, `CollectionPage`/`Blog`, `BlogPosting` with multi-author support, `BreadcrumbList`), filtered `sitemap.ts`, and Next.js `<Link>` cross-links cover all public routes.
+C6: 0.940 — `public/llms.txt` and `public/llm.txt` are byte-identical, canonical 12 harnesses match across UI and `llms.txt`, and billing/lifecycle/free-tier rules are split into atomic declarative bullets, with a few multi-sentence bullets remaining.
+C7: 0.920 — Touch targets meet `min-h-11` across nav/CTAs/filters/cards, contrast and wrapping fixes land on `/blog/[slug]`, and `globals.css` scoping is fixed; minor gaps remain on `FleetCalculator.tsx:314` range input touch area and two CSS transitions lacking `motion-reduce:transition-none`.
+C8: 0.920 — Plain-English hero copy, eliminated verbatim auto-pause repetition on `/pricing`, and concise scannable sections across routes, with minor compound sentences left in `llms.txt` and `/services` hero copy.
+C9: 0.990 — Spot-checked 20+ baseline citations in `flaw-register.md` against `ff8e05a` (`scripts/generate-llm-txt.mjs`, `next.config.mjs`, `content/docs/console/nodes.md`, `faqs.ts`, `AgentPickerSection.tsx`, `blog/*`, `docs/*`, `schema.ts`, `compare`, `services`, `CTASection.tsx`, `globals.css`, `TopNavBar.tsx`, `BlogDirectory.tsx`, `ConsoleFactorySection.tsx`, `sitemap.ts`, `OpenSourceShowcase.tsx`) and found every one accurate.
+C10: 0.960 — `flaw-register.md` logs P0/P1/P2 flaws in full protocol format and cleanly separates applied autonomous fixes from 5 open operator decisions, missing only two minor P2 ergonomics/motion nits.
+top_gaps:
+1. C3 — `START_PATH_NOTE` (`closed-beta application`) on `/pricing/compare` still diverges from `short access review` on `/` and `llms.txt` (awaiting operator decision #5), and `CompareTable.tsx:306` renders a second `bg-oh-solid` primary CTA below the hero CTA.
+2. C1 — `/services` and `/blog` heroes omit the idle auto-pause differentiator above the fold, and `/pricing/compare` omits the Apache-2.0 self-host path above the fold.
+3. C7 — `FleetCalculator.tsx:314` range slider (`h-2`) lacks an explicit `44px` mobile touch target wrapper, and `HeroSection.tsx:269` / `mode-toggle.tsx:50-51` CSS transitions lack `motion-reduce:transition-none`.
+citation_errors: none
+
+flaws:
+- **Severity:** `P2`
+- **Route & viewport:** `/pricing` (mobile `375px`, light & dark)
+- **Observed flaw:** `src/components/pricing/FleetCalculator.tsx:314` renders `<input type="range" className="h-2 flex-1 cursor-pointer accent-green-500" />` without a `min-h-11` wrapper or vertical padding.
+- **User / conversion impact:** Narrow vertical hit area makes adjusting workload hours harder on touchscreens.
+- **Recommended fix:** Add `min-h-11` (or `py-4`) to the range input container/control. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/` & global header (all viewports, `prefers-reduced-motion: reduce`)
+- **Observed flaw:** `src/sections/HeroSection.tsx:269` (`transition-all duration-300`) and `src/components/mode-toggle.tsx:50-51` (`rotate-0 scale-100 transition-all`) lack `motion-reduce:transition-none`.
+- **User / conversion impact:** Minor transform/width animations still play for users who opt into reduced motion.
+- **Recommended fix:** Add `motion-reduce:transition-none` to both elements. Autonomous fix.

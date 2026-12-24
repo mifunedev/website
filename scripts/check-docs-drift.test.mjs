@@ -139,8 +139,18 @@ const names = (rel, text) => findDrift(rel, text).map((v) => v.name);
 
 for (const { name, hit, miss } of [
   { name: "get-agro.sh", hit: "curl -fsSL https://mifune.dev/get-agro.sh | bash", miss: "curl -fsSL https://mifune.dev/install.sh | bash" },
-  { name: "agro migrate", hit: "Run `agro migrate` after the upgrade.", miss: "Run `agro sandbox upgrade <name> --version 0.18.1`." },
-  { name: "agro start", hit: "Run `agro start my-box` to boot it.", miss: "Run `agro stop my-box` and then `agro restart my-box`." },
+  { name: "agro migrate", hit: "Run `agro migrate` after the upgrade.", miss: "Run `agro node update my-box` after the upgrade." },
+  { name: "agro start", hit: "Run `agro start my-box` to boot it.", miss: "Run `agro node pause my-box` and then `agro node resume my-box`." },
+  { name: "agro sandbox install|list|upgrade", hit: "Run `agro sandbox install docker --name my-box`.", miss: "Run `agro node create --provider docker --name x --profile brain`." },
+  { name: "agro sandbox install|list|upgrade", hit: "`agro sandbox list` shows every sandbox.", miss: "`agro node list` shows every node." },
+  { name: "agro sandbox install|list|upgrade", hit: "Run `agro sandbox upgrade my-box --version 0.18.1`.", miss: "Run `agro node recreate my-box`." },
+  { name: "agro ps|stop|logs", hit: "Run `agro ps my-box`.", miss: "Run `agro node list --provider docker`." },
+  { name: "agro ps|stop|logs", hit: "`agro stop` keeps the home volume.", miss: "`agro node pause` keeps the home volume." },
+  { name: "agro ps|stop|logs", hit: "Run `agro logs my-box`.", miss: "Run `agro clipboard stop` and `agro stop-watch`." },
+  { name: "agro harness install claude-code", hit: "agro harness install claude-code --host", miss: "agro harness install claude --host" },
+  { name: "agro harness install claude-code", hit: "Run `agro harness install claude-code`.", miss: "See Langfuse → Claude Code for the claude-code plugin." },
+  { name: "--free-tier", hit: "agro node create --spec n4 --free-tier --name demo", miss: "agro node create --provider console --operator --name demo --spec n4" },
+  { name: "--free-tier", hit: "Run `agro node check --free-tier`.", miss: "Run `agro node check`. The free tier falls back to `n4`." },
   { name: "oh-sbx", hit: "The default name is `oh-sbx-1`.", miss: "The default name is `agro-sbx-1`." },
   { name: "oh <verb>", hit: "<code>oh harness install claude-code</code>", miss: "<code>agro harness install claude-code</code>, oh well" },
 ]) {
@@ -151,6 +161,23 @@ for (const { name, hit, miss } of [
     assert.ok(!names("content/docs/console/getting-started.md", miss).includes(name), miss);
   });
 }
+
+test("no rule flags the released agro node create forms", () => {
+  for (const line of [
+    "agro node create --provider docker --name x --profile brain",
+    "agro node create --provider console --operator --name demo --spec n4",
+    "agro node fork hand-dev-api --name hand-prod-api",
+  ]) {
+    assert.deepEqual(names("content/docs/console/getting-started.md", line), [], line);
+  }
+});
+
+test("ALLOW exempts the archived posts/byoh.md and no other post", () => {
+  const line = "agro sandbox install docker --name my-agent";
+  assert.deepEqual(names("posts/byoh.md", line), []);
+  assert.ok(names("posts/agro-getting-started.md", line).includes("agro sandbox install|list|upgrade"));
+  assert.ok(names("posts/byoh.md", "Run `agro stop my-agent`.").includes("agro ps|stop|logs"));
+});
 
 test("the oh <verb> rule applies to src and posts but not public", () => {
   const line = 'text: "oh sandbox install docker && oh shell"';

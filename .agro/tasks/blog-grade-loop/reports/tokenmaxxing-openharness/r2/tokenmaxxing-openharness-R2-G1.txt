@@ -1,0 +1,17 @@
+grader: tokenmaxxing-openharness-R2-G1
+score: 0.953
+C1: 0.950 — Title, 154-char excerpt, and lines 14–22 deliver the problem, counter-thesis, and AGRO five-part split quickly; line 22 CTA arrives slightly before the argument is proven.
+C2: 0.975 — Canonical `curl -fsSL https://mifune.dev/install.sh | bash`, `agro harness install hermes`, `/prd`, and free-tier/PAYG rules pass drift checks; line 22 omits "after access review" stated on line 167.
+C3: 0.960 — Natural self-host AGRO and Mifune Console (`12 free hours`, no card, `$10` PAYG, `/pricing`) bridges at lines 22, 67–69, 89, and 159–176 without interrupting the technical thesis.
+C4: 0.950 — Valid 154-char excerpt, updated categories, existing cover image, clean `h1→h2→h3` hierarchy, descriptive links, and `BlogPosting`/`BreadcrumbList` JSON-LD; `dateModified` still mirrors `date` (`2026-06-16`) despite the `2026-10-08` update note.
+C5: 0.950 — Direct declarative definitions, 5-row routing table (lines 71–77), `###` role subheadings, 5-step loop (lines 143–147), and canonical `AGRO`/`Mifune Console`/`Brain`/`Hands` naming make takeaways cleanly quotable.
+C6: 0.950 — Shared template delivers `max-w-4xl` typography, copyable code blocks, reading time, 6-heading "On this page" TOC, `44px+` touch targets, reduced-motion safety, and theme-aware `MermaidDiagram`; wide table and flowcharts still require horizontal scroll at 375px.
+C7: 0.910 — Crisp short paragraphs, clear section signposting, and clean formatting; mild STE-style noun repetition remains in a few spots (`the behavior` line 14, `the tokens` line 18, `the counters` line 28).
+C8: 0.940 — Curated 6-link `Continue reading` list (lines 171–176) plus template "Keep reading" 3-card grid and Next steps strip ensure strong continuity; bullet links lack one-line context.
+C9: 1.000 — Every file path, line range, and current-state claim in `posts/tokenmaxxing-openharness.md` and `.agro/tasks/blog-grade-loop/flaw-register.md` (P7-1–P7-5, ED-8) matches commit `a98a6ed8` with zero errors.
+C10: 0.950 — Flaw register cleanly logs P7-1 through P7-5 with severities and fixes while isolating legacy slug, update banner, and personal opinions in ED-8; omits only minor `dateModified` schema note and line 22 access-review wording.
+top_gaps:
+1. C7 — Mild mechanical noun repetition in early prose (`posts/tokenmaxxing-openharness.md:14,18,28,30,61`), such as repeated "the behavior", "the tokens", and "the counters".
+2. C1 — Above-the-fold onboarding bridge (`posts/tokenmaxxing-openharness.md:22`) sits before `## Bad tokenmaxxing` proves the thesis and omits "after access review" (included at `posts/tokenmaxxing-openharness.md:167`).
+3. C6 — Wide 4-column routing table (`posts/tokenmaxxing-openharness.md:71-77`) and two Mermaid flowcharts (`posts/tokenmaxxing-openharness.md:34-53,112-133`) require horizontal scrolling on 375px mobile viewports despite safe overflow containers.
+citation_errors: none

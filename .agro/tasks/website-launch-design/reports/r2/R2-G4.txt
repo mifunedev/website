@@ -1,0 +1,36 @@
+grader: R2-G4
+score: 0.943
+C1: 0.940 — All four primary routes communicate core value, BYO subscription, and self-host vs. managed paths above the fold, with only minor omissions (BYO-harness mention on `/pricing` hero, idle auto-pause on `/blog` hero).
+C2: 0.970 — All six visual/interactive components accurately teach Brain + Hands, auto-pause, billing states, support scope, multi-repo worktrees, and all 12 harnesses with explicit vCPU/RAM/SSD/hourly units.
+C3: 0.950 — Unambiguous primary/secondary CTAs, fixed `/blog/[slug]` and `/docs/agro/harnesses/overview` conversion paths, and zero self-links; only the operator-held `closed-beta application` vs. `short access review` wording on `/pricing/compare` remains.
+C4: 0.980 — All hourly rates, monthly ceilings, spend guardrails, estimator math, and honest competitor comparisons match `@mifunedev/pricing` and `pricing-copy.ts` across every route.
+C5: 0.910 — Unique metadata, OG/Twitter tags, JSON-LD, `sitemap.ts`, and `<Link>` navigation cover all public routes, but `/blog` uses `<h3>` in `BlogCard.tsx` without an enclosing grid `<h2>` (skipping `<h1>` to `<h3>` when filtered).
+C6: 0.970 — `public/llms.txt` and `public/llm.txt` are emitted identically with atomic declarative bullets, canonical 12-harness parity via `src/config/harnesses.ts`, and resolved paid-node SSH key rules.
+C7: 0.830 — Touch targets (`min-h-11`), focus rings, and CSS scoping are strong, but `src/components/cards/BlogCard.tsx` still falls back to missing `/images/placeholder-blog.jpg` and lacks `motion-reduce` guards on hover transforms.
+C8: 0.930 — Copy is concise, active-voice, and scannable with doc reference pills, with only light repetition of the 4 GB 120h auto-pause figures between the `/pricing` hero meter and worked breakdown.
+C9: 1.000 — All 12 spot-checked `ff8e05a` file:line citations in `.agro/tasks/website-launch-design/flaw-register.md` match the baseline source verbatim.
+C10: 0.920 — `flaw-register.md` categorizes P0/P1/P2 flaws cleanly and isolates 5 open operator decisions, missing only the remaining `BlogCard.tsx` fallback/motion and `/blog` heading-level flaws.
+top_gaps:
+1. C7 — `src/components/cards/BlogCard.tsx` still falls back to nonexistent `/images/placeholder-blog.jpg` (line 51) and omits `motion-reduce:transition-none motion-reduce:transform-none` on hover translate/scale animations (lines 54, 63).
+2. C5 — `/blog` renders `BlogCard` titles as `<h3>` (`src/components/cards/BlogCard.tsx:85`) without an enclosing grid `<h2>`, skipping `<h1>` to `<h3>` when filtered and nesting grid cards under the featured post's `<h2>`.
+3. C1 — `/pricing` hero omits explicit BYO-harness compatibility above the fold and `/blog` hero omits idle auto-pause above the fold.
+citation_errors: none
+
+flaws:
+- **Severity:** `P1`
+- **Route & viewport:** `/blog` (all viewports, light & dark)
+- **Observed flaw:** `src/components/cards/BlogCard.tsx:51` still defaults coverless posts to nonexistent `"/images/placeholder-blog.jpg"` (even though `BlogDirectory.tsx` was updated to `"/brand/mifune/og-1200x630.png"`), and lines `54` (`hover:-translate-y-0.5`) and `63` (`group-hover:scale-[1.03]`) lack `motion-reduce:transition-none motion-reduce:transform-none` guards.
+- **User / conversion impact:** Coverless posts in the blog grid render a broken image, and hover transforms ignore `prefers-reduced-motion`.
+- **Recommended fix:** Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and add `motion-reduce:transition-none motion-reduce:transform-none` to both elements in `src/components/cards/BlogCard.tsx`. Autonomous fix (no operator decision needed).
+
+- **Severity:** `P2`
+- **Route & viewport:** `/blog` (all viewports / screen readers & crawlers)
+- **Observed flaw:** `src/components/cards/BlogCard.tsx:85` renders each grid card title as `<h3>` while `src/components/blog/BlogDirectory.tsx` renders no `<h2>` above the grid (only inside the optional featured post).
+- **User / conversion impact:** Breaks heading hierarchy (`<h1>` -> `<h3>` when filtered; grid articles nested under the featured post's `<h2>` when unfiltered).
+- **Recommended fix:** Add an `sr-only` `<h2>` (e.g., `"All articles"` / `"Matching articles"`) above the grid container in `src/components/blog/BlogDirectory.tsx`. Autonomous fix (no operator decision needed).
+
+- **Severity:** `P2`
+- **Route & viewport:** `/` and global navbar (all viewports, reduced motion)
+- **Observed flaw:** `src/components/mode-toggle.tsx:48-49` (`rotate-90 scale-0 transition-all`) and `src/sections/HeroSection.tsx:272` (`transition-all duration-300` on the spend meter bar) lack `motion-reduce:transition-none`.
+- **User / conversion impact:** Minor transition animations still play when `prefers-reduced-motion` is enabled.
+- **Recommended fix:** Add `motion-reduce:transition-none` to the theme toggle icons and spend bar. Autonomous fix (no operator decision needed).

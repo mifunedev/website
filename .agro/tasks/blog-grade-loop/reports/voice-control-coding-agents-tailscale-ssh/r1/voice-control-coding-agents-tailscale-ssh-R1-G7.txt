@@ -1,0 +1,17 @@
+grader: voice-control-coding-agents-tailscale-ssh-R1-G7
+score: 0.934
+C1: 0.950 — Title, 155-character excerpt, and opening two paragraphs clearly establish voice-over-Tailscale-SSH control and Hand VM RAM isolation in an authentic voice.
+C2: 0.940 — Verified n4 spec (2 vCPUs/4 GB), 12 free hours, $10 PAYG, Console Terminal/Nodes paths, and Tailscale commands; minor friction on line 70 not noting Console's default `sandbox` SSH user.
+C3: 0.950 — Natural mid-post (line 37) and closing (line 131) bridges cover both self-host (`curl` + docs) and Mifune Console (`12 free hours`, `$10` PAYG, `/pricing`) alongside the template Next steps bar and CTA.
+C4: 0.960 — Clean frontmatter, 155-char excerpt, verified `coverImage`, canonical URL, `BlogPosting` + `BreadcrumbList` JSON-LD, strict `h1`→`h2`→`h3` hierarchy, and descriptive internal links.
+C5: 0.900 — Strong Local vs. Mifune Console comparison table, canonical entity names, and `###` step headings, though a standalone AGRO Hand definition or takeaway summary would improve out-of-context extraction.
+C6: 0.930 — `max-w-4xl` measure, reading time, "On this page" jump nav, `44px+` touch targets, copyable code blocks, and responsive tables/images; Mermaid diagrams remain hardcoded to a dark card in light mode.
+C7: 0.900 — Crisp paragraphs, diagrams, and clear signposting with all links resolving, but line 37 crowds five links into the final sentence and trailing dot-separated cluster.
+C8: 0.970 — "Keep reading" renders three category-matched related posts plus the Next steps strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`) and six in-body cross-links.
+C9: 0.900 — All Post 1 and docs line-range citations in `flaw-register.md` match `ce68280` exactly, though template rows `T-1`–`T-3` omit line ranges and the Round 1 fix commit SHA is not pinned.
+C10: 0.920 — Flaw register logs template and Post 1 findings with severities, locations, and fixes while cleanly isolating editorial decisions (`ED-1`, `ED-2`), missing only minor P2s (`sandbox` user note, line 37 link density).
+top_gaps:
+1. C5 — Add a concise standalone definition of AGRO Hand and a brief key-takeaways summary so AI answer engines can quote core claims without first-person context.
+2. C7 — Break up the five-link cluster at the end of `posts/voice-control-coding-agents-tailscale-ssh.md:37` to improve prose flow and scannability.
+3. C2 — Clarify at `posts/voice-control-coding-agents-tailscale-ssh.md:70` that Mifune Console nodes default to the `sandbox` user (`content/docs/console/connect.md:223`) if readers do not create a `mifune` account.
+citation_errors: none

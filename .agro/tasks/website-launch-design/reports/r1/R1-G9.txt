@@ -1,0 +1,36 @@
+grader: R1-G9
+score: 0.864
+C1: 0.900 — Primary routes clearly communicate dedicated VMs, auto-pause, BYO harness/subscription, and self-hosted Apache-2.0 paths above the fold, with minor gaps on /services and /blog.
+C2: 0.920 — Interactive previews and Brain+Hands diagram now label explicit vCPU/RAM/SSD/hourly units and $56/mo 8 GB cap, with minor static-table reliance on /pricing/compare.
+C3: 0.900 — Primary/secondary CTA hierarchy, self-link suppression, /pricing/compare hero CTA, and /blog/[slug] funnel fixes remove dead-ends; minor wording mismatch remains in START_PATH_NOTE ("closed-beta application") and long mobile buyCreditLink label.
+C4: 0.940 — Rates, estimator, paused-storage rules, $56/mo 8 GB cap, spend alerts, and updated SSH-key FAQ align with @mifunedev/pricing and pricing-copy.ts across routes.
+C5: 0.920 — Unique titles, canonicals, OG/Twitter tags, JSON-LD (including Blog CollectionPage and Docs BreadcrumbList), archived-post sitemap filtering, and Next.js Link navigation are in place; areaServed remains hardcoded to US.
+C6: 0.920 — public/llms.txt and public/llm.txt are in parity with 12 canonical harnesses from harnesses.ts and atomic billing bullets; two dense paragraphs (auto-pause/Brain+Hands and free tier) remain.
+C7: 0.850 — Touch targets raised to min-h-11, reduced-motion honored, blog contrast/font and CSS scoping fixed; /blog/[slug] category/author rows still lack flex-wrap, min-h-11, and focus rings on author links.
+C8: 0.880 — Concise plain-English hero subheads, deduplicated /pricing examples, and scannable llms.txt bullets; minor density remains in llms.txt lines 42-43 and 54.
+C9: 0.250 — Flaw register grounds claims at ff8e05a and 9+ citations are exact, but 5 line-number citations fail strict verification against ff8e05a (including services/page.tsx:206-209 which is 43 lines off).
+C10: 0.850 — flaw-register.md categorizes P0/P1/P2 flaws with impact and fixes and cleanly separates 5 open operator decisions, but omits CTASection.tsx:128,163 from the 24h-reply SLA decision and misses /blog/[slug] mobile wrapping/focus flaws.
+top_gaps:
+1. C9 — Five ff8e05a line-number citations in .agro/tasks/website-launch-design/flaw-register.md point to wrong lines (services/page.tsx:206-209 vs 163-165, generate-llm-txt.mjs:80 vs 84, generate-llm-txt.mjs:103 vs 107, blog/[slug]/page.tsx:37 vs 39, docs/layout.tsx:12 vs 13).
+2. C3 — START_PATH_NOTE still uses "closed-beta application" on /pricing/compare versus "short access review" elsewhere, buyCreditLink() stays verbose for mobile buttons, and /docs/agro/harnesses/overview lacks an in-content next-step CTA.
+3. C1 — /services and /blog omit the Apache-2.0 self-hosted and BYO-subscription differentiators above the fold, and the / hero H1 relies on the subhead to name dedicated cloud VMs.
+citation_errors: flaw-register.md cites scripts/generate-llm-txt.mjs:80 (10-harness list is line 84), scripts/generate-llm-txt.mjs:103 (SSH-key rule is line 107), src/app/services/page.tsx:206-209 (supportStartPath is lines 163-165), src/app/blog/[slug]/page.tsx:37 (/static/social-default.png is line 39), src/app/docs/layout.tsx:12 (links prop is line 13), and src/app/docs/[[...slug]]/page.tsx:46-58 (generateMetadata is lines 51-61)
+
+flaws:
+- **Severity:** P1
+- **Route & viewport:** `/blog/[slug]` (mobile 375px, light & dark)
+- **Observed flaw:** `src/app/blog/[slug]/page.tsx:126` renders category chips in `flex gap-2` without `flex-wrap`, and lines `141-158` render author links in `flex items-center` without `flex-wrap`, `min-h-11`, or `focus-visible:ring-2`.
+- **User / conversion impact:** Posts with multiple categories or authors risk horizontal overflow on 375px mobile and fail keyboard focus-ring / touch-target ergonomics.
+- **Recommended fix:** Add `flex-wrap` to both containers and `min-h-11 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus` to the author `<a>` element. Autonomous fix.
+
+- **Severity:** P2
+- **Route & viewport:** `/`, `/pricing`, `/services`, `/blog`, `/blog/[slug]` (all viewports, light & dark)
+- **Observed flaw:** `src/sections/CTASection.tsx:128,163` states `"We reply within 24 hours."` and `"We’ll reply to {Email} within 24 hours."`, which is omitted from Open Operator Decision #1 in `flaw-register.md` (which only lists `SupportScopePreview.tsx`).
+- **User / conversion impact:** If the operator removes the 24h SLA from `SupportScopePreview.tsx` without updating `CTASection.tsx`, the site will retain an unintended SLA promise on every route.
+- **Recommended fix:** Add `src/sections/CTASection.tsx:128,163` to Open Operator Decision #1 in `flaw-register.md`. Operator decision required before editing copy.
+
+- **Severity:** P2
+- **Route & viewport:** `/llms.txt` (all viewports / AI crawlers)
+- **Observed flaw:** `public/llms.txt:42-43` (Auto-pause, spend alerts, Brain and hands) and `public/llms.txt:54` (free-tier rules) remain multi-sentence paragraphs while lines 32-40 are atomic bullets.
+- **User / conversion impact:** Harder for AI answer engines to extract single-fact quotes on auto-pause, Brain+Hands, or the 12-hour free tier verbatim.
+- **Recommended fix:** Split lines 42-43 and 54 in `scripts/generate-llm-txt.mjs` into short labeled declarative bullets matching lines 32-40. Autonomous fix.

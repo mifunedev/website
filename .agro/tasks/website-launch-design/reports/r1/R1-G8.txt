@@ -1,0 +1,42 @@
+grader: R1-G8
+score: 0.881
+C1: 0.910 — `/` and `/pricing` surface dedicated VMs, BYO harness/subscription, idle auto-pause, and Apache-2.0 self-hosting above the fold; `/services` and `/blog` clarify dedicated VMs in plain English but omit BYO/self-host cues above the fold.
+C2: 0.930 — Interactive previews (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `FleetCalculator`, `SupportScopePreview`, `HarnessCardsGrid`) teach the system cleanly with explicit `vCPU · GB RAM · GB SSD · $/hr` units and `$56/mo 8 GB cap` qualification.
+C3: 0.920 — Primary/secondary CTAs, `/blog/[slug]` `<CTASection>` + `<FooterSection>`, linked `"Start free"` on `/services`, hero CTA on `/pricing/compare`, and self-link suppression form a clean funnel; minor wording drift remains (`closed-beta application` vs `short access review`, and long `buyCreditLink()` CTA, both flagged for operator).
+C4: 0.960 — Hourly rates, monthly estimates, `$0` queued/building time, `3 free paused days/mo`, `8 GB` `$56/UTC month` ceiling, spend alerts, zero per-seat fees, and paid-node SSH key rules align across `@mifunedev/pricing`, `pricing-copy.ts`, `FleetCalculator`, `/pricing/compare`, and `pricingFaqs`.
+C5: 0.940 — All public routes emit unique titles, descriptions, canonicals, OG/Twitter tags, and JSON-LD (`CollectionPage`/`Blog` on `/blog`, `BreadcrumbList` on `/docs/*`), `sitemap.ts` filters `!post.archived`, and `TopNavBar`/`AgentPickerSection` use Next.js `<Link>`; `areaServed: "US"` remains pending operator confirmation.
+C6: 0.910 — Both `public/llms.txt` and `public/llm.txt` are generated identically with all 12 canonical harnesses from `src/config/harnesses.ts`, atomic billing bullets, `/services` and `/docs/agro/harnesses/overview` links, and reconciled SSH key rules; two long un-bulleted paragraphs (`Auto-pause` and `Brain and hands`) remain dense.
+C7: 0.920 — Global `prefers-reduced-motion` and `:focus-visible` rules, scoped `.blog-content h2/h3/h4`, high-contrast `text-oh-accent` blog badges, and `min-h-11` targets cover primary routes; `/blog/[slug]` author link (`40px` avatar) and archived-banner link still sit below `44px`.
+C8: 0.880 — Copy across routes is concise, active-voice, and scannable with reduced pricing repetition; `public/llms.txt` still contains long multi-clause paragraphs and `CTASection` repeats `compareStartPath` on pages that already state the 12-free-hours path.
+C9: 0.250 — Baseline claims in `flaw-register.md` reflect real `ff8e05a` behavior, but spot checks found 5 wrong line citations (including `services/page.tsx:206-209`, 42 lines off from `supportStartPath` at line 164) and uncited line numbers on Claim 7.
+C10: 0.880 — `flaw-register.md` categorizes `P0`/`P1`/`P2` flaws with route, viewport, impact, and fix, and cleanly separates 5 open operator decisions; misses the matching `"We reply within 24 hours"` SLA copy in `CTASection.tsx:128,163` and minor `/blog/[slug]` touch targets.
+top_gaps:
+1. C9 — Five `ff8e05a` line citations in `.agro/tasks/website-launch-design/flaw-register.md` are inaccurate (`scripts/generate-llm-txt.mjs:80,103`, `src/app/blog/[slug]/page.tsx:37`, `src/app/docs/layout.tsx:12`, `src/app/services/page.tsx:206-209`), and Claim 7 omits line numbers.
+2. C3 — Unify `"closed-beta application"` (`START_PATH_NOTE` on `/pricing/compare`) with `"short access review"` and shorten `buyCreditLink()` for mobile ergonomics once operator approves decisions #4 and #5.
+3. C1 — Add a concise BYO-harness / Apache-2.0 self-host cue above the fold on `/blog` (and `/services` where relevant) so first-time visitors arriving via organic blog/services links see core differentiators immediately.
+citation_errors: `scripts/generate-llm-txt.mjs:80` (actually line 84; line 80 is `## Category and value`); `scripts/generate-llm-txt.mjs:103` (actually line 107; line 103 is `- Mifune Console: https://console.mifune.dev`); `src/app/blog/[slug]/page.tsx:37` (actually line 39; line 37 is blank); `src/app/docs/layout.tsx:12` (actually line 13; line 12 is `nav={{ title: ... }}`); `src/app/services/page.tsx:206-209` (actually line 164; lines 206-209 are inside `supportAreas.map` icon markup)
+
+flaws:
+- **Severity:** `P1`
+- **Route & viewport:** `.agro/tasks/website-launch-design/flaw-register.md` (evidence audit)
+- **Observed flaw:** Five `ff8e05a` line citations are off by 1–42 lines (`scripts/generate-llm-txt.mjs:80,103`, `src/app/blog/[slug]/page.tsx:37`, `src/app/docs/layout.tsx:12`, `src/app/services/page.tsx:206-209`), and Claim 7 lacks line ranges.
+- **User / conversion impact:** Weakens auditability of baseline claims and drops C9 grounding score.
+- **Recommended fix:** Correct each line range against `git show ff8e05a624d2edb75f9a7efc81523fba79f40edc:<path>` and add line ranges to Claim 7. Autonomous fix.
+
+- **Severity:** `P1`
+- **Route & viewport:** `/`, `/pricing`, `/services`, `/blog`, `/blog/[slug]` (`CTASection.tsx:128,163`, all viewports)
+- **Observed flaw:** `CTASection.tsx:128,163` promises `"We reply within 24 hours."` and `"We’ll reply to {Email} within 24 hours."`, which is omitted from Open Operator Decision #1 (which only names `SupportScopePreview.tsx`).
+- **User / conversion impact:** If the operator rejects the 24-hour SLA, updating only `SupportScopePreview.tsx` would leave an unapproved SLA commitment on every marketing route.
+- **Recommended fix:** Add `src/sections/CTASection.tsx:128,163` to Open Operator Decision #1 in `flaw-register.md`. Requires operator decision on whether to retain or remove the 24-hour SLA.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/blog/[slug]` (mobile `375px`, light & dark)
+- **Observed flaw:** Author profile link (`src/app/blog/[slug]/page.tsx:141-156`, `40px` avatar) and archived-post banner link (`src/app/blog/[slug]/page.tsx:180-185`) lack `min-h-11` (`44px`) touch targets.
+- **User / conversion impact:** Slightly cramped mobile tap targets on blog article headers.
+- **Recommended fix:** Add `min-h-11` to the author link and inline archived-banner link. Autonomous fix.
+
+- **Severity:** `P2`
+- **Route & viewport:** `/llms.txt` (AI crawlers)
+- **Observed flaw:** `scripts/generate-llm-txt.mjs` still emits two dense multi-sentence paragraphs (`Auto-pause is on by default...` and `Brain and hands: a lights-out software factory...`) below the billing bullets.
+- **User / conversion impact:** Harder for AI answer engines to extract clean verbatim single-fact quotes about auto-pause caps, wake-on-request, and Brain + Hands architecture.
+- **Recommended fix:** Split those two paragraphs into atomic declarative bullets matching the billing section format. Autonomous fix.

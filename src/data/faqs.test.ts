@@ -48,7 +48,7 @@ const storyFaqs = {
     {
       question: "What is a brain and hands setup?",
       answer:
-        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps your projects. Its token acts only on your hands.",
+        "A brain is a persistent Console node that runs your orchestrator agent. It creates hand nodes for tasks; a hand is disposable or keeps your projects. Its token acts only on your hands. The agro CLI creates both with agro node create; for a Docker brain, add --provider docker --profile brain on the host.",
     },
   ],
   pricing: [
@@ -104,4 +104,41 @@ test("the pricing FAQ states the n8 monthly ceiling terms", () => {
     assert.ok(ceiling.answer.includes(term), term);
   }
   assert.ok(!ceiling.answer.includes("keeps running"));
+});
+
+test("the pricing FAQ states SSH gateway enrollment and private-network rules", () => {
+  const sshKeyFaq = buildPricingFaqs(false).find(
+    (faq) => faq.question === "Do I need an SSH key?",
+  );
+  assert.ok(sshKeyFaq);
+  assert.match(sshKeyFaq.answer, /SSH key is optional for free nodes/i);
+  assert.match(sshKeyFaq.answer, /ssh ssh\.mifune\.dev/);
+  assert.match(sshKeyFaq.answer, /\/auth\/ssh-key/);
+  assert.match(sshKeyFaq.answer, /private network with no public IPv4/);
+  assert.match(sshKeyFaq.answer, /Brain-to-Hand SSH/);
+});
+
+test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use", () => {
+  for (const monthlyPlans of [false, true]) {
+    const alwaysOn = buildPricingFaqs(monthlyPlans).find(
+      (faq) =>
+        faq.question === "When should I choose Always On vs Pay-As-You-Go?",
+    );
+    assert.ok(alwaysOn);
+    for (const term of [
+      "~556",
+      "~517",
+      "$25/mo",
+      "$39/mo",
+      "US-EAST-VA-1",
+      "intermittent",
+      "Pay-As-You-Go",
+    ]) {
+      assert.ok(alwaysOn.answer.includes(term), term);
+    }
+    if (!monthlyPlans) {
+      assert.doesNotMatch(alwaysOn.question, MONTHLY_PLAN_COPY);
+      assert.doesNotMatch(alwaysOn.answer, MONTHLY_PLAN_COPY);
+    }
+  }
 });

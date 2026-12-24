@@ -1,0 +1,17 @@
+grader: containers-microvms-vms-R1-G1
+score: 0.926
+C1: 0.960 — Sharp title, 141-char excerpt, and crisp opening paragraphs deliver the Firecracker-vs-container verdict and 3-box mental model in under 15 seconds while keeping authentic voice.
+C2: 0.980 — Commands (`agro sandbox install docker --checkout <dir>`, `curl -fsSL https://mifune.dev/install.sh | bash`), `access.dockerSocket`, Docker-only runtime error, host prerequisites, and Console free-tier/PAYG rules all match current product truth with zero drift.
+C3: 0.970 — Naturally bridges self-hosted laptop/VM setup to Mifune Console (`Brain` and `Hands`, `12 free hours`, no card, Pay-As-You-Go from `$10`, `/pricing`, `/docs/console/nodes`) plus a copyable self-host install block.
+C4: 0.960 — Valid frontmatter (141-char excerpt, existing coverImage, resolved author), canonical `/blog/containers-microvms-vms`, `BlogPosting` + `BreadcrumbList` JSON-LD, clean `h1`→`h2`→`h3` hierarchy, and descriptive internal links (minor template limitation: `dateModified` uses `date` rather than the `2026-10-08` update note).
+C5: 0.920 — Strong declarative answers, 7-row comparison table with `Dimension` header, and canonical entity names, though lines 132–133 rely on line 111's question for standalone quoting and line 150 mentions `Brain`/`Hands` without a brief inline gloss.
+C6: 0.960 — Template delivers `max-w-4xl` measure, reading-time badge, 7-section `On this page` jump nav, `44px+` copyable code blocks, responsive table wrapper, and light/dark normalized `MermaidDiagram` rendering with scroll cues.
+C7: 0.930 — Crisp 2–4 sentence paragraphs, clear signposting, and all internal/external links valid, with only minor consecutive noun-start repetition on lines 56 and 97.
+C8: 0.950 — Pairs four curated in-body related posts with the template's `Keep reading` cards and `Next steps` strip (`/docs/agro/intro`, `/pricing`, `/services`, `/blog`).
+C9: 0.500 — All citations in Post 8 and `flaw-register.md` match `efca0db` except one 2-line shift in `P8-1` (`flaw-register.md:162` cites line 146 instead of line 148 for Docker, Git, and Node 22+ host prerequisites).
+C10: 0.920 — `flaw-register.md:156-171` logs P1 autonomous fixes (`P8-1`–`P8-4`) with locations and cleanly separates operator editorial choices (`ED-9`), omitting only minor P2 AEO/prose nits.
+top_gaps:
+1. C9 — `.agro/tasks/blog-grade-loop/flaw-register.md:162` (`P8-1`) cites `posts/containers-microvms-vms.md:146` for Docker, Git, and Node 22+ host prerequisites, but they appear on `posts/containers-microvms-vms.md:148`.
+2. C5 — `posts/containers-microvms-vms.md:132-133` open with context-dependent `"Yes to both"` / `"No"` lead-ins instead of self-contained conditions, and `posts/containers-microvms-vms.md:150` references `Brain` and `Hands` without a brief inline definition.
+3. C7 — `posts/containers-microvms-vms.md:56` (`"A container..."` ×2) and `posts/containers-microvms-vms.md:97` (`"A microVM..."` ×2) retain minor consecutive noun-start repetition.
+citation_errors: .agro/tasks/blog-grade-loop/flaw-register.md:162 (P8-1 cites posts/containers-microvms-vms.md:146 for Docker, Git, and Node 22+ host prerequisites; actual location is posts/containers-microvms-vms.md:148)

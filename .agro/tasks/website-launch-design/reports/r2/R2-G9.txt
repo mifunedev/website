@@ -1,0 +1,24 @@
+grader: R2-G9
+score: 0.938
+C1: 0.940 — Above-the-fold copy on `/`, `/pricing`, `/services`, and `/blog` clearly communicates dedicated VMs, BYO harness/subscription, and Apache-2.0 self-host vs. managed paths; only `/blog` and `/services` hero paragraphs omit idle auto-pause.
+C2: 0.950 — Interactive components (`ConsoleHeroPreview`, `BrainAndHandsGraphic`, `PricingMeterPreview`, `SupportScopePreview`, `OpenSourceShowcase`, `HarnessCardsGrid`) teach the system with explicit `vCPU`/`GB RAM`/`GB SSD`/`/hr` units and immediate feedback.
+C3: 0.920 — All public routes have clear primary/secondary CTAs, no dead-ends, and no self-links; minor friction remains from `"closed-beta application"` in `START_PATH_NOTE` on `/pricing/compare` (operator-held) and a second primary `Start free` button in `CompareTable`.
+C4: 0.970 — All rates, `$0` queued/building, `3 free paused days/mo`, `8 GB` `$56/UTC month` cap, spend alerts, auto top-up limits, and zero per-seat fees derive from `@mifunedev/pricing` with an interactive estimator and honest `/pricing/compare` trade-offs.
+C5: 0.940 — Every public route has unique metadata, canonical, OG/Twitter, valid JSON-LD (including `CollectionPage`/`Blog`, `BlogPosting` with `post.authors`, and `BreadcrumbList`), and `!post.archived` sitemap filtering; `areaServed: "US"` remains operator-held and `SoftwareApplication` is not emitted.
+C6: 0.960 — `public/llms.txt` and `public/llm.txt` are generated identically with atomic declarative bullets, 12 canonical harnesses from `src/config/harnesses.ts`, reconciled paid-node SSH key rules, and `/services` + `/docs/agro/harnesses/overview` links; a few bullets remain multi-clause.
+C7: 0.860 — Primary routes honor `min-h-11` targets, focus rings, contrast, and reduced motion, but `src/components/cards/BlogCard.tsx` still falls back to nonexistent `"/images/placeholder-blog.jpg"` and applies `hover:-translate-y-0.5` and `group-hover:scale-[1.03]` without `motion-reduce` guards.
+C8: 0.930 — Sections carry distinct non-redundant information in active STE prose with inline proof links; minor wordiness remains in two `public/llms.txt` bullets and the `/services` hero paragraph.
+C9: 1.000 — All decision-bearing baseline claims in `flaw-register.md` cite `ff8e05a` file:line ranges, and a spot check of 18 citations found 100% accuracy.
+C10: 0.900 — `flaw-register.md` categorizes P0/P1/P2 flaws with route, viewport, impact, and fix and cleanly separates 5 open operator decisions, but missed the remaining `BlogCard.tsx` fallback-image and reduced-motion flaw.
+top_gaps:
+1. C3 — `START_PATH_NOTE` on `/pricing/compare` still uses `"closed-beta application"` instead of `"short access review"` (operator-held), and `CompareTable` renders a second primary `bg-oh-solid` `Start free` button below the hero CTA.
+2. C7 — `src/components/cards/BlogCard.tsx:55,58,67` still falls back to nonexistent `"/images/placeholder-blog.jpg"` and lacks `motion-reduce` guards on `hover:-translate-y-0.5` and `group-hover:scale-[1.03]`.
+3. C1 — `/blog` and `/services` hero paragraphs omit the idle auto-pause differentiator above the fold.
+citation_errors: none
+
+flaws:
+- Severity: P2
+- Route & viewport: `/blog` (all viewports, light & dark, `prefers-reduced-motion: reduce`)
+- Observed flaw: `src/components/cards/BlogCard.tsx:55` falls back to nonexistent `"/images/placeholder-blog.jpg"`, and lines `58` (`hover:-translate-y-0.5`) and `67` (`group-hover:scale-[1.03]`) lack `motion-reduce:transition-none motion-reduce:transform-none` guards.
+- User / conversion impact: Coverless blog cards render a broken image, and users who prefer reduced motion still experience card-lift and image-zoom transforms on hover.
+- Recommended fix: Replace `"/images/placeholder-blog.jpg"` with `"/brand/mifune/og-1200x630.png"` and add `motion-reduce:transition-none motion-reduce:transform-none` to lines `58` and `67` of `src/components/cards/BlogCard.tsx`. Autonomous fix (no operator decision required).

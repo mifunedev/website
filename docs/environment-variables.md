@@ -46,9 +46,34 @@ them commented unless the feature is configured:
 # NEXT_PUBLIC_GA_ID=
 # NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 # YOUTUBE_CHANNEL_ID=
+# DEMOS_PLAYLIST_URL=
 ```
 
 In production, `NEXT_PUBLIC_GA_ID` shows the cookie consent banner. Google
 Analytics loads only after the visitor accepts. The Google site
 verification value enables Search Console verification. `YOUTUBE_CHANNEL_ID`
 enables the optional YouTube feed; without it, the site simply shows no feed.
+
+`DEMOS_PLAYLIST_URL` sets the playlist that the **Watch on YouTube** link on
+the homepage opens:
+
+| Value | Result |
+|---|---|
+| Not set | The link opens the default playlist in `src/config/demos.ts`. |
+| Empty | The homepage shows no playlist link. |
+| A YouTube playlist URL | The link opens that playlist. |
+| Any other value | The build fails and prints the accepted form and the received value. |
+
+The accepted form is `https://www.youtube.com/playlist?list=<id>`. You can also
+paste a share link such as `https://youtube.com/playlist?list=<id>&si=<value>`.
+The site keeps only the `list` value and links to the accepted form.
+
+Keep the line commented to use the default. An uncommented
+`DEMOS_PLAYLIST_URL=` line with no value hides the link.
+
+The variable is server-side and needs no `NEXT_PUBLIC_` prefix. The build
+prerenders the homepage, and the server renders it again about once an hour.
+Both renders read the variable. On Vercel, a deployment keeps the values that it
+was created with, so redeploy the site after you change the value. An invalid
+value fails each build until you correct it. During that time, the live site
+stays on its last good build.

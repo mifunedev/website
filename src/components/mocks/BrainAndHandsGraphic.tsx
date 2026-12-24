@@ -12,14 +12,36 @@ import {
   Terminal,
 } from "lucide-react";
 
+import {
+  formatCapUsd,
+  formatHourlyUsd,
+  fullHourUsd,
+  monthlyRunningCapUsd,
+  planBySpec,
+} from "@/config/cloud-pricing";
+
+const brainPlan = planBySpec("n4");
+const handPlan = planBySpec("n8");
+const heavyHandPlan = planBySpec("n16");
+const handMonthlyCap = monthlyRunningCapUsd(handPlan);
+
+const formatNodeSpecs = (plan: ReturnType<typeof planBySpec>) =>
+  `${plan.vcpu} vCPU · ${plan.ramGb} GB RAM · ${plan.diskGb} GB SSD · ${formatHourlyUsd(fullHourUsd(plan))}/hr`;
+
+const brainSpecs = formatNodeSpecs(brainPlan);
+const captionCapLabel =
+  handMonthlyCap !== null
+    ? `${formatCapUsd(handMonthlyCap)}/mo ${handPlan.label} cap & spend alerts`
+    : "Monthly cap & spend alerts";
+
 const SAMPLE_HANDS = [
   {
     id: "dev",
     name: "hand-dev-api",
-    spec: "8 GB RAM",
+    spec: formatNodeSpecs(handPlan),
     role: "Dev",
     path: "~/projects/acme/api",
-    command: "agro hands exec hand-dev-api -- pnpm test",
+    command: "agro node exec hand-dev-api -- pnpm test",
     status: "Running",
     tone: "active",
     icon: Terminal,
@@ -27,10 +49,10 @@ const SAMPLE_HANDS = [
   {
     id: "prod",
     name: "hand-prod-api",
-    spec: "8 GB RAM",
+    spec: formatNodeSpecs(handPlan),
     role: "Forked from dev",
     path: "app.example.dev · Custom domain",
-    command: "agro hands fork hand-dev-api hand-prod-api",
+    command: "agro node fork hand-dev-api --name hand-prod-api",
     status: "Active",
     tone: "active",
     icon: Globe,
@@ -38,10 +60,10 @@ const SAMPLE_HANDS = [
   {
     id: "builds",
     name: "hand-builds",
-    spec: "16 GB RAM",
+    spec: formatNodeSpecs(heavyHandPlan),
     role: "Heavy jobs",
     path: "Wake on request · Compute stopped",
-    command: "agro hands resume hand-builds",
+    command: "agro node resume hand-builds",
     status: "Paused",
     tone: "paused",
     icon: PauseCircle,
@@ -103,8 +125,8 @@ export default function BrainAndHandsGraphic() {
                   <p className="truncate font-mono text-sm font-bold text-oh-ink">
                     brain-main
                   </p>
-                  <p className="truncate font-mono text-xs font-medium text-oh-ink/70">
-                    4 GB RAM · Persistent
+                  <p className="font-mono text-[11px] font-medium text-oh-ink/70">
+                    {brainSpecs}
                   </p>
                 </div>
               </div>
@@ -240,7 +262,7 @@ export default function BrainAndHandsGraphic() {
                   type="button"
                   onClick={() => setSelectedId(hand.id)}
                   aria-pressed={isSelected}
-                  className={`flex w-full min-w-0 items-center justify-between gap-2.5 rounded-xl border px-3.5 py-3 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus sm:gap-3 sm:px-4 ${
+                  className={`flex min-h-11 w-full min-w-0 items-center justify-between gap-2.5 rounded-xl border px-3.5 py-3 text-left shadow-2xs transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus sm:gap-3 sm:px-4 ${
                     isSelected
                       ? "border-green-500/60 bg-oh-paper ring-1 ring-green-500/25"
                       : isPaused
@@ -265,9 +287,12 @@ export default function BrainAndHandsGraphic() {
                           {hand.name}
                         </span>
                         <span className="font-mono text-xs font-medium text-oh-ink/70">
-                          {hand.spec} · {hand.role}
+                          {hand.role}
                         </span>
                       </div>
+                      <p className="font-mono text-[11px] font-medium text-oh-ink/70">
+                        {hand.spec}
+                      </p>
                       <p className="truncate font-mono text-xs text-oh-ink/70">
                         {hand.path}
                       </p>
@@ -304,7 +329,7 @@ export default function BrainAndHandsGraphic() {
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Bell className="h-3.5 w-3.5 text-oh-accent" aria-hidden="true" />
-          Monthly cap &amp; spend alerts
+          {captionCapLabel}
         </span>
       </figcaption>
     </motion.figure>
