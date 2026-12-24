@@ -156,20 +156,20 @@ describe("deriveStage", () => {
     );
   });
 
-  it("runs one recorded command on the hand and shows no invented dev server or test run", () => {
+  it("serves dev on the hand and runs build and test on the base", () => {
     const stage = deriveStage(buildTimeline().frames.at(-1)!.view.entries);
-    assert.equal(stage.badges.hand, undefined);
-    assert.equal(stage.tests, null);
+    assert.equal(stage.badges.hand, "● dev :3000");
+    assert.equal(stage.tests?.node, "base");
+    assert.equal(stage.tests?.total, 18);
+    assert.equal(stage.tests?.passed, true);
     const exec = sessionSteps.filter((step) =>
       step.cmd.startsWith("agro node exec"),
     );
     assert.deepEqual(
-      exec.map((step) => [step.cmd, step.output.map((line) => line.text)]),
+      exec.map((step) => step.cmd),
       [
-        [
-          "agro node exec agro-hand --provider docker -- hostname",
-          ["agro-hand-agro-hand"],
-        ],
+        "agro node exec agro-hand -- pnpm dev",
+        "agro node exec agro-base -- sh -c 'pnpm build && pnpm test'",
       ],
     );
   });
@@ -308,8 +308,8 @@ describe("deriveEmphasis", () => {
   it("keeps packets after a birth in the same step and drops every ring", () => {
     const packets: StageLinkId = "brain→consoleHand";
     assert.deepEqual(
-      deriveEmphasis(focusAt(9, { packets, running: true }), finalStage),
-      { birthStep: 9, packets, ring: null },
+      deriveEmphasis(focusAt(8, { packets, running: true }), finalStage),
+      { birthStep: 8, packets, ring: null },
     );
   });
 
@@ -317,7 +317,7 @@ describe("deriveEmphasis", () => {
     const packets: StageLinkId = "brain→hand";
     assert.deepEqual(
       deriveEmphasis(
-        focusAt(6, { packets, running: true, flashKey: 9 }),
+        focusAt(4, { packets, running: true, flashKey: 9 }),
         finalStage,
       ),
       {
@@ -356,8 +356,8 @@ describe("deriveEmphasis", () => {
     assert.equal(deriveEmphasis(focusAt(6), finalStage).ring, null);
   });
 
-  it("names packets on exactly the shell, hand exec, and console steps", () => {
-    assert.deepEqual(packetSteps, [3, 6, 9]);
+  it("names packets on exactly the shell, dev server, and console steps", () => {
+    assert.deepEqual(packetSteps, [2, 4, 8]);
   });
 
   it("drops every effect once the fleet settles", () => {
