@@ -6,7 +6,7 @@ title: "Glossary"
 
 This page defines the terms that the AGRO pages and the Console pages use. Each entry links to the page that owns the term.
 
-- **`agro` CLI** — The one command for the node lifecycle. `agro node` is the noun of each node verb: `agro node create`, `agro node pause`, `agro node resume`, and `agro node destroy` create, stop, start, and remove each node. See [Lifecycle commands](/docs/agro/lifecycle-commands).
+- **`agro` CLI** — The one command for the node lifecycle. `agro node` is the noun of each node verb, for example `agro node create` or `agro node destroy`. See [Lifecycle commands](/docs/agro/lifecycle-commands).
 
 - **coding harness** — The agent interface that runs in the sandbox, for example Claude Code, Codex, or Pi. You choose the coding harness. Run `agro harness install <id>` to install one. See [Harnesses overview](/docs/agro/harnesses/overview).
 
