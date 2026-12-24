@@ -184,7 +184,7 @@ Use VS Code with the Remote - SSH extension to open a node through `ssh.mifune.d
 
 1. Do [Get a key](#get-a-key) and [Connect with SSH](#connect-with-ssh) on the operating system where VS Code runs. On Windows, use PowerShell, also if you work in WSL. On the approval page, select **Personal key (all my nodes)** for your own computer.
 2. On the node page, select the **VS Code** tile.
-3. Select **Open in VS Code**. On a brain, VS Code opens `~/.agro/workspaces/harness`. On other nodes, it opens the home folder.
+3. Select **Open in VS Code**. On a brain, VS Code opens the same workspace as the browser editor, with the folders `workspace` and `projects`. If VS Code asks for permission to open the workspace file, confirm. On other nodes, it opens the home folder.
 
 You do not need an SSH config block if your key has a default name. When the editor connects to a paused node, the gateway wakes the node automatically.
 
