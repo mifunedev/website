@@ -16,7 +16,7 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **app URL** — The web address of the app of a node: `https://<alias>.mifune.app`. The app URL is private until an `admin` publishes the app. Only the operators and the admins of the organization of the node can open a private app URL. See [Apps](/docs/console/apps).
 
-- **base** — The docker profile for build and test runs. A base has no sshd, no `agro` CLI, and no host Docker socket. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
+- **base** — The profile for build and test runs. A docker base has no sshd, no `agro` CLI, and no host Docker socket. A console base is a hand without the `agro` CLI. It keeps sshd and Docker. Production Mifune Console v1.29.0 refuses `--profile base`, so a console base needs a later console release. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
 
 - **brain** — The docker profile for a hand with a workspace, a harness, and the host Docker socket. The socket gives host root. Only the host creates a brain, with `agro node create --provider docker --name <brain> --profile brain`. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
 
