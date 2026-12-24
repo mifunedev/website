@@ -40,20 +40,51 @@ describe("command nouns", () => {
       assert.match(cmd, /^agro node (create|shell|exec|list)( |$)/);
     }
   });
+
+  it("names each node with --name and gives every docker command --provider docker", () => {
+    for (const { cmd } of sessionSteps) {
+      if (cmd.startsWith("agro node create"))
+        assert.match(cmd, /--name agro-[a-z0-9-]+( |$)/, cmd);
+      if (/^agro node (create|list|exec)/.test(cmd))
+        assert.match(cmd, /--provider (docker|console)( |$)/, cmd);
+    }
+  });
+
+  it("uses only the v0.53.0 profiles of each provider", () => {
+    for (const { cmd } of sessionSteps.filter((step) =>
+      step.cmd.startsWith("agro node create"),
+    )) {
+      const profile = cmd.match(/--profile (\S+)/)?.[1];
+      if (cmd.includes("--provider console")) {
+        assert.match(cmd, /--operator/, cmd);
+        assert.ok(profile === "agro" || profile === "sandbox", cmd);
+      } else {
+        assert.ok(
+          profile === undefined || ["base", "hand", "brain"].includes(profile),
+          cmd,
+        );
+      }
+    }
+  });
 });
 
-describe("console node and fleet table", () => {
-  const fleet = sessionSteps.find((step) => step.cmd === "agro node list")!;
+describe("console node and node tables", () => {
+  const lists = sessionSteps.filter(
+    (step) => step.cmd === "agro node list --provider docker",
+  );
 
-  it("names the console node agro-hand-2 in the command, its output, and the stage", () => {
+  it("names the console node agro-hand-2 in the command and the stage", () => {
     const create = sessionSteps.find((step) =>
       step.cmd.includes("--provider console"),
     )!;
     assert.equal(
       create.cmd,
-      "agro node create agro-hand-2 --provider console --profile hand --spec n4 --operator",
+      "agro node create --provider console --operator --name agro-hand-2 --profile agro",
     );
-    assert.equal(create.output[0].text, "Node agro-hand-2 running");
+    assert.deepEqual(
+      create.output.map((line) => line.text),
+      [""],
+    );
     assert.deepEqual(stageNodes.consoleHand, {
       name: "hand-2",
       label: "agro-hand-2",
@@ -68,54 +99,56 @@ describe("console node and fleet table", () => {
     );
   });
 
-  it("names every sandbox agro-<profile>[-<n>] and matches the fleet table to the stage labels", () => {
+  it("names every sandbox agro-<profile>[-<n>] and matches the table names to the stage labels", () => {
     assert.equal(sandboxName("brain"), "agro-brain");
     assert.equal(sandboxName("hand", 2), "agro-hand-2");
-    const tableNames = fleet.output
-      .slice(1)
-      .map((line) => line.text.split(/\s+/)[0]);
-    const stageLabels = (["brain", "hand", "consoleHand", "base"] as const).map(
-      (id) => stageNodes[id].label,
+    const tableNames = lists.map((list) =>
+      list.output.slice(1).map((line) => line.text.split(/\s+/)[0]),
     );
-    assert.deepEqual(tableNames, stageLabels);
+    assert.deepEqual(tableNames, [
+      [stageNodes.brain.label],
+      [stageNodes.hand.label, stageNodes.brain.label],
+    ]);
   });
 
-  it("passes --profile to every create and prints a size default only where --spec is absent", () => {
-    for (const step of sessionSteps.filter((step) =>
-      step.cmd.startsWith("agro node create"),
-    )) {
-      assert.match(step.cmd, /--profile \w+/, step.cmd);
-      const texts = step.output.map((line) => line.text.trim());
-      assert.equal(
-        texts.some((text) => text.includes("profile")),
-        false,
-        step.cmd,
-      );
-      assert.equal(
-        texts.includes("size n4 (default)"),
-        !step.cmd.includes("--spec"),
-        step.cmd,
-      );
-    }
+  it("prints only lines recorded in the v0.53.0 host run, with the node names renamed", () => {
+    const recorded = new Set([
+      "",
+      "NAME           PROVIDER  PROFILE  SIZE      STATUS",
+      "agro-brain     docker    brain    2c/1280m  running",
+      "agro-hand      docker    hand     2c/640m   running",
+      "name: agro-hand",
+      "status: running",
+      "ssh host: agro-hand-agro-hand",
+      "agro-hand-agro-hand",
+    ]);
+    for (const step of sessionSteps)
+      for (const line of step.output)
+        assert.ok(recorded.has(line.text), `${step.cmd}: ${line.text}`);
   });
 
-  it("lists four running n4 sandboxes in row order with aligned columns", () => {
-    const [head, ...rows] = fleet.output.map((line) => line.text);
+  it("lists the running docker nodes in the recorded row order with aligned columns", () => {
     assert.deepEqual(
-      rows.map((row) => row.split(/\s+/)),
+      lists.map((list) =>
+        list.output.slice(1).map((line) => line.text.split(/\s+/)),
+      ),
       [
-        ["agro-brain", "docker", "brain", "n4", "running"],
-        ["agro-hand", "docker", "hand", "n4", "running"],
-        ["agro-hand-2", "console", "hand", "n4", "running"],
-        ["agro-base", "docker", "base", "n4", "running"],
+        [["agro-brain", "docker", "brain", "2c/1280m", "running"]],
+        [
+          ["agro-hand", "docker", "hand", "2c/640m", "running"],
+          ["agro-brain", "docker", "brain", "2c/1280m", "running"],
+        ],
       ],
     );
-    for (const column of ["PROVIDER", "PROFILE", "SIZE", "STATUS"]) {
-      const at = head.indexOf(column);
-      for (const row of rows)
-        assert.equal(row[at - 1], " ", `${column} in ${row}`);
-      for (const row of rows)
-        assert.notEqual(row[at], " ", `${column} in ${row}`);
+    for (const list of lists) {
+      const [head, ...rows] = list.output.map((line) => line.text);
+      for (const column of ["PROVIDER", "PROFILE", "SIZE", "STATUS"]) {
+        const at = head.indexOf(column);
+        for (const row of rows)
+          assert.equal(row[at - 1], " ", `${column} in ${row}`);
+        for (const row of rows)
+          assert.notEqual(row[at], " ", `${column} in ${row}`);
+      }
     }
   });
 });
@@ -391,11 +424,11 @@ describe("SessionPlayer", () => {
   }
 
   const CHAPTER_COMMANDS: Record<Exclude<ChapterId, "install">, string> = {
-    brain: "agro node create agro-brain --profile brain --harness claude",
-    hand: "agro node create agro-hand --profile hand --project mifunedev/website",
-    base: "agro node create agro-base --profile base --project mifunedev/website",
+    brain:
+      "agro node create --provider docker --name agro-brain --profile brain --memory 1280m",
+    hand: "agro node create --provider docker --name agro-hand --memory 640m",
+    base: "agro node create --provider docker --name agro-base --profile base",
     console: "agro auth login",
-    fleet: "agro node list",
   };
 
   it("plays the install as a prelude before the Brain chapter, with no chapter button active", () => {

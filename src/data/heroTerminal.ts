@@ -1,9 +1,4 @@
-export const PLACEHOLDER_OUTPUT = true;
-
-export const DEV_PORT = 3000;
-
-export type ChapterId =
-  "install" | "brain" | "hand" | "base" | "console" | "fleet";
+export type ChapterId = "install" | "brain" | "hand" | "base" | "console";
 
 export type Shell = { user: string; host: string; cwd: string };
 
@@ -69,12 +64,22 @@ export const chapters: { id: Exclude<ChapterId, "install">; label: string }[] =
     { id: "hand", label: "Hand" },
     { id: "base", label: "Base" },
     { id: "console", label: "Console" },
-    { id: "fleet", label: "Fleet" },
   ];
+
+export const laptopShell: Shell = { user: "operator", host: "host", cwd: "~" };
+
+export const brainShell: Shell = {
+  user: "sandbox",
+  host: `agro-hand-${BRAIN}`,
+  cwd: "~",
+};
 
 export const stageNodes: Record<StageNodeId, { name: string; label: string }> =
   {
-    laptop: { name: "laptop", label: "you@laptop" },
+    laptop: {
+      name: "laptop",
+      label: `${laptopShell.user}@${laptopShell.host}`,
+    },
     brain: { name: "brain", label: BRAIN },
     hand: { name: "hand", label: HAND },
     base: { name: "base", label: BASE },
@@ -83,37 +88,23 @@ export const stageNodes: Record<StageNodeId, { name: string; label: string }> =
 
 export const consoleRegionLabel = "mifune-console";
 
-export const laptopShell: Shell = { user: "you", host: "laptop", cwd: "~" };
-
-export const brainShell: Shell = {
-  user: "mifunetu",
-  host: BRAIN,
-  cwd: "~/harness",
-};
-
 export const shellNodes: Record<string, StageNodeId> = {
   [laptopShell.host]: "laptop",
   [brainShell.host]: "brain",
 };
 
-const ok = (
-  text: string,
-  spinnerMs: number,
-  took: string,
-  scene?: SceneEvent[],
-): OutputLine => ({
+const plain = (text: string, scene?: SceneEvent[]): OutputLine => ({
   text,
-  style: "ok",
-  spinnerMs,
-  took,
   scene,
 });
 
-const dim = (text: string, scene?: SceneEvent[]): OutputLine => ({
-  text,
-  style: "dim",
+const silent = (scene: SceneEvent[], afterMs?: number): OutputLine => ({
+  text: "",
   scene,
+  afterMs,
 });
+
+const head = (text: string): OutputLine => ({ text, style: "tableHead" });
 
 const row = (text: string, focus: Focus): OutputLine => ({
   text,
@@ -122,42 +113,48 @@ const row = (text: string, focus: Focus): OutputLine => ({
   afterMs: 550,
 });
 
-const DEFAULT_SIZE = dim("  size n4 (default)");
+const LIST_HEAD = "NAME           PROVIDER  PROFILE  SIZE      STATUS";
+const BRAIN_ROW = row(`${BRAIN}     docker    brain    2c/1280m  running`, {
+  nodes: ["brain"],
+  links: ["laptop→brain"],
+});
+const HAND_ROW = row(`${HAND}      docker    hand     2c/640m   running`, {
+  nodes: ["hand"],
+  links: ["brain→hand"],
+});
 
 export const sessionSteps: SessionStep[] = [
   {
     chapter: "install",
     cmd: "npm install -g @mifune/agro",
-    output: [
-      ok("Installed @mifune/agro", 1400, "2.1s", [
-        { add: "laptop" },
-        { badge: "laptop", text: "agro" },
-      ]),
-    ],
+    output: [silent([{ add: "laptop" }, { badge: "laptop", text: "agro" }])],
     focus: { nodes: ["laptop"], links: [] },
-    holdMs: 720,
+    holdMs: 1400,
   },
   {
     chapter: "brain",
-    cmd: `agro node create ${BRAIN} --profile brain --harness claude`,
+    cmd: `agro node create --provider docker --name ${BRAIN} --profile brain --memory 1280m`,
     output: [
-      ok("Docker socket mounted", 500, "0.4s", [
+      silent([
         { add: "brain", from: "laptop" },
         { link: "laptop→brain", kind: "socket", label: "docker.sock" },
-      ]),
-      ok(`Workspace created: ${BRAIN}`, 800, "1.2s", [
         { chip: "brain", text: "workspace" },
       ]),
-      ok("claude installed", 1200, "3.8s", [{ chip: "brain", text: "claude" }]),
-      DEFAULT_SIZE,
     ],
     focus: { nodes: ["laptop"], links: [] },
-    holdMs: 500,
+    holdMs: 2500,
+  },
+  {
+    chapter: "brain",
+    cmd: "agro node list --provider docker",
+    output: [head(LIST_HEAD), BRAIN_ROW],
+    focus: { nodes: ["laptop"], links: [] },
+    holdMs: 700,
   },
   {
     chapter: "brain",
     cmd: `agro node shell ${BRAIN}`,
-    output: [dim(`Attached to ${BRAIN} · Herdr session ready`)],
+    output: [],
     focus: { nodes: ["brain"], links: ["laptop→brain"] },
     enterShell: brainShell,
     shellFocus: {
@@ -169,28 +166,29 @@ export const sessionSteps: SessionStep[] = [
   },
   {
     chapter: "hand",
-    cmd: `agro node create ${HAND} --profile hand --project mifunedev/website`,
+    cmd: `agro node create --provider docker --name ${HAND} --memory 640m`,
     output: [
-      ok("Cloned mifunedev/website", 900, "1.6s", [
+      plain(`name: ${HAND}`, [
         { add: "hand", from: "brain" },
         { link: "brain→hand", kind: "ssh", label: "ssh" },
-        { repo: "hand", text: "mifunedev/website" },
       ]),
-      ok(`Hand ${HAND} running`, 900, "2.3s"),
-      DEFAULT_SIZE,
+      plain("status: running"),
+      plain(`ssh host: agro-hand-${HAND}`),
     ],
     focus: { nodes: ["brain"], links: [] },
-    holdMs: 1500,
+    holdMs: 2300,
   },
   {
     chapter: "hand",
-    cmd: `agro node exec ${HAND} -- pnpm dev`,
-    output: [
-      ok("Dev server ready", 1400, "3.1s", [
-        { badge: "hand", text: `● dev :${DEV_PORT}` },
-      ]),
-      dim(`  Local: http://localhost:${DEV_PORT}`),
-    ],
+    cmd: "agro node list --provider docker",
+    output: [head(LIST_HEAD), HAND_ROW, BRAIN_ROW],
+    focus: { nodes: ["brain"], links: [] },
+    holdMs: 700,
+  },
+  {
+    chapter: "hand",
+    cmd: `agro node exec ${HAND} --provider docker -- hostname`,
+    output: [plain(`agro-hand-${HAND}`)],
     focus: {
       nodes: ["brain", "hand"],
       links: ["brain→hand"],
@@ -200,82 +198,39 @@ export const sessionSteps: SessionStep[] = [
   },
   {
     chapter: "base",
-    cmd: `agro node create ${BASE} --profile base --project mifunedev/website`,
+    cmd: `agro node create --provider docker --name ${BASE} --profile base`,
     output: [
-      ok("Checked out mifunedev/website", 700, "1.2s", [
+      silent([
         { add: "base", from: "brain" },
         { link: "brain→base", kind: "exec", label: "docker exec" },
         { caption: "base", text: "no agro · no socket" },
       ]),
-      ok(`Sandbox ${BASE} running`, 500, "0.9s"),
-      dim("  no agro, no Docker socket"),
-      DEFAULT_SIZE,
     ],
     focus: { nodes: ["brain"], links: [] },
-    holdMs: 1670,
-  },
-  {
-    chapter: "base",
-    cmd: `agro node exec ${BASE} -- sh -c 'pnpm build && pnpm test'`,
-    output: [
-      ok("Build complete", 1100, "8.4s"),
-      ok("18 test files passed", 1600, "6.2s", [{ tests: "base", total: 18 }]),
-      dim(`  ran on ${BASE}; the dev server on ${HAND} kept its CPU`),
-    ],
-    focus: { nodes: ["brain", "base"], links: ["brain→base"] },
-    holdMs: 700,
+    holdMs: 2500,
   },
   {
     chapter: "console",
     cmd: "agro auth login",
-    output: [ok("Signed in to mifune-console", 700, "0.8s")],
+    output: [],
     focus: { nodes: ["brain"], links: [] },
     holdMs: 400,
   },
   {
     chapter: "console",
-    cmd: `agro node create ${HAND_2} --provider console --profile hand --spec n4 --operator`,
+    cmd: `agro node create --provider console --operator --name ${HAND_2} --profile agro`,
     output: [
-      ok(`Node ${HAND_2} running`, 1600, "14.2s", [
-        { region: "console" },
-        { add: "consoleHand", from: "brain" },
-        { link: "brain→consoleHand", kind: "api", label: "api" },
-        { chip: "consoleHand", text: "console" },
-      ]),
-      dim("  n4 · 2 vCPU · 4 GB", [
-        { chip: "consoleHand", text: "n4 · 2 vCPU · 4 GB" },
-      ]),
+      silent(
+        [
+          { region: "console" },
+          { add: "consoleHand", from: "brain" },
+          { link: "brain→consoleHand", kind: "api", label: "api" },
+          { chip: "consoleHand", text: "console" },
+        ],
+        2800,
+      ),
     ],
     focus: { nodes: ["brain"], links: [], packets: "brain→consoleHand" },
-    holdMs: 2800,
-  },
-  {
-    chapter: "fleet",
-    cmd: "agro node list",
-    output: [
-      {
-        text: "NAME         PROVIDER  PROFILE  SIZE  STATUS",
-        style: "tableHead",
-      },
-      row(`${BRAIN}   docker    brain    n4    running`, {
-        nodes: ["brain"],
-        links: ["laptop→brain"],
-      }),
-      row(`${HAND}    docker    hand     n4    running`, {
-        nodes: ["hand"],
-        links: ["brain→hand"],
-      }),
-      row(`${HAND_2}  console   hand     n4    running`, {
-        nodes: ["consoleHand"],
-        links: ["brain→consoleHand"],
-        region: true,
-      }),
-      row(`${BASE}    docker    base     n4    running`, {
-        nodes: ["base"],
-        links: ["brain→base"],
-      }),
-    ],
-    focus: { nodes: [], links: [] },
     settle: true,
     holdMs: 0,
   },

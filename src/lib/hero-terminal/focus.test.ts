@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  brainShell,
   sessionSteps,
   type StageLinkId,
   type StageNodeId,
@@ -40,6 +41,8 @@ const ALL_LINKS: StageLinkId[] = [
   "brain→hand",
   "brain→consoleHand",
 ];
+const BRAIN_HOST = brainShell.host;
+const SHELL_STEP = sessionSteps.findIndex((step) => step.enterShell);
 const CHAIN = {
   nodes: ["laptop", "brain"] as StageNodeId[],
   links: ["laptop→brain"] as StageLinkId[],
@@ -66,7 +69,19 @@ const FOCUS_MAP: Expected[] = [
     nodes: ["brain", "laptop"],
     links: ["laptop→brain"],
     region: false,
+    packets: null,
+  },
+  {
+    nodes: ["brain", "laptop"],
+    links: ["laptop→brain"],
+    region: false,
     packets: "laptop→brain",
+  },
+  {
+    nodes: ["brain", "hand", "laptop"],
+    links: ["brain→hand", "laptop→brain"],
+    region: false,
+    packets: null,
   },
   {
     nodes: ["brain", "hand", "laptop"],
@@ -91,18 +106,6 @@ const FOCUS_MAP: Expected[] = [
     links: ["brain→base", "laptop→brain"],
     region: false,
     packets: null,
-  },
-  {
-    nodes: ["base", "brain", "laptop"],
-    links: ["brain→base", "laptop→brain"],
-    region: false,
-    packets: null,
-  },
-  {
-    nodes: ["brain", "consoleHand", "laptop"],
-    links: ["brain→consoleHand", "laptop→brain"],
-    region: true,
-    packets: "brain→consoleHand",
   },
   "calm",
 ];
@@ -185,9 +188,7 @@ describe("deriveFocus", () => {
 
   it("lights the command's host from Enter, before any output resolves, and marks it running under a spinner", () => {
     sessionSteps.forEach((step, index) => {
-      const [afterEnter] = framesOfStep(index).filter(
-        (frame) => frame.view.draft === null,
-      );
+      const [afterEnter] = framesOfStep(index);
       const focus = focusOf(afterEnter)!;
       assert.ok(
         focus.nodes.includes(hereOf(afterEnter.view.shell)!),
@@ -196,7 +197,7 @@ describe("deriveFocus", () => {
       assert.equal(focus.preview, false, `step ${index}`);
       assert.equal(
         focus.running,
-        Boolean(step.output[0].spinnerMs),
+        Boolean(step.output[0]?.spinnerMs),
         `step ${index}`,
       );
     });
@@ -213,33 +214,41 @@ describe("deriveFocus", () => {
       [["laptop"], ["brain"], ["hand"], ["base"], ["consoleHand"]],
     );
     for (const { index, line } of creators) {
-      const frames = framesOfStep(index).filter((frame) => !frame.view.draft);
-      const born = frames.findIndex((frame) => resolved(frame, line.text));
-      const created = createdFocus(line.scene)!;
-      assert.ok(born > 0, line.text);
-      const focus = focusOf(frames[born])!;
-      assert.ok(includesAll(focus.nodes, created.nodes), line.text);
-      assert.ok(includesAll(focus.links, created.links), line.text);
-      assert.equal(focus.region, created.region, line.text);
-      const before = deriveStage(frames[born - 1].view.entries).nodes.map(
-        (node) => node.id,
+      const born = timeline.frames.findIndex(
+        (frame) =>
+          frame.view.stepIndex === index &&
+          frame.view.entries.some(
+            (entry) =>
+              entry.kind === "output" && entry.line === line && !entry.spinning,
+          ),
       );
-      assert.equal(includesAll(before, created.nodes), false, line.text);
+      const created = createdFocus(line.scene)!;
+      assert.ok(born > 0, `step ${index}`);
+      const focus = focusOf(timeline.frames[born])!;
+      assert.ok(includesAll(focus.nodes, created.nodes), `step ${index}`);
+      assert.ok(includesAll(focus.links, created.links), `step ${index}`);
+      assert.equal(focus.region, created.region, `step ${index}`);
+      const before = deriveStage(
+        timeline.frames[born - 1].view.entries,
+      ).nodes.map((node) => node.id);
+      assert.equal(includesAll(before, created.nodes), false, `step ${index}`);
     }
   });
 
-  it("moves the here ring to the brain only when the prompt becomes agro-brain", () => {
+  it("moves the here ring to the brain only when the prompt becomes agro-hand-agro-brain", () => {
     const upToShell = timeline.frames.filter(
       (frame) =>
-        frame.view.stepIndex <= 2 && prompts(frame) >= 2 && !frame.view.draft,
+        frame.view.stepIndex <= SHELL_STEP &&
+        prompts(frame) >= 2 &&
+        !frame.view.draft,
     );
     const mounted = upToShell.findIndex((frame) =>
-      resolved(frame, "Docker socket mounted"),
+      deriveStage(frame.view.entries).nodes.some((node) => node.id === "brain"),
     );
     const switchAt = upToShell.findIndex(
-      (frame) => frame.view.shell.host === "agro-brain",
+      (frame) => frame.view.shell.host === BRAIN_HOST,
     );
-    assert.ok(mounted > 0);
+    assert.ok(mounted >= 0);
     assert.ok(switchAt > mounted);
     for (const frame of upToShell.slice(0, mounted))
       assert.deepEqual(focusOf(frame)?.nodes, ["laptop"]);
@@ -250,7 +259,7 @@ describe("deriveFocus", () => {
       assert.equal(focusOf(frame)?.packets ?? null, null);
     }
     const switched = upToShell[switchAt];
-    assert.equal(switched.view.stepIndex, 2);
+    assert.equal(switched.view.stepIndex, SHELL_STEP);
     assert.equal(hereOf(switched.view.shell), "brain");
     assert.deepEqual(shape(focusOf(switched)), {
       nodes: ["brain", "laptop"],
@@ -259,7 +268,7 @@ describe("deriveFocus", () => {
       packets: "laptop→brain",
     });
     for (const frame of timeline.frames.filter(
-      (frame) => frame.view.stepIndex > 2,
+      (frame) => frame.view.stepIndex > SHELL_STEP,
     ))
       assert.equal(hereOf(frame.view.shell), "brain");
   });
@@ -302,66 +311,67 @@ describe("deriveFocus", () => {
           ring: null,
         });
       }
-      const [afterEnter] = framesOfStep(index).filter(
-        (frame) => frame.view.draft === null,
-      );
+      const [afterEnter] = framesOfStep(index);
       assert.equal(focusOf(afterEnter)!.preview, false, step.cmd);
     });
   });
 
   it("previews what the long create commands touch: the laptop while the brain is created, the brain while a hand is created", () => {
     const brain = sessionSteps.findIndex((step) =>
-      step.cmd.startsWith("agro node create agro-brain"),
+      step.cmd.includes("--name agro-brain "),
     );
     assert.equal(
       sessionSteps[brain].cmd,
-      "agro node create agro-brain --profile brain --harness claude",
+      "agro node create --provider docker --name agro-brain --profile brain --memory 1280m",
     );
     assert.deepEqual(previewOf(sessionSteps[brain]).nodes, ["laptop", "brain"]);
     const hand = sessionSteps.findIndex((step) =>
-      step.cmd.startsWith("agro node create agro-hand "),
+      step.cmd.includes("--name agro-hand "),
     );
     assert.deepEqual(previewOf(sessionSteps[hand]).nodes, ["brain", "hand"]);
     assert.deepEqual(previewOf(sessionSteps.at(-1)!).nodes, [
       "brain",
-      "hand",
       "consoleHand",
-      "base",
     ]);
   });
 
-  it("sweeps the fleet in row order, adding each node with its edge to the live chain", () => {
-    const fleet = sessionSteps.at(-1)!;
-    const rows = fleet.output.slice(1);
-    const listing = framesOfStep(sessionSteps.length - 1);
+  it("sweeps the brain's node list in row order, adding each node with its edge to the live chain", () => {
+    const index = sessionSteps.findIndex(
+      (step) =>
+        step.cmd === "agro node list --provider docker" &&
+        step.chapter === "hand",
+    );
+    const rows = sessionSteps[index].output.slice(1);
+    const listing = framesOfStep(index);
     const lit = rows.map((row) =>
       focusOf(listing.find((frame) => resolved(frame, row.text))!)!,
     );
     assert.deepEqual(
       lit.map((focus) => focus.nodes),
       [
-        ["laptop", "brain"],
         ["laptop", "brain", "hand"],
-        ["laptop", "brain", "hand", "consoleHand"],
-        ["laptop", "brain", "hand", "consoleHand", "base"],
+        ["laptop", "brain", "hand"],
       ],
     );
     assert.deepEqual(
       lit.map((focus) => focus.links),
       [
-        ["laptop→brain"],
         ["laptop→brain", "brain→hand"],
-        ["laptop→brain", "brain→hand", "brain→consoleHand"],
-        ["laptop→brain", "brain→hand", "brain→consoleHand", "brain→base"],
+        ["laptop→brain", "brain→hand"],
       ],
     );
   });
 
-  it("flashes on each resolved line with a new key", () => {
-    const keys = framesOfStep(1).map(
+  it("flashes on each resolved table row with a new key", () => {
+    const list = sessionSteps.findIndex(
+      (step) =>
+        step.cmd === "agro node list --provider docker" &&
+        step.chapter === "hand",
+    );
+    const keys = framesOfStep(list).map(
       (frame) => focusOf(frame)?.flashKey ?? null,
     );
-    assert.equal(new Set(keys.filter((key) => key !== null)).size, 3);
+    assert.equal(new Set(keys.filter((key) => key !== null)).size, 2);
   });
 });
 
@@ -381,18 +391,6 @@ describe("lit rules", () => {
         `exec ${frame.start.toFixed(0)} ms`,
       );
 
-    const build = sessionSteps.findIndex((step) =>
-      step.cmd.startsWith("agro node exec agro-base"),
-    );
-    for (const frame of framesOfCommand(build)) {
-      expectFull(
-        frame,
-        ["brain", "base"],
-        ["brain→base"],
-        `build and test ${frame.start.toFixed(0)} ms`,
-      );
-    }
-
     const shell = sessionSteps.findIndex(
       (step) => step.cmd === "agro node shell agro-brain",
     );
@@ -404,9 +402,11 @@ describe("lit rules", () => {
         `shell ${frame.start.toFixed(0)} ms`,
       );
 
-    for (const frame of framesOfStep(1).filter((frame) =>
-      resolved(frame, "Docker socket mounted"),
-    )) {
+    const createBrain = framesOfStep(1).filter((frame) =>
+      deriveStage(frame.view.entries).nodes.some((node) => node.id === "brain"),
+    );
+    assert.ok(createBrain.length > 0);
+    for (const frame of createBrain) {
       expectFull(
         frame,
         ["laptop", "brain"],
@@ -424,9 +424,9 @@ describe("lit rules", () => {
     }
   });
 
-  it("rule 2: keeps laptop, laptop→brain, and brain lit while the prompt is mifunetu@agro-brain", () => {
+  it("rule 2: keeps laptop, laptop→brain, and brain lit while the prompt is sandbox@agro-hand-agro-brain", () => {
     const connected = timeline.frames.filter(
-      (frame) => frame.view.shell.host === "agro-brain",
+      (frame) => frame.view.shell.host === BRAIN_HOST,
     );
     assert.ok(connected.length > 100);
     for (const frame of connected)
@@ -472,15 +472,15 @@ describe("lit rules", () => {
   });
 
   it("rule 4: lights every node, edge, label, and the region at full strength in the final held state", () => {
-    const fleet = framesOfStep(sessionSteps.length - 1);
-    const lastRow = fleet.findIndex((frame) =>
+    const finale = framesOfStep(sessionSteps.length - 1);
+    const lastLine = finale.findIndex((frame) =>
       resolved(frame, sessionSteps.at(-1)!.output.at(-1)!.text),
     );
-    const settle = fleet.findIndex((frame) => focusOf(frame)?.calm);
-    assert.ok(lastRow > 0);
-    assert.ok(settle > lastRow);
-    assert.equal(fleet.at(-1), timeline.frames.at(-1));
-    for (const frame of fleet.slice(settle)) {
+    const settle = finale.findIndex((frame) => focusOf(frame)?.calm);
+    assert.ok(lastLine >= 0);
+    assert.ok(settle > lastLine);
+    assert.equal(finale.at(-1), timeline.frames.at(-1));
+    for (const frame of finale.slice(settle)) {
       const focus = focusOf(frame)!;
       assert.equal(focus.calm, true);
       for (const id of ALL_NODES) {

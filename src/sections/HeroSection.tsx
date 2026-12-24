@@ -13,7 +13,6 @@ import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import { TerminalSession } from "@/components/hero-terminal/TerminalSession";
 import "@/components/hero-terminal/hero-terminal.css";
-import { PLACEHOLDER_OUTPUT } from "@/data/heroTerminal";
 import { motionCssVars } from "@/lib/hero-terminal/motion";
 import {
   consoleStartLink,
@@ -113,11 +112,6 @@ const HeroSection = () => {
       />
 
       <div className="relative min-w-0 px-4 pt-12 lg:pb-32 lg:pt-36">
-        {PLACEHOLDER_OUTPUT ? (
-          <span className="absolute left-1/2 top-0 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-amber-300 lg:top-4">
-            Mock — placeholder output
-          </span>
-        ) : null}
         <div
           ref={setStageHost}
           className="pointer-events-none absolute inset-0"
