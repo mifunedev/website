@@ -501,6 +501,7 @@ test("the footer links the Console legal pages and names the legal entity", () =
   assert.equal(LEGAL_NAME, "Mifune LLC");
   const footer = readSource("sections/FooterSection.tsx");
   assert.match(footer, /LEGAL_LINKS\.map/);
+  assert.match(readSource("lib/schema.ts"), /legalName: LEGAL_NAME,/);
   assert.match(footer, /getFullYear\(\)\} \{LEGAL_NAME\}\. All rights reserved\./);
 });
 
