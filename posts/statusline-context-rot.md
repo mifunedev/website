@@ -151,20 +151,11 @@ Do you run Ralph loops or other multi-session agent work without a statusline? T
 
 ## Running Claude Code in AGRO
 
-If you run Claude Code inside an **AGRO** sandbox, `~/.claude/settings.json` and `~/.claude/bin/statusline.sh` live on the persistent `/home/sandbox` home volume. Your statusline and Claude Code auth survive container recreates without re-applying your setup ([Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth), [AGRO harnesses overview](/docs/agro/harnesses/overview)).
-
-To self-host AGRO locally with Docker:
-
-```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-agro node create --provider docker --name <name> --profile brain
-```
-
-Read the [AGRO intro docs](/docs/agro/intro) for the full local workflow. Need always-on **Brain** and **Hands** cloud nodes instead of keeping a laptop awake? [Mifune Console](https://console.mifune.dev) runs the same sandboxed environment in the cloud ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
+In the [Docker quickstart](/blog/agro-getting-started), put `~/.claude/settings.json` and `~/.claude/bin/statusline.sh` on the brain. Both files live in the brain’s home volume. You can replace a hand without reinstalling your statusline.
 
 ### Related reading
 
-- [Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth)
+- [Agent logins and credential storage](/blog/first-sandbox-agent-auth)
 - [Daily work with AGRO](/blog/daily-work-with-agro)
 - [Tokenmaxxing is how you build the harness, not how you measure the work](/blog/tokenmaxxing-openharness)
 - [Four words that made multi-agent click: Operator, Sandbox, Orchestrator, Harness.](/blog/four-words-multi-agent)

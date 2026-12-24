@@ -1,208 +1,161 @@
 ---
-title: "Self-host AGRO: Your Coding-Agent Workspace in Docker"
+title: "AGRO quickstart — Run a brain and a hand on one Docker host"
 date: "2026-10-18"
-excerpt: "Install the agro CLI, create a Docker sandbox, open Herdr, install a coding harness, and tear the sandbox down again. A self-host guide for AGRO v0.53.0."
-categories: ["AGRO", "Getting Started", "AI Infrastructure", "Developer Guide"]
+excerpt: "Create a persistent brain, run a task on an n2 hand over SSH, then remove the hand. Try the full workflow on one Docker host without a cloud account."
+categories: ["AGRO", "Getting Started", "Docker", "Developer Guide"]
 coverImage: "/blog/agro-getting-started/cover.png"
 authors: ["ryan"]
 ---
 
-> **As of AGRO v0.53.0.** AGRO ships often. If a command here disagrees with the [quickstart](/docs/agro/quickstart), the quickstart wins. The screenshots come from the AGRO docs and show an earlier release (0.18.1).
+Keep your coding session open while you replace its build environment. Try the workflow on one laptop or VM with **AGRO v0.54.0**. You need internet access for downloads. You can run the whole demo without a Mifune Console account, an AI subscription, or a GitHub login.
 
-AGRO gives AI coding agents a workspace you control. It packages a Docker sandbox and shared agent procedures. You choose the coding harness: Claude Code, Codex, Pi, or another. Your host stays clean, because the project toolchain and every agent CLI live inside the sandbox.
+The **brain** keeps your workspace and controls Docker. The **hand** runs your commands in a separate container with its own home volume. Both share one Docker host.
 
-This guide is the self-host path: you run Docker on your own laptop or VM. If you want Mifune to run AGRO **Brain** and **Hands** VMs for you, use [Mifune Console](https://console.mifune.dev) instead. Every new account starts with **12 free hours** (no credit card required), with Pay-As-You-Go from `$10` afterward on the [pricing](/pricing) page. See [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
-
-The guide walks the full lifecycle once, from a bare host to an agent in a sandbox, and back to nothing. It links to the [AGRO docs](/docs/agro/intro) for detail instead of copying it.
-
-## Where you type each command
-
-Each step says **on the host** or **inside the sandbox**. The host is the machine that runs Docker. The sandbox is the container that AGRO creates. Run `agro node create` and `agro node destroy` on the host. `agro node shell` runs on the host and puts you inside the sandbox.
-
-| Step | Command | Where it runs | Purpose |
-| --- | --- | --- | --- |
-| 3 | `agro node create --provider docker --name <name> --profile brain` | On the host | Create and start a brain: a Docker sandbox container and persistent home volume |
-| 4 | `agro node shell <name>` | On the host | Open a `zsh` shell inside the sandbox as the `sandbox` user |
-| 5 | `agro tool install herdr && herdr` | Inside the sandbox | Install and start Herdr for persistent terminal panes |
-| 6 | `agro harness install <id>` | Inside the sandbox | Install a coding agent CLI (for example `claude`) into `~/.local` |
-| 8 | `agro node list --provider docker` | On the host | Check container status and health |
-| 9 | `agro node pause <name>` | On the host | Stop the sandbox container while keeping its volumes |
-| 10 | `agro node destroy <name> --provider docker` | On the host | Delete the brain container and its home volume |
-
-## 1. Check the host prerequisites — on the host
-
-The host needs three programs:
-
-- [Docker](https://docs.docker.com/get-docker/) with the Compose plugin
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/) 22 or newer
-
-The host needs nothing else. pnpm, Python, and every agent CLI run inside the sandbox. See [Installation → Prerequisites](/docs/agro/installation#prerequisites).
-
-## 2. Install the `agro` CLI — on the host
-
-With Node 22 or newer, install the npm package:
-
-```bash
-npm install -g @mifune/agro
+```mermaid
+flowchart TD
+    subgraph Host["One Docker host"]
+        B["agro-brain · n4"]
+        D["Docker Engine"]
+        H["agro-hand · n2"]
+        B -->|Docker socket| D
+        D -->|Creates and stops| H
+        B -->|SSH on agro-hands| H
+    end
 ```
 
-Without Node, use the release script. It installs `agro` to `~/.local/bin/agro` and offers to install Node:
+| Node | CPU limit | Memory limit | What stays |
+| --- | ---: | ---: | --- |
+| `agro-brain` | 2 | 4 GiB | Workspace and agent sessions |
+| `agro-hand` | 1 | 2 GiB | Task files until you destroy the hand |
+
+A Docker **base** can run a build without SSH or the AGRO CLI. This demo uses a hand so you can see the SSH connection.
+
+> **Host access.** The brain gets the Docker socket, which gives it root-level control of the Docker host. Only run trusted agents there. The hand has no Docker socket. Separate home volumes let you test file placement, but both containers share the host kernel.
+
+## 1. Install AGRO on the host
+
+Use **Node.js 24**, Git, OpenSSH and Docker with the Compose plugin. The brain needs the host socket at `/var/run/docker.sock`. Start with two unused names, `agro-brain` and `agro-hand`.
 
 ```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-```
-
-To read the script before it runs, download it first, then run `bash install.sh`. [Installation](/docs/agro/installation) covers the review-first install, the PATH rules, and upgrades. Run `agro --version` to confirm the install.
-
-## 3. Create the sandbox — on the host
-
-Run the command from any directory. You do not need a checkout of AGRO:
-
-```bash
-agro node create --provider docker --name <name> --profile brain
-```
-
-`--name` sets the sandbox name. `--profile brain` makes the sandbox a brain. A brain is a hand with a workspace and a harness. Only a brain gets the host Docker socket.
-
-> **Warning:** Socket access is host root. An agent with the socket can start a privileged container that mounts the host filesystem. See [Security considerations](/docs/agro/security-considerations).
-
-The default size `n4` needs about 5.4 GiB of host memory. On a smaller host, the command refuses and removes nothing:
-
-```text
-operator@host:~$ agro node create --provider docker --name agro-brain-e7 --profile brain
-agro node create: refusing n4: hand memory caps would total 4.0 GiB, above the 75% limit of 2.8 GiB of host memory
-```
-
-To fit a smaller host, set a lower memory cap with `--memory`, for example `--memory 1280m`.
-
-The sandbox runs the published image and needs no project checkout. See [Installation → Create the sandbox](/docs/agro/installation#create-the-sandbox).
-
-## 4. Enter the sandbox — on the host
-
-Open a shell inside the running sandbox container:
-
-```bash
-agro node shell <name>
-```
-
-You get `zsh` inside the container, as the `sandbox` user, with the home `/home/sandbox`. The brain workspace is `~/.agro/workspaces/harness`. `agro node list` shows every node.
-
-![The agro node shell banner of a hand named w7-shot-q7k3. The banner shows four fields: the name w7-shot-q7k3, the profile hand, the volume, and the next step agro workspace create. The volume agro-hand-w7-shot-q7k3 holds /home/sandbox and persists across recreate. The banner ends at a shell prompt inside the hand.](/blog/agro-getting-started/quickstart-shell.png)
-
-The banner has four lines: `name:`, `profile:`, `volume:`, and `next:`. The `volume:` line shows the volume that holds `/home/sandbox`. The `next:` line names the next step. The image shows the banner of a hand. The brain that you created in step 3 prints the same four fields, and its `profile:` line reads `brain`. To attach VS Code, or to connect from another machine, see [Connecting to the sandbox](/docs/agro/connecting).
-
-## 5. Start Herdr — inside the sandbox
-
-A fresh sandbox has no `herdr`. Install Herdr, then start Herdr:
-
-```bash
-agro tool install herdr
-herdr
-```
-
-Herdr is the persistent terminal workspace for agents, tests, and development servers. Do every later step inside the sandbox in a Herdr pane. Detach with `Ctrl-b q` and run `herdr` again to reattach. The container keeps running after you detach, so a dropped SSH connection does not stop an agent.
-
-![Herdr shows the harness workspace in the spaces list and two panes side by side: one runs agro --version, the other runs claude --version.](/blog/agro-getting-started/herdr-two-panes.png)
-
-See [Herdr](/docs/agro/integrations/herdr) for panes, worktrees, and the optional provider integrations.
-
-## 6. Install a coding harness — inside the sandbox
-
-The image contains no agent CLI. Install the one you want, then sign in:
-
-```bash
-agro harness install claude
-claude auth login
-claude auth status
-```
-
-Run `agro harness list` to see every harness id. Each install goes into `~/.local` in the persistent home volume, so it survives a container restart.
-
-<video controls muted playsinline preload="metadata" poster="/blog/agro-getting-started/agro-cli-poster.png" width="1200" height="440" aria-label="AGRO v0.24.0 CLI recording showing agro --version and agro harness list">
-  <source src="/blog/agro-getting-started/agro-cli.mp4" type="video/mp4" />
-  Your browser does not support HTML5 video. The recording runs <code>agro --version</code> (0.24.0) and <code>agro harness list</code> to show each harness and its install status.
-</video>
-
-*A real recording with the v0.24.0 CLI: `agro --version` prints `0.24.0`, and `agro harness list` shows each harness and its install status.*
-
-![A Herdr pane installs Claude Code with an earlier AGRO release and reports a successful install, with a link to its authentication guide.](/blog/agro-getting-started/quickstart-harness-install.png)
-
-On a remote or headless sandbox, use device login: start the agent, run `/login`, and choose device mode. Open the printed URL on any device. Each [harness guide](/docs/agro/harnesses/overview) gives its own login command.
-
-The sandbox now works. The next step is optional.
-
-## 7. Authenticate GitHub (optional) — inside the sandbox
-
-Local work needs no GitHub account. A push, a new repository, or a pull request does. A provider login does not give repository access. From a Herdr pane:
-
-```bash
-gh auth login && gh auth setup-git
-gh auth status
-```
-
-Confirm that `gh auth status` names the account you intend to use.
-
-## 8. Check the container — on the host
-
-From a host terminal outside the sandbox, inspect the container status:
-
-```bash
+node --version
+docker info --format '{{.MemTotal}}'
+npm install -g @mifune/agro@0.54.0
+agro --version
 agro node list --provider docker
 ```
 
-The command prints one table with the columns `NAME`, `PROVIDER`, `PROFILE`, `SIZE`, and `STATUS`. The example brain uses `--memory 1280m`:
+For this demo, Docker must report at least `8589934592` bytes (8 GiB) for this pair on an empty host. AGRO limits the sum of node memory caps to 75% of Docker's memory. Stopped nodes count too. If Docker reports less, raise its memory allocation before you start.
 
-```text
-operator@host:~/agro-e7$ agro node list --provider docker
-NAME           PROVIDER  PROFILE  SIZE      STATUS
-agro-brain-e7  docker    brain    2c/1280m  running
-```
+## 2. Create and enter the brain from the host
 
-[Lifecycle commands](/docs/agro/lifecycle-commands) lists every verb.
-
-## 9. Stop the sandbox — on the host
-
-`agro node pause` stops the sandbox and keeps its home volume. Your logins and installs stay in the home volume:
+AGRO uses `~/.ssh/id_ed25519.pub` on the host to grant you access to the brain. If you already have the key pair, keep it. If neither file exists, generate one and accept the default path.
 
 ```bash
-agro node pause <name>
-agro node resume <name>   # start it again
+if [ ! -e ~/.ssh/id_ed25519 ] && [ ! -e ~/.ssh/id_ed25519.pub ]; then
+  ssh-keygen -t ed25519
+fi
 ```
 
-## 10. Destroy the sandbox — on the host
-
-> **Warning: data loss.** `agro node destroy` deletes the sandbox home volume, with every agent login and every install in it. The command has no undo. Push any work you want to keep before you run the command.
+If only one file exists, restore the missing file before you continue. Never overwrite an existing private key.
 
 ```bash
-agro node destroy <name> --provider docker
+agro node create --provider docker --profile brain \
+  --name agro-brain --spec n4
+agro node shell agro-brain
 ```
 
-`agro node destroy` names the brain container and the home volume that it removes. Then it asks you to type the brain name. Any other input aborts and removes nothing. After the confirmation, `agro node destroy` removes the brain container and its home volume:
+Brain creation prepares the workspace and installs Claude Code by default. You can skip agent sign-in for this demo. Look for `profile: brain` in the shell banner.
+
+**Stay inside the brain for every command below.**
+
+## 3. Create the hand from the brain
+
+The brain needs its own key pair for the second SSH connection. As on the host, use the default path. AGRO gives the hand only the public key. Keep your host private key on the host.
+
+```bash
+if [ ! -e ~/.ssh/id_ed25519 ] && [ ! -e ~/.ssh/id_ed25519.pub ]; then
+  ssh-keygen -t ed25519
+fi
+```
+
+Use `--provider docker` for each node command here to keep your default provider unchanged.
+
+```bash
+agro node create --provider docker --profile hand \
+  --name agro-hand --spec n2
+agro node list --provider docker
+```
+
+Look for `agro-hand` with profile `hand` and status `running`. If creation fails, check the key pair and the memory limit before you retry.
+
+## 4. Prove the connection
+
+The first command reads the brain's name. The second asks the hand to read its own name over SSH.
+
+```bash
+printenv SANDBOX_NAME
+agro node exec agro-hand --provider docker -- printenv SANDBOX_NAME
+```
+
+Expect these names in order. SSH can also print a host key notice on the first connection.
 
 ```text
-operator@host:~/agro-e7$ agro node destroy agro-brain-e7 --provider docker
-
-agro node destroy — agro-brain-e7
-
-`docker rm -f` removes the brain container agro-hand-agro-brain-e7, and `docker volume rm`
-deletes its home volume with everything in it:
-
-  agro-hand-agro-brain-e7
-
-That is the provider authentication the volume holds — every agent CLI
-login, the gh CLI token, and the SSH keys. Sign-in starts over.
-
-  Type the brain name `agro-brain-e7` to destroy it: agro-brain-e7
-destroyed the brain agro-brain-e7: removed the container agro-hand-agro-brain-e7 and the volume agro-hand-agro-brain-e7
+agro-brain
+agro-hand
 ```
 
-## Where to go next
+## 5. Run a task on the hand
 
-- [Daily work with AGRO](/blog/daily-work-with-agro): the next guide in the series for day-to-day workflows
-- [Brain + Hands architecture](/blog/coding-agent-brain-and-hand): separate always-on agent sessions from disposable or persistent sandbox VMs
-- [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console): the managed path, with no Docker host to run
-- [Mifune Console pricing](/pricing): start with 12 free hours (no credit card required), then Pay-As-You-Go from `$10`
-- [Quickstart](/docs/agro/quickstart): the canonical version of these steps
-- [Connecting to the sandbox](/docs/agro/connecting): VS Code, SSH, and mobile access
-- [Harnesses overview](/docs/agro/harnesses/overview): every supported agent and how to sign in
+Run a small calculation on the hand. Save the result in the hand’s home directory. Single quotes let the hand expand `$HOME`. The `set -C` guard protects an existing result file.
+
+```bash
+agro node exec agro-hand --provider docker -- sh -c '
+  set -C
+  node -p "6 * 7" > "$HOME/agro-demo.txt" &&
+  cat "$HOME/agro-demo.txt"
+'
+test ! -e "$HOME/agro-demo.txt" && echo "No result file on the brain"
+```
+
+Look for `42` followed by `No result file on the brain`. To see both memory limits and current use, run `docker stats --no-stream` inside the brain.
+
+## 6. Pause, resume and remove the hand
+
+The brain stays online. While a command runs, the hand still reports `running`. Pause stops the container and keeps its files. Resume starts the container again.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Running: create
+    Running --> Working: exec
+    Working --> Running: command exits
+    Running --> Stopped: pause
+    Stopped --> Running: resume
+    Running --> [*]: destroy
+```
+
+```bash
+agro node pause agro-hand --provider docker
+agro node list --provider docker
+agro node resume agro-hand --provider docker
+agro node exec agro-hand --provider docker -- cat /home/sandbox/agro-demo.txt
+```
+
+The hand should return `42` again. If you want to keep the hand for another task, stop here.
+
+**Destroy deletes the demo hand and its home volume.** Check the name and profile before you confirm. Keep the brain.
+
+```bash
+agro node destroy agro-hand --provider docker
+agro node list --provider docker
+printenv SANDBOX_NAME
+```
+
+The hand disappears from the list. Your shell still prints `agro-brain`. Repeat step 3 when you need a fresh hand.
+
+## Put the brain to work
+
+- [Sign in to GitHub and your coding agent](/blog/first-sandbox-agent-auth) in the brain.
+- [Run parallel tasks in Herdr](/blog/daily-work-with-agro) with a separate worktree for each change.
+- [Compare node profiles and lifecycle commands](/docs/agro/lifecycle-commands) before you fork or reuse a workspace.
+
+If you want the brain to keep running when you close your laptop, [run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).

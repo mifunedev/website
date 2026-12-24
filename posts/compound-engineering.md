@@ -78,24 +78,14 @@ The honest test came while I wrote this post. The natural move was to add a new 
 
 The concept only *names* mechanisms the harness already enforces, so a rule file would duplicate them and add load-bearing text that earns nothing. Instead, the concept lives in an in-repo wiki note and in this post, not in another always-loaded instruction. Refusing to add that file is the principle at work: a harness that compounds must be able to refuse its own growth.
 
-## Try it and where to go next
+## Try the feedback loop
 
-Do you want to see compound engineering as running code instead of a manifesto? AGRO is open source, and you can install the CLI and bootstrap a local Docker sandbox in two commands:
-
-```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-agro node create --provider docker --name <name> --profile brain
-```
-
-Walk through the [installation guide](/docs/agro/installation) or jump straight to the [quickstart](/docs/agro/quickstart). Read the root `AGENTS.md` and the files in `.agro/memories/`, then look at what the agent leaves behind after a session. That residue is the whole idea.
-
-To run long-running, multi-wave `/delegate` sessions without tying up a laptop, use [Mifune Console](https://console.mifune.dev). Mifune Console hosts AGRO on managed **Brain** and **Hands** nodes; see the [Console nodes docs](/docs/console/nodes). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups starting from **$10** on [Mifune Console pricing](/pricing).
+After the [Docker quickstart](/blog/agro-getting-started), pick one recurring mistake in a project. Ask your agent to add a check for the mistake. In a fresh session, try the same change and see whether the check catches it.
 
 ### Related reading
 
 - [Daily work with AGRO](/blog/daily-work-with-agro)
 - [Tokenmaxxing is how you build the harness, not how you measure the work](/blog/tokenmaxxing-openharness)
 - [The Brain and Hands model for coding agents](/blog/coding-agent-brain-and-hand)
-- [Getting started with AGRO](/blog/agro-getting-started)
 
 The code was never the point. The point is the harness that writes the next code.

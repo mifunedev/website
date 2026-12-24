@@ -1,15 +1,17 @@
 ---
-title: "Brain + Hands starts with two machines"
+title: "When to fork a hand on Mifune Console"
 date: "2026-11-25"
-excerpt: "Keep coding agents on an always-on brain VM. Fork a sandbox hand to try a change, dispose of the experiment, and pause the workspace you’ll use again."
+excerpt: "Rehearse a database migration on a separate VM. Compare a hand fork with a Git worktree and decide which state to keep."
 categories: ["AGRO", "AI Infrastructure", "Workflow"]
 coverImage: "/blog/coding-agent-brain-and-hand/cover.png"
 authors: ["ryan"]
 ---
 
-A coding session should outlive its sandbox. In **AGRO** on **Mifune Console**, the **Brain** is the always-on VM that runs your coding agents and keeps the project history. **Hands** are sandbox VMs that hold the working checkout and dependencies. Agents on the Brain send commands over SSH to build, test, and run the app on a Hand.
+Would you trust a migration test if two branches wrote to the same database? A Git worktree separates files. A hand fork also copies the development database on the hand’s disk.
 
-Each machine has its own memory and lifecycle. If a build exhausts a Hand’s RAM, the agent on the Brain can still investigate. A **persistent** Hand keeps a data volume, so you can fork the Hand to try a change or pause the Hand for reuse. A **disposable** Hand has no data volume. A disposable Hand runs one task, and you destroy the Hand without pausing or forking. The same agent session can work with the next Hand. You can rehearse a risky database migration on a forked copy. Then you can verify live data side by side before touching your working workspace.
+In this example, the **brain** runs the coding agent and keeps the project history. The **hand** runs the app and its database. The brain sends commands over SSH.
+
+The [Docker quickstart](/blog/agro-getting-started) runs both roles on one host. Here we use separate [Mifune Console VMs](/blog/run-agro-on-mifune-console) so a build can exhaust the hand’s RAM while the brain stays available.
 
 <figure class="not-prose hand-flow" aria-label="Build failure isolation">
   <div><strong>Brain VM · always on</strong>Coding agent and project history</div>
@@ -37,8 +39,6 @@ A migration can finish successfully and still mark a paid invoice as unpaid. Sup
 2. **Quiesce and fork the persistent Hand.** Stop writes and shut down the Hand’s local database cleanly. With your approval, the Brain forks the Hand with `agro node fork <hand> --name migration-test`, copying its disk—including the database files and any credentials stored there.
 3. **Migrate the fork alone.** Start each Hand’s database and point each app at its own local copy. Apply the migration and run the new app revision on `migration-test` while leaving the original Hand untouched.
 
-AGRO manages Hands on Mifune Console or exe.dev; see the [AGRO lifecycle commands](/docs/agro/lifecycle-commands) and [Brain and hands docs](/docs/console/nodes#brain-and-hands) for the full command reference.
-
 <figure class="not-prose hand-flow" aria-label="Compare the original and migrated invoice">
   <strong>Hand with seeded invoice data</strong>
   <div class="hand-path"><span>Keep original disk</span>Current app and schema</div>
@@ -52,7 +52,7 @@ Open the recorded invoice ID on both hands. Do the line items still match? Does 
 
 A Git worktree gives a worker a separate checkout. It doesn’t copy the database that checkout connects to. I’d use worktrees to write the migration and its tests, then fork the hand when I need both database states side by side.
 
-AGRO’s current guide assigns separate hands to parallel agents on the same project. One workflow I’d try has an advisor in Herdr delegate edits to workers on the brain. Each worker uses its own worktree on a shared hand. Workers can build and test in those worktrees. The advisor queues final verification in the repo’s primary checkout and checks each integrated commit in turn. On a small hand, running one heavy job at a time leaves room for workers to keep editing. For more on sizing and orchestrating Hands, see the [Brain and hands docs](/docs/console/nodes#brain-and-hands).
+Give each agent its own hand when tests need independent databases. If the agents can share services, see [the worktree guide](/blog/daily-work-with-agro).
 
 ## Dispose of the rehearsal. Pause the workspace you’ll reuse.
 
@@ -60,27 +60,10 @@ If you reject the migration, record the tested revision, the invoice ID, and the
 
 At the end of the day, pause the original development hand. When you need the seeded database again, resume that hand from the always-on brain.
 
-```bash
-agro node fork <hand> --name migration-test
-agro node pause <hand>
-agro node resume <hand>
-agro node destroy migration-test --yes
-```
+Use the [node lifecycle commands](/docs/agro/lifecycle-commands) to check the fork’s alias or index before you destroy it.
 
 <figure class="not-prose hand-flow" aria-label="Reuse the original hand and dispose of the rejected fork">
   <strong>Brain stays online</strong>
   <div class="hand-path"><strong>Original hand</strong><span>Pause when idle</span>Seeded database preserved<span>Resume</span>Original workspace ready</div>
   <div class="hand-path"><strong>Migration fork</strong><span>Reject migration</span>Record the invoice discrepancy<span>Dispose of the fork</span></div>
 </figure>
-
-## Start with Brain + Hands
-
-To try Brain + Hands on hosted VMs, evaluate **Mifune Console** with **12 free hours**—no credit card required, and Pay-As-You-Go from `$10` afterward. See [Mifune Console pricing](/pricing), walk through [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console), or check the [Brain and hands docs](/docs/console/nodes#brain-and-hands).
-
-To self-host AGRO locally on your own machine, install AGRO directly:
-
-```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-```
-
-Then read the [AGRO docs](/docs/agro/intro) or follow [Get started with AGRO](/blog/agro-getting-started).
