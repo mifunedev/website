@@ -1,5 +1,6 @@
 import { estimate, LATEST_RATES, type RatesV2 } from "@mifunedev/pricing";
 import { CAP_PUBLISHED } from "./billing-cap.ts";
+import { alwaysOnEnabled } from "./features.ts";
 
 export type NodeSpec = "n2" | "n4" | "n8" | "n16" | "n32" | "n64";
 
@@ -92,6 +93,7 @@ export const FREE_TIER_STARTER_HOURS = 12;
 export const FREE_TIER_RUNNING_HOURS_PER_MONTH = FREE_TIER_STARTER_HOURS;
 export const FREE_TIER_PAUSED_RETENTION_DAYS = 7;
 export const TOP_UP_AMOUNTS_USD: readonly number[] = LATEST_RATES.topUpAmountsUsd;
+export const REVIEW_BYPASS_MIN_USD = 25;
 export const LOW_BALANCE_WARNING_HOURS = 24;
 export const GRACE_WINDOW_HOURS = 24;
 export const PAID_NODE_LIMIT_PER_ORG = 10;
@@ -195,16 +197,22 @@ export const cappedPlans: CloudNodePlan[] = cloudNodePlans.filter(
   (plan) => monthlyRunningCapUsd(plan) !== null,
 );
 
-export function alwaysOnMonthlyUsd(plan: CloudNodePlan): number | null {
-  return plan.alwaysOnMonthlyUsd ?? null;
+export function alwaysOnMonthlyUsd(
+  plan: CloudNodePlan,
+  offered: boolean = alwaysOnEnabled(),
+): number | null {
+  return offered ? (plan.alwaysOnMonthlyUsd ?? null) : null;
 }
 
 export const alwaysOnPlans: CloudNodePlan[] = cloudNodePlans.filter(
-  (plan) => alwaysOnMonthlyUsd(plan) !== null,
+  (plan) => alwaysOnMonthlyUsd(plan, true) !== null,
 );
 
-export function alwaysOnBreakEvenHours(plan: CloudNodePlan): number | null {
-  const monthlyUsd = alwaysOnMonthlyUsd(plan);
+export function alwaysOnBreakEvenHours(
+  plan: CloudNodePlan,
+  offered: boolean = alwaysOnEnabled(),
+): number | null {
+  const monthlyUsd = alwaysOnMonthlyUsd(plan, offered);
   if (monthlyUsd === null) return null;
   return Math.round(monthlyUsd / plan.hourlyUsd);
 }

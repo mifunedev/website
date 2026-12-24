@@ -4,7 +4,7 @@ title: "Getting started"
 
 # Getting started
 
-This guide takes you from sign-in to a running free node. You need a GitHub account. Mifune gives each new account one short access review. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card. When the 12 free hours run out, add a payment method and buy at least $10 of credit. Nodes run on an isolated private network with no public IPv4 address. You can open any node in your browser without an SSH key, or connect through `ssh ssh.mifune.dev` with browser key enrollment at `/auth/ssh-key`.
+This guide takes you from sign-in to a running free node. You need a GitHub account and access to the Console. For the two ways in, read [Get access](#get-access). For a free node, you do not need a credit card. When the 12 free hours run out, add a payment method and buy at least $10 of credit on the **Billing** page. Nodes run on an isolated private network with no public IPv4 address. You can open any node in your browser without an SSH key, or connect through `ssh ssh.mifune.dev` with browser key enrollment at `/auth/ssh-key`.
 
 ## Sign in with GitHub
 
@@ -14,7 +14,18 @@ This guide takes you from sign-in to a running free node. You need a GitHub acco
    Callouts: 1 is the **Continue with GitHub** button.
 
 2. Select **Continue with GitHub**.
-3. On GitHub, approve the sign-in. The Console opens the **Nodes** page.
+3. On GitHub, approve the sign-in. If your account has access, the Console opens the **Nodes** page. If your account is new, the Console opens the application page.
+
+## Get access
+
+The Console is in a closed beta. A new account has two ways in:
+
+- **Access review**: on the application page, tell Mifune how you plan to use the Console. The review is free and needs no card. An approved account gets the 12 free hours of the [free tier](/docs/console/free-tier).
+- **Prepaid credit**: on the application page, buy $25 or more of prepaid credit to skip the review. Access starts when Stripe confirms the payment. This way includes no free hours.
+
+If Mifune declined your application or revoked your access, you cannot buy credit to skip the review. Send an email to support@mifune.dev.
+
+After you have access, the smallest pack on the **Billing** page is $10. For the packs and the payment methods, read [Billing](/docs/console/billing#buy-a-payg-pack).
 
 ## Select a context
 
@@ -41,7 +52,7 @@ To create an organization, do these steps:
 
 ## Create your first free node
 
-Mifune reviews each new account first. The free tier is available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves. When the free hours run out, add a payment method and buy at least $10 of credit. If you add a payment method, free-hour use stops; if you remove the payment method, you return to the free hours that remain.
+A free node needs an approved access review. The free tier is available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves. When the free hours run out, add a payment method and buy at least $10 of credit on the **Billing** page. If you add a payment method, free-hour use stops; if you remove the payment method, you return to the free hours that remain.
 
 1. In the context switcher, select your personal space.
 2. On the **Nodes** page, select **Create free node**. If the page does not show this button, select **Create node**. The **Create your free node** page opens.

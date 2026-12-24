@@ -38,6 +38,7 @@ import {
   planBySpec,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
+  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
   type NodeSpec,
 } from "./cloud-pricing.ts";
@@ -210,12 +211,24 @@ test("Always On reservation pricing exports n4 and n8 monthly rates, pilot metad
     alwaysOnPlans.map((plan) => plan.spec),
     ["n4", "n8"],
   );
-  assert.equal(alwaysOnMonthlyUsd(planBySpec("n4")), 25);
-  assert.equal(alwaysOnMonthlyUsd(planBySpec("n8")), 39);
+  assert.equal(alwaysOnMonthlyUsd(planBySpec("n4"), true), 25);
+  assert.equal(alwaysOnMonthlyUsd(planBySpec("n8"), true), 39);
   for (const spec of ["n2", "n16", "n32", "n64"] as const) {
-    assert.equal(alwaysOnMonthlyUsd(planBySpec(spec)), null, spec);
-    assert.equal(alwaysOnBreakEvenHours(planBySpec(spec)), null, spec);
+    assert.equal(alwaysOnMonthlyUsd(planBySpec(spec), true), null, spec);
+    assert.equal(alwaysOnBreakEvenHours(planBySpec(spec), true), null, spec);
   }
-  assert.equal(alwaysOnBreakEvenHours(planBySpec("n4")), 556);
-  assert.equal(alwaysOnBreakEvenHours(planBySpec("n8")), 517);
+  assert.equal(alwaysOnBreakEvenHours(planBySpec("n4"), true), 556);
+  assert.equal(alwaysOnBreakEvenHours(planBySpec("n8"), true), 517);
+});
+
+test("with Always On off, no spec has an Always On price or break-even", () => {
+  for (const plan of cloudNodePlans) {
+    assert.equal(alwaysOnMonthlyUsd(plan), null, plan.spec);
+    assert.equal(alwaysOnBreakEvenHours(plan), null, plan.spec);
+  }
+});
+
+test("the minimum purchase that skips the access review is the $25 pack", () => {
+  assert.equal(REVIEW_BYPASS_MIN_USD, 25);
+  assert.ok(TOP_UP_AMOUNTS_USD.includes(REVIEW_BYPASS_MIN_USD));
 });

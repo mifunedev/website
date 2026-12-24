@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { monthlyPlansEnabled } from "./features.ts";
+import { alwaysOnEnabled, monthlyPlansEnabled } from "./features.ts";
 import { MONTHLY_PLAN_COPY } from "./pricing-copy.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -47,6 +47,21 @@ test("console docs and blog post follow the monthly plans flag", () => {
   for (const rel of PLAN_GATED_DOCS) {
     const match = read(rel).match(MONTHLY_PLAN_COPY);
     assert.equal(match, null, `${rel} contains monthly plan copy: ${match?.[0]}`);
+  }
+});
+
+test("console docs and llm.txt do not offer Always On while its flag is off", () => {
+  if (alwaysOnEnabled()) return;
+  for (const rel of [
+    "content/docs/console/billing.md",
+    "content/docs/console/free-tier.md",
+    "content/docs/console/getting-started.md",
+    "content/docs/console/nodes.md",
+    "content/docs/index.md",
+    "public/llm.txt",
+    "public/llms.txt",
+  ]) {
+    assert.doesNotMatch(read(rel), /always on|\$(?:25|39)\/mo/i, rel);
   }
 });
 

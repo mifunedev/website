@@ -120,7 +120,7 @@ test("the pricing FAQ states SSH gateway enrollment and private-network rules", 
 
 test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use", () => {
   for (const monthlyPlans of [false, true]) {
-    const alwaysOn = buildPricingFaqs(monthlyPlans).find(
+    const alwaysOn = buildPricingFaqs(monthlyPlans, true).find(
       (faq) =>
         faq.question === "When should I choose Always On vs Pay-As-You-Go?",
     );
@@ -141,4 +141,23 @@ test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use",
       assert.doesNotMatch(alwaysOn.answer, MONTHLY_PLAN_COPY);
     }
   }
+});
+
+test("with Always On off, no FAQ mentions Always On", () => {
+  for (const faq of [...faqs, ...pricingFaqs]) {
+    assert.doesNotMatch(`${faq.question} ${faq.answer}`, /always on/i, faq.question);
+  }
+});
+
+test("the FAQs state both ways in and both credit minimums", () => {
+  const bypass = "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.";
+  const answerTo = (list: typeof faqs, question: string) =>
+    list.find((faq) => faq.question === question)?.answer ?? "";
+  assert.ok(answerTo(faqs, "How do I start?").includes(bypass));
+  const card = answerTo(pricingFaqs, "Do I need a card to start?");
+  assert.ok(card.includes(bypass));
+  assert.match(card, /A declined or revoked account cannot skip the review\./);
+  const credit = answerTo(pricingFaqs, "How does Pay-As-You-Go credit work?");
+  assert.match(credit, /the smallest pack is \$10\. To skip the access review, the minimum is \$25\./);
+  assert.match(credit, /Checkout adds no tax: you pay the listed amount\./);
 });

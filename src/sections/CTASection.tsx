@@ -90,7 +90,7 @@ export default function CTASection({
           {freeHoursFirst ? (
             <div className="mb-8 rounded-2xl border border-green-500/45 bg-green-500/12 p-5 shadow-md shadow-black/5 ring-1 ring-green-500/20 dark:shadow-black/35 sm:p-6">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-oh-accent">
-                Start in minutes · 12 free hours
+                Free tier · 12 free hours
               </p>
               <p className="mt-2 font-montserrat text-base font-semibold leading-relaxed text-oh-ink sm:text-lg">
                 {compareStartPath(monthlyPlansEnabled())}

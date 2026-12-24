@@ -43,13 +43,16 @@ import {
   PRO_PLAN_MONTHLY_USD,
   TOP_UP_AMOUNTS_USD,
 } from "../config/cloud-pricing.ts";
-import { monthlyPlansEnabled } from "../config/features.ts";
+import { alwaysOnEnabled, monthlyPlansEnabled } from "../config/features.ts";
 import {
   ALL_IN_RATE_ESTIMATE_SENTENCE,
+  CHECKOUT_SENTENCE,
+  CREDIT_MINIMUM_SENTENCE,
   eightGbMonthEstimate,
   METERING_SENTENCE,
   monthlyCapTerms,
   PAYMENT_METHOD_SENTENCE,
+  REVIEW_BYPASS_SENTENCE,
   shortSessionExample,
 } from "../config/pricing-copy.ts";
 
@@ -96,7 +99,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email support@mifune.dev for support.`,
+      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). ${REVIEW_BYPASS_SENTENCE} Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email support@mifune.dev for support.`,
     },
   ];
 }
@@ -131,7 +134,25 @@ const ceilingScopeSentence =
     ? ""
     : ` Only a persistent ${cappedPlans.map((plan) => plan.label).join(" or ")} node has a monthly ceiling.`;
 
-export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
+function alwaysOnFaq(): Faq {
+  const n4 = planBySpec("n4");
+  const n8 = planBySpec("n8");
+  const n4Monthly = formatCapUsd(alwaysOnMonthlyUsd(n4, true)!);
+  const n8Monthly = formatCapUsd(alwaysOnMonthlyUsd(n8, true)!);
+  const n4BreakEven = alwaysOnBreakEvenHours(n4, true)!;
+  const n8BreakEven = alwaysOnBreakEvenHours(n8, true)!;
+  const n8Cap = formatCapUsd(monthlyRunningCapUsd(n8)!);
+  const switchFee = formatCapUsd(ALWAYS_ON_SWITCH_FEE_USD);
+  return {
+    question: "When should I choose Always On vs Pay-As-You-Go?",
+    answer: `Always On reservations provide flat UTC-month billing for persistent n4 (${n4Monthly}/mo) and n8 (${n8Monthly}/mo) nodes in the ${ALWAYS_ON_PILOT_REGION} pilot, funded from settled PAYG wallet funds with a ${switchFee} in-place switch fee and idle auto-pause disabled (no additional uptime SLA). Always On beats hourly PAYG above ~${n4BreakEven} hours/month on n4 (${n4Monthly}/mo vs ${formatHourlyUsd(fullHourUsd(n4))}/hr) and above ~${n8BreakEven} hours/month on n8 (${n8Monthly}/mo vs ${formatHourlyUsd(fullHourUsd(n8))}/hr). For intermittent or part-time workloads below those break-even hours, stay on Pay-As-You-Go with idle auto-pause so you pay only while running. Disposable hands cannot reserve Always On, the n8 ${n8Cap} PAYG ceiling does not combine with Always On, and there is no automatic hourly fallback on opt-out or expiry (returning to hourly requires migration).`,
+  };
+}
+
+export function buildPricingFaqs(
+  monthlyPlans: boolean,
+  alwaysOn: boolean = alwaysOnEnabled(),
+): Faq[] {
   return [
     {
       question: "How does billing work?",
@@ -142,20 +163,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
       answer: `Each size has one all-in hourly rate with the included disk: ${hourlyRateSentence}. Compute bills per second with a ${MINIMUM_BILLED_SECONDS}-second minimum per run, and running storage bills for each started clock hour. Each node is a dedicated VM and meters on its own. Estimated for continuous use, a ${HOURS_PER_MONTH}-hour month costs about ${monthlyEstimateList}. ${eightGbMonthEstimate()} Extra disk costs $${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)} per GB-month, billed with running storage for each started hour, in ${DISK_SIZE_STEP_GB} GB steps up to ${MAX_DISK_GB} GB. A disposable hand has no data volume and adds about $${DISPOSABLE_BOOT_STORAGE_HOURLY_USD.toFixed(3)} boot storage per started hour. It cannot pause or fork, and it deletes at the end of the grace window or when starter hours run out.`,
     },
     ...monthlyCapFaqs(),
-    {
-      question: "When should I choose Always On vs Pay-As-You-Go?",
-      answer: (() => {
-        const n4 = planBySpec("n4");
-        const n8 = planBySpec("n8");
-        const n4Monthly = formatCapUsd(alwaysOnMonthlyUsd(n4)!);
-        const n8Monthly = formatCapUsd(alwaysOnMonthlyUsd(n8)!);
-        const n4BreakEven = alwaysOnBreakEvenHours(n4)!;
-        const n8BreakEven = alwaysOnBreakEvenHours(n8)!;
-        const n8Cap = formatCapUsd(monthlyRunningCapUsd(n8)!);
-        const switchFee = formatCapUsd(ALWAYS_ON_SWITCH_FEE_USD);
-        return `Always On reservations provide flat UTC-month billing for persistent n4 (${n4Monthly}/mo) and n8 (${n8Monthly}/mo) nodes in the ${ALWAYS_ON_PILOT_REGION} pilot, funded from settled PAYG wallet funds with a ${switchFee} in-place switch fee and idle auto-pause disabled (no additional uptime SLA). Always On beats hourly PAYG above ~${n4BreakEven} hours/month on n4 (${n4Monthly}/mo vs ${formatHourlyUsd(fullHourUsd(n4))}/hr) and above ~${n8BreakEven} hours/month on n8 (${n8Monthly}/mo vs ${formatHourlyUsd(fullHourUsd(n8))}/hr). For intermittent or part-time workloads below those break-even hours, stay on Pay-As-You-Go with idle auto-pause so you pay only while running. Disposable hands cannot reserve Always On, the n8 ${n8Cap} PAYG ceiling does not combine with Always On, and there is no automatic hourly fallback on opt-out or expiry (returning to hourly requires migration).`;
-      })(),
-    },
+    ...(alwaysOn ? [alwaysOnFaq()] : []),
     {
       question: "How do I control spend?",
       answer: `Credit is prepaid. Idle nodes auto-pause after ${AUTO_PAUSE_DEFAULT_IDLE_MINUTES} minutes by default. Auto top-up takes a monthly limit. Spend alerts email each org admin and verified billing account manager when the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours of spend, and when auto top-up reaches its monthly limit.${ceilingScopeSentence}`,
@@ -167,7 +175,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "Do I need a card to start?",
-      answer: `Not for the free tier. Everyone joins through one short access review. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+      answer: `Not for the free tier. Apply through a short access review. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a payment method. ${REVIEW_BYPASS_SENTENCE} A declined or revoked account cannot skip the review.`,
     },
     {
       question: "Can my team try it first?",
@@ -182,7 +190,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
       question: monthlyPlans
         ? "How do monthly plans and Pay-As-You-Go work together?"
         : "How does Pay-As-You-Go credit work?",
-      answer: `${monthlyPlans ? `Monthly plans hold plan credit. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold PAYG credit that never expires. Usage spends plan credit first, then PAYG credit. Teams can also run on PAYG credit alone and share it across members and brains.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold prepaid credit that never expires, with no monthly commitment. Solo developers and teams buy the same packs, and an org shares its credit across members and brains.`} When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at current spend, org admins and billing managers get an email and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; with no top-up, running paid nodes pause.`,
+      answer: `${monthlyPlans ? `Monthly plans hold plan credit. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold PAYG credit that never expires. Usage spends plan credit first, then PAYG credit. Teams can also run on PAYG credit alone and share it across members and brains.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold prepaid credit that never expires, with no monthly commitment. Solo developers and teams buy the same packs, and an org shares its credit across members and brains.`} ${CREDIT_MINIMUM_SENTENCE} ${CHECKOUT_SENTENCE} When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at current spend, org admins and billing managers get an email and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; with no top-up, running paid nodes pause.`,
     },
     {
       question: "What happens when my free hours run out?",

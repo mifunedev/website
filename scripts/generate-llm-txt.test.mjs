@@ -111,12 +111,12 @@ test("llm.txt and llms.txt state auto-pause and brain and hands", () => {
   }
 });
 
-test("llm.txt and llms.txt state one start path: a short review, the free hours, then a card and the minimum credit", () => {
+test("llm.txt and llms.txt state both ways in and both credit minimums", () => {
   for (const [label, content] of TARGETS) {
     assert.doesNotMatch(content, /Free Beta|sends no alert|no review/i, label);
     assert.ok(
       content.includes(
-        "Every account, free or paid, starts through one short access review. When the starter allowance runs out, add a payment method and buy at least 10 USD of credit. Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.",
+        "A new account has two ways in: a short access review (free, no card), or a prepaid credit purchase of at least 25 USD that skips the review and includes no free hours. A declined or revoked account cannot skip the review. When the starter allowance runs out, add a payment method and buy at least 10 USD of credit. Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.",
       ),
       label,
     );
