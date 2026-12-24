@@ -97,7 +97,7 @@ To self-host open-source AGRO locally, install the CLI and initialize the Docker
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
-agro hands create --provider docker --name <name> --docker-socket
+agro node create --provider docker --name <name> --profile brain
 ```
 
 Walk through the setup in the [AGRO intro docs](/docs/agro/intro) and keep the [AGRO glossary](/docs/glossary) handy as you draw your own stack.
