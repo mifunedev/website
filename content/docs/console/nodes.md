@@ -62,6 +62,8 @@ Each node has one spec. The spec sets the vCPU count, the RAM, the included disk
 
 The all-in rate is compute plus running storage. The all-in rate is an estimate for continuous use. A paid node can use each spec. A free node uses the `n2` or `n4` spec. For full pricing details, read [mifune.dev/pricing](https://mifune.dev/pricing).
 
+A docker node uses the same `--spec` names and the same vCPU and RAM values. For a docker node, AGRO maps the `--spec` to the `--cpus` and `--memory` values in this table.
+
 ## Billing
 
 While a paid node status is **Running**, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. For example, a 10-minute `n8` run inside one clock hour costs $0.0114 compute plus $0.0070 storage, $0.0184 in total.
@@ -114,6 +116,10 @@ Agents on the brain and hands use your own subscription or API key with the [har
 1. On the brain, run `agro node create --spec n4`, or `--spec n2` for a light task.
 2. Give the hand one task with `agro node exec <hand> -- <command>` and check the result. A brain connects to a private hand through `ssh.mifune.dev` with a scoped Brain SSH key and an explicit per-hand grant. Read [Brain-to-Hand SSH](/docs/console/connect#brain-to-hand-ssh).
 3. Run `agro node destroy <hand> --yes`.
+
+Add `--profile base`, `--profile hand`, or `--profile brain` to `agro node create --name <name>` to set the profile of the node. The default profile is `hand`. A console `base` is a hand without the `agro` CLI. Production Mifune Console v1.29.0 refuses `--profile base`. A console base needs a later console release. AGRO v0.54.0 requires a console release after v1.29.0 for `agro node create --provider console --name <name> --profile base`.
+
+A brain creates hands. A brain token cannot create `--profile brain`. Only operator authority creates a brain. To get operator authority, run `agro auth login`. Then run `agro node create --operator --name <brain> --profile brain`.
 
 A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro node create --project <owner>/<repo>` puts a project there. `agro node exec <hand> --project <owner>/<repo> -- <command>` runs a command in it.
 
