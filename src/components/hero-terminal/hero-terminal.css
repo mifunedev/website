@@ -1,0 +1,232 @@
+.terminal-screen {
+  height: 19rem;
+}
+
+.terminal-text {
+  font-size: 11px;
+}
+
+@media (min-width: 40rem) {
+  .terminal-screen {
+    height: 22rem;
+  }
+
+  .terminal-text {
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 64rem) {
+  .terminal-screen {
+    height: 24rem;
+  }
+
+  .terminal-text {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 760px) {
+  .terminal-screen {
+    height: 18rem;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 960px) {
+  .terminal-screen {
+    height: 38rem;
+  }
+}
+
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(240 3.7% 22%) transparent;
+}
+
+.caret-blink {
+  animation: caret-blink var(--motion-caret) steps(1, end) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.stage-bar {
+  animation-name: stage-bar-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes stage-bar-fill {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.weave-halo {
+  text-shadow:
+    0 0 1px hsl(var(--background)),
+    0 0 4px hsl(var(--background)),
+    0 0 10px hsl(var(--background)),
+    0 0 18px hsl(var(--background));
+}
+
+.weave-spawn {
+  animation: weave-spawn var(--motion-spawn) var(--ease-spawn) both;
+}
+
+.weave-chip {
+  animation: weave-chip var(--motion-chip) var(--ease-enter) both;
+}
+
+.weave-fade {
+  animation: weave-appear var(--motion-focus) var(--ease-enter) both;
+}
+
+.weave-highlight {
+  animation: weave-highlight var(--motion-focus) var(--ease-focus) both;
+}
+
+.weave-draw {
+  animation: weave-draw var(--motion-draw) var(--ease-draw) both;
+}
+
+.weave-comet-tail {
+  animation: weave-comet-tail var(--motion-draw) var(--ease-draw) both;
+}
+
+.weave-comet-core {
+  animation: weave-comet-core var(--motion-draw) var(--ease-draw) both;
+}
+
+.weave-packets {
+  animation: weave-packets var(--motion-packets) linear infinite;
+}
+
+.weave-appear {
+  animation: weave-appear var(--motion-focus) var(--ease-enter) both;
+}
+
+.weave-ripple {
+  animation: weave-ripple var(--motion-ripple) var(--ease-spawn) both;
+}
+
+.weave-breathe {
+  animation: weave-breathe var(--motion-breathe) var(--ease-focus) infinite;
+}
+
+.weave-flash {
+  animation: weave-flash var(--motion-flash) var(--ease-enter) both;
+}
+
+@keyframes weave-spawn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes weave-chip {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes weave-highlight {
+  from {
+    border-color: var(--from-border);
+    box-shadow: none;
+  }
+}
+
+@keyframes weave-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes weave-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes weave-comet-tail {
+  0% {
+    stroke-dashoffset: 14;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -86;
+    opacity: 0;
+  }
+}
+
+@keyframes weave-comet-core {
+  0% {
+    stroke-dashoffset: 3;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -97;
+    opacity: 0;
+  }
+}
+
+@keyframes weave-packets {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes weave-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes weave-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes weave-flash {
+  0% {
+    transform: scale(0.98);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
