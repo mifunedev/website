@@ -199,6 +199,31 @@ test("the home factory band pins its heading, three roles, harness strip, and do
     eyebrow: "Mifune Console",
     heading: "One brain plans. Hands do the work.",
     lead: "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
+    commandsHeading: "Five commands with the docker provider",
+    commands: [
+      {
+        command: "agro node create --provider docker --name agro-hand",
+        caption: "Create a hand for your repositories.",
+      },
+      {
+        command: "agro node destroy agro-base --provider docker --yes",
+        caption: "Destroy a base, a node made with --profile base for one build and test run.",
+      },
+      {
+        command: "agro node pause agro-hand --provider docker",
+        caption: "Pause the hand to stop its compute. The disk stays.",
+      },
+      {
+        command: "agro node fork agro-hand --provider docker --name agro-hand-2",
+        caption: "Fork the paused hand. A docker fork needs a stopped source.",
+      },
+      {
+        command: "agro node resume agro-hand --provider docker",
+        caption: "Resume the hand. Its disk is as you left it.",
+      },
+    ],
+    commandsClose:
+      "Pause a hand to stop its compute, fork it into a second hand, and resume it when you need it again.",
     roles: [
       {
         step: "01",
@@ -238,11 +263,51 @@ test("the home factory band pins its heading, three roles, harness strip, and do
     harnessesMoreLabel: "+5 more harnesses",
     harnessesMoreHref: "/docs/agro/harnesses/overview",
     links: [
+      { href: "/docs/agro/intro", label: "Read the AGRO docs" },
       { href: "/docs/console/nodes#brain-and-hands", label: "Brain and hands docs" },
       { href: "/pricing#billing-mechanics-heading", label: "Budget controls" },
     ],
     cta: { href: "https://console.mifune.dev", label: planCards(false)[0].cta },
   });
+});
+
+test("the home factory command strip pins five agro node commands with the docker provider", () => {
+  const { commands } = homeFactoryCopy();
+  assert.deepEqual(
+    commands.map((step) => step.command),
+    [
+      "agro node create --provider docker --name agro-hand",
+      "agro node destroy agro-base --provider docker --yes",
+      "agro node pause agro-hand --provider docker",
+      "agro node fork agro-hand --provider docker --name agro-hand-2",
+      "agro node resume agro-hand --provider docker",
+    ],
+  );
+  for (const { command, caption } of commands) {
+    assert.ok(command.startsWith("agro node "), command);
+    assert.match(command, /--provider docker\b/, command);
+    assert.ok(caption.length > 0, command);
+  }
+  const positionals = (command: string) =>
+    command
+      .split(" ")
+      .slice(3)
+      .filter((token, i, tokens) => !token.startsWith("-") && !["--provider", "--name"].includes(tokens[i - 1]));
+  for (const [verb, expected] of [
+    ["create", []],
+    ["fork", ["agro-hand"]],
+  ] as const) {
+    const command = commands.find((step) => step.command.startsWith(`agro node ${verb} `))!.command;
+    assert.match(command, / --name [a-z0-9-]+/, command);
+    assert.deepEqual(positionals(command), expected, command);
+  }
+  assert.match(commands[3].caption, /docker fork needs a stopped source/);
+});
+
+test("the home factory command strip shows no unshipped app or domain verb", () => {
+  const copy = homeFactoryCopy();
+  const text = [copy.commandsHeading, copy.commandsClose, ...copy.commands.flatMap((step) => [step.command, step.caption])].join("\n");
+  assert.doesNotMatch(text, /agro (app|domain)\b|promote|Eight steps/i);
 });
 
 test("services deployment planning pins its text and proof links", () => {

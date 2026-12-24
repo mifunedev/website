@@ -125,7 +125,7 @@ A hand holds many projects, each at `~/projects/<owner>/<repo>`. `agro node crea
 
 Run the brain on Mifune Console, and agents drive hands after you close your laptop. To control hands from your laptop, run `agro auth login`, then add `--operator` to each `agro node` command. Hands belong to your org, so your team shares them.
 
-Run `agro node pause <hand>` to stop compute, `agro node resume <hand>` to start the hand again, or `agro node fork <hand>` to copy the hand. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
+Run `agro node pause <hand>` to stop compute, `agro node resume <hand>` to start the hand again, or `agro node fork <hand>` to copy the hand. The Console fork copies a running node. A docker fork (`--provider docker`) needs a stopped source, so pause the hand first. A pause stops each process. A disposable hand cannot pause or fork. The brain token acts only on your hands.
 
 ### A typical journey
 
@@ -220,7 +220,7 @@ After Resume, the [app URL](/docs/console/apps) returns `503 app_starting` until
 
 ## Fork
 
-Fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new generated alias, and new SSH host keys. The fork gets its own private [app URL](/docs/console/apps). The app URL of the source node continues to serve the source node.
+The Console fork copies a running node to a new node. The whole disk carries over: files, installed packages, Docker images, and containers. Running processes do not carry over. The source node keeps running. The fork gets a new name, a new generated alias, and new SSH host keys. The fork gets its own private [app URL](/docs/console/apps). The app URL of the source node continues to serve the source node. A docker fork (`--provider docker`) needs a stopped source, so run `agro node pause <hand> --provider docker` first.
 
 > **Warning:** The fork copies the credentials on the disk, for example git credentials, keys, and tokens.
 
