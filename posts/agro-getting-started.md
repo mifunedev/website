@@ -11,7 +11,7 @@ authors: ["ryan"]
 
 AGRO gives AI coding agents a workspace you control. It packages a Docker sandbox and shared agent procedures. You choose the coding harness: Claude Code, Codex, Pi, or another. Your host stays clean, because the project toolchain and every agent CLI live inside the sandbox.
 
-This guide is the self-host path: you run Docker on your own laptop or VM. If you want Mifune to run AGRO **Brain** and **Hands** VMs for you, use [Mifune Console](https://console.mifune.dev) instead. Every new account starts with **12 free hours** (no credit card required), with Pay-As-You-Go from `$10` afterward on the [pricing](/pricing) page. See [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
+This guide is the self-host path: you run Docker on your own laptop or VM. If you want Mifune to run AGRO **Brain** and **Hands** VMs for you, use [Mifune Console](https://console.mifune.dev) instead. An account that passes the access review starts with **12 free hours** (no credit card required), with Pay-As-You-Go from `$10` afterward on the [pricing](/pricing) page. See [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
 
 The guide walks the full lifecycle once, from a bare host to an agent in a sandbox, and back to nothing. It links to the [AGRO docs](/docs/agro/intro) for detail instead of copying it.
 

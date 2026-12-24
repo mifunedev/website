@@ -114,6 +114,7 @@ test("fleetBillingSummary prices Always On brain reservations at $25/mo and comp
     "brain-plus-hands",
     { ...defaultFleetInputs, brainBilling: "always-on" },
     pricingRates(),
+    true,
   );
   assert.equal(summary.hasAlwaysOn, true);
   assert.equal(summary.alwaysOnTotalUsd, 25);
@@ -128,6 +129,7 @@ test("fleetBillingSummary surfaces potential Always On savings when hourly usage
     "brain-only",
     { ...defaultFleetInputs, brainBilling: "hourly", brainHours: 730 },
     pricingRates(),
+    true,
   );
   assert.equal(summary.hasAlwaysOn, false);
   assert.equal(summary.totalUsd, 32.85);
@@ -146,6 +148,7 @@ test("fleetBillingSummary supports custom Always On rows for n4 and n8", () => {
       },
     },
     pricingRates(),
+    true,
   );
   assert.equal(summary.hasAlwaysOn, true);
   assert.equal(summary.alwaysOnTotalUsd, 103);
@@ -165,4 +168,16 @@ test("proratedAlwaysOnCharge matches half-up UTC day proration", () => {
   assert.equal(dayOneN8.elapsedDays, 0);
   assert.equal(dayOneN8.remainingDays, 30);
   assert.equal(dayOneN8.chargeUsd, 39);
+});
+
+test("with Always On off, fleetBillingSummary prices a stale Always On brain by the hour and shows no savings", () => {
+  const summary = fleetBillingSummary(
+    "brain-only",
+    { ...defaultFleetInputs, brainBilling: "always-on" },
+    pricingRates(),
+    false,
+  );
+  assert.equal(summary.hasAlwaysOn, false);
+  assert.equal(summary.totalUsd, 32.85);
+  assert.equal(summary.potentialAlwaysOnSavingsUsd, 0);
 });

@@ -2,6 +2,7 @@ import {
   cloudNodePlans,
   countWord,
   planBySpec,
+  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
   type NodeSpec,
 } from "../config/cloud-pricing.ts";
@@ -251,7 +252,7 @@ export function providerTerms(provider: Provider): ProviderTerms {
     vcpu: `${small.vcpu} (${small.label} node), ${large.vcpu} (${large.label} node)`,
     memory: `${small.label} or ${large.label}`,
     disk: `${small.diskGb} GB included`,
-    minimumPayment: `$${TOP_UP_AMOUNTS_USD[0]} prepaid pack. Credit never expires.`,
+    minimumPayment: `$${TOP_UP_AMOUNTS_USD[0]} prepaid pack, or $${REVIEW_BYPASS_MIN_USD} to skip the access review. Credit never expires.`,
     ...provider.terms,
   } as ProviderTerms;
 }

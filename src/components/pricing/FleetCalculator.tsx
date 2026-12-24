@@ -238,11 +238,11 @@ export default function FleetCalculator() {
         </h3>
         <p className="mt-2 max-w-2xl font-montserrat text-sm leading-relaxed text-foreground/80">
           Start from one {brainPlan.label} RAM brain at{" "}
-          {formatHourlyUsd(brainPlan.hourlyUsd)}/hr (or{" "}
+          {formatHourlyUsd(brainPlan.hourlyUsd)}/hr
           {brainAlwaysOnUsd !== null
-            ? `${formatCapUsd(brainAlwaysOnUsd)}/mo Always On`
-            : "hourly"}
-          ), add {handPlan.label} RAM hand hours, or price a custom fleet. Uses
+            ? ` (or ${formatCapUsd(brainAlwaysOnUsd)}/mo Always On)`
+            : ""}
+          , add {handPlan.label} RAM hand hours, or price a custom fleet. Uses
           the same rates and math as the Console.
         </p>
 
@@ -651,8 +651,11 @@ export default function FleetCalculator() {
           <p className="max-w-2xl font-mono text-xs leading-relaxed text-foreground/75">
             All-in rates include the {brainPlan.diskGb} GB SSD. Hourly compute
             bills per second ({MINIMUM_BILLED_SECONDS}-second minimum per run)
-            and running storage per started hour; Always On reservations bill a
-            flat UTC month (prorated on entry) from {billingSource}.
+            and running storage per started hour
+            {brainAlwaysOnUsd !== null
+              ? "; Always On reservations bill a flat UTC month (prorated on entry)"
+              : ""}{" "}
+            from {billingSource}.
           </p>
           <ConsoleStartButton link={buyCreditLink()} variant="primary" />
         </div>

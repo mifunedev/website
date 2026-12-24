@@ -34,7 +34,7 @@ export const billingScenarios: readonly BillingScenarioDefinition[] = [
   },
   {
     id: "brain-4gb-730h",
-    label: "4 GB brain, always on",
+    label: "4 GB brain, 730 h month",
     spec: "n4",
     hours: 730,
     disposable: false,

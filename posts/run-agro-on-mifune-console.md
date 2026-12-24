@@ -9,7 +9,7 @@ authors: ["ryan"]
 
 > **As of Mifune Console v1.26.0 and AGRO v0.24.0.** Both products release often. Check the linked docs when a step does not match what you see.
 
-Mifune Console gives you a dedicated cloud VM for persistent coding-agent workspaces without host Docker or VM setup. You pick a node spec, and the Console creates the VM. The node installs the `agro` CLI, builds an AGRO workspace, and adds the browser apps and tools that you select. Every new account starts with **12 free hours** and no credit card required, with Pay-As-You-Go from `$10` afterward ([Mifune Console pricing](/pricing)).
+Mifune Console gives you a dedicated cloud VM for persistent coding-agent workspaces without host Docker or VM setup. You pick a node spec, and the Console creates the VM. The node installs the `agro` CLI, builds an AGRO workspace, and adds the browser apps and tools that you select. An account that passes the access review starts with **12 free hours** and no credit card required, with Pay-As-You-Go from `$10` afterward ([Mifune Console pricing](/pricing)).
 
 This guide takes you from sign-in to a running node, then shows the same work from the `agro` CLI. To self-host AGRO on your own machine or VM instead, run `curl -fsSL https://mifune.dev/install.sh | bash`, or read [Self-host AGRO](/blog/agro-getting-started) and the [AGRO docs](/docs/agro/intro).
 

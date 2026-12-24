@@ -1,0 +1,1162 @@
+[
+  {
+    "path": "/",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "01-home-hero-desktop.png",
+        "focus": [
+          {
+            "phrase": "Short access review · 12 free hours, no card · Or skip the review with $25 of prepaid credit",
+            "found": true,
+            "inView": true,
+            "top": 765,
+            "bottom": 795
+          },
+          {
+            "phrase": "mifunetu@agro-brain: ~/harness — zsh",
+            "found": true,
+            "inView": true,
+            "top": 325,
+            "bottom": 339
+          },
+          {
+            "phrase": "agro-base docker base n4 running",
+            "found": true,
+            "inView": true,
+            "top": 586,
+            "bottom": 601
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "02-home-faq-start-desktop.png",
+        "focus": [
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
+            "found": true,
+            "inView": true,
+            "top": 4035,
+            "bottom": 4082
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "16-footer-legal-desktop.png",
+        "focus": [
+          {
+            "phrase": "support@mifune.dev",
+            "found": true,
+            "inView": true,
+            "top": 5141,
+            "bottom": 5159
+          },
+          {
+            "phrase": "Terms of service",
+            "found": true,
+            "inView": true,
+            "top": 5095,
+            "bottom": 5113
+          },
+          {
+            "phrase": "Privacy policy",
+            "found": true,
+            "inView": true,
+            "top": 5141,
+            "bottom": 5159
+          },
+          {
+            "phrase": "Refund policy",
+            "found": true,
+            "inView": true,
+            "top": 5187,
+            "bottom": 5205
+          },
+          {
+            "phrase": "Mifune LLC. All rights reserved.",
+            "found": true,
+            "inView": true,
+            "top": 5350,
+            "bottom": 5368
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/pricing",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "03-pricing-hero-desktop.png",
+        "focus": [
+          {
+            "phrase": "Pay for the time your node runs.",
+            "found": true,
+            "inView": true,
+            "top": 126,
+            "bottom": 245
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Idle nodes auto-pause and compute stops.",
+            "found": true
+          },
+          {
+            "phrase": "Smallest pack with access. Credit never expires",
+            "found": true
+          },
+          {
+            "phrase": "without pauses.",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "04-pricing-plans-desktop.png",
+        "focus": [
+          {
+            "phrase": "With Console access, the smallest pack is $10. To skip the access review, the minimum is $25.",
+            "found": true,
+            "inView": true,
+            "top": 1247,
+            "bottom": 1325
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Start free. Scale hourly.",
+            "found": true
+          },
+          {
+            "phrase": "Try the Console on the free tier, then prepay Pay-As-You-Go credit for hourly nodes.",
+            "found": true
+          },
+          {
+            "phrase": "Each member needs Console access: a short access review, or $25 or more of prepaid credit in their personal space.",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "05-pricing-calculator-desktop.png",
+        "focus": [
+          {
+            "phrase": "Full month (730 h/mo)",
+            "found": true,
+            "inView": true,
+            "top": 2188,
+            "bottom": 2206
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Start from one 4 GB RAM brain at $0.0450/hr, add 4 GB RAM hand hours",
+            "found": true
+          },
+          {
+            "phrase": "and running storage per started hour from your Pay-As-You-Go balance.",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "06-pricing-how-billing-works-desktop.png",
+        "focus": [
+          {
+            "phrase": "How billing works",
+            "found": true,
+            "inView": true,
+            "top": 2711,
+            "bottom": 2755
+          },
+          {
+            "phrase": "For Pay-As-You-Go nodes, compute bills per second only while a node is running",
+            "found": true,
+            "inView": true,
+            "top": 2772,
+            "bottom": 2817
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "07-pricing-faq-card-desktop.png",
+        "focus": [
+          {
+            "phrase": "Apply through a short access review.",
+            "found": true,
+            "inView": true,
+            "top": 5770,
+            "bottom": 5789
+          },
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours. A declined or revoked account cannot skip the review.",
+            "found": true,
+            "inView": true,
+            "top": 5854,
+            "bottom": 5929
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "08-pricing-faq-credit-desktop.png",
+        "focus": [
+          {
+            "phrase": "With Console access, the smallest pack is $10. To skip the access review, the minimum is $25.",
+            "found": true,
+            "inView": true,
+            "top": 6285,
+            "bottom": 6332
+          },
+          {
+            "phrase": "Checkout adds no tax: you pay the listed amount. Pay with a card, Apple Pay, Google Pay, or Link. Apple Pay and Google Pay appear only on supported devices.",
+            "found": true,
+            "inView": true,
+            "top": 6313,
+            "bottom": 6388
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "17-pricing-usd-desktop.png",
+        "focus": [
+          {
+            "phrase": "All prices are in US dollars (USD).",
+            "found": true,
+            "inView": true,
+            "top": 794,
+            "bottom": 812
+          },
+          {
+            "phrase": "Free tier limits in the terms",
+            "found": true,
+            "inView": true,
+            "top": 1113,
+            "bottom": 1131
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Pay-As-You-Go",
+            "found": true
+          },
+          {
+            "phrase": "Refund policy",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "18-pricing-refund-link-desktop.png",
+        "focus": [
+          {
+            "phrase": "with no top-up, running paid nodes pause.",
+            "found": true,
+            "inView": true,
+            "top": 6425,
+            "bottom": 6444
+          },
+          {
+            "phrase": "Refund policy",
+            "found": true,
+            "inView": true,
+            "top": 6479,
+            "bottom": 6494
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/pricing/compare",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "09-compare-minimum-payment-desktop.png",
+        "focus": [
+          {
+            "phrase": "$10 prepaid pack, or $25 to skip the access review. Credit never expires.",
+            "found": true,
+            "inView": true,
+            "top": 3312,
+            "bottom": 3353
+          }
+        ],
+        "present": [
+          {
+            "phrase": "4 GB brain, 730 h month",
+            "found": true
+          },
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
+            "found": true
+          },
+          {
+            "phrase": "the smallest prepaid pack is $10, or $25 to skip the access review; unused credit stays in your wallet.",
+            "found": true
+          }
+        ],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/services",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "10-services-start-desktop.png",
+        "focus": [
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
+            "found": true,
+            "inView": true,
+            "top": 738,
+            "bottom": 779
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/getting-started#get-access",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "11-getting-started-get-access-desktop.png",
+        "focus": [
+          {
+            "phrase": "The Console is in a closed beta. A new account has two ways in:",
+            "found": true,
+            "inView": true,
+            "top": 1145,
+            "bottom": 1164
+          },
+          {
+            "phrase": "buy $25 or more of prepaid credit to skip the review.",
+            "found": true,
+            "inView": true,
+            "top": 1285,
+            "bottom": 1332
+          },
+          {
+            "phrase": "After you have access, the smallest pack on the Billing page is $10.",
+            "found": true,
+            "inView": true,
+            "top": 1465,
+            "bottom": 1484
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/free-tier",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "12-free-tier-top-desktop.png",
+        "focus": [
+          {
+            "phrase": "The free tier of the Mifune Console needs an approved access review.",
+            "found": true,
+            "inView": true,
+            "top": 132,
+            "bottom": 151
+          },
+          {
+            "phrase": "A prepaid credit purchase of $25 or more skips the access review, but it includes no free hours.",
+            "found": true,
+            "inView": true,
+            "top": 236,
+            "bottom": 283
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "19-free-tier-limits-desktop.png",
+        "focus": [
+          {
+            "phrase": "For the free-tier rules in the terms of service, read Charges and metering.",
+            "found": true,
+            "inView": true,
+            "top": 1816,
+            "bottom": 1835
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/billing",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "13-billing-packs-desktop.png",
+        "focus": [
+          {
+            "phrase": "If your account has access to the Console, the minimum is $10. To skip the access review, the minimum is $25.",
+            "found": true,
+            "inView": true,
+            "top": 520,
+            "bottom": 595
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "14-billing-tax-and-payment-methods-desktop.png",
+        "focus": [
+          {
+            "phrase": "The checkout adds no tax. You pay the listed amount.",
+            "found": true,
+            "inView": true,
+            "top": 4137,
+            "bottom": 4156
+          },
+          {
+            "phrase": "You can pay with a card, Apple Pay, Google Pay, or Link. The checkout shows Apple Pay and Google Pay only on supported devices.",
+            "found": true,
+            "inView": true,
+            "top": 4185,
+            "bottom": 4232
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/nodes",
+    "viewport": "desktop",
+    "status": 200,
+    "shots": [
+      {
+        "file": "15-nodes-create-steps-desktop.png",
+        "focus": [
+          {
+            "phrase": "In Billing, select Free or Pay-as-you-go.",
+            "found": true,
+            "inView": true,
+            "top": 4108,
+            "bottom": 4127
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280
+    },
+    "expanded": {
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "01-home-hero-mobile.png",
+        "focus": [
+          {
+            "phrase": "Short access review · 12 free hours, no card · Or skip the review with $25 of prepaid credit",
+            "found": true,
+            "inView": true,
+            "top": 788,
+            "bottom": 818
+          },
+          {
+            "phrase": "mifunetu@agro-brain: ~/harness — zsh",
+            "found": true,
+            "inView": true,
+            "top": 923,
+            "bottom": 935
+          },
+          {
+            "phrase": "agro-base docker base n4 running",
+            "found": true,
+            "inView": true,
+            "top": 1206,
+            "bottom": 1218
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "02-home-faq-start-mobile.png",
+        "focus": [
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
+            "found": true,
+            "inView": true,
+            "top": 6828,
+            "bottom": 6903
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "16-footer-legal-mobile.png",
+        "focus": [
+          {
+            "phrase": "support@mifune.dev",
+            "found": true,
+            "inView": true,
+            "top": 9277,
+            "bottom": 9295
+          },
+          {
+            "phrase": "Terms of service",
+            "found": true,
+            "inView": true,
+            "top": 9471,
+            "bottom": 9489
+          },
+          {
+            "phrase": "Privacy policy",
+            "found": true,
+            "inView": true,
+            "top": 9517,
+            "bottom": 9535
+          },
+          {
+            "phrase": "Refund policy",
+            "found": true,
+            "inView": true,
+            "top": 9563,
+            "bottom": 9581
+          },
+          {
+            "phrase": "Mifune LLC. All rights reserved.",
+            "found": true,
+            "inView": true,
+            "top": 9668,
+            "bottom": 9686
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/pricing",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "03-pricing-hero-mobile.png",
+        "focus": [
+          {
+            "phrase": "Pay for the time your node runs.",
+            "found": true,
+            "inView": true,
+            "top": 105,
+            "bottom": 175
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Idle nodes auto-pause and compute stops.",
+            "found": true
+          },
+          {
+            "phrase": "Smallest pack with access. Credit never expires",
+            "found": true
+          },
+          {
+            "phrase": "without pauses.",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "04-pricing-plans-mobile.png",
+        "focus": [
+          {
+            "phrase": "With Console access, the smallest pack is $10. To skip the access review, the minimum is $25.",
+            "found": true,
+            "inView": true,
+            "top": 2944,
+            "bottom": 3002
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Start free. Scale hourly.",
+            "found": true
+          },
+          {
+            "phrase": "Try the Console on the free tier, then prepay Pay-As-You-Go credit for hourly nodes.",
+            "found": true
+          },
+          {
+            "phrase": "Each member needs Console access: a short access review, or $25 or more of prepaid credit in their personal space.",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "05-pricing-calculator-mobile.png",
+        "focus": [
+          {
+            "phrase": "Full month (730 h/mo)",
+            "found": true,
+            "inView": true,
+            "top": 4002,
+            "bottom": 4020
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Start from one 4 GB RAM brain at $0.0450/hr, add 4 GB RAM hand hours",
+            "found": true
+          },
+          {
+            "phrase": "and running storage per started hour from your Pay-As-You-Go balance.",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "06-pricing-how-billing-works-mobile.png",
+        "focus": [
+          {
+            "phrase": "How billing works",
+            "found": true,
+            "inView": true,
+            "top": 4886,
+            "bottom": 4923
+          },
+          {
+            "phrase": "For Pay-As-You-Go nodes, compute bills per second only while a node is running",
+            "found": true,
+            "inView": true,
+            "top": 4942,
+            "bottom": 4987
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "07-pricing-faq-card-mobile.png",
+        "focus": [
+          {
+            "phrase": "Apply through a short access review.",
+            "found": true,
+            "inView": true,
+            "top": 9607,
+            "bottom": 9654
+          },
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours. A declined or revoked account cannot skip the review.",
+            "found": true,
+            "inView": true,
+            "top": 9831,
+            "bottom": 9934
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "08-pricing-faq-credit-mobile.png",
+        "focus": [
+          {
+            "phrase": "With Console access, the smallest pack is $10. To skip the access review, the minimum is $25.",
+            "found": true,
+            "inView": true,
+            "top": 10386,
+            "bottom": 10461
+          },
+          {
+            "phrase": "Checkout adds no tax: you pay the listed amount. Pay with a card, Apple Pay, Google Pay, or Link. Apple Pay and Google Pay appear only on supported devices.",
+            "found": true,
+            "inView": true,
+            "top": 10470,
+            "bottom": 10573
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "17-pricing-usd-mobile.png",
+        "focus": [
+          {
+            "phrase": "All prices are in US dollars (USD).",
+            "found": true,
+            "inView": true,
+            "top": 1470,
+            "bottom": 1488
+          },
+          {
+            "phrase": "Free tier limits in the terms",
+            "found": true,
+            "inView": true,
+            "top": 1785,
+            "bottom": 1803
+          }
+        ],
+        "present": [
+          {
+            "phrase": "Pay-As-You-Go",
+            "found": true
+          },
+          {
+            "phrase": "Refund policy",
+            "found": true
+          }
+        ],
+        "failures": []
+      },
+      {
+        "file": "18-pricing-refund-link-mobile.png",
+        "focus": [
+          {
+            "phrase": "with no top-up, running paid nodes pause.",
+            "found": true,
+            "inView": true,
+            "top": 10694,
+            "bottom": 10741
+          },
+          {
+            "phrase": "Refund policy",
+            "found": true,
+            "inView": true,
+            "top": 10776,
+            "bottom": 10791
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/pricing/compare",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "09-compare-minimum-payment-mobile.png",
+        "focus": [
+          {
+            "phrase": "$10 prepaid pack, or $25 to skip the access review. Credit never expires.",
+            "found": true,
+            "inView": true,
+            "top": 5626,
+            "bottom": 5666
+          }
+        ],
+        "present": [
+          {
+            "phrase": "4 GB brain, 730 h month",
+            "found": true
+          },
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
+            "found": true
+          },
+          {
+            "phrase": "the smallest prepaid pack is $10, or $25 to skip the access review; unused credit stays in your wallet.",
+            "found": true
+          }
+        ],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/services",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "10-services-start-mobile.png",
+        "focus": [
+          {
+            "phrase": "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
+            "found": true,
+            "inView": true,
+            "top": 762,
+            "bottom": 826
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/getting-started#get-access",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "11-getting-started-get-access-mobile.png",
+        "focus": [
+          {
+            "phrase": "The Console is in a closed beta. A new account has two ways in:",
+            "found": true,
+            "inView": true,
+            "top": 1293,
+            "bottom": 1340
+          },
+          {
+            "phrase": "buy $25 or more of prepaid credit to skip the review.",
+            "found": true,
+            "inView": true,
+            "top": 1545,
+            "bottom": 1592
+          },
+          {
+            "phrase": "After you have access, the smallest pack on the Billing page is $10.",
+            "found": true,
+            "inView": true,
+            "top": 1781,
+            "bottom": 1828
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/free-tier",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "12-free-tier-top-mobile.png",
+        "focus": [
+          {
+            "phrase": "The free tier of the Mifune Console needs an approved access review.",
+            "found": true,
+            "inView": true,
+            "top": 196,
+            "bottom": 243
+          },
+          {
+            "phrase": "A prepaid credit purchase of $25 or more skips the access review, but it includes no free hours.",
+            "found": true,
+            "inView": true,
+            "top": 356,
+            "bottom": 403
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "19-free-tier-limits-mobile.png",
+        "focus": [
+          {
+            "phrase": "For the free-tier rules in the terms of service, read Charges and metering.",
+            "found": true,
+            "inView": true,
+            "top": 2524,
+            "bottom": 2571
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/billing",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "13-billing-packs-mobile.png",
+        "focus": [
+          {
+            "phrase": "If your account has access to the Console, the minimum is $10. To skip the access review, the minimum is $25.",
+            "found": true,
+            "inView": true,
+            "top": 808,
+            "bottom": 911
+          }
+        ],
+        "present": [],
+        "failures": []
+      },
+      {
+        "file": "14-billing-tax-and-payment-methods-mobile.png",
+        "focus": [
+          {
+            "phrase": "The checkout adds no tax. You pay the listed amount.",
+            "found": true,
+            "inView": true,
+            "top": 5461,
+            "bottom": 5508
+          },
+          {
+            "phrase": "You can pay with a card, Apple Pay, Google Pay, or Link. The checkout shows Apple Pay and Google Pay only on supported devices.",
+            "found": true,
+            "inView": true,
+            "top": 5537,
+            "bottom": 5612
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  },
+  {
+    "path": "/docs/console/nodes",
+    "viewport": "mobile",
+    "status": 200,
+    "shots": [
+      {
+        "file": "15-nodes-create-steps-mobile.png",
+        "focus": [
+          {
+            "phrase": "In Billing, select Free or Pay-as-you-go.",
+            "found": true,
+            "inView": true,
+            "top": 4859,
+            "bottom": 4878
+          }
+        ],
+        "present": [],
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "consentRejected": false,
+    "initial": {
+      "scrollWidth": 414,
+      "clientWidth": 414
+    },
+    "expanded": {
+      "scrollWidth": 414,
+      "clientWidth": 414,
+      "theme": "light",
+      "alwaysOn": []
+    }
+  }
+]

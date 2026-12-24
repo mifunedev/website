@@ -113,6 +113,7 @@ const FAQ_LINKS: Record<string, ReferenceLink[]> = {
   ],
   "How does Pay-As-You-Go credit work?": [
     { label: "Billing docs", href: "/docs/console/billing" },
+    { label: "Refund policy", href: OFFERING_URLS.refunds, external: true },
     { label: "Open Console", href: OFFERING_URLS.cloud, external: true },
   ],
   "What happens when my free hours run out?": [

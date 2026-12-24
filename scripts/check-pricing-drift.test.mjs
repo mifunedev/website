@@ -115,30 +115,39 @@ test("the comparison's Mifune cells match the package figures, and a drifted fig
 });
 
 test("knownFigures pins Always On $25 to n4 and $39 to n8", () => {
-  assert.ok(capped.bySpec.get("n4").has(25_000_000));
-  assert.ok(capped.bySpec.get("n8").has(39_000_000));
-  assert.ok(!capped.bySpec.get("n8").has(25_000_000));
-  assert.ok(!capped.bySpec.get("n4").has(39_000_000));
+  const offered = knownFigures({ alwaysOnOffered: true });
+  assert.ok(offered.bySpec.get("n4").has(25_000_000));
+  assert.ok(offered.bySpec.get("n8").has(39_000_000));
+  assert.ok(!offered.bySpec.get("n8").has(25_000_000));
+  assert.ok(!offered.bySpec.get("n4").has(39_000_000));
 
   assert.deepEqual(
-    checkText("pricing.md", "An `n4` Always On reservation is $25/mo.", capped),
+    checkText("pricing.md", "An `n4` Always On reservation is $25/mo.", offered),
     [],
   );
   assert.deepEqual(
-    checkText("pricing.md", "An `n8` Always On reservation is $39/mo.", capped),
+    checkText("pricing.md", "An `n8` Always On reservation is $39/mo.", offered),
     [],
   );
   assert.equal(
-    checkText("pricing.md", "An `n4` Always On reservation is $39/mo.", capped)[0]?.figure,
+    checkText("pricing.md", "An `n4` Always On reservation is $39/mo.", offered)[0]?.figure,
     "$39",
   );
   assert.equal(
-    checkText("pricing.md", "An `n4` Always On reservation is $26/mo.", capped)[0]?.figure,
+    checkText("pricing.md", "An `n4` Always On reservation is $26/mo.", offered)[0]?.figure,
     "$26",
   );
   assert.equal(
-    checkText("pricing.md", "An `n8` Always On reservation is $40/mo.", capped)[0]?.figure,
+    checkText("pricing.md", "An `n8` Always On reservation is $40/mo.", offered)[0]?.figure,
     "$40",
+  );
+});
+
+test("with Always On off, its monthly prices are unknown figures", () => {
+  const off = knownFigures({ alwaysOnOffered: false });
+  assert.equal(
+    checkText("pricing.md", "An `n8` Always On reservation is $39/mo.", off)[0]?.figure,
+    "$39",
   );
 });
 

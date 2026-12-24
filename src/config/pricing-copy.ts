@@ -47,9 +47,11 @@ import {
   PLUS_PLAN_MONTHLY_USD,
   pricingRates,
   PRO_PLAN_MONTHLY_USD,
+  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
   type CloudNodePlan,
 } from "./cloud-pricing.ts";
+import { alwaysOnEnabled } from "./features.ts";
 import { OFFERING_URLS } from "./offerings.ts";
 
 export const MONTHLY_PLAN_COPY =
@@ -60,7 +62,16 @@ const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const entryHourlyLabel = `${formatHourlyUsd(fullHourUsd(entryPlan))}/hr`;
 const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
 
-export const START_PATH_NOTE = `Short review: a closed-beta application about how you plan to use the Console. Then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a payment method and buy credit from $${minTopUpUsd}.`;
+export const REVIEW_BYPASS_SENTENCE = `To skip the review, buy $${REVIEW_BYPASS_MIN_USD} or more of prepaid credit. This way includes no free hours.`;
+
+export const PRICE_CURRENCY_SENTENCE = "All prices are in US dollars (USD).";
+
+export const CREDIT_MINIMUM_SENTENCE = `With Console access, the smallest pack is $${minTopUpUsd}. To skip the access review, the minimum is $${REVIEW_BYPASS_MIN_USD}.`;
+
+export const CHECKOUT_SENTENCE =
+  "Checkout adds no tax: you pay the listed amount. Pay with a card, Apple Pay, Google Pay, or Link. Apple Pay and Google Pay appear only on supported devices.";
+
+export const START_PATH_NOTE = `Short review: a closed-beta application about how you plan to use the Console. Then ${FREE_TIER_STARTER_HOURS} free hours. When they run out, add a payment method and buy credit from $${minTopUpUsd}. ${REVIEW_BYPASS_SENTENCE}`;
 
 export const PAYMENT_METHOD_SENTENCE =
   "Adding a payment method ends free-hour use; removing it returns you to the free hours left. During evaluation, admins can grant extra credit and nodes on request.";
@@ -152,7 +163,7 @@ export function pricingPageDescription(monthlyPlans: boolean): string {
   const paths = monthlyPlans
     ? `pick a solo-developer monthly plan (Plus $${PLUS_PLAN_MONTHLY_USD}/mo, Pro $${PRO_PLAN_MONTHLY_USD}/mo, Max $${MAX_PLAN_MONTHLY_USD}/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $${minTopUpUsd}`
     : `then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $${minTopUpUsd} — shared org credit, no monthly commitment`;
-  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, ${FREE_TIER_STARTER_HOURS} free hours), ${paths}. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
+  return `Mifune Console nodes run on a dedicated VM from ${entryHourlyLabel} with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, ${FREE_TIER_STARTER_HOURS} free hours), ${paths}. ${REVIEW_BYPASS_SENTENCE} AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.`;
 }
 
 export type HeroStat = {
@@ -163,7 +174,7 @@ export type HeroStat = {
 export function pricingHeroStats(monthlyPlans: boolean): HeroStat[] {
   const credit: HeroStat = monthlyPlans
     ? { value: `$${PLUS_PLAN_MONTHLY_USD}/mo`, label: "Plus plan credit" }
-    : { value: `$${minTopUpUsd}`, label: "Prepaid credit, never expires" };
+    : { value: `$${minTopUpUsd}`, label: "Smallest pack with access. Credit never expires" };
   return [
     {
       value: freeTierCard.price,
@@ -299,7 +310,7 @@ export function autoPausedBrainExampleSentence(): string {
 }
 
 export const MEMBER_REVIEW_FOOTNOTE =
-  "Each member joins through a short access review.";
+  `Each member needs Console access: a short access review, or $${REVIEW_BYPASS_MIN_USD} or more of prepaid credit in their personal space.`;
 
 export type CopyLink = { href: string; label: string };
 
@@ -446,7 +457,18 @@ export type PlansSectionCopy = {
   intro: string;
 };
 
-export function plansSectionCopy(monthlyPlans: boolean): PlansSectionCopy {
+export function plansSectionCopy(
+  monthlyPlans: boolean,
+  alwaysOn: boolean = alwaysOnEnabled(),
+): PlansSectionCopy {
+  if (!monthlyPlans && !alwaysOn) {
+    return {
+      eyebrow: "Free tier · Pay-As-You-Go",
+      heading: "Start free. Scale hourly.",
+      intro:
+        "Try the Console on the free tier, then prepay Pay-As-You-Go credit for hourly nodes.",
+    };
+  }
   return monthlyPlans
     ? {
         eyebrow: "Monthly predictability · Solo developers",
@@ -500,7 +522,7 @@ export function consoleStartLink(): CopyLink {
 export function buyCreditLink(): CopyLink {
   return {
     href: OFFERING_URLS.cloud,
-    label: `Add a payment method and buy credit from $${minTopUpUsd}`,
+    label: "Add a payment method and buy credit",
   };
 }
 
@@ -512,7 +534,7 @@ function starterHoursThenPaid(monthlyPlans: boolean): string {
 }
 
 export function compareStartPath(monthlyPlans: boolean): string {
-  return `Short access review, no card: ${starterHoursThenPaid(monthlyPlans)}`;
+  return `Short access review, no card: ${starterHoursThenPaid(monthlyPlans)} ${REVIEW_BYPASS_SENTENCE}`;
 }
 
 export function supportStartPath(monthlyPlans: boolean): string {
@@ -592,6 +614,7 @@ export function paygCardCopy(monthlyPlans: boolean): PaygCardCopy {
     `${FREE_PAUSED_DAYS} free paused days per node`,
     "Manual snapshots",
     ...monthlyCapBullets(),
+    CREDIT_MINIMUM_SENTENCE,
   ];
   return monthlyPlans
     ? {
@@ -634,8 +657,8 @@ export type AlwaysOnCardCopy = {
 export function alwaysOnCardCopy(): AlwaysOnCardCopy {
   const switchFee = formatCapUsd(ALWAYS_ON_SWITCH_FEE_USD);
   const tiers: AlwaysOnTierCopy[] = alwaysOnPlans.flatMap((plan) => {
-    const monthlyUsd = alwaysOnMonthlyUsd(plan);
-    const breakEvenHours = alwaysOnBreakEvenHours(plan);
+    const monthlyUsd = alwaysOnMonthlyUsd(plan, true);
+    const breakEvenHours = alwaysOnBreakEvenHours(plan, true);
     if (monthlyUsd === null || breakEvenHours === null) return [];
     const paygCap = monthlyRunningCapUsd(plan);
     const tier: AlwaysOnTierCopy = {

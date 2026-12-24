@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import InitialLoadActiveUsers from "@/components/users/InitialLoadActiveUsers";
 import { Button } from "@/components/ui/button";
+import { OFFERING_URLS } from "@/config/offerings";
 import {
   COOKIE_SETTINGS_EVENT,
   mayLoadAnalytics,
@@ -12,8 +13,6 @@ import {
   writeAnalyticsConsent,
   type ConsentStorage,
 } from "@/lib/analytics-consent";
-
-const PRIVACY_POLICY_URL = "https://console.mifune.dev/legal/privacy";
 
 type DataLayerWindow = Window & { dataLayer?: unknown[] };
 
@@ -116,7 +115,7 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
               We use Google Analytics cookies to understand site traffic, only
               if you accept.{" "}
               <a
-                href={PRIVACY_POLICY_URL}
+                href={OFFERING_URLS.privacy}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-sm text-foreground underline underline-offset-4 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
