@@ -296,14 +296,13 @@ export const DIRECTION_LINES: DirectionLine[] = [
   {
     kind: "prompt",
     hero: `${laptopShell.user}@${laptopShell.host}:${laptopShell.cwd}$`,
-    current:
-      "`sandbox@serene-hill-5kkggw:~$`: the host prompt of the host run.",
+    current: "`operator@host:~$`: the host prompt of the host run.",
   },
   {
     kind: "prompt",
     hero: `${brainShell.user}@${brainShell.host}:${brainShell.cwd}$`,
     current:
-      "`sandbox@agro-hand-agro-brain-e7:~$`: the brain prompt is the user `sandbox`, the container host name `agro-hand-<brain>`, and the folder `~`.",
+      "`sandbox@agro-hand-agro-brain:~$`: the brain prompt is the user `sandbox`, the container host name `agro-hand-<brain>`, and the folder `~`.",
   },
   {
     kind: "command",
@@ -314,25 +313,25 @@ export const DIRECTION_LINES: DirectionLine[] = [
     kind: "command",
     hero: `agro node create ${BRAIN} --profile brain --harness claude`,
     current:
-      'v0.53.0 takes the name with `--name`, and a brain needs `--provider docker`; a positional name fails with: agro node create: unexpected argument "agro-brain". `--harness` exists in v0.53.0 (default `claude`). The host run: `agro node create --provider docker --name agro-brain-e7 --profile brain` printed "agro node create: refusing n4: hand memory caps would total 4.0 GiB, above the 75% limit of 2.8 GiB of host memory"; with `--memory 1280m` it passed.',
+      'v0.53.0 takes the name with `--name`, and a brain needs `--provider docker`; a positional name fails with: agro node create: unexpected argument "agro-brain". `--harness` exists in v0.53.0 (default `claude`). The host run: `agro node create --provider docker --name agro-brain --profile brain` printed "agro node create: refusing n4: hand memory caps would total 4.0 GiB, above the 75% limit of 2.8 GiB of host memory"; with `--memory 1280m` it passed.',
   },
   {
     kind: "command",
     hero: `agro node shell ${BRAIN}`,
     current:
-      "The shell command and the brain banner were not pasted. The brain prompt in the host run was `sandbox@agro-hand-agro-brain-e7:~$`.",
+      "The shell command and the brain banner were not pasted. The brain prompt in the host run was `sandbox@agro-hand-agro-brain:~$`.",
   },
   {
     kind: "command",
     hero: `agro node create ${HAND} --profile hand --project mifunedev/website`,
     current:
-      "`--project` exists in v0.53.0 but the host run did not use it; a positional name fails with `unexpected argument`. The host run: `agro node create --provider docker --name agro-hand-e7 --memory 640m` printed `name: agro-hand-e7`, `status: running`, `spec: n4`, `ssh host: agro-hand-agro-hand-e7`.",
+      "`--project` exists in v0.53.0 but the host run did not use it; a positional name fails with `unexpected argument`. The host run: `agro node create --provider docker --name agro-hand --memory 640m` printed `name: agro-hand`, `status: running`, `spec: n4`, `ssh host: agro-hand-agro-hand`.",
   },
   {
     kind: "command",
     hero: `agro node exec ${HAND} -- pnpm dev`,
     current:
-      "v0.53.0 syntax; no dev server run recorded. The host run: `agro node exec agro-hand-e7 --provider docker -- hostname` printed a known-hosts warning for a container ID and `agro-hand-agro-hand-e7`. Exec prints only the output of the command.",
+      "v0.53.0 syntax; no dev server run recorded. The host run: `agro node exec agro-hand --provider docker -- hostname` printed a known-hosts warning for a container ID and `agro-hand-agro-hand`. Exec prints only the output of the command.",
   },
   {
     kind: "command",
@@ -393,7 +392,7 @@ export const DIRECTION_LINES: DirectionLine[] = [
     kind: "output",
     hero: `Attached to ${BRAIN} · Herdr session ready`,
     current:
-      "Not recorded for the brain. The v0.53.0 login banner prints four lines; the hand banner of the host run: `name: agro-hand-e7`, `profile: hand`, `volume: agro-hand-agro-hand-e7 → /home/sandbox (persists across recreate)`, `next: agro workspace create`.",
+      "Not recorded for the brain. The v0.53.0 login banner prints four lines; the hand banner of the host run: `name: agro-hand`, `profile: hand`, `volume: agro-hand-agro-hand → /home/sandbox (persists across recreate)`, `next: agro workspace create`.",
   },
   {
     kind: "output",
@@ -404,7 +403,7 @@ export const DIRECTION_LINES: DirectionLine[] = [
   {
     kind: "output",
     hero: `Hand ${HAND} running`,
-    current: "`name: agro-hand-e7` and `status: running`.",
+    current: "`name: agro-hand` and `status: running`.",
   },
   {
     kind: "output",
@@ -472,12 +471,12 @@ export const DIRECTION_LINES: DirectionLine[] = [
   {
     kind: "output",
     hero: FLEET_ROWS.brain,
-    current: "`agro-brain-e7  docker    brain    2c/1280m  running`",
+    current: "`agro-brain     docker    brain    2c/1280m  running`",
   },
   {
     kind: "output",
     hero: FLEET_ROWS.hand,
-    current: "`agro-hand-e7   docker    hand     2c/640m   running`",
+    current: "`agro-hand      docker    hand     2c/640m   running`",
   },
   {
     kind: "output",
