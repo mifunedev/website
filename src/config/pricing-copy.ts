@@ -366,7 +366,7 @@ export function homeFactoryCopy(): HomeFactoryCopy {
       },
       {
         command: "agro node destroy agro-base --provider docker --yes",
-        caption: "Destroy the base after its build and test run.",
+        caption: "Destroy a base, a node made with --profile base for one build and test run.",
       },
       {
         command: "agro node pause agro-hand --provider docker",
