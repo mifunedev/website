@@ -147,6 +147,8 @@ for (const { name, hit, miss } of [
   { name: "agro ps|stop|logs", hit: "Run `agro ps my-box`.", miss: "Run `agro node list --provider docker`." },
   { name: "agro ps|stop|logs", hit: "`agro stop` keeps the home volume.", miss: "`agro node pause` keeps the home volume." },
   { name: "agro ps|stop|logs", hit: "Run `agro logs my-box`.", miss: "Run `agro clipboard stop` and `agro stop-watch`." },
+  { name: "agro hands|shell", hit: "agro hands create --provider docker --name x --docker-socket", miss: "agro node create --provider docker --name x --profile brain" },
+  { name: "agro hands|shell", hit: "Run `agro shell x`.", miss: "Run `agro node shell x`." },
   { name: "agro harness install claude-code", hit: "agro harness install claude-code --host", miss: "agro harness install claude --host" },
   { name: "agro harness install claude-code", hit: "Run `agro harness install claude-code`.", miss: "See Langfuse → Claude Code for the claude-code plugin." },
   { name: "--free-tier", hit: "agro node create --spec n4 --free-tier --name demo", miss: "agro node create --provider console --operator --name demo --spec n4" },

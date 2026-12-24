@@ -133,7 +133,7 @@ Replace `claude` with any id from `agro harness list`, such as `codex` or `pi`. 
 
 ## 6. Manage nodes from the `agro` CLI
 
-`agro hands --provider console --operator` creates, lists, and deletes Console nodes from any terminal. `agro auth` signs the CLI in to the Console. Run both on the same machine. The commands in this section are as of AGRO v0.51.2.
+`agro node --provider console --operator` creates, lists, and deletes Console nodes from any terminal. `agro auth` signs the CLI in to the Console. Run both on the same machine. The commands in this section are as of AGRO v0.53.0.
 
 ### Sign in
 
@@ -149,10 +149,10 @@ The CLI uses `https://console.mifune.dev` by default. In CI, set `AGRO_CONSOLE_T
 ### Create a node
 
 ```bash
-agro hands create --provider console --operator --name demo --spec n4
+agro node create --provider console --operator --name demo --spec n4
 ```
 
-`agro hands create` requests a node with the profile **`sandbox`**. In the Console, the profile is the **Hands** role, and the node list shows the node as a hand. A hand is not the **Brain** node from step 3, which runs no sandbox container.
+`agro node create` requests a node with the profile **`sandbox`**. In the Console, the profile is the **Hands** role, and the node list shows the node as a hand. A hand is not the **Brain** node from step 3, which runs no sandbox container.
 
 - `--provider console` selects Mifune Console.
 - `--operator` selects operator authority. The command reads the token and the URL from `agro auth login`, or from `AGRO_CONSOLE_TOKEN` and `AGRO_CONSOLE_URL`. If no token resolves, the command exits 2.
@@ -164,10 +164,10 @@ agro hands create --provider console --operator --name demo --spec n4
 ### List nodes
 
 ```bash
-agro hands list --provider console --operator
+agro node list --provider console --operator
 ```
 
-The command prints one table with the columns `NAME`, `PROVIDER`, `STATUS`, and `DESC`. Add `--json` for machine-readable output. With no nodes, it prints `no hands`.
+The command prints one table with the columns `NAME`, `PROVIDER`, `PROFILE`, `SIZE`, and `STATUS`. Add `--json` for machine-readable output. With no nodes, it prints `no hands`.
 
 ## 7. Delete the node
 
@@ -178,7 +178,7 @@ A node that you no longer need still uses free hours or money while it runs. Del
 From the CLI:
 
 ```bash
-agro hands destroy <hand> --provider console --operator
+agro node destroy <hand> --provider console --operator
 ```
 
 `<hand>` is the index, the alias, or the uuid of the node. The command asks for a confirmation. `--yes` skips it. Destroy needs the admin role in your Console organization. Without it, the command exits 1 and prints `destroy needs the admin role in agro-console`.
@@ -191,7 +191,7 @@ The destroyed node leaves the active list. Select **Show archived** to see it wi
 
 <img src="/blog/run-agro-on-mifune-console/nodes-after-delete.png" alt="The Nodes page after the delete: Total 0 and Running 0, with the archived list showing blog-capture as Destroyed" width="1024" height="660" />
 
-From the CLI, run `agro hands list --provider console --operator` again to confirm that the node is gone.
+From the CLI, run `agro node list --provider console --operator` again to confirm that the node is gone.
 
 ## Further reading
 
@@ -199,5 +199,5 @@ From the CLI, run `agro hands list --provider console --operator` again to confi
 - [Brain + Hands architecture](/blog/coding-agent-brain-and-hand): separate always-on agent sessions from forked or paused Hands
 - [How I control coding agents by voice with Tailscale SSH](/blog/voice-control-coding-agents-tailscale-ssh): drive a Console Brain remotely
 - [Console docs: Nodes](/docs/console/nodes), [Connect to a node](/docs/console/connect), and [Billing](/docs/console/billing)
-- [AGRO lifecycle commands (`agro auth` and `agro hands`)](/docs/agro/lifecycle-commands) and [Harnesses overview](/docs/agro/harnesses/overview)
+- [AGRO lifecycle commands (`agro auth` and `agro node`)](/docs/agro/lifecycle-commands) and [Harnesses overview](/docs/agro/harnesses/overview)
 - [Self-host AGRO](/blog/agro-getting-started) and [Mifune Console pricing](/pricing)

@@ -157,7 +157,7 @@ To self-host AGRO locally with Docker:
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
-agro hands create --provider docker --name <name> --docker-socket
+agro node create --provider docker --name <name> --profile brain
 ```
 
 Read the [AGRO intro docs](/docs/agro/intro) for the full local workflow. Need always-on **Brain** and **Hands** cloud nodes instead of keeping a laptop awake? [Mifune Console](https://console.mifune.dev) runs the same sandboxed environment in the cloud ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
