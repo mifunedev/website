@@ -7,9 +7,9 @@ coverImage: "/blog/daily-work-with-agro/cover.png"
 authors: ["ryan"]
 ---
 
-> **As of AGRO v0.24.0.** AGRO releases often. If a command or a skill differs from this post, the [AGRO repository](https://github.com/mifunedev/agro) is the source of truth.
+Start with a running brain, [an agent login](/blog/first-sandbox-agent-auth) and [Herdr](/docs/agro/integrations/herdr). If you need a brain, choose [local Docker](/blog/agro-getting-started) or [Mifune Console](/blog/run-agro-on-mifune-console).
 
-This guide starts where the setup guides stop: you have a running sandbox, Herdr, and a coding harness. If you do not, self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` ([Self-host AGRO](/blog/agro-getting-started) · [AGRO docs](/docs/agro/intro)). You can also run AGRO **Brain** and **Hands** VMs on [Mifune Console](https://console.mifune.dev) with **12 free hours** and no credit card required. After the free tier, Pay-As-You-Go starts from `$10` ([pricing](/pricing) · [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)).
+The original recordings use AGRO v0.24.0. The paths below follow the default brain workspace in v0.54.0.
 
 The workflow prevents parallel agents from colliding in one checkout or silently approving their own work. One central rule governs the flow: **the active session decides, and bounded workers implement**. The AGRO repository calls the active session the *advisor*. The advisor owns scope, plans, verification, and acceptance. A *worker* implements one assignment in its own worktree and never accepts its own result.
 
@@ -27,15 +27,15 @@ Every capture in this post comes from a real session. The task that produced thi
 
 ## 1. Clone a project into `projects/`
 
-The sandbox checkout at `~/harness` is the AGRO harness. Your application code lives in separate clones under `projects/`. The folder shape mirrors the remote:
+Start in `~/.agro/workspaces/harness` on the brain. Each project gets its own clone under the workspace root.
 
 ```text
-~/harness/projects/<owner>/<repo>/
+~/.agro/workspaces/harness/projects/<owner>/<repo>/
 ```
 
 Each clone is its own git boundary, with its own remote, branches, CI, and history. You do not commit into a project from the harness root. The lifecycle is a plain `git clone` and `rm -rf`, not `git worktree`.
 
-You do not need to type the commands. Ask your agent from a session in `~/harness`:
+You do not need to type the commands. Ask your agent from a session in `~/.agro/workspaces/harness`:
 
 ```text
 Clone <owner>/<repo> into projects.
@@ -68,7 +68,7 @@ A new worktree has no `node_modules`. When the worktree has a `package.json`, in
 
 ## 3. Run parallel agents in Herdr panes
 
-[Herdr](/docs/agro/integrations/herdr) is the interactive workspace of AGRO. It runs as a server inside the sandbox, so your panes survive a terminal disconnect. Detach with `Ctrl-b q`. Run `herdr` again to reattach.
+If Herdr is missing, run `agro tool install herdr` on the brain. Start a session with `herdr`. Herdr runs as a server inside the sandbox, so your panes survive a terminal disconnect. Detach with `Ctrl-b q`. Run `herdr` again to reattach.
 
 A Herdr session holds workspaces, tabs, and panes. Use one pane for each agent, test run, or development server. With the default keys, `Ctrl-b v` splits a pane side by side, and `Ctrl-b -` splits top and bottom. Run `herdr --default-config` to see every default binding. From a script, use `herdr pane split --current --direction right` or `--direction down`.
 
@@ -170,8 +170,5 @@ If one condition is false, the pull request stays in draft.
 
 - [Brain + Hands architecture](/blog/coding-agent-brain-and-hand): run always-on agents on a Brain VM and isolate heavy builds on Hands
 - [How I control coding agents by voice with Tailscale SSH](/blog/voice-control-coding-agents-tailscale-ssh): drive Herdr supervisor tabs remotely
-- [Mifune Console pricing](/pricing): start with 12 free hours (no credit card required), then Pay-As-You-Go from `$10`
 - [AGRO docs](/docs/agro/intro), [Herdr in AGRO](/docs/agro/integrations/herdr), and [Directory layout](/docs/agro/agro-directory-layout)
-- [Self-host AGRO](/blog/agro-getting-started)
-- [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)
 - [The canonical skills](https://github.com/mifunedev/agro/tree/main/.agro/skills)

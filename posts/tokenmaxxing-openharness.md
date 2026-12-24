@@ -19,8 +19,6 @@ But the opposite lesson is also wrong. "Tokenmaxxing is dead" becomes nonsense i
 
 For engineers building agent workflows, **AGRO** puts that rule into a five-part routing split. Use Codex `xhigh` for comparison, Pi for implementation, and Hermes for memory-heavy workflows. Use Claude for audit and durable memory, and Haiku-class models for bounded cleanup.
 
-Self-host open-source AGRO via the [AGRO intro docs](/docs/agro/intro) (`curl -fsSL https://mifune.dev/install.sh | bash`). You can also run persistent **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev). Personal accounts get 12 free hours on the free tier (no credit card required). Pay-As-You-Go top-ups start from $10 on [Mifune Console pricing](/pricing).
-
 ## Bad tokenmaxxing
 
 Bad tokenmaxxing is easy to recognize, because the unit of celebration is consumption.
@@ -91,12 +89,6 @@ Pi is the main coding harness when implementation behavior matters. It holds the
 
 ### Hermes for memory-heavy workflows
 
-Hermes is optional, and Hermes is the right primary harness for memory-heavy operator workflows. AGRO installs no coding harness at boot, and Hermes is no exception. See the [AGRO harnesses overview](/docs/agro/harnesses/overview) and [AGRO lifecycle commands](/docs/agro/lifecycle-commands) for harness setup, or [first sandbox and agent auth](/blog/first-sandbox-agent-auth) for initial container auth. Install Hermes explicitly with:
-
-```bash
-agro harness install hermes
-```
-
 Some workflows want persistent memory, self-improving skills, scheduled automation, or Slack and chat operator surfaces. Hermes has a native shape for those workflows. Hermes is not "better than Pi"; Hermes has a different center of gravity.
 
 ### Claude for audit and memory
@@ -163,19 +155,9 @@ I want this version of tokenmaxxing. The goal is not maximum token burn as a met
 
 ## Where to go next
 
-To run the AGRO routing split on your own machine, self-host open-source AGRO with a single command. Follow the [AGRO intro docs](/docs/agro/intro) for setup:
-
-```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-```
-
-If you want persistent cloud sandboxes without managing host infrastructure, start on [Mifune Console](https://console.mifune.dev). Mifune Console gives you persistent **Brain** nodes (your projects, history, and orchestration) and **Hands** nodes (isolated worker sandboxes for builds and agent runs). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
-
-Continue reading:
-
 - [Getting started with AGRO](/blog/agro-getting-started)
 - [Daily work with AGRO](/blog/daily-work-with-agro)
 - [Compound engineering](/blog/compound-engineering)
-- [Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth)
+- [Agent logins and credential storage](/blog/first-sandbox-agent-auth)
 - [AGRO model selection guide](/docs/model-selection)
 - [AGRO harnesses overview](/docs/agro/harnesses/overview)

@@ -91,18 +91,9 @@ Names were the unlock. With the names, I stopped building setups with mysterious
 
 Do you call every part of your setup "an agent"? Try the four words for a week. Your next setups will be easier to draw. Your current setups will be easier to fix.
 
-## Try it and where to go next
+## Try the four words
 
-To self-host open-source AGRO locally, install the CLI and initialize the Docker sandbox:
-
-```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-agro node create --provider docker --name <name> --profile brain
-```
-
-Walk through the setup in the [AGRO intro docs](/docs/agro/intro) and keep the [AGRO glossary](/docs/glossary) handy as you draw your own stack.
-
-Prefer managed cloud infrastructure instead of maintaining local containers? Run dedicated **Brain** and **Hands** nodes on [Mifune Console](https://console.mifune.dev). Personal accounts start with **12 free hours** on the free tier after access review (no credit card required). Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
+Walk through the [Docker quickstart](/blog/agro-getting-started). When the brain sends a command to the hand, name the operator, sandbox, orchestrator and harness. Use the [glossary](/docs/glossary) to check your diagram.
 
 ### Related reading
 

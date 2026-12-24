@@ -1,251 +1,76 @@
 ---
-title: "Your first sandbox: signing in gh, Claude, Pi, and Hermes"
+title: "Sign in to GitHub, Claude Code, Pi and Hermes on an AGRO brain"
 date: "2026-07-06"
-excerpt: "Start an AGRO sandbox, install Claude Code, Pi, and Hermes, sign in gh and each agent inside /home/sandbox, and isolate or share a second sandbox."
-categories: ["AGRO", "Docker", "Sandbox", "Auth", "Multi-Agent"]
+excerpt: "Choose an agent, verify your login and learn which credentials stay with the brain when you replace a hand."
+categories: ["AGRO", "Auth", "Developer Guide"]
 coverImage: "/blog/first-sandbox-agent-auth/cover.png"
 authors: ["ryan"]
 ---
 
-> **Note**
->
-> Updated on 2026-10-08. Open Harness is now AGRO. This post uses the current names and commands.
+Your agent login and your GitHub login serve different purposes. The first lets your agent use a model. The second lets you work with private repositories and pull requests.
 
-AGRO gives each repository one sandbox inside an isolated Docker container. Agent CLIs and credentials stay off the host and survive container recreates inside one `/home/sandbox` mount. The published image pins Node and `gh` and contains no agent CLI. Each agent CLI enters through `agro harness install <id>` from a catalog that includes Claude Code, Codex, Pi, OpenCode, Hermes, and Grok Build.
+Start in your **brain**. If you need one, follow the [Docker quickstart](/blog/agro-getting-started). For a hosted VM, use the [Console guide](/blog/run-agro-on-mifune-console) for installation.
 
-A useful sandbox needs three steps: start the container, install your tools, and sign in each agent. This post walks the full first run for `gh`, Claude, Pi, and Hermes. Next, the post starts a **second** sandbox on the same host and shows how that sandbox isolates or shares `/home/sandbox`. You can self-host AGRO locally with `curl -fsSL https://mifune.dev/install.sh | bash` (see [Self-host AGRO](/blog/agro-getting-started)). You can also skip Docker setup with **Mifune Console** **Brain** and **Hands** VMs. Mifune Console includes **12 free hours** with no credit card required, and Pay-As-You-Go from `$10` afterward. See [Mifune Console pricing](/pricing) and [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
+Run the examples below inside the Docker brain. Choose only the services you need. The local demo works without any of these logins.
 
-## 1. Start your first sandbox
+## GitHub CLI (`gh`)
 
-This post uses the image-only path. You pull the published image, with no checkout and no local build. The usual path is `agro node create --provider docker --name <name> --profile brain` on the host, which runs the same image for you. See the [Quickstart](/docs/agro/quickstart).
-
-One mount at `/home/sandbox` holds all sandbox state. The mount holds the `.agro/` control plane, the repository, each agent login, the `gh` token, and your SSH key.
-
-Run the `docker run` command below on the host:
+For repository work, sign in with the account you plan to use. Choose HTTPS and browser login at the prompts if you want Git to use your GitHub CLI credentials.
 
 ```bash
-docker run -d --name agro-a --restart unless-stopped \
-  --cgroupns private \
-  --cap-add SYS_ADMIN \
-  --security-opt apparmor=unconfined \
-  --tmpfs /run --tmpfs /run/lock --tmpfs /sys/fs \
-  -e GIT_USER_NAME="gituser" \
-  -e GIT_USER_EMAIL="gituser@example.com" \
-  -v agro-a_workspace:/home/sandbox \
-  ghcr.io/mifunedev/agro:latest
-```
-
-The volume `agro-a_workspace` holds your work *and* your logins. On a new host, the first run pulls the image once. The image is public, so the pull needs no `docker login`.
-
-Confirm that the container runs:
-
-```bash
-docker ps --filter name=agro-a --format 'table {{.Names}}\t{{.Status}}'
-```
-
-> **Raw Docker settings.** Under the `agro` CLI, settings live in `agro.json` and secrets live in `.env`. On the raw `docker run` path, pass each value as an `-e` variable. A harness never needed a `--build-arg`. `agro harness install <id>` adds a harness to a running container. See step 3.
-
-## 2. Attach with VS Code
-
-VS Code gives the best attach experience. Use the Dev Containers extension, run **Attach to Running Container**, and select `agro-a`. VS Code opens a full editor. VS Code also forwards each app port to your laptop while the window stays attached. See [Connecting → Option B](/docs/agro/connecting#option-b--vs-code-attach-to-running-container-local-host).
-
-Each login below also works without a browser in the sandbox. The logins use device codes, token paste, and OAuth URLs. On a remote host, a plain shell is enough:
-
-```bash
-docker exec -it -u sandbox agro-a zsh
-```
-
-Both paths open a shell as the `sandbox` user.
-
-## 3. Sign in each agent
-
-### Install the tools first
-
-The image contains no agent CLI. Nothing installs at boot. A new sandbox has Node and `gh`. Each agent CLI enters through `agro harness install <id>`. Each tool enters through `agro tool install <id>`. Each install lands in `~/.local` inside the home mount, so the install survives a container recreate.
-
-Run these commands inside the sandbox:
-
-```bash
-agro tool install herdr && herdr   # persistent terminal workspace: run your agents in its panes
-agro harness install claude
-agro harness install pi
-agro harness install hermes        # optional
-```
-
-### GitHub CLI (`gh`)
-
-Sign in to `gh` first. The agent uses `gh` to push branches and to open pull requests.
-
-```bash
-gh auth login          # GitHub.com → SSH → generate/upload a key → paste a token
+gh auth login
 gh auth setup-git
 gh auth status
 ```
 
-Answer the `gh auth login` prompts in this order:
+Check the account and host in the output before you push. If you use SSH for Git, follow the [GitHub integration guide](/docs/agro/integrations/github). The SSH key that connects your brain to a hand serves a separate purpose.
 
-1. Select **GitHub.com**.
-2. Select **SSH** as the git protocol, and let `gh` generate and upload a key.
-3. Select **Paste an authentication token** as the login method.
-4. Create a [personal access token](https://github.com/settings/tokens) with the `repo`, `read:org`, and `admin:public_key` scopes, and paste the token.
+## Claude Code
 
-`gh` writes the token to `~/.config/gh` and the SSH key to `~/.ssh`. Both directories are in the home mount, so both survive a container recreate. See [GitHub](/docs/agro/integrations/github).
-
-### Claude Code
+The Docker quickstart installs Claude Code during brain creation. If you chose another harness, run `agro harness install claude` first.
 
 ```bash
-claude auth login      # OAuth to your Anthropic account
-claude auth status     # confirm the login
+claude auth login
+claude auth status
 ```
 
-A bare `claude` without a login starts the same flow. `claude auth login` is the explicit path, and a script can run `claude auth login`. Claude keeps its credentials in `~/.claude/.credentials.json`, inside the home mount.
+Complete the browser login and confirm the account in the status output.
 
-### Pi
-
-On a remote host, use the Pi **device login**. Start Pi, then run `/login` inside Pi:
+## Pi
 
 ```bash
+agro harness install pi
 pi
-# then, inside Pi:
-/login                 # device-code flow: open the URL, then enter the code
 ```
 
-The device flow shows a URL and a code. Complete the flow in any browser. The flow needs no port forward, so the flow works on a VM. On a *local* machine, Pi can use a subscription OAuth callback on `localhost:1455` instead. VS Code forwards that port for you. Pi keeps its configuration and its login in `~/.pi`, inside the home mount.
+Inside Pi, enter `/login` and select your provider. If the browser needs a callback on `localhost:1455`, forward that port from the container. See [Pi authentication](/docs/agro/harnesses/pi#authentication) for the connection options.
 
-Pi gives you two more features. First, Pi can run on **OpenAI Codex** with your ChatGPT subscription. `/codex-status` shows your Codex usage inside Pi. Second, Pi connects to **Slack** through a bridge.
+## Hermes
 
-To store the Slack tokens, run these commands inside the sandbox. Each command prompts for the value:
-
-```bash
-agro secret set PI_SLACK_APP_TOKEN    # the xapp- token
-agro secret set PI_SLACK_BOT_TOKEN    # the xoxb- token
-```
-
-Then `agro gateway pi` starts the bridge with the tokens. Run `/msg-bridge` inside the bridge session to grant trust. See [Slack](/docs/agro/integrations/slack).
-
-### Hermes
-
-Hermes is the self-improving agent CLI from Nous Research. Hermes installs like each other harness.
-
-In July 2026, Hermes needed a custom image with a `--build-arg`. Today, Hermes uses the same command as each other harness. The install block above already ran it:
+Install Hermes from your workspace. Use the same Hermes home for setup and later sessions. For the default brain workspace from the Docker quickstart, run these commands.
 
 ```bash
+cd ~/.agro/workspaces/harness
+export HERMES_HOME="$PWD/.hermes"
 agro harness install hermes
+hermes setup
+hermes doctor
 ```
 
-That command installs `hermes` into the running container, and you can use `hermes` immediately. `agro` records no choice, and `agro` never rebuilds or restarts the sandbox. After a recreate onto a new home volume, run the command again.
+Select the provider in `hermes setup`. For Nous Portal OAuth, use `hermes setup --portal`. In a new shell, set `HERMES_HOME` to the same directory before you start Hermes. See the [Hermes guide](/docs/agro/harnesses/hermes) if you already have a different Hermes home.
 
-Then set up Hermes:
+## Which logins survive?
 
-```bash
-export HERMES_HOME=/home/sandbox/harness/.hermes
-hermes setup           # interactive wizard (or: hermes setup --portal for Nous Portal OAuth)
-hermes model           # select the LLM provider, OpenAI Codex included
-hermes doctor          # health check
-```
+The Docker brain keeps its home in a volume at `/home/sandbox`. Treat that volume as sensitive. The volume can contain private keys, tokens, agent history and project files.
 
-Hermes can also run on **OpenAI Codex**. Select Codex in `hermes model`. Hermes also has its own **Slack** gateway. `hermes gateway setup` configures the app and the trust. `agro gateway hermes` runs the gateway in the `client-slack-hermes` session. `agro gateway status` shows the Pi gateway and the Hermes gateway together. See [Hermes](/docs/agro/harnesses/hermes).
+| Action | What happens to your credentials |
+| --- | --- |
+| Pause and resume the brain | The same home volume holds your logins. |
+| Recreate the brain with the same home | The credentials stay in that volume. A provider can still expire a token. |
+| Create a fresh hand | The hand gets the brain's public SSH key. The agent logins stay on the brain. |
+| Delete the hand | The brain keeps its home. You lose credentials you stored only on the hand. |
+| Delete the brain and its volume | You lose the local copies. Revoke tokens separately with each provider if needed. |
 
-Hermes writes its login to `/home/sandbox/harness/.hermes/auth.json`. That file is in the repository directory, not in a dotfile directory of your home. Each login above, Hermes included, belongs to one sandbox, because each login is in that sandbox's home mount.
+When a login fails after a restart, check the node name with `printenv SANDBOX_NAME`. Then check the account from the brain. Avoid copying a private key or token to a hand to fix a login.
 
-`agro-a` now has a full set of logins. Start any installed agent (`claude`, `pi`, or `hermes`) and work.
-
-| Tool / Harness | Install command | Login flow | Credential path (in `/home/sandbox`) |
-| --- | --- | --- | --- |
-| GitHub CLI (`gh`) | Pinned in base image | `gh auth login` and `gh auth setup-git` | `~/.config/gh` and `~/.ssh` |
-| Claude Code (`claude`) | `agro harness install claude` | `claude auth login` (Anthropic OAuth) | `~/.claude/.credentials.json` |
-| Pi (`pi`) | `agro harness install pi` | `pi`, then `/login` (device code or `localhost:1455`) | `~/.pi` |
-| Hermes (`hermes`) | `agro harness install hermes` | `hermes setup` (wizard or `--portal`) | `/home/sandbox/harness/.hermes/auth.json` |
-
-## 4. Add tools from the CLI with no rebuild
-
-Step 3 signed in the agents. A useful sandbox also needs the tools that the image does not contain. Inside the running container, one command adds each tool. In July 2026, this step needed a `docker build --build-arg` and a new container. Today, `agro` installs in place.
-
-```bash
-agro harness list                 # each known harness, and its state
-agro harness install opencode     # an agent CLI, into the running sandbox
-agro tool list                    # the non-agent tools
-agro tool install agent-browser   # about 1 GB, so it asks first
-```
-
-`agro harness install <id>` and `agro tool install <id>` are the only way into the sandbox. Each command installs into the running sandbox, and you can use the new tool immediately. `agro.json` holds no install field, and no flag splits the work. Nothing rebuilds and nothing restarts.
-
-The home mount keeps each install. The install lands in `~/.local`, so the install survives a container recreate. After a recreate onto a *new* home volume, run the install again. The same command also works on the **host** against a running sandbox.
-
-`agro harness status` and `agro tool status <name>` report what the sandbox contains. Each report shows a version when the binary has a version flag. Run the status command after an install. Do not rely on the success line alone.
-
-> **Note: How `agro` finds the sandbox**
->
-> `agro` detects the sandbox from the image marker `/etc/agro/sandbox`. A raw `docker run` therefore needs no `SANDBOX_NAME`. In July 2026, the CLI needed `-e SANDBOX_NAME=<name>`. Today, `agro` uses `/.dockerenv` and `SANDBOX_NAME` only as a fallback for an older image. See [Lifecycle commands](/docs/agro/lifecycle-commands).
-
-## 5. Optional: a second sandbox on the same host
-
-Run the same command again with a new name and a new volume:
-
-```bash
-docker run -d --name agro-b --restart unless-stopped \
-  --cgroupns private \
-  --cap-add SYS_ADMIN \
-  --security-opt apparmor=unconfined \
-  --tmpfs /run --tmpfs /run/lock --tmpfs /sys/fs \
-  -e GIT_USER_NAME="gituser" \
-  -e GIT_USER_EMAIL="gituser@example.com" \
-  -v agro-b_workspace:/home/sandbox \
-  ghcr.io/mifunedev/agro:latest
-```
-
-**The start is fast.** `agro-b` needs no pull and no build, because `agro-b` uses the image that `agro-a` already pulled. The pull happens once. Each later sandbox starts from the local image in seconds.
-
-The two workspaces are independent. Run these commands on the host to prove it:
-
-```bash
-docker exec agro-a bash -lc 'echo "I am A" > /home/sandbox/harness/WHOAMI'
-docker exec agro-b bash -lc 'cat /home/sandbox/harness/WHOAMI 2>&1'   # No such file: B is isolated
-```
-
-> **Warning: The original result of this section no longer applies**
->
-> In July 2026, `agro-b` started **with the logins of `agro-a`**. The `gh`, Claude, Pi, and Codex logins used shared volumes. A separate workspace volume kept the repositories apart.
->
-> On the image-only path, one mount at `/home/sandbox` now holds both. The workspace is *inside* the home mount. A second sandbox therefore has one of two setups:
->
-> - Its own home: separate workspaces and **separate logins**. You sign in again in `agro-b`.
-> - Your home: shared logins and a **shared workspace**.
->
-> The fast start above still applies.
->
-> To get separate checkouts with shared logins, use the checkout path instead. That path binds your checkout at `/home/sandbox/harness`, *over* the home mount. Two sandboxes then point `storage.homePath` at one directory. The sandboxes share each login, and each sandbox keeps its own checkout. See [Installation → Persistent storage](/docs/agro/installation#persistent-storage).
-
-To remove the containers and keep the volumes, run `docker rm` on the host:
-
-```bash
-docker rm -f agro-a agro-b
-```
-
-> **Warning: data loss.** The next command deletes the workspaces *and* the logins. The command has no undo.
-
-```bash
-docker volume rm agro-a_workspace agro-b_workspace
-```
-
-## Scenario: a whole team on one daily pull
-
-This scenario fits a shared company setup. Each developer runs the same `ghcr.io/mifunedev/agro:<tag>`, so the whole team has the same base. The image pins Node and `gh` down to the layer hash.
-
-Each sandbox installs its agent CLIs with `agro harness install <id>`, and those installs stay in that sandbox's home mount. Each morning, each developer pulls the current image and recreates the container:
-
-```bash
-docker pull ghcr.io/mifunedev/agro:latest
-docker rm -f agro-a
-# Then run the step-1 command again. agro-a_workspace (work and logins) survives the recreate.
-```
-
-A daily pull is safe, because **the image version changes the base runtime, not your work or installed CLIs**. Your work, your logins, and your installed CLIs live in the home mount, not in the image. A newer image updates the base runtime and keeps all three. For a fixed baseline, pin an `X.Y.Z` release tag, and change the tag on your own schedule. One company image serves each developer, and each developer signs in once per sandbox home.
-
-The full run has three steps: start, attach, and sign in. Do the steps once per sandbox home. After that, a daily image pull keeps your work and your logins.
-
-## Where to go next
-
-- **Self-host AGRO locally:** Run `curl -fsSL https://mifune.dev/install.sh | bash`, then follow [Self-host AGRO](/blog/agro-getting-started) and the [AGRO docs](/docs/agro/intro).
-- **Evaluate Mifune Console:** Run managed **Brain** and **Hands** VMs with **12 free hours**, no credit card required, and Pay-As-You-Go from `$10` afterward. Start at [Mifune Console](https://console.mifune.dev), review [pricing](/pricing), or read [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console).
-- **Continue the workflow:** Read [Daily work with AGRO](/blog/daily-work-with-agro), explore the [Brain + Hands architecture](/blog/coding-agent-brain-and-hand), or check the [Harnesses overview](/docs/agro/harnesses/overview).
+Once your agent can reach the repository, [start a project in Herdr](/blog/daily-work-with-agro).
