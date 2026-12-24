@@ -1,13 +1,13 @@
 ---
 title: "Self-host AGRO: Your Coding-Agent Workspace in Docker"
 date: "2026-10-18"
-excerpt: "Install the agro CLI, create a Docker sandbox, open Herdr, install a coding harness, and tear the sandbox down again. A self-host guide for AGRO v0.51.2."
+excerpt: "Install the agro CLI, create a Docker sandbox, open Herdr, install a coding harness, and tear the sandbox down again. A self-host guide for AGRO v0.53.0."
 categories: ["AGRO", "Getting Started", "AI Infrastructure", "Developer Guide"]
 coverImage: "/blog/agro-getting-started/cover.png"
 authors: ["ryan"]
 ---
 
-> **As of AGRO v0.51.2.** AGRO ships often. If a command here disagrees with the [quickstart](/docs/agro/quickstart), the quickstart wins. The screenshots come from the AGRO docs and show an earlier release (0.18.1).
+> **As of AGRO v0.53.0.** AGRO ships often. If a command here disagrees with the [quickstart](/docs/agro/quickstart), the quickstart wins. The screenshots come from the AGRO docs and show an earlier release (0.18.1).
 
 AGRO gives AI coding agents a workspace you control. It packages a Docker sandbox and shared agent procedures. You choose the coding harness: Claude Code, Codex, Pi, or another. Your host stays clean, because the project toolchain and every agent CLI live inside the sandbox.
 
@@ -17,17 +17,17 @@ The guide walks the full lifecycle once, from a bare host to an agent in a sandb
 
 ## Where you type each command
 
-Each step says **on the host** or **inside the sandbox**. The host is the machine that runs Docker. The sandbox is the container that AGRO creates. Run `agro hands create` and `agro destroy` on the host. `agro shell` runs on the host and puts you inside the sandbox.
+Each step says **on the host** or **inside the sandbox**. The host is the machine that runs Docker. The sandbox is the container that AGRO creates. Run `agro node create` and `agro node destroy` on the host. `agro node shell` runs on the host and puts you inside the sandbox.
 
 | Step | Command | Where it runs | Purpose |
 | --- | --- | --- | --- |
-| 3 | `agro hands create --provider docker --name <name> --docker-socket` | On the host | Create and start a Docker sandbox container and persistent home volume |
-| 4 | `agro shell <name>` | On the host | Open a `zsh` shell inside the sandbox as the `sandbox` user |
+| 3 | `agro node create --provider docker --name <name> --profile brain` | On the host | Create and start a brain: a Docker sandbox container and persistent home volume |
+| 4 | `agro node shell <name>` | On the host | Open a `zsh` shell inside the sandbox as the `sandbox` user |
 | 5 | `agro tool install herdr && herdr` | Inside the sandbox | Install and start Herdr for persistent terminal panes |
 | 6 | `agro harness install <id>` | Inside the sandbox | Install a coding agent CLI (for example `claude`) into `~/.local` |
-| 8 | `agro hands list --provider docker` | On the host | Check container status and health |
-| 9 | `agro hands pause <name>` | On the host | Stop the sandbox container while keeping its volumes |
-| 10 | `agro destroy <name>` | On the host | Delete the sandbox container, home volume, and registry entry |
+| 8 | `agro node list --provider docker` | On the host | Check container status and health |
+| 9 | `agro node pause <name>` | On the host | Stop the sandbox container while keeping its volumes |
+| 10 | `agro node destroy <name> --provider docker` | On the host | Delete the brain container and its home volume |
 
 ## 1. Check the host prerequisites — on the host
 
@@ -60,12 +60,21 @@ To read the script before it runs, download it first, then run `bash install.sh`
 Run the command from any directory. You do not need a checkout of AGRO:
 
 ```bash
-agro hands create --provider docker --name <name> --docker-socket
+agro node create --provider docker --name <name> --profile brain
 ```
 
-`--name` sets the sandbox name. `--docker-socket` mounts the host Docker socket into the sandbox.
+`--name` sets the sandbox name. `--profile brain` makes the sandbox a brain. A brain is a hand with a workspace and a harness. Only a brain gets the host Docker socket.
 
 > **Warning:** Socket access is host root. An agent with the socket can start a privileged container that mounts the host filesystem. See [Security considerations](/docs/agro/security-considerations).
+
+The default size `n4` needs about 5.4 GiB of host memory. On a smaller host, the command refuses and removes nothing:
+
+```text
+operator@host:~$ agro node create --provider docker --name agro-brain-e7 --profile brain
+agro node create: refusing n4: hand memory caps would total 4.0 GiB, above the 75% limit of 2.8 GiB of host memory
+```
+
+To fit a smaller host, set a lower memory cap with `--memory`, for example `--memory 1280m`.
 
 The sandbox runs the published image and needs no project checkout. See [Installation → Create the sandbox](/docs/agro/installation#create-the-sandbox).
 
@@ -74,12 +83,12 @@ The sandbox runs the published image and needs no project checkout. See [Install
 Open a shell inside the running sandbox container:
 
 ```bash
-agro shell <name>
+agro node shell <name>
 ```
 
-You get `zsh` inside the container, as the `sandbox` user, in `/home/sandbox/harness`. You can omit `<name>` when the registry holds one sandbox. `agro hands list` shows every node.
+You get `zsh` inside the container, as the `sandbox` user, with the home `/home/sandbox`. The brain workspace is `~/.agro/workspaces/harness`. `agro node list` shows every node.
 
-![The agro shell banner for agro-sbx-1 lists the onboarding status of gh and each harness. The banner tells you to run herdr next and ends at a zsh prompt inside the sandbox.](/blog/agro-getting-started/quickstart-shell.png)
+![The agro node shell banner for agro-sbx-1 lists the onboarding status of gh and each harness. The banner tells you to run herdr next and ends at a zsh prompt inside the sandbox.](/blog/agro-getting-started/quickstart-shell.png)
 
 The banner lists each installed tool and its authentication status, and names the next step. To attach VS Code, or to connect from another machine, see [Connecting to the sandbox](/docs/agro/connecting).
 
@@ -139,29 +148,54 @@ Confirm that `gh auth status` names the account you intend to use.
 From a host terminal outside the sandbox, inspect the container status:
 
 ```bash
-agro hands list --provider docker
+agro node list --provider docker
 ```
 
-The command prints one table with the columns `NAME`, `PROVIDER`, `STATUS`, and `DESC`. [Lifecycle commands](/docs/agro/lifecycle-commands) lists every verb.
+The command prints one table with the columns `NAME`, `PROVIDER`, `PROFILE`, `SIZE`, and `STATUS`. The example brain uses `--memory 1280m`:
+
+```text
+operator@host:~/agro-e7$ agro node list --provider docker
+NAME           PROVIDER  PROFILE  SIZE      STATUS
+agro-brain-e7  docker    brain    2c/1280m  running
+```
+
+[Lifecycle commands](/docs/agro/lifecycle-commands) lists every verb.
 
 ## 9. Stop the sandbox — on the host
 
-`agro hands pause` stops the sandbox and keeps its home volume. Your logins and installs stay in the home volume:
+`agro node pause` stops the sandbox and keeps its home volume. Your logins and installs stay in the home volume:
 
 ```bash
-agro hands pause <name>
-agro hands resume <name>   # start it again
+agro node pause <name>
+agro node resume <name>   # start it again
 ```
 
 ## 10. Destroy the sandbox — on the host
 
-> **Warning: data loss.** `agro destroy` deletes the sandbox home volume, with every agent login and every install in it. The command has no undo. Push any work you want to keep before you run the command.
+> **Warning: data loss.** `agro node destroy` deletes the sandbox home volume, with every agent login and every install in it. The command has no undo. Push any work you want to keep before you run the command.
 
 ```bash
-agro destroy <name>
+agro node destroy <name> --provider docker
 ```
 
-`agro destroy` asks you to type the sandbox name. Any other input aborts and removes nothing. After the confirmation, `agro destroy` removes the sandbox container and its home volume.
+`agro node destroy` names the brain container and the home volume that it removes. Then it asks you to type the brain name. Any other input aborts and removes nothing. After the confirmation, `agro node destroy` removes the brain container and its home volume:
+
+```text
+operator@host:~/agro-e7$ agro node destroy agro-brain-e7 --provider docker
+
+agro node destroy — agro-brain-e7
+
+`docker rm -f` removes the brain container agro-hand-agro-brain-e7, and `docker volume rm`
+deletes its home volume with everything in it:
+
+  agro-hand-agro-brain-e7
+
+That is the provider authentication the volume holds — every agent CLI
+login, the gh CLI token, and the SSH keys. Sign-in starts over.
+
+  Type the brain name `agro-brain-e7` to destroy it: agro-brain-e7
+destroyed the brain agro-brain-e7: removed the container agro-hand-agro-brain-e7 and the volume agro-hand-agro-brain-e7
+```
 
 ## Where to go next
 

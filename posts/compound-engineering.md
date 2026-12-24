@@ -44,7 +44,7 @@ Any lesson a command can prove becomes a test, and the [memory contract](https:/
 
 The [`/delegate`](https://github.com/mifunedev/agro/blob/v0.18.1/.agro/skills/delegate/SKILL.md) skill splits a task between one advisor and bounded workers. A worker never accepts its own result; the advisor runs every acceptance check before accepting the work.
 
-The sandbox lifecycle follows the same shape. `agro destroy` prompts before deleting the home volume, and the root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) permits `agro destroy` only for teardown that the operator explicitly authorizes. You cannot forget these gates, because the workflow runs straight into them.
+The sandbox lifecycle follows the same shape. `agro node destroy` prompts before deleting the home volume, and the root [`AGENTS.md`](https://github.com/mifunedev/agro/blob/v0.18.1/AGENTS.md) permits `agro destroy` only for teardown that the operator explicitly authorizes. You cannot forget these gates, because the workflow runs straight into them.
 
 ### Regressions become permanent guardrails
 
@@ -84,7 +84,7 @@ Do you want to see compound engineering as running code instead of a manifesto? 
 
 ```bash
 curl -fsSL https://mifune.dev/install.sh | bash
-agro hands create --provider docker --name <name> --docker-socket
+agro node create --provider docker --name <name> --profile brain
 ```
 
 Walk through the [installation guide](/docs/agro/installation) or jump straight to the [quickstart](/docs/agro/quickstart). Read the root `AGENTS.md` and the files in `.agro/memories/`, then look at what the agent leaves behind after a session. That residue is the whole idea.

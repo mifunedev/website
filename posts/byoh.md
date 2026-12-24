@@ -30,8 +30,8 @@ Run these commands on the host:
 
 ```bash
 agro sandbox install docker --name my-agent   # create and start the sandbox
-agro shell my-agent                           # open zsh inside the sandbox
-agro destroy my-agent                         # delete the sandbox and its volumes
+agro node shell my-agent                      # open zsh inside the sandbox
+agro node destroy my-agent                    # delete the sandbox and its volumes
 ```
 
 The sandbox is a Debian container with `gh`, `tmux`, Node, and the rest of the toolchain. In April 2026, the image also contained Claude Code, Codex, the Gemini CLI, and Pi. Today, the image contains no agent CLI. Inside the sandbox, install each agent that you use:
@@ -82,7 +82,7 @@ Run these commands on the host:
 ```bash
 npm install -g @mifune/agro
 agro sandbox install docker --name my-agent
-agro shell my-agent
+agro node shell my-agent
 ```
 
 Without Node on the host, install `agro` with the bootstrap script instead of npm:

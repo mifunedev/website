@@ -171,6 +171,12 @@ export const RETIRED = [
       "`agro node list`, `agro node pause <name>` then `agro node resume <name>`; Herdr panes and named tmux sessions hold the process output — see https://mifune.dev/docs/agro/lifecycle-commands#removed-verbs",
   },
   {
+    pattern: /\bagro\s+(?:hands|shell)\b(?!-)/g,
+    name: "agro hands|shell",
+    instead:
+      "`agro node <verb>` for each `agro hands <verb>`, and `agro node shell <name>` — the aliases are removed in v0.54.0; see https://mifune.dev/docs/agro/lifecycle-commands#one-release-aliases",
+  },
+  {
     pattern: /\bagro harness install claude-code\b/g,
     name: "agro harness install claude-code",
     instead: "`agro harness install claude`",
