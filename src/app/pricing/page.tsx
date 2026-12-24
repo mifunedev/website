@@ -46,6 +46,7 @@ import {
   paygCardCopy,
   planCards,
   plansSectionCopy,
+  PRICE_CURRENCY_SENTENCE,
   pricingHeroStats,
   pricingPageDescription,
   type PlanCard,
@@ -116,6 +117,16 @@ const memberInviteDocsLink: DocsLink = {
   label: "Member invite docs",
 };
 
+const freeTierTermsLink: DocsLink = {
+  href: OFFERING_URLS.freeTierTerms,
+  label: "Free tier limits in the terms",
+};
+
+const refundPolicyLink: DocsLink = {
+  href: OFFERING_URLS.refunds,
+  label: "Refund policy",
+};
+
 const billingDocsLinks: DocsLink[] = [
   { href: "/docs/console/nodes#lifecycle", label: "Node lifecycle docs" },
   { href: "/docs/console/billing#set-auto-top-up", label: "Auto top-up docs" },
@@ -144,6 +155,27 @@ function DocsLinkAnchor({
     <Link href={link.href} className={cn(className, docsLinkClassName)}>
       {link.label} <span aria-hidden="true">→</span>
     </Link>
+  );
+}
+
+function PolicyLinkAnchor({
+  link,
+  className,
+}: {
+  link: DocsLink;
+  className?: string;
+}) {
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(className, docsLinkClassName)}
+    >
+      {link.label}
+      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
   );
 }
 
@@ -192,6 +224,11 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
         </p>
         {docsLink ? (
           <DocsLinkAnchor link={docsLink} className="mt-2" />
+        ) : null}
+        {plan.id === "free-tier" ? (
+          <div>
+            <PolicyLinkAnchor link={freeTierTermsLink} />
+          </div>
         ) : null}
 
         <ul className="mt-6 space-y-3 border-t border-border pt-6">
@@ -259,6 +296,7 @@ function PaygCard({ layout }: { layout: keyof typeof paygLayoutClasses }) {
           <p className="mt-4 font-montserrat text-sm leading-relaxed text-foreground/80 sm:text-base">
             {payg.summary}
           </p>
+          <PolicyLinkAnchor link={refundPolicyLink} className="mt-2" />
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <ConsoleStartButton
               link={buyCreditLink()}
@@ -562,6 +600,9 @@ export default function PricingPage() {
               </h2>
               <p className="mt-4 font-montserrat text-base leading-relaxed text-foreground/80">
                 {plansSection.intro}
+              </p>
+              <p className="mt-2 font-montserrat text-sm leading-relaxed text-foreground/75">
+                {PRICE_CURRENCY_SENTENCE}
               </p>
             </div>
 

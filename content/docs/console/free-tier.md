@@ -43,6 +43,8 @@ To create a free node, follow [Getting started](/docs/console/getting-started#cr
 
 For more information about snapshots, read [Snapshots](/docs/console/snapshots).
 
+For the free-tier rules in the terms of service, read [Charges and metering](https://console.mifune.dev/legal/terms#charges-and-metering).
+
 ## Track your free hours
 
 The Console shows your remaining starter hours in these locations:

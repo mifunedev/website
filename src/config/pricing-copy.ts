@@ -64,6 +64,8 @@ const freeNodeWord = countWord(FREE_TIER_NODE_COUNT);
 
 export const REVIEW_BYPASS_SENTENCE = `To skip the review, buy $${REVIEW_BYPASS_MIN_USD} or more of prepaid credit. This way includes no free hours.`;
 
+export const PRICE_CURRENCY_SENTENCE = "All prices are in US dollars (USD).";
+
 export const CREDIT_MINIMUM_SENTENCE = `With Console access, the smallest pack is $${minTopUpUsd}. To skip the access review, the minimum is $${REVIEW_BYPASS_MIN_USD}.`;
 
 export const CHECKOUT_SENTENCE =
