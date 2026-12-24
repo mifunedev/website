@@ -34,7 +34,7 @@ The names come from Anthropic’s research on [Scaling Managed Agents: Decouplin
 A migration can finish successfully and still mark a paid invoice as unpaid. Suppose you’re changing how your app stores payment status:
 
 1. **Record a baseline.** Pick a paid invoice in the Hand’s seeded development database. Open the invoice in the app. Record its ID, line items, and $120 total so you have an exact check after the migration.
-2. **Quiesce and fork the persistent Hand.** Stop writes and shut down the Hand’s local database cleanly. With your approval, the Brain forks the Hand with `agro hands fork <hand> --name migration-test`, copying its disk—including the database files and any credentials stored there.
+2. **Quiesce and fork the persistent Hand.** Stop writes and shut down the Hand’s local database cleanly. With your approval, the Brain forks the Hand with `agro node fork <hand> --name migration-test`, copying its disk—including the database files and any credentials stored there.
 3. **Migrate the fork alone.** Start each Hand’s database and point each app at its own local copy. Apply the migration and run the new app revision on `migration-test` while leaving the original Hand untouched.
 
 AGRO manages Hands on Mifune Console or exe.dev; see the [AGRO lifecycle commands](/docs/agro/lifecycle-commands) and [Brain and hands docs](/docs/console/nodes#brain-and-hands) for the full command reference.
@@ -61,10 +61,10 @@ If you reject the migration, record the tested revision, the invoice ID, and the
 At the end of the day, pause the original development hand. When you need the seeded database again, resume that hand from the always-on brain.
 
 ```bash
-agro hands fork <hand> --name migration-test
-agro hands pause <hand>
-agro hands resume <hand>
-agro hands destroy migration-test --yes
+agro node fork <hand> --name migration-test
+agro node pause <hand>
+agro node resume <hand>
+agro node destroy migration-test --yes
 ```
 
 <figure class="not-prose hand-flow" aria-label="Reuse the original hand and dispose of the rejected fork">

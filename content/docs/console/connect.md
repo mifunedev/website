@@ -190,7 +190,7 @@ Revoking a grant takes effect immediately, even for a paused hand.
 
 A brain can also connect to its console hands over Tailscale SSH. The brain must be in the same tailnet as the hand.
 
-- From the brain, `agro hands` connects to a console hand at `sandbox@<alias>` over Tailscale SSH.
+- From the brain, `agro node` connects to a console hand at `sandbox@<alias>` over Tailscale SSH.
 - The alias is the tailnet name of the hand.
 - This path needs no SSH key in the Console.
 - The first connection can ask for a one-time Tailscale SSH check in a browser. SSH waits in the terminal until the check completes.

@@ -17,7 +17,7 @@ A useful sandbox needs three steps: start the container, install your tools, and
 
 ## 1. Start your first sandbox
 
-This post uses the image-only path. You pull the published image, with no checkout and no local build. The usual path is `agro hands create --provider docker --name <name> --docker-socket` on the host, which runs the same image for you. See the [Quickstart](/docs/agro/quickstart).
+This post uses the image-only path. You pull the published image, with no checkout and no local build. The usual path is `agro node create --provider docker --name <name> --profile brain` on the host, which runs the same image for you. See the [Quickstart](/docs/agro/quickstart).
 
 One mount at `/home/sandbox` holds all sandbox state. The mount holds the `.agro/` control plane, the repository, each agent login, the `gh` token, and your SSH key.
 

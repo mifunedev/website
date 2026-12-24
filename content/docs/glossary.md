@@ -6,7 +6,7 @@ title: "Glossary"
 
 This page defines the terms that the AGRO pages and the Console pages use. Each entry links to the page that owns the term.
 
-- **`agro` CLI** — The one command for the sandbox lifecycle. `agro` creates, starts, stops, and removes each sandbox. See [Lifecycle commands](/docs/agro/lifecycle-commands).
+- **`agro` CLI** — The one command for the node lifecycle. `agro node` is the noun of each node verb, for example `agro node create` or `agro node destroy`. See [Lifecycle commands](/docs/agro/lifecycle-commands).
 
 - **coding harness** — The agent interface that runs in the sandbox, for example Claude Code, Codex, or Pi. You choose the coding harness. Run `agro harness install <id>` to install one. See [Harnesses overview](/docs/agro/harnesses/overview).
 
@@ -15,6 +15,10 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 - **app domain** — The domain of the app URLs: `mifune.app`. The Console, each tool hostname, and each SSH name stay on `mifune.dev`. See [Apps](/docs/console/apps).
 
 - **app URL** — The web address of the app of a node: `https://<alias>.mifune.app`. The app URL is private until an `admin` publishes the app. Only the operators and the admins of the organization of the node can open a private app URL. See [Apps](/docs/console/apps).
+
+- **base** — The docker profile for build and test runs. A base has no sshd, no `agro` CLI, and no host Docker socket. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
+
+- **brain** — The docker profile for a hand with a workspace, a harness, and the host Docker socket. The socket gives host root. Only the host creates a brain, with `agro node create --provider docker --name <brain> --profile brain`. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
 
 - **control plane** — The `.agro/` directory. The control plane holds the `agro` CLI package, the lifecycle scripts, the skills, the hooks, and the task plans. See [`.agro/` directory layout](/docs/agro/agro-directory-layout).
 
@@ -26,17 +30,21 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **generated alias** — The alias that the Console gives each new node, for example `quiet-cedar-p4m8xk`. The generated alias keeps working after you claim a custom alias. See [Edit alias](/docs/console/nodes#edit-alias).
 
+- **hand** — The default docker profile: the dev environment, with sshd and the `agro` CLI and no host Docker socket. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
+
 - **held alias** — The alias of a destroyed node. The app URL of a held alias returns `404 unknown_host`, and no other organization can claim the alias. See [Destroy](/docs/console/nodes#destroy).
 
 - **Herdr** — The interactive terminal workspace for agents in the sandbox. Run `agro tool install herdr`, then run `herdr`. See [Herdr](/docs/agro/integrations/herdr).
 
-- **home volume** — The one mount at `/home/sandbox`. The home volume holds the agent logins, the installs, and the workspace at `/home/sandbox/harness`. `agro hands pause` keeps the home volume. `agro destroy` deletes the home volume. See [Installation](/docs/agro/installation).
+- **home volume** — The one mount at `/home/sandbox`. The home volume holds the agent logins, the installs, and the workspace at `/home/sandbox/harness`. `agro node pause` keeps the home volume. `agro node destroy` deletes the home volume unless you add `--keep-volume`. See [Installation](/docs/agro/installation).
 
 - **hook** — A script in `.agro/hooks/` that runs before each tool call. A hook can deny a tool call, for example an environment dump. See [Security considerations](/docs/agro/security-considerations).
 
 - **orchestrator** — The agent in the first Herdr pane at `/home/sandbox/harness`. The orchestrator manages git, the sandbox lifecycle, and the shared agent setup. See [Introduction](/docs/agro/intro).
 
 - **platform admin** — A Mifune administrator of the Console platform. A platform admin acts across all organizations. A platform admin can take down an app. The `admin` role of an organization is a different role. See [Limits and abuse](/docs/console/apps#limits-and-abuse).
+
+- **profile** — The role of a docker node: `base`, `hand`, or `brain`. The flag `--profile` of `agro node create --provider docker` sets the profile. The default profile is `hand`. See [Lifecycle commands](/docs/agro/lifecycle-commands#profiles).
 
 - **promotion** — The Console action that moves the app of a node to a fork of the node. The app URL and each custom domain of the app then serve the fork. Each tool hostname and the SSH name stay on the source node. An `admin` promotes an app. See [Promote a fork](/docs/console/nodes#promote-a-fork).
 
@@ -48,7 +56,7 @@ This page defines the terms that the AGRO pages and the Console pages use. Each 
 
 - **retired alias** — An alias that a rename replaced. A retired alias stops working for good, and no one can claim it again. See [Edit alias](/docs/console/nodes#edit-alias).
 
-- **sandbox** — The Docker container where the agent works. The sandbox keeps the agent, its tools, and its logins off your host. See [Introduction](/docs/agro/intro).
+- **sandbox** — The Docker container where the agent works. A sandbox is a node of any profile, and the CLI noun is `node`. The sandbox keeps the agent, its tools, and its logins off your host. See [Introduction](/docs/agro/intro).
 
 - **skill** — A shared procedure in `.agro/skills/`. Each coding harness reads the same skills through provider links, for example `.claude/skills` and `.agents/skills`. See [`.agro/` directory layout](/docs/agro/agro-directory-layout).
 

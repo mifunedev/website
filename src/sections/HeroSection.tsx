@@ -1,31 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState, useSyncExternalStore } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check, Copy } from "lucide-react";
 import {
-  ArrowRight,
-  Bell,
-  Check,
-  CircleCheck,
-  Copy,
-  GitFork,
-  Globe,
-  PauseCircle,
-  Terminal,
-} from "lucide-react";
-import {
-  formatCapUsd,
-  formatHourlyUsd,
   FREE_TIER_STARTER_HOURS,
-  fullHourUsd,
-  monthlyRunningCapUsd,
-  planBySpec,
   REVIEW_BYPASS_MIN_USD,
 } from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
+import { TerminalSession } from "@/components/hero-terminal/TerminalSession";
+import "@/components/hero-terminal/hero-terminal.css";
+import { motionCssVars } from "@/lib/hero-terminal/motion";
 import {
   consoleStartLink,
   homeConsoleCard,
@@ -40,15 +28,6 @@ import {
 const FEATURED_HARNESSES = AGENTS.slice(0, 7);
 const { harnessesLabel, harnessesMoreLabel, harnessesMoreHref } =
   homeFactoryCopy();
-const brainPlan = planBySpec("n4");
-const handPlan = planBySpec("n8");
-const handMonthlyCap = monthlyRunningCapUsd(handPlan);
-const brainSpecsLabel = `${brainPlan.vcpu} vCPU · ${brainPlan.ramGb} GB RAM · ${brainPlan.diskGb} GB SSD · ${formatHourlyUsd(fullHourUsd(brainPlan))}/hr`;
-const handSpecsLabel = `${handPlan.vcpu} vCPU · ${handPlan.ramGb} GB RAM · ${handPlan.diskGb} GB SSD · ${formatHourlyUsd(fullHourUsd(handPlan))}/hr`;
-const heroCapLabel =
-  handMonthlyCap !== null
-    ? `${formatCapUsd(handMonthlyCap)}/mo ${handPlan.label} cap & spend alerts`
-    : "Monthly cap & spend alerts";
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -101,195 +80,24 @@ const InstallCommand = () => {
 const focusRingClassName =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-const PREVIEW_NODES = [
-  {
-    name: "brain-main",
-    role: "Brain",
-    specs: brainSpecsLabel,
-    status: "Running",
-    statusTone: "active",
-    detail: "Supervisor + browser editor",
-    icon: Terminal,
-  },
-  {
-    name: "hand-dev-api",
-    role: "Hand",
-    specs: handSpecsLabel,
-    status: "Paused",
-    statusTone: "paused",
-    detail: "Wake on request · Compute stopped",
-    icon: PauseCircle,
-  },
-  {
-    name: "hand-prod-api",
-    role: "Forked",
-    specs: handSpecsLabel,
-    status: "Active",
-    statusTone: "live",
-    detail: "app.example.dev · Custom domain",
-    icon: Globe,
-  },
-] as const;
-
-function ConsoleHeroPreview() {
-  const [devRunning, setDevRunning] = useState(false);
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-      className="relative w-full min-w-0 overflow-hidden rounded-2xl border border-green-500/45 bg-card shadow-xl shadow-black/10 ring-1 ring-border/70 dark:shadow-black/40"
-      role="region"
-      aria-label="Illustrative Mifune Console workspace preview"
-    >
-      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/60 px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-            {!reduceMotion ? (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60" />
-            ) : null}
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
-          </span>
-          <span className="truncate font-mono text-xs font-semibold text-foreground">
-            console.mifune.dev
-          </span>
-        </div>
-        <span className="shrink-0 rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] font-medium text-foreground/75">
-          Illustrative preview
-        </span>
-      </div>
-
-      <div className="p-4 sm:p-5">
-        <div className="flex items-center justify-between gap-2 text-xs">
-          <span className="font-mono font-semibold uppercase tracking-[0.16em] text-foreground/70">
-            Workspace nodes
-          </span>
-          <span className="inline-flex items-center gap-1 font-mono font-medium text-oh-accent">
-            <GitFork className="h-3.5 w-3.5" aria-hidden="true" />
-            Dev forked to prod
-          </span>
-        </div>
-
-        <ul className="mt-3 flex list-none flex-col gap-2.5 p-0">
-          {PREVIEW_NODES.map((node) => {
-            const Icon = node.icon;
-            const isDevHand = node.name === "hand-dev-api";
-            const isPaused = isDevHand && !devRunning;
-            const statusText = isDevHand
-              ? devRunning
-                ? "Running"
-                : "Paused"
-              : node.status;
-            const detailText = isDevHand
-              ? devRunning
-                ? "Awake · Click to pause compute"
-                : "Wake on request · Click to wake"
-              : node.detail;
-            const badgeClass = isPaused
-              ? "border-border bg-muted/70 text-foreground/80"
-              : "border-green-500/40 bg-green-500/15 text-oh-accent";
-
-            const rowContent = (
-              <>
-                <div className="flex min-w-0 items-center gap-3">
-                  <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-oh-accent"
-                    aria-hidden="true"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0 text-left">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="font-mono text-sm font-semibold text-foreground">
-                        {node.name}
-                      </span>
-                      <span className="font-mono text-xs font-medium text-foreground/70">
-                        {node.role}
-                      </span>
-                    </div>
-                    <p className="font-mono text-[11px] font-medium text-foreground/70">
-                      {node.specs}
-                    </p>
-                    <p className="truncate font-montserrat text-xs text-foreground/70">
-                      {detailText}
-                    </p>
-                  </div>
-                </div>
-                <span
-                  className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold transition-colors ${badgeClass}`}
-                >
-                  {statusText}
-                </span>
-              </>
-            );
-
-            return (
-              <li key={node.name}>
-                {isDevHand ? (
-                  <button
-                    type="button"
-                    onClick={() => setDevRunning((running) => !running)}
-                    aria-pressed={devRunning}
-                    className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs transition-all hover:border-green-500/50 hover:bg-background dark:bg-background/75 ${focusRingClassName}`}
-                  >
-                    {rowContent}
-                  </button>
-                ) : (
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-border/90 bg-background/90 px-3.5 py-2.5 shadow-2xs transition-colors hover:border-green-500/35 dark:bg-background/75">
-                    {rowContent}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="mt-4 rounded-xl border border-border/90 bg-background/90 p-3.5 shadow-2xs dark:bg-background/75">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-montserrat font-semibold text-foreground">
-              <CircleCheck
-                className="h-3.5 w-3.5 text-oh-accent"
-                aria-hidden="true"
-              />
-              {heroCapLabel}
-            </span>
-            <span className="inline-flex items-center gap-1 font-mono font-medium text-oh-accent">
-              <Bell className="h-3 w-3" aria-hidden="true" />
-              Under cap
-            </span>
-          </div>
-          <div
-            className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-muted ring-1 ring-inset ring-border/60"
-            aria-hidden="true"
-          >
-            <div
-              className={`h-full rounded-full bg-green-500 transition-all duration-300 motion-reduce:transition-none ${
-                devRunning ? "w-2/5" : "w-1/3"
-              }`}
-            />
-          </div>
-          <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-foreground/70">
-            <span>
-              {devRunning
-                ? "Sample spend · Dev hand awake"
-                : "Sample spend · Idle compute paused"}
-            </span>
-            <span>No per-seat fee</span>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+const subscribeToNothing = () => () => {};
 
 const HeroSection = () => {
   const consoleCard = homeConsoleCard(monthlyPlansEnabled());
-  const reduceMotion = useReducedMotion();
+  const hydrated = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
+  const prefersReducedMotion = useReducedMotion() ?? false;
+  const reduceMotion = hydrated && prefersReducedMotion;
+  const [stageHost, setStageHost] = useState<HTMLElement | null>(null);
 
   return (
-    <section className="relative flex min-w-0 max-w-full flex-col overflow-x-clip px-4 pb-14 pt-24 sm:pb-16 sm:pt-28">
+    <section
+      style={motionCssVars}
+      className="dark relative flex min-w-0 max-w-full flex-col overflow-x-clip bg-background pb-14 pt-24 text-foreground sm:pb-16 sm:pt-28 lg:pt-16"
+    >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
       <motion.div
         aria-hidden="true"
@@ -302,20 +110,28 @@ const HeroSection = () => {
         className="pointer-events-none absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]"
       />
 
-      <div className="relative mx-auto w-full min-w-0 max-w-6xl">
-        <div className="grid w-full min-w-0 items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
+      <div className="relative min-w-0 px-4 pt-12 lg:pb-32 lg:pt-36">
+        <div
+          ref={setStageHost}
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        />
+        <div className="relative mx-auto grid w-full min-w-0 max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-18">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.42, ease: "easeOut" }}
-            className="min-w-0 max-w-full text-center lg:text-left"
+            className="weave-halo min-w-0 max-w-full text-center lg:text-left"
+            data-stage="text"
           >
-            <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-              Mifune Console · Powered by AGRO
-            </p>
-            <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-[3.25rem] lg:leading-[1.05]">
-              A portable home for autonomous coding agents.
-            </h1>
+            <div data-stage="title">
+              <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+                Mifune Console · Powered by AGRO
+              </p>
+              <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-[3.25rem] lg:leading-[1.05]">
+                A portable home for autonomous coding agents.
+              </h1>
+            </div>
 
             <p className="mx-auto mt-5 max-w-xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0">
               {consoleCard.summary}
@@ -376,17 +192,17 @@ const HeroSection = () => {
             </p>
           </motion.div>
 
-          <div className="min-w-0">
-            <ConsoleHeroPreview />
-          </div>
+          <TerminalSession reduceMotion={reduceMotion} stageHost={stageHost} />
         </div>
+      </div>
 
+      <div className="relative mx-auto w-full min-w-0 max-w-7xl px-4">
         <motion.article
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: "easeOut" }}
           aria-labelledby="hero-agro-heading"
-          className="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+          className="mt-10 lg:mt-0 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
           <div className="min-w-0 shrink-0">
             <div className="flex flex-wrap items-center gap-2">
