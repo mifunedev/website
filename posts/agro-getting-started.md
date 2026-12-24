@@ -41,7 +41,6 @@ node --version
 docker info --format '{{.MemTotal}}'
 npm install -g @mifune/agro@0.54.0
 agro --version
-agro node list --provider docker
 ```
 
 For this demo, Docker must report at least `8589934592` bytes (8 GiB) for this pair on an empty host. AGRO limits the sum of node memory caps to 75% of Docker's memory. Stopped nodes count too. If Docker reports less, raise its memory allocation before you start.
@@ -78,15 +77,15 @@ if [ ! -e ~/.ssh/id_ed25519 ] && [ ! -e ~/.ssh/id_ed25519.pub ]; then
 fi
 ```
 
-Use `--provider docker` for each node command here to keep your default provider unchanged.
+Set Docker as the default provider once inside the brain. The setting persists in the brain’s home volume and leaves your host configuration unchanged.
 
 ```bash
-agro node create --provider docker --profile hand \
-  --name agro-hand --spec n2
+agro config set hands.provider docker
+agro node create --profile hand --name agro-hand --spec n2
 agro node list --provider docker
 ```
 
-Look for `agro-hand` with profile `hand` and status `running`. If creation fails, check the key pair and the memory limit before you retry.
+The list command checks all providers by default. The flag limits that check to Docker. Look for `agro-hand` with profile `hand` and status `running`. If creation fails, check the key pair and the memory limit before you retry.
 
 ## 4. Prove the connection
 
@@ -94,7 +93,7 @@ The first command reads the brain's name. The second asks the hand to read its o
 
 ```bash
 printenv SANDBOX_NAME
-agro node exec agro-hand --provider docker -- printenv SANDBOX_NAME
+agro node exec agro-hand -- printenv SANDBOX_NAME
 ```
 
 Expect these names in order. SSH can also print a host key notice on the first connection.
@@ -109,7 +108,7 @@ agro-hand
 Run a small calculation on the hand. Save the result in the hand’s home directory. Single quotes let the hand expand `$HOME`. The `set -C` guard protects an existing result file.
 
 ```bash
-agro node exec agro-hand --provider docker -- sh -c '
+agro node exec agro-hand -- sh -c '
   set -C
   node -p "6 * 7" > "$HOME/agro-demo.txt" &&
   cat "$HOME/agro-demo.txt"
@@ -134,10 +133,9 @@ stateDiagram-v2
 ```
 
 ```bash
-agro node pause agro-hand --provider docker
-agro node list --provider docker
-agro node resume agro-hand --provider docker
-agro node exec agro-hand --provider docker -- cat /home/sandbox/agro-demo.txt
+agro node pause agro-hand
+agro node resume agro-hand
+agro node exec agro-hand -- cat /home/sandbox/agro-demo.txt
 ```
 
 The hand should return `42` again. If you want to keep the hand for another task, stop here.
@@ -145,12 +143,11 @@ The hand should return `42` again. If you want to keep the hand for another task
 **Destroy deletes the demo hand and its home volume.** Check the name and profile before you confirm. Keep the brain.
 
 ```bash
-agro node destroy agro-hand --provider docker
-agro node list --provider docker
+agro node destroy agro-hand
 printenv SANDBOX_NAME
 ```
 
-The hand disappears from the list. Your shell still prints `agro-brain`. Repeat step 3 when you need a fresh hand.
+Look for `destroyed agro-hand` followed by `agro-brain`. To start another task, repeat the hand creation command in step 3.
 
 ## Put the brain to work
 
