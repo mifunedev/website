@@ -6,8 +6,6 @@ title: "Free tier"
 
 The free tier of the [Mifune Console](/docs) needs an approved access review. The access review is a closed-beta application about how you plan to use the Console. The review is free, and you do not need a credit card.
 
-A prepaid credit purchase of $25 or more skips the access review, but it includes no free hours. For the two ways in, read [Get access](/docs/console/getting-started#get-access).
-
 ## What the free tier includes
 
 - Up to two free nodes with the `n2` or `n4` spec, live or paused. For spec sizes, read [Nodes](/docs/console/nodes#node-specs).
@@ -20,7 +18,7 @@ The Console counts the time in which each free node status is **Running**. A pau
 
 The 12-hour starter allowance is one-time and has no calendar expiration. The allowance does not reset each month.
 
-When the free hours run out, add a payment method and buy at least $10 of credit on the **Billing** page. If you add a payment method, free-hour use stops. If you remove the payment method, you return to the free hours that remain. During evaluation, an admin can grant extra credit and nodes on request.
+When the free hours run out, add a payment method and buy at least $10 of credit. If you add a payment method, free-hour use stops. If you remove the payment method, you return to the free hours that remain. During evaluation, an admin can grant extra credit and nodes on request.
 
 ## Who can use the free tier
 
@@ -87,7 +85,7 @@ After the change, the node is a paid node. While the node status is **Running**,
 
 You must have the `operator` role or a higher role. In your personal space, you have the `admin` role. If your role is lower, the card shows "Ask an operator to continue this node on paid usage."
 
-The personal space must have prepaid wallet funds. Without a balance, buy a PAYG pack on the **Billing** page. If you select **Continue on paid usage** without a balance, the checkout page opens for a $25 pack. For wallet packs, read [Billing](/docs/console/billing).
+The personal space must have prepaid wallet funds. Without a balance, buy a PAYG pack on the **Billing** page. For wallet packs, read [Billing](/docs/console/billing).
 
 ### Steps
 

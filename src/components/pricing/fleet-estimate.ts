@@ -4,7 +4,6 @@ import {
   type EstimateNode,
   type Rates,
 } from "@mifunedev/pricing";
-import { alwaysOnEnabled } from "../../config/features.ts";
 import {
   alwaysOnBreakEvenHours,
   alwaysOnMonthlyUsd,
@@ -28,7 +27,7 @@ export const fleetPresets: readonly { id: FleetPresetId; label: string }[] = [
 ];
 
 export const brainSchedules: readonly { hours: number; label: string }[] = [
-  { hours: HOURS_PER_MONTH, label: "Full month" },
+  { hours: HOURS_PER_MONTH, label: "Always on" },
   { hours: AUTO_PAUSED_BRAIN_HOURS_PER_MONTH, label: "Auto-paused" },
 ];
 
@@ -164,15 +163,14 @@ export function fleetBillingSummary(
   preset: FleetPresetId,
   inputs: FleetInputs,
   rates: Rates,
-  alwaysOnOffered: boolean = alwaysOnEnabled(),
 ): FleetBillingSummary {
   const alwaysOnItems: AlwaysOnLineItem[] = [];
   const hourlyNodes: EstimateNode[] = [];
   let potentialAlwaysOnSavingsUsd = 0;
 
   const brainPlan = planBySpec(BRAIN_PRESET_SPEC);
-  const brainAlwaysOnUnit = alwaysOnMonthlyUsd(brainPlan, alwaysOnOffered);
-  const brainBreakEven = alwaysOnBreakEvenHours(brainPlan, alwaysOnOffered);
+  const brainAlwaysOnUnit = alwaysOnMonthlyUsd(brainPlan);
+  const brainBreakEven = alwaysOnBreakEvenHours(brainPlan);
   const brainCount = clampCount(inputs.brainCount);
   const brainHours = clampHours(inputs.brainHours);
   const useBrainAlwaysOn =
@@ -228,8 +226,8 @@ export function fleetBillingSummary(
       const hours = clampHours(row.hours);
       if (count <= 0) continue;
 
-      const unitAlwaysOn = alwaysOnMonthlyUsd(plan, alwaysOnOffered);
-      const breakEven = alwaysOnBreakEvenHours(plan, alwaysOnOffered);
+      const unitAlwaysOn = alwaysOnMonthlyUsd(plan);
+      const breakEven = alwaysOnBreakEvenHours(plan);
 
       if (row.alwaysOn && unitAlwaysOn !== null) {
         const hourlyEq = estimate(

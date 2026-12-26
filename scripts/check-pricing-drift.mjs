@@ -20,7 +20,6 @@ import {
   pausedMonthlyUsd,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
-  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
 } from "../src/config/cloud-pricing.ts";
 import {
@@ -32,7 +31,6 @@ import {
   publishedScenarioUsd,
 } from "../src/config/billing-cap.ts";
 import { billingExamples } from "../src/config/billing-scenarios.ts";
-import { alwaysOnEnabled } from "../src/config/features.ts";
 import {
   buildComparison,
   MIFUNE_PROVIDER_ID,
@@ -62,12 +60,11 @@ const centsMicros = (usd) => Math.round(usd * 100) * 10_000;
 export function knownFigures({
   examples = billingExamples,
   capPublished = CAP_PUBLISHED,
-  alwaysOnOffered = alwaysOnEnabled(),
 } = {}) {
   const bySpec = new Map();
   for (const plan of cloudNodePlans) {
     const cap = monthlyRunningCapUsd(plan, capPublished);
-    const alwaysOn = alwaysOnMonthlyUsd(plan, alwaysOnOffered);
+    const alwaysOn = alwaysOnMonthlyUsd(plan);
     const figures = new Set([
       toMicros(plan.computeHourlyUsd),
       toMicros(plan.storageHourlyUsd),
@@ -100,7 +97,6 @@ export function knownFigures({
     toMicros(PRO_PLAN_MONTHLY_USD),
     toMicros(MAX_PLAN_MONTHLY_USD),
     ...TOP_UP_AMOUNTS_USD.map(toMicros),
-    toMicros(REVIEW_BYPASS_MIN_USD),
     ...examples.scenarios.map((s) =>
       centsMicros(publishedScenarioUsd(s, capPublished)),
     ),
@@ -272,7 +268,7 @@ function compareRatesMonthlyPrices(file, specs, requirePopulated) {
   for (const plan of cloudNodePlans) {
     const raw = specs[plan.spec]?.monthlyPriceUsd;
     const actual = typeof raw === "number" ? raw : null;
-    const expected = alwaysOnMonthlyUsd(plan, true);
+    const expected = alwaysOnMonthlyUsd(plan);
     if (actual !== expected) {
       findings.push({
         file,
@@ -332,7 +328,7 @@ export function checkAlwaysOnCatalogSync({
       for (const plan of cloudNodePlans) {
         const entry = parsed.monthlyPrices.get(plan.spec);
         const actual = entry ? entry.value : null;
-        const expected = alwaysOnMonthlyUsd(plan, true);
+        const expected = alwaysOnMonthlyUsd(plan);
         if (actual !== expected) {
           findings.push({
             file,

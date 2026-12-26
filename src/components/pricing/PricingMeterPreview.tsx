@@ -237,7 +237,7 @@ export default function PricingMeterPreview() {
             <strong className="font-semibold tabular-nums text-foreground">
               {formatUsdTotal(example.alwaysOnUsd)}/mo
             </strong>{" "}
-            without pauses.
+            always-on.
           </p>
         </div>
       </div>

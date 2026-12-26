@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import {
   FREE_TIER_STARTER_HOURS,
-  REVIEW_BYPASS_MIN_USD,
+  TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
@@ -28,6 +28,7 @@ import {
 const FEATURED_HARNESSES = AGENTS.slice(0, 7);
 const { harnessesLabel, harnessesMoreLabel, harnessesMoreHref } =
   homeFactoryCopy();
+const minTopUpUsd = TOP_UP_AMOUNTS_USD[0];
 
 const INSTALL_COMMAND = "curl -fsSL https://mifune.dev/install.sh | bash";
 
@@ -187,8 +188,7 @@ const HeroSection = () => {
 
             <p className="mt-3 font-mono text-xs text-muted-foreground">
               Short access review · {FREE_TIER_STARTER_HOURS} free hours, no
-              card · Or skip the review with ${REVIEW_BYPASS_MIN_USD} of prepaid
-              credit
+              card · PAYG credit from ${minTopUpUsd}
             </p>
           </motion.div>
 

@@ -32,7 +32,7 @@ import {
   PAID_NODE_LIMIT_PER_ORG,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
-import { alwaysOnEnabled, monthlyPlansEnabled } from "@/config/features";
+import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
   alwaysOnCardCopy,
@@ -69,7 +69,6 @@ const maxTopUpUsd = TOP_UP_AMOUNTS_USD[TOP_UP_AMOUNTS_USD.length - 1];
 const title = "Mifune Console pricing";
 
 const monthlyPlans = monthlyPlansEnabled();
-const alwaysOnOffered = alwaysOnEnabled();
 
 const description = pricingPageDescription(monthlyPlans);
 
@@ -529,22 +528,20 @@ export default function PricingPage() {
                 Mifune Console pricing
               </p>
               <h1 className="mt-3 text-balance font-montserrat text-3xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.04]">
-                {alwaysOnOffered ? "Reserve Always On, or" : "Pay for the time your"}{" "}
+                Reserve Always On, or{" "}
                 <span className="font-space text-oh-accent">
-                  {alwaysOnOffered ? "pay per second." : "node runs."}
+                  pay per second.
                 </span>
               </h1>
               <p className="mt-3.5 max-w-xl font-montserrat text-sm leading-relaxed text-foreground/80 sm:text-base md:text-lg">
-                Dedicated VMs for your coding agents.{" "}
-                {alwaysOnOffered
-                  ? "Lock in flat-rate Always On nodes for continuous work, or use hourly Pay-As-You-Go with idle auto-pause."
-                  : "Idle nodes auto-pause and compute stops."}{" "}
-                Bring your own AI account — no token markup.
+                Dedicated VMs for your coding agents. Lock in flat-rate Always
+                On nodes for continuous work, or use hourly Pay-As-You-Go with
+                idle auto-pause. Bring your own AI account — no token markup.
               </p>
             </div>
 
             <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
-              {alwaysOnOffered ? <AlwaysOnHeroCard /> : <PricingMeterPreview />}
+              <AlwaysOnHeroCard />
             </div>
 
             <div className="min-w-0 lg:col-start-1 lg:row-start-2">
@@ -623,7 +620,7 @@ export default function PricingPage() {
                 <PaygCard layout="column" />
               </div>
             )}
-            {alwaysOnOffered ? <AlwaysOnCard /> : null}
+            <AlwaysOnCard />
           </div>
         </section>
 
@@ -692,7 +689,7 @@ export default function PricingPage() {
                   node is running, and idle nodes auto-pause so compute stops.
                 </p>
               </div>
-              {alwaysOnOffered ? <PricingMeterPreview /> : null}
+              <PricingMeterPreview />
             </div>
 
             <ol className="mt-10 grid gap-5 md:grid-cols-3">
