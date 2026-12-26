@@ -32,6 +32,7 @@ import {
   PAID_NODE_LIMIT_PER_ORG,
   PAUSED_DISK_USD_PER_GB_MONTH,
   PAUSED_NODE_CAP_PER_ORG,
+  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
 } from "../src/config/cloud-pricing.ts";
 import { monthlyPlansEnabled } from "../src/config/features.ts";
@@ -135,7 +136,7 @@ ${HOURLY_RATES}
 
 - Personal free tier: Gives up to ${countWord(FREE_TIER_NODE_COUNT)} ${formatSpecList(FREE_TIER_NODE_SPECS)} nodes (at most ${countWord(FREE_TIER_PAUSED_NODE_CAP)} manually paused) that share a one-time ${FREE_TIER_STARTER_HOURS}-hour starter allowance with no calendar expiration and no credit card.
 - Free-tier pause and retention: Idle auto-pause is configurable from 2 to 60 minutes, cutoff pause pauses running free nodes when the starter allowance runs out, and a paused free node keeps its workspace at $0 paused storage for ${FREE_TIER_PAUSED_RETENTION_DAYS} days. Manual snapshots are paid-only.
-- Start path and upgrading: Every account, free or paid, starts through one short access review. When the starter allowance runs out, add a payment method and buy at least ${TOP_UP_AMOUNTS_USD[0]} USD of credit. ${PAYMENT_METHOD_SENTENCE}
+- Start path and upgrading: A new account has two ways in: a short access review (free, no card), or a prepaid credit purchase of at least ${REVIEW_BYPASS_MIN_USD} USD that skips the review and includes no free hours. A declined or revoked account cannot skip the review. When the starter allowance runs out, add a payment method and buy at least ${TOP_UP_AMOUNTS_USD[0]} USD of credit. ${PAYMENT_METHOD_SENTENCE}
 
 Each org can run ${PAID_NODE_LIMIT_PER_ORG} paid nodes by default${nodeCapNote}. To request more, email ${NODE_LIMIT_SUPPORT_EMAIL}. The free-tier limits are separate.
 

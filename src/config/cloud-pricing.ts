@@ -92,6 +92,7 @@ export const FREE_TIER_STARTER_HOURS = 12;
 export const FREE_TIER_RUNNING_HOURS_PER_MONTH = FREE_TIER_STARTER_HOURS;
 export const FREE_TIER_PAUSED_RETENTION_DAYS = 7;
 export const TOP_UP_AMOUNTS_USD: readonly number[] = LATEST_RATES.topUpAmountsUsd;
+export const REVIEW_BYPASS_MIN_USD = 25;
 export const LOW_BALANCE_WARNING_HOURS = 24;
 export const GRACE_WINDOW_HOURS = 24;
 export const PAID_NODE_LIMIT_PER_ORG = 10;

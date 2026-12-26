@@ -9,9 +9,11 @@ import {
   billingMeter,
   billingSourcePhrase,
   buyCreditLink,
+  CHECKOUT_SENTENCE,
   CLOUD_SERVICE_DESCRIPTION,
   compareStartPath,
   consoleStartLink,
+  CREDIT_MINIMUM_SENTENCE,
   DEPLOYMENT_PLANNING,
   eightGbMonthEstimate,
   homeConsoleCard,
@@ -150,7 +152,7 @@ test("the plan copy states the trial, the seat line, and the member review footn
   }
   assert.equal(
     MEMBER_REVIEW_FOOTNOTE,
-    "Each member joins through a short access review.",
+    "Each member needs Console access: a short access review, or $25 or more of prepaid credit in their personal space.",
   );
 });
 
@@ -163,11 +165,11 @@ test("one start path: a short review, the free hours, then a card and the minimu
   assert.equal(planCards(false)[0].name, "Free tier");
   assert.equal(
     START_PATH_NOTE,
-    "Short review: a closed-beta application about how you plan to use the Console. Then 12 free hours. When they run out, add a payment method and buy credit from $10.",
+    "Short review: a closed-beta application about how you plan to use the Console. Then 12 free hours. When they run out, add a payment method and buy credit from $10. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
   );
   assert.deepEqual(buyCreditLink(), {
     href: consoleStartLink().href,
-    label: "Add a payment method and buy credit from $10",
+    label: "Add a payment method and buy credit",
   });
   assert.equal(
     PAYMENT_METHOD_SENTENCE,
@@ -343,13 +345,15 @@ test("the cloud service schema description names brain, hands, and auto-pause", 
 test("the pricing description names auto-pause and the seat line after the first sentence", () => {
   assert.equal(
     pricingPageDescription(false),
-    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $10 — shared org credit, no monthly commitment. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), then scale from a solo developer to a team, agency, or org with Pay-As-You-Go packs from $10 — shared org credit, no monthly commitment. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
 });
 
 function allCopy(monthlyPlans: boolean): string[] {
   const alwaysOn = alwaysOnCardCopy();
   return [
+    CHECKOUT_SENTENCE,
+    CREDIT_MINIMUM_SENTENCE,
     pricingPageDescription(monthlyPlans),
     ...pricingHeroStats(monthlyPlans).flatMap((stat) => [stat.value, stat.label]),
     ...Object.values(homeConsoleCard(monthlyPlans)),
@@ -387,25 +391,39 @@ function allCopy(monthlyPlans: boolean): string[] {
   ];
 }
 
+test("the credit copy states both minimums, the payment methods, and no added tax", () => {
+  assert.equal(
+    CREDIT_MINIMUM_SENTENCE,
+    "With Console access, the smallest pack is $10. To skip the access review, the minimum is $25.",
+  );
+  assert.equal(
+    CHECKOUT_SENTENCE,
+    "Checkout adds no tax: you pay the listed amount. Pay with a card, Apple Pay, Google Pay, or Link. Apple Pay and Google Pay appear only on supported devices.",
+  );
+  for (const monthlyPlans of [false, true]) {
+    assert.ok(paygCardCopy(monthlyPlans).bullets.includes(CREDIT_MINIMUM_SENTENCE));
+  }
+});
+
 test("the support start path names the review, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     supportStartPath(false),
-    "No Console account? Start free. Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10.",
+    "No Console account? Start free. Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
   );
   assert.equal(
     supportStartPath(true),
-    "No Console account? Start free. Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+    "No Console account? Start free. Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
   );
 });
 
 test("the compare start path names the review, the starter hours, and the minimum top-up for both flag states", () => {
   assert.equal(
     compareStartPath(false),
-    "Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10.",
+    "Short access review, no card: 12 free hours. Then prepaid Pay-As-You-Go credit from $10. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
   );
   assert.equal(
     compareStartPath(true),
-    "Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10.",
+    "Short access review, no card: 12 free hours. Then a monthly plan or Pay-As-You-Go, top-ups from $10. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.",
   );
 });
 
@@ -425,7 +443,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
   assert.deepEqual(pricingHeroStats(false), [
     { value: "$0", label: "Free tier, 12 free hours, no card" },
     { value: "$0.0301/hr", label: "Hourly Pay-As-You-Go, auto-pauses idle" },
-    { value: "$10", label: "Prepaid credit, never expires" },
+    { value: "$10", label: "Smallest pack with access. Credit never expires" },
   ]);
   assert.equal(
     homeMetaDescription(false),
@@ -475,7 +493,7 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   );
   assert.equal(
     pricingPageDescription(true),
-    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
+    "Mifune Console nodes run on a dedicated VM from $0.0301/hr with included disk, and compute bills per second. Idle nodes auto-pause, and there is no per-seat fee. Start on the free tier (short access review, 12 free hours), pick a solo-developer monthly plan (Plus $20/mo, Pro $50/mo, Max $100/mo), or scale small teams, agencies, and orgs with Pay-As-You-Go packs from $10. To skip the review, buy $25 or more of prepaid credit. This way includes no free hours. AI usage is not included — sign in to each agent CLI with your own account. Or self-host the Apache-2.0 licensed project yourself.",
   );
   assert.equal(
     paygCardCopy(true).bullets.at(-1),

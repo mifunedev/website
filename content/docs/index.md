@@ -16,7 +16,7 @@ The node price covers the machine and the workspace. The price does not cover AI
 
 Each page of this guide covers one task:
 
-- [Getting started](/docs/console/getting-started): sign in, select a context, and create your first free node.
+- [Getting started](/docs/console/getting-started): sign in, get access, select a context, and create your first free node.
 - [Nodes](/docs/console/nodes): create, rename, restart, pause, resume, and destroy a node, and edit its alias.
 - [Connect](/docs/console/connect): open a node in the browser editor, the browser terminal, the remote desktop, or SSH.
 - [Apps](/docs/console/apps): serve a port of a node at a private app URL on `mifune.app`.
