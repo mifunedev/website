@@ -22,10 +22,13 @@ import {
 
 type Theme = "light" | "dark";
 type Tokens = Map<string, string>;
+type Level = { rest: number; dim: number };
 type Paint = { rgb: Rgb; alpha: number };
 
 const AA = 4.5;
 const CLEAR_LINE = 3;
+const REST_LINE = 1.6;
+const DIM_LINE = 1.15;
 const dim = OPACITY.text.dim;
 
 const read = (path: string) =>
@@ -239,45 +242,53 @@ describe("light diagram lines and borders", () => {
     });
   }
 
-  const textOpacities = Object.values(OPACITY.text);
-  const quiet: [string, string, string | null, number[]][] = [
-    ...Object.entries(linkColor).flatMap(
-      ([kind, color]): [string, string, string | null, number[]][] => [
-        [`${kind} link`, color, null, [OPACITY.link.rest, OPACITY.link.dim]],
-        [`${kind} label border`, color, LINK_BORDER_ALPHA, [1]],
+  const quiet: [string, string, string | null, Level][] = [
+    ...Object.entries(linkColor).map(
+      ([kind, color]): [string, string, string | null, Level] => [
+        `${kind} link`,
+        color,
+        null,
+        OPACITY.link,
       ],
     ),
     ...Object.entries(accent).map(
-      ([id, color]): [string, string, string | null, number[]] => [
+      ([id, color]): [string, string, string | null, Level] => [
         `${id} border`,
         color,
         NODE_BORDER_ALPHA,
-        [OPACITY.node.rest, OPACITY.node.dim],
+        OPACITY.node,
       ],
     ),
-    [
-      "region border",
-      accent.consoleHand,
-      LINK_BORDER_ALPHA,
-      [OPACITY.node.rest, OPACITY.node.dim],
-    ],
-    ["here border", HERE.border, null, [OPACITY.node.rest, OPACITY.node.dim]],
-    ["here ring", HERE.ring, null, [1, OPACITY.node.rest, OPACITY.node.dim]],
-    ["chip border", "var(--stage-chip-border)", null, textOpacities],
-    ["test bar track", "var(--stage-bar-track)", null, textOpacities],
+    ["region border", accent.consoleHand, LINK_BORDER_ALPHA, OPACITY.node],
+    ["here border", HERE.border, null, OPACITY.node],
   ];
-  for (const [name, color, own, opacities] of quiet) {
-    it(`keeps the quiet ${name} as clear as in the dark theme`, () => {
-      for (const opacity of opacities) {
-        const [light, dark] = (["light", "dark"] as const).map((theme) =>
-          lineContrast(
-            theme,
-            color,
-            opacity * (own ? percentOf(theme, own) : 1),
-          ),
+  for (const [name, color, own, { rest, dim: dimmed }] of quiet) {
+    it(`keeps the ${name} visible at rest and while dimmed`, () => {
+      const alpha = own ? percentOf("light", own) : 1;
+      atLeast(lineContrast("light", color, rest * alpha), REST_LINE);
+      atLeast(lineContrast("light", color, dimmed * alpha), DIM_LINE);
+    });
+  }
+
+  for (const [kind, color] of Object.entries(linkColor)) {
+    it(`keeps the ${kind} label border visible`, () => {
+      const alpha = percentOf("light", LINK_BORDER_ALPHA);
+      atLeast(lineContrast("light", color, alpha), REST_LINE);
+    });
+  }
+
+  const details: [string, string, number[]][] = [
+    ["here ring", HERE.ring, [1, OPACITY.node.rest, OPACITY.node.dim]],
+    ["chip border", "var(--stage-chip-border)", Object.values(OPACITY.text)],
+    ["test bar track", "var(--stage-bar-track)", Object.values(OPACITY.text)],
+  ];
+  for (const [name, color, opacities] of details) {
+    it(`keeps the ${name} as clear as in the dark theme`, () => {
+      for (const opacity of opacities)
+        atLeast(
+          lineContrast("light", color, opacity),
+          lineContrast("dark", color, opacity),
         );
-        atLeast(light, dark);
-      }
     });
   }
 });

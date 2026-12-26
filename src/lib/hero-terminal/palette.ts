@@ -36,7 +36,7 @@ export const STAGE_TEXT = {
 export const SIGNAL_CORE = "hsl(var(--foreground))";
 
 export const HERE = {
-  border: "var(--stage-here)",
+  border: "var(--oh-accent)",
   ring: "var(--stage-here-ring)",
 };
 

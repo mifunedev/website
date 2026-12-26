@@ -3,16 +3,15 @@
   --stage-accent-hand: #075985;
   --stage-accent-base: #52525b;
   --stage-accent-console: #6d28d9;
-  --stage-here: #001206;
   --stage-here-ring: rgba(22, 101, 52, 0.25);
   --stage-node-border-alpha: 45%;
-  --stage-link-socket: #140700;
-  --stage-link-ssh: #082f49;
+  --stage-link-socket: #92400e;
+  --stage-link-ssh: #075985;
   --stage-link-api: #5b21b6;
   --stage-link-exec: #38383f;
   --stage-link-border-alpha: 40%;
-  --stage-link-label-socket: #5a260a;
-  --stage-link-label-ssh: #093a57;
+  --stage-link-label-socket: #6a2a00;
+  --stage-link-label-ssh: #003f63;
   --stage-link-label-api: #43188a;
   --stage-link-label-exec: #27272a;
   --stage-label: #27272a;
@@ -35,7 +34,6 @@
   --stage-accent-hand: #38bdf8;
   --stage-accent-base: #a1a1aa;
   --stage-accent-console: #a78bfa;
-  --stage-here: #4ade80;
   --stage-here-ring: rgba(74, 222, 128, 0.18);
   --stage-node-border-alpha: 33.333%;
   --stage-link-socket: #fbbf24;
