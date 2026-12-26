@@ -24,7 +24,10 @@ import {
 } from "@/lib/hero-terminal/motion";
 import {
   accent,
-  CHIP_FILL_ALPHA,
+  CHIP_FILL,
+  fade,
+  HERE,
+  NODE_BORDER_ALPHA,
   STAGE_TEXT,
 } from "@/lib/hero-terminal/palette";
 import type {
@@ -48,7 +51,7 @@ function Chip({
       className={cn(
         "inline-block max-w-full rounded-md px-1.5 py-px font-mono whitespace-nowrap",
         compact ? "truncate text-xs leading-4" : "text-[11px] leading-[14px]",
-        strong ? "font-bold" : "border border-white/15",
+        strong ? "font-bold" : "border border-(--stage-chip-border)",
       )}
       style={
         strong
@@ -57,7 +60,7 @@ function Chip({
               color: STAGE_TEXT.badgeText,
             }
           : {
-              backgroundColor: `rgba(255, 255, 255, ${CHIP_FILL_ALPHA})`,
+              backgroundColor: CHIP_FILL,
               color: STAGE_TEXT.label,
             }
       }
@@ -81,7 +84,7 @@ function TestBar({
   const filling = !tests.passed && animate;
   return (
     <div className="flex items-center gap-1.5 self-stretch">
-      <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+      <div className="h-1 flex-1 overflow-hidden rounded-full bg-(--stage-bar-track)">
         {tests.passed || filling ? (
           <div
             className={cn(
@@ -256,10 +259,10 @@ export function StageNode({
     (link) => link.to === id && link.step === node.step,
   );
   const tests = stage.tests?.node === id ? stage.tests : null;
-  const dimBorder = `${accent[id]}55`;
+  const dimBorder = fade(accent[id], NODE_BORDER_ALPHA);
   const shadows = [
-    here ? "0 0 0 3px rgba(74,222,128,0.18)" : null,
-    lit ? `0 0 0 1px ${accent[id]}55, 0 0 30px -6px ${accent[id]}` : null,
+    here ? `0 0 0 3px ${HERE.ring}` : null,
+    lit ? `0 0 0 1px ${dimBorder}, 0 0 30px -6px ${accent[id]}` : null,
   ].filter(Boolean);
 
   return (
@@ -289,7 +292,7 @@ export function StageNode({
           style={
             {
               borderColor: here
-                ? "var(--oh-accent)"
+                ? HERE.border
                 : lit || calm || previewed
                   ? accent[id]
                   : dimBorder,

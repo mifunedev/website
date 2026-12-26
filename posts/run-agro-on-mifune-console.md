@@ -7,11 +7,9 @@ coverImage: "/blog/run-agro-on-mifune-console/cover.png"
 authors: ["ryan"]
 ---
 
-> **As of Mifune Console v1.26.0 and AGRO v0.24.0.** Both products release often. Check the linked docs when a step does not match what you see.
+Create an `n4` brain in Mifune Console and open its terminal in your browser. You can also manage nodes from the CLI. For a single machine you control, see the [Docker quickstart](/blog/agro-getting-started).
 
-Mifune Console gives you a dedicated cloud VM for persistent coding-agent workspaces without host Docker or VM setup. You pick a node spec, and the Console creates the VM. The node installs the `agro` CLI, builds an AGRO workspace, and adds the browser apps and tools that you select. Every new account starts with **12 free hours** and no credit card required, with Pay-As-You-Go from `$10` afterward ([Mifune Console pricing](/pricing)).
-
-This guide takes you from sign-in to a running node, then shows the same work from the `agro` CLI. To self-host AGRO on your own machine or VM instead, run `curl -fsSL https://mifune.dev/install.sh | bash`, or read [Self-host AGRO](/blog/agro-getting-started) and the [AGRO docs](/docs/agro/intro).
+The browser examples show Console v1.26.0. The CLI examples use AGRO v0.54.0.
 
 ## 1. Sign in with GitHub
 
@@ -23,48 +21,11 @@ Mifune Console is in a closed beta with operator review. Expect rough edges and 
 
 The free tier belongs to your personal context. If you also belong to an organization, use the context switcher in the sidebar to select your personal context before you create a free node. In an organization context, the create form shows "The free tier is not available for this account."
 
-## 2. Free-tier terms and Pay-As-You-Go pricing
+## 2. Check the free allowance
 
-### Free-tier limits (12 starter hours)
+Check the remaining hours and available slots in the node form. Running nodes share the starter allowance. A paused free node keeps files for a limited time. Save your work before the retention period ends.
 
-The free tier lets you try a node without a card during the closed beta. The terms are:
-
-- You can hold **two free nodes** at the same time. Each free node uses the `n2` spec or the `n4` spec. Both specs have the same free limits.
-- A free node needs no card. An SSH key is optional for browser free nodes, and required for direct SSH or the `agro` CLI.
-- All your free nodes share a one-time **12-hour starter allowance** with no calendar expiration. Two running free nodes use the allowance twice as fast.
-- The starter allowance does not reset each month. To keep running after it ends, continue the node on paid usage.
-- Only running time counts. Queued time and build time are free.
-- Manual pause allows at most one paused free node at a time. Idle auto-pause pauses an idle free node after 2 to 60 minutes.
-- When the 12-hour starter allowance runs out, cutoff pause pauses each running free node. A pause keeps the node's files. No process state and no memory state survive a pause.
-- A paused free node keeps its workspace for **7 days** at $0 paused storage. After 7 days without a resume, the Console deletes the files.
-- A paused free node still counts toward the limit of two. Destroy a free node to free its place. Manual snapshots are paid-only.
-
-### Pay-As-You-Go wallets and node specs
-
-Paid nodes run from a prepaid pay-as-you-go (PAYG) wallet. **Pay-As-You-Go** packs (**$10, $25, $50, $75, $100, $250, or $500**) serve solo developers, small teams, agencies, and orgs, with no monthly commitment. An org scales across multiple brains and invited members with one shared wallet. PAYG uses a non-expiring wallet with manual snapshots. Each paid node gets 3 free paused days each UTC calendar month.
-
-While a paid node runs, the Console bills compute by the second, with a 60-second minimum per run. Running storage for the included disk bills for each started clock hour. The all-in rate in the table is compute plus running storage, an estimate for continuous use. For example, a 10-minute `n8` run inside one clock hour bills 600 s ÷ 3,600 s × $0.0684/hr = $0.0114 compute. Storage for the started hour adds $0.0070, so the run costs $0.0184 in total. Destroying a node stops the charge.
-
-After the free paused days, the whole paused disk costs $0.14 per GB-month in warm storage. That works out to $2.80 a month for `n2` and $3.50 a month for `n4` to `n64`. After the Console moves the disk to cold storage, it costs $0.05 per GB-month until you resume or destroy the node. See [Pricing](/pricing) for the low-balance warning and the 24-hour grace window.
-
-| Spec | vCPU | RAM | Included disk | Compute (USD/hr, per second) | Running storage (USD per started hour) | All-in rate (USD/hr) |
-| --- | --- | --- | --- | --- | --- | --- |
-| `n2` | 1 | 2 GB | 20 GB SSD | $0.0241 | $0.0060 | $0.0301 |
-| `n4` (default) | 2 | 4 GB | 25 GB SSD | $0.0380 | $0.0070 | $0.0450 |
-| `n8` | 4 | 8 GB | 25 GB SSD | $0.0684 | $0.0070 | $0.0754 |
-| `n16` | 4 | 16 GB | 25 GB SSD | $0.1888 | $0.0070 | $0.1958 |
-| `n32` | 8 | 32 GB | 25 GB SSD | $0.3706 | $0.0070 | $0.3776 |
-| `n64` | 8 | 64 GB | 25 GB SSD | $0.4613 | $0.0070 | $0.4683 |
-
-### Monthly ceiling and extra disk
-
-An `n8` node that runs without a stop costs $55.04 for 730 hours. A 31-day month has 744 hours. For a 31-day month, the `n8` node costs $56.00 because of the monthly ceiling.
-
-A persistent `n8` node (4 vCPU, 8 GB) bills $0.0754/hr. Running charges for the node stop at $56 per UTC month. Running charges are compute plus the included 25 GB disk. Each node has its own ceiling, and the ceiling resets at 00:00 UTC on the first day of each month. Extra disk ($0.14 per GB-month) and paused storage ($0.14 per GB-month warm, $0.05 per GB-month cold) bill separately. A disposable hand and the other specs have no ceiling.
-
-You can choose a larger disk in steps of 10 GB above the included size, up to 500 GB. Extra disk costs $0.14 per GB-month, billed for each started hour while the node runs. This rule applies to every node with a data volume, free nodes included. On a free node, the included disk stays free, and extra disk bills from prepaid credit.
-
-The node price covers the machine and the workspace. The price does not include AI usage. You sign in to your AI provider with your own account, and the provider bills you directly. See [Pricing](/pricing) for current prices.
+See [free-tier limits](/docs/console/free-tier) for eligibility and retention. For paid nodes, check [pricing](/pricing) and [billing](/docs/console/billing) before creation. Your AI provider bills model usage separately.
 
 ## 3. Create an `n4` node
 
@@ -110,7 +71,7 @@ A hand shows the **Terminal**, **Editor**, **Desktop**, and **SSH** tiles (see [
 
 <img src="/blog/run-agro-on-mifune-console/connect-menu.png" alt="The Connect card of a brain with the Terminal, Editor, T3, Mobile, Desktop, and SSH tiles" width="1024" height="720" />
 
-The browser terminal opens in a new tab. The node's hostname is its alias, so the prompt shows `sandbox@<alias>`. The node ships with AGRO v0.24.0:
+The browser terminal opens in a new tab. The node's hostname is its alias, so the prompt shows `sandbox@<alias>`. This screenshot shows an earlier release.
 
 <img src="/blog/run-agro-on-mifune-console/terminal-harness-list.png" alt="The Ghostty browser terminal on the node runs agro --version, which prints 0.24.0. Then agro harness list shows claude-code, codex, pi, and other harnesses with no installs" width="1280" height="720" />
 
@@ -133,7 +94,7 @@ Replace `claude` with any id from `agro harness list`, such as `codex` or `pi`. 
 
 ## 6. Manage nodes from the `agro` CLI
 
-`agro node --provider console --operator` creates, lists, and deletes Console nodes from any terminal. `agro auth` signs the CLI in to the Console. Run both on the same machine. The commands in this section are as of AGRO v0.53.0.
+Use the [AGRO CLI](/docs/agro/installation) on your own machine. If you already created the brain in step 3, skip the create command below and list your nodes.
 
 ### Sign in
 
@@ -146,13 +107,15 @@ agro auth status
 
 The CLI uses `https://console.mifune.dev` by default. In CI, set `AGRO_CONSOLE_TOKEN` instead of signing in.
 
-### Create a node
+### Optional hand
+
+This command creates a separate hand and can use more hours or credit.
 
 ```bash
-agro node create --provider console --operator --name demo --spec n4
+agro node create --provider console --operator --profile hand --name demo --spec n4
 ```
 
-`agro node create` requests a node with the profile **`sandbox`**. In the Console, the profile is the **Hands** role, and the node list shows the node as a hand. A hand is not the **Brain** node from step 3, which runs no sandbox container.
+The CLI defaults to `hand`. To create a brain, use `--profile brain` with operator authority. A brain token cannot create another brain.
 
 - `--provider console` selects Mifune Console.
 - `--operator` selects operator authority. The command reads the token and the URL from `agro auth login`, or from `AGRO_CONSOLE_TOKEN` and `AGRO_CONSOLE_URL`. If no token resolves, the command exits 2.
@@ -200,4 +163,3 @@ From the CLI, run `agro node list --provider console --operator` again to confir
 - [How I control coding agents by voice with Tailscale SSH](/blog/voice-control-coding-agents-tailscale-ssh): drive a Console Brain remotely
 - [Console docs: Nodes](/docs/console/nodes), [Connect to a node](/docs/console/connect), and [Billing](/docs/console/billing)
 - [AGRO lifecycle commands (`agro auth` and `agro node`)](/docs/agro/lifecycle-commands) and [Harnesses overview](/docs/agro/harnesses/overview)
-- [Self-host AGRO](/blog/agro-getting-started) and [Mifune Console pricing](/pricing)

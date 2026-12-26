@@ -174,7 +174,7 @@ export const RETIRED = [
     pattern: /\bagro\s+(?:hands|shell)\b(?!-)/g,
     name: "agro hands|shell",
     instead:
-      "`agro node <verb>` for each `agro hands <verb>`, and `agro node shell <name>` — the aliases are removed in v0.54.0; see https://mifune.dev/docs/agro/lifecycle-commands#one-release-aliases",
+      "`agro node <verb>` for each `agro hands <verb>`, and `agro node shell <name>` — the aliases are removed in v0.55.0; see https://mifune.dev/docs/agro/lifecycle-commands#one-release-aliases",
   },
   {
     pattern: /\bagro harness install claude-code\b/g,

@@ -3,46 +3,58 @@ import type { StageLinkKind, StageNodeId } from "../../data/heroTerminal.ts";
 export type Rgb = [number, number, number];
 
 export const accent: Record<StageNodeId, string> = {
-  laptop: "#d4d4d8",
-  brain: "#4ade80",
-  hand: "#38bdf8",
-  base: "#a1a1aa",
-  consoleHand: "#a78bfa",
+  laptop: "var(--stage-accent-laptop)",
+  brain: "var(--oh-accent)",
+  hand: "var(--stage-accent-hand)",
+  base: "var(--stage-accent-base)",
+  consoleHand: "var(--stage-accent-console)",
 };
 
 export const linkColor: Record<StageLinkKind, string> = {
-  socket: "#fbbf24",
-  ssh: "#38bdf8",
-  api: "#a78bfa",
-  exec: "#a1a1aa",
+  socket: "var(--stage-link-socket)",
+  ssh: "var(--stage-link-ssh)",
+  api: "var(--stage-link-api)",
+  exec: "var(--stage-link-exec)",
 };
 
 export const linkLabelColor: Record<StageLinkKind, string> = {
-  socket: "#fcd34d",
-  ssh: "#7dd3fc",
-  api: "#c4b5fd",
-  exec: "#d4d4d8",
+  socket: "var(--stage-link-label-socket)",
+  ssh: "var(--stage-link-label-ssh)",
+  api: "var(--stage-link-label-api)",
+  exec: "var(--stage-link-label-exec)",
 };
 
 export const STAGE_TEXT = {
-  name: "#fafafa",
-  label: "#c4c4ca",
-  region: "#c4b5fd",
-  badgeText: "#000000",
-  badgeFill: "#22c55e",
-  passed: "#4ade80",
+  name: "hsl(var(--foreground))",
+  label: "var(--stage-label)",
+  region: "var(--stage-region)",
+  badgeText: "var(--stage-badge-text)",
+  badgeFill: "var(--oh-solid)",
+  passed: "var(--stage-passed)",
 };
 
-export const HERO_BACKGROUND: Rgb = [9, 9, 11];
+export const SIGNAL_CORE = "hsl(var(--foreground))";
 
-export const STAGE_BACKING: Rgb = [11, 13, 14];
+export const HERE = {
+  border: "var(--oh-accent)",
+  ring: "var(--stage-here-ring)",
+};
 
-export const CHIP_FILL_ALPHA = 0.07;
+export const CHIP_FILL = "var(--stage-chip-fill)";
 
-export const REGION_FILL_ALPHA = { lit: 0.08, rest: 0.04 };
+export const NODE_BORDER_ALPHA = "var(--stage-node-border-alpha)";
 
-export const rgbOf = (hex: string): Rgb =>
-  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as Rgb;
+export const LINK_BORDER_ALPHA = "var(--stage-link-border-alpha)";
+
+export const REGION_FILL_ALPHA = { lit: "7.843%", rest: "3.922%" };
+
+export const fade = (color: string, alpha: string) =>
+  `color-mix(in srgb, ${color} ${alpha}, transparent)`;
+
+export const STAGE_BACKING: Record<"light" | "dark", Rgb> = {
+  light: [255, 255, 255],
+  dark: [11, 13, 14],
+};
 
 export const over = (fg: Rgb, bg: Rgb, alpha: number): Rgb =>
   fg.map((v, i) => bg[i] + alpha * (v - bg[i])) as Rgb;
@@ -60,11 +72,5 @@ export function contrast(a: Rgb, b: Rgb) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-export function fadedContrast(
-  fg: string,
-  bg: Rgb,
-  alpha: number,
-  base: Rgb = STAGE_BACKING,
-) {
-  return contrast(over(rgbOf(fg), base, alpha), over(bg, base, alpha));
-}
+export const fadedContrast = (fg: Rgb, bg: Rgb, alpha: number, base: Rgb) =>
+  contrast(over(fg, base, alpha), over(bg, base, alpha));

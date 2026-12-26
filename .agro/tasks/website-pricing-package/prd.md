@@ -30,6 +30,8 @@ Status: APPROVED (agro-console console-cost-breakdown US-010, operator brief 202
 
 **Description:** As a maintainer, I want CI to fail when the pinned package is older than the latest published version. Then the website does not fall behind.
 
+**Note (2026-12-26):** The operator changed this story. This note applies to the title, the description, and the first criterion. A pin that is older than the newest published version now gives a `::warning::` line and exit 0. All other failures still exit 1.
+
 **Acceptance Criteria:**
 
 - [ ] `npm run check:pricing-package` exits 1 when the registry has a version newer than the pin. Otherwise it exits 0. The check compares pre-release versions by SemVer.
@@ -98,7 +100,7 @@ None.
 ## Lessons
 
 1. **The production Vercel build cannot install `@mifunedev/pricing` without a registry token.** Evidence: the package is private on GitHub Packages. CI run 48730699019 failed with `403 read_package` before the operator gave the website repository read access. Outcome: fixed outside this PR. The operator set `NODE_AUTH_TOKEN` (classic, `read:packages`) in the Vercel project for Production. Vercel previews are not in use.
-2. **The pin check fails every open PR after each new package release.** Evidence: `/code-review` of #139. Outcome: fixed in this PR (cf1de1c). The plan requires the failure, so the check stays. The step now runs after Build, so test, lint, and build results stay visible.
+2. **The pin check fails every open PR after each new package release.** Evidence: `/code-review` of #139. Outcome: fixed in this PR (cf1de1c). The plan requires the failure, so the check stays. The step now runs after Build, so test, lint, and build results stay visible. Note (2026-12-26): the operator changed this rule. The check now warns and exits 0 for an outdated pin, and a person must see the warning.
 3. **Installs need `NODE_AUTH_TOKEN` wherever the site builds.** Evidence: `/code-review` of #139; `.npmrc` sends the token to GitHub Packages. Outcome: fixed in this PR (b52c8a9). `docs/environment-variables.md` documents the token. CI uses `GITHUB_TOKEN`, and the Vercel project has the token for Production (Lesson 1).
 4. **The website month math differed from the package by one cent.** Evidence: n32 at 744 h was $280.93 on the website and $280.94 from `estimate()`. The package rounds compute and storage separately. Outcome: fixed in this PR (c938824). `nodeMonthUsd`, `fleetTotalUsd`, and `isCappedMonth` call `estimate()`. `public/llm.txt` line 52 now shows $280.94. No other published figure changed.
 5. **`next build` and `next dev` ran out of memory on the brain.** Evidence: both exited 137, also with a 1.8 GB heap cap. The kernel stopped `next dev` during the browser capture. Outcome: dropped, as a property of the 3.9 GB host. CI proves the build. The screenshots come from a dev server on agro-sbx-dev-001.

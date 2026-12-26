@@ -1,0 +1,435 @@
+{
+  "chapters": [
+    {
+      "id": "brain",
+      "label": "Brain"
+    },
+    {
+      "id": "hand",
+      "label": "Hand"
+    },
+    {
+      "id": "base",
+      "label": "Base"
+    },
+    {
+      "id": "console",
+      "label": "Console"
+    },
+    {
+      "id": "fleet",
+      "label": "Fleet"
+    }
+  ],
+  "laptopShell": {
+    "user": "you",
+    "host": "laptop",
+    "cwd": "~"
+  },
+  "brainShell": {
+    "user": "mifunetu",
+    "host": "agro-brain",
+    "cwd": "~/harness"
+  },
+  "shellNodes": {
+    "laptop": "laptop",
+    "agro-brain": "brain"
+  },
+  "stageNodes": {
+    "laptop": {
+      "name": "laptop",
+      "label": "you@laptop"
+    },
+    "brain": {
+      "name": "brain",
+      "label": "agro-brain"
+    },
+    "hand": {
+      "name": "hand",
+      "label": "agro-hand"
+    },
+    "base": {
+      "name": "base",
+      "label": "agro-base"
+    },
+    "consoleHand": {
+      "name": "hand-2",
+      "label": "agro-hand-2"
+    }
+  },
+  "sessionSteps": [
+    {
+      "chapter": "install",
+      "cmd": "npm install -g @mifune/agro",
+      "output": [
+        {
+          "text": "Installed @mifune/agro",
+          "style": "ok",
+          "spinnerMs": 1400,
+          "took": "2.1s",
+          "scene": [
+            {
+              "add": "laptop"
+            },
+            {
+              "badge": "laptop",
+              "text": "agro"
+            }
+          ]
+        }
+      ],
+      "focus": {
+        "nodes": ["laptop"],
+        "links": []
+      },
+      "holdMs": 720
+    },
+    {
+      "chapter": "brain",
+      "cmd": "agro node create agro-brain --profile brain --harness claude",
+      "output": [
+        {
+          "text": "Docker socket mounted",
+          "style": "ok",
+          "spinnerMs": 500,
+          "took": "0.4s",
+          "scene": [
+            {
+              "add": "brain",
+              "from": "laptop"
+            },
+            {
+              "link": "laptop→brain",
+              "kind": "socket",
+              "label": "docker.sock"
+            }
+          ]
+        },
+        {
+          "text": "Workspace created: agro-brain",
+          "style": "ok",
+          "spinnerMs": 800,
+          "took": "1.2s",
+          "scene": [
+            {
+              "chip": "brain",
+              "text": "workspace"
+            }
+          ]
+        },
+        {
+          "text": "claude installed",
+          "style": "ok",
+          "spinnerMs": 1200,
+          "took": "3.8s",
+          "scene": [
+            {
+              "chip": "brain",
+              "text": "claude"
+            }
+          ]
+        },
+        {
+          "text": "  size n4 (default)",
+          "style": "dim"
+        }
+      ],
+      "focus": {
+        "nodes": ["laptop"],
+        "links": []
+      },
+      "holdMs": 500
+    },
+    {
+      "chapter": "brain",
+      "cmd": "agro node shell agro-brain",
+      "output": [
+        {
+          "text": "Attached to agro-brain · Herdr session ready",
+          "style": "dim"
+        }
+      ],
+      "focus": {
+        "nodes": ["brain"],
+        "links": ["laptop→brain"]
+      },
+      "enterShell": {
+        "user": "mifunetu",
+        "host": "agro-brain",
+        "cwd": "~/harness"
+      },
+      "shellFocus": {
+        "nodes": ["brain"],
+        "links": ["laptop→brain"],
+        "packets": "laptop→brain"
+      },
+      "holdMs": 1500
+    },
+    {
+      "chapter": "hand",
+      "cmd": "agro node create agro-hand --profile hand --project mifunedev/website",
+      "output": [
+        {
+          "text": "Cloned mifunedev/website",
+          "style": "ok",
+          "spinnerMs": 900,
+          "took": "1.6s",
+          "scene": [
+            {
+              "add": "hand",
+              "from": "brain"
+            },
+            {
+              "link": "brain→hand",
+              "kind": "ssh",
+              "label": "ssh"
+            },
+            {
+              "repo": "hand",
+              "text": "mifunedev/website"
+            }
+          ]
+        },
+        {
+          "text": "Hand agro-hand running",
+          "style": "ok",
+          "spinnerMs": 900,
+          "took": "2.3s"
+        },
+        {
+          "text": "  size n4 (default)",
+          "style": "dim"
+        }
+      ],
+      "focus": {
+        "nodes": ["brain"],
+        "links": []
+      },
+      "holdMs": 1500
+    },
+    {
+      "chapter": "hand",
+      "cmd": "agro node exec agro-hand -- pnpm dev",
+      "output": [
+        {
+          "text": "Dev server ready",
+          "style": "ok",
+          "spinnerMs": 1400,
+          "took": "3.1s",
+          "scene": [
+            {
+              "badge": "hand",
+              "text": "● dev :3000"
+            }
+          ]
+        },
+        {
+          "text": "  Local: http://localhost:3000",
+          "style": "dim"
+        }
+      ],
+      "focus": {
+        "nodes": ["brain", "hand"],
+        "links": ["brain→hand"],
+        "packets": "brain→hand"
+      },
+      "holdMs": 900
+    },
+    {
+      "chapter": "base",
+      "cmd": "agro node create agro-base --profile base --project mifunedev/website",
+      "output": [
+        {
+          "text": "Checked out mifunedev/website",
+          "style": "ok",
+          "spinnerMs": 700,
+          "took": "1.2s",
+          "scene": [
+            {
+              "add": "base",
+              "from": "brain"
+            },
+            {
+              "link": "brain→base",
+              "kind": "exec",
+              "label": "docker exec"
+            },
+            {
+              "caption": "base",
+              "text": "no agro · no socket"
+            }
+          ]
+        },
+        {
+          "text": "Sandbox agro-base running",
+          "style": "ok",
+          "spinnerMs": 500,
+          "took": "0.9s"
+        },
+        {
+          "text": "  no agro, no Docker socket",
+          "style": "dim"
+        },
+        {
+          "text": "  size n4 (default)",
+          "style": "dim"
+        }
+      ],
+      "focus": {
+        "nodes": ["brain"],
+        "links": []
+      },
+      "holdMs": 1670
+    },
+    {
+      "chapter": "base",
+      "cmd": "agro node exec agro-base -- sh -c 'pnpm build && pnpm test'",
+      "output": [
+        {
+          "text": "Build complete",
+          "style": "ok",
+          "spinnerMs": 1100,
+          "took": "8.4s"
+        },
+        {
+          "text": "18 test files passed",
+          "style": "ok",
+          "spinnerMs": 1600,
+          "took": "6.2s",
+          "scene": [
+            {
+              "tests": "base",
+              "total": 18
+            }
+          ]
+        },
+        {
+          "text": "  ran on agro-base; the dev server on agro-hand kept its CPU",
+          "style": "dim"
+        }
+      ],
+      "focus": {
+        "nodes": ["brain", "base"],
+        "links": ["brain→base"]
+      },
+      "holdMs": 700
+    },
+    {
+      "chapter": "console",
+      "cmd": "agro auth login",
+      "output": [
+        {
+          "text": "Signed in to mifune-console",
+          "style": "ok",
+          "spinnerMs": 700,
+          "took": "0.8s"
+        }
+      ],
+      "focus": {
+        "nodes": ["brain"],
+        "links": []
+      },
+      "holdMs": 400
+    },
+    {
+      "chapter": "console",
+      "cmd": "agro node create agro-hand-2 --provider console --profile hand --spec n4 --operator",
+      "output": [
+        {
+          "text": "Node agro-hand-2 running",
+          "style": "ok",
+          "spinnerMs": 1600,
+          "took": "14.2s",
+          "scene": [
+            {
+              "region": "console"
+            },
+            {
+              "add": "consoleHand",
+              "from": "brain"
+            },
+            {
+              "link": "brain→consoleHand",
+              "kind": "api",
+              "label": "api"
+            },
+            {
+              "chip": "consoleHand",
+              "text": "console"
+            }
+          ]
+        },
+        {
+          "text": "  n4 · 2 vCPU · 4 GB",
+          "style": "dim",
+          "scene": [
+            {
+              "chip": "consoleHand",
+              "text": "n4 · 2 vCPU · 4 GB"
+            }
+          ]
+        }
+      ],
+      "focus": {
+        "nodes": ["brain"],
+        "links": [],
+        "packets": "brain→consoleHand"
+      },
+      "holdMs": 2800
+    },
+    {
+      "chapter": "fleet",
+      "cmd": "agro node list",
+      "output": [
+        {
+          "text": "NAME         PROVIDER  PROFILE  SIZE  STATUS",
+          "style": "tableHead"
+        },
+        {
+          "text": "agro-brain   docker    brain    n4    running",
+          "style": "tableRow",
+          "focus": {
+            "nodes": ["brain"],
+            "links": ["laptop→brain"]
+          },
+          "afterMs": 550
+        },
+        {
+          "text": "agro-hand    docker    hand     n4    running",
+          "style": "tableRow",
+          "focus": {
+            "nodes": ["hand"],
+            "links": ["brain→hand"]
+          },
+          "afterMs": 550
+        },
+        {
+          "text": "agro-hand-2  console   hand     n4    running",
+          "style": "tableRow",
+          "focus": {
+            "nodes": ["consoleHand"],
+            "links": ["brain→consoleHand"],
+            "region": true
+          },
+          "afterMs": 550
+        },
+        {
+          "text": "agro-base    docker    base     n4    running",
+          "style": "tableRow",
+          "focus": {
+            "nodes": ["base"],
+            "links": ["brain→base"]
+          },
+          "afterMs": 550
+        }
+      ],
+      "focus": {
+        "nodes": [],
+        "links": []
+      },
+      "settle": true,
+      "holdMs": 0
+    }
+  ],
+  "SESSION_END_HOLD_MS": 4000
+}
