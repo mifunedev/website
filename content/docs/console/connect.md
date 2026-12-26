@@ -25,7 +25,7 @@ The [introduction](/docs) tells you what the Console is. Mifune reviews each new
 
 1. Open the node page.
 2. Confirm that the node is running. The browser tiles open only on a running node. On a paused node, the tiles show "resume to open".
-3. Select a tile. **Terminal** and **Editor** open their tool hostname in a new browser tab, for example `<alias>-terminal.mifune.dev`. **T3** opens a menu with **Web** and **Mobile**. **Desktop**, **SSH**, and **VS Code** open a dialog with the steps.
+3. Select a tile. **Terminal** and **Editor** open their tool hostname in a new browser tab, for example `<alias>-terminal.mifune.dev`. **T3** opens a menu with **Web** and **Mobile**. **Desktop**, **SSH**, and **VS Code** open a dialog with the steps. The **SSH** and **VS Code** dialogs show the steps only on a running node.
 4. To read about a tile, select the ⓘ button on the tile. For **Terminal**, **Editor**, and **T3**, the details show the **Hostname**.
 
 ![The node page of web-app shows the Connect card with its tiles.](/docs/console/connect-1.png)
@@ -33,11 +33,11 @@ Callouts: 1 is the **Connect** card. 2 is the **Terminal** tile.
 
 The second line of each tile shows its state. If a browser tile fails, the tile shows **Retry** and **Log**.
 
-The **Nodes** page also has a **Connect** button for each node. Its **Access options** menu has **Browser terminal (Ghostty)**, **SSH**, and **VS Code**. **SSH** and **VS Code** open the same dialogs as the tiles.
+The **Nodes** page also has a **Connect** button for each node. Its **Access options** menu has **Browser terminal (Ghostty)**, **SSH**, and **VS Code**. **SSH** and **VS Code** open the same dialogs as the tiles. On a paused node, you cannot select **SSH** or **VS Code**.
 
 ## Browser editor
 
-The **Editor** tile opens code-server in a new browser tab. You do not need an SSH key. code-server starts with the brain and on each resume, and it stops when the node pauses.
+The **Editor** tile opens code-server in a new browser tab. You do not need an SSH key. On a brain, code-server starts with the brain and on each resume. On a hand, code-server starts when you open the **Editor** for the first time. On both, code-server stops when the node pauses.
 
 If code-server does not run, install code-server from a shell on the node:
 
@@ -176,19 +176,20 @@ When you have an approved key, you can also use the gateway for these tasks:
 
 A command returns its own exit status. `sftp` and `git push` also work. Port forwarding reaches only ports on the node itself.
 
-If a command reports an outdated node, wait some minutes and try again. The Console updates a running node automatically.
+If a command reports an outdated node, wait some minutes and try again. The Console updates a running node automatically. The Console does not update a disposable hand. Create a new hand instead.
 
 ### Connect with VS Code
 
 Use VS Code with the Remote - SSH extension to open a node through `ssh.mifune.dev`.
 
 1. Do [Get a key](#get-a-key) and [Connect with SSH](#connect-with-ssh) on the operating system where VS Code runs. On Windows, use PowerShell, also if you work in WSL. On the approval page, select **Personal key (all my nodes)** for your own computer.
-2. On the node page, select the **VS Code** tile.
-3. Select **Open in VS Code**. On a brain, VS Code opens the same workspace as the browser editor, with the folders `workspace` and `projects`. If VS Code asks for permission to open the workspace file, confirm. On other nodes, it opens the home folder.
+2. Confirm that the node is running. The dialog of a paused node does not show **Open in VS Code**.
+3. On the node page, select the **VS Code** tile.
+4. Select **Open in VS Code**. On a brain, VS Code opens the same workspace as the browser editor, with the folders `workspace` and `projects`. If VS Code asks for permission to open the workspace file, confirm. On other nodes, it opens the home folder.
 
-You do not need an SSH config block if your key has a default name. When the editor connects to a paused node, the gateway wakes the node automatically.
+You do not need an SSH config block if your key has a default name. If the node pauses later, the gateway wakes the node automatically when the editor connects again.
 
-If VS Code shows `Permission denied (publickey)`, do these two checks. First, approve the key of the operating system where VS Code runs. On Windows, run `ssh ssh.mifune.dev` in PowerShell. VS Code on Windows does not use a key in WSL. Second, if the key is a scoped key, give it access on the node page in **Brain & Scoped SSH Access**.
+If VS Code shows `Permission denied (publickey)`, do these three checks. First, run `ssh ssh.mifune.dev` on the operating system where VS Code runs. On Windows, use PowerShell. VS Code on Windows does not use a key in WSL. If SSH says that the key is not registered, approve the key. Second, if the key is a scoped key, give it access on the node page in **Brain & Scoped SSH Access**. Third, if the key does not have a default name, add the [SSH config block](#ssh-config-block).
 
 ### SSH config block
 
@@ -212,11 +213,12 @@ If your key has a default name, omit the last three lines. Add one block for eac
 
 A brain connects to a private hand through `ssh.mifune.dev` with a scoped Brain SSH key. On the brain, `agro node` uses this path, for example for `agro node exec <hand> -- <command>`. The brain and the hand do not need a tailnet.
 
-Brain-to-Hand SSH enforces least-privilege isolation with explicit per-hand grants. A brain cannot connect to a hand until you grant access to that hand.
+Brain-to-Hand SSH enforces least-privilege isolation with explicit per-hand grants. A hand that the brain creates, or that you add on the brain page, has the grant automatically. For each other hand, grant access before the brain connects.
 
-Grant or revoke Brain access in two ways:
+Manage Brain access in one of these places:
 
-- On the private hand detail page in the Console, use the 1-click grant or revoke control.
-- During device-auth key enrollment on `https://console.mifune.dev/auth/ssh-key`, approve a scoped grant for specific hands.
+- On the hand page, use **Brain & Scoped SSH Access**. To grant access, select the key, then select **Grant**. To remove access, select **Revoke**.
+- On the brain page, use the **Hands** card. To grant access, select **Pair Existing Hand**. To remove access, select **Revoke**.
+- On the approval page `https://console.mifune.dev/auth/ssh-key`, select **Scoped key / Brain key (selected nodes only)**, then select the hands. This page only grants access.
 
-Revoking a grant takes effect immediately, even for a paused hand.
+After you revoke a grant, the gateway refuses new connections. The gateway closes an open connection in approximately 30 seconds.
