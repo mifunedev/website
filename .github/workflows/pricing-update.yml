@@ -1,0 +1,170 @@
+name: Update the pricing package
+
+on:
+  schedule:
+    - cron: "43 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pricing-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update the pin and run the gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: read
+      pull-requests: read
+    outputs:
+      pinned: ${{ steps.check.outputs.pinned }}
+      newest: ${{ steps.check.outputs.newest }}
+      update: ${{ steps.check.outputs.update }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Setup Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Find the newest stable version
+        id: check
+        run: node scripts/pricing-update.mjs check
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install dependencies
+        if: steps.check.outputs.update == 'true'
+        run: npm ci --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save the old rates
+        if: steps.check.outputs.update == 'true'
+        run: node scripts/pricing-update.mjs rates "$RUNNER_TEMP/old-rates.json"
+
+      - name: Install the new version
+        if: steps.check.outputs.update == 'true'
+        run: npm install --save-exact --ignore-scripts "@mifunedev/pricing@$NEWEST"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEWEST: ${{ steps.check.outputs.newest }}
+
+      - name: Upload the manifest and the lockfile
+        if: steps.check.outputs.update == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pricing-update
+          path: |
+            package.json
+            package-lock.json
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Save the new rates
+        if: steps.check.outputs.update == 'true'
+        run: node scripts/pricing-update.mjs rates "$RUNNER_TEMP/new-rates.json"
+
+      - name: Test
+        if: steps.check.outputs.update == 'true'
+        run: npm test
+
+      - name: Lint
+        if: steps.check.outputs.update == 'true'
+        run: npm run lint
+
+      - name: Check posts, docs, and pages for retired references
+        if: steps.check.outputs.update == 'true'
+        run: npm run check:docs-drift
+
+      - name: Check posts and docs against the STE checker of the synced release
+        if: steps.check.outputs.update == 'true'
+        run: npm run check:ste
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check published prices against the pricing config and billing examples
+        if: steps.check.outputs.update == 'true'
+        run: npm run check:pricing-drift
+
+      - name: Build
+        if: steps.check.outputs.update == 'true'
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Write the pull request body
+        if: steps.check.outputs.update == 'true'
+        run: node scripts/pricing-update.mjs body "$RUNNER_TEMP/old-rates.json" "$RUNNER_TEMP/new-rates.json" "$RUNNER_TEMP/body.md"
+        env:
+          PINNED: ${{ steps.check.outputs.pinned }}
+          NEWEST: ${{ steps.check.outputs.newest }}
+
+      - name: Upload the pull request body
+        if: steps.check.outputs.update == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pricing-update-body
+          path: ${{ runner.temp }}/body.md
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Report the failure
+        if: failure()
+        run: echo "::error::@mifunedev/pricing ${NEWEST:-(version unknown)} - no pull request was opened; see the failed step"
+        env:
+          NEWEST: ${{ steps.check.outputs.newest }}
+
+  pull-request:
+    name: Open or update the pull request
+    needs: update
+    if: needs.update.outputs.update == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          persist-credentials: false
+
+      - name: Setup Node 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download the manifest and the lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: pricing-update
+          path: ${{ runner.temp }}/pricing-update
+
+      - name: Download the pull request body
+        uses: actions/download-artifact@v4
+        with:
+          name: pricing-update-body
+          path: ${{ runner.temp }}/pricing-update-body
+
+      - name: Copy the manifest and the lockfile
+        run: cp "$RUNNER_TEMP/pricing-update/package.json" "$RUNNER_TEMP/pricing-update/package-lock.json" .
+
+      - name: Publish the pull request
+        run: node scripts/pricing-update.mjs publish "$RUNNER_TEMP/pricing-update-body/body.md"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PINNED: ${{ needs.update.outputs.pinned }}
+          NEWEST: ${{ needs.update.outputs.newest }}
