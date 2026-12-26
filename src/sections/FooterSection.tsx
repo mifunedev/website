@@ -3,7 +3,7 @@ import { ExternalLink, Mail } from "lucide-react";
 import MifuneLockup from "@/components/brand/MifuneLockup";
 import { CookieSettingsButton } from "@/components/consent/AnalyticsConsent";
 import { socialIcons } from "@/config/app";
-import { OFFERING_URLS } from "@/config/offerings";
+import { LEGAL_LINKS, LEGAL_NAME, OFFERING_URLS } from "@/config/offerings";
 
 const footerLinkClass =
   "inline-flex min-h-11 items-center gap-1.5 rounded-md font-montserrat text-sm text-muted-foreground transition-colors hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus";
@@ -12,8 +12,8 @@ const FooterSection = () => {
   return (
     <footer className="border-t border-border bg-background text-muted-foreground">
       <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr]">
-          <div className="max-w-sm">
+        <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
+          <div className="max-w-sm sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
               className="inline-flex min-h-11 items-center rounded-md pr-2 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus"
@@ -132,11 +132,33 @@ const FooterSection = () => {
               </li>
             </ul>
           </div>
+
+          <div>
+            <h2 className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+              Legal
+            </h2>
+            <ul className="space-y-0.5">
+              {LEGAL_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={footerLinkClass}
+                  >
+                    {link.label}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-montserrat text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Mifune. All rights reserved.
+            © {new Date().getFullYear()} {LEGAL_NAME}. All rights reserved.
           </p>
           <div className="flex items-center gap-1">
             {socialIcons

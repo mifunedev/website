@@ -1,10 +1,9 @@
 import { socialIcons, SITE_URL } from "@/config/app";
-import { OFFERING_URLS } from "@/config/offerings";
+import { LEGAL_NAME, OFFERING_URLS } from "@/config/offerings";
 import { CLOUD_SERVICE_DESCRIPTION } from "@/config/pricing-copy";
 import type { Post } from "@/types/post";
 
 const ORG_NAME = "Mifune";
-const ORG_LEGAL_NAME = "Mifune";
 const ORG_EMAIL = OFFERING_URLS.supportEmail;
 const LOGO_URL = `${SITE_URL}/brand/mifune/avatar-500.png`;
 const OG_IMAGE_URL = `${SITE_URL}/brand/mifune/og-1200x630.png`;
@@ -33,7 +32,7 @@ export function organizationSchema(): Record<string, unknown> {
     "@type": "Organization",
     "@id": ORG_ID,
     name: ORG_NAME,
-    legalName: ORG_LEGAL_NAME,
+    legalName: LEGAL_NAME,
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",

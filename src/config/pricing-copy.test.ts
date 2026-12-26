@@ -26,12 +26,17 @@ import {
   paygCardCopy,
   planCards,
   plansSectionCopy,
+  PRICE_CURRENCY_SENTENCE,
   pricingHeroStats,
   pricingPageDescription,
   shortSessionCharge,
   shortSessionExample,
   supportStartPath,
 } from "./pricing-copy.ts";
+import { LEGAL_LINKS, LEGAL_NAME, OFFERING_URLS } from "./offerings.ts";
+
+const readSource = (rel: string) =>
+  readFileSync(new URL(`../${rel}`, import.meta.url), "utf8");
 
 test("the short-session example follows the ledger rounding for compute segments and started storage hours", () => {
   assert.deepEqual(shortSessionCharge(), {
@@ -519,4 +524,32 @@ test("alwaysOnCardCopy lists n4 and n8 tiers, break-even hours, and all pilot di
   const section = plansSectionCopy(false);
   assert.match(section.eyebrow, /Free tier.*Pay-As-You-Go.*Always On/);
   assert.match(section.intro, /Always On/);
+});
+
+test("the footer links the Console legal pages and names the legal entity", () => {
+  assert.deepEqual(LEGAL_LINKS, [
+    { label: "Terms of service", href: "https://console.mifune.dev/legal/terms" },
+    { label: "Privacy policy", href: "https://console.mifune.dev/legal/privacy" },
+    { label: "Refund policy", href: "https://console.mifune.dev/legal/refunds" },
+  ]);
+  for (const { href } of LEGAL_LINKS) {
+    assert.ok(href.startsWith(`${OFFERING_URLS.cloud}/legal/`), href);
+  }
+  assert.equal(LEGAL_NAME, "Mifune LLC");
+  const footer = readSource("sections/FooterSection.tsx");
+  assert.match(footer, /LEGAL_LINKS\.map/);
+  assert.match(readSource("lib/schema.ts"), /legalName: LEGAL_NAME,/);
+  assert.match(footer, /getFullYear\(\)\} \{LEGAL_NAME\}\. All rights reserved\./);
+});
+
+test("the pricing page states the currency once and links the refund policy and the free-tier terms", () => {
+  assert.equal(PRICE_CURRENCY_SENTENCE, "All prices are in US dollars (USD).");
+  const page = readSource("app/pricing/page.tsx");
+  assert.equal(page.split("{PRICE_CURRENCY_SENTENCE}").length - 1, 1);
+  assert.match(page, /<PolicyLinkAnchor link=\{refundPolicyLink\}/);
+  assert.match(page, /<PolicyLinkAnchor link=\{freeTierTermsLink\}/);
+  assert.equal(
+    OFFERING_URLS.freeTierTerms,
+    `${OFFERING_URLS.terms}#charges-and-metering`,
+  );
 });

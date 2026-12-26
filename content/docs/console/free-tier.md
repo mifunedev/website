@@ -4,7 +4,7 @@ title: "Free tier"
 
 # Free tier
 
-Mifune gives each new account of the [Mifune Console](/docs) one short access review, for free and paid use. The access review is a closed-beta application about how you plan to use the Console. You do not need a credit card.
+The free tier of the [Mifune Console](/docs) needs an approved access review. The access review is a closed-beta application about how you plan to use the Console. The review is free, and you do not need a credit card.
 
 ## What the free tier includes
 
@@ -26,7 +26,7 @@ The free tier is available only for personal accounts, in your personal space. O
 
 You can have up to two free nodes at a time, live or paused. Paused free nodes count toward the two-node limit. If you have two free nodes, destroy a free node before you create a new free node.
 
-Console access is invite-only after the access review. Some applicants join a waitlist. If the Console cannot admit you, it shows the message "Free-tier enrollment is full."
+Each applicant for the free tier waits for the result of the access review. Some applicants join a waitlist. If the Console cannot admit you, it shows the message "Free-tier enrollment is full."
 
 To create a free node, follow [Getting started](/docs/console/getting-started#create-your-first-free-node).
 
@@ -40,6 +40,8 @@ To create a free node, follow [Getting started](/docs/console/getting-started#cr
 - On a free node, Destroy also deletes the snapshot of the node.
 
 For more information about snapshots, read [Snapshots](/docs/console/snapshots).
+
+For the free-tier rules in the terms of service, read [Charges and metering](https://console.mifune.dev/legal/terms#charges-and-metering).
 
 ## Track your free hours
 

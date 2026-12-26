@@ -41,7 +41,7 @@ To create an organization, do these steps:
 
 ## Create your first free node
 
-Mifune reviews each new account first. The free tier is available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves. When the free hours run out, add a payment method and buy at least $10 of credit. If you add a payment method, free-hour use stops; if you remove the payment method, you return to the free hours that remain.
+A free node needs an approved access review. The free tier is available only in your personal space. A free node uses the `n2` or `n4` spec. You can have up to two free nodes at a time, live or paused. Manual pause allows at most one paused free node per user. The free nodes share a one-time 12-hour starter allowance with no calendar expiration. A paused free node keeps its workspace for 7 days. Manual snapshots are paid-only; a free node keeps only the snapshot that Pause saves. When the free hours run out, add a payment method and buy at least $10 of credit. If you add a payment method, free-hour use stops; if you remove the payment method, you return to the free hours that remain.
 
 1. In the context switcher, select your personal space.
 2. On the **Nodes** page, select **Create free node**. If the page does not show this button, select **Create node**. The **Create your free node** page opens.

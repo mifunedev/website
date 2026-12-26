@@ -125,6 +125,8 @@ function cappedPlanTerms(): CappedPlan[] {
   });
 }
 
+export const PRICE_CURRENCY_SENTENCE = "All prices are in US dollars (USD).";
+
 const OUTSIDE_CAP_SENTENCE = `Extra disk ($${EXTRA_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month) and paused storage ($${PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)}/GB-month warm, $${COLD_PAUSED_DISK_USD_PER_GB_MONTH.toFixed(2)} cold) bill separately. Disposable nodes and other sizes have no ceiling.`;
 
 export function monthlyCapTerms(): string {
