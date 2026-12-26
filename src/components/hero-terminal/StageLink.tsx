@@ -7,7 +7,13 @@ import {
 } from "@/lib/hero-terminal/focus";
 import type { Rect } from "@/lib/hero-terminal/heroLayout";
 import { BIRTH } from "@/lib/hero-terminal/motion";
-import { linkColor, linkLabelColor } from "@/lib/hero-terminal/palette";
+import {
+  fade,
+  LINK_BORDER_ALPHA,
+  linkColor,
+  linkLabelColor,
+  SIGNAL_CORE,
+} from "@/lib/hero-terminal/palette";
 import type { StageLink as StageLinkData } from "@/lib/hero-terminal/stage";
 import { cn } from "@/lib/utils";
 import { ease, exitOf, play, type StageMotion } from "./stageMotion";
@@ -68,7 +74,7 @@ export function StageLink({
           <path
             {...common}
             pathLength={100}
-            stroke="#fafafa"
+            stroke={SIGNAL_CORE}
             strokeWidth={2.5}
             strokeDasharray="3 200"
             className="weave-comet-core"
@@ -94,7 +100,7 @@ export function StageLink({
           <path
             {...common}
             pathLength={100}
-            stroke="#fafafa"
+            stroke={SIGNAL_CORE}
             strokeWidth={3.5}
             strokeDasharray="0 20"
             className="weave-packets"
@@ -132,7 +138,7 @@ export function StageLinkLabel({
           born && "weave-fade",
         )}
         style={{
-          borderColor: `${linkColor[link.kind]}59`,
+          borderColor: fade(linkColor[link.kind], LINK_BORDER_ALPHA),
           ...(born ? play(paused, BIRTH.link.start) : null),
         }}
       >
