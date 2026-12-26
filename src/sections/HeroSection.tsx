@@ -96,7 +96,7 @@ const HeroSection = () => {
   return (
     <section
       style={motionCssVars}
-      className="dark relative flex min-w-0 max-w-full flex-col overflow-x-clip bg-background pb-14 pt-24 text-foreground sm:pb-16 sm:pt-28 lg:pt-16"
+      className="hero-surface relative flex min-w-0 max-w-full flex-col overflow-x-clip bg-background pb-14 pt-24 text-foreground sm:pb-16 sm:pt-28 lg:pt-16"
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
       <motion.div

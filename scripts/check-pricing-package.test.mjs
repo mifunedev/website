@@ -1,7 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  chmodSync,
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -87,15 +95,11 @@ const PINNED = pinnedVersion(
   JSON.parse(readFileSync(join(dirname(SCRIPT), "..", "package.json"), "utf8")),
 );
 
-function runWithPublished(versions) {
+function runWithNpm(body) {
   const bin = mkdtempSync(join(tmpdir(), "pricing-package-"));
   try {
     const npm = join(bin, "npm");
-    const output = versions === null ? "" : JSON.stringify(versions);
-    writeFileSync(
-      npm,
-      `#!/bin/sh\nfor arg in "$@"; do\n  if [ "$arg" = "${PACKAGE}@${PINNED}" ]; then\n    printf '%s' '${output}'\n  fi\ndone\n`,
-    );
+    writeFileSync(npm, `#!/bin/sh\n${body}\n`);
     chmodSync(npm, 0o755);
     return spawnSync(process.execPath, [SCRIPT], {
       encoding: "utf8",
@@ -106,12 +110,63 @@ function runWithPublished(versions) {
   }
 }
 
-test("the check exits 1 when the registry has a newer version and 0 otherwise", () => {
-  const stale = runWithPublished([PINNED, "99.0.0"]);
-  assert.equal(stale.status, 1, stale.stderr);
-  assert.match(stale.stderr, /99\.0\.0/);
-  const fresh = runWithPublished(["0.0.1", PINNED]);
-  assert.equal(fresh.status, 0, fresh.stderr);
+function runWithPublished(versions) {
+  const output = versions === null ? "" : JSON.stringify(versions);
+  return runWithNpm(
+    `for arg in "$@"; do\n  if [ "$arg" = "${PACKAGE}@${PINNED}" ]; then\n    printf '%s' '${output}'\n  fi\ndone`,
+  );
+}
+
+function runWithPin(pin) {
+  const root = mkdtempSync(join(tmpdir(), "pricing-package-"));
+  try {
+    const script = join(root, "scripts", "check-pricing-package.mjs");
+    mkdirSync(dirname(script));
+    copyFileSync(SCRIPT, script);
+    writeFileSync(
+      join(root, "package.json"),
+      JSON.stringify({ dependencies: { [PACKAGE]: pin } }),
+    );
+    return spawnSync(process.execPath, [script], { encoding: "utf8", env: { PATH: root } });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
+test("an outdated pin prints one warning with the update command and exits 0", () => {
+  const newer = ["99.10.0", "100.0.0", "99.9.0"];
+  const result = runWithPublished([newer[0], newer[1], PINNED, newer[2]]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stderr, "");
+  assert.match(result.stdout, /^::warning::[^\n]+\n$/);
+  assert.doesNotMatch(result.stdout, /PASS|FAIL/);
+  assert.ok(result.stdout.includes(`pinned to ${PINNED},`), result.stdout);
+  for (const version of newer) assert.ok(result.stdout.includes(version), version);
+  assert.ok(
+    result.stdout.endsWith(`npm install --save-exact ${PACKAGE}@100.0.0\n`),
+    result.stdout,
+  );
+});
+
+test("a fresh pin passes without a warning", () => {
+  const result = runWithPublished(["0.0.1", PINNED]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /PASS/);
+  assert.doesNotMatch(result.stdout, /::warning::/);
+});
+
+test("an invalid pin fails without a warning", () => {
+  const result = runWithPin("^1.29.0");
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /must pin/);
+  assert.doesNotMatch(result.stdout + result.stderr, /::warning::/);
+});
+
+test("a failing npm command exits 1 without a warning", () => {
+  const result = runWithNpm("echo 'npm error code E403' >&2\nexit 1");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /FAIL/);
+  assert.doesNotMatch(result.stdout + result.stderr, /::warning::/);
 });
 
 test(

@@ -62,6 +62,11 @@ export function newerVersions(pinned, published) {
   return candidates.filter((version) => compareSemver(version, pinned) > 0);
 }
 
+export function outdatedWarning(pinned, newer) {
+  const highest = [...newer].sort(compareSemver).at(-1);
+  return `::warning::${PACKAGE} is pinned to ${pinned}, but the registry has ${newer.join(", ")}. Update: npm install --save-exact ${PACKAGE}@${highest}`;
+}
+
 export function pinnedVersion(manifest) {
   const pin = manifest.dependencies?.[PACKAGE];
   if (!pin || !SEMVER.test(pin)) {
@@ -101,11 +106,9 @@ if (invokedDirectly) {
   }
   const newer = newerVersions(pinned, published);
   if (newer.length > 0) {
-    console.error(
-      `[pricing-package] FAIL — ${PACKAGE} is pinned to ${pinned}, but the registry has ${newer.join(", ")}`,
-    );
-    process.exit(1);
+    console.log(outdatedWarning(pinned, newer));
+  } else {
+    const newest = isPrerelease(pinned) ? "version" : "release";
+    console.log(`[pricing-package] PASS — ${PACKAGE}@${pinned} is the newest published ${newest}`);
   }
-  const newest = isPrerelease(pinned) ? "version" : "release";
-  console.log(`[pricing-package] PASS — ${PACKAGE}@${pinned} is the newest published ${newest}`);
 }

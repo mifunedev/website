@@ -9,6 +9,9 @@ const {
   eyebrow,
   heading,
   lead,
+  commandsHeading,
+  commands,
+  commandsClose,
   roles,
   links,
   cta,
@@ -49,6 +52,51 @@ export default function ConsoleFactorySection() {
         </div>
 
         <BrainAndHandsGraphic />
+
+        <div className="mt-8 min-w-0 overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35">
+          <div className="flex min-h-11 items-center gap-2 border-b border-oh-rule px-4 py-1.5">
+            <span className="h-3 w-3 shrink-0 rounded-full bg-red-500/80" aria-hidden="true" />
+            <span className="h-3 w-3 shrink-0 rounded-full bg-yellow-500/80" aria-hidden="true" />
+            <span className="h-3 w-3 shrink-0 rounded-full bg-green-500/80" aria-hidden="true" />
+            <h3
+              id="node-commands-heading"
+              className="ml-2 min-w-0 flex-1 truncate font-mono text-xs font-semibold text-oh-ink/80"
+            >
+              {commandsHeading}
+            </h3>
+          </div>
+          <ol
+            aria-labelledby="node-commands-heading"
+            className="m-0 flex list-none flex-col gap-4 p-4 sm:p-5"
+          >
+            {commands.map((step, index) => (
+              <li key={step.command} className="flex min-w-0 gap-3">
+                <span
+                  className="mt-0.5 shrink-0 font-mono text-xs font-semibold text-oh-accent"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 gap-2 font-mono text-[0.825rem] sm:text-sm">
+                    <span className="shrink-0 text-oh-accent" aria-hidden="true">
+                      $
+                    </span>
+                    <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap text-oh-ink [scrollbar-width:thin]">
+                      {step.command}
+                    </code>
+                  </div>
+                  <p className="mt-1 font-montserrat text-sm text-oh-muted">
+                    {step.caption}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="border-t border-oh-rule px-4 py-3 font-montserrat text-sm font-semibold text-oh-ink sm:px-5">
+            {commandsClose}
+          </p>
+        </div>
 
         <ol className="mt-8 grid list-none gap-5 p-0 md:grid-cols-3">
           {roles.map((role, index) => {

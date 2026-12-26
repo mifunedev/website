@@ -133,24 +133,12 @@ The microVM does not replace the container. The microVM is an **added isolation 
 
 ## Where to run it
 
-This post sets one more axis aside on purpose: *where the container runs*. Isolation is the box around the agent. The host is the machine under that box. The two choices are independent. Your laptop is the fastest way to start, and the best first move. On the laptop, run `agro node create --provider docker --name <name> --profile brain`. Then install a coding harness in the sandbox. The better long-term home is a small always-on VM with Docker as its only dependency. Move the same sandbox to that VM. The agent then keeps working on a long task with your laptop lid shut. The agent survives a reboot, and you can reach the agent from each machine that you SSH in from. Note the role of the VM here. The VM is the *host that runs Docker*, not a per-agent isolation wall. The word is the same as for the heavy box above, but the job is the opposite. The container is still the box. The VM only keeps the box powered on.
+A Docker container can run on a laptop or on an always-on VM. Moving both containers to a VM lets you close the laptop. The brain and hand still share the Docker host’s kernel.
 
-If you do not want to manage that always-on VM yourself, [Mifune Console](https://console.mifune.dev) runs managed **Brain** and **Hands** nodes for AGRO ([Console nodes docs](/docs/console/nodes)). Personal accounts start with **12 free hours** on the free tier after access review, with no credit card required. Scale with Pay-As-You-Go top-ups from **$10** on [Mifune Console pricing](/pricing).
-
-## Try it and where to go next
-
-The container sandbox is open source today. Install AGRO on your host and spin up a Docker sandbox in seconds:
-
-```bash
-curl -fsSL https://mifune.dev/install.sh | bash
-agro node create --provider docker --name <name> --profile brain
-```
-
-Follow the [installation guide](/docs/agro/installation) or the [quickstart](/docs/agro/quickstart) to install a coding harness and watch an agent work. If you prefer hosted always-on nodes, start with [Mifune Console](https://console.mifune.dev) and review [Mifune Console pricing](/pricing). Research on a future microVM tier continues in the open, and the trade-offs above are why it stays an added tier rather than a replacement.
+The [Docker quickstart](/blog/agro-getting-started) demonstrates separate home volumes on one host. If a workload needs its own kernel, run the hand on a separate VM.
 
 ### Related posts
 
-- [Getting started with AGRO](/blog/agro-getting-started)
-- [Your first AGRO sandbox and agent auth](/blog/first-sandbox-agent-auth)
+- [Agent logins and credential storage](/blog/first-sandbox-agent-auth)
 - [The Brain and Hands model for coding agents](/blog/coding-agent-brain-and-hand)
 - [Run AGRO on Mifune Console](/blog/run-agro-on-mifune-console)
