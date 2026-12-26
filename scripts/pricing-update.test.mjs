@@ -156,6 +156,32 @@ test("an error is one annotation line without the token", () => {
 const manifest = (pin, extra = {}) =>
   JSON.stringify({ name: "site", dependencies: { [PACKAGE]: pin, next: "1.0.0" }, ...extra });
 
+const LOCK_ENTRY = `node_modules/${PACKAGE}`;
+
+function lockfile(pin, change = () => {}) {
+  const lock = {
+    name: "site",
+    lockfileVersion: 3,
+    packages: {
+      "": { name: "site", dependencies: { [PACKAGE]: pin, next: "1.0.0" } },
+      [LOCK_ENTRY]: {
+        version: pin,
+        resolved: `https://npm.pkg.github.com/download/${PACKAGE}/${pin}/abc`,
+        integrity: `sha512-${pin}`,
+        peerDependencies: { react: "^19.0.0" },
+      },
+      "node_modules/@next/swc-linux-x64-gnu": {
+        version: "1.0.0",
+        cpu: ["x64"],
+        libc: ["glibc"],
+        optional: true,
+      },
+    },
+  };
+  change(lock.packages);
+  return JSON.stringify(lock);
+}
+
 function withRepository(callback) {
   const directory = mkdtempSync(join(tmpdir(), "pricing-update-"));
   const root = join(directory, "checkout");
@@ -175,7 +201,7 @@ function withRepository(callback) {
     execFileSync("git", ["init", "-q", "-b", "master", root], { env });
     git("remote", "add", "origin", remote);
     writeFileSync(join(root, "package.json"), manifest("1.29.0"));
-    writeFileSync(join(root, "package-lock.json"), "{}");
+    writeFileSync(join(root, "package-lock.json"), lockfile("1.29.0"));
     writeFileSync(join(root, "other.txt"), "old");
     git("add", ".");
     commitAs("person@example.com", "initial");
@@ -196,9 +222,12 @@ function openBranch({ root, git, commitAs }, email) {
   return { number: 5, head: { sha }, email };
 }
 
-function publishIn({ root, git }, { open, createError, updated = manifest("1.30.0") } = {}) {
+function publishIn(
+  { root, git },
+  { open, createError, updated = manifest("1.30.0"), updatedLock = lockfile("1.30.0") } = {},
+) {
   writeFileSync(join(root, "package.json"), updated);
-  writeFileSync(join(root, "package-lock.json"), '{"updated":true}');
+  writeFileSync(join(root, "package-lock.json"), updatedLock);
   writeFileSync(join(root, "other.txt"), "must stay out of the commit");
   const calls = [];
   const run = (command, args) => {
@@ -315,6 +344,29 @@ test("publish rejects a package.json with any other change", () => {
   }
 });
 
+test("publish rejects a package-lock.json with any other change", () => {
+  const unrelated = "node_modules/@next/swc-linux-x64-gnu";
+  const changes = {
+    "libc fields removed": (packages) => delete packages[unrelated].libc,
+    "unrelated version changed": (packages) => (packages[unrelated].version = "1.0.1"),
+    "package added": (packages) => (packages["node_modules/extra"] = { version: "1.0.0" }),
+    "pricing dependency added": (packages) =>
+      (packages[LOCK_ENTRY].dependencies = { extra: "1.0.0" }),
+    "resolved on another host": (packages) =>
+      (packages[LOCK_ENTRY].resolved = `https://example.com/download/${PACKAGE}/1.30.0/abc`),
+    "integrity without sha512": (packages) => (packages[LOCK_ENTRY].integrity = "sha1-abc"),
+    "pricing entry missing": (packages) => delete packages[LOCK_ENTRY],
+  };
+  for (const [name, change] of Object.entries(changes)) {
+    withRepository((repository) => {
+      const { calls, result } = publishIn(repository, { updatedLock: lockfile("1.30.0", change) });
+      assert.throws(result, /package-lock\.json must change only .* pull request by hand/, name);
+      assert.deepEqual(calls, [], name);
+      assert.equal(remoteHead(repository.git), "", name);
+    });
+  }
+});
+
 const workflow = (name) =>
   readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), "utf8");
 const gates = (text) =>
@@ -338,7 +390,9 @@ test("only the pull request job can write, and it runs no npm command", () => {
 test("the manifest and the lockfile are uploaded before code of the new version runs", () => {
   const [update] = workflow("pricing-update.yml").split(/^ {2}pull-request:$/m);
   const steps = update.split(/^ {6}- /m).slice(1);
-  const install = steps.findIndex((step) => step.includes("run: npm install --save-exact --ignore-scripts"));
+  const install = steps.findIndex((step) =>
+    /run: npx --yes npm@\d+\.\d+\.\d+ install --save-exact --ignore-scripts "/.test(step),
+  );
   const upload = steps.findIndex((step) => /^ +name: pricing-update$/m.test(step));
   const runsCode = steps.findIndex(
     (step, index) =>

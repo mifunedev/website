@@ -56,7 +56,7 @@ jobs:
 
       - name: Install the new version
         if: steps.check.outputs.update == 'true'
-        run: npm install --save-exact --ignore-scripts "@mifunedev/pricing@$NEWEST"
+        run: npx --yes npm@11.19.1 install --save-exact --ignore-scripts "@mifunedev/pricing@$NEWEST"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEWEST: ${{ steps.check.outputs.newest }}

@@ -17,6 +17,8 @@ import {
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BASE = "master";
 const FILES = ["package.json", "package-lock.json"];
+const LOCK_ENTRY = `node_modules/${PACKAGE}`;
+const MAX_OUTPUT_BYTES = 16 * 1024 * 1024;
 const PRICE_ROOTS = new Set([
   "specs",
   "disk",
@@ -123,6 +125,7 @@ function runCommand(command, args) {
     return execFileSync(command, args, {
       cwd: ROOT,
       encoding: "utf8",
+      maxBuffer: MAX_OUTPUT_BYTES,
       stdio: ["ignore", "pipe", "pipe"],
     });
   } catch (error) {
@@ -173,6 +176,37 @@ export function verifyManifest(base, updated, pinned, newest) {
   }
 }
 
+export function verifyLockfile(base, updated, newest) {
+  const root = base.packages?.[""];
+  const before = base.packages?.[LOCK_ENTRY];
+  const after = updated.packages?.[LOCK_ENTRY];
+  const expected = {
+    ...base,
+    packages: {
+      ...base.packages,
+      "": { ...root, dependencies: { ...root?.dependencies, [PACKAGE]: newest } },
+      [LOCK_ENTRY]: {
+        ...before,
+        version: newest,
+        resolved: after?.resolved,
+        integrity: after?.integrity,
+      },
+    },
+  };
+  const source = `https://npm.pkg.github.com/download/${PACKAGE}/${newest}/`;
+  if (
+    !before ||
+    !after ||
+    !String(after.resolved).startsWith(source) ||
+    !String(after.integrity).startsWith("sha512-") ||
+    !isDeepStrictEqual(updated, expected)
+  ) {
+    throw new Error(
+      `package-lock.json must change only the ${PACKAGE} entries to ${newest}, with a sha512 integrity and a URL under ${source}. A release that changes more, for example its own dependencies, needs a pull request by hand. Nothing was pushed.`,
+    );
+  }
+}
+
 function assertOnlyBotCommits(open, run) {
   const commits = JSON.parse(
     run("gh", ["api", `repos/{owner}/{repo}/pulls/${open.number}/commits?per_page=100`]),
@@ -215,6 +249,11 @@ export function publish({ pinned, newest, bodyFile, root = ROOT, run = runComman
     JSON.parse(run("git", ["show", "HEAD:package.json"])),
     JSON.parse(readFileSync(join(root, "package.json"), "utf8")),
     pinned,
+    newest,
+  );
+  verifyLockfile(
+    JSON.parse(run("git", ["show", "HEAD:package-lock.json"])),
+    JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8")),
     newest,
   );
   const open = openPullRequest(run);
