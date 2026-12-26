@@ -9,16 +9,13 @@ import type { Rect } from "@/lib/hero-terminal/heroLayout";
 import { cssTransition } from "@/lib/hero-terminal/motion";
 import {
   accent,
+  fade,
+  LINK_BORDER_ALPHA,
   REGION_FILL_ALPHA,
   STAGE_TEXT,
 } from "@/lib/hero-terminal/palette";
 import { cn } from "@/lib/utils";
 import { ease, exitOf, play, type StageMotion } from "./stageMotion";
-
-const hexAlpha = (alpha: number) =>
-  Math.round(alpha * 255)
-    .toString(16)
-    .padStart(2, "0");
 
 export function StageRegion({
   box,
@@ -47,8 +44,12 @@ export function StageRegion({
         <motion.div
           className="absolute inset-0 rounded-[14px] border border-dashed"
           style={{
-            borderColor: lit || focus?.calm ? color : `${color}59`,
-            backgroundColor: `${color}${hexAlpha(lit ? REGION_FILL_ALPHA.lit : REGION_FILL_ALPHA.rest)}`,
+            borderColor:
+              lit || focus?.calm ? color : fade(color, LINK_BORDER_ALPHA),
+            backgroundColor: fade(
+              color,
+              lit ? REGION_FILL_ALPHA.lit : REGION_FILL_ALPHA.rest,
+            ),
             transition: cssTransition("border-color", "background-color"),
           }}
           initial={false}

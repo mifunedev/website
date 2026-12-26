@@ -22,7 +22,7 @@ import { Measured } from "./Measured";
 
 const SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 
-const FAINT = "text-[hsl(240_4%_56%)]";
+const FAINT = "text-(--stage-faint)";
 
 function Prompt({ shell }: { shell: Shell }) {
   return (
@@ -31,7 +31,7 @@ function Prompt({ shell }: { shell: Shell }) {
         {shell.user}@{shell.host}
       </span>
       <span className="text-muted-foreground">:</span>
-      <span className="text-sky-400">{shell.cwd}</span>
+      <span className="text-(--stage-path)">{shell.cwd}</span>
       <span className="text-muted-foreground">$ </span>
     </>
   );
@@ -176,11 +176,11 @@ export function TerminalSession({
   return (
     <div className="relative flex min-w-0 flex-col" data-stage="card">
       <div
-        className="pointer-events-none absolute -inset-6 bg-[radial-gradient(closest-side,rgba(34,197,94,0.2),rgba(16,185,129,0.1)_60%,transparent)]"
+        className="pointer-events-none absolute -inset-6 bg-[radial-gradient(closest-side,var(--stage-glow-core),var(--stage-glow-mid)_60%,transparent)]"
         aria-hidden="true"
       />
       <div
-        className="border-border bg-card/95 relative flex flex-col overflow-hidden rounded-2xl border shadow-[0_28px_80px_-30px_rgba(0,0,0,0.72)]"
+        className="border-border bg-card/95 relative flex flex-col overflow-hidden rounded-2xl border shadow-[0_28px_80px_-30px_var(--stage-terminal-shadow)]"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={(event) =>
