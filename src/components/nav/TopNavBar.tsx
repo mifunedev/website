@@ -13,8 +13,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { DEFAULT_DEMOS_PLAYLIST_URL } from "@/config/demos";
 import { OFFERING_URLS } from "@/config/offerings";
+import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
 
 const menuItems = [
   {
@@ -30,7 +30,7 @@ const menuItems = [
     external: false,
   },
   {
-    href: DEFAULT_DEMOS_PLAYLIST_URL,
+    href: YOUTUBE_CHANNEL_URL,
     label: "Videos",
     external: true,
     icon: FaYoutube,

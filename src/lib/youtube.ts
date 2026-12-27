@@ -1,4 +1,4 @@
-export const YOUTUBE_HANDLE = "@ryaneggz";
+export const YOUTUBE_HANDLE = "@mifunedev";
 export const YOUTUBE_CHANNEL_URL = `https://www.youtube.com/${YOUTUBE_HANDLE}`;
 
 export const YOUTUBE_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID?.trim() || "";
