@@ -11,6 +11,7 @@ import {
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
+import { HeroExplainerVideo } from "@/components/HeroExplainerVideo";
 import { TerminalSession } from "@/components/hero-terminal/TerminalSession";
 import "@/components/hero-terminal/hero-terminal.css";
 import { motionCssVars } from "@/lib/hero-terminal/motion";
@@ -111,7 +112,7 @@ const HeroSection = () => {
         className="pointer-events-none absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]"
       />
 
-      <div className="relative min-w-0 px-4 pt-12 lg:pb-32 lg:pt-36">
+      <div className="relative min-w-0 px-4 pt-12 lg:pb-20 lg:pt-36">
         <div
           ref={setStageHost}
           className="pointer-events-none absolute inset-0"
@@ -197,12 +198,14 @@ const HeroSection = () => {
       </div>
 
       <div className="relative mx-auto w-full min-w-0 max-w-7xl px-4">
+        <HeroExplainerVideo reduceMotion={reduceMotion} />
+
         <motion.article
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: "easeOut" }}
           aria-labelledby="hero-agro-heading"
-          className="mt-10 lg:mt-0 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+          className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
           <div className="min-w-0 shrink-0">
             <div className="flex flex-wrap items-center gap-2">
