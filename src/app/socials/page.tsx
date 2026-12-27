@@ -2,14 +2,15 @@ import { ExternalLink } from "lucide-react";
 import { FaGithub, FaYoutube } from "react-icons/fa";
 import { FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import TopNavBar from "@/components/nav/TopNavBar";
+import { YOUTUBE_CHANNEL_URL, YOUTUBE_HANDLE } from "@/lib/youtube";
 import FooterSection from "@/sections/FooterSection";
 
 const socials = [
   {
     name: "YouTube",
-    handle: "@ryaneggz",
+    handle: YOUTUBE_HANDLE,
     icon: FaYoutube,
-    url: "https://www.youtube.com/@ryaneggz",
+    url: YOUTUBE_CHANNEL_URL,
   },
   {
     name: "X",
