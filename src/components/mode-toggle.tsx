@@ -28,10 +28,12 @@ export function ModeToggle() {
   const automaticRuleId = React.useId();
 
   const selected = THEME_OPTIONS.find((option) => option.value === mode);
+  const followsRule = mode === "automatic" || mode === "system";
+  const suffix = followsRule
+    ? ` (currently ${resolvedTheme === "dark" ? "dark" : "light"})`
+    : "";
   const triggerLabel = selected
-    ? selected.value === "automatic" || selected.value === "system"
-      ? `Theme: ${selected.label} (currently ${resolvedTheme === "dark" ? "dark" : "light"})`
-      : `Theme: ${selected.label}`
+    ? `Theme: ${selected.label}${suffix}`
     : "Toggle theme";
 
   return (
@@ -52,33 +54,31 @@ export function ModeToggle() {
           value={mode}
           onValueChange={(value) => chooseMode(value as ThemeMode)}
         >
-          {THEME_OPTIONS.map((option) =>
-            option.value === "automatic" ? (
+          {THEME_OPTIONS.map((option) => {
+            const isAutomatic = option.value === "automatic";
+
+            return (
               <DropdownMenuRadioItem
                 key={option.value}
                 value={option.value}
                 textValue={option.label}
-                aria-labelledby={automaticLabelId}
-                aria-describedby={automaticRuleId}
+                aria-labelledby={isAutomatic ? automaticLabelId : undefined}
+                aria-describedby={isAutomatic ? automaticRuleId : undefined}
                 className="min-h-11"
               >
                 <span className="flex flex-col">
-                  <span id={automaticLabelId}>{option.label}</span>
-                  <span id={automaticRuleId} className="text-xs">
-                    {AUTOMATIC_THEME_RULE}
+                  <span id={isAutomatic ? automaticLabelId : undefined}>
+                    {option.label}
                   </span>
+                  {isAutomatic ? (
+                    <span id={automaticRuleId} className="text-xs">
+                      {AUTOMATIC_THEME_RULE}
+                    </span>
+                  ) : null}
                 </span>
               </DropdownMenuRadioItem>
-            ) : (
-              <DropdownMenuRadioItem
-                key={option.value}
-                value={option.value}
-                className="min-h-11"
-              >
-                {option.label}
-              </DropdownMenuRadioItem>
-            ),
-          )}
+            );
+          })}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

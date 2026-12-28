@@ -64,21 +64,16 @@ function ThemeModeProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("storage", followOtherTab, { capture: true })
   }, [])
 
-  function returnToAutomatic() {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    setTheme(resolveAutoTheme(new Date().getHours(), prefersDark))
-    try {
-      clearThemeChoice(window.localStorage)
-    } catch {}
-    setLatestMode("automatic")
-  }
-
   function chooseMode(mode: ThemeMode) {
     if (mode === "automatic") {
-      returnToAutomatic()
-      return
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
+      setTheme(resolveAutoTheme(new Date().getHours(), prefersDark))
+      try {
+        clearThemeChoice(window.localStorage)
+      } catch {}
+    } else {
+      setTheme(mode)
     }
-    setTheme(mode)
     setLatestMode(mode)
   }
 
