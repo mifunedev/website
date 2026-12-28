@@ -23,12 +23,13 @@
       ],
       "priority": 1,
       "passes": false,
-      "notes": "",
+      "notes": "Executed by the advisor on 2026-12-28 at f8e0c6f: criteria 1 to 8 and 10 pass (30 pass, 0 fail, 0 skipped, 0 todo). Criterion 9 has not run: npm test and npm run lint wait for the confirmation of the install.",
       "dependsOn": [],
       "files": [
         "src/lib/time-of-day-theme.test.ts",
         "package.json"
-      ]
+      ],
+      "commit": "f8e0c6fc07b6f0355925f82a2919a0f968349d3b"
     },
     {
       "id": "US-002",
@@ -41,14 +42,15 @@
         "`git log --oneline origin/master..HEAD -- src/lib/time-of-day-theme.ts` prints nothing. (D6)"
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Executed by the advisor on 2026-12-28 at 7b810a7: B1 to B5 each exit 1, and only the named group fails. The restore check exits 0 five times. The final run exits 0. The git log of the script file prints nothing. The evidence file holds the diff, command, group, and exit code of each break. The run went ahead before US-001 was accepted, because it needs no installed dependency. A repair of the test file requires a new run.",
       "dependsOn": [
         "US-001"
       ],
       "files": [
         ".agro/tasks/theme-script-test/evidence/red-runs.md"
-      ]
+      ],
+      "commit": "7b810a7ef3a40eb3946a820e5b87ad66b8e7d5a7"
     }
   ],
   "pr": 192
