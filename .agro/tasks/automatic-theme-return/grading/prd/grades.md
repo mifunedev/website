@@ -128,3 +128,28 @@ Fix brief, correctness, plan: rubric v1. Defects:
 Growth allowed: defects 1 to 4, one short sentence each.
 Result: defects 1 to 4 done. Commit `bd2c7c7084f90c57f4d3755ccaf81ba7fae6149c`. Accepted. The advisor downloaded the L10 source at the named commit.
 Words: 3224 → 3237. ste-check exit: 0.
+
+## Round 3 (rubric v1, scores only)
+
+Artifact: `.agro/tasks/automatic-theme-return/prd.md@0755300f02a2c8a0886939a1edad528cebf5f4ec`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: the correctness fix
+Graders so far: 12
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.938 |
+| R3-G2 | 1 | 0.972 |
+| R3-G3 | 1 | 0.945 |
+
+n: 3 · mean: 0.952 · min: 0.938 · max: 0.972 · sd: 0.018 · mean_prev: 0.937 · sd_prev: 0.003 · spread: 0.018 · delta: 0.015 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.975 · C2 0.960 · C3 0.930 · C4 0.963 · C5 0.965 · C6 0.967 · C7 0.865
+Verified findings: three defects in the check procedure, in the post-final edit below.
+Decision: STOP-CONVERGED stays from round 2.
+
+Fix brief, post-final:
+1. US-003 asks that the tested commit equals the branch head. The evidence commit then moves the head (R3-G3).
+2. The init script can run before the `<html>` element exists, so an observer on that element fails (R3-G2). The observer goes on `document` with `subtree: true` and `attributeFilter: ["class"]`.
+3. US-002 does not name the server for its rows (R3-G1). It is `npm run start` after `npm run build`.

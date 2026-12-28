@@ -1,0 +1,16 @@
+grader: R4-G1
+score: 0.962
+C1: 0.970 — Both outcomes, the build decision (O1), all D-IDs, and the non-goals are present and match target.md. The D1 row shortens the expected result, and the CI part of D10 maps to a "Close" step that is not a story.
+C2: 0.970 — F1 to F6 are cited, and every citation checked was accurate. F1 confirms the issue comment and F2 corrects it. The contrast claim gives no computed ratio, and the drawer-layer risk cites only the menu's side.
+C3: 0.985 — A fourth radio option is selected with reasons, and two other shapes are rejected. The fourth-state objection is answered, and the States table gives every `aria-checked` value and closed name in all four modes. The rejections are one sentence each.
+C4: 0.970 — Same tab, reload, legacy key, second tab, blocked storage, full clear, and the docs switch each have a mechanism. A storage event that reaches a second tab before its listener is attached is not addressed.
+C5: 0.980 — Exact copy with both inputs, always visible below the label, exposed through `aria-describedby`, and built from the hour constants with a literal test. The hour formatting is only implied by the literal.
+C6: 0.940 — Files, signatures, ordered return steps, and failure paths are given. The worker must still infer the hour formatting, the narrowing of the radio `string` value to `ThemeMode`, and which value replaces `theme` in the menu's `value`.
+C7: 0.950 — O1 is separated from A1 to A7, options and reasons are given, and no question is open. O1 has no reason beyond the fact of the decision, and A7 joins two questions in one row.
+C8: 0.940 — M1 and M2 show the open menu in Automatic and Dark modes with the copy, PROPOSAL labels, and files, and they agree with the design. M3 is text only, and the last M2 menu replaces the copy with a placeholder.
+C9: 0.860 — Each decision has one place, but the Target items table and the story criteria restate results that the States and proof tables hold. The provider contract cell, the stage 2 second-tab paragraph, and the 13-row proof table are dense for an operator.
+top_gaps:
+1. C9 — D-ID results are restated across Target items, the story criteria, the States table, and the proof table, and the provider contract and second-tab text are dense.
+2. C6 — The control stage does not state how `ModeToggle` binds `mode` and `chooseMode` to the radio group (value and type narrowing), and the hour formatting is left to the literal.
+3. C4 — There is no stated behavior for a removal event that reaches a second tab before the capture listener is attached.
+citation_errors: none

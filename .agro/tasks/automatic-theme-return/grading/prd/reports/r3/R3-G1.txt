@@ -1,0 +1,14 @@
+grader: R3-G1
+score: 0.938
+C1: 0.970 — Every one of D1 to D10 has a named criterion or browser row, and the non-goals match `target.md`. The two-tab case (D3) is proved from a Light start only.
+C2: 0.950 — More than 10 code citations and the L1 to L10 excerpts checked out as accurate. A few minor claims have no citation, such as the docs drawer at 414 px and the statement that the issue objects to a fourth state.
+C3: 0.900 — Criteria are nearly all binary, with controlled hour and device, fail-first unit tests, and the Hand named for heavy commands. Four screenshots need visual judgment. US-002 runs row B2 without naming the server command, and tab 2 inheriting the init script and device setting is asserted without evidence.
+C4: 0.960 — Each file has one owner, and signatures, state table, ordered return steps, legacy keys, second tab, blocked storage, and story dependencies are all given. The final `ThemeProvider` composition and the `ModeToggle` label logic are in prose spread over several sections.
+C5: 0.950 — No dependency, test framework, or CI step is added, and larger and smaller alternatives are rejected with reasons. The fixed `w-64` menu width has no stated need.
+C6: 0.950 — The operator decision is separate from 11 advisor decisions that have reasons, and no question is reopened. Some design choices (menu width, ARIA wiring, text color) sit outside the decision list.
+C7: 0.850 — The text is dense but navigable. The return order, listener behavior, and unchanged behaviors appear in both Interface Integration Points and Architectural Decisions, and "Selected approach: decisions 1 to 11" adds nothing.
+top_gaps:
+1. C3 — The screenshot criteria rest on visual judgment, US-002 does not say which server command serves row B2, and row B6 assumes without evidence that a new tab inherits the init script and device setting.
+2. C7 — The return steps, the tab listener, and the "no change until a reload" behaviors are split or repeated between Interface Integration Points and Architectural Decisions.
+3. C4 — The final `ThemeProvider` and `ModeToggle` composition must be assembled from the interface table, the Theme menu bullets, and decision 2.
+citation_errors: none

@@ -168,3 +168,23 @@ Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
 Growth allowed: defects 1 to 5.
 Result: defects 1 to 5 done. The worker also corrected the lead of the Findings table, the device setting at the start of the rows, and the citations of decision A6. Commit `6e6d1d4067b4794cab20b305a607fd2409a467cd`. Accepted.
 Words: 5549 → 5938. The growth is in defects 1 to 5. ste-check exit: 0 on the added prose.
+
+## Round 4 (rubric v1, scores only)
+
+Artifact: `.agro/tasks/automatic-theme-return/grading/spec/index.html@0755300f02a2c8a0886939a1edad528cebf5f4ec`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: the correctness fix
+Graders so far: 15
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R4-G1 | 1 | 0.962 |
+| R4-G2 | 1 | 0.957 |
+| R4-G3 | 1 | 0.959 |
+
+n: 3 · mean: 0.959 · min: 0.957 · max: 0.962 · sd: 0.003 · mean_prev: 0.953 · sd_prev: 0.003 · spread: 0.003 · delta: 0.006 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.977 · C2 0.963 · C3 0.982 · C4 0.970 · C5 0.977 · C6 0.933 · C7 0.953 · C8 0.930 · C9 0.853
+Verified findings: none is a defect
+Decision: STOP-CONVERGED stays from round 3. A round after a correctness fix records its scores only.
