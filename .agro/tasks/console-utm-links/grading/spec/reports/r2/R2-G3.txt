@@ -1,0 +1,15 @@
+grader: R2-G3
+score: 0.954
+C1: 0.970 — The outcome, non-goals, and all of D1 to D8 are present with no contradiction of `target.md`. The PR-check half of D8 has no story and is assigned to an advisor task criterion.
+C2: 0.930 — More than 20 citations checked, all accurate. The claim that closed FAQ answers, closed menus, and the consent banner are absent from the HTML has no citation, and D4 depends on it.
+C3: 0.970 — `git grep` at `6372153` finds no missing link location, and untagged URLs have reasons. The page does not say that the `src/data/faqs.ts:99` text also appears untagged in the FAQPage JSON-LD (`src/lib/schema.ts:193`).
+C4: 0.985 — All 4 decisions have 2 or 3 options, consequences, and a reasoned recommendation. Example values cover all four page types, advisor decisions are separate, and the Console's current non-use of the tags is stated. The rename cost of O1 option A is stated but not weighed in the recommendation.
+C5: 0.950 — Exact signatures, tag rule, edge cases, failure paths, and a change for each location. The sidebar item is described only as copied library classes, with no exact markup. The source of the "before" sidebar screenshot is not stated.
+C6: 1.000 — Before and after `href` values for a shared link, a page button, a query link, and a fragment link, each with a `PROPOSAL` label and files.
+C7: 0.980 — Titles, descriptions, and criteria match `prd.md` and `prd.json` exactly; files and dependencies match `prd.json`, and both stories are backlog. `prd.md` itself lists no files or dependencies. Stage 2 has the advisor run the checks, while the board assigns US-002 to worker-2.
+C8: 0.800 — Each decision is in one place. The guard test recurs in the contract, States, Risks, and location tables, mock files are listed twice, and the `consoleCampaign` cell buries the rule under a long 404 digression.
+top_gaps:
+1. C8 — Repeated guard-test and mock-file facts, and an overloaded `consoleCampaign` contract cell that mixes the rule with 404-page reasoning.
+2. C2 — No file and line citation for the claim that closed FAQ answers, closed menus, and the consent banner are absent from the served HTML (for example, `src/sections/FAQSection.tsx:227-228` for the FAQ).
+3. C5 — The custom sidebar item has no exact markup, and the page does not say which build supplies the "before" sidebar screenshot.
+citation_errors: none

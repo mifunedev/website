@@ -81,3 +81,40 @@ Growth allowed: Y1, Y2, and Y4 need new facts. Cut Y5 repetition.
 Advisor design decision for Y1: `DocsLink` always renders `fumadocs-core/link` with the result of `consoleLinkUrl`. The sidebar item uses `DocsLink`.
 Result: Y1 to Y7, X1, and X2 done in pages commit `f9755b6` and website commit `de8c275`. No skipped finding. For Y4 the repository has no `not-found` file, so the page cites the file list and the root layout. The advisor inspected both diffs and accepted the fix.
 Words: 5131 → 5304. The growth is the new Y1, Y2, and Y4 facts. ste-check exit: not applicable (HTML).
+
+## Round 2 (rubric v1)
+
+Artifact: `console-utm-links/index.html@f9755b6`. Rubric: v1 at `32adf3a`. External evidence: `de8c275`.
+Personas: none
+Edits since the previous round: fix round 2 (Y1 to Y7, X1)
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.956 |
+| R2-G2 | 1 | 0.964 |
+| R2-G3 | 1 | 0.954 |
+
+n: 3 · mean: 0.958 · min: 0.954 · max: 0.964 · sd: 0.005 · mean_prev: 0.944 · sd_prev: 0.006 · spread: 0.006 · delta: 0.014 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.975 · C2 0.947 · C3 0.973 · C4 0.975 · C5 0.940 · C6 0.993 · C7 0.993 · C8 0.837
+First-gap counts: C8 2/3, C5 1/3
+Top gaps: C8 (0.011), C5 (0.008), C2 (0.008)
+Verified findings:
+
+- Z1 (C8) The `consoleCampaign` cell holds the 404 reasoning. Mock files appear twice.
+- Z2 (C2) The claim that closed parts are absent from the HTML has no citation — `src/sections/FAQSection.tsx:227-228` for the FAQ.
+- Z3 (C5) The page gives no markup for the sidebar item and no source for the "before" screenshot.
+- Z4 (C5) The guard pattern misses an `<a>` with another attribute before `href`. The pattern `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/` also gives 8 matches in 7 files at `6372153` (advisor run).
+- Z5 (C3) The FAQ text also appears in the FAQPage JSON-LD — `src/lib/schema.ts:193-204`. The link data omits `src/config/pricing-copy.ts:431` and `src/components/pricing/CompareTable.tsx:235`.
+- Z6 (C4) O2 option C and O3 option B do not name the D-IDs that change. O1 option A does not weigh the rename cost.
+
+Rejected findings: "US-002 names worker-2 but the advisor runs the checks" — the page states the split: the advisor runs each check, and the worker writes the record.
+Rubric review: no learned criterion. v1 stays.
+Decision: continue
+
+Fix brief, round 3: rubric v1. Targets: C8, C5, C2, C3, C4.
+Verified findings: Z1 to Z6.
+Owned write path: `console-utm-links/index.html` in the pages worktree.
+Growth allowed: Z3 markup, Z5 rows, Z6 D-IDs. Cut Z1 repetition.
