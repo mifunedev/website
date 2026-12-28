@@ -1,0 +1,39 @@
+# Grades: theme-script-test spec page
+
+Artifact: `theme-script-test/index.html` in `ryaneggz/pages`, branch `task/58-theme-script-test`. Council: 3 graders × 1 batch.
+
+## Round 0 (rubric v1)
+
+Artifact: `theme-script-test/index.html@3e0981512b6b60cdf8ff0fc962c1f2e6dce5e3fb`. Rubric: v1 at `6c8907ddd5e2cdb98f4767b7408d8afc532e73c5`.
+Personas: none
+Edits since the previous round: none (baseline)
+Graders so far: 3
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0-G1 | 1 | 0.922 |
+| R0-G2 | 1 | 0.935 |
+| R0-G3 | 1 | 0.913 |
+
+n: 3 · mean: 0.923 · min: 0.913 · max: 0.935 · sd: 0.011
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.963 · C2 0.890 · C3 0.937 · C4 0.880 · C5 0.963 · C6 0.943 · C7 0.910 · C8 0.963 · C9 0.850
+First-gap counts: C2 2/3, C4 1/3
+Top gaps: C2 (0.018), C4 (0.017), C3 (0.010), C9 (0.009), C7 (0.007)
+Verified findings:
+- The edges n2→n4 and n4→n3 contradict the stated inputs of n2 and n3. Source: `DESIGN.nodes`.
+- F7 omits the inner catch. `src/lib/time-of-day-theme.ts:38` hides a `localStorage` error, and the script continues with zero writes. S5 and S6 control that case.
+- No group asserts the zero writes of S7 to S9.
+- The literal attribute column conflicts with the comparison to the applied theme, and with the claim that B1 fails one group.
+- The PR 54 claims have no source. Source: commit `8bfe415`, which removes `s.setItem(A,t);s.setItem(K,t);`.
+- US-001 names a Test Plan that `prd.md` did not have. `prd.md` had no files and no dependencies. The advisor added these to `prd.md`.
+Rejected findings: "issue 86 has no citation": the exclusion comes from the operator request, and is not a claim about current code.
+Process note: R0-G3 redirected one `git show` output to a scratch file outside both repositories. No repository file changed.
+Rubric judgment: no new version. Each finding maps to an existing criterion.
+Decision: continue
+
+Fix brief, round 1: rubric v1. Targets: C2, C4, C3, C9, C7, C6.
+Verified findings: the list above, plus plain-text state names in the mocks where a link to `#design-states` is possible.
+Owned write path: `theme-script-test/index.html` and the snapshot `.agro/tasks/theme-script-test/prd.md` in the pages worktree.
+Growth allowed: the inner-catch case, the PR 54 source, and the S7 to S9 assertion.

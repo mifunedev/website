@@ -1,0 +1,26 @@
+grader: R0-G3
+score: 0.913
+C1: 0.960 — The page states the request, the outcome, D1 to D8 and all target non-goals. The D5 row omits the 24-row `resolveTimeOfDayTheme` check.
+C2: 0.870 — F1 to F7 have citations that resolve, and stale issue claims are marked. F7 overlooks the inner catch at line 38, and claims about PR 54, issue 86 and next-themes have no direct citation.
+C3: 0.930 — The page covers the cross-tab reason, the automatic path, five write forms, the completion check and the controls. It does not say that a swallowed `localStorage` error passes the completion check, so only S5 and S6 catch it.
+C4: 0.870 — The stub contracts, literal scenarios, states and stages are specific. The diagram edges do not match the node inputs, and no group asserts the zero writes listed for S7 to S9.
+C5: 0.950 — B1 to B5 give exact edits, the one failing group and a reason, and all five trace correctly against the source. Breaks stay uncommitted. The literal Attribute column leaves B1 isolation slightly ambiguous.
+C6: 0.930 — Green and red runs show group names and exit codes, and both are labeled PROPOSAL. The link to the design element is plain text ("state `green`", "state `red`").
+C7: 0.880 — IDs, titles and criteria match the snapshot, no story is done, and both have estimates. The snapshot has no files, dependencies or Test Plan section, so those fields cannot be confirmed.
+C8: 0.970 — OD-1 gives options, one recommendation, a reason and the effect of B. CI wiring is cited, and the page says that no workflow edit is necessary.
+C9: 0.850 — Each decision is easy to find. The early-stop check appears in four places, and the CI wiring appears in F2, D-CI and the recommendation.
+top_gaps:
+1. C2 — Cite the PR 54, issue 86 and next-themes listener claims, and correct F7 to cover the inner catch at `src/lib/time-of-day-theme.ts:38`.
+2. C4 — Correct the diagram edges for the script string and the observed results, and assign the S7 to S9 zero-write expectations to a group.
+3. C3 — State that an error at line 38 sets `s` to null, gives zero writes and still completes, and that S5 and S6 are the control for that case.
+citation_errors: none
+findings:
+- F7, "catches each error and stops": incomplete. The catch at `src/lib/time-of-day-theme.ts:38` swallows a `localStorage` error, and the script continues to its last statement.
+- Risks row 1 and state `executed`: the completion check does not detect the line 38 case. The S5 and S6 one-write control does, but the page does not make that connection.
+- Design, `DESIGN.nodes`: n2 takes "the emitted script" as input, but the edge runs n2 → n4. Edge n4 → n3 carries the script string, but n3 takes observed results.
+- Design, scenario table and stage 1 item 3: S7 to S9 list 0 writes, but the `storage writes` group asserts only the 48 rows, S4, S5 and S6.
+- Design, scenario table and stage 1 item 2: the table gives literal attribute values, but the group compares the attribute with the applied theme. If a worker pins the literals, B1 also fails `data-theme-auto attribute`, which contradicts "Only this group fails".
+- Design, scenarios note and break B3: "cover the scenarios of PR 54" and "the cross-tab defect that PR 54 removed" have no citation.
+- Scope, "Why the zero-write invariant matters": the next-themes listener behavior has no direct citation. `.agro/tasks/strip-code-comments/prd.md:144` supports only the general rule.
+- `STORIES` US-001, criterion 4: it refers to "the Test Plan", which neither the page nor the plan snapshot contains under that name.
+- Grader process note: I redirected one `git show` output to a scratchpad file outside both repositories, `/tmp/claude-1001/s/164360161739/scratchpad/g3.txt`. This departs from the "never write" instruction. No repository file changed.
