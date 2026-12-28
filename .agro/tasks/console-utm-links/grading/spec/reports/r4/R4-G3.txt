@@ -1,0 +1,15 @@
+grader: R4-G3
+score: 0.972
+C1: 0.970 — The outcome, all D-IDs and the non-goals are stated, and nothing contradicts `target.md`. The PR-check half of D8 maps to an advisor task criterion, not to a story.
+C2: 0.970 — More than 25 citations checked at `6372153` and in the committed evidence are accurate. The 404-page behavior (only the consent banner shows) is an inference from the cited layout lines, and the claim that the worktree resolves packages from the parent clone has no citation.
+C3: 0.980 — `git grep` finds no missing render location: shared button and callers, FAQ rule and data, Markdown, docs body and sidebar, legal links, consent banner and unused button are all listed. Untagged URLs have reasons. The pinned URLs in test files are mentioned only generically.
+C4: 0.990 — O1 to O4 match `operator-decisions.md`, each with a consequence and rejected options. Example values cover home, nested, blog and docs pages. Advisor decisions are separate, the Console's current non-use of the tags is cited, and approval is stated as open.
+C5: 0.970 — The page gives exact signatures, the tag rule, edge cases, the guard regex, the sidebar code, a change for each location, and failure paths. The mechanism for D3 (comparing each link to its page) and the handling of a null pathname are not specified.
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, a page button, a query link and a fragment link, each with a `PROPOSAL` label and its files.
+C7: 1.000 — IDs, titles, criteria, files and dependencies match `prd.md` and `prd.json`. Both stories are backlog, and `passes` is false.
+C8: 0.870 — Each decision has one home, but the prerequisite and risk cells are dense. The guard test, D2/D4 coverage and failure handling recur across Risks, Contract, States and Stages.
+top_gaps:
+1. C8 — Long multi-sentence risk cells and repeated guard and failure facts slow an approval read.
+2. C1 — The PR-check part of D8 has no owning story; it is only an advisor task criterion.
+3. C2 — The 404-page rendering claim and the parent-folder package resolution claim are inferred, not directly evidenced.
+citation_errors: none

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import AgroBrandBar from "@/components/brand/AgroBrandBar";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import TopNavBar from "@/components/nav/TopNavBar";
 import AlwaysOnMathExplainer from "@/components/pricing/AlwaysOnMathExplainer";
@@ -165,7 +166,7 @@ function PolicyLinkAnchor({
   className?: string;
 }) {
   return (
-    <a
+    <ConsoleLink
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -174,7 +175,7 @@ function PolicyLinkAnchor({
       {link.label}
       <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    </ConsoleLink>
   );
 }
 
@@ -246,7 +247,7 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
         </ul>
       </div>
 
-      <a
+      <ConsoleLink
         href={OFFERING_URLS.cloud}
         target="_blank"
         rel="noopener noreferrer"
@@ -259,7 +260,7 @@ function PlanCardArticle({ plan }: { plan: PlanCard }) {
         {plan.cta}
         <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
         <span className="sr-only">(opens in a new tab)</span>
-      </a>
+      </ConsoleLink>
     </article>
   );
 }

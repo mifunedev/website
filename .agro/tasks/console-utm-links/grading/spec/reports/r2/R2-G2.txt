@@ -1,0 +1,15 @@
+grader: R2-G2
+score: 0.964
+C1: 0.990 — The outcome, all non-goals, and D1 to D8 each mapped to a story are present. Nothing contradicts `target.md`. The PR check in D8 belongs to the advisor instead of a story, and the page says so.
+C2: 0.960 — I checked more than 25 citations against `6372153` and the committed evidence files, and all are accurate. The 0-of-174 count and the guard count of 8 matches in 7 files also hold. A few supporting statements have no direct citation: closed FAQ and menu links are absent from the HTML, and Next.js renders its built-in 404 page.
+C3: 0.980 — `git grep` finds no missing render location. Shared components, FAQ data, Markdown, docs navigation, legal links, and the unused Register button are all listed. Each untagged URL has a reason. The data path of the factory-band button (`src/config/pricing-copy.ts:431`) and the compare URL source (`src/components/pricing/CompareTable.tsx:235`) are not listed.
+C4: 0.970 — All 4 decisions have options, consequences, and one reasoned recommendation. Example values cover home, nested, blog, and docs pages. Advisor decisions are separate, and F6 states what the Console does today. O2 option C and O3 option B do not say which non-goal or D-ID they would change, although O4 option B does.
+C5: 0.930 — The page gives exact signatures, the tag rule, edge cases, a change for each location, and a failure path for each stage. The guard regex matches only when `href` is the first attribute, which is narrower than the story criterion. The D3 comparison method and the exact sidebar item markup are left to the worker.
+C6: 1.000 — Before and after `href` values cover a shared link, a page button, a query link, and a fragment link. Each has a `PROPOSAL` label and its files.
+C7: 1.000 — Story IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json`. Both stories are backlog with `passes: false`.
+C8: 0.860 — Each decision has one place and cross-references limit repetition. The `consoleCampaign` cell holds a long 404 digression, and kept query, kept fragment, and guard-test facts recur across Scope, Contract, States, and stories.
+top_gaps:
+1. C5 — The guard regex misses a raw `<a>` whose `href` is not the first attribute, although the criterion covers any such `href`. The D3 comparison and the sidebar item markup are not specified.
+2. C8 — The 404 analysis inside the `consoleCampaign` contract cell is dense, and preservation and guard facts repeat across sections.
+3. C2 — A few supporting behavior claims (closed FAQ and menu links absent from the HTML, the built-in 404 rendering) have no direct citation.
+citation_errors: none

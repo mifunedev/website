@@ -1,0 +1,16 @@
+grader: R1-G3
+score: 0.957
+C1: 1.000 — D1 to D8 each have a story or task criterion that names the D-ID, and Out of Scope matches the `target.md` non-goals.
+C2: 0.930 — More than 20 citations checked and all accurate. The claim the design rests on, that `usePathname()` puts the page path in the prerendered HTML, has no citation and no proposal label.
+C3: 0.920 — Nearly every criterion has a command and one expected result, and the plan states the fail-first test and the 8-to-0 guard count (8 matches in 7 files reproduced). The D5 checks give no expression for the compare link, the terms link, or the `checkout_start` event. The D4 expression checks only that `utm_campaign` is present, not that it is the correct page value.
+C4: 0.980 — `git grep` finds no missing Console link renderer or source-reading test. US-001 owns every source file and the US-002 dependency is stated. Pass-through files (`CTASection`, `HeroSection`, `ConsoleFactorySection`, `FleetCalculator`, blog, compare) are covered only by an 11-line count, not by name.
+C5: 0.950 — No dependency, test framework, or CI step, and the alternatives are rejected with reasons. The need for a second component, `DocsLink`, is only implied, and the unused `RegisterButton` is edited to keep the guard free of exceptions.
+C6: 1.000 — All 4 operator decisions are recorded with the selected answer and the rejected options. The tag rule and the stories follow them, and only plan approval and real prerequisites stay open.
+C7: 0.870 — Each decision is in one place, but some table cells are very dense. Design Principles and Out of Scope repeat the no-exception, no-dependency, and tag-limit statements.
+top_gaps:
+1. C3 — D5 has no executable expression or exact read method for the link data and the `checkout_start` event, and the D4 expression accepts any non-empty `utm_campaign` on browser-only links.
+2. C2 — The claim that a client component reads the correct page path at prerender, which D2 and D3 depend on, has no citation and is not labeled a proposal.
+3. C7 — Dense integration-table cells (the docs sidebar row, the `ConsoleLink`/`DocsLink` row) and restated scope limits slow the reader.
+citation_errors: none
+
+Note: a hook denied one of my read commands because its inline script read an environment variable. I removed that read and reran the check with `git show` and `grep`, so no check was skipped.

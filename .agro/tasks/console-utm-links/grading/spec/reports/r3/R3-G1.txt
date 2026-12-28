@@ -1,0 +1,15 @@
+grader: R3-G1
+score: 0.960
+C1: 0.960 — The page states the outcome, maps D1 to D8, and lists the non-goals with no contradiction of `target.md`. The PR-check half of D8 has no story, and D2 and D3 appear by title only, without their commands or expected output.
+C2: 0.960 — I checked more than 25 citations (config, nav, footer, consent, FAQ, docs, schema, `external.md`, `inventory.md`) and all hold. The guard count of 8 matches in 7 files reproduces. The statement that the built-in 404 page shows only the consent banner is partly inference from a file listing.
+C3: 0.980 — `git grep` at `6372153` finds no missing render location. Shared components, FAQ data, Markdown, docs navigation, legal links, the unused button, and the 404 page are all listed. Each untagged URL has a reason.
+C4: 0.980 — All 4 decisions have 2 or 3 options, consequences, a reasoned recommendation, and the effect on stories and D-IDs. Example values cover all four page types. Advisor decisions are separate, and F6 states that the Console ignores the tags today.
+C5: 0.940 — The page gives exact signatures, the tag rule, edge cases, sidebar code, a guard regex, failure paths, and a change for each location. The D3 comparison and the test cases for replaced tags or unparsable values are left to the worker.
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, a page button, a query link, and a fragment link. Each has a `PROPOSAL` label and its files.
+C7: 0.980 — IDs, titles, stories, criteria, files, and dependencies match `prd.md` and `prd.json`, and both stories are backlog. The worker names and minute estimates have no source in the plan.
+C8: 0.850 — Each decision has one place and the tables are easy to scan. The page is dense: long table cells, the sidebar change spread over three panels, and failure paths split across nodes, states, and stages.
+top_gaps:
+1. C8 — Dense cells and repeated mechanism facts (the sidebar in Risks, its own panel, and the location table; failure paths in nodes, states, and stages) slow an operator read.
+2. C5 — The page gives no form for the D3 mismatch check, and the story criteria name no test case for replacing an existing UTM value or for a missing or unparsable `href`, although the contract defines both.
+3. C1 — The D8 PR check belongs to no story, and the D2 and D3 pass conditions need a read of `target.md`, which the page does not link.
+citation_errors: none

@@ -1,0 +1,15 @@
+grader: R4-G2
+score: 0.966
+C1: 0.970 — The outcome, non-goals and D1 to D8 map are present and match `target.md`. The PR-check half of D8 belongs to no story; it is a task criterion that the advisor checks.
+C2: 0.970 — I checked more than 40 citations, and all support their claims. The counts also reproduce: 174 links over 68 pages, each page-group subtotal, and 8 guard matches in 7 files. The claim that Node finds the packages through the parent folder has no citation; the page defers it to an import check.
+C3: 0.990 — `git grep` at `6372153` finds no missing render location. Shared components, FAQ data, posts, docs Markdown, docs sidebar, legal links, the unused `RegisterButton` and the 404 page are all listed. Each untagged URL has a reason. The indirect data chains (`alwaysOn.cta`, `buyCreditLink`) are only partly explained.
+C4: 0.990 — O1 to O4 match `operator-decisions.md`, each with a consequence and rejected options. All four example types are present. Advisor decisions are separate, current Console behavior is stated, and plan approval is shown as open.
+C5: 0.960 — The tag rule, signatures, edge cases, sidebar snippet, per-location changes and failure paths are explicit. The 64-character limit has no unit test and relies on D2, which covers prerendered pages only. The guard regex catches only a direct `OFFERING_URLS` href.
+C6: 0.940 — Before and after values cover a shared link, a page button, a query and a fragment, each with a `PROPOSAL` label and files. All four file lists omit `src/lib/analytics-events.ts`, which holds the tag rule that the mocks realize.
+C7: 1.000 — IDs, titles, descriptions, criteria, files and dependencies match `prd.md` and `prd.json` in the snapshot. Both stories are backlog with `passes: false`.
+C8: 0.840 — Each decision is in one place. The Risks prerequisite cells and the location table are dense, and the guard, D2/D4 coverage and sidebar facts recur across Risks, Contract, Locations and States.
+top_gaps:
+1. C8 — The US-001 prerequisite row packs sign-in history, install rules, package resolution and the Hand restriction into one cell. Guard and sidebar facts repeat across several panels.
+2. C5 — No unit test covers the 64-character campaign limit. The guard misses raw anchors that take a Console URL from other data, such as `item.href` or `link.href`, so those depend on D2 and D4.
+3. C1 — The PR-check part of D8 maps to no story, only to an advisor task criterion.
+citation_errors: none

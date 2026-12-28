@@ -1,0 +1,15 @@
+grader: R0-G3
+score: 0.926
+C1: 0.960 — The page states the outcome, maps D1 to D8 to stories, and lists the non-goals without contradicting `target.md`. The green PR check of D8 is mapped to US-001, but no US-001 criterion covers it.
+C2: 0.850 — More than 15 website citations checked, all accurate. The Console claims (F6, F7) give no file and line range. The claims that the docs library takes only a fixed URL (the basis for the custom sidebar item) and that existing tests pin the config values have no citation.
+C3: 0.940 — `git grep` finds no missing render location, and each untagged URL has a reason. The FAQ data entries (`FAQSection.tsx:32,68,83,106,116,117`) and the pricing policy-link data (`pricing/page.tsx:120,125`) appear only through their render sites.
+C4: 0.960 — All 4 decisions have options, consequences, and one recommendation with a reason. All four example campaign values are present, advisor decisions are separate, and today's Console behavior is stated. O4 option B does not say that it changes D6.
+C5: 0.920 — The page gives exact functions, a component, a tag rule, edge cases, stage failure paths, and a change for each location. It does not define behavior for a missing or malformed `href`, or for a `utm_*` value already on a URL. It also does not say how the guard test detects a raw `<a>`.
+C6: 1.000 — Four `PROPOSAL` mocks show before and after `href` values for a shared link, a page button, a query link, and a fragment link, each with its files.
+C7: 0.970 — IDs, titles, criteria, files, dependencies, and backlog status match the snapshot. The page shows both stories as P1, but `prd.json` has priority 1 and 2.
+C8: 0.800 — Each decision is easy to find in one place. Root cause repeats F2 and F4, A3 repeats the unchanged-URL table, and the mock index table repeats the mock cards.
+top_gaps:
+1. C2 — F6, F7, and the docs-library limit support decisions but have no checkable file and line citation.
+2. C8 — Root cause, A3, and the mock index table restate facts that other sections already give.
+3. C5 — Behavior for a missing or malformed `href` and for existing `utm_*` values is not stated, and the guard-test detection method is left to the worker.
+citation_errors: none

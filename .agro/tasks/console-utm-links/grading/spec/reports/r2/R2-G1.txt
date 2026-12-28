@@ -1,0 +1,15 @@
+grader: R2-G1
+score: 0.956
+C1: 0.965 — The page states the outcome, maps D1 to D8, and lists the non-goals with no contradiction of `target.md`. The PR-check half of D8 belongs to no story; the page assigns it to the advisor.
+C2: 0.950 — More than 20 citations checked, including the guard count (8 matches in 7 files) and the link counts (174 links, 68 pages), and all are accurate. A few supporting claims have no citation: links in closed FAQ answers and menus are absent from the HTML, and some docs are synced from AGRO. The page cites `evidence/*.md` with no commit SHA.
+C3: 0.970 — `git grep` at `6372153` finds no missing render location. Shared components, FAQ data, Markdown, the docs sidebar, legal links, and the unused button are all listed, and each untagged URL has a reason. The factory band `cta` source (`src/config/pricing-copy.ts:431`) is not named in the data row.
+C4: 0.970 — All 4 decisions have 2 or 3 options, consequences, and a reasoned recommendation. The scheme has home, nested, blog, and docs examples. Advisor decisions are separate, and F6 states that the Console ignores the tags today. The reporting cost of O1 option A, one value per page, is not stated.
+C5: 0.940 — The page gives exact signatures, the tag rule, edge cases, failure paths, and a change for each location. The sidebar item classes are only in external evidence, and the guard regex catches only a raw `<a>` whose first attribute is a direct `OFFERING_URLS` entry.
+C6: 0.980 — M1 to M4 show before and after `href` values for a shared link, a page button, a query link, and a fragment link, each with a `PROPOSAL` label and files. The summary table shortens the file paths.
+C7: 1.000 — Story IDs, titles, criteria, files, and dependencies match the snapshot `prd.md` and `prd.json`. Both stories are backlog, and `passes` is false.
+C8: 0.850 — Each decision is in one place, but table cells are dense. F2 to F5 repeat source ranges that the location table lists again, and the 404 reasoning sits inside a function contract cell.
+top_gaps:
+1. C8 — Findings F2 to F5 and the location table repeat the same source ranges, and long contract and risk cells slow an approval read.
+2. C5 — The worker must open external evidence to get the sidebar classes, and the guard test does not cover data-driven links or a raw `<a>` with another attribute before `href`.
+3. C2 — Some supporting current-state claims have no citation, and the `evidence/*.md` citations give no commit SHA.
+citation_errors: none

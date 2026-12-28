@@ -1,0 +1,14 @@
+grader: R2-G3
+score: 0.967
+C1: 1.000 — Each of D1 to D8 has a named story or task criterion (D1, D6, D7 and D8 in US-001; D2 to D5 in US-002; D8 again in the task criteria), and the non-goals match `target.md`.
+C2: 0.960 — I checked more than 20 citations and found them accurate, including the counts of 11, 7, and 8 matches in 7 files. The claim that Next.js prerenders the home page with the path `/index` is an inference from live-site output, not direct proof. The claim that all other Console URLs in `content` and `posts` are inline code or `curl` has no citation of its own.
+C3: 0.950 — Criteria name commands or expressions with one expected result, and the plan says the new cases fail before the change. Two US-002 record criteria (screenshots exist, `manual-review.md` holds the outputs) prove only that a file exists. The prerequisite "one import check" names no command and no expected output.
+C4: 0.980 — `git grep` at `6372153` finds no missing render file or pinning test, US-001 owns each edited file, and the US-002 dependency is stated. The files that use `ConsoleStartButton` are covered only by a line count and are not listed by name.
+C5: 0.950 — There is no dependency, framework, or CI step, and each addition has a reason with the main alternatives rejected. The plan does not explain why a tested helper with inline `usePathname` calls in the existing client components is not enough.
+C6: 1.000 — All 4 operator decisions are recorded with the selected answer and the rejected options, the stories and tag rule follow them, and only real prerequisites remain open.
+C7: 0.850 — Each decision has one clear place. The campaign rule is restated in prose and in two scripts, the two D5 link expressions are almost identical, and the package prerequisite is one dense paragraph.
+top_gaps:
+1. C3 — The package-path import check has no exact command or expected result, and the screenshot criterion proves only that the files exist.
+2. C7 — The campaign normalization and the D5 link expressions are repeated, and the packages prerequisite puts many facts in one paragraph.
+3. C2 — The `/index` prerender claim is inferred from indirect live-site output, and the "inline code or a `curl` command" claim has no file and line citation.
+citation_errors: none

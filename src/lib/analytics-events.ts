@@ -3,9 +3,12 @@ import {
   readAnalyticsConsent,
   type ConsentStorage,
 } from "./analytics-consent.ts";
+import { OFFERING_URLS } from "../config/offerings.ts";
 
 export const CHECKOUT_SOURCE = "compare";
 export const SCENARIO_PARAM_PATTERN = /^[a-z0-9-]+$/;
+
+const CONSOLE_HOST = new URL(OFFERING_URLS.cloud).host;
 
 export type AnalyticsEventParams = {
   comparison_view: { scenario_id: string };
@@ -65,4 +68,40 @@ export function checkoutUrl(consoleUrl: string, scenarioId: string): string {
     url.searchParams.set("scenario", scenarioId);
   }
   return url.toString();
+}
+
+export function consoleCampaign(pathname: string): string {
+  const campaign = pathname
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return campaign === "" || campaign === "index" ? "home" : campaign;
+}
+
+function parseUrl(href: string): URL | null {
+  try {
+    return new URL(href);
+  } catch {
+    return null;
+  }
+}
+
+export function consoleLinkUrl(
+  href: string | undefined,
+  pathname: string,
+): string | undefined {
+  if (href === undefined) return href;
+  const url = parseUrl(href);
+  if (url?.host !== CONSOLE_HOST) return href;
+
+  const tags = {
+    utm_source: "mifune.dev",
+    utm_medium: "website",
+    utm_campaign: consoleCampaign(pathname),
+  };
+  for (const [name, value] of Object.entries(tags)) {
+    url.searchParams.delete(name);
+    url.searchParams.append(name, value);
+  }
+  return url.href;
 }

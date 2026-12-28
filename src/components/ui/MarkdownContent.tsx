@@ -13,6 +13,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeRaw from "rehype-raw";
 import rehypeHighlight from "rehype-highlight";
 import remarkGfm from "remark-gfm";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import { MermaidDiagram } from "./MermaidDiagram";
 import type { Components } from "react-markdown";
 
@@ -222,7 +223,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
     },
     a({ className, children, ...props }) {
       return (
-        <a
+        <ConsoleLink
           {...props}
           className={[
             "rounded-xs text-oh-accent underline-offset-4 transition-colors hover:text-oh-accent/80 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus motion-reduce:transition-none",
@@ -232,7 +233,7 @@ export function MarkdownContent({ content }: MarkdownContentProps) {
             .join(" ")}
         >
           {children}
-        </a>
+        </ConsoleLink>
       );
     },
   };

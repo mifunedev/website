@@ -1,0 +1,14 @@
+grader: R0-G3
+score: 0.890
+C1: 0.980 — D1 to D8 each have a named story or task criterion, and the non-goals match `target.md`; the raw-link guard sees only direct `OFFERING_URLS` hrefs, so the other link forms rely on the US-002 checks.
+C2: 0.850 — More than 20 citations checked and accurate (8 raw matches in 7 files, 11 button uses, 7 Markdown links, 174 links over 68 pages); "The issue 58 task edits that file" supports a placement decision with no citation, and one test range runs one line past the end of the file.
+C3: 0.850 — Almost all criteria name a command and one result, and the plan says the new tests fail first; the sidebar-style criterion compares with the live site by screenshot and gives no expected values, and the browser checks give no script or link-count floor.
+C4: 0.870 — `git grep` finds no missing render file, and US-001 owns every file once; the plan never states that US-002 depends on US-001, and it does not mention the source-reading tests on edited files (`src/config/pricing-copy.test.ts:539-551`, `src/config/monthly-plans-guard.test.ts:21-28`).
+C5: 0.830 — No dependency, framework, or CI step, and the click-listener and campaign-argument alternatives are rejected with reasons; the smaller option of fixed tags in config is rejected only by implication, and the unused `RegisterButton` is edited only to keep the guard free of exceptions.
+C6: 0.930 — All 4 decisions have options, one recommendation, and the affected D-IDs; question 3 option B names D2, D4, and D5 but no story, and omits the D1 rule cases that an exception would change.
+C7: 0.900 — Compact, with each decision in one place; Out of Scope and Design Principles repeat the no-dependency and no-framework points, and the Test Plan partly repeats US-001.
+top_gaps:
+1. C3 — The sidebar criterion ("keeps the font size, color, padding, and icon size of the live site") needs expected computed values or a comparison command, and the browser checks need a minimum link count per state so that an empty list cannot pass.
+2. C2 — The claim that the issue 58 task edits `package.json` has no citation, although it supports the choice of `src/lib/analytics-events.ts`.
+3. C4 — The US-001 to US-002 order is not stated, and the existing tests that read `FooterSection.tsx`, `pricing/page.tsx`, and `CompareTable.tsx` as source have no stated reason for no change.
+citation_errors: `src/lib/analytics-events.test.ts` "Existing `checkoutUrl` cases (61-78)" — the file has 77 lines and the cases are at 61-77 (minor, off by one); no other error found in the citations checked

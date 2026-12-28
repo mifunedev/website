@@ -1,0 +1,15 @@
+grader: R3-G3
+score: 0.969
+C1: 0.985 — The outcome, the D1 to D8 story map, and the non-goals are present with no contradiction of `target.md`. The PR check of D8 is a task criterion outside any story.
+C2: 0.960 — About 30 citations were checked at `6372153` and in the evidence files, and all are accurate. Two claims are weaker. The "longest is 50 characters" evidence covers only posts, not docs paths. The claim about what the built-in 404 page shows is inferred from the missing `not-found` file.
+C3: 0.985 — `git grep` finds no missing link location. Shared components, FAQ data, Markdown, docs navigation, legal links, and the unused button are listed, and each untagged URL has a reason. The test-fixture URLs are mentioned only indirectly.
+C4: 0.975 — All 4 decisions have 2 or 3 options, consequences, and one reasoned recommendation. The page gives example values for the four page types, a separate table of advisor decisions, and the current Console behavior. O2 option B does not give its value for the case where one section has several links.
+C5: 0.950 — The page gives exact signatures, the tag rule, edge cases, the sidebar code, the guard regex, and the failure paths. In the location table, the "Same" on the harness overview row follows the 404 row "No extra change", so its meaning is ambiguous.
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, a page button, a query, and a fragment. Each has a `PROPOSAL` label and its files.
+C7: 1.000 — IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json`. Both stories are backlog with `passes: false`.
+C8: 0.880 — Each decision is in one place. The tables are dense, and the render-time rule and its failure path recur in A1, the contract, the component diagram, the States table, and the stages.
+top_gaps:
+1. C8 — The render-time tag rule and its failure handling are restated across A1, the diagram nodes, the contract, the States table, and the stages. Some location cells are long citation lists.
+2. C5 — The harness overview row says "Same" directly after the 404 row "No extra change". It must say "Replace `<a>` with `ConsoleLink`".
+3. C2 — The 50-character maximum is proved only for posts, and the 404 page content has no direct evidence.
+citation_errors: none

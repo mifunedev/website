@@ -1,0 +1,15 @@
+grader: R5-G3
+score: 0.956
+C1: 0.980 — The page states the outcome, maps D1 to D8 to stories, and lists the non-goals with no contradiction. The outcome is spread across the request and the "at a glance" list, and D8 is split between US-001 and a task criterion.
+C2: 0.930 — I checked more than 20 citations at `6372153` and in the committed evidence, and all are accurate. The CI facts behind D7 and option C (a `Build` step, no GA variable) have no line citation. The VM memory and busy-Hand claims cite `operator-decisions.md` with no line range.
+C3: 0.980 — My `git grep` finds no missing render location. All 11 `ConsoleStartButton` callers, the FAQ data and rule, 7 Markdown links, the docs sidebar, the legal links, and the unused button are listed. Each untagged URL has a reason. URLs pinned in test files are mentioned but not located.
+C4: 0.970 — O1 to O4 match `operator-decisions.md`, each with an answer, a consequence, and rejected options. O1 has all four example types. Advisor decisions are separate, F6 states what the Console does today, and approval is stated as open. The build-location question is correctly shown as a separate open decision.
+C5: 0.940 — The page gives the exact tag rule, signatures, tag order, kept query, fragment, non-Console and unparsable behavior, stage failure paths, and a change for each location. The D3 command and the browser, D5, and sidebar expressions are only named as "Test Plan", which is not on the page. The failure entry of the `ConsoleLink` node describes normal pass-through.
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, a page button, a query link, and a fragment link. Each has a `PROPOSAL` label and its files.
+C7: 1.000 — A scripted comparison shows that IDs, titles, descriptions, criteria, files, and dependencies equal `prd.json`, and each criterion is in `prd.md`. Both stories are backlog with `passes: false`.
+C8: 0.820 — Each decision is in one place and no facts conflict. The GA variable, the Hand wait, and the build location repeat across the open decision, risks, stage 2, and story criteria. Several contract, risk, and location cells are dense.
+top_gaps:
+1. C8 — The Hand, GA variable, and production-build facts repeat across the open decision, risks, stage 2, and US-002, and some table cells are too dense for a quick approval read.
+2. C2 — The CI claims that support D7 and option C have no file and line citation (for example `.github/workflows/ci.yml:54-55`), and the `operator-decisions.md` citations have no line range.
+3. C5 — US-002 depends on "Test Plan" commands and expressions that the page neither shows nor links, and one design node has no real failure path.
+citation_errors: none

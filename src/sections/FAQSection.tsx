@@ -4,6 +4,7 @@ import { Fragment, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import { OFFERING_URLS } from "@/config/offerings";
 import { type Faq } from "@/data/faqs";
 
@@ -137,7 +138,7 @@ function renderInlineLink(rule: InlineRule, key: string): ReactNode {
   if (rule.external) {
     const isMailto = rule.href.startsWith("mailto:");
     return (
-      <a
+      <ConsoleLink
         key={key}
         href={rule.href}
         target={isMailto ? undefined : "_blank"}
@@ -145,7 +146,7 @@ function renderInlineLink(rule: InlineRule, key: string): ReactNode {
         className={inlineLinkClassName}
       >
         {rule.match}
-      </a>
+      </ConsoleLink>
     );
   }
   return (
@@ -243,7 +244,7 @@ function FAQItem({
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   {links.map((item) =>
                     item.external ? (
-                      <a
+                      <ConsoleLink
                         key={item.href + item.label}
                         href={item.href}
                         target="_blank"
@@ -256,7 +257,7 @@ function FAQItem({
                           aria-hidden="true"
                         />
                         <span className="sr-only">(opens in a new tab)</span>
-                      </a>
+                      </ConsoleLink>
                     ) : (
                       <Link
                         key={item.href + item.label}

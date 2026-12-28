@@ -1,0 +1,14 @@
+grader: R0v2-G2
+score: 0.848
+C1: 0.980 — D1 to D8 each have a named story or task criterion. The non-goals match `target.md`, with the last one shortened (it drops the JSON-LD, inline code, `curl` and `llm.txt` list).
+C2: 0.870 — More than 20 citations checked and all are accurate. A few supporting facts have no citation or command: "11 uses", "No page imports the button", "7 Markdown links" and "The issue 58 task edits that file". I confirmed the first three with `git grep`.
+C3: 0.880 — Almost every criterion has a command and one expected result, and the plan says the new tests fail first. The guard's 8 matches in 7 files is correct at `6372153`. The docs sidebar style criterion needs a visual comparison with the live site and names no values. The raw-link guard does not cover `link.href`, `item.href`, `rule.href` or `startUrl` anchors.
+C4: 0.900 — `git grep` finds no missing file that renders a Console link, and US-001 is the only owner. The plan does not state that US-002 depends on US-001. It also does not name the source-text assertions at `src/config/pricing-copy.test.ts:539-540,549-550`, which pin `FooterSection.tsx` and `pricing/page.tsx`, two files that US-001 edits.
+C5: 0.950 — No dependency, framework or CI step. The click listener, campaign argument and fixed sidebar URL each have a reason for rejection. The edit to the unused `RegisterButton` has a stated reason but is optional.
+C6: 0.400 — All 4 questions appear and the stories follow option A for each. The plan still lists them as open ("Each question needs an operator answer") and records no operator decision. It also shows the HTTP 401 token prerequisite as open, although `operator-decisions.md` says it is addressed.
+C7: 0.820 — The plan is compact and mostly free of repetition. The Open Questions section keeps rejected options and change impacts for questions that are already decided, so the final decisions are not stated in one place.
+top_gaps:
+1. C6 — Record the 4 answers (option A for each) as operator decisions, remove them from Open Questions, and update the `npm ci` prerequisite to the current state and constraints.
+2. C3 — Give the docs sidebar style check measurable expected values, and extend the raw-link guard or state its limit for anchors that take the URL from a variable.
+3. C2 — Add a `git grep` command or a file and line citation for the 11 button uses, the unused `RegisterButton`, the 7 Markdown links and the issue 58 overlap.
+citation_errors: none

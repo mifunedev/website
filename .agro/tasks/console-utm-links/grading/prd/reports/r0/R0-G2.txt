@@ -1,0 +1,14 @@
+grader: R0-G2
+score: 0.865
+C1: 0.970 — D1 to D8 each have a named story or task criterion, and the non-goals match `target.md`. The first non-goal drops the target's explicit mention of storage and reports of the tags.
+C2: 0.850 — All citations I checked are accurate. A few claims have no citation or checkable command: "11 uses" and "No page imports the button" (both true by `git grep`), "7 Markdown links" (true), and "The issue 58 task edits that file" (not verified).
+C3: 0.820 — Most criteria give a command and one expected result, and the plan states fail-before-change (raw-link guard 8 matches in 7 files, confirmed). The docs sidebar criterion ("keeps the font size, color, padding, and icon size of the live site") gives no expected values or measuring command. The browser criteria do not name the command that serves the build.
+C4: 0.850 — `git grep` finds no missing Console-link renderer, US-001 owns every source file, and no-change files have reasons. The plan never states that US-002 depends on US-001. It also omits the `pricing-copy.test.ts` source-text pins on two edited files (lines 539-542 and 547-550).
+C5: 0.880 — No dependency, test framework or CI step is added, and the click listener and campaign argument are rejected with reasons. The edit to the unused `RegisterButton` has a stated reason, but the plan does not weigh deleting it or tagging the URLs in config.
+C6: 0.800 — All 4 decisions have options and one recommendation. The effects are incomplete: 3B names no story and omits D3, where an untagged legal link counts as a mismatch. 2C omits D2, whose regex requires `utm_campaign` to come last.
+C7: 0.850 — The plan is compact and each decision is easy to find. Design Principles, Out of Scope and the "no new test framework" decision repeat each other, and Lessons is empty.
+top_gaps:
+1. C3 — The docs sidebar style criterion has no expected values or measuring command, and the browser criteria do not say how to serve the production build.
+2. C4 — The US-001 to US-002 dependency is not stated, and the source-text assertions at `src/config/pricing-copy.test.ts:539-542,547-550` on edited files are not listed.
+3. C6 — Alternative answers have incomplete effects: 3B omits the story and D3, and 2C omits D2.
+citation_errors: none

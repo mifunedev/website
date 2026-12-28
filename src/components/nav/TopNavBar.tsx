@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, Menu, X } from "lucide-react";
 import { FaGithub, FaYoutube } from "react-icons/fa";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import MifuneLockup from "@/components/brand/MifuneLockup";
 import { ModeToggle } from "@/components/mode-toggle";
 import {
@@ -130,7 +131,7 @@ const TopNavbar = () => {
               );
             })}
 
-            <a
+            <ConsoleLink
               href={OFFERING_URLS.cloud}
               target="_blank"
               rel="noopener noreferrer"
@@ -139,7 +140,7 @@ const TopNavbar = () => {
               Open Console
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
-            </a>
+            </ConsoleLink>
 
             <div className="ml-1">
               <ModeToggle />
@@ -217,7 +218,7 @@ const TopNavbar = () => {
                   );
                 })}
                 <DropdownMenuItem asChild>
-                  <a
+                  <ConsoleLink
                     href={OFFERING_URLS.cloud}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -226,7 +227,7 @@ const TopNavbar = () => {
                     Open Console
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
-                  </a>
+                  </ConsoleLink>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

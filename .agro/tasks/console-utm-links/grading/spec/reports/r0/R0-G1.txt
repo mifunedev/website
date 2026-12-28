@@ -1,0 +1,15 @@
+grader: R0-G1
+score: 0.915
+C1: 0.970 — The outcome, all non-goals, and a D1–D8 to story map are present with no contradiction of `target.md`. The PR check of D8 is in the map but in no story criterion.
+C2: 0.850 — All website citations checked are accurate. The Console claims (F6, F7) cite another repository with no line range. The "docs library takes only a fixed URL" claim, which drives the sidebar design, has no citation.
+C3: 0.940 — `git grep` at `6372153` finds no missing render location, and untagged URLs have reasons. The callers of the shared button are named but not cited. The FAQ answer text in JSON-LD (`src/app/page.tsx:46`, `src/app/pricing/page.tsx:506`) is not listed.
+C4: 0.960 — All 4 decisions have options, consequences, and a reasoned recommendation. Example values cover home, nested, blog, and docs pages. Advisor decisions are separate, and current Console behavior is stated. The O4 generator and D6 impact is brief.
+C5: 0.860 — Signatures, tag rule, query, fragment, non-Console behavior, failure paths, and a change for each location are given. The 64-character limit has no rule in `consoleCampaign`. The campaign for the not-found page is undefined. The sidebar item classes are left for the worker to find.
+C6: 1.000 — Four mocks cover a shared link, a page button, a query link, and a fragment link. Each has before and after `href` values, a `PROPOSAL` label, and files.
+C7: 0.950 — IDs, titles, criteria, files, and dependencies match the snapshot, and both stories are backlog. The page shows US-002 as P1, but `prd.json` has priority 2.
+C8: 0.750 — Each decision is in one place. Root cause repeats F2 and F4, the component diagram repeats the contract table, and the failure paths appear in the diagram, the states table, and the stages.
+top_gaps:
+1. C2 — The Console-side claims (F6, F7) and the docs library limit that forces a custom sidebar item have no file and line citation that a grader can check.
+2. C5 — No rule for a campaign longer than 64 characters or for the not-found page, although D2 enforces `{1,64}` and D3 compares each HTML file. The sidebar item markup and classes are not specified.
+3. C8 — Root cause, the component diagram, the states table, and the stages restate facts from the findings and the contract.
+citation_errors: none (checked, among others: `src/config/offerings.ts:2,10-14`; `src/components/nav/TopNavBar.tsx:133-134,220-221`; `src/sections/FooterSection.tsx:36-37,143-144`; `src/components/ui/MarkdownContent.tsx:223-237`; `src/app/docs/[[...slug]]/page.tsx:55,75-76`; `src/components/pricing/CompareTable.tsx:296-305`; `src/sections/FAQSection.tsx:140-142,246-248`; `src/lib/analytics-events.ts:61-68`; `src/lib/schema.ts:81`; `evidence/inventory.md:113-181`)

@@ -1,0 +1,14 @@
+grader: R2-G2
+score: 0.960
+C1: 0.990 — Each of D1 to D8 has a named criterion in US-001, US-002 or the plan-level criteria, and the non-goals match `target.md`. The full proof of D4 and D5 sits partly in the Test Plan instead of the criteria.
+C2: 0.950 — More than 20 citations at `6372153` are accurate, and the library facts cite committed output. A few supporting claims have no citation, for example that the other URLs in `content` and `posts` are inline code or `curl`, and that Node finds packages in the parent folder.
+C3: 0.950 — Almost every criterion has a command and one expected result, and the plan says the new tests fail before the change. The exceptions are the test-case list, which needs a reader to confirm coverage without exact expected outputs, and the screenshot and record criteria, which prove only that files exist.
+C4: 0.980 — `git grep` finds no missing file that renders a Console link and no missing test that pins its output. US-001 owns all edited source, US-002 depends on it, and files with no edit have reasons. The files that feed `ConsoleStartButton` are given only as a count of 11 lines.
+C5: 0.950 — The plan adds no dependency, framework or CI step, and it gives reasons for the two components, the guard and the rejected alternatives. The edit to the unused `RegisterButton` and the source-regex guard are small additions beyond the minimum, but both have a stated need.
+C6: 1.000 — All 4 decisions are recorded as operator decisions with the selected answers, and the stories and tag rule follow them. Only plan approval and real prerequisites stay open.
+C7: 0.800 — Each decision is in one place, but the table cells and prerequisites are dense. The long inline scripts repeat the campaign rule and the tag check, and the expected results are split between US-002 and the Test Plan.
+top_gaps:
+1. C7 — The Test Plan holds five inline scripts that repeat the campaign normalization and tag check. A reader must move between the US-002 criteria and the Test Plan to find each expected result.
+2. C3 — The US-001 case list gives no exact expected output for most cases, such as the full tagged URL with a query and a fragment. The screenshot criterion checks only that the files exist.
+3. C2 — Some supporting claims have no citation or checkable command: the inline code and `curl` classification of the remaining Markdown URLs, and package resolution from the parent folder.
+citation_errors: none

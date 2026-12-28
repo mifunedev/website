@@ -1,0 +1,14 @@
+grader: R2-G1
+score: 0.946
+C1: 0.990 — Story or plan criteria name and prove each of D1 to D8. The non-goals match `target.md`. D8 is split between US-001 and the plan-level criteria.
+C2: 0.930 — More than 20 citations checked and all are accurate, including the 11 button uses, the 7 Markdown links, and the 8 guard matches in 7 files. Two prerequisite claims have no citation: Node finds packages in the parent clone, and the operator renewed the sign-in. The `/pricing` FAQ count cites the link map but not the question set or the plan flag that it depends on.
+C3: 0.920 — Almost every criterion has a command or expression with one expected result, and the plan says that the new tests fail first. Weak points: the sidebar expression compares only font size, color, padding, and icon width. The two screenshots need only exist. The plan does not state the tag order that the D2 pattern requires.
+C4: 0.970 — `git grep` at `6372153` finds no missing render site or pinning test. US-001 owns every source file, US-002 depends on US-001, and each no-edit file has a reason. The transitive `ConsoleStartButton` callers appear only as a count.
+C5: 0.920 — The plan adds no dependency, framework, or CI step, and it gives reasons to reject the alternatives. The raw-link guard has a stated need, but it partly overlaps D2 and D4 and forces an edit to the unused `RegisterButton`.
+C6: 0.980 — All 4 decisions are recorded as operator decisions with the selected answers. The tag rule, stories, and scope follow them. Only plan approval and real prerequisites stay open.
+C7: 0.830 — Each decision is easy to find. However, table cells and the packages bullet are dense, and the D5 expressions repeat code. Out of Scope repeats decision 4 and the no-dependency rule, and Design Principles holds one stray fact.
+top_gaps:
+1. C3 — The sidebar check covers only four style values and the screenshots need only exist. The required tag order (`utm_source`, `utm_medium`, `utm_campaign`, adjacent) is not stated, although the D2 pattern fails without it.
+2. C2 — The claims about parent-folder package resolution and the renewed sign-in have no citation. The `/pricing` FAQ count omits its dependency on `pricingFaqs` and the monthly-plans flag.
+3. C7 — Dense table cells and prerequisite text, near-duplicate D5 expressions, and scope facts that other sections repeat.
+citation_errors: none

@@ -1,0 +1,15 @@
+grader: R0v2-G1
+score: 0.791
+C1: 0.970 — The page states the outcome, maps D1 to D8 to stories, and lists the non-goals. No statement contradicts `target.md`. The non-goals are one compressed sentence, and the bar on link style changes appears only under "What changes at a glance".
+C2: 0.600 — Every repository citation that I checked at `6372153` is accurate. F6 and F7 (Console behavior and the tag value pattern) name only an issue, a PR, and a SHA, with no checkable file and line range. The claims about the docs sidebar library, the HTTP 401, and `agent-browser` have no citation.
+C3: 0.970 — `git grep` finds no missing render location. Shared components, FAQ, Markdown, docs sidebar, legal links, and the unused button are listed, and each untagged group has a reason. Small omissions: `LEGAL_LINKS` (`src/config/offerings.ts:19-23`) and the test-file URLs are not in the unchanged list.
+C4: 0.400 — All 4 decided questions appear under "Open operator decisions" as options with a recommendation, and none is recorded as an operator decision. The recommendations match the decisions. Consequences, 4 example values, separate advisor decisions, and the current Console behavior are present. Open plan approval is only implied.
+C5: 0.900 — The page gives the exact rule, signatures, query, fragment, and non-Console behavior, failure paths, and a change for each location. Gaps: the sidebar item refers to "the classes of the library item" without naming them, and there is no rule for a campaign longer than 64 characters.
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, a page button, a query link, and a fragment link. Each has a `PROPOSAL` label and its files.
+C7: 0.950 — IDs, titles, criteria, files, dependencies, and backlog status match the snapshot. US-002 shows priority P1, but `prd.json` has priority 2. `prd.md` itself lists no files or dependencies; only `prd.json` does.
+C8: 0.800 — The tables are clear, and each question is in one place. Root cause repeats F2 to F4, and the rejected options for decided questions add length.
+top_gaps:
+1. C4 — The page presents the 4 decided questions as open. It must record option A for each as an operator decision with its consequence, and state that plan approval is still open.
+2. C2 — F6, F7, the docs sidebar library limit, the HTTP 401, and the missing `agent-browser` have no checkable citation. The committed `evidence/external.md` holds this evidence, but the page never cites it.
+3. C5 — The sidebar custom item does not name the classes to copy, and the campaign rule does not cover a value longer than 64 characters. C8 has an equal weighted loss (0.014) from repeated root-cause facts and rejected options.
+citation_errors: none

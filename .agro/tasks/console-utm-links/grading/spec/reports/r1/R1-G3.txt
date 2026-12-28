@@ -1,0 +1,15 @@
+grader: R1-G3
+score: 0.940
+C1: 0.950 — The outcome, the D1 to D8 map and the full non-goals match `target.md`. D8 maps to US-001, but no US-001 criterion covers the PR check that is part of D8.
+C2: 0.940 — More than 15 citations checked against `6372153` and the committed evidence, all accurate. Three claims have no direct citation: only the consent banner shows a Console link on a 404 page (true on check), closed FAQ, menu and banner links are absent from the HTML, and the issue 58 task edits `package.json`.
+C3: 0.970 — `git grep` finds no missing render location, and shared, FAQ, Markdown, sidebar, legal and unused-button locations are all listed. Untagged URLs have reasons. The AGRO docs synced at build time are named, but the page does not say that they are absent from the repository and so not checked by grep.
+C4: 0.970 — All 4 decisions have 2 or 3 options, consequences, and one recommendation with a reason. The four example paths are present, advisor decisions are separate, and the page states that the Console does not read or store the tags. O1 options B and C have thinner examples and consequences than A.
+C5: 0.850 — The rule, signatures, edge cases, failure paths and a change for each location are exact. The page does not state the `target` and `rel` of the new `<a>` for docs Markdown and the sidebar, where the library link supplies them today. Stage 1 omits `DocsLink` and the guard test from its steps.
+C6: 1.000 — Before and after values cover a shared link, a page button, a query link and a fragment link. Each has a PROPOSAL label and its files.
+C7: 1.000 — A field comparison of IDs, titles, descriptions, criteria, files and dependencies matches `prd.json`. Both stories are backlog.
+C8: 0.850 — Each decision has one place. Root cause restates F2 to F4, the guard test is described in several places, and the kept `src`, `scenario` and fragment facts repeat across sections.
+top_gaps:
+1. C5 — The design does not say that `ConsoleLink` must set `target="_blank"` and `rel` for docs Markdown links and the custom sidebar item. A bare `<a>` with props passed through could stop opening a new tab, which would break "no other change". This rests on knowledge of the fumadocs link component; the cited evidence shows only that `external` is passed to the sidebar item. Stage 1 also omits `DocsLink` and the guard test.
+2. C8 — Root cause repeats findings F2 to F4, and the guard test and the kept query and fragment facts recur across Scope, Design and Mock.
+3. C1 — D8 includes the PR check `Test, lint, check, and build`, but no criterion in the mapped story US-001 covers it.
+citation_errors: none

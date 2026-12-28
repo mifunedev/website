@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import type { CopyLink } from "@/config/pricing-copy";
 
 const baseClassName =
@@ -19,7 +20,7 @@ export default function ConsoleStartButton({
   variant?: keyof typeof variantClassName;
 }) {
   return (
-    <a
+    <ConsoleLink
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
@@ -28,6 +29,6 @@ export default function ConsoleStartButton({
       {link.label}
       <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    </ConsoleLink>
   );
 }

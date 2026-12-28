@@ -1,0 +1,14 @@
+grader: R1-G2
+score: 0.961
+C1: 1.000 — D1 to D8 each have a story or plan criterion that names the D-ID. Out of Scope matches the `target.md` non-goals and does not contradict the target.
+C2: 0.960 — More than 20 citations checked, all accurate. This includes the 11 `ConsoleStartButton` uses, the 7 Markdown links, the 8 raw matches in 7 files, and the `external.md` ranges. Minor: the claim that Node finds the packages in the parent clone folder has no citation, but an import check is planned.
+C3: 0.930 — Nearly every criterion has a command and one expected result, and the plan states that the new tests fail before the change. "Two annotated screenshots show the item" needs judgment. The browser steps give `eval` expressions but no commands to reach each state.
+C4: 0.980 — `git grep` at `6372153` finds no missing render file or pinning test. US-001 owns all source files, US-002 owns only evidence files, and their order is stated. Data files and unchanged tests have reasons. Minor: the raw-link guard does not cover anchors that use `link.href`, `item.href`, or `rule.href`, and the plan does not say so.
+C5: 0.930 — The plan adds no dependency, test framework, or CI step, and it rejects the click listener, campaign argument, and fixed URL with reasons. It does not state why two components are needed instead of one, or why the source-scan guard is needed in addition to D2.
+C6: 1.000 — All 4 operator decisions are recorded with the selected answer, and the tag rule and stories follow them. Only plan approval and real prerequisites are listed as open.
+C7: 0.850 — The plan is compact and each decision has one place. Design Principles repeats the no-exception rule, Out of Scope repeats `utm_content`, and several table cells are dense, such as the `src/app/docs/layout.tsx` row.
+top_gaps:
+1. C3 — The before and after screenshot criterion has no binary expected result, and the browser states have no `agent-browser` commands to open the menu, sidebar, or FAQ or to grant consent.
+2. C7 — Design Principles and Out of Scope repeat facts stated elsewhere, and dense table cells hold design detail for the docs sidebar and link components.
+3. C5 — The plan does not explicitly justify `DocsLink` as a second component, or the raw-link source scan beside the D2 build check. It also does not state the limit of that scan.
+citation_errors: none
