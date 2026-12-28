@@ -1,6 +1,6 @@
 # Completeness rubric — spec page: Console UTM links
 
-Subject: `console-utm-links/index.html` in `ryaneggz/pages`.
+Subject: `console-utm-links/index.html` in the operator's private spec repository.
 Purpose: the operator reads the page and approves, changes, or rejects the plan without a read of the code.
 Evidence base: `mifunedev/website` at commit `63721532bbbd268526112c34c01420c3749b010b` (`origin/master`). Reference files on the task branch: `.agro/tasks/console-utm-links/target.md`, `.agro/tasks/console-utm-links/operator-decisions.md`, and `.agro/tasks/console-utm-links/evidence/inventory.md`.
 

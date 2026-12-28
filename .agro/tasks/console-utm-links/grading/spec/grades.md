@@ -1,6 +1,6 @@
 # Grades — spec page: Console UTM links
 
-Artifact repository: `ryaneggz/pages`, branch `task/86-console-utm-links`. Rubric and reports: `mifunedev/website`, branch `feat/86-console-utm-links`.
+Artifact repository: the operator's private spec repository, branch `task/86-console-utm-links`. Rubric and reports: `mifunedev/website`, branch `feat/86-console-utm-links`.
 
 ## Round 0 (rubric v1)
 
