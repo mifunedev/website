@@ -50,13 +50,45 @@ grep -rhoE 'href="https://console\.mifune\.dev[^"]*"' .next/server/app --include
 
 ## D3: page campaigns
 
-Command: the "D3 command" block in the Test Plan.
-
 Output: `76 pages, 221 links, 0 mismatches`.
+
+<details>
+<summary>D3 command</summary>
+
+```bash
+node -e '
+const fs=require("fs"),root=".next/server/app/";let pages=0,links=0,bad=0;
+for(const f of fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith(".html"))){
+  const want=f.replace(/\.html$/,"").replace(/^index$/,"home").toLowerCase().replace(/[^a-z0-9._-]+/g,"-");
+  const hrefs=[...fs.readFileSync(root+f,"utf8").matchAll(/href="(https:\/\/console\.mifune\.dev[^"]*)"/g)];
+  if(hrefs.length)pages++;
+  for(const [,h] of hrefs){links++;const got=new URL(h.replaceAll("&amp;","&")).searchParams.get("utm_campaign");if(got!==want){bad++;console.log(f,h)}}
+}
+console.log(pages+" pages, "+links+" links, "+bad+" mismatches")'
+```
+
+</details>
 
 ## D4: links in the browser
 
-The advisor used `agent-browser` 0.38.1. Command: the "Link expression" in the Test Plan, with the scope of each state.
+The advisor used `agent-browser` 0.38.1. The command is the link expression below. The advisor replaced `#faq` with the scope of each state in the Test Plan.
+
+<details>
+<summary>D4 link expression</summary>
+
+```js
+((scope) => {
+  const links = (root) => [...root.querySelectorAll('a[href^="https://console.mifune.dev"]')];
+  const campaign = location.pathname.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").replace(/^(index)?$/, "home");
+  const untagged = links(document).filter((a) => {
+    const tags = new URL(a.href).searchParams;
+    return tags.get("utm_source") !== "mifune.dev" || tags.get("utm_medium") !== "website" || tags.get("utm_campaign") !== campaign;
+  });
+  return `${links(document.querySelector(scope)).length} links, ${untagged.length} untagged`;
+})('#faq')
+```
+
+</details>
 
 | State | Page and viewport | Output |
 |---|---|---|
@@ -86,7 +118,47 @@ Callouts: 1 is the tagged sidebar link.
 
 ## D5: existing link data
 
-Commands: the "D5 steps" in the Test Plan.
+The advisor followed the D5 steps in the Test Plan and ran these three expressions.
+
+<details>
+<summary>D5 terms link expression</summary>
+
+```js
+(() => {
+  const urls = [...document.querySelectorAll('a[href^="https://console.mifune.dev"]')].map((a) => new URL(a.href));
+  const found = urls.filter((url) => url.hash === "#charges-and-metering");
+  const tags = (url) => ["utm_source", "utm_medium", "utm_campaign"].map((name) => url.searchParams.get(name)).join();
+  return found.length === 1 && tags(found[0]) === "mifune.dev,website,pricing";
+})()
+```
+
+</details>
+
+<details>
+<summary>D5 compare link expression</summary>
+
+```js
+(() => {
+  const urls = [...document.querySelectorAll('a[href^="https://console.mifune.dev"]')].map((a) => new URL(a.href));
+  const found = urls.filter((url) => url.searchParams.get("src") === "compare" && url.searchParams.get("scenario"));
+  const tags = (url) => ["utm_source", "utm_medium", "utm_campaign"].map((name) => url.searchParams.get(name)).join();
+  return found.length === 1 && tags(found[0]) === "mifune.dev,website,pricing-compare";
+})()
+```
+
+</details>
+
+<details>
+<summary>D5 event expression</summary>
+
+```js
+(() => {
+  const events = [...(window.dataLayer ?? [])].filter((entry) => entry[0] === "event" && entry[1] === "checkout_start");
+  return events.length === 1 && events[0][2].link_url === document.querySelector('a[href*="src=compare"]').href;
+})()
+```
+
+</details>
 
 | Expression | Output |
 |---|---|
@@ -108,9 +180,21 @@ Callouts: 1 is the compare link.
 
 ## Docs sidebar at 1280x800
 
-Command: the "Sidebar expression" in the Test Plan.
-
 Output: `true` on the build, and `true` on the live site.
+
+<details>
+<summary>Sidebar expression</summary>
+
+```js
+(() => {
+  const item = (text) => [...document.querySelectorAll("#nd-sidebar a")].find((a) => a.textContent.trim() === text);
+  const style = (a) => { const s = getComputedStyle(a); return [s.fontSize, s.color, s.padding].join(); };
+  const link = item("Open Console");
+  return style(link) === style(item("Blog")) && getComputedStyle(link.querySelector("svg")).width === "16px";
+})()
+```
+
+</details>
 
 | Site | `href` of `Open Console` |
 |---|---|
@@ -129,7 +213,11 @@ Callouts: 1 is the Open Console link.
 
 ## Known limit
 
-A code review found this limit. The event `link_url` in D5 has 133 characters. A [GA4 help page](https://support.google.com/analytics/answer/9267744) gives 100 characters as the limit of an event parameter value on a standard property. D5 requires that `link_url` equals the tagged `href`. Thus the code stays. No check against a live GA4 property ran.
+A code review found this limit. The tagged `link_url` in D5 has 133 characters. Before the change, `link_url` had 63 characters. A [GA4 help page](https://support.google.com/analytics/answer/9267744) gives 100 characters as the limit of an event parameter value on a standard property. D5 requires that `link_url` equals the tagged `href`. Thus the code stays. No check against a live GA4 property ran.
+
+- The help page does not say whether GA4 cuts or drops a longer value.
+- If GA4 cuts the value at 100 characters, the report keeps the source `mifune.dev`, cuts `utm_medium` to `web`, and loses `utm_campaign`.
+- The limit does not affect the separate `scenario_id` parameter or the link that the visitor follows.
 
 ## Not proven
 

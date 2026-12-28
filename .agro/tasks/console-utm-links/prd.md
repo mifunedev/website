@@ -26,16 +26,16 @@ Status: APPROVED. The operator approved the plan on 2026-12-28, with option A, a
 
 **Acceptance Criteria:**
 
-- [ ] On the test machine, `git rev-parse HEAD` in the checkout equals the head commit of the PR.
-- [ ] In that checkout, after `npm ci`, `npm test` exits 0 (D8).
-- [ ] In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the test machine. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.
-- [ ] From the root of that checkout, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
-- [ ] From the same root, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
-- [ ] Verify in browser using agent-browser skill. The session opens `http://localhost:3000` on the test machine. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).
-- [ ] In the same session, the compare link keeps `src=compare` and `scenario`, and the terms link keeps `#charges-and-metering`. The `link_url` of the event equals the `href` of the link. Each of the three D5 expressions in the Test Plan prints `true` (D5).
-- [ ] On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`.
-- [ ] Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the build on the test machine.
-- [ ] `.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID.
+- [x] On the test machine, `git rev-parse HEAD` in the checkout equals the head commit of the PR.
+- [x] In that checkout, after `npm ci`, `npm test` exits 0 (D8).
+- [x] In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the test machine. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.
+- [x] From the root of that checkout, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
+- [x] From the same root, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
+- [x] Verify in browser using agent-browser skill. The session opens `http://localhost:3000` on the test machine. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).
+- [x] In the same session, the compare link keeps `src=compare` and `scenario`, and the terms link keeps `#charges-and-metering`. The `link_url` of the event equals the `href` of the link. Each of the three D5 expressions in the Test Plan prints `true` (D5).
+- [x] On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`.
+- [x] Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the build on the test machine.
+- [x] `.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID.
 
 ## Summary
 
@@ -223,14 +223,14 @@ Sidebar expression. The ID is in `evidence/external.md:81-82`. The item `Blog` h
 
 No question is open. The operator decided on 2026-12-28 where the production build for D2 to D5 runs: option A.
 
-- **A (selected):** the test machine, after the operator releases it, with permission to run `npm ci` there. The D2 to D5 commands run as `target.md` states. No repository or Vercel setting changes.
+- **A (selected):** the test machine, which the operator released, with permission to run `npm ci` there. The D2 to D5 commands run as `target.md` states. No repository or Vercel setting changes.
 - **B:** a new test machine. The proof is the same with no wait, at the cost of one more node.
 - **C:** a CI artifact. `.github/workflows/ci.yml` gets an upload step and the GA variable, and this VM serves the artifact with `npm run start`. The plan otherwise excludes a CI change.
 - **D:** a Vercel preview. Vercel cancels the PR builds today (`evidence/external.md:85-96`), so the operator changes the Ignored Build Step setting. D2 and D3 then read served HTML in place of `.next/server/app`.
 
-The operator rejected B, C, and D. US-002 states option A and waits for the release of the test machine. US-001 does not wait. No other node replaces the test machine.
+The operator rejected B, C, and D. US-002 states option A. The operator released the test machine, and the US-002 run is complete (`evidence/manual-review.md`). No other node replaced the test machine.
 
-These prerequisites need action:
+These prerequisites applied before the run:
 
 - Packages: the install in the main website clone is complete (`operator-decisions.md`). `npm test` and `npm run lint` read the packages from the parent folder, so the worktree needs no `node_modules` link. No worker runs `npm ci`, `npm install`, or `next build` on this VM. Before US-001 starts, the advisor runs this import check from the worktree root:
 
@@ -246,12 +246,24 @@ These prerequisites need action:
   Expected result: exit 0 and two lines. Each line starts with `true` and shows a path in `node_modules` of the main clone.
 
 - `agent-browser` must exist on the node that runs the session. The advisor checks this first with `command -v agent-browser`. If `agent-browser` is absent, the advisor runs `agro tool install agent-browser --yes` on that node.
-- The test machine is busy (`operator-decisions.md`). No work uses the test machine until the operator says that the test machine is free.
+- The operator released the test machine before US-002 started. The US-002 run on that machine is complete.
 
 ## Acceptance Criteria
 
-- [ ] Each story passes its acceptance criteria.
+- [x] Each story passes its acceptance criteria.
 - [ ] The PR check `Test, lint, check, and build` is green (D8).
 - [ ] The PR body holds the output of each of D1 to D8 under its D-ID.
 
 ## Lessons
+
+- **The tagged `link_url` can exceed a GA4 limit**. Evidence: 133 characters against a documented limit of 100 (`evidence/manual-review.md`, Known limit). Outcome: dropped, because D5 requires the full `href` and the operator side confirmed that the value stays.
+- **The advisor added a requirement that the plan did not have**. Evidence: the advisor asked for other parameters byte for byte, and the simplify review found the hand-written parser. Outcome: fixed in this PR (`00eb65b`, `URLSearchParams`).
+- **The code repeated the Console host**. Evidence: the simplify review found the constant, and the security check had no finding of high or medium severity (`evidence/simplify-security.md`). Outcome: fixed in this PR (`00eb65b`).
+- **The raw-link guard counts matches only for its message**. Evidence: the simplify review reported the count (`evidence/simplify-security.md`). Outcome: dropped, because US-001 requires the counts.
+- **The first task records named internal details that a public repository must not hold**. Evidence: a scan of the task folder found the details. Outcome: fixed in this PR. The records now use neutral words.
+- **Guards denied some read commands of the advisor and the graders**. Evidence: the commands read environment variables, a registry settings file, or an operator-only configuration folder. One scan only had the folder name in its search text. The advisor and the graders dropped each denied part and worked around none. Outcome: dropped, because the lesson is a process observation.
+- **An earlier file listing on the test machine printed some file names in the operator-only configuration folder**. Evidence: the listing printed no file content. Outcome: dropped, because the lesson is a process observation.
+- **The first code review run read the wrong pull request**. Evidence: the shell was in another folder, and another repository has a pull request with the same number. The advisor discarded the result and ran the review again with the full PR URL. Outcome: dropped, because the lesson is a process observation.
+- **Three browser steps needed a second run**. Evidence: the first mobile menu click used a wrong selector, and two first screenshots used a smaller viewport. The advisor repeated each step correctly. Outcome: dropped, because the errors affected only the evidence.
+- **The full PRD draft came before the spec converged**. Evidence: the answers of the operator then moved both rubrics to version 2 (`evidence/deviations.md`). Outcome: dropped, because the lesson is a process observation.
+- **The build can leave a file on the test machine**. Evidence: Next.js can write a small telemetry settings file in the operator-only configuration folder. The guard blocks that folder, so nobody checked or removed the file. Outcome: dropped, because the operator owns that folder.
