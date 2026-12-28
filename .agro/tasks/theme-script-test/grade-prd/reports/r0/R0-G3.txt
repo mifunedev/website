@@ -1,0 +1,21 @@
+grader: R0-G3
+score: 0.952
+C1: 0.970 — The outcome is stated, D1 to D8 are all mapped, and every required exclusion is present. The CI lint and build steps of D7 are only implied by "the CI check is green".
+C2: 0.950 — All 11 spot-checked file:line citations are accurate, the grep and the 27-file count reproduce, and two stale issue claims are named. The commit `8bfe415` claim has no file:line or checkable command citation.
+C3: 0.970 — The automatic path is defined by storage state, all five write forms are listed, and 48 zero-write rows are required. Each run has a completion check, and S5 and S6 each record exactly one write. The stub's `getItem` null return for a missing key is left implicit.
+C4: 0.950 — S1 to S9 give literal keys, hour, OS preference, theme and attribute, plus the 48-row agreement with both resolvers. The attribute column says only "present", and its value comes from a separate assertion row.
+C5: 0.970 — B1 to B5 are exact, uncommitted edits with one failing group each, a reason, a command, exit 1 and a restore check. Tracing each edit through the source confirms that it reaches only the named group. The reasons for B3 to B5 are brief.
+C6: 0.980 — The runner is named with its reason, the wiring is one added path in `package.json:18`, and the cited workflow lines show that CI runs `npm test` with no workflow edit.
+C7: 0.920 — Nearly all criteria are commands with expected results, and files and dependencies are stated. "Holds each scenario and each row" and "holds no copy of the script text" need manual inspection with no command.
+C8: 0.800 — The change itself is minimal. Several facts repeat across Summary, Key Integration Points, Interface Integration Points, Design Principles and Out of Scope.
+C9: 0.950 — OD-1 has options, one recommendation, a reason and the effect of vitest. The effect of option A is only implied.
+top_gaps:
+1. C8 — The integration tables and Design Principles restate facts from Summary, Architectural Decisions and the Test Plan (the one-path wiring, the four groups, literal boundaries).
+2. C2 — The B3 claim that commit `8bfe415` removed the defect has no citation that a grader can check under the rubric rule.
+3. C4 — The attribute column gives "present" instead of the expected value, so the worker must combine two tables. The stub's `getItem` result for a missing key is not stated.
+citation_errors: none
+findings:
+- Missing item, prd.md:81: the storage stub description does not say that `getItem` returns `null` for an absent key. The script compares with `===null` and `!==null` (`src/lib/time-of-day-theme.ts:41`, `:43`), so an `undefined` return would break S1 to S3.
+- Uncited claim, prd.md:94: "the defect that commit `8bfe415` removed" has no file:line citation. The parent commit wrote the keys `theme` and `theme-auto`, while B3 writes `theme-choice`, so B3 restores the class of defect and not the exact write.
+- Weak criterion, prd.md:16: "The test file holds each scenario and each row of the Test Plan" has no command or count that decides it.
+- Repetition, prd.md:50, :62 and :68: the `package.json` wiring and the four-group output are stated again in both integration tables.

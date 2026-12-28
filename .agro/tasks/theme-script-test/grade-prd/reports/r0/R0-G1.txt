@@ -1,0 +1,22 @@
+grader: R0-G1
+score: 0.961
+C1: 0.980 — The outcome matches the target, D1 to D8 are all mapped, and jsdom, browser/e2e, script changes and issue 86 files are excluded.
+C2: 0.960 — Every file:line citation I checked is accurate and two stale issue claims are named. The runner claim (a pattern with no match exits 0) has no citation.
+C3: 0.980 — The automatic path is defined by storage state (S1 to S4). The plan lists five write forms, 48 zero-write rows, a completion check for the outer catch, S5/S6 for the inner catch, and one-write controls plus a probe.
+C4: 0.970 — S1 to S9 give keys, OS, hour, theme and attribute, with literal boundaries at 6/7 and 17/18, plus the 48-row and 24-row comparisons. The source of the "applied theme" in the agreement and completion checks is only implied.
+C5: 0.980 — B1 to B5 give exact edits, the only failing group and a reason, with the command, exit 1 and a restore check. By reading the source, each break reaches its named group and no other.
+C6: 0.970 — The runner and its reason, the `package.json:18` path addition, and the CI trigger and `Test` step are cited, and no workflow edit is needed. The resulting script text is not shown literally.
+C7: 0.930 — Criteria are mostly commands with expected results, and files and dependencies are stated. "Holds each scenario and each row of the Test Plan" needs a manual comparison.
+C8: 0.800 — The code change is minimal, but the wiring facts recur in three sections, Design Principles restates earlier decisions, and the plan adds a committed `red-runs.md`.
+C9: 0.960 — OD-1 gives two options, one recommendation, a reason and the effect of vitest. No settled matter is posed as open.
+top_gaps:
+1. C8 — The `package.json` and suite wiring facts repeat in Summary, Key Integration Points and Interface Integration Points. Design Principles adds no new decision.
+2. C2 — The `--test-name-pattern` no-match behavior, which the acceptance checks depend on, has no citation or committed output.
+3. C7 — The criterion that the test file holds every scenario and row is a manual inspection, not a command with an expected result.
+citation_errors: none
+
+findings:
+- Missing citation: Architectural Decisions, prd.md line 84. "A `--test-name-pattern` with no match exits 0" has no evidence.
+- Imprecise term: prd.md lines 82, 119 and 121. "Applied theme" is not defined as the value read from the class set or from `style.colorScheme`.
+- Repetition: prd.md lines 50, 62 and 68 state the same `npm test` wiring change, and lines 125 to 127 restate decisions made elsewhere.
+- Addition beyond the target: prd.md line 32 requires a committed `evidence/red-runs.md`. The D8 pathspec excludes it, so D8 still holds.
