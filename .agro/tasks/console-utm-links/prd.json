@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "project": "mifunedev/website",
   "branchName": "feat/86-console-utm-links",
-  "description": "Approved by the operator on 2026-12-28 with build location option A, the Hand glad-rain-1ietk4 after its release. UTM tags on each link into the Console: two link components add utm_source, utm_medium, and a utm_campaign value for the page.",
+  "description": "Approved by the operator on 2026-12-28 with build location option A, a separate test machine after its release. UTM tags on each link into the Console: two link components add utm_source, utm_medium, and a utm_campaign value for the page.",
   "issue": 86,
   "pr": 193,
-  "blocked": "US-002 waits for the operator to release the Hand glad-rain-1ietk4 (build location option A). The supervisor relays the release. No other node replaces the Hand.",
+  "blocked": "US-002 waits for a free slot on a separate test machine (build location option A). The supervisor relays that the slot is free. No other machine replaces the test machine.",
   "review": true,
   "userStories": [
     {
@@ -52,14 +52,15 @@
       "title": "Record the proof on the production build",
       "description": "As the reviewer, I want one short record of the tagged links so that I can accept the change without opening each page.",
       "acceptanceCriteria": [
-        "On the Hand, `git rev-parse HEAD` in the checkout equals the head commit of the PR.",
-        "In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the Hand. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.",
+        "On the test machine, `git rev-parse HEAD` in the checkout equals the head commit of the PR.",
+        "In that checkout, after `npm ci`, `npm test` exits 0 (D8).",
+        "In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the test machine. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.",
         "From the root of that checkout, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).",
         "From the same root, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).",
-        "Verify in browser using agent-browser skill. The session opens `http://localhost:3000` on the Hand. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).",
+        "Verify in browser using agent-browser skill. The session opens `http://localhost:3000` on the test machine. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).",
         "In the same session, the compare link keeps `src=compare` and `scenario`, and the terms link keeps `#charges-and-metering`. The `link_url` of the event equals the `href` of the link. Each of the three D5 expressions in the Test Plan prints `true` (D5).",
         "On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`.",
-        "Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the build on the Hand.",
+        "Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the build on the test machine.",
         "`.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID."
       ],
       "priority": 2,

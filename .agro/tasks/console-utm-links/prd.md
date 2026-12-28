@@ -27,6 +27,7 @@ Status: APPROVED. The operator approved the plan on 2026-12-28, with option A as
 **Acceptance Criteria:**
 
 - [ ] On the Hand, `git rev-parse HEAD` in the checkout equals the head commit of the PR.
+- [ ] In that checkout, after `npm ci`, `npm test` exits 0 (D8).
 - [ ] In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the Hand. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.
 - [ ] From the root of that checkout, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
 - [ ] From the same root, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
