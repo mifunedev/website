@@ -12,11 +12,11 @@ The Hand is the paired remote test node. The commands of US-001 run in the workt
 
 **Acceptance Criteria:**
 
-- [ ] The worker adds the new cases to `src/lib/time-of-day-theme.test.ts` first. `node --test src/lib/time-of-day-theme.test.ts` then exits non-zero, because the module has no such export. After the source change, the command exits 0.
-- [ ] A case asserts that `AUTOMATIC_THEME_RULE` equals the literal copy in Interface Integration Points. (D7)
-- [ ] The worker commits the source change. After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. After `git restore src/lib/time-of-day-theme.ts`, `git status --short src/lib` prints nothing. (D7)
-- [ ] A case seeds `theme-choice=dark`, `theme=dark`, and `theme-auto=light`, and calls `clearThemeChoice`. The case next runs the emitted script at hour 14 with OS light. The theme is `light`, the `data-theme-auto` attribute is present, and the script writes nothing. (D2)
-- [ ] `git diff origin/master...HEAD -- src/lib/time-of-day-theme.ts` has no removed line. (D8)
+- [x] The worker adds the new cases to `src/lib/time-of-day-theme.test.ts` first. `node --test src/lib/time-of-day-theme.test.ts` then exits non-zero, because the module has no such export. After the source change, the command exits 0.
+- [x] A case asserts that `AUTOMATIC_THEME_RULE` equals the literal copy in Interface Integration Points. (D7)
+- [x] The worker commits the source change. After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. After `git restore src/lib/time-of-day-theme.ts`, `git status --short src/lib` prints nothing. (D7)
+- [x] A case seeds `theme-choice=dark`, `theme=dark`, and `theme-auto=light`, and calls `clearThemeChoice`. The case next runs the emitted script at hour 14 with OS light. The theme is `light`, the `data-theme-auto` attribute is present, and the script writes nothing. (D2)
+- [x] `git diff origin/master...HEAD -- src/lib/time-of-day-theme.ts` has no removed line. (D8)
 
 **Files:** `src/lib/time-of-day-theme.ts`, `src/lib/time-of-day-theme.test.ts`
 
@@ -28,12 +28,12 @@ The Hand is the paired remote test node. The commands of US-001 run in the workt
 
 **Acceptance Criteria:**
 
-- [ ] In row B2, the menu has four `[role="menuitemradio"]` options in this order: Automatic, Light, Dark, System. The copy of US-001 is visible below the Automatic label before and after the return. (D7)
-- [ ] In row B2, the `aria-checked` value of each `[role="menuitemradio"]` and the text of the closed control equal the state table in Architectural Decisions. The Dark row applies before the return, and the Automatic row applies after it. (D4)
-- [ ] On `/docs`, the sidebar has one visible button with a text that starts with `Theme: `, and `document.querySelectorAll("[data-theme-toggle]").length` is `0`. (D9)
-- [ ] `git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly the five files of US-001 and US-002. (D10)
-- [ ] `npm test`, `npm run lint`, and `npm run build` each exit 0 on the Hand. (D10)
-- [ ] Verify in browser using agent-browser skill. On the Hand, row B2 gives the listed result. (D1, D4)
+- [x] In row B2, the menu has four `[role="menuitemradio"]` options in this order: Automatic, Light, Dark, System. The copy of US-001 is visible below the Automatic label before and after the return. (D7)
+- [x] In row B2, the `aria-checked` value of each `[role="menuitemradio"]` and the text of the closed control equal the state table in Architectural Decisions. The Dark row applies before the return, and the Automatic row applies after it. (D4)
+- [x] On `/docs`, the sidebar has one visible button with a text that starts with `Theme: `, and `document.querySelectorAll("[data-theme-toggle]").length` is `0`. (D9)
+- [x] `git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly the five files of US-001 and US-002. (D10)
+- [x] `npm test`, `npm run lint`, and `npm run build` each exit 0 on the Hand. (D10)
+- [x] Verify in browser using agent-browser skill. On the Hand, row B2 gives the listed result. (D1, D4)
 
 **Files:** `src/components/theme-provider.tsx`, `src/components/mode-toggle.tsx`, `src/app/docs/layout.tsx`
 
@@ -45,10 +45,10 @@ The Hand is the paired remote test node. The commands of US-001 run in the workt
 
 **Acceptance Criteria:**
 
-- [ ] The PR body names the tested commit. On the Hand, `git rev-parse HEAD` in the task clone prints that commit, and `npm run build` exits 0. `git diff --name-only <tested commit> <PR head> -- . ':!.agro/tasks'` prints nothing. `npm run start` serves the output for the checks.
-- [ ] Verify in browser using agent-browser skill. On the Hand, each row B1 to B13 gives the listed result. (D1 to D9)
-- [ ] `evidence/manual-review.md` holds each command and its output under its row ID and D-ID.
-- [ ] `evidence/` has these 4 screenshots, and each one shows the listed facts:
+- [x] The PR body names the tested commit. On the Hand, `git rev-parse HEAD` in the task clone prints that commit, and `npm run build` exits 0. `git diff --name-only <tested commit> <PR head> -- . ':!.agro/tasks'` prints nothing. `npm run start` serves the output for the checks.
+- [x] Verify in browser using agent-browser skill. On the Hand, each row B1 to B13 gives the listed result. (D1 to D9)
+- [x] `evidence/manual-review.md` holds each command and its output under its row ID and D-ID.
+- [x] `evidence/` has these 4 screenshots, and each one shows the listed facts:
   - `B8-automatic.png`: a dark page, the open menu, the mark on Automatic, and the full copy.
   - `B8-dark.png`: a dark page, the open menu, the mark on Dark, and the full copy.
   - `B10-1280x720.png`: the docs sidebar, the open menu, and the full copy.
@@ -151,7 +151,10 @@ If the browser blocks storage:
 
 ## Architectural Decisions
 
-Operator decision: build the work (2026-12-28).
+Operator decisions:
+
+- Build the work (2026-12-28).
+- Row B8 and D6 (2026-12-28): the late theme change must be "not worse than the original site". The first version of B8 allowed no class change after the first paint.
 
 Advisor decisions:
 
@@ -208,7 +211,7 @@ The browser rows of each story run on the Hand against `http://localhost:3000`, 
 | B5 | `theme=dark` and `theme-auto=light`, no `theme-choice`, hour 12, device light | Read the key, select Automatic, reload | Before the selection: key `dark`. After the reload: key `null`, class `light`, Auto | D2 |
 | B6 | Light, hour 21, device light | Open tab 2 with `agent-browser tab new <URL of tab 1>`. The new tab gets the script and the device setting of the session. Select Automatic in tab 1. Read both tabs | Key `null`, class `dark`, and Auto in both tabs | D3 |
 | B7 | Automatic, hour 21, device light | 1. Press Tab until the control has the focus. Press Enter, Home, and ArrowDown three times. 2. Press Enter. 3. Press Enter, Home, and Enter | 1. From Home, the focus goes to Automatic, Light, Dark, and System in this order. 2. Key `system`, class `light`, state System. 3. `document.activeElement` is the control. Key `null`, class `dark`, Auto | D4, D5 |
-| B8 | Each of the four modes, hour 21, device light | Before the reload of the start, run `agent-browser errors --clear` and `agent-browser console --clear`. After it, read the page | Class: Automatic `dark`, Light `light`, Dark `dark`, System `light`. The state is the row of the mode, and the copy is visible. The last class change is not later than the `first-paint` entry of `performance.getEntriesByType("paint")`. No hydration error exists | D4, D6, D7 |
+| B8 | Each of the four modes, hour 21, device light | Before the reload of the start, run `agent-browser errors --clear` and `agent-browser console --clear`. After it, read the page | Class: Automatic `dark`, Light `light`, Dark `dark`, System `light`. The state is the row of the mode, and the copy is visible. A class change after the `first-paint` entry of `performance.getEntriesByType("paint")` is not worse than on the original site. `evidence/flash-comparison.md` defines and measures this. No hydration error exists | D4, D6, D7 |
 | B9 | System, hour 21, device light | Set the device to dark, with no reload | Before: class `light`. After: class `dark`. Key `system` and state System, before and after | D4, D8 |
 | B10 | `/docs`, with the sidebar control | Run B1 to B8 and B11. At 414x896, open the drawer first | The result of each of these rows | D1 to D7, D9 |
 | B11 | Light, hour 12, device dark | Select Automatic | Key `null`, class `dark`, Auto | D1, D4 |
@@ -241,6 +244,8 @@ None.
 
 ## Lessons
 
-- **A browser script must close its sessions.** Run 1 opened one browser session for each hour and page, and closed none. At 8 sessions, the Hand had 370 MiB of free memory, and the run was stopped on purpose. Outcome: fixed. The script now closes the session of each row, keeps one session open, stops below 700 MiB, and cleans up at exit.
-- **A page can paint before the page script sets the theme.** Row B8 failed in runs 2 and 3. This branch does not change the script or its position. No base build ran with this method, so it is not known whether `origin/master` has the same flash. Outcome: open, blocked for a supervisor decision.
-- **A control needs proof that its break took effect.** The deliberate break for B8 gave PASS, but each load recorded only one class change. Outcome: open. The control is void, and B8 has no valid control.
+- **A browser script must close its sessions.** Run 1 opened one browser session for each hour and page, and closed none. At 8 sessions, the Hand had 370 MiB of free memory, and the supervisor stopped the run on purpose. Outcome: fixed. The script now closes the session of each row and keeps one session open. The script stops below 700 MiB and cleans up at exit.
+- **A page can paint before the page script sets the theme.** B8 failed in runs 2 and 3. The original site has the same defect: 5 of 160 loads, against 9 of 160 on this branch (p = 0.41). This branch does not change the script or its position. Outcome: dropped. The operator accepted "not worse than the original site" on 2026-12-28, and no follow-up issue exists.
+- **A control needs proof that its break took effect.** The first deliberate break changed a build file. The server sent the page without the change, and the check gave PASS. The second break ran in the browser. The script recorded its class changes, and both loads gave FAIL. Outcome: fixed.
+- **Keep the base build.** The branch build replaced the base build, because both used one folder. The comparison needed a second base build. Outcome: fixed with a separate folder.
+- **The code review and the simplify pass.** The review had no important finding. The simplify pass gave three small cleanups, all in this PR. The fourth proposal had no gain. Outcome: fixed in this PR.

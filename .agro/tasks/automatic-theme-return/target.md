@@ -2,12 +2,14 @@
 
 Issue: https://github.com/mifunedev/website/issues/57, with its comment of 2026-08-03.
 Base: `origin/master` at `ba4e6d18bc6fb4c24d16a01c047f773bdd82a66e`.
-This file is the reference for the spec, the plan, and both rubrics. A draft never changes this file.
+This file is the reference for the spec, the plan, and both rubrics. A draft never changes this file. Only an operator decision changes it.
 
 ## Operator decision
 
 The issue says that the first task is to decide whether the work is worth solving.
 The operator decided on 2026-12-28 to build the work. No draft reopens this question.
+
+Operator decision of 2026-12-28 on D6: "not worse than the original site" replaces "the theme class does not change after the first paint". The original site at `ba4e6d1` has the late change too. `evidence/flash-comparison.md` gives the measurement.
 
 ## Outcome
 
@@ -30,7 +32,7 @@ The operator decided on 2026-12-28 to build the work. No draft reopens this ques
 | D3 | A second open tab | After a return in one tab, the `theme-choice` key stays absent, and both tabs report Automatic mode |
 | D4 | Screen-reader state | In each mode, exactly one option has `aria-checked="true"`, and that option names the mode. The name of the closed control gives the mode. In Automatic mode and in System mode, the name also gives the current theme |
 | D5 | Keyboard | A visitor can open the control, reach each option, select an option, and get the focus back on the control with the keyboard only |
-| D6 | No flash and no hydration error | On a load in each mode, the theme class does not change after the first paint, and the console shows no hydration error |
+| D6 | No new flash and no hydration error | On loads in each mode, a theme change after the first paint is not worse than on the original site (operator decision, 2026-12-28). The console shows no hydration error |
 | D7 | Explanation | The site shows copy that says that the site chooses the theme, and gives each input of the rule. The hours in the copy come from the constants in the code |
 | D8 | System keeps its behavior | System stores `system`, follows a change of the device preference with no reload, and ignores the clock |
 | D9 | Each theme control of the site meets D1 to D7 | No page has a control that ends Automatic mode without a way back |
