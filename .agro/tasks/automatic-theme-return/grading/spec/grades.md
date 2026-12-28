@@ -41,3 +41,5 @@ Verified findings:
 9. C9: the at-a-glance list, the decisions, the stages, the component nodes, and the mock tables repeat facts.
 Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
 Growth allowed: findings 1 to 7, because the page omits these facts. Finding 8, one compact check table, because references must resolve. No growth for finding 9, which removes text.
+Result: findings 1 to 9 done, none skipped. Commit `33e5470c4f87c33f975eba1b45830935a350b274`. Accepted.
+Words: 4996 → 5319. The growth is in findings 1 to 8. ste-check exit: 0 on the added prose.
