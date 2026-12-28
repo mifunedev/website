@@ -5,7 +5,6 @@
   "description": "Approved by the operator on 2026-12-28 with build location option A, a separate test machine after its release. UTM tags on each link into the Console: two link components add utm_source, utm_medium, and a utm_campaign value for the page.",
   "issue": 86,
   "pr": 193,
-  "blocked": "US-002 waits for a free slot on a separate test machine (build location option A). The supervisor relays that the slot is free. No other machine replaces the test machine.",
   "review": true,
   "userStories": [
     {
