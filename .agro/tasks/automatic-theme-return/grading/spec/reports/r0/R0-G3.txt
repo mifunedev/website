@@ -1,0 +1,16 @@
+grader: R0-G3
+score: 0.919
+C1: 0.960 — Both outcomes, the operator decision to build, a D1 to D10 story map, and all four non-goals are present with no contradiction of target.md; D10 maps partly to "Close", which the page never defines.
+C2: 0.950 — F1 to F6 carry accurate citations and explicitly confirm or correct the issue comment; a few small current-state statements (for example the blocked-storage behavior "as today") have no citation next to them.
+C3: 0.980 — A fourth radio option is selected with reasons and two other shapes are rejected; the state table gives every aria-checked value and closed-control name in all four modes, A2 separates mode from theme, and A1 answers the fourth-state objection.
+C4: 0.900 — Same tab, reload, legacy key, second tab, blocked storage, and the docs control each have a mechanism; the page does not say how a tab in Automatic mode reacts to a choice made in another tab, or to a full storage clear, which sends an event with no key name.
+C5: 0.970 — The exact copy names the clock and the device preference, always shows below the Automatic label, reaches screen readers through aria-describedby, and builds its hours from the constants with a literal test.
+C6: 0.750 — Files, main signatures, return order, and stage failure paths are given; the page does not say how the provider derives the first mode after hydration, gives no ThemeModeProvider signature, and says only that the listener "stops" the event.
+C7: 0.950 — O1 is separated from A1 to A6, options and reasons are listed, and the page states that no question is open; the reason for O1 is only that the operator decided it.
+C8: 0.960 — The mocks show the open menu in Automatic and Dark modes with the copy, PROPOSAL labels, and files, and agree with the design; the docs sidebar mock is text only.
+C9: 0.750 — Each decision is in one table, but the recommendation, the at-a-glance list, the stages, and the diagram nodes repeat facts, and the page refers to checks B1 to B10 and PRD sections that it does not contain.
+top_gaps:
+1. C6 — The page does not state how ThemeModeProvider reads the first mode after hydration, its signature, or the exact call that stops the removal event before next-themes gets it.
+2. C4 — The page gives no behavior for a tab in Automatic mode when another tab stores a choice, or when storage is cleared as a whole.
+3. C9 — Facts repeat across the at-a-glance list, decisions, stages, and diagram nodes, and references to B1 to B10 and PRD anchors do not resolve on the page.
+citation_errors: none (checked src/lib/time-of-day-theme.ts:40-53, 41-44, 23-28 and 51; src/components/theme-provider.tsx:25; src/components/mode-toggle.tsx:40 and 57; src/app/docs/layout.tsx:16-33; src/components/ui/dropdown-menu.tsx:68; src/app/globals.css:150-151; evidence/libraries.md:13-19)

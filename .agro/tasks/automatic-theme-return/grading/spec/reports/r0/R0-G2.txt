@@ -1,0 +1,16 @@
+grader: R0-G2
+score: 0.911
+C1: 0.960 — Both outcomes, the decision to build, all of D1 to D10 with stories, and the four non-goals are present with no contradiction. The proof of D5 and D6 rests on rows B1 to B10, which the page cites but does not list, and the D3 row omits that both tabs report Automatic.
+C2: 0.950 — F1 to F6 are cited and accurate, and the page confirms one claim of the issue comment and corrects another. "As today" for blocked storage has no citation at the claim, and no citation shows that the site navigation and the docs sidebar are the only controls.
+C3: 0.970 — One radio-option shape is selected and two others are rejected with reasons. The full aria-checked and closed-name table covers all four modes, mode is separate from theme, and "adds no state" answers the fourth-state objection. The reason against the Reset command is brief and ignores a pairing with other checked-state designs.
+C4: 0.880 — Same tab, reload, legacy key, second tab, blocked storage, and the docs control each have a mechanism. The page does not say how a tab updates its mode on a non-removal storage event, or how the mode is first derived on load.
+C5: 0.950 — The exact copy names both inputs, always shows below the label, uses aria-describedby, and is built from the constants with a literal test. The page does not say how the option name stays "Automatic" when the copy sits inside the same item.
+C6: 0.720 — The five files, main signatures, ordered return steps, and stage failures are given. ThemeModeProvider has no props or placement relative to next-themes, and the initial mode read, the chooseMode path for Light, Dark, and System, and the handling of a storage event with a new value are unstated.
+C7: 0.940 — O1 is separated from A1 to A6, each has options and a reason, and the page states that no question is open. The fixed 16rem menu width is a design choice that appears only as a risk mitigation.
+C8: 0.950 — The mock shows the open menu in Automatic and Dark modes and after a return, with the copy, PROPOSAL labels, and files, and it agrees with the state table. The docs sidebar screen is text only.
+C9: 0.800 — Each decision is easy to find in one table. The at-a-glance list, decisions, stages, and mock repeat the docs replacement, the always-visible rule, and the copy, and story criteria point to plan sections that are not on the page.
+top_gaps:
+1. C6 — ThemeModeProvider has no signature or placement, and the page does not state how the first mode is read after hydration or what chooseMode does for Light, Dark, and System.
+2. C4 — The second-tab design covers only the removal event; the mode change on a storage event that carries a new value, and the derivation of the mode on reload, have no stated mechanism.
+3. C9 — Facts repeat across the at-a-glance list, decisions, stages, and mock, and the page refers to B1 to B10 and to plan sections that it does not contain.
+citation_errors: none (checked at ba4e6d1: src/lib/time-of-day-theme.ts:40-53, 41-44, 23-28 and 51; src/components/theme-provider.tsx:25; src/components/mode-toggle.tsx:40 and 57; src/app/docs/layout.tsx:16-33; src/components/ui/dropdown-menu.tsx:68; src/app/globals.css:150-151; and at the artifact SHA: evidence/libraries.md:13-19)
