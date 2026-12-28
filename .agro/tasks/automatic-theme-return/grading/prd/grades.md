@@ -126,3 +126,5 @@ Fix brief, correctness, plan: rubric v1. Defects:
 3. The claim that a write of an equal value sends no event has no citation. New section L10: the HTML standard, `source` at commit `dfb63a41172a0a91253f9165cf6db69cd6a396ca` of whatwg/html, the `setItem` steps.
 4. The commands of US-001 name no computer. `node --test` on one file runs in the worktree of the worker.
 Growth allowed: defects 1 to 4, one short sentence each.
+Result: defects 1 to 4 done. Commit `bd2c7c7084f90c57f4d3755ccaf81ba7fae6149c`. Accepted. The advisor downloaded the L10 source at the named commit.
+Words: 3224 → 3237. ste-check exit: 0.
