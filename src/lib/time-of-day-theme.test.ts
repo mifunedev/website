@@ -2,7 +2,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
 import {
+  AUTOMATIC_THEME_RULE,
   buildTimeOfDayThemeScript,
+  clearThemeChoice,
   resolveAutoTheme,
   resolveTimeOfDayTheme,
   THEME_COLORS,
@@ -288,5 +290,32 @@ describe("agreement with the resolvers", () => {
         assert.equal(theme, resolveTimeOfDayTheme(hour), label);
       }
     }
+  });
+});
+
+describe("return to the automatic theme", () => {
+  it("rule copy states the hours of the code", () => {
+    assert.equal(
+      AUTOMATIC_THEME_RULE,
+      "The site picks the theme. Dark from 18:00 to 07:00 your time, and at any time if your device is set to dark. Otherwise light.",
+    );
+  });
+
+  it("cleared choice with legacy keys stays automatic on the next load", () => {
+    const { localStorage } = recordingStorage({
+      "theme-choice": "dark",
+      theme: "dark",
+      "theme-auto": "light",
+    });
+    clearThemeChoice(localStorage as unknown as Pick<Storage, "removeItem">);
+
+    const { theme, attributes, writes } = runThemeScript({
+      stored: { ...localStorage },
+      prefersDark: false,
+      hour: 14,
+    });
+    assert.equal(theme, "light");
+    assert.equal(attributes.has("data-theme-auto"), true);
+    assert.deepEqual(writes, []);
   });
 });
