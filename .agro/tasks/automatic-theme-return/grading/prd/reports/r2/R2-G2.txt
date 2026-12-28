@@ -1,0 +1,14 @@
+grader: R2-G2
+score: 0.939
+C1: 0.970 — Every D-ID has a named criterion or browser row with matching non-goals. D3 is proved from a Light start only (B6), not from System or from a same-value Dark return.
+C2: 0.930 — More than 10 citations checked at `ba4e6d1` are accurate. The claim that another tab gets no event when the stored value stays the same has no citation, and L9/L3 do not show the "transitions" code that decision 8 cites them for.
+C3: 0.920 — Commands and rows B1 to B13 give start state, steps, exact values, a controlled clock and device, a failing-first unit test, and the Hand as the location. The screenshot criteria need visual judgment, and B6 relies on an unproven inheritance of the init script and device setting by a new tab.
+C4: 0.960 — Files have single owners, and signatures, the four-mode state table, ordered return steps, legacy keys, second tab, blocked storage, and dependencies are all given. The fit of the control and its menu layer in the docs sidebar and drawer is left to the browser check.
+C5: 0.950 — No dependency, test framework, or CI step is added, and the main alternatives are rejected with reasons. No smaller alternative to the new context, provider, and hook is explicitly weighed.
+C6: 0.950 — The operator decision is separate from 11 reasoned advisor decisions, and nothing is falsely open. Small choices, such as the `w-64` width and the option order, have no reason.
+C7: 0.850 — Each decision can be found, but the text is dense. Return, legacy-key, tab, and blocked-storage facts are spread or repeated across Summary, Interface, Storage, and Decisions.
+top_gaps:
+1. C3 — The four screenshot criteria depend on visual judgment, and B6 assumes without a check that `agent-browser tab new` carries over the init-script hour and the device setting.
+2. C7 — Return, legacy-key, second-tab, and blocked-storage behavior is split across four sections with cross-references, so a worker must assemble it.
+3. C2 — The same-value "no event" claim behind the second-tab behavior has no citation, and decision 8 cites L9 and L3 for transition code that neither excerpt shows.
+citation_errors: none

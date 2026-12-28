@@ -1,0 +1,14 @@
+grader: R2-G1
+score: 0.933
+C1: 0.965 — D1 to D10 each have a criterion that names the D-ID, and the non-goals match `target.md`. The second-tab proof (B6) starts only from Light, and the D8 clock proof (B9) uses one hour only.
+C2: 0.940 — More than 10 checked citations are accurate, and L1 to L9 support the library claims. The transitions claim in decision 8 is not in L9 or L3, and the "below 4.5:1" contrast claim cites only the color values, not the computed ratio.
+C3: 0.900 — The unit cases fail first, and the browser rows control the clock and the device and give exact values. The US-001 commands name no computer, B6 assumes that a new tab inherits the init script and device setting with no check of it, and the screenshot facts need a visual judgment.
+C4: 0.950 — File ownership, signatures, the four-mode state table, ordered return steps, legacy keys, second tab, blocked storage, and dependencies are all present. The code shape of the option list and the element that renders the copy are only partly specified.
+C5: 0.950 — The plan adds no dependency, framework, or CI step, and it rejects alternatives with reasons. The fixed `w-64` menu width has no stated reason.
+C6: 0.950 — The operator decision is dated and separate from 11 advisor decisions with reasons, and no question is open. The Summary says "Selected approach: decisions 1 to 4", which leaves out binding decisions 5 to 11.
+C7: 0.840 — The text is precise and mostly uses cross-references. Behavior is split between Interface Integration Points, Storage, and Architectural Decisions, with some restatement of the return order, the listener, and the storage-clear behavior, and the table cells are dense.
+top_gaps:
+1. C3 — The US-001 commands name no computer, B6 does not verify that tab 2 has the controlled hour and device preference, and the screenshot criteria depend on visual judgment.
+2. C7 — The return order, the removal-event handling, and the storage-clear behavior each appear in two or more sections, and the long B7, B8, and State cells are hard to scan.
+3. C4 — The plan does not give the new shape of `THEME_OPTIONS` and `triggerLabel`, or the exact markup of the Automatic option, so the worker must derive them from bullets and the state table.
+citation_errors: none

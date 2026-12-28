@@ -94,3 +94,35 @@ Owned write path: `.agro/tasks/automatic-theme-return/prd.md`. A separate earlie
 Growth allowed: findings 1 to 13, because the plan omits these facts. None for finding 14.
 Result: findings 1 to 14 done, none skipped. The worker made the error check of B12 binary. The advisor returned the fix one time: the State method read the accessibility tree through a second tool. Commits `d82ffd4726cb6013d90e023d64f9e96b2eaa6e9b` (`evidence/libraries.md`), `e3bb034160f44a1ef09e0b2b783bfae3e18632a7`, and `003d0e4dd51e7326db208eee1c77fc1e8e9c28c9` (`prd.md`). Accepted.
 Words: 3026 → 3224. The growth is in findings 1 to 13. ste-check exit: 0.
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/automatic-theme-return/prd.md@c6e3a6ec2ae390928dc354ffea2727fefedb783e`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: findings 1 to 14 of the fix brief, round 2
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.933 |
+| R2-G2 | 1 | 0.939 |
+| R2-G3 | 1 | 0.939 |
+
+n: 3 · mean: 0.937 · min: 0.933 · max: 0.939 · sd: 0.003 · mean_prev: 0.928 · sd_prev: 0.017 · spread: 0.017 · delta: 0.009 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.968 · C2 0.933 · C3 0.910 · C4 0.957 · C5 0.950 · C6 0.953 · C7 0.850
+First-gap counts: C3 3/3
+Top gaps: C3 (0.020), C7 (0.011), C2 (0.009), C4 (0.008)
+Verified findings: the list in the correctness fix brief below.
+Rejected findings:
+- The screenshot facts need a visual judgment (3 of 3): each fact is a yes or no observation. The rows give the measured values, and the screenshots only show them.
+- B6 does not prove that tab 2 has the hour and the device setting (3 of 3): B6 expects class `dark` at device light, which needs the hour 21 in tab 1 only. Tab 2 gets the theme from tab 1. The README of agent-browser 0.38.1 states the inheritance.
+Decision: stop: STOP-CONVERGED
+
+Fix brief, correctness, plan: rubric v1. Defects:
+1. Decision 8 cites L9 and L3 for the transition code, and neither one shows it (R2-G3 citation error, confirmed). The site sets `disableTransitionOnChange` at `src/app/layout.tsx:110`. The fix cites this line for the transitions, L9 for System, and L3 for the first state.
+2. "Selected approach: decisions 1 to 4" leaves out decisions 5 to 11. The fix names decisions 1 to 11.
+3. The claim that a write of an equal value sends no event has no citation. New section L10: the HTML standard, `source` at commit `dfb63a41172a0a91253f9165cf6db69cd6a396ca` of whatwg/html, the `setItem` steps.
+4. The commands of US-001 name no computer. `node --test` on one file runs in the worktree of the worker.
+Growth allowed: defects 1 to 4, one short sentence each.

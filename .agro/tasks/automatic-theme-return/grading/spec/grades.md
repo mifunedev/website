@@ -157,3 +157,12 @@ Verified findings:
 Rejected findings:
 - A second tab that still runs the old site version (R3-G1): no change in the new code can stop the old code in that tab. The case ends at the reload of that tab.
 Decision: stop: STOP-CONVERGED
+
+Fix brief, correctness, page: rubric v1. Defects: the page contradicts the converged plan.
+1. The check table in stage 4 and the row references show the old rows B1 to B10. The plan has B1 to B13, a second width for B2, the full set for B10, and new seed and result text for B5 to B8.
+2. STORIES has old criteria text.
+3. Stage 2 says that a return always sends two events. When the stored value equals the automatic theme, only the removal event arrives.
+4. The Decisions table omits plan decisions 9 to 11 where it has no equal: the rejected option to turn the docs switch off, and the two behaviors of today that stay.
+5. The registration and cleanup of the listener, and the reason that it runs first (L8), are absent. The citations L7 and L9 are absent.
+Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
+Growth allowed: defects 1 to 5.
