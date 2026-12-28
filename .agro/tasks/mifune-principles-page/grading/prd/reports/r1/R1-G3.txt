@@ -1,0 +1,14 @@
+grader: R1-G3
+score: 0.914
+C1: 0.970 — D1 to D5 each have a named criterion (US-002 for D1 to D4, the final Acceptance Criteria for D4 and D5) and the non-goals match; the ban on summarizing or quoting private lines is carried only by reference to target.md.
+C2: 0.760 — More than 15 file citations checked and all support their claims, but the claim in decision 4 that `/pricing/compare` has no image rests on a live `curl`, which the rubric does not accept as grounded, and the claim that `/socials` inherits `src/app/opengraph-image.png` has no line citation or proposal label.
+C3: 0.930 — Commands are written in full with one expected output and the failing-first test is stated; US-001 has no criterion that proves its page, footer link, or sitemap entry before US-002, and the privacy rule does not define word normalization.
+C4: 0.970 — All 10 files have one owner, both generated files and the pinning test are listed, US-002 depends on US-001, and a route grep at `ba4e6d1` finds no missing file; no owner is named for the PR body.
+C5: 0.940 — No dependency, framework, CI step, or needless abstraction, and alternatives are rejected with reasons; the reason to reject breadcrumb data does not match the site pattern.
+C6: 0.920 — All 5 decisions have an answer and a reason, the stories follow them, and open questions are stated as none; the breadcrumb rejection "the page is top-level" conflicts with `/blog`, `/pricing`, and `/services`, which are top-level and have breadcrumb data.
+C7: 0.850 — Each decision is in one place, but AC1 to AC3 only point back to US-002, the sitemap and `llm.txt` facts recur in several sections, and the decision 4 row is dense.
+top_gaps:
+1. C2 — Architectural Decisions row 4: the `curl -s https://mifune.dev/pricing/compare` result is a live measurement that a grader cannot check at `ba4e6d1`, and the image inheritance claim for `/socials` has no line citation; cite committed output or label both as unverified or as framework behavior.
+2. C3 — US-001 Acceptance Criteria: no criterion checks that `/principles` renders or that the footer and sitemap entries exist, so the advisor can accept US-001 before US-002 finds a defect; the Privacy row of the Test Plan also leaves case and punctuation handling of the 5-word rule undefined.
+3. C6 — Architectural Decisions row 4, Rejected column: "Breadcrumb data: the page is top-level" is not a valid reason, because `src/app/blog/page.tsx:81` (the page that decision 4 copies), `src/app/pricing/page.tsx:509`, and `src/app/services/page.tsx:101` all use `breadcrumbSchema`.
+citation_errors: none

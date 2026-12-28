@@ -27,3 +27,39 @@ Fix brief, round 1: rubric v1. Targets: C3, C2, C7, C4, C6.
 Verified findings: each finding of round 0 above, with its source location.
 Owned write path: `prd.md`, and `prd.json` through a mechanical export of the stories.
 Growth allowed: the serve command, the filter definition, citations, and the reasons for no change, because each fills a named gap.
+Result: accepted at `174fdd4b81eda99601e77d2fbe82fff5dc72aaff`. Each finding holds at the source, and the privacy check prints 0 matches.
+Words: 2038 before and 2177 after (`wc -w`). ste-check exit: 0. The growth fills the named gaps.
+
+## Round 1 (rubric v1)
+
+Artifact: `prd.md@174fdd4b81eda99601e77d2fbe82fff5dc72aaff`. Rubric: v1 at `881bf2f`.
+Personas: none
+Edits since the previous round: the round 1 fix
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.936 |
+| R1-G2 | 1 | 0.894 |
+| R1-G3 | 1 | 0.914 |
+
+n: 3 · mean: 0.915 · min: 0.894 · max: 0.936 · sd: 0.021 · delta: -0.004 · spread: 0.021
+
+Arithmetic check: all ok
+Saved report: `R1-G2.txt` omits two quoted titles of the website, at two `[quoted title omitted]` marks. All other text is the text of the grader.
+Mean per criterion: C1 0.973 · C2 0.753 · C3 0.920 · C4 0.947 · C5 0.957 · C6 0.957 · C7 0.853
+First-gap counts: C2 3/3
+Decision: stop
+
+Outcome: `STOP-CONVERGED` under rubric v1. The verified defects below go to the correctness channel.
+
+Correctness fix brief: rubric v1. Defects:
+
+1. Decision 4 says that a shared `/socials` link shows the title of the home page. The link shows the default title of the site (`src/app/layout.tsx:71-78`). The home page sets its own title (`src/app/page.tsx:20-37`). The spec page has the same claim.
+2. Decision 4 rejects breadcrumb data because the page is top-level. `/blog` is top-level and has breadcrumb data (`src/app/blog/page.tsx:81`).
+3. Decision 4 uses a live measurement and an uncited inheritance claim. A reader cannot check either claim at `ba4e6d1`.
+4. The no-change list says that it holds the files that scan `src`, but it omits `src/lib/analytics-events.test.ts:165-181`.
+5. The spec page has the old `h2` criterion of US-002.
+
+Owned write paths: `prd.md` for defects 1 to 4, and `mifune-principles-page/index.html` in the spec repository for defects 1 and 5.
+Growth allowed: none.

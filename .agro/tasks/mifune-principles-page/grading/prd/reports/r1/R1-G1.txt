@@ -1,0 +1,14 @@
+grader: R1-G1
+score: 0.936
+C1: 0.980 — D1 to D5 each have a story or task criterion that names the ID, and the non-goals match target.md. The text boundary is mostly carried by reference: the Summary restates only the worker rule.
+C2: 0.850 — More than 15 file:line citations checked against ba4e6d1, and all are accurate. The Decision 4 claim that `/pricing/compare` has no image depends on a live `curl` that a grader cannot check. The claim that `/socials` inherits `src/app/opengraph-image.png` has no citation or proposal label.
+C3: 0.920 — Commands are written in full with exact expected output, the fail-before-change result is stated, and the private-source checks give input, rule, output and runner. AC1 to AC3 say only "equals the US-002 result". The browser criterion bundles several observations without naming the commands.
+C4: 0.970 — All 10 files have one owner, the US-002 dependency on US-001 is stated, and the route-list grep finds no missing file. The screenshot file names in `evidence/` are not given.
+C5: 0.970 — No dependency, framework, CI step or needless abstraction, and alternatives are rejected with reasons. The reason for a separate typed data file is brief and sits apart from the decision table.
+C6: 0.970 — All 5 decisions have an answer, a reason and rejected options, the stories follow them, and open questions are stated as none. Two US-002 prerequisites on test-machine access sit under Open Questions as conditional work.
+C7: 0.830 — Each decision can be found, but the Decision 4 row is very dense. The metadata, footer, sitemap and llm.txt facts are spread over several tables, and AC1 to AC3 repeat US-002 by reference.
+top_gaps:
+1. C2 — Decision 4 (prd.md line 87) rests on a live `curl` measurement and an uncited inheritance claim for `src/app/opengraph-image.png`. Neither is checkable at ba4e6d1 or labeled a proposal.
+2. C3 — AC1 to AC3 (lines 189-191) state no expected value and point to "the US-002 result". The browser criterion (line 30) joins the server start, two viewports, a click and screenshots in one checkbox without the agent-browser commands.
+3. C7 — The Decision 4 row (line 87) packs five citations and a measurement into one table cell. Metadata facts are split between that row and Exact values (lines 98-99).
+citation_errors: none
