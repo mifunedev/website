@@ -103,3 +103,8 @@ Verified findings:
 Rejected findings: "the commit message of `8bfe415` is not a checkable source": the commit is an ancestor of the evidence base, and the advisor read the message and the diff. The rubric read rule limits graders, so this gap stays in C2.
 Rubric judgment: no new version. A looser citation rule raises the score and does not improve the page.
 Decision: stop: STOP-CONVERGED — delta is not more than spread
+
+Fix brief, round 3 (correctness channel): rubric v1. Targets: C2, C4, C1.
+Verified findings: the two defects and the D2 row of round 2, plus the plan changes: S10, the refreshed criteria, and the B1 reason.
+Owned write path: `theme-script-test/index.html` and the snapshot `.agro/tasks/theme-script-test/` in the pages worktree.
+Growth allowed: S10, the second stale claim, and the D2 row.

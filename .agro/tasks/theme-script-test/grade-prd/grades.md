@@ -71,3 +71,5 @@ Fix brief, round 2 (correctness channel): rubric v1. Targets: C4, C2, C7, C6.
 Verified findings: the list above.
 Owned write path: `.agro/tasks/theme-script-test/prd.md`.
 Growth allowed: scenario S10, and the literal `package.json` position.
+Result: five of five items done, none skipped. The worker ran the script string without the `c==='light'` test: S6 stays light, and S10 becomes dark.
+Words: 1769 → 1804. ste-check exit: 0.
