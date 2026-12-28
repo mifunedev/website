@@ -74,3 +74,32 @@ Fix brief, round 2: rubric v1. Targets: C2, C3, C4, C9, C1, C8.
 Verified findings: the list above.
 Owned write path: `theme-script-test/index.html` and the snapshot `.agro/tasks/theme-script-test/` in the pages worktree.
 Growth allowed: the meta stub contract, and the D4 and D5 rows.
+Result: eight of eight items done, none skipped. The worker also set the US-002 priority to P2, as in `prd.json`.
+Words: 4962 → 5051. ste-check exit: not applicable (HTML).
+
+## Round 2 (rubric v1)
+
+Artifact: `theme-script-test/index.html@8a2ced850871df8f105a44049bfcc070abf7c29b`. Rubric: v1 at `6c8907ddd5e2cdb98f4767b7408d8afc532e73c5`.
+Personas: none
+Edits since the previous round: fix brief of round 2
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.956 |
+| R2-G2 | 1 | 0.943 |
+| R2-G3 | 1 | 0.951 |
+
+n: 3 · mean: 0.950 · min: 0.943 · max: 0.956 · sd: 0.007 · mean_prev: 0.946 · sd_prev: 0.015 · spread: 0.015 · delta: 0.004 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.970 · C2 0.900 · C3 0.960 · C4 0.953 · C5 0.980 · C6 0.950 · C7 0.990 · C8 0.963 · C9 0.873
+First-gap counts: C2 3/3
+Top gaps: C2 (0.016), C9 (0.008), C4 (0.007), C3 (0.006)
+Verified findings:
+- Defect: "its use fails the completion check" is false for a guarded read of an absent global.
+- Defect: F1 does not mark the issue claim "no `test` script in `package.json`" as no longer true.
+- The D2 row omits the hours and the scenario classes.
+Rejected findings: "the commit message of `8bfe415` is not a checkable source": the commit is an ancestor of the evidence base, and the advisor read the message and the diff. The rubric read rule limits graders, so this gap stays in C2.
+Rubric judgment: no new version. A looser citation rule raises the score and does not improve the page.
+Decision: stop: STOP-CONVERGED — delta is not more than spread
