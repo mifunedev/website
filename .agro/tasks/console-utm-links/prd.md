@@ -12,6 +12,9 @@ Status: DRAFT
 
 - [ ] The new cases in `src/lib/analytics-events.test.ts` fail before the source change. After the change, `node --test src/lib/analytics-events.test.ts` exits 0 (D1).
 - [ ] The cases cover the three tags, `home` for `/` and for `/index`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).
+- [ ] Kept query: `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h` at `/pricing/compare` gives `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing-compare` (D1).
+- [ ] Kept fragment: `https://console.mifune.dev/legal/terms#charges-and-metering` at `/pricing` gives `https://console.mifune.dev/legal/terms?utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#charges-and-metering` (D1).
+- [ ] Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).
 - [ ] One case reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. The case reports 8 matches in 7 files before the source change and 0 after.
 - [ ] `git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).
 - [ ] `npm test` and `npm run lint` each exit 0 (D8).
@@ -83,7 +86,7 @@ These tests read edited source and stay unchanged:
 | Console links | Changed `href` | The three tags |
 | `checkout_start` event | Changed value | `link_url` holds the tagged URL |
 | `consoleCampaign(pathname: string): string` | New | Lower case. Each run of characters outside `[a-z0-9._-]` becomes one `-`. A `-` at the start or the end goes away. An empty result or `index` becomes `home`, because Next.js prerenders the home page with the path `/index` (`evidence/external.md:73-76`). Other pages get their correct path: `TopNavBar` already calls `usePathname` at prerender (`src/components/nav/TopNavBar.tsx:47`, `evidence/external.md:77-80`) |
-| `consoleLinkUrl(href: string \| undefined, pathname: string): string \| undefined` | New | On the host `console.mifune.dev`, sets the three tags and keeps the other query values and the fragment. Each other, missing, or unparsable value passes through unchanged |
+| `consoleLinkUrl(href: string \| undefined, pathname: string): string \| undefined` | New | On the host `console.mifune.dev`, removes each existing `utm_source`, `utm_medium`, and `utm_campaign`. The function appends the three tags in that order at the end of the query, because the D2 pattern needs this order. No other query value moves, and the fragment stays. Each other, missing, or unparsable value passes through unchanged |
 | `ConsoleLink`, `DocsLink` | New | Client components. Props: `ComponentProps<"a">`. Both set `href` to `consoleLinkUrl(href, usePathname())` and pass each other prop through, which includes `ref`, `target`, and `rel`. `ConsoleLink` renders `<a>`. `DocsLink` renders `fumadocs-core/link` |
 
 ## Storage
@@ -220,7 +223,19 @@ No design question is open. The operator must still approve the plan.
 
 These prerequisites need action:
 
-- Packages, before US-001: the operator runs `npm ci` in the main website clone. No worker runs `npm ci` or `npm install`. No lint or build runs before the supervisor confirms the install. The HTTP 401 in `evidence/external.md:45-47` is the state before the operator renewed the sign-in. The worktree is inside that clone, so Node finds the packages in the parent folder. The advisor confirms the package path with one import check before US-001 starts. The first permitted build proves that `next build` accepts packages from the parent folder. If that build fails, the advisor stops and reports a blocked prerequisite.
+- Packages, before US-001: the operator runs `npm ci` in the main website clone. No worker runs `npm ci` or `npm install`. No lint or build runs before the supervisor confirms the install. The HTTP 401 in `evidence/external.md:45-47` is the state before the operator renewed the sign-in. The worktree is inside that clone, so Node finds the packages in the parent folder. Before US-001 starts, the advisor runs the import check below from the worktree root. The first permitted build proves that `next build` accepts packages from the parent folder. If that build fails, the advisor stops and reports a blocked prerequisite.
+
+  ```bash
+  node --input-type=module -e '
+  import { existsSync } from "node:fs";
+  for (const name of ["next/package.json", "@mifunedev/pricing"]) {
+    const url = import.meta.resolve(name);
+    console.log(existsSync(new URL(url)), url);
+  }'
+  ```
+
+  Expected result: exit 0 and two lines. Each line starts with `true` and shows a path in `node_modules` of the main clone. The check does not replace the confirmation of the supervisor.
+
 - US-002 needs `agent-browser` (`evidence/external.md:48-49`). The advisor runs `agro tool install agent-browser --yes` after approval.
 - No work uses the Hand `glad-rain-1ietk4` until the supervisor relays that the Hand is free.
 
