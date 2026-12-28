@@ -130,3 +130,30 @@ Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`. 
 Growth allowed: findings 1 to 7, one or two short sentences each. None for findings 8 and 9.
 Result: findings 1 to 9 done, none skipped. The worker corrected the range in finding 2 to `src/components/mode-toggle.tsx:28-32`. Commits `84e69bc5a4840fc4a49f1b70a840dc3ecbf0d490` (`prd.md`) and `047c63077c063d293c96f850bb18bb2d3c65346d` (page). Accepted.
 Words: 5459 → 5549. The growth is in findings 1 to 7. ste-check exit: 0.
+
+## Round 3 (rubric v1)
+
+Artifact: `.agro/tasks/automatic-theme-return/grading/spec/index.html@047c63077c063d293c96f850bb18bb2d3c65346d`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: findings 1 to 9 of the fix brief, round 3
+Graders so far: 12
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.954 |
+| R3-G2 | 1 | 0.950 |
+| R3-G3 | 1 | 0.955 |
+
+n: 3 · mean: 0.953 · min: 0.950 · max: 0.955 · sd: 0.003 · mean_prev: 0.951 · sd_prev: 0.001 · spread: 0.003 · delta: 0.002 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.963 · C2 0.947 · C3 0.980 · C4 0.965 · C5 0.967 · C6 0.940 · C7 0.957 · C8 0.923 · C9 0.847
+First-gap counts: C9 2/3, C2 1/3
+Top gaps: C9 (0.009), C2 (0.007), C4 (0.006), C6 (0.006)
+Verified findings:
+- Row B10 checks only a return from Dark, a reload, and the copy on `/docs`. D9 asks for D1 to D7 on each control. The plan gets the fix first, and the page follows as a correctness fix.
+- The order of the capture listener has no evidence on the page. Row B6 proves it.
+- The registration and removal of the listener are not stated.
+Rejected findings:
+- A second tab that still runs the old site version (R3-G1): no change in the new code can stop the old code in that tab. The case ends at the reload of that tab.
+Decision: stop: STOP-CONVERGED

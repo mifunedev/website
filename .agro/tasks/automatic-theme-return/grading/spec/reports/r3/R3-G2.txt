@@ -1,0 +1,16 @@
+grader: R3-G2
+score: 0.950
+C1: 0.960 — Both outcomes, the operator decision, all of D1 to D10 mapped to stories, and all four non-goals are present with no contradiction; the only docs row, B10, does not exercise D3, D5, or D6 on the docs control, although D9 asks for D1 to D7.
+C2: 0.930 — F1 to F6 are cited and accurate on spot check, and F1 and F2 confirm and correct the issue comment; the claims about next-themes behind A6 (System and transition code) and the event order of the capture listener have no citation.
+C3: 0.980 — One shape is selected with reasons and two others are rejected; the States table gives `aria-checked` for every option and the closed name in all four modes, mode is separate from theme, and the fourth-state objection is answered.
+C4: 0.960 — Same tab, reload, legacy key, second tab, blocked storage, and the docs switch each have a stated mechanism; the second-tab fix depends on a listener order that the page asserts without evidence.
+C5: 0.970 — The copy is exact, names the hour and the device preference, shows below Automatic in every mode, reaches a screen reader through `aria-describedby`, and builds its hours from the constants with a literal test.
+C6: 0.940 — Files, signatures, ordered return steps, and failure paths are given; the failure path of stage 3 covers only the state before hydration, and nothing covers the docs switch replacement.
+C7: 0.950 — O1 is the operator's and A1 to A6 are the advisor's, each with a recommendation, and the page states that no question is open; O1 records the decision without a reason.
+C8: 0.930 — The mock shows the open menu in Automatic and Dark mode with the copy, `PROPOSAL` labels, and files, and it agrees with the design; the docs screen M3 is text only and the closed control is not drawn.
+C9: 0.850 — Each decision is in one place, but return and second-tab behavior is spread over the Contract table, the States table, and stage 2, and the target items restate the story criteria and proof rows.
+top_gaps:
+1. C2 — The claims that support A6 (the System and transition code of next-themes) and the claim that a capture listener gets each event before next-themes have no citation or excerpt.
+2. C9 — The return, reload, and second-tab behavior is split across the Contract table, the States table, and stage 2, and the target items repeat content of the stories and the proof table.
+3. C4 — The second-tab mechanism depends on the capture listener running before the next-themes listener, and the page gives no evidence for that order and no failure path if it does not hold.
+citation_errors: none
