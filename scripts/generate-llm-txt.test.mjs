@@ -75,6 +75,10 @@ test("llm.txt and llms.txt list services and harnesses overview under Website", 
       websiteSection.includes("https://mifune.dev/docs/agro/harnesses/overview"),
       `${label} ## Website lacks https://mifune.dev/docs/agro/harnesses/overview`,
     );
+    assert.ok(
+      websiteSection.includes("https://mifune.dev/principles"),
+      `${label} ## Website lacks https://mifune.dev/principles`,
+    );
   }
 });
 

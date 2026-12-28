@@ -169,6 +169,7 @@ Mifune engineers can work alongside a Console customer's team to plan, implement
 - AGRO documentation: https://mifune.dev/docs/agro/intro
 - Supported harnesses: https://mifune.dev/docs/agro/harnesses/overview
 - Blog: https://mifune.dev/blog
+- Principles: https://mifune.dev/principles
 `;
 
 export const LLM_TXT_PATH = path.join(rootDir, "public", "llm.txt");
