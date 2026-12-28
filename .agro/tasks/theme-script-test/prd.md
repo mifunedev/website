@@ -49,7 +49,7 @@ Two issue claims are no longer true:
 
 The plan adds one `node:test` file and adds its path to `package.json:18`. That path is the full CI wiring, because the script lists each file by path. No workflow edit is necessary.
 
-The automatic path has zero storage writes today. The only write is the migration of a legacy explicit choice (`src/lib/time-of-day-theme.ts:43`). A write on the automatic path changes the theme of each other open tab (`.agro/tasks/strip-code-comments/prd.md:144`).
+The automatic path has zero storage writes today. The only write is the migration of a legacy explicit choice (`src/lib/time-of-day-theme.ts:43`). A changed value on the automatic path changes the theme of each other open tab (`.agro/tasks/strip-code-comments/prd.md:144`).
 
 ## Key Integration Points
 
@@ -74,9 +74,10 @@ N/A. The test uses a stub of `localStorage` and keeps no state.
 ## Architectural Decisions
 
 - The test runs the script with `vm.runInNewContext` from `node:vm`. The context is also its own `window`.
-- The context supplies `localStorage`, `Date`, `matchMedia`, and `document`. An absent global makes the script stop early, so the completion check fails.
+- The context supplies `localStorage`, `Date`, `matchMedia`, and `document`. JavaScript built-ins stay available. A browser global that the context does not supply makes the script stop early, so the completion check fails.
 - `new Date().getHours()` returns the scenario hour. `matchMedia(query).matches` is true only for `(prefers-color-scheme: dark)` in a scenario with OS dark.
-- `document.documentElement` has a class set that starts with `light` and `dark`, an attribute map, and a `style` object. `document.querySelector` returns a meta stub only for `meta[name="theme-color"]`.
+- `document.documentElement` has a class set that starts with `light` and `dark`, an attribute map, and a `style` object. The script calls `classList.remove`, `classList.add`, and `setAttribute`.
+- `document.querySelector` returns a meta stub only for `meta[name="theme-color"]`. The meta stub has `setAttribute`. Its `content` starts as `#000000`, the value in `src/app/layout.tsx:87`. That value is not a theme color, so the completion check cannot pass before the script runs.
 - `localStorage` is a `Proxy` over a map. The proxy records `setItem`, `removeItem`, `clear`, property assignment, and property deletion. The proxy never throws, because the script hides a throw.
 - Completion check: in each run of the script, the `theme-color` content equals `THEME_COLORS` for the applied theme. The last statement of the script sets that content (`src/lib/time-of-day-theme.ts:57-58`). An error in the script reaches the outer catch (`:59`), and zero writes then have no meaning.
 - The inner catch (`:38`) hides a storage access error, and the script continues with zero writes. S5 and S6 fail in that case, because each one requires one write.
@@ -131,7 +132,7 @@ Each row is a scenario of `src/lib/time-of-day-theme.test.ts`. S1 to S4 are the 
 - jsdom, a browser layer, and an e2e layer.
 - A change to `src/lib/time-of-day-theme.ts`, the theme rules, the CI workflow, or branch protection. A real defect in the script goes to the operator.
 - A test of `ThemeProvider`, next-themes, or the script order in the HTML.
-- A scenario for unavailable storage. The issue and PR 54 do not list it.
+- A scenario for unavailable storage. The issue and PR 54 do not list it, and `s=null` skips each storage call (`src/lib/time-of-day-theme.ts:38-39`).
 - The files of issue 86 (UTM tags on Console links).
 - An agent-browser journey: the change has no screen. US-002 supplies the evidence.
 

@@ -1,0 +1,22 @@
+grader: R1-G2
+score: 0.959
+C1: 0.980 — The page quotes the request, states the outcome, gives D1 to D8 by ID, and lists all the non-goals. The D2, D4 and D5 rows are shorter than the target, and the design tables supply the detail.
+C2: 0.930 — All spot-checked file:line citations are accurate, and the page separates stale issue claims from claims that still hold. The PR 54 body citations and the pattern-exits-0 claim have no checkable source at `6372153`.
+C3: 0.950 — The page explains the cross-tab cause, the automatic path, the five write forms, the completion check for a caught error, and the S5, S6 and probe controls. It does not say how the `Proxy` intercepts each form, and it leaves the unavailable-storage state without a scenario.
+C4: 0.960 — The diagram, stub contracts, S1 to S9 literals, state table and stages describe one consistent design with failure paths. The recorder entry format and the initial meta content are not specified.
+C5: 0.980 — B1 to B5 cover all four groups with exact edits, the one group that must fail, and reasons that hold against the source. The page states that breaks stay uncommitted.
+C6: 0.970 — The mock shows a green run and a red run with group names and exit codes, labeled as proposals and linked to design states. The red pane does not show the B3 edit.
+C7: 1.000 — The IDs, titles, criteria, files, dependencies and backlog states match `prd.md`, and both stories have estimates.
+C8: 0.960 — OD-1 gives options, one recommendation, a reason and the effect of vitest. The CI result is cited and says that no workflow edit is necessary. The dependency and lockfile effects of option B have no citation.
+C9: 0.900 — The page is compact and puts each decision in one place. The group results, the completion check and the CI wiring recur across sections.
+top_gaps:
+1. C2 — The next-themes listener claim and the S1 to S9 coverage claim cite the PR 54 body, which a grader cannot check at `6372153`. The claim that an unmatched `--test-name-pattern` exits 0 has no citation.
+2. C3 — The page lists the write forms that the recorder counts, but not the interception mechanism for method calls, assignment and deletion. The unavailable-storage automatic state is named and left untested.
+3. C9 — Group results and the completion check are restated in the Definition of Done, Risks, the contract tables, the state table and Stage 1.
+citation_errors: none (checked: `package.json:18` with 27 files, `.github/workflows/ci.yml:3-6` and `:37-38`, `src/lib/time-of-day-theme.ts:19-30`, `:20`, `:27`, `:32`, `:35`, `:38-39`, `:40-43`, `:51`, `:52`, `:57-58`, `:59`, `src/components/theme-provider.tsx:5-10`, `.agro/tasks/strip-code-comments/prd.md:144`, the F5 `git grep`, and the line that commit `8bfe415` removed)
+findings:
+- Missing citation: Scope, "Why the zero-write invariant matters". The next-themes listener claim cites only the PR 54 body. `.agro/tasks/strip-code-comments/prd.md:144`, cited two sentences later, supports the cross-tab effect.
+- Uncheckable claim: Design, "Contract: scenarios with literal results". "S1 to S9 cover the scenario list of the PR 54 body" cites no source that a grader can check.
+- Missing citation: Scope, Risks, row 3. The claim that a `--test-name-pattern` with no match exits 0 has no evidence.
+- Missing item: Scope, "Why the zero-write invariant matters". The unavailable-storage state is on the automatic path, and the page says that the plan has no scenario for it. The target does not require one.
+- Missing item: Design, "Contract: stub globals", `localStorage` row. The page does not state how the `Proxy` detects each write form or what a recorder entry contains.

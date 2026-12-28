@@ -37,3 +37,40 @@ Fix brief, round 1: rubric v1. Targets: C2, C4, C3, C9, C7, C6.
 Verified findings: the list above, plus plain-text state names in the mocks where a link to `#design-states` is possible.
 Owned write path: `theme-script-test/index.html` and the snapshot `.agro/tasks/theme-script-test/prd.md` in the pages worktree.
 Growth allowed: the inner-catch case, the PR 54 source, and the S7 to S9 assertion.
+Result: nine of nine edits done, none skipped. The worker also added an optional `row` field to `nodeBoxes()`, so that two wires do not meet.
+Words: 4827 → 4962. ste-check exit: not applicable (HTML).
+
+## Round 1 (rubric v1)
+
+Artifact: `theme-script-test/index.html@173089dfe2384f148bb3d84cd6d1cb9e12f66b9a`. Rubric: v1 at `6c8907ddd5e2cdb98f4767b7408d8afc532e73c5`.
+Personas: none
+Edits since the previous round: fix brief of round 1
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.929 |
+| R1-G2 | 1 | 0.959 |
+| R1-G3 | 1 | 0.950 |
+
+n: 3 · mean: 0.946 · min: 0.929 · max: 0.959 · sd: 0.015 · mean_prev: 0.923 · sd_prev: 0.011 · spread: 0.015 · delta: 0.023 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.967 · C2 0.900 · C3 0.940 · C4 0.940 · C5 0.973 · C6 0.970 · C7 0.993 · C8 0.960 · C9 0.890
+First-gap counts: C2 3/3
+Top gaps: C2 (0.016), C3 (0.010), C4 (0.008), C9 (0.007), C1 (0.004), C8 (0.004)
+Verified findings:
+- The meta stub has no stated initial `content`. If that value is a theme color, the completion check can pass before the script runs.
+- An unchanged `setItem` fires no `storage` event. Source: the message of commit `8bfe415`.
+- "A global that this table does not name is absent" is false for JavaScript built-ins.
+- The message of commit `8bfe415` states the next-themes listener. That source is in the repository history, and a PR body is not.
+- The page gives no reason for the omission of the unavailable-storage scenario.
+- The D4 and D5 rows omit the write forms, the one-write control, and the 24-row comparison.
+Rejected findings: "the effect of B has no citation": the effect describes a future choice, so a proposal label is the correct fix.
+Rubric judgment: no new version. The initial `content` gap belongs to C3 and C4.
+Decision: continue
+
+Fix brief, round 2: rubric v1. Targets: C2, C3, C4, C9, C1, C8.
+Verified findings: the list above.
+Owned write path: `theme-script-test/index.html` and the snapshot `.agro/tasks/theme-script-test/` in the pages worktree.
+Growth allowed: the meta stub contract, and the D4 and D5 rows.
