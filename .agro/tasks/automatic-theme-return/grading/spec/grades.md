@@ -128,3 +128,5 @@ Verified findings:
 9. C9: stage 3 packs many details in one paragraph. A list is easier to read.
 Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`. A separate earlier commit aligns `prd.md`, which no round has graded yet.
 Growth allowed: findings 1 to 7, one or two short sentences each. None for findings 8 and 9.
+Result: findings 1 to 9 done, none skipped. The worker corrected the range in finding 2 to `src/components/mode-toggle.tsx:28-32`. Commits `84e69bc5a4840fc4a49f1b70a840dc3ecbf0d490` (`prd.md`) and `047c63077c063d293c96f850bb18bb2d3c65346d` (page). Accepted.
+Words: 5459 → 5549. The growth is in findings 1 to 7. ste-check exit: 0.
