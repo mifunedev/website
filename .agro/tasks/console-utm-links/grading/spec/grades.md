@@ -210,3 +210,10 @@ Verified findings:
 Rejected findings: "The guard misses a link fed from other data" — the page states this limit and names D2 and D4 as the cover. "The PR check of D8 has no story" — a worker cannot close a PR check before the PR exists, so a task criterion is correct.
 Rubric review: no learned criterion. v2 stays.
 Decision: continue
+
+Fix brief, round 5: rubric v2. Targets: C8, C6, C5.
+Verified findings: T1, T2, U1, X3, the tag order (K1), and the later supervisor facts on the install and the build.
+Owned write path: `console-utm-links/index.html`, the snapshot, and the generated root index in the pages worktree.
+Growth allowed: the open decision on the build source, and the US-002 prerequisites.
+Result: all targets done in pages commits `3cb3ff8` and `a22519e`. No skipped finding. The advisor inspected both diffs and accepted the fix.
+Words: 5319 → 5721. ste-check exit: not applicable (HTML).

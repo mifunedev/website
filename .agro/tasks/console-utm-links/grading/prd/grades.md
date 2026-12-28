@@ -136,3 +136,10 @@ Verified findings:
 Rejected findings: "The screenshots need only exist" — the sidebar expression is the pass criterion, and the files are a record. "Inline `usePathname` calls can replace the component" — server components such as `FooterSection` and the docs page render links, and a server component cannot call the hook.
 Rubric review: no learned criterion. v2 stays.
 Decision: stop: STOP-CONVERGED. K1 to K3 go through the correctness channel, with one score-only round.
+
+Fix brief, round 3 (correctness only, after STOP-CONVERGED): rubric v2.
+Verified findings: K1 to K3, and the later supervisor facts: no `next build` on this VM, and the install is complete.
+Owned write path: `prd.md`, `prd.json`, and `evidence/external.md`.
+Growth allowed: full expected URLs, the import check, and the open decision on the build source.
+Result: done in `97ee61b` and `9088b6b`. No skipped finding. The advisor inspected both diffs and accepted the fix.
+Words: 2302 → 2606. ste-check exit: 0.
