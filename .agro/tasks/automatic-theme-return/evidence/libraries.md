@@ -1,6 +1,6 @@
 # Library excerpts
 
-Each block in L1 to L7 is a verbatim copy from the installed package. The installed version equals the version in `package-lock.json`. The block in L8 is a verbatim copy from a web standard.
+Each block in L1 to L7 and in L9 is a verbatim copy from the installed package. The installed version equals the version in `package-lock.json`. The block in L8 is a verbatim copy from a web standard.
 
 ## L1: next-themes 0.4.6, `setTheme` always writes the key
 
@@ -46,9 +46,11 @@ H=(e,i)=>{if(O)return;let s;try{s=localStorage.getItem(e)||void 0}catch(u){}retu
 
 ## L5: fumadocs-ui 16.19.7, the docs theme switch
 
-`dist/layouts/shared/slots/theme-switch.js`. The default mode is `light-dark`. A click stores the other theme.
+`dist/layouts/shared/slots/theme-switch.js`. The default mode is `light-dark`. A click stores the other theme. The switch uses `useTheme` of next-themes, so it changes the theme of the site.
 
 ```js
+import { useTheme } from "next-themes";
+...
 	if (mode === "light-dark") {
 		const value = mounted ? resolvedTheme : null;
 		return /* @__PURE__ */ jsx("button", {
@@ -115,4 +117,12 @@ H=(e,i)=>{if(O)return;let s;try{s=localStorage.getItem(e)||void 0}catch(u){}retu
 
    <li><p>If <var>phase</var> is "<code>bubbling</code>" and <var>listener</var>'s
    <a for="event listener">capture</a> is true, then <a for=iteration>continue</a>.
+```
+
+## L9: next-themes 0.4.6, only System follows the device
+
+`dist/index.mjs`. `c` is the theme state, `s` is `enableSystem`, `e` is `forcedTheme`, and `S` applies a theme to the page. On a change of the device preference, the listener calls `S` only when the theme state is `system`.
+
+```js
+A=t.useCallback(o=>{let r=E(o);y(r),c==="system"&&s&&!e&&S("system")},[c,e]);t.useEffect(()=>{let o=window.matchMedia(I);return o.addListener(A),A(o),()=>o.removeListener(A)},[A])
 ```
