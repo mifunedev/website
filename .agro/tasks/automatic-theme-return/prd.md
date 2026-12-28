@@ -1,6 +1,6 @@
 # PRD: A way back to the automatic theme, and an explanation of it
 
-Status: DRAFT
+Status: APPROVED (operator, 2026-12-28)
 
 ## User Stories
 
