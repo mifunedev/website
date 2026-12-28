@@ -5,6 +5,7 @@
   "description": "Approved by the operator on 2026-12-28 with build location option A, the Hand glad-rain-1ietk4 after its release. UTM tags on each link into the Console: two link components add utm_source, utm_medium, and a utm_campaign value for the page.",
   "issue": 86,
   "pr": 193,
+  "blocked": "US-002 waits for the operator to release the Hand glad-rain-1ietk4 (build location option A). The supervisor relays the release. No other node replaces the Hand.",
   "review": true,
   "userStories": [
     {
@@ -23,8 +24,8 @@
         "The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7)."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "Advisor executed at 7027dfb unless a line names the worker. 1: worker executed: guard alone, node --test exit 1, '8 matches in 7 files'. 2: worker executed: exit 1 with the rule cases ('does not provide an export named consoleCampaign'). Advisor executed: exit 0 after the source change, guard case passes. 3 to 6: advisor executed: node --test src/lib/analytics-events.test.ts exit 0, 13 of 13, exact string equality for the three examples. 7: advisor executed: git diff --stat prints nothing. 8: advisor executed: npm test exit 0, 4625 of 4625; npm run lint exit 0, 0 errors, 1 warning that the baseline also has. 9: advisor executed: CI run 52247864909 on 7027dfb, steps Test, Lint, and Build succeeded.",
+      "passes": true,
+      "notes": "Built in 7027dfb. Repair round 1 in 00eb65b after the simplify review. Advisor executed each check at 00eb65b unless a line names the worker. 1: worker executed: guard alone, node --test exit 1, '8 matches in 7 files'. 2: worker executed: exit 1 with the rule cases ('does not provide an export named consoleCampaign'). Advisor executed: exit 0 after the source change, guard case passes. 3 to 6: advisor executed: node --test src/lib/analytics-events.test.ts exit 0, 13 of 13, exact string equality for the three examples. 7: advisor executed: git diff --stat prints nothing. 8: advisor executed: npm test exit 0, 4625 of 4625; npm run lint exit 0, 0 errors, 1 warning that the baseline also has. 9: advisor executed: CI run 52248684665 on 00eb65b, step Build succeeded.",
       "dependsOn": [],
       "files": [
         "src/lib/analytics-events.ts",
@@ -43,7 +44,7 @@
         "src/app/docs/layout.tsx",
         "src/app/docs/[[...slug]]/page.tsx"
       ],
-      "commit": "7027dfbe003141d625ba92f31cb3265d70993793",
+      "commit": "00eb65b01fb07a3156ad1677b060591306f04cd8",
       "rounds": 1
     },
     {
