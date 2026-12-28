@@ -1,6 +1,6 @@
 # PRD: UTM tags on each link into the Console
 
-Status: DRAFT
+Status: APPROVED. The operator approved the plan on 2026-12-28, with option A as the build location (`operator-decisions.md`).
 
 ## User Stories
 
@@ -220,14 +220,14 @@ Sidebar expression. The ID is in `evidence/external.md:81-82`. The item `Blog` h
 
 ## Open Questions
 
-One question is open for the operator: Where does the production build for D2 to D5 run?
+No question is open. The operator decided on 2026-12-28 where the production build for D2 to D5 runs: option A.
 
-- **A (recommended):** the Hand `glad-rain-1ietk4`, after the operator releases it, with permission to run `npm ci` there. The D2 to D5 commands run as `target.md` states. No repository or Vercel setting changes.
+- **A (selected):** the Hand `glad-rain-1ietk4`, after the operator releases it, with permission to run `npm ci` there. The D2 to D5 commands run as `target.md` states. No repository or Vercel setting changes.
 - **B:** a new Hand. The proof is the same with no wait, at the cost of one more node.
 - **C:** a CI artifact. `.github/workflows/ci.yml` gets an upload step and the GA variable, and this VM serves the artifact with `npm run start`. The plan otherwise excludes a CI change.
 - **D:** a Vercel preview. Vercel cancels the PR builds today (`evidence/external.md:85-96`), so the operator changes the Ignored Build Step setting. D2 and D3 then read served HTML in place of `.next/server/app`.
 
-US-001 does not wait for this answer; US-002 does. US-002 states option A, and a different answer changes its criteria. The operator must still approve the plan.
+The operator rejected B, C, and D. US-002 states option A and waits for the release of the Hand. US-001 does not wait. No other node replaces the Hand.
 
 These prerequisites need action:
 

@@ -26,3 +26,12 @@ These facts replace the matching constraints above. They are not plan approval.
 - No `next build` runs on this VM. The build for issue 58 passed 2.2 GiB, left 284 MiB available with no swap, and the supervisor stopped it.
 - The plan names the source of the build output for D2, D3, and D4. The target outcomes stay unchanged.
 - The Hand `glad-rain-1ietk4` is busy until the operator says that it is free.
+
+## Plan approval (2026-12-28)
+
+The supervisor relayed the explicit approval of the plan by the operator.
+
+- Build location for D2 to D5: option A, the Hand `glad-rain-1ietk4`.
+- The Hand is still busy. No work uses, inspects, or prepares the Hand until the supervisor relays that the operator released it. The permission for `npm ci` on the Hand starts at that release. No other node replaces the Hand.
+- `npm test` and `npm run lint` run on this VM, one at a time. No `npm ci`, `npm install`, or `next build` runs on this VM.
+- The PR stays a draft until US-002 passes. The operator merges.
