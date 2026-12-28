@@ -18,8 +18,8 @@
         "`git diff --name-only ba4e6d1...HEAD -- . ':!.agro'` prints exactly the 10 files of this story."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Advisor executed each check at 0922180. 1: executed: the two test files on a copy without the source change, exit 1, ERR_MODULE_NOT_FOUND for principles.ts and ## Website lacks https://mifune.dev/principles. 2: executed: the same command at 0922180, exit 0. 3: executed: data check, exit 0, 28 of 28 fields. 4: executed: the generator leaves git status --porcelain public empty. 5: executed: git diff --name-only prints exactly the 10 files. Types, lint, the full test suite, and the build belong to US-002.",
       "dependsOn": [],
       "files": [
         "src/data/principles.ts",
@@ -32,7 +32,9 @@
         "public/llm.txt",
         "public/llms.txt",
         "package.json"
-      ]
+      ],
+      "commit": "092218021d0dd1837bae7000e202d7b97dd40fc7",
+      "rounds": 0
     },
     {
       "id": "US-002",
