@@ -197,7 +197,7 @@ The browser rows run on the Hand against `http://localhost:3000`, at 1280x720 on
 - **Control:** the visible theme button. The navigation has one button for each width and hides the other.
 - **Key:** `localStorage.getItem("theme-choice")`.
 - **Class:** the theme class on `<html>`.
-- **State:** the `aria-checked` value of each `[role="menuitemradio"]` in the open menu, and the text of the closed control. Both equal the named row of the table in decision 2, and the current theme in the text equals the class. "Auto" is the row Automatic. In the accessibility tree, the Automatic option has the name `Automatic` and a description equal to the copy. `Accessibility.getFullAXTree` reads both through the URL of `agent-browser get cdp-url`. After the read, press Escape.
+- **State:** the `aria-checked` value of each `[role="menuitemradio"]` in the open menu, and the text of the closed control. Both equal the named row of the table in decision 2, and the current theme in the text equals the class. "Auto" is the row Automatic. For the Automatic option, `agent-browser eval` reads the text of two elements. The element that `aria-labelledby` names has the text `Automatic`. The element that `aria-describedby` names has a text equal to the copy. `agent-browser snapshot` also lists the option with the name `Automatic`. After the read, press Escape.
 
 | Row | Start | Steps | Result | D-ID |
 |---|---|---|---|---|
