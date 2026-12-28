@@ -31,3 +31,9 @@ A late load is a load that fails the pass rule. The delay is the time of the cla
   3. Fisher's exact test, two-sided, on the late counts gives p of 0.05 or more.
   4. The largest delay of the branch is not more than two times the largest delay of the original.
 - **Neither:** each other result, also a result with no late load on either build.
+
+## Interruption
+
+In the last job (`/docs`, 1280x720), the browser did not start for the mode Light. The job stopped with 130 of 160 loads for each build. At that time, the late counts were 5 (original) and 9 (branch).
+
+The job runs again with the same script. This rule comes from a commit before that run: the 10 Automatic loads of the first attempt stay in the count. The second attempt gives the modes Light, Dark, and System. The tables also list its 10 repeated Automatic loads, but the count does not include them.
