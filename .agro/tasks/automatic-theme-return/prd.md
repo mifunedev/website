@@ -45,7 +45,7 @@ The Hand is the paired remote test node. The commands of US-001 run in the workt
 
 **Acceptance Criteria:**
 
-- [ ] On the Hand, `git rev-parse HEAD` in the task clone equals the head commit of the branch, and `npm run build` exits 0. `npm run start` serves the output for the checks.
+- [ ] The PR body names the tested commit. On the Hand, `git rev-parse HEAD` in the task clone prints that commit, and `npm run build` exits 0. `git diff --name-only <tested commit> <PR head> -- . ':!.agro/tasks'` prints nothing. `npm run start` serves the output for the checks.
 - [ ] Verify in browser using agent-browser skill. On the Hand, each row B1 to B13 gives the listed result. (D1 to D9)
 - [ ] `evidence/manual-review.md` holds each command and its output under its row ID and D-ID.
 - [ ] `evidence/` has these 4 screenshots, and each one shows the listed facts:
@@ -188,9 +188,9 @@ Advisor decisions:
 | `src/lib/time-of-day-theme.test.ts` | Literal copy, return with legacy keys | US-001, D2, D7 |
 | `src/lib/time-of-day-theme.test.ts` | S1 to S10 and the 48 rows, unchanged | D8 |
 
-The browser rows run on the Hand against `http://localhost:3000`, at 1280x720 on `/` unless the row gives another value.
+The browser rows of each story run on the Hand against `http://localhost:3000`, which `npm run start` serves after `npm run build`, at 1280x720 on `/` unless the row gives another value.
 
-- **Hour:** `agent-browser open --init-script <path>` registers a script that sets `Date.prototype.getHours = () => <hour>`. In the same script, a `MutationObserver` on the `class` attribute of `<html>` reads the theme after each mutation batch. A change is a value other than the last value. The script records each change with its `performance.now()` time.
+- **Hour:** `agent-browser open --init-script <path>` registers a script that sets `Date.prototype.getHours = () => <hour>`. In the same script, a `MutationObserver` on `document` with `subtree: true` and `attributeFilter: ["class"]` reads the class of `<html>` after each mutation batch. A change is a value other than the last value. The script records each change with its `performance.now()` time.
 - **Device:** `agent-browser set media <light|dark>`.
 - **Hydration error:** a line of `agent-browser errors` or `agent-browser console` that matches `/hydrat|Minified React error #(418|423|425)/i`.
 - **Start:** `agent-browser eval` removes `theme-choice`, `theme`, and `theme-auto`. `agent-browser storage local set <key> <value>` writes each stored value of the row. `agent-browser reload` then loads the page. Light, Dark, and System are `light`, `dark`, and `system` in `theme-choice`. Automatic has no key.
