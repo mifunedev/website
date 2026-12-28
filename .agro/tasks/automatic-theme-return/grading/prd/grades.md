@@ -45,3 +45,5 @@ Verified findings:
 16. C7: the order of a return, the removal event, and the absent key repeat in the Summary, Interface Integration Points, Storage, and the decisions.
 Owned write path: `.agro/tasks/automatic-theme-return/prd.md`. A separate earlier commit adds L7 and L8 to `evidence/libraries.md`.
 Growth allowed: findings 1 to 15, because the plan omits these facts. None for finding 16.
+Result: findings 1 to 16 done, none skipped. The advisor compared `dom.bs` at the commit of finding 12 with the excerpt source: equal. Commits `1a0481c46906c30409648010e4fade51f5131d9b` (`evidence/libraries.md`) and `dcabfceaa57a7efe65f7d3ccb27ab27f6c252d90` (`prd.md`). Accepted.
+Words: 2682 → 3026. The growth is in findings 1 to 15. ste-check exit: 0.

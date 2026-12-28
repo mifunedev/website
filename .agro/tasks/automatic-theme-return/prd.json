@@ -13,7 +13,7 @@
       "acceptanceCriteria": [
         "The worker adds the new cases to `src/lib/time-of-day-theme.test.ts` first. `node --test src/lib/time-of-day-theme.test.ts` then exits non-zero, because the module has no such export. After the source change, the command exits 0.",
         "A case asserts that `AUTOMATIC_THEME_RULE` equals the literal copy in Interface Integration Points. (D7)",
-        "After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. `git restore src/lib/time-of-day-theme.ts` removes the edit. (D7)",
+        "The worker commits the source change. After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. After `git restore src/lib/time-of-day-theme.ts`, `git status --short src/lib` prints nothing. (D7)",
         "A case seeds `theme-choice=dark`, `theme=dark`, and `theme-auto=light`, and calls `clearThemeChoice`. The case next runs the emitted script at hour 14 with OS light. The theme is `light`, the `data-theme-auto` attribute is present, and the script writes nothing. (D2)",
         "`git diff origin/master...HEAD -- src/lib/time-of-day-theme.ts` has no removed line. (D8)"
       ],
@@ -31,12 +31,12 @@
       "title": "Add the Automatic option to each theme control",
       "description": "As a visitor, I want an Automatic option with its rule so that I can undo a theme choice and understand the current theme.",
       "acceptanceCriteria": [
-        "The menu has four `menuitemradio` options in this order: Automatic, Light, Dark, System. The copy of US-001 shows below the Automatic label in each mode. (D7)",
-        "The control follows the state table in Architectural Decisions. (D4)",
-        "The docs sidebar renders `ModeToggle`. On `/docs`, `document.querySelectorAll(\"[data-theme-toggle]\").length` is `0`. (D9)",
+        "In row B2, the menu has four `[role=\"menuitemradio\"]` options in this order: Automatic, Light, Dark, System. The copy of US-001 is visible below the Automatic label before and after the return. (D7)",
+        "In row B2, the `aria-checked` value of each `[role=\"menuitemradio\"]` and the text of the closed control equal the state table in Architectural Decisions. The Dark row applies before the return, and the Automatic row applies after it. (D4)",
+        "On `/docs`, the sidebar has one visible button with a text that starts with `Theme: `, and `document.querySelectorAll(\"[data-theme-toggle]\").length` is `0`. (D9)",
         "`git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly the five files of US-001 and US-002. (D10)",
         "`npm test`, `npm run lint`, and `npm run build` each exit 0 on the Hand. (D10)",
-        "Verify in browser using agent-browser skill. US-003 records the journey."
+        "Verify in browser using agent-browser skill. On the Hand, row B2 gives the listed result. (D1, D4)"
       ],
       "priority": 2,
       "passes": false,
@@ -56,8 +56,9 @@
       "description": "As the reviewer, I want one record of the browser checks so that I can accept the change without a local setup.",
       "acceptanceCriteria": [
         "On the Hand, `git rev-parse HEAD` in the task clone equals the head commit of the branch, and `npm run build` exits 0. `npm run start` serves the output for the checks.",
-        "Verify in browser using agent-browser skill. Each row B1 to B10 of the Test Plan gives the listed result. (D1 to D9)",
-        "`evidence/manual-review.md` holds each command and its output under its row ID and D-ID. The file has 4 annotated screenshots: the open menu in Automatic mode, in Dark mode, at 414x896, and in the docs sidebar."
+        "Verify in browser using agent-browser skill. On the Hand, each row B1 to B11 gives the listed result. (D1 to D9)",
+        "`evidence/manual-review.md` holds each command and its output under its row ID and D-ID.",
+        "`evidence/` has these 4 screenshots, and each one shows the listed facts: `B8-automatic.png`: a dark page, the open menu, the mark on Automatic, and the full copy. `B8-dark.png`: a dark page, the open menu, the mark on Dark, and the full copy. `B10-1280x720.png`: the docs sidebar, the open menu, and the full copy. `B10-414x896.png`: the open drawer, and the open menu with the full copy inside the viewport."
       ],
       "priority": 3,
       "passes": false,
