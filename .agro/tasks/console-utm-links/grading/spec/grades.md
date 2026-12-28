@@ -152,3 +152,32 @@ Decision: stop: STOP-CONVERGED. Q1, Q2, and X3 go through the correctness channe
 ## Rubric v2
 
 Reason: the operator decided the 4 questions (`operator-decisions.md`), so v1 anchor C4 would score a correct page as wrong. Rubric v2 is frozen at `d58c99e`. The v1 result stands as history. No delta crosses the versions. Round 0-v2 grades the original baseline `be85996` again.
+
+## Round 0-v2 (rubric v2)
+
+Artifact: `console-utm-links/index.html@be85996`. Rubric: v2 at `d58c99e`. External evidence: `de8c275`.
+Personas: none
+Edits since the previous round: none (baseline re-grade under v2)
+Graders so far: 15
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v2-G1 | 1 | 0.791 |
+| R0v2-G2 | 1 | 0.789 |
+| R0v2-G3 | 1 | 0.796 |
+
+n: 3 · mean: 0.792 · min: 0.789 · max: 0.796 · sd: 0.004
+
+Arithmetic check: all ok
+First-gap counts: C4 3/3
+Top gaps: C4, C2
+Verified findings: the page lists the 4 decided questions as open, and the 401 prerequisite is stale. The v1 fix rounds already corrected the C2, C5, C7, and C8 findings of this old revision.
+Rejected findings: none
+Decision: continue
+
+Fix brief, round 4: rubric v2. Targets: C4, C2, C5, C8.
+Verified findings: the 4 operator decisions, the operator constraints, Q1, and Q2.
+Owned write path: `console-utm-links/index.html` in the pages worktree. The same worker makes the matching edit in `prd.md`.
+Growth allowed: none.
+Result: all targets done in pages commit `ed2a3d3` and website commit `4a858e0`. No skipped finding. The advisor inspected both diffs and accepted the fix.
+Words: 5436 → 5319 (page), 2010 → 1971 (`prd.md`). ste-check exit: 0 for `prd.md`.

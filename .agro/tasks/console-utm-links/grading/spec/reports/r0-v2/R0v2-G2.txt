@@ -1,0 +1,15 @@
+grader: R0v2-G2
+score: 0.789
+C1: 0.980 — The outcome, the D1 to D8 story map, and the non-goals are present, and nothing contradicts `target.md`. The "no change to link text, style, or position" non-goal appears only under "What changes at a glance".
+C2: 0.600 — More than 20 website citations were checked at `6372153` and all are accurate. The decision-bearing F6 and F7 (Console reads no UTM tags, 64-character value rule) name an issue, a PR, and a SHA, with no file and line range or committed output. The claims on the docs library, the HTTP 401, and the missing `agent-browser` have no citation. The 401 prerequisite is also stale against `operator-decisions.md`.
+C3: 0.950 — `git grep` finds no missing render location, and shared components, FAQ, Markdown, docs navigation, and legal links are all listed. Untagged URLs have reasons. The FAQ data lines (`FAQSection.tsx:31-32,68,83,106,116-117`) and the URLs in test files are not listed.
+C4: 0.420 — All 4 questions have consequences and example values, advisor decisions are separate, and the Console state today is given. But all 4 decided questions appear under "Open operator decisions" with only a recommendation, so no operator decision is recorded. That plan approval is still open is only implied.
+C5: 0.860 — The tag rule, signatures, query, fragment, and non-Console behavior, stage failure paths, and a change for each location are given. Three points are left open: `target` and `rel` on docs Markdown links that move from the library link to `ConsoleLink`, the classes of the sidebar item, and a campaign longer than 64 characters.
+C6: 1.000 — Before and after `href` values cover a shared link, a page button, a query link, and a fragment link, each with a `PROPOSAL` label and files.
+C7: 1.000 — IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json`, and both stories are backlog with `passes: false`.
+C8: 0.780 — The page is compact and each decision is in one place. Root cause repeats F2 and F4, the rejected options of decided questions add length, and the resolved 401 prerequisite misleads the reader.
+top_gaps:
+1. C4 — O1 to O4 are shown as open questions with recommendations. The page must record option A for each as the operator decision of 2026-12-28, and state that plan approval is still open.
+2. C2 — F6, F7, and the docs-library and tool-availability claims lack a checkable file and line citation (the committed `evidence/external.md` is not cited). The HTTP 401 prerequisite is stale.
+3. C5 — The page does not state `target` and `rel` for docs Markdown links, the exact sidebar item classes, or the behavior for a campaign longer than 64 characters.
+citation_errors: none
