@@ -1,0 +1,14 @@
+grader: R1-G2
+score: 0.936
+C1: 0.970 — D1 to D10 each have a named criterion or browser row and the non-goals match `target.md`. B7 focuses the control directly, so D5 does not prove that a visitor can reach it with the keyboard.
+C2: 0.930 — All spot-checked citations at `ba4e6d1` are accurate. The claim that only System follows a device-preference change has no citation, and neither does the claim that the docs switch shares the site's next-themes state while `RootProvider` has its theme disabled.
+C3: 0.900 — Criteria are binary, fail first for the unit cases, control the hour and device, and name the Hand. No row tests the stated blocked-storage behavior or a second selection of Automatic (decision 7), and B6 does not say how the second tab gets the hour script.
+C4: 0.950 — Each file has one owner, and the signatures, state table, ordered return steps, legacy keys, second tab, blocked storage, and dependencies are all given. The two-tab and blocked-storage contracts are prose only, and no story criterion ties the worker of US-002 to them before US-003.
+C5: 0.960 — The plan adds no dependency, framework, CI step, or storage key, and it rejects alternatives with reasons. The choice to keep the copy always in the menu names no rejected placement.
+C6: 0.970 — The operator decision is recorded and separate from ten advisor decisions with reasons, and no question is open. The reason for decision 3 is thin.
+C7: 0.850 — Decisions are easy to find, but decisions 5, 6, and 10 restate the Summary facts and the return and listener steps. The interface section is dense, and the stories come before the context that they need.
+top_gaps:
+1. C3 — No acceptance row proves the blocked-storage behavior or the repeat selection of Automatic, and B6 omits the setup of the clock script in the second tab.
+2. C7 — The reasons for the key removal, the call order, and the stopped removal event are spread over the Summary, Interface Integration Points, and Architectural Decisions.
+3. C2 — The claims that only System follows the device preference and that the docs switch uses the site's next-themes state have no citation.
+citation_errors: none

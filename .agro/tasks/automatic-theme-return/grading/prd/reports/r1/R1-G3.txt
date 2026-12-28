@@ -1,0 +1,14 @@
+grader: R1-G3
+score: 0.940
+C1: 0.960 — D1 to D10 each have a criterion or browser row with a D-ID, and the non-goals match. The one shortfall is D9: the second navigation control (`TopNavBar.tsx:151`) has no row at a narrow viewport on `/`, because the only 414x896 run is on `/docs`.
+C2: 0.950 — More than 10 citations checked at `ba4e6d1` and in `libraries.md` are accurate. Two claims have no citation: that next-themes follows the device only in System mode, and that a replacement provider must repeat the transition code.
+C3: 0.920 — Criteria are binary, control the clock and device, state a failing-first unit test, and name the Hand for the build. However, B8 does not define whether re-adding the same class counts as a "change", the init script is only described, B6 gives no tab commands, and no row covers the blocked-storage behavior.
+C4: 0.950 — File ownership, signatures, the state table, ordered return steps, legacy keys, second tab, blocked storage, and dependencies are all present. The claim that a return always sends two events is inexact: when the stored value already equals the automatic theme, the first write changes nothing and sends no event.
+C5: 0.960 — No dependency, test framework, or CI step is added, the context and listener have stated needs, and alternatives are rejected with reasons. Keeping the mode state without a new context is dismissed only briefly.
+C6: 0.950 — The operator decision is recorded and separate from ten advisor decisions with reasons, and no question is left open. Two behavior choices sit outside the decision list with thin reasons: ignoring a full storage clear, and leaving the `theme-color` meta stale after a return.
+C7: 0.860 — Decisions are easy to find and nothing conflicts. The return, key removal, and tab listener are each described in the Summary, Interface, Storage, and Decisions sections, Design Principles repeats earlier content, and the stories depend on tables placed much later.
+top_gaps:
+1. C3 — B8 does not define a "change" of the theme class or give the recorder script, B6 gives no commands for two tabs, and the specified blocked-storage behavior has no check.
+2. C7 — The return, legacy-key, and tab-listener facts repeat across the Summary, Interface, Storage, and Decisions sections, and Design Principles adds little new information.
+3. C4 — The two-event description of a return omits the case where the stored value already equals the automatic theme, so only the removal event reaches the other tab.
+citation_errors: none

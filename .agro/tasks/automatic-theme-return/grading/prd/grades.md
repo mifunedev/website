@@ -47,3 +47,48 @@ Owned write path: `.agro/tasks/automatic-theme-return/prd.md`. A separate earlie
 Growth allowed: findings 1 to 15, because the plan omits these facts. None for finding 16.
 Result: findings 1 to 16 done, none skipped. The advisor compared `dom.bs` at the commit of finding 12 with the excerpt source: equal. Commits `1a0481c46906c30409648010e4fade51f5131d9b` (`evidence/libraries.md`) and `dcabfceaa57a7efe65f7d3ccb27ab27f6c252d90` (`prd.md`). Accepted.
 Words: 2682 → 3026. The growth is in findings 1 to 15. ste-check exit: 0.
+
+## Round 1 (rubric v1)
+
+Artifact: `.agro/tasks/automatic-theme-return/prd.md@03c3f89f12b6d59361aa1d3626aa20d91efb37fa`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: findings 1 to 16 of the fix brief, round 1
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.908 |
+| R1-G2 | 1 | 0.936 |
+| R1-G3 | 1 | 0.940 |
+
+n: 3 · mean: 0.928 · min: 0.908 · max: 0.940 · sd: 0.017 · mean_prev: 0.869 · sd_prev: 0.022 · spread: 0.022 · delta: 0.059 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.960 · C2 0.943 · C3 0.893 · C4 0.947 · C5 0.957 · C6 0.907 · C7 0.853
+First-gap counts: C3 3/3
+Top gaps: C3 (0.024), C7 (0.010), C4 (0.010), C6 (0.008), C1 (0.008), C2 (0.008)
+Verified findings: the list in the fix brief, round 2.
+Rejected findings:
+- The stories depend on tables that come later (R1-G2, R1-G3): the `/prd` template sets the order.
+- B7 focuses the control directly (R1-G2): the control is a `button`, and the native tab order reaches it. The fix brief still changes the step to the Tab key, because it costs nothing.
+Note: round 0 rejected a row for blocked storage. Three more graders asked for it, and each storage access of the site has a guard. The row is now in the brief.
+Decision: continue
+
+Fix brief, round 2: rubric v1. Targets: C3, C7, C4, C6, C1, C2.
+Verified findings:
+1. C3, B8: "change of the theme class" has no definition. next-themes removes and adds the class again at start. A `MutationObserver` on the `class` attribute of `<html>` reads the theme after each mutation batch. A change is a read that differs from the last read.
+2. C3, B6: no setup for tab 2. `agent-browser tab new http://localhost:3000/` opens it, and the new tab gets the init script and the device setting of the session. Tab 2 opens before the return in tab 1.
+3. C3: new row B12, blocked storage: the init script also makes the `window.localStorage` getter throw. Start: hour 12, device light. Steps: select Dark, then select Automatic. Result: after Dark, class `dark` and state Dark. After Automatic, class `light` and Auto. No line of `agent-browser errors` names the theme code. The key is not read.
+4. C3: new row B13, decision 7: Automatic, hour 21, device light. Set the hour to 12 with `agent-browser eval`, then select Automatic. Result: before, class `dark`. After, key `null`, class `light`, Auto.
+5. C1, D4: no check reads the accessible name and the description of the Automatic option. The State method also reads them from the accessibility tree: name `Automatic`, description equal to the copy.
+6. C1, D9: `src/components/nav/TopNavBar.tsx:146,151` renders one control for each width, and one is hidden. "The control" in each row is the visible one. B2 also runs on `/` at 414x896.
+7. C1, D5: B7 reaches the control with the Tab key.
+8. C4: no text gives the props of the radio group: `value={mode}` and `onValueChange` that calls `chooseMode`. Before hydration ends, the value is `undefined`.
+9. C4: "two events" is not true when the stored value equals the automatic theme. Then the write sends no event, the other tab already shows that theme, and only the removal event arrives.
+10. C6: decision 2 has no reason. The reason is fact 3 of the Summary.
+11. C6: two behaviors are not in the decision list: a tab ignores a full storage clear, and the `theme-color` meta keeps its value until a reload. Both keep the behavior of today, and `target.md` asks for no change.
+12. C2: the claim that next-themes follows the device only in System mode has no citation. New section L9: `dist/index.mjs` of next-themes 0.4.6, the text `c==="system"&&s&&!e&&S("system")` with its context. This text also supports decision 8.
+13. C2: the claim that the docs switch uses the site theme has no citation. `src/app/docs/layout.tsx:15` turns off the theme provider of the library. L5 gets the line `import { useTheme } from "next-themes";` of the same file.
+14. C7: the Summary, Interface Integration Points, Storage, decisions 5, 6, and 10, and Design Principles repeat the return, key, and tab facts.
+Owned write path: `.agro/tasks/automatic-theme-return/prd.md`. A separate earlier commit adds the excerpts of findings 12 and 13 to `evidence/libraries.md`.
+Growth allowed: findings 1 to 13, because the plan omits these facts. None for finding 14.
