@@ -29,3 +29,33 @@ Fix brief, round 1: rubric v1. Targets: C2, C4, C5, C8, C3, C6.
 Verified findings: each finding of round 0 above, with its source location.
 Owned write path: `mifune-principles-page/index.html` in the spec repository.
 Growth allowed: citations and reasons for C2 and C4, contract values for C5, and one sentence for C3, because each fills a named gap.
+Result: accepted at `d38e52546449a80b07446b3814ec7dc412dd4e8c`. Each citation holds at the source, and the privacy check prints 0 matches.
+Words: 5504 before and 5504 after (`wc -w`).
+
+## Round 1 (rubric v1)
+
+Artifact: `mifune-principles-page/index.html@d38e52546449a80b07446b3814ec7dc412dd4e8c`. Rubric: v1 at `881bf2f`.
+Personas: none
+Edits since the previous round: the round 1 fix
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.954 |
+| R1-G2 | 1 | 0.956 |
+| R1-G3 | 1 | 0.968 |
+
+n: 3 · mean: 0.959 · min: 0.954 · max: 0.968 · sd: 0.008 · delta: 0.045 · spread: 0.011
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.983 · C2 0.940 · C3 0.980 · C4 0.960 · C5 0.947 · C6 0.993 · C7 0.980 · C8 0.857
+First-gap counts: C8 2/3, C4 1/3
+Top gaps: C8 (0.010), C2 (0.009), C4 (0.007), C5 (0.006)
+Verified findings: F5 says "main pages only", but `scripts/generate-llm-txt.mjs:169-170` lists two docs pages, and that list omits `/socials`. The HTTP 404 claim for the route does not point to a finding. Q2 and Q3 do not say why the page differs from `/socials` (`src/sections/FooterSection.tsx:126-130`). Q3 gives no source for the sitemap values (`src/app/sitemap.ts:41-46`). The metadata row does not say that the description and the image apply to Twitter also. The D4 row omits the name of the PR check. Failure paths occur in the diagram, the States table, and the Stages cards.
+Rejected findings: priority P1 for US-002, for the reason in round 0. The brand column and the social icons in mock M1: the change does not touch them.
+Decision: continue
+
+Fix brief, round 2: rubric v1. Targets: C8, C2, C4, C5, C1.
+Verified findings: each finding of round 1 above, with its source location.
+Owned write path: `mifune-principles-page/index.html` in the spec repository.
+Growth allowed: reasons for Q2 and Q3 and the Twitter values, because each fills a named gap. The cuts for C8 offset them.
