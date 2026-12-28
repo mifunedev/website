@@ -82,4 +82,19 @@ $ fumadocs-ui 16.19.7 dist/layouts/docs/slots/sidebar.js: desktop sidebar ID
 151:			id: "nd-sidebar",
 $ fumadocs-ui 16.19.7 dist/components/sidebar/base.js: mobile sidebar ID
 166:			id: "nd-sidebar-mobile",
+$ for n in 180 181 182 183 184 185 186 187 189 190 192; do echo "$n $(gh pr checks $n -R mifunedev/website | awk -F"\t" '$1 == "Vercel" { print $1, $2, $5 }')"; done
+180 Vercel pass Canceled by Ignored Build Step
+181 Vercel pass Canceled by Ignored Build Step
+182 Vercel pass Canceled by Ignored Build Step
+183 Vercel pass Canceled by Ignored Build Step
+184 Vercel pass Canceled by Ignored Build Step
+185 Vercel pass Canceled by Ignored Build Step
+186 Vercel pass Canceled by Ignored Build Step
+187 Vercel pass Canceled by Ignored Build Step
+189 Vercel pass Canceled by Ignored Build Step
+190 Vercel pass Canceled by Ignored Build Step
+192 Vercel pass Canceled by Ignored Build Step
+$ agro node list 2>/dev/null
+NAME              PROVIDER  PROFILE  SIZE  STATUS
+glad-rain-1ietk4  console   hand     n4    running
 ```

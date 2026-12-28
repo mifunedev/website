@@ -18,8 +18,8 @@
         "Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).",
         "One case reads each `.tsx` file under `src` and fails on a match of `/<a\\s(?:[^>]*\\s)?href=\\{OFFERING_URLS\\.(cloud|terms|freeTierTerms|privacy|refunds)\\}/`. The case reports 8 matches in 7 files before the source change and 0 after.",
         "`git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).",
-        "`npm test` and `npm run lint` each exit 0 (D8).",
-        "`npm run build` exits 0 (D7)."
+        "`npm test` and `npm run lint` each exit 0 on this VM (D8).",
+        "The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7)."
       ],
       "priority": 1,
       "passes": false,
@@ -45,16 +45,17 @@
     },
     {
       "id": "US-002",
-      "title": "Record the proof on the local production build",
+      "title": "Record the proof on the production build",
       "description": "As the reviewer, I want one short record of the tagged links so that I can accept the change without opening each page.",
       "acceptanceCriteria": [
-        "`NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000`. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.",
-        "On the build output, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).",
-        "On the same output, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).",
-        "Verify in browser using agent-browser skill. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).",
+        "On the Hand, `git rev-parse HEAD` in the checkout equals the head commit of the PR.",
+        "In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the Hand. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.",
+        "From the root of that checkout, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).",
+        "From the same root, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).",
+        "Verify in browser using agent-browser skill. The session opens `http://localhost:3000` on the Hand. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).",
         "In the same session, the compare link keeps `src=compare` and `scenario`, and the terms link keeps `#charges-and-metering`. The `link_url` of the event equals the `href` of the link. Each of the three D5 expressions in the Test Plan prints `true` (D5).",
         "On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`.",
-        "Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the local build.",
+        "Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the build on the Hand.",
         "`.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID."
       ],
       "priority": 2,

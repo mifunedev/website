@@ -17,22 +17,23 @@ Status: DRAFT
 - [ ] Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).
 - [ ] One case reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. The case reports 8 matches in 7 files before the source change and 0 after.
 - [ ] `git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).
-- [ ] `npm test` and `npm run lint` each exit 0 (D8).
-- [ ] `npm run build` exits 0 (D7).
+- [ ] `npm test` and `npm run lint` each exit 0 on this VM (D8).
+- [ ] The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7).
 
-### US-002: Record the proof on the local production build
+### US-002: Record the proof on the production build
 
 **Description:** As the reviewer, I want one short record of the tagged links so that I can accept the change without opening each page.
 
 **Acceptance Criteria:**
 
-- [ ] `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000`. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.
-- [ ] On the build output, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
-- [ ] On the same output, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
-- [ ] Verify in browser using agent-browser skill. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).
+- [ ] On the Hand, `git rev-parse HEAD` in the checkout equals the head commit of the PR.
+- [ ] In that checkout, `NEXT_PUBLIC_GA_ID=G-TEST00000 npm run build` exits 0. Then `npm run start` serves the output at `http://localhost:3000` on the Hand. The consent banner renders only when the build has this variable (`src/app/layout.tsx:114-116`, `src/config/app.ts:6`). The placeholder sends no event to the live property.
+- [ ] From the root of that checkout, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
+- [ ] From the same root, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
+- [ ] Verify in browser using agent-browser skill. The session opens `http://localhost:3000` on the Hand. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).
 - [ ] In the same session, the compare link keeps `src=compare` and `scenario`, and the terms link keeps `#charges-and-metering`. The `link_url` of the event equals the `href` of the link. Each of the three D5 expressions in the Test Plan prints `true` (D5).
 - [ ] On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`.
-- [ ] Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the local build.
+- [ ] Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the build on the Hand.
 - [ ] `.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID.
 
 ## Summary
@@ -118,7 +119,7 @@ Advisor decisions:
 | `src/lib/analytics-events.test.ts` | Existing `checkoutUrl` cases (61-77), unchanged | D5 |
 | `src/config/pricing-copy.test.ts` | Existing cases, unchanged | D6 |
 
-D3 command, from the worktree root after the build:
+D3 command, from the root of the checkout on the Hand after the build:
 
 ```bash
 node -e '
@@ -132,7 +133,7 @@ for(const f of fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith(".html
 console.log(pages+" pages, "+links+" links, "+bad+" mismatches")'
 ```
 
-Browser states, each on the local server:
+Browser states, each on the server on the Hand:
 
 | State | Page and viewport | Scope | Console links |
 |---|---|---|---|
@@ -219,11 +220,18 @@ Sidebar expression. The ID is in `evidence/external.md:81-82`. The item `Blog` h
 
 ## Open Questions
 
-No design question is open. The operator must still approve the plan.
+One question is open for the operator: Where does the production build for D2 to D5 run?
+
+- **A (recommended):** the Hand `glad-rain-1ietk4`, after the operator releases it, with permission to run `npm ci` there. The D2 to D5 commands run as `target.md` states. No repository or Vercel setting changes.
+- **B:** a new Hand. The proof is the same with no wait, at the cost of one more node.
+- **C:** a CI artifact. `.github/workflows/ci.yml` gets an upload step and the GA variable, and this VM serves the artifact with `npm run start`. The plan otherwise excludes a CI change.
+- **D:** a Vercel preview. Vercel cancels the PR builds today (`evidence/external.md:85-96`), so the operator changes the Ignored Build Step setting. D2 and D3 then read served HTML in place of `.next/server/app`.
+
+US-001 does not wait for this answer; US-002 does. US-002 states option A, and a different answer changes its criteria. The operator must still approve the plan.
 
 These prerequisites need action:
 
-- Packages, before US-001: the operator runs `npm ci` in the main website clone. No worker runs `npm ci` or `npm install`. No lint or build runs before the supervisor confirms the install. The HTTP 401 in `evidence/external.md:45-47` is the state before the operator renewed the sign-in. The worktree is inside that clone, so Node finds the packages in the parent folder. Before US-001 starts, the advisor runs the import check below from the worktree root. The first permitted build proves that `next build` accepts packages from the parent folder. If that build fails, the advisor stops and reports a blocked prerequisite.
+- Packages: the install in the main website clone is complete (`operator-decisions.md`). `npm test` and `npm run lint` read the packages from the parent folder, so the worktree needs no `node_modules` link. No worker runs `npm ci`, `npm install`, or `next build` on this VM. Before US-001 starts, the advisor runs this import check from the worktree root:
 
   ```bash
   node --input-type=module -e '
@@ -234,10 +242,10 @@ These prerequisites need action:
   }'
   ```
 
-  Expected result: exit 0 and two lines. Each line starts with `true` and shows a path in `node_modules` of the main clone. The check does not replace the confirmation of the supervisor.
+  Expected result: exit 0 and two lines. Each line starts with `true` and shows a path in `node_modules` of the main clone.
 
-- US-002 needs `agent-browser` (`evidence/external.md:48-49`). The advisor runs `agro tool install agent-browser --yes` after approval.
-- No work uses the Hand `glad-rain-1ietk4` until the supervisor relays that the Hand is free.
+- `agent-browser` must exist on the node that runs the session. The advisor checks this first with `command -v agent-browser`. If `agent-browser` is absent, the advisor runs `agro tool install agent-browser --yes` on that node.
+- The Hand `glad-rain-1ietk4` is busy (`operator-decisions.md`). No work uses the Hand until the operator says that the Hand is free.
 
 ## Acceptance Criteria
 
