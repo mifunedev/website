@@ -153,3 +153,10 @@ Fix brief, post-final:
 1. US-003 asks that the tested commit equals the branch head. The evidence commit then moves the head (R3-G3).
 2. The init script can run before the `<html>` element exists, so an observer on that element fails (R3-G2). The observer goes on `document` with `subtree: true` and `attributeFilter: ["class"]`.
 3. US-002 does not name the server for its rows (R3-G1). It is `npm run start` after `npm run build`.
+Result: defects 1 to 3 done. The worker did not change the status line, because the task record holds no operator message with the approval. The advisor agrees: the status stays DRAFT until the build message.
+
+## Post-final edit (ungraded)
+
+Revision: `6d11beb2b6ce7f9b24f8c128d7ca9b9957415c1c` (`prd.md`) and `8e103f6877707976f339d139ae060d9e75ff6587` (page). Defects: the three of the fix brief above.
+Reason for no graded round: each edit corrects one step of the check procedure and changes no decision, story, or expected result. The advisor inspected both commits.
+Words: 3237 → 3268. ste-check exit: 0.
