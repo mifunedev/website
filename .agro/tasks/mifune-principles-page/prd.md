@@ -156,7 +156,7 @@ Checks that read the private source. The advisor alone runs both, and neither co
 | Check | Input | Rule | Output |
 |---|---|---|---|
 | Source match (D1) | The source at the commit in `source-text.md`, through the field filter | The filter output equals `source-text.md` after its introduction | `PASS` or `FAIL` |
-| Privacy (D5) | The branch diff, the commit messages, the spec page, and the PR body | No sequence of 5 words from a private line occurs in the input, except a sequence that the permitted text also has | A count for each input, and `PASS` at 0. The source itself as input gives `FAIL`, which proves that the check detects private text |
+| Privacy (D5) | The branch diff, the commit messages, the spec page, and the PR body | No sequence of 5 words from a private line occurs in the input, except a sequence that the permitted text or the public issue 87 also has | A count for each input, and `PASS` at 0. The source itself as input gives `FAIL`, which proves that the check detects private text |
 
 The privacy check runs before each push. The check cannot detect a paraphrase. The text boundary prevents a paraphrase, because no author, worker, or grader reads the private lines.
 
