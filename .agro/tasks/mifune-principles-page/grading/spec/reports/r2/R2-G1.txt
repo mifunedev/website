@@ -1,0 +1,15 @@
+grader: R2-G1
+score: 0.957
+C1: 0.980 — The Outcome panel states the outcome and maps D1 to D5 to stories. The non-goals match `target.md` and nothing contradicts it. The D1 to D4 proofs point to checks whose commands are only in `prd.md`.
+C2: 0.950 — F1 to F10 all have citations, and every citation I checked supports its claim. Two Q1 reasons, "Docs explain product use" and "the text is too long for the home page", have no citation. The HTTP 404 part of F1 is inferred from a grep of `src` only.
+C3: 0.960 — All 28 fields in mock M1 equal `source-text.md` in an exact string check. The boundary, the public and private parts, and a check for each side are stated without private content. The public-side data check and page check are named, but the page does not say how to run them.
+C4: 0.960 — Q1 to Q5 each have a selected option, rejected options, and a reason, and the page states that no operator decision is open. The Q1 rejections of `/docs` and the home page rest on assertion. Q4 does not mention the breadcrumb data that `prd.md` rejects.
+C5: 0.940 — The Contract table gives the files, data shape, page order, source statement, metadata, and exact sitemap, footer, and `llm.txt` entries. Each stage has a failure path. The introduction text is only in M1, the check commands are only in `prd.md`, and the styling is given only as line references.
+C6: 0.980 — M1 shows the heading, all seven principles, the source statement, and the marked footer entry. M1 and M2 each have a `PROPOSAL` label and files. The mock footer omits the social icon row of the real footer.
+C7: 1.000 — The IDs, titles, files, dependencies, and acceptance criteria match `prd.md` and `prd.json`. Both stories are backlog, which agrees with `passes: false`.
+C8: 0.870 — Each decision is in one table and the text is short. The States table, the Stages cards, and the diagram nodes describe one flow three times and mostly point to each other for failures. The `/principles` 404 fact is in both "What changes at a glance" and F1.
+top_gaps:
+1. C8 — In the Design tab, the States table, the Stages cards, and the diagram nodes repeat one flow. The failure cells say only "Node Principles data", "Node Principles page", or "see the diagram nodes", so a reader must select a node to find the failure path.
+2. C2 — In Decisions Q1, "Docs explain product use" and "the text is too long for the home page" have no citation or proposal label. In F1, the 404 claim rests on a grep of `src` only.
+3. C5 — The commands for the data check, page check, and entry check are not on the page. The Outcome table and the story criteria send the worker to the Test Plan in `prd.md`, and the Contract table sends the worker to M1 for the introduction text.
+citation_errors: none

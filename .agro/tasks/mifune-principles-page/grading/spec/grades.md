@@ -59,3 +59,29 @@ Fix brief, round 2: rubric v1. Targets: C8, C2, C4, C5, C1.
 Verified findings: each finding of round 1 above, with its source location.
 Owned write path: `mifune-principles-page/index.html` in the spec repository.
 Growth allowed: reasons for Q2 and Q3 and the Twitter values, because each fills a named gap. The cuts for C8 offset them.
+Result: accepted at `8385e2fb65a365c83480a7e3dd15c98caabbaec5`. Each citation holds at the source, and the privacy check prints 0 matches.
+Words: 5504 before and 5501 after (`wc -w`).
+
+## Round 2 (rubric v1)
+
+Artifact: `mifune-principles-page/index.html@8385e2fb65a365c83480a7e3dd15c98caabbaec5`. Rubric: v1 at `881bf2f`.
+Personas: none
+Edits since the previous round: the round 2 fix
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.957 |
+| R2-G2 | 1 | 0.957 |
+| R2-G3 | 1 | 0.962 |
+
+n: 3 · mean: 0.959 · min: 0.957 · max: 0.962 · sd: 0.003 · delta: 0.000 · spread: 0.008
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.980 · C2 0.953 · C3 0.970 · C4 0.957 · C5 0.937 · C6 0.990 · C7 0.990 · C8 0.877
+First-gap counts: C8 2/3, C4 1/3
+Remaining gaps: the States table, the Stages cards, and the diagram describe one flow (C8). Two reasons in Q1 have no citation (C2, C4). The check commands are only in `prd.md` (C5).
+Defects: none. No grader found a false claim or a wrong citation.
+Decision: stop
+
+Outcome: `STOP-CONVERGED`. Final mean 0.959, rubric v1, 3 rounds.

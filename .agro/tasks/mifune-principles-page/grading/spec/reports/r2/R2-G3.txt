@@ -1,0 +1,15 @@
+grader: R2-G3
+score: 0.962
+C1: 0.980 — The page states the outcome, maps D1 to D5 to US-001 and US-002, and lists every non-goal. Nothing contradicts target.md. The D4 proof cell says only "The same runs", and no story criterion covers the PR check on the head commit.
+C2: 0.960 — I checked the citations of F1 to F10 at ba4e6d1 and found them accurate, and both `git grep` commands print nothing. F6 and F7 do not mention the root share image `src/app/opengraph-image.png`, which is relevant to Q4. F1 infers the HTTP 404 from a grep of `src`.
+C3: 0.980 — All 28 fields in M1 equal source-text.md. The boundary, the public and private parts, the check for each side, and the paraphrase limit are stated. The page-check command itself is only in prd.md.
+C4: 0.960 — Q1 to Q5 each have one selected option, rejected options, and a reason from a site pattern, and the page says no operator decision is open. The Q5 HTTP 404 reason rests on uncited GitHub behavior. The Q4 row omits the breadcrumb-data option that prd.md rejects.
+C5: 0.940 — The contract gives the files, data shape, page order, source statement, metadata, and exact entries, and the nodes give failure paths. The page does not say to drop the breadcrumb data of the `/pricing/compare` model page, and the story criteria cite a "Test Plan" that the page does not locate or show.
+C6: 0.990 — M1 shows the heading, all 7 principles, the source statement, and the new footer entry. M2 shows the discovery files. Both have a PROPOSAL label and files. The M1 footer omits the social icons of the real footer.
+C7: 0.980 — IDs, titles, criteria, files, and dependencies match prd.md and prd.json, and both stories are backlog with `passes: false`. The page shows P1 for US-002, while prd.json gives priority 2.
+C8: 0.880 — Each decision is in one place and the text is short. The States table, the Stages cards, and the diagram nodes overlap and mostly point to each other for failure paths. The source statement appears in both the Contract and M1.
+top_gaps:
+1. C8 — Design tab: the States table, Stages cards, and diagram nodes describe the same flow three times, and the "On failure" cells mostly redirect to nodes that a reader must click one at a time.
+2. C4 — Decisions table: Q4 does not record the rejected breadcrumb data that prd.md decision 4 records, and the Q5 HTTP 404 reason has no citation.
+3. C5 — Contract row for `src/app/principles/page.tsx` and the story criteria: no instruction to leave out the breadcrumb data of the model page, and the "Test Plan" checks are named without a pointer to prd.md in the criteria.
+citation_errors: none
