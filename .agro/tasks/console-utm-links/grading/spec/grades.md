@@ -30,3 +30,12 @@ Fix brief, round 1: rubric v1. Targets: C2, C5, C8, C3, C7.
 Verified findings: V1 to V7.
 Owned write path: `console-utm-links/index.html` in the pages worktree.
 Growth allowed: V1 citations, V2 edge rules, V3 definitions, V4 source list. Cut V5 repetition.
+Result: V1 to V7 done in pages commit `ab06984`. No skipped finding. The advisor inspected the diff and accepted the fix: one file, and each change maps to a finding.
+Words: 5024 → 5131. ste-check exit: not applicable (HTML).
+
+Round 1 is not graded yet. The supervisor paused new rounds for a context compaction.
+Findings by the advisor after the fix, for the next fix brief:
+
+- X1 The first risk says that no local test can run. `node --test src/lib/analytics-events.test.ts` imports no package, so only the full test run, lint, and build need the packages.
+- X2 The page gives `consoleLinkUrl(href: string | undefined, ...)`, and `prd.md` gives `href: string`. The two must match.
+- X3 The `prd.md` snapshot and `STORIES` in the page predate the complete `prd.md`. Refresh both after the PRD rounds end.

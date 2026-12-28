@@ -1,0 +1,14 @@
+grader: R0-G1
+score: 0.906
+C1: 0.980 — D1 to D8 each have a named criterion in a story or in the task criteria, and the non-goals match `target.md`.
+C2: 0.880 — More than 20 citations checked and all are accurate. "The issue 58 task edits that file" is uncited and ambiguous. "No page imports the button" is true but uncited. The `type: "custom"` behavior is not tied to its evidence lines (`evidence/external.md:24-28`).
+C3: 0.880 — Almost all criteria give a command and an expected result, and the plan states fail-before-change. The 8 matches in 7 files are correct. The sidebar style criterion ("keeps the font size, color, padding, and icon size of the live site") gives no values or command, and the two screenshots have no path.
+C4: 0.880 — `git grep` finds no missing render file, and US-001 owns every source file. The plan never states that US-002 depends on US-001. It also omits the tests that read edited source: `pricing-copy.test.ts:539-542,547-550` and `monthly-plans-guard.test.ts:21-28`.
+C5: 0.900 — No dependency, test framework, or CI step is added, and the click listener and campaign argument are rejected with reasons. Deleting the unused `RegisterButton`, a smaller option than editing it, is not considered.
+C6: 0.900 — All 4 decisions have options, one recommendation, and the affected D-IDs. Question 3 option B names no story, and question 2 option C does not name the non-goal it changes.
+C7: 0.900 — The plan is compact and each decision is easy to find. The no-dependency and no-framework point appears in three sections, and the reuse of the test file overlaps the Test Plan.
+top_gaps:
+1. C3 — The docs sidebar style criterion needs judgment: it has no expected computed values, no comparison command, and no screenshot paths.
+2. C4 — The dependency of US-002 on US-001 is only implied, and the existing tests that read `FooterSection.tsx`, `pricing/page.tsx`, and `CompareTable.tsx` as source have no stated reason for no change.
+3. C2 — The issue 58 overlap claim has no citation and does not say which file it means. The custom sidebar item and unused-button claims also have no citation.
+citation_errors: none
