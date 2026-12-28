@@ -12,16 +12,16 @@ The operator approved this plan on 2026-12-28. The supervisor relayed the approv
 
 **Acceptance Criteria:**
 
-- [ ] `node --test src/lib/time-of-day-theme.test.ts` exits 0 with `fail 0`, `skipped 0`, and `todo 0`. (D1)
-- [ ] The test file imports `buildTimeOfDayThemeScript` and runs its return value. `grep -c "function(){try" src/lib/time-of-day-theme.test.ts` prints `0`. (D1)
-- [ ] For each group name `G` in `resolved theme`, `data-theme-auto attribute`, `storage writes`, and `agreement with the resolvers`, `node --test --test-name-pattern="G" src/lib/time-of-day-theme.test.ts` exits 0, and the output names `G`. (D2, D3, D4, D5)
-- [ ] Each scenario test title starts with its ID. (D2, D3, D4)
-- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names S1 to S10 under `resolved theme`. (D2)
-- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names S1 to S10 under `data-theme-auto attribute`. (D3)
-- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names S4 to S10, `48 rows`, and `recorder probe` under `storage writes`. (D4)
-- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names `48 rows` under `agreement with the resolvers`. (D5)
-- [ ] `npm test` exits 0, and the output names the four groups. `npm run lint` exits 0. (D7)
-- [ ] `git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly `package.json` and `src/lib/time-of-day-theme.test.ts`. The `package.json` diff changes only the `test` script. (D8)
+- [x] `node --test src/lib/time-of-day-theme.test.ts` exits 0 with `fail 0`, `skipped 0`, and `todo 0`. (D1)
+- [x] The test file imports `buildTimeOfDayThemeScript` and runs its return value. `grep -c "function(){try" src/lib/time-of-day-theme.test.ts` prints `0`. (D1)
+- [x] For each group name `G` in `resolved theme`, `data-theme-auto attribute`, `storage writes`, and `agreement with the resolvers`, `node --test --test-name-pattern="G" src/lib/time-of-day-theme.test.ts` exits 0, and the output names `G`. (D2, D3, D4, D5)
+- [x] Each scenario test title starts with its ID. (D2, D3, D4)
+- [x] The output of `node --test src/lib/time-of-day-theme.test.ts` names S1 to S10 under `resolved theme`. (D2)
+- [x] The output of `node --test src/lib/time-of-day-theme.test.ts` names S1 to S10 under `data-theme-auto attribute`. (D3)
+- [x] The output of `node --test src/lib/time-of-day-theme.test.ts` names S4 to S10, `48 rows`, and `recorder probe` under `storage writes`. (D4)
+- [x] The output of `node --test src/lib/time-of-day-theme.test.ts` names `48 rows` under `agreement with the resolvers`. (D5)
+- [x] `npm test` exits 0, and the output names the four groups. `npm run lint` exits 0. (D7)
+- [x] `git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly `package.json` and `src/lib/time-of-day-theme.test.ts`. The `package.json` diff changes only the `test` script. (D8)
 
 **Files:** `src/lib/time-of-day-theme.test.ts`, `package.json`
 
@@ -33,10 +33,10 @@ The operator approved this plan on 2026-12-28. The supervisor relayed the approv
 
 **Acceptance Criteria:**
 
-- [ ] For each break B1 to B5, `node --test src/lib/time-of-day-theme.test.ts` exits 1, and only the group that the break names fails. (D6)
-- [ ] After each restore, `git diff --exit-code src/lib/time-of-day-theme.ts` exits 0. (D6)
-- [ ] `.agro/tasks/theme-script-test/evidence/red-runs.md` holds the source diff, the command, the failing group, and the exit code of each break. (D6)
-- [ ] `git log --oneline origin/master..HEAD -- src/lib/time-of-day-theme.ts` prints nothing. (D6)
+- [x] For each break B1 to B5, `node --test src/lib/time-of-day-theme.test.ts` exits 1, and only the group that the break names fails. (D6)
+- [x] After each restore, `git diff --exit-code src/lib/time-of-day-theme.ts` exits 0. (D6)
+- [x] `.agro/tasks/theme-script-test/evidence/red-runs.md` holds the source diff, the command, the failing group, and the exit code of each break. (D6)
+- [x] `git log --oneline origin/master..HEAD -- src/lib/time-of-day-theme.ts` prints nothing. (D6)
 
 **Files:** `.agro/tasks/theme-script-test/evidence/red-runs.md`
 
@@ -156,8 +156,18 @@ Decided by the operator on 2026-12-28:
 
 ## Acceptance Criteria
 
-- [ ] Each criterion of US-001 and US-002 passes in the task worktree when the advisor runs it. (D1 to D6, D8)
-- [ ] The `Test` step of the CI run on the PR head names the four groups. The CI check is green, and its `Test`, `Lint`, and `Build` steps are green. (D7)
-- [ ] The PR body holds the output of each D-ID command under its D-ID. (D1 to D8)
+- [x] Each criterion of US-001 and US-002 passes in the task worktree when the advisor runs it. (D1 to D6, D8)
+- [x] The `Test` step of the CI run on the PR head names the four groups. The CI check is green, and its `Test`, `Lint`, and `Build` steps are green. (D7)
+- [x] The PR body holds the output of each D-ID command under its D-ID. (D1 to D8)
 
 ## Lessons
+
+1. **Two claims of the issue were out of date.** Evidence: `package.json:18` already ran `node --test` on 27 files, and CI ran that script. The operator chose `node:test` over vitest (OD-1). Outcome: fixed in this PR. The test uses the existing runner, and no dependency changes.
+2. **Zero writes can pass with no meaning, because the script hides its own errors.** Evidence: the outer catch at `src/lib/time-of-day-theme.ts:59` stops the script in silence. Outcome: fixed in this PR. Each run checks that the script reached its last statement.
+3. **A table can hold expectations that no test reads.** Evidence: the first version left S1 to S3 out of the `storage writes` loop. Their `writes` values had no effect. The simplification review found this defect. Outcome: fixed in this PR in `d9bc894`. All breaks ran again after the repair.
+4. **The types `Scenario` and `Conditions` repeated two fields.** The simplification review found the repetition. Outcome: fixed in this PR in `d9bc894`.
+5. **The proxy traps can use `Reflect`.** The simplification review proposed it. Outcome: dropped, because the change is cosmetic. The code review and the security check reported no important findings.
+6. **A local build does not fit on this VM.** Evidence: `next build` used 2.2 GiB. The VM had 284 MiB available and no swap. The supervisor stopped the process with SIGTERM (exit 143) after the compile step. Outcome: dropped. The CI build is the evidence, as D7 requires.
+7. **The run differed from the task procedures in four places.** Acceptance ran in the task worktree. The first brief forbids a branch switch in the main clone. No `pnpm install` ran, because the operator owned the install. US-002 ran before the acceptance of US-001. At that time, `npm test` and lint waited for the install. No `/escalate` ran, because the brief forbids that command. Outcome: dropped. The brief of this task set each difference.
+8. **A guard blocked one planning command that named `.npmrc`.** The advisor removed that file from the command and did not read the file. Outcome: dropped. No workaround ran.
+9. **One grader wrote a scratch file against its read-only brief.** The file held one `git show` output. No repository file changed. Outcome: dropped.
