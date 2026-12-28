@@ -23,7 +23,7 @@
         "The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7)."
       ],
       "priority": 1,
-      "passes": true,
+      "passes": false,
       "notes": "Advisor executed at 7027dfb unless a line names the worker. 1: worker executed: guard alone, node --test exit 1, '8 matches in 7 files'. 2: worker executed: exit 1 with the rule cases ('does not provide an export named consoleCampaign'). Advisor executed: exit 0 after the source change, guard case passes. 3 to 6: advisor executed: node --test src/lib/analytics-events.test.ts exit 0, 13 of 13, exact string equality for the three examples. 7: advisor executed: git diff --stat prints nothing. 8: advisor executed: npm test exit 0, 4625 of 4625; npm run lint exit 0, 0 errors, 1 warning that the baseline also has. 9: advisor executed: CI run 52247864909 on 7027dfb, steps Test, Lint, and Build succeeded.",
       "dependsOn": [],
       "files": [
@@ -43,7 +43,8 @@
         "src/app/docs/layout.tsx",
         "src/app/docs/[[...slug]]/page.tsx"
       ],
-      "commit": "7027dfbe003141d625ba92f31cb3265d70993793"
+      "commit": "7027dfbe003141d625ba92f31cb3265d70993793",
+      "rounds": 1
     },
     {
       "id": "US-002",
