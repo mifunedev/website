@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/87-mifune-principles-page",
+  "description": "Public Mifune principles page: a static /principles route with the seven principles, one footer link, one sitemap entry, and one llm.txt line.",
+  "issue": 87,
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Publish the principles page and its entries",
+      "description": "As a visitor, I want one page with the seven Mifune principles so that I can compare Mifune with its own tests.",
+      "acceptanceCriteria": [
+        "The worker writes the two test cases first. Before the source change, `node --test src/data/principles.test.ts scripts/generate-llm-txt.test.mjs` exits 1. The report shows `ERR_MODULE_NOT_FOUND` for `principles.ts` and `## Website lacks https://mifune.dev/principles`.",
+        "After the source change, the same command exits 0.",
+        "The data check in the Test Plan prints `28 of 28 fields` for `src/data/principles.ts` (D1).",
+        "`node scripts/generate-llm-txt.mjs` leaves `git status --porcelain public` empty after the commit.",
+        "`git diff --name-only ba4e6d1...HEAD -- . ':!.agro'` prints exactly the 10 files of this story."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/data/principles.ts",
+        "src/data/principles.test.ts",
+        "src/app/principles/page.tsx",
+        "src/app/sitemap.ts",
+        "src/sections/FooterSection.tsx",
+        "scripts/generate-llm-txt.mjs",
+        "scripts/generate-llm-txt.test.mjs",
+        "public/llm.txt",
+        "public/llms.txt",
+        "package.json"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Record the proof on the production build",
+      "description": "As the reviewer, I want one short record of the built page so that I can accept the change without a local build.",
+      "acceptanceCriteria": [
+        "On the test machine, `git rev-parse HEAD` in the checkout equals the head commit of the PR at the time of the run.",
+        "In that checkout, after `npm ci`, `npm test` and `npm run lint` each exit 0 (D4).",
+        "In that checkout, `npm run build` exits 0 (D3).",
+        "The page check in the Test Plan prints `28 of 28 fields, source statement true, source links 0` for `.next/server/app/principles.html` (D1, D2).",
+        "The entry check in the Test Plan prints `sitemap 1, footer true, canonical true, image true`.",
+        "Verify in browser using agent-browser skill: at 1280x800 and at 390x844, `/principles` shows 7 `h2` headings, and `document.documentElement.scrollWidth <= innerWidth` is `true`. A click on the footer link `Principles` on `/` opens `/principles`. `evidence/` holds one full-page screenshot for each viewport.",
+        "`evidence/manual-review.md` holds each command, its exit code, and its output."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        ".agro/tasks/mifune-principles-page/evidence/"
+      ]
+    }
+  ]
+}
