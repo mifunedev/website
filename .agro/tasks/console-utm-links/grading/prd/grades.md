@@ -107,3 +107,32 @@ Owned write path: `prd.md`, and new lines at the end of `evidence/external.md`.
 Growth allowed: U1, U2, U5.
 Result: U1 to U7 done in `acef300`. No skipped finding. The advisor inspected the diff and accepted the fix. The advisor also accepts the growth outside U1, U2, and U5, because the brief asked for that text (U3, U6, the full non-goals, and the first-build proof).
 Words: 1971 → 2302. ste-check exit: 0.
+
+## Round 2 (rubric v2)
+
+Artifact: `.agro/tasks/console-utm-links/prd.md@acef300`. Rubric: v2 at `d58c99e`.
+Personas: none
+Edits since the previous round: fix round 2 (U1 to U7)
+Graders so far: 12
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.946 |
+| R2-G2 | 1 | 0.960 |
+| R2-G3 | 1 | 0.967 |
+
+n: 3 · mean: 0.958 · min: 0.946 · max: 0.967 · sd: 0.011 · mean_prev: 0.951 · sd_prev: 0.014 · spread: 0.014 · delta: 0.007 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.993 · C2 0.947 · C3 0.940 · C4 0.977 · C5 0.940 · C6 0.993 · C7 0.827
+First-gap counts: C3 2/3, C7 1/3
+Top gaps: C3 (0.012), C7 (0.010), C2 (0.008)
+Verified findings:
+
+- K1 (correctness) The D2 pattern of `target.md` needs `utm_source`, `utm_medium`, and `utm_campaign` adjacent, in that order, and last in the query. The tag rule does not state this. A worker who keeps the position of an existing tag fails D2.
+- K2 (C3) The package import check has no command and no expected result.
+- K3 (C3) The test cases give no full expected URL.
+
+Rejected findings: "The screenshots need only exist" — the sidebar expression is the pass criterion, and the files are a record. "Inline `usePathname` calls can replace the component" — server components such as `FooterSection` and the docs page render links, and a server component cannot call the hook.
+Rubric review: no learned criterion. v2 stays.
+Decision: stop: STOP-CONVERGED. K1 to K3 go through the correctness channel, with one score-only round.
