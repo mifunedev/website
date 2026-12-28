@@ -1,0 +1,16 @@
+grader: R2-G3
+score: 0.952
+C1: 0.965 — Both outcomes, the operator decision, D1 to D10 with stories, and all four non-goals are present and agree with `target.md`. The outcomes appear only as a compact request quote, and the CI part of D10 maps to a "Close" step that is not a story.
+C2: 0.950 — F1 to F6 are cited, every citation checked is accurate, and the page confirms or corrects the issue comment. A few "as today" and next-themes claims, such as the A6 reasons and no reaction to a device change in Automatic mode, have no direct citation.
+C3: 0.985 — One shape is selected and two are rejected with reasons. The table gives `aria-checked` for every option and the closed name in all four modes, mode is separate from theme, and the fourth-state objection is answered. The rejection of the Reset command is brief.
+C4: 0.950 — Same tab, reload, legacy keys, second tab, blocked storage, and the docs switch each have a mechanism. The page does not describe the short explicit-mode state that the second tab enters when step 2 writes the key before step 3 removes it.
+C5: 0.970 — The copy is exact, always shows below the label, reaches screen readers through `aria-describedby`, names the hour and the device preference, and builds its hours from the constants. The hour format rule is shown only by example.
+C6: 0.925 — Files, signatures, ordered return steps, and failure paths are given. The page does not state how the mode is set after hydration, how `useThemeMode` behaves outside its provider, or the item markup that stacks the label and the copy.
+C7: 0.980 — O1 is the operator decision, A1 to A6 are advisor decisions, each has options and a reason, and the page states that no question is open.
+C8: 0.920 — The open menu shows in Automatic mode and in Dark mode with the copy, `PROPOSAL` labels, and files, and it agrees with the design. The closed control and the docs sidebar (M3) are described in text only.
+C9: 0.850 — Each decision is in one place, but the Target items table repeats `target.md`, and return and tab behavior is spread over the Contract, States, and Stage 2 parts. Story criteria use plan section names that need a translation note and show raw Markdown links.
+top_gaps:
+1. C9 — Return and tab behavior is split over the Contract, States, and Stages parts, and the story criteria show raw Markdown links to plan section names that the page must translate in a note.
+2. C4 — The write-then-remove order sends a second tab two events, and the page does not state the intermediate explicit mode or that the removal event corrects it.
+3. C6 — The mechanism that sets the first mode after hydration, the behavior of `useThemeMode` outside the provider, and the markup of the two-line option are left to the worker.
+citation_errors: none

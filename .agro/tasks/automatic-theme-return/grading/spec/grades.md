@@ -89,3 +89,42 @@ Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
 Growth allowed: findings 1 to 11, one or two short sentences each, because the page omits these facts. None for finding 12.
 Result: findings 1 to 12 done, none skipped. The worker corrected finding 5: `src/app/layout.tsx:87` gives the initial `theme-color` value. Commit `bc448997e9a043b57597bb90f7cd215476e1a6c0`. Accepted.
 Words: 5319 → 5459. The growth is in findings 1 to 11. ste-check exit: 0 on the added prose.
+
+## Round 2 (rubric v1)
+
+Artifact: `.agro/tasks/automatic-theme-return/grading/spec/index.html@bc448997e9a043b57597bb90f7cd215476e1a6c0`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: findings 1 to 12 of the fix brief, round 2
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.950 |
+| R2-G2 | 1 | 0.952 |
+| R2-G3 | 1 | 0.952 |
+
+n: 3 · mean: 0.951 · min: 0.950 · max: 0.952 · sd: 0.001 · mean_prev: 0.941 · sd_prev: 0.005 · spread: 0.005 · delta: 0.010 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.975 · C2 0.950 · C3 0.980 · C4 0.957 · C5 0.970 · C6 0.905 · C7 0.963 · C8 0.930 · C9 0.850
+First-gap counts: C6 2/3, C9 1/3
+Top gaps: C6 (0.010), C9 (0.009), C4 (0.007), C2 (0.007)
+Verified findings: the list in the fix brief, round 3.
+Rejected findings:
+- L5 does not show the click handler (R2-G2): the excerpt shows `onClick` with `handleThemeChange` and the default mode.
+- The Target items table repeats `target.md` (R2-G3): criterion C1 asks for the map on the page.
+Decision: continue
+
+Fix brief, round 3: rubric v1. Targets: C6, C9, C4.
+Verified findings:
+1. C6, current theme for the name of the closed control: `resolvedTheme` of `useTheme()`, as today for System (`src/components/mode-toggle.tsx:26,38`).
+2. C6, first mode after hydration: the provider uses `React.useSyncExternalStore` with a server value of `false`, the pattern of `src/components/mode-toggle.tsx:29-33`. Before hydration ends, `mode` is `undefined`. After it, `mode` is the last mode that `chooseMode` or the listener set, or the first mode when none is set.
+3. C6, exports: `src/components/theme-provider.tsx` exports `ThemeMode` and `useThemeMode`. `ThemeModeProvider` is internal, and `ThemeProvider` renders it.
+4. C6, `useThemeMode` outside the provider: the context default is an `undefined` mode and a `chooseMode` that does nothing. The control then shows its state before hydration.
+5. C6, markup: the radio item is a flex row (`src/components/ui/dropdown-menu.tsx`, `DropdownMenuRadioItem`). One `span` with `flex flex-col` holds the label and the copy.
+6. C4, reload after a return: no key and no legacy key exist, so the page script applies the rule and sets `data-theme-auto` (F1). The first mode is then Automatic. Only row B4 shows this now.
+7. C4, two events in a second tab: the write in step 2 of a return gives an explicit mode for a moment. The removal event then sets Automatic.
+8. C9: the story criteria show raw Markdown links. The links go away in `prd.md` first, and then in STORIES.
+9. C9: stage 3 packs many details in one paragraph. A list is easier to read.
+Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`. A separate earlier commit aligns `prd.md`, which no round has graded yet.
+Growth allowed: findings 1 to 7, one or two short sentences each. None for findings 8 and 9.

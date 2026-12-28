@@ -1,0 +1,16 @@
+grader: R2-G1
+score: 0.950
+C1: 0.980 — Both outcomes, the operator decision to build (O1), a story for each of D1 to D10, and all four non-goals are present; nothing contradicts `target.md`, but D10 leans on a "Close" step that is not a story.
+C2: 0.950 — F1 to F6 are cited and every citation I checked is accurate, with the issue comment confirmed (F1) and corrected (F2, F6); some supporting claims, such as the capture listener getting each event before next-themes, have no citation.
+C3: 0.980 — A fourth radio option is selected with reasons and two other shapes are rejected; `aria-checked` and the closed name are given for all four modes, mode is separate from theme, and the fourth-state objection is answered.
+C4: 0.950 — Same tab, legacy keys, second tab, full clear, blocked storage, and the docs switch each have a mechanism; the plain reload after a return must be inferred from the key removal and F1/F2, and is explicit only as proof row B4.
+C5: 0.970 — The exact copy names the hour and the device preference, shows below the label in each mode, reaches a screen reader through `aria-describedby`, and builds its hours from the constants with a literal test.
+C6: 0.890 — Files, signatures, ordered return steps, and failure paths are given; the source of the current theme for the Automatic closed name, the mechanism that sets the first mode after hydration, and the file that exports `useThemeMode` and `ThemeMode` are not stated.
+C7: 0.960 — O1 is marked as the operator's and A1 to A6 as the advisor's, each with options and a reason, and the page states that no question is open; the A6 reason is thin.
+C8: 0.940 — The mock shows the open menu in Automatic and Dark modes with the copy, `PROPOSAL` labels, files, and closed names that agree with the design; M3 (docs) is text only, and the M2 "after" menu abbreviates the copy.
+C9: 0.850 — Each decision is in one table, but the return, legacy, and docs facts recur across Findings, Contract, Stages, Test Plan, and story criteria, and stage 3 is dense.
+top_gaps:
+1. C6 — The page does not say where the control reads the current theme for `Theme: Automatic (currently …)`, how the provider sets the first mode after hydration, or which file exports `useThemeMode` and `ThemeMode`.
+2. C9 — The same facts repeat across the findings, contract, stages, proof rows, and story criteria, and stage 3 packs many accessibility details into one paragraph.
+3. C4 — No state row or stage states the reload after a return and its mechanism (no key and no legacy key, so the page script applies the automatic rule); the reader must infer it from F1, F2, and row B4.
+citation_errors: none

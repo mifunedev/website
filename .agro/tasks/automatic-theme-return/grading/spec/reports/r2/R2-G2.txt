@@ -1,0 +1,16 @@
+grader: R2-G2
+score: 0.952
+C1: 0.980 — States both outcomes, the decision to build, a story for each of D1 to D10, and all four non-goals with no contradiction; some D-items are shortened (D1 omits the absent key and the theme inputs).
+C2: 0.950 — F1 to F6 are cited and accurate, and the issue comment is both confirmed and corrected; a few supporting claims have no citation (A6 on what a new provider must repeat, the docs switch default and its click handler, which L5 asserts but does not show).
+C3: 0.975 — Selects a fourth radio option, rejects two other shapes with reasons, answers the fourth-state objection, and gives every `aria-checked` value and closed name in all four modes; mode versus theme is separated only inside A2, with no plain definition.
+C4: 0.970 — Same tab, reload, legacy key, second tab, blocked storage, and the docs switch each have a mechanism; the claim that the capture listener runs before next-themes has no citation and rests on check B6.
+C5: 0.970 — Exact copy with both inputs, its place, `aria-describedby`, and hours built from the constants with a literal test; the hour format rule is only implied by the literal.
+C6: 0.900 — Files, signatures, ordered return steps, and failure paths are present; the source of the current theme for the closed name, the behavior of `useThemeMode` outside its provider, and the layout of the label and copy in the flex-row item are not stated.
+C7: 0.950 — O1 is separated from A1 to A6, each has options and a recommendation, and no question is open; the reason for O1 is only that the operator decided it.
+C8: 0.930 — Shows the open menu in Automatic and Dark modes with the copy, `PROPOSAL` labels, and files, in agreement with the design; the closed control and the docs sidebar are text only, and one menu abbreviates the copy.
+C9: 0.850 — Each decision has one place, but the copy appears three times in full, and failure behavior is split across the States table, the stages, and node details that only point to them; the Contract and Stage 3 text is dense.
+top_gaps:
+1. C6 — The design does not say where `ModeToggle` gets the current theme for the closed name, what `useThemeMode` does without its provider, or how the label and copy stack in the existing flex-row radio item.
+2. C9 — Failure behavior is spread over the States table, the stages, and node details that only redirect, and the full copy repeats in the Contract table and the mocks.
+3. C2 — Some supporting claims have no citation or are not shown by the cited excerpt: the A6 cost of a new provider, and the L5 default mode and click handler.
+citation_errors: none
