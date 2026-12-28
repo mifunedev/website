@@ -70,4 +70,16 @@ $ git grep -n RegisterButton 6372153 -- src
 6372153:src/components/buttons/RegisterButton.tsx:4:interface RegisterButtonProps {
 6372153:src/components/buttons/RegisterButton.tsx:10:export default function RegisterButton({
 6372153:src/components/buttons/RegisterButton.tsx:14:}: RegisterButtonProps) {
+$ curl -s https://mifune.dev/ | grep -o 'aria-current="page"' | wc -l
+0
+$ curl -s https://mifune.dev/ | grep -oE '\\"c\\":\[[^]]*\]'
+\"c\":[\"\",\"index\"]
+$ curl -s https://mifune.dev/pricing | grep -o 'aria-current="page"' | wc -l
+1
+$ curl -s https://mifune.dev/pricing | grep -oE '\\"c\\":\[[^]]*\]'
+\"c\":[\"\",\"pricing\"]
+$ fumadocs-ui 16.19.7 dist/layouts/docs/slots/sidebar.js: desktop sidebar ID
+151:			id: "nd-sidebar",
+$ fumadocs-ui 16.19.7 dist/components/sidebar/base.js: mobile sidebar ID
+166:			id: "nd-sidebar-mobile",
 ```

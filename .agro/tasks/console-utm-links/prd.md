@@ -11,7 +11,7 @@ Status: DRAFT
 **Acceptance Criteria:**
 
 - [ ] The new cases in `src/lib/analytics-events.test.ts` fail before the source change. After the change, `node --test src/lib/analytics-events.test.ts` exits 0 (D1).
-- [ ] The cases cover the three tags, `home` for `/`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).
+- [ ] The cases cover the three tags, `home` for `/` and for `/index`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).
 - [ ] One case reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. The case reports 8 matches in 7 files before the source change and 0 after.
 - [ ] `git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).
 - [ ] `npm test` and `npm run lint` each exit 0 (D8).
@@ -27,8 +27,9 @@ Status: DRAFT
 - [ ] On the build output, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
 - [ ] On the same output, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
 - [ ] Verify in browser using agent-browser skill. In each browser state of the Test Plan, the link expression prints the listed count and `0 untagged` (D4).
-- [ ] In the same session, the compare link keeps `src=compare` and `scenario`, and the free-tier terms link on `/pricing` keeps `#charges-and-metering`. With consent granted, a click on the compare link adds a `checkout_start` event whose `link_url` equals the `href` of the link (D5).
-- [ ] On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`. Two annotated screenshots show the item: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the local build.
+- [ ] In the same session, the compare link keeps `src=compare` and `scenario`, and the terms link keeps `#charges-and-metering`. The `link_url` of the event equals the `href` of the link. Each of the three D5 expressions in the Test Plan prints `true` (D5).
+- [ ] On `/docs` at 1280x800, the sidebar expression of the Test Plan prints `true`.
+- [ ] Both screenshot files exist as a record: `evidence/docs-sidebar-before.png` from the live site and `evidence/docs-sidebar-after.png` from the local build.
 - [ ] `.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID.
 
 ## Summary
@@ -41,7 +42,6 @@ Selected approach: two client components, `ConsoleLink` and `DocsLink`, read the
 Each place that renders a Console link uses one of the two components.
 
 The Console does not read or store UTM tags today, and issue 493 for its funnel plan has the state `NOT_PLANNED` (`evidence/external.md:6-9`).
-A report needs a separate Console change.
 
 ## Key Integration Points
 
@@ -55,15 +55,15 @@ US-001 owns each file in this table. US-002 depends on US-001 and owns only the 
 | `src/components/ConsoleStartButton.tsx` | `<a>` (22-23) | Shared start button. `git grep -n '<ConsoleStartButton' 6372153 -- src` prints 11 lines |
 | `src/components/buttons/RegisterButton.tsx` | `<a>` (25-26) | No file imports the button (`evidence/external.md:69-72`). A deletion is outside the issue, and the edit keeps the guard free of exceptions |
 | `src/components/consent/AnalyticsConsent.tsx` | `<a>` (117-118) | Privacy link in the banner |
-| `src/components/nav/TopNavBar.tsx` | `<a>` (133-134, 220-221) | Desktop link and mobile menu link. The menu link sits in `DropdownMenuItem asChild` (219), which passes a `ref` |
+| `src/components/nav/TopNavBar.tsx` | `<a>` (133-134, 220-221) | Desktop link and mobile menu link. The menu link sits in `DropdownMenuItem asChild` (219), which passes a `ref` (`src/components/ui/dropdown-menu.tsx:78-85`) |
 | `src/components/pricing/CompareTable.tsx` | `<a>` and `onClick` (296-305) | Link with a query. `link_url` reads `event.currentTarget.href` |
 | `src/components/ui/MarkdownContent.tsx` | `a` renderer (223-237) | Links in posts |
 | `src/sections/FAQSection.tsx` | `renderInlineLink` (140-142), answer links (246-248) | FAQ links |
 | `src/sections/FooterSection.tsx` | `<a>` (36-37, 143-144) | Console link and 3 legal links |
 | `src/app/pricing/page.tsx` | `PolicyLinkAnchor` (168-169), plan card (249-250) | Terms, refund, and plan links |
 | `src/app/services/page.tsx` | `<a>` (172-173) | Start link |
-| `src/app/docs/layout.tsx` | `links` (18) | Sidebar link: a `type: "custom"` item, which renders its children (`evidence/external.md:24-28`). The child is a `DocsLink` with the external icon and the base and `link` classes in `evidence/external.md:39-41`, without the `data-[active=true]` classes |
-| `src/app/docs/[[...slug]]/page.tsx` | `createRelativeLink` (55), `<a>` (75-76) | Links in docs through `DocsLink` as the third argument (`evidence/external.md:14-23`), and the overview link |
+| `src/app/docs/layout.tsx` | `links` (18) | Sidebar link through `DocsLink` |
+| `src/app/docs/[[...slug]]/page.tsx` | `createRelativeLink` (55), `<a>` (75-76) | Links in docs through `DocsLink` as the third argument (`evidence/external.md:14-23`). Overview link through `ConsoleLink` |
 
 These sources hold a Console URL and need no edit:
 
@@ -82,9 +82,9 @@ These tests read edited source and stay unchanged:
 |---|---|---|
 | Console links | Changed `href` | The three tags |
 | `checkout_start` event | Changed value | `link_url` holds the tagged URL |
-| `consoleCampaign(pathname: string): string` | New | Lower case. Each run of characters outside `[a-z0-9._-]` becomes one `-`. A `-` at the start or the end goes away. An empty result becomes `home` |
+| `consoleCampaign(pathname: string): string` | New | Lower case. Each run of characters outside `[a-z0-9._-]` becomes one `-`. A `-` at the start or the end goes away. An empty result or `index` becomes `home`, because Next.js prerenders the home page with the path `/index` (`evidence/external.md:73-76`). Other pages get their correct path: `TopNavBar` already calls `usePathname` at prerender (`src/components/nav/TopNavBar.tsx:47`, `evidence/external.md:77-80`) |
 | `consoleLinkUrl(href: string \| undefined, pathname: string): string \| undefined` | New | On the host `console.mifune.dev`, sets the three tags and keeps the other query values and the fragment. Each other, missing, or unparsable value passes through unchanged |
-| `ConsoleLink`, `DocsLink` | New | Client components. Props: `ComponentProps<"a">`. Both set `href` to `consoleLinkUrl(href, usePathname())` and pass each other prop through, which includes `ref`, `target`, and `rel`. `ConsoleLink` renders `<a>`. `DocsLink` always renders `fumadocs-core/link`, which gives an external link its `target` and `rel` (`evidence/external.md:50-62`) |
+| `ConsoleLink`, `DocsLink` | New | Client components. Props: `ComponentProps<"a">`. Both set `href` to `consoleLinkUrl(href, usePathname())` and pass each other prop through, which includes `ref`, `target`, and `rel`. `ConsoleLink` renders `<a>`. `DocsLink` renders `fumadocs-core/link` |
 
 ## Storage
 
@@ -103,7 +103,9 @@ Advisor decisions:
 
 - Tag at render time. A click listener would leave the tags out of the HTML and out of a copied link. A campaign argument would need an edit on each page. One fixed URL in `src/config/offerings.ts` cannot name the page, and D6 forbids the edit.
 - Put the rule in `src/lib/analytics-events.ts`. Its test file is already in the `npm test` list (`package.json:18`), so `package.json` stays unchanged. Open issue 58 proposes vitest (`evidence/external.md:65-68`), so the plan expects another edit of that file. That edit is not certain.
-- Replace the docs sidebar item. A URL item of the library takes only one fixed URL (`evidence/external.md:29-37`).
+- Replace the docs sidebar item. A URL item of the library takes only one fixed URL (`evidence/external.md:29-37`). The new item has `type: "custom"` and renders its children (`evidence/external.md:24-28`). The child is a `DocsLink` with the external icon. Its classes are the base and `link` classes in `evidence/external.md:39-41`, without the `data-[active=true]` classes.
+- Add `DocsLink` for the links in docs. Internal URLs need client navigation, and external URLs need the `target` and `rel` of the library (`evidence/external.md:50-62`).
+- Add the raw-link guard, because the guard fails in `npm test` without a build. The guard finds only a direct `OFFERING_URLS` `href`, and D2 and D4 cover each other link.
 
 ## Test Plan (TDD)
 
@@ -135,22 +137,60 @@ Browser states, each on the local server:
 | FAQ after `Expand all` | `/pricing`, 1280x800 | `#faq` | 3 (`src/sections/FAQSection.tsx:106,116-117`) |
 | Mobile menu open | `/`, 390x844 | `[role="menu"]` | 1 (`src/components/nav/TopNavBar.tsx:221`) |
 | Banner with no stored consent | `/`, 1280x800 | `[aria-label="Cookie consent"]` | 1 (`src/components/consent/AnalyticsConsent.tsx:118`) |
-| Docs mobile sidebar open | `/docs`, 390x844 | `#nd-sidebar-mobile` | 1 (`src/app/docs/layout.tsx:18`) |
+| Docs mobile sidebar open | `/docs`, 390x844 | `#nd-sidebar-mobile` (`evidence/external.md:83-84`) | 1 (`src/app/docs/layout.tsx:18`) |
 
-Link expression for `agent-browser eval`. Replace `#faq` with the scope of the state. The count covers the scope, and the untagged count covers the whole page. A missing scope throws an error:
+Link expression for `agent-browser eval`. Replace `#faq` with the scope of the state. The count covers the scope, and the untagged count covers the whole page. A wrong campaign counts as untagged. A missing scope throws an error:
 
 ```js
 ((scope) => {
   const links = (root) => [...root.querySelectorAll('a[href^="https://console.mifune.dev"]')];
+  const campaign = location.pathname.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").replace(/^(index)?$/, "home");
   const untagged = links(document).filter((a) => {
     const tags = new URL(a.href).searchParams;
-    return tags.get("utm_source") !== "mifune.dev" || tags.get("utm_medium") !== "website" || !tags.get("utm_campaign");
+    return tags.get("utm_source") !== "mifune.dev" || tags.get("utm_medium") !== "website" || tags.get("utm_campaign") !== campaign;
   });
   return `${links(document.querySelector(scope)).length} links, ${untagged.length} untagged`;
 })('#faq')
 ```
 
-Sidebar expression. The item `Blog` has the library classes, and `size-4` gives the icon 16px:
+D5 steps. Do these steps after the browser states, because the accepted choice removes the banner. Each expression prints `true`.
+
+1. Open `/pricing`.
+2. Run the terms link expression:
+
+```js
+(() => {
+  const urls = [...document.querySelectorAll('a[href^="https://console.mifune.dev"]')].map((a) => new URL(a.href));
+  const found = urls.filter((url) => url.hash === "#charges-and-metering");
+  const tags = (url) => ["utm_source", "utm_medium", "utm_campaign"].map((name) => url.searchParams.get(name)).join();
+  return found.length === 1 && tags(found[0]) === "mifune.dev,website,pricing";
+})()
+```
+
+3. Open `/pricing/compare`.
+4. Run the compare link expression:
+
+```js
+(() => {
+  const urls = [...document.querySelectorAll('a[href^="https://console.mifune.dev"]')].map((a) => new URL(a.href));
+  const found = urls.filter((url) => url.searchParams.get("src") === "compare" && url.searchParams.get("scenario"));
+  const tags = (url) => ["utm_source", "utm_medium", "utm_campaign"].map((name) => url.searchParams.get(name)).join();
+  return found.length === 1 && tags(found[0]) === "mifune.dev,website,pricing-compare";
+})()
+```
+
+5. Click `Accept` in the banner (`src/components/consent/AnalyticsConsent.tsx:142`).
+6. Click the compare link, `a[href*="src=compare"]`. The link opens a new tab.
+7. In the original tab, run the event expression. Each `dataLayer` entry is an `arguments` object (`src/lib/analytics-events.ts:31-35`):
+
+```js
+(() => {
+  const events = [...(window.dataLayer ?? [])].filter((entry) => entry[0] === "event" && entry[1] === "checkout_start");
+  return events.length === 1 && events[0][2].link_url === document.querySelector('a[href*="src=compare"]').href;
+})()
+```
+
+Sidebar expression. The ID is in `evidence/external.md:81-82`. The item `Blog` has the library classes, and `size-4` gives the icon 16px:
 
 ```js
 (() => {
@@ -163,17 +203,16 @@ Sidebar expression. The item `Blog` has the library classes, and `size-4` gives 
 
 ## Design Principles
 
-- One rule for one host, with no exception list.
-- No new CI step.
+- The change adds no CI step, because the PR check already runs `npm test` (`.github/workflows/ci.yml:38`).
 
 ## Out of Scope
 
-- A change to mifunedev/agro-console.
-- Tags on links to other hosts, or on internal links.
+- A change to mifunedev/agro-console, which includes storage or reports of the tags.
+- UTM tags on links to other hosts, or on internal links.
 - `utm_content`, `utm_term`, or a new analytics event.
 - A new test framework or dependency.
 - A change to link text, style, or position.
-- Tags on a Console URL outside a link.
+- Tags on a Console URL outside a link: JSON-LD, inline code, a `curl` example, and the plain text of `llm.txt` and `llms.txt`.
 
 ## Open Questions
 
@@ -181,7 +220,7 @@ No design question is open. The operator must still approve the plan.
 
 These prerequisites need action:
 
-- Packages, before US-001: the operator runs `npm ci` in the main website clone. No worker runs `npm ci` or `npm install`. No lint or build runs before the supervisor confirms the install. The HTTP 401 in `evidence/external.md:45-47` is the state before the operator renewed the sign-in. The worktree is inside that clone, so Node finds the packages in the parent folder. The advisor confirms the package path with one import check before US-001 starts.
+- Packages, before US-001: the operator runs `npm ci` in the main website clone. No worker runs `npm ci` or `npm install`. No lint or build runs before the supervisor confirms the install. The HTTP 401 in `evidence/external.md:45-47` is the state before the operator renewed the sign-in. The worktree is inside that clone, so Node finds the packages in the parent folder. The advisor confirms the package path with one import check before US-001 starts. The first permitted build proves that `next build` accepts packages from the parent folder. If that build fails, the advisor stops and reports a blocked prerequisite.
 - US-002 needs `agent-browser` (`evidence/external.md:48-49`). The advisor runs `agro tool install agent-browser --yes` after approval.
 - No work uses the Hand `glad-rain-1ietk4` until the supervisor relays that the Hand is free.
 
