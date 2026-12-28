@@ -1,0 +1,15 @@
+grader: R4-G1b
+score: 0.972
+C1: 0.985 — The outcome, all of D1 to D8 mapped to stories, and the full non-goals list are present with no contradiction of `target.md`. The PR-check half of D8 belongs to the advisor and has no story.
+C2: 0.960 — More than 20 citations were checked and all were accurate, and F1, F6 and F7 cite committed output by line. The built-in 404 page behavior and the package lookup from the parent folder have no direct citation.
+C3: 0.985 — `git grep` at `6372153` finds no missing render location. Shared components, FAQ data, posts, docs, sidebar, legal links, and the unused register button are all listed, and untagged URLs have reasons. The pinned URLs in test files are mentioned only in passing.
+C4: 0.985 — All 4 decisions are recorded as operator decisions with answer, consequence, and rejected options. The page also gives 4 example values, separate advisor decisions, the Console's current non-use of the tags, and "not approved yet". The O3 answer is terse.
+C5: 0.960 — The page gives the exact tag rule, signatures, edge cases, guard regex (8 matches in 7 files, confirmed), sidebar code, a change for each location, and failure paths. The 404 campaign behavior is asserted without a check.
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, a page button, a query, and a fragment, each with a PROPOSAL label and files.
+C7: 1.000 — IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json`. Both stories are backlog with `passes: false`.
+C8: 0.880 — Each decision is in one place. The Risks prerequisite cells and the location table are dense, and the guard test and D2/D4 coverage recur across Risks, Contract, States, and Stages.
+top_gaps:
+1. C8 — The US-001 prerequisite row packs install state, worker rules, package lookup, and the Hand constraint into one cell, and guard/D2/D4 coverage is restated in several panels.
+2. C2 — The claims that the built-in 404 page shows only the consent banner, and that Node finds packages in the parent folder, are not directly supported by a citation. The 50-character maximum is measured from posts only, not all paths.
+3. C5 — The 404 row says the campaign comes from the requested path, but no test case or D-item verifies it.
+citation_errors: none

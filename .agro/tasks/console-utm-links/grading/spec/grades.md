@@ -181,3 +181,32 @@ Owned write path: `console-utm-links/index.html` in the pages worktree. The same
 Growth allowed: none.
 Result: all targets done in pages commit `ed2a3d3` and website commit `4a858e0`. No skipped finding. The advisor inspected both diffs and accepted the fix.
 Words: 5436 → 5319 (page), 2010 → 1971 (`prd.md`). ste-check exit: 0 for `prd.md`.
+
+## Round 4 (rubric v2)
+
+Artifact: `console-utm-links/index.html@ed2a3d3`. Rubric: v2 at `d58c99e`. External evidence: `de8c275`.
+Personas: none
+Edits since the previous round: v1 fix rounds 1 to 3, and the operator decision edit
+Graders so far: 19
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R4-G1b | 1 | 0.972 |
+| R4-G2 | 1 | 0.966 |
+| R4-G3 | 1 | 0.972 |
+
+n: 3 · mean: 0.970 · min: 0.966 · max: 0.972 · sd: 0.003 · mean_prev: 0.792 · sd_prev: 0.004 · spread: 0.004 · delta: 0.178 · decision: continue
+
+Arithmetic check: `R4-G1` rejected for a format error (a period follows each criterion score), replaced by `R4-G1b`. All 3 accepted reports ok. The rejected report held no other finding.
+First-gap counts: C8 3/3
+Top gaps: C8, C2, C5
+Verified findings:
+
+- T1 (C8) The US-001 prerequisite row packs four facts into one cell.
+- T2 (C6) The mock file lists omit `src/lib/analytics-events.ts`, which holds the tag rule.
+- U1 (correctness, from the PRD round) `consoleCampaign` gives `index` for the prerendered home page. The rule must map `index` to `home`.
+- X3 The snapshot and `STORIES` are older than `prd.md`. The next fix waits for the final `prd.md`.
+
+Rejected findings: "The guard misses a link fed from other data" — the page states this limit and names D2 and D4 as the cover. "The PR check of D8 has no story" — a worker cannot close a PR check before the PR exists, so a task criterion is correct.
+Rubric review: no learned criterion. v2 stays.
+Decision: continue

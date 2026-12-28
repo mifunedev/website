@@ -1,0 +1,15 @@
+grader: R4-G1
+score: 0.968
+C1: 0.970. The page states the outcome, lists every non-goal, and maps D1 to D8, with no contradiction of `target.md`. The PR-check half of D8 has no story; the page assigns it to the advisor as a task criterion.
+C2: 0.960. More than 25 citations checked, and all are accurate. A few minor claims have no citation: Node finds packages in the parent folder, existing tests that pin config values stay valid, and "longest is 50 characters", whose cited output covers posts only.
+C3: 0.980. `git grep` at `6372153` finds no missing render location. The page covers shared components, FAQ data, Markdown, the docs sidebar, legal links, and the 404 page, and gives a reason for each untagged URL. The Console URLs in test files are not listed.
+C4: 0.990. O1 to O4 match `operator-decisions.md`, each with an answer, a consequence, and rejected options. The page gives all four example values, separates advisor decisions A1 and A2, states what the Console does today (F6), and states that approval is open.
+C5: 0.960. The page gives exact signatures, the tag rule, edge cases, a change for each location, and stage failure paths. The guard regex covers only direct `OFFERING_URLS` hrefs. A raw link fed by `link.href` data is caught only later, by D2 or D4. `CompareTable.tsx` gets a one-line instruction for the event change.
+C6: 1.000. M1 to M4 show before and after `href` values for a shared link, a page button, a query link, and a fragment link, each with a `PROPOSAL` label and files.
+C7: 1.000. Story IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json`. Both stories are backlog, and `passes` is false.
+C8: 0.860. Each decision has one home, and sections cross-link. The first risk row and the location table are dense, and the D-ID and proof facts recur in the target table, the stories, the states, and the stages.
+top_gaps:
+1. C8: The US-001 prerequisite row packs the package state, operator constraints, worktree resolution, and Hand status into one cell. D-ID proof facts repeat across the target table, stories, states, and stages.
+2. C2: The package resolution claim and the "existing tests stay valid" claim have no citation. The 50-character maximum is evidenced for posts only, not for docs paths.
+3. C5: The guard test does not catch a raw `<a>` whose `href` comes from link data (for example `link.href` or `startUrl`). The exact `CompareTable.tsx` handler change is only described in one line.
+citation_errors: none
