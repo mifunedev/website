@@ -79,3 +79,5 @@ Verified findings: Y1 to Y7, X1, X2. X3 waits for the final `prd.md`.
 Owned write path: `console-utm-links/index.html` in the pages worktree, and the end of `evidence/external.md` in the website task folder.
 Growth allowed: Y1, Y2, and Y4 need new facts. Cut Y5 repetition.
 Advisor design decision for Y1: `DocsLink` always renders `fumadocs-core/link` with the result of `consoleLinkUrl`. The sidebar item uses `DocsLink`.
+Result: Y1 to Y7, X1, and X2 done in pages commit `f9755b6` and website commit `de8c275`. No skipped finding. For Y4 the repository has no `not-found` file, so the page cites the file list and the root layout. The advisor inspected both diffs and accepted the fix.
+Words: 5131 → 5304. The growth is the new Y1, Y2, and Y4 facts. ste-check exit: not applicable (HTML).
