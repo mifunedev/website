@@ -1,0 +1,14 @@
+grader: R0v2-G1
+score: 0.871
+C1: 0.980 — US-001, US-002, and the plan-level criteria name and prove each of D1 to D8. The non-goals match `target.md`. The sidebar-style criterion has no D-ID.
+C2: 0.960 — More than 20 citations at `6372153` were checked and are accurate, including 11 start-button uses and 8 guard matches in 7 files. Two small claims have no citation: the count of 7 Markdown links (correct when checked) and "The issue 58 task edits that file".
+C3: 0.900 — Almost every criterion names a command or observation with one expected result, and the new tests must fail first. The sidebar criterion ("keeps the font size, color, padding, and icon size of the live site") gives no expected values or method and relies on screenshots. The first-session D4 states are otherwise clear.
+C4: 0.900 — `git grep` finds no missing render file, and US-001 owns every source file. The plan does not state that US-002 depends on US-001. It also omits the source-text pins on two edited files (`src/config/pricing-copy.test.ts:539-542,547-550`).
+C5: 0.960 — The plan adds no dependency, test framework, or CI step. It gives reasons to reject a click listener, a campaign argument, and the URL sidebar item. The separate `DocsLink` export has only a brief implied need.
+C6: 0.400 — All 4 questions appear, and the stories follow option A for each. The plan still lists all 4 as open ("Each question needs an operator answer") and records none as an operator decision. It also lists the addressed `NODE_AUTH_TOKEN`/HTTP 401 prerequisite as open.
+C7: 0.900 — The plan is compact and mostly free of repetition. The options text for decided questions is now surplus, and the no-dependency and no-framework statements repeat in three sections.
+top_gaps:
+1. C6 — The Open Questions section shows 4 decided questions as open. Record each as an operator decision with option A, and remove the resolved HTTP 401 prerequisite.
+2. C3 — The docs sidebar style criterion needs expected computed values or a named comparison method in place of a visual judgment.
+3. C4 — State that US-002 depends on US-001, and name the source-text assertions in `src/config/pricing-copy.test.ts:539-542,547-550` that the footer and pricing edits must keep valid.
+citation_errors: none

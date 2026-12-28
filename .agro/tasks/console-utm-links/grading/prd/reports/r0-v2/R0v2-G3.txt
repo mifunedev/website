@@ -1,0 +1,14 @@
+grader: R0v2-G3
+score: 0.821
+C1: 0.980 — Every one of D1 to D8 is named by at least one story or task criterion, and the non-goals match `target.md`. The only weakness is that D4 sets no minimum link count per browser state.
+C2: 0.860 — More than 20 citations checked, all accurate. These claims have no citation or checkable command: "11 uses" and "No page imports the button" (both true by `git grep`), "7 Markdown links" (also true), and "The issue 58 task edits that file".
+C3: 0.820 — Most criteria name a command and one result, and the plan states that the new tests fail first (8 matches in 7 files, confirmed). Two are weaker. The sidebar style match with the live site rests on two screenshots, with no computed values or command. "0 untagged Console links in each state" can pass when no link is found.
+C4: 0.860 — `git grep` finds no missing render file, and US-001 owns every source file. Two gaps remain. The plan does not mention the source-text pins on edited files at `src/config/pricing-copy.test.ts:539-542,547-550` or `src/config/monthly-plans-guard.test.ts:21-28`. It also never states outright that US-002 depends on US-001.
+C5: 0.900 — No dependency, test framework or CI step is added, and the click listener and campaign argument are rejected with reasons. The regex guard over all `.tsx` files and the edit to the unused `RegisterButton` have only a thin stated need.
+C6: 0.400 — All four selected answers appear as option A, and the stories and tag rule follow them. However, all four are still listed under "Open Questions" as "needs an operator answer", and none is recorded as an operator decision. The `read:packages` token prerequisite is also shown as open, although `operator-decisions.md` says it is addressed.
+C7: 0.800 — The plan is compact and table-driven. The rejected options for decided questions take up space, and the no-dependency, no-framework and no-content-edit points repeat across Architectural Decisions, Design Principles and Out of Scope.
+top_gaps:
+1. C6 — The four decided questions are shown as open with "The stories assume option A". Record each as an operator decision with its answer, and remove the resolved token prerequisite.
+2. C3 — The docs sidebar style check needs measured expected values, and the browser check needs a link count above 0 in each state.
+3. C4 — State why the source-text tests on `FooterSection.tsx`, `pricing/page.tsx` and `CompareTable.tsx` stay valid, and state that US-002 runs after US-001.
+citation_errors: none

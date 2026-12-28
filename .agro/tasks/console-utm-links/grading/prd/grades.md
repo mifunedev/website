@@ -43,3 +43,65 @@ Growth allowed: the design changes, W1, W2, W4, W7.
 Result: W1 to W10 and the four design changes done in `834c277`. No skipped finding. The advisor inspected the diff and accepted the fix with one repair for the next fix: the Summary says "one client component", and the contract has two.
 Words: 1591 → 2010. The growth is the browser state table, the two browser expressions, and the list of tests that read edited source. ste-check exit: 0.
 Not graded under v1: the operator decided the 4 questions while the fix ran, so C6 changed and rubric v2 (`d58c99e`) applies.
+
+## Round 0-v2 (rubric v2)
+
+Artifact: `.agro/tasks/console-utm-links/prd.md@76a76a5`. Rubric: v2 at `d58c99e`.
+Personas: none
+Edits since the previous round: none (baseline re-grade under v2)
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R0v2-G1 | 1 | 0.871 |
+| R0v2-G2 | 1 | 0.848 |
+| R0v2-G3 | 1 | 0.821 |
+
+n: 3 · mean: 0.847 · min: 0.821 · max: 0.871 · sd: 0.025
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.980 · C2 0.897 · C3 0.867 · C4 0.887 · C5 0.937 · C6 0.400 · C7 0.840
+First-gap counts: C6 3/3
+Top gaps: C6 (0.072), C3 (0.027), C4 (0.019)
+Verified findings: the plan lists the 4 decided questions as open. Commits `834c277` and `4a858e0` already corrected this and the other findings of the old revision.
+Rejected findings: none
+Decision: continue
+
+## Round 1 (rubric v2)
+
+Artifact: `.agro/tasks/console-utm-links/prd.md@4a858e0`. Rubric: v2 at `d58c99e`.
+Personas: none
+Edits since the previous round: fix round 1 (W1 to W10) and the operator decision edit
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.935 |
+| R1-G2 | 1 | 0.961 |
+| R1-G3 | 1 | 0.957 |
+
+n: 3 · mean: 0.951 · min: 0.935 · max: 0.961 · sd: 0.014 · mean_prev: 0.847 · sd_prev: 0.025 · spread: 0.025 · delta: 0.104 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.993 · C2 0.940 · C3 0.910 · C4 0.973 · C5 0.933 · C6 0.993 · C7 0.857
+First-gap counts: C3 3/3
+Top gaps: C3 (0.018), C2 (0.009), C7 (0.009), C5 (0.007)
+Verified findings:
+
+- U1 (C2, correctness) The prerendered path of the home page is `/index`, not `/`. The live HTML of `/` has no `aria-current="page"` on the home link, and its flight data has `"c":["","index"]`. The live HTML of `/pricing` has the correct marker. The planned `consoleCampaign` gives `index` for the home page. The rule must map `index` to `home`.
+- U2 (C3) D5 has no expression for the two links and the event.
+- U3 (C3) The D4 expression accepts any non-empty `utm_campaign`.
+- U4 (C3) The screenshot criterion needs judgment.
+- U5 (C2) The sidebar IDs and the `ref` of `asChild` have no citation.
+- U6 (C5) The plan does not say why it needs `DocsLink`, or why it needs the guard beside D2.
+- U7 (C7) Design Principles and Out of Scope repeat facts. Some table cells are dense.
+
+Rejected findings: none
+Rubric review: no learned criterion. v2 stays.
+Note: grader R1-G3 reports that a hook denied one read command, because its script read an environment variable. The grader removed that read and ran the check with `git show`.
+Decision: continue
+
+Fix brief, round 2: rubric v2. Targets: C3, C2, C7, C5.
+Verified findings: U1 to U7.
+Owned write path: `prd.md`, and new lines at the end of `evidence/external.md`.
+Growth allowed: U1, U2, U5.

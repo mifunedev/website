@@ -1,0 +1,14 @@
+grader: R1-G1
+score: 0.935
+C1: 0.980 — D1 to D8 each have a criterion that names the D-ID, and the non-goals match `target.md`. The visitor-visible "no other change" outcome is checked by command only for the docs sidebar item.
+C2: 0.930 — All spot-checked citations are accurate. A few decision-bearing claims have no citation: `DropdownMenuItem asChild` passing a `ref`, and the `#nd-sidebar` and `#nd-sidebar-mobile` ids that the browser checks use.
+C3: 0.880 — Most criteria name a command and one result, and the plan says that the new tests fail first. The D5 checks give no command or expression, and "Two annotated screenshots show the item" needs judgment.
+C4: 0.960 — `git grep` at `6372153` finds no missing link file or pinning test. US-001 owns all source files, and US-002 depends on it. The docs overview-link row does not clearly say which of the two components it uses.
+C5: 0.920 — The plan adds no dependency, framework, or CI step, and it rejects alternatives with reasons. The need for a second component, `DocsLink`, is only implied, and the unused `RegisterButton` is edited to keep the guard free of exceptions.
+C6: 0.980 — All 4 operator decisions are recorded with the selected answer and rejected options, and the tag rule and stories follow them. Only approval and real prerequisites stay open. The superseded HTTP 401 state is still described.
+C7: 0.850 — Each decision has one clear place. Table cells and prerequisite bullets are dense, and the scope limits repeat across Design Principles, Out of Scope, and the decisions.
+top_gaps:
+1. C3 — The D5 criterion gives no command or expression to read the compare link, the terms link, and the `checkout_start` event. The annotated-screenshot criterion has no binary expected result.
+2. C2 — The `ref` pass-through of `DropdownMenuItem asChild` and the sidebar ids `#nd-sidebar` and `#nd-sidebar-mobile` have no citation or evidence line.
+3. C7 — Dense table cells (docs layout row, `ConsoleLink`/`DocsLink` row) and repeated scope limits slow the reader.
+citation_errors: none (checked: `src/lib/analytics-events.ts:61-68`; `src/lib/analytics-events.test.ts:61-77`; `src/components/nav/TopNavBar.tsx:133-134,219-221`; `src/components/pricing/CompareTable.tsx:296-305`; `src/components/ui/MarkdownContent.tsx:223-237`; `src/sections/FAQSection.tsx:68,83,106,116-117,140-142,246-248`; `src/sections/FooterSection.tsx:36-37,143-144`; `src/app/pricing/page.tsx:168-169,249-250`; `src/app/services/page.tsx:172-173`; `src/app/docs/layout.tsx:18`; `src/app/docs/[[...slug]]/page.tsx:55,75-76`; `src/app/layout.tsx:114-116`; `src/config/app.ts:6`; `package.json:18`; `src/config/pricing-copy.test.ts:539-542,547-550`; `src/config/monthly-plans-guard.test.ts:21-28`; `evidence/inventory.md:113-181`; `evidence/external.md:6-9,14-41,45-72`; the counts of 11 `ConsoleStartButton` lines, 7 Markdown links, and 8 raw-link matches in 7 files)
