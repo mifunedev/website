@@ -15,10 +15,8 @@ type Conditions = {
   hour: number;
 };
 
-type Scenario = {
+type Scenario = Omit<Conditions, "hour"> & {
   title: string;
-  stored?: Record<string, string>;
-  prefersDark: boolean;
   hours: number[];
   theme: TimeOfDayTheme;
   automatic: boolean;
@@ -251,7 +249,7 @@ describe("storage writes", () => {
     }
   });
 
-  for (const scenario of SCENARIOS.filter(({ stored }) => stored)) {
+  for (const scenario of SCENARIOS) {
     it(scenario.title, () => {
       for (const { label, writes } of runScenario(scenario)) {
         assert.deepEqual(writes, scenario.writes, label);
