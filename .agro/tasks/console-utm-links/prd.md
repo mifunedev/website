@@ -24,7 +24,7 @@ Status: DRAFT
 **Acceptance Criteria:**
 
 - [ ] On the build output, the D2 command of `target.md` prints `0`. Its first `grep` alone prints 1 line or more (D2).
-- [ ] On the same output, the D3 command in the Test Plan prints a page count and a link count above 0 and `0 mismatches` (D3).
+- [ ] On the same output, the D3 command in the Test Plan prints counts above 0 and `0 mismatches` (D3).
 - [ ] Verify in browser using agent-browser skill. The session opens each FAQ answer on `/` and `/pricing`, the mobile menu, the consent banner, and the docs mobile sidebar. The session reports 0 untagged Console links in each state (D4).
 - [ ] In the same session, the compare link keeps `src=compare` and `scenario`, and the free-tier terms link on `/pricing` keeps `#charges-and-metering`. With consent granted, a click on the compare link adds a `checkout_start` event whose `link_url` equals the `href` of the link (D5).
 - [ ] The docs sidebar item `Open Console` keeps the font size, color, padding, and icon size of the live site. Two annotated screenshots show the item.
