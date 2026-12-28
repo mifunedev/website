@@ -13,10 +13,11 @@ Status: DRAFT
 - [ ] `node --test src/lib/time-of-day-theme.test.ts` exits 0 with `fail 0`, `skipped 0`, and `todo 0`. (D1)
 - [ ] The test file imports `buildTimeOfDayThemeScript` and runs its return value. `git grep -c "function(){try" -- src/lib/time-of-day-theme.test.ts` prints nothing. (D1)
 - [ ] For each group name `G` in `resolved theme`, `data-theme-auto attribute`, `storage writes`, and `agreement with the resolvers`, `node --test --test-name-pattern="G" src/lib/time-of-day-theme.test.ts` exits 0, and the output names `G`. (D2, D3, D4, D5)
-- [ ] Each scenario test title starts with its ID. The output of `node --test src/lib/time-of-day-theme.test.ts` names these tests: (D2, D3, D4, D5)
-  - `resolved theme` and `data-theme-auto attribute`: S1 to S9 in each group.
-  - `storage writes`: S4 to S9, `48 rows`, and `recorder probe`.
-  - `agreement with the resolvers`: `48 rows`.
+- [ ] Each scenario test title starts with its ID. (D2, D3, D4)
+- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names S1 to S9 under `resolved theme`. (D2)
+- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names S1 to S9 under `data-theme-auto attribute`. (D3)
+- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names S4 to S9, `48 rows`, and `recorder probe` under `storage writes`. (D4)
+- [ ] The output of `node --test src/lib/time-of-day-theme.test.ts` names `48 rows` under `agreement with the resolvers`. (D5)
 - [ ] `npm test` exits 0, and the output names the four groups. `npm run lint` exits 0. (D7)
 - [ ] `git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly `package.json` and `src/lib/time-of-day-theme.test.ts`. The `package.json` diff changes only the `test` script. (D8)
 
@@ -77,7 +78,7 @@ N/A. The test uses a stub of `localStorage` and keeps no state.
 ## Architectural Decisions
 
 - The test runs the script with `vm.runInNewContext` from `node:vm`. The context is also its own `window`.
-- The context supplies `localStorage`, `Date`, `matchMedia`, and `document`. JavaScript built-ins stay available. A browser global that the context does not supply makes the script stop early, so the completion check fails.
+- The context supplies `localStorage`, `Date`, `matchMedia`, and `document`. JavaScript built-ins stay available. An unguarded use of a browser global that the context does not supply throws, so the completion check fails. A guarded read, such as `window.foo && ...`, continues with `undefined`.
 - `new Date().getHours()` returns the scenario hour. `matchMedia(query).matches` is true only for `(prefers-color-scheme: dark)` in a scenario with OS dark.
 - `document.documentElement` has a class set that starts with `light` and `dark`, an attribute map, and a `style` object. The script calls `classList.remove`, `classList.add`, and `setAttribute`.
 - `document.querySelector` returns a meta stub only for `meta[name="theme-color"]`. The meta stub has `setAttribute`. Its `content` starts as `#000000`, the value in `src/app/layout.tsx:87`. That value is not a theme color, so the completion check cannot pass before the script runs.
