@@ -241,3 +241,9 @@ Verified findings: the failure text of the `ConsoleLink` node describes normal b
 Rejected findings: "The D3 to D5 expressions are not on the page" — `prd.md` owns them, and the snapshot is beside the page.
 Rubric review: no learned criterion. v2 stays.
 Decision: stop: STOP-CONVERGED
+
+## Post-final edit (ungraded)
+
+Revision: `2a17e59`. Defect: N3, the failure text of the `ConsoleLink` and `DocsLink` node, and the test order of stage 1 (N1).
+Reason for no graded round: the run already recorded STOP-CONVERGED, and the supervisor set round 5 as the last round.
+Publication: a rebase on `origin/main` gave each pages commit a new SHA. The content of the slug is the same. The local branch `graded/86-console-utm-links` keeps the graded SHAs. The published head is `7c4319f`.

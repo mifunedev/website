@@ -170,3 +170,8 @@ Verified findings:
 Rejected findings: "US-002 is written for option A before the answer" — the plan states this and says what a different answer changes.
 Rubric review: no learned criterion. v2 stays.
 Decision: stop: STOP-CONVERGED stays.
+
+## Post-final edit (ungraded)
+
+Revision: `8488816`. Defects: N1, the order of the failing tests, and N2, one citation range.
+Reason for no graded round: the run already recorded STOP-CONVERGED, and the supervisor set round 3 as the last round.
