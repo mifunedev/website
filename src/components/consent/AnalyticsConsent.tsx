@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import InitialLoadActiveUsers from "@/components/users/InitialLoadActiveUsers";
 import { Button } from "@/components/ui/button";
 import { OFFERING_URLS } from "@/config/offerings";
@@ -114,7 +115,7 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
             <p className="font-montserrat text-sm leading-relaxed text-muted-foreground">
               We use Google Analytics cookies to understand site traffic, only
               if you accept.{" "}
-              <a
+              <ConsoleLink
                 href={OFFERING_URLS.privacy}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -122,7 +123,7 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
               >
                 Privacy policy
                 <span className="sr-only"> (opens in a new tab)</span>
-              </a>
+              </ConsoleLink>
             </p>
             <div className="flex shrink-0 gap-2">
               <Button

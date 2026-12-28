@@ -9,6 +9,7 @@ import {
   DocsPage,
   DocsTitle,
 } from "fumadocs-ui/page";
+import { ConsoleLink, DocsLink } from "@/components/ConsoleLink";
 import { getMDXComponents } from "@/components/docs/mdx-components";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/config/app";
@@ -52,7 +53,7 @@ export default async function Page({ params }: Props) {
           ) : null}
           <MDX
             components={getMDXComponents({
-              a: createRelativeLink(source, page),
+              a: createRelativeLink(source, page, DocsLink),
             })}
           />
           {isHarnessesOverview ? (
@@ -72,7 +73,7 @@ export default async function Page({ params }: Props) {
                 {FREE_TIER_STARTER_HOURS} free hours and no card required.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a
+                <ConsoleLink
                   href={OFFERING_URLS.cloud}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -81,7 +82,7 @@ export default async function Page({ params }: Props) {
                   Start free on Mifune Console
                   <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                </ConsoleLink>
                 <Link
                   href="/pricing"
                   className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-background px-5 py-2.5 font-montserrat text-sm font-semibold text-foreground transition-colors hover:border-green-500/50 hover:text-oh-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"

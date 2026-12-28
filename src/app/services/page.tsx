@@ -9,6 +9,7 @@ import {
   Waypoints,
 } from "lucide-react";
 import Link from "next/link";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import TopNavBar from "@/components/nav/TopNavBar";
 import JsonLd from "@/components/seo/JsonLd";
 import SupportScopePreview from "@/components/support/SupportScopePreview";
@@ -169,7 +170,7 @@ export default function ServicesPage() {
 
               <p className="mt-5 max-w-xl font-montserrat text-sm leading-relaxed text-foreground/75">
                 No Console account?{" "}
-                <a
+                <ConsoleLink
                   href={OFFERING_URLS.cloud}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -181,7 +182,7 @@ export default function ServicesPage() {
                     aria-hidden="true"
                   />
                   <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                </ConsoleLink>
                 . {compareStartPath(monthlyPlansEnabled())}
               </p>
             </div>

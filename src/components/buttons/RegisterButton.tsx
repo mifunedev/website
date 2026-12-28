@@ -1,4 +1,5 @@
 import { ExternalLink } from "lucide-react";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import { OFFERING_URLS } from "@/config/offerings";
 
 interface RegisterButtonProps {
@@ -22,7 +23,7 @@ export default function RegisterButton({
   };
 
   return (
-    <a
+    <ConsoleLink
       href={OFFERING_URLS.cloud}
       target="_blank"
       rel="noopener noreferrer"
@@ -31,6 +32,6 @@ export default function RegisterButton({
       {children}
       <ExternalLink className="h-4 w-4" aria-hidden="true" />
       <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    </ConsoleLink>
   );
 }

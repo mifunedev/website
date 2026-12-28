@@ -7,6 +7,9 @@ import {
 export const CHECKOUT_SOURCE = "compare";
 export const SCENARIO_PARAM_PATTERN = /^[a-z0-9-]+$/;
 
+const CONSOLE_HOST = "console.mifune.dev";
+const PAGE_TAG_NAMES = ["utm_source", "utm_medium", "utm_campaign"];
+
 export type AnalyticsEventParams = {
   comparison_view: { scenario_id: string };
   scenario_select: { scenario_id: string };
@@ -65,4 +68,49 @@ export function checkoutUrl(consoleUrl: string, scenarioId: string): string {
     url.searchParams.set("scenario", scenarioId);
   }
   return url.toString();
+}
+
+export function consoleCampaign(pathname: string): string {
+  const campaign = pathname
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return campaign === "" || campaign === "index" ? "home" : campaign;
+}
+
+function parseUrl(href: string): URL | null {
+  try {
+    return new URL(href);
+  } catch {
+    return null;
+  }
+}
+
+function isPageTag(parameter: string): boolean {
+  const [name] = new URLSearchParams(parameter).keys();
+  return PAGE_TAG_NAMES.includes(name);
+}
+
+export function consoleLinkUrl(
+  href: string | undefined,
+  pathname: string,
+): string | undefined {
+  if (href === undefined) return href;
+  const url = parseUrl(href);
+  if (url?.host !== CONSOLE_HOST) return href;
+
+  const [, query = "", fragment = ""] =
+    /^[^?#]*(?:\?([^#]*))?(#[^]*)?$/.exec(href) ?? [];
+  const kept = query
+    .split("&")
+    .filter((parameter) => parameter !== "" && !isPageTag(parameter));
+  url.search = "";
+  url.hash = "";
+  const parameters = [
+    ...kept,
+    "utm_source=mifune.dev",
+    "utm_medium=website",
+    `utm_campaign=${consoleCampaign(pathname)}`,
+  ];
+  return `${url.href}?${parameters.join("&")}${fragment}`;
 }

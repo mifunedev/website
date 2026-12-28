@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import { OFFERING_URLS } from "@/config/offerings";
 import {
@@ -293,14 +294,14 @@ export default function CompareTable({
       ))}
 
       <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <a
+        <ConsoleLink
           href={startUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() =>
+          onClick={(event) =>
             trackEvent("checkout_start", {
               scenario_id: selected.id,
-              link_url: startUrl,
+              link_url: event.currentTarget.href,
             })
           }
           className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-oh-solid px-6 py-3 text-center font-montserrat text-sm font-semibold text-black shadow-lg transition-colors hover:bg-green-400 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -308,7 +309,7 @@ export default function CompareTable({
           {consoleStartLink().label}
           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="sr-only">(opens in a new tab)</span>
-        </a>
+        </ConsoleLink>
         <ConsoleStartButton link={buyCreditLink()} variant="secondary" />
       </div>
       <p className="mt-3 max-w-2xl font-montserrat text-sm leading-relaxed text-muted-foreground">

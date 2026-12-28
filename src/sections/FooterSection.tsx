@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalLink, Mail } from "lucide-react";
+import { ConsoleLink } from "@/components/ConsoleLink";
 import MifuneLockup from "@/components/brand/MifuneLockup";
 import { CookieSettingsButton } from "@/components/consent/AnalyticsConsent";
 import { socialIcons } from "@/config/app";
@@ -33,7 +34,7 @@ const FooterSection = () => {
             </h2>
             <ul className="space-y-0.5">
               <li>
-                <a
+                <ConsoleLink
                   href={OFFERING_URLS.cloud}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -42,7 +43,7 @@ const FooterSection = () => {
                   Mifune Console
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                </ConsoleLink>
               </li>
               <li>
                 <Link href={OFFERING_URLS.pricing} className={footerLinkClass}>
@@ -140,7 +141,7 @@ const FooterSection = () => {
             <ul className="space-y-0.5">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <ConsoleLink
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -149,7 +150,7 @@ const FooterSection = () => {
                     {link.label}
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
-                  </a>
+                  </ConsoleLink>
                 </li>
               ))}
             </ul>
