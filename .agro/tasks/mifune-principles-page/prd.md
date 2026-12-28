@@ -57,9 +57,10 @@ US-001 owns these 10 files. US-002 owns only `.agro/tasks/mifune-principles-page
 These files hold site routes, pin the footer, or scan `src`, and need no change:
 
 - `src/components/nav/TopNavBar.tsx:20-45`: decision 2 keeps the bar unchanged.
-- `src/config/monthly-plans-guard.test.ts:23`: the list covers pages with price copy. The principles page shows no price.
+- `src/config/monthly-plans-guard.test.ts:23`: the list covers pages with price copy. The page shows no price.
 - `src/config/pricing-copy.test.ts:539-542`: the assertions cover the legal links and the copyright line, and the change keeps both.
-- `scripts/check-docs-drift.mjs:7`: `check:docs-drift` scans `src` for retired terms, not for routes.
+- `scripts/check-docs-drift.mjs:7`: `check:docs-drift` scans `src` for retired terms.
+- `src/lib/analytics-events.test.ts:165-181`: the test scans each `.tsx` file for a raw Console link. The page has none.
 - The other hits of `git grep -nE '/(services|socials|pricing)\b' ba4e6d1 -- src scripts`: none is a list of all pages. Most are import paths or links to one page, such as `src/sections/FAQSection.tsx:43` and `src/lib/schema.ts:118`.
 
 ## Interface Integration Points
@@ -84,7 +85,7 @@ The numbers match `target.md`.
 | 1 | Route | `/principles` | The site gives company pages short top-level routes: `/pricing`, `/services`, `/blog`, `/socials` (`src/app/sitemap.ts:18-42`) | A docs page under `/docs`: docs explain product use. A home page section: the text is too long |
 | 2 | Navigation | Footer, Product column | The column already holds secondary pages, such as `Compare providers` (`src/sections/FooterSection.tsx:53-57`). The page describes the product | The navigation bar: the bar has 6 entries already (`src/components/nav/TopNavBar.tsx:20-45`), and the page is not a purchase step. A new footer column: one link does not need one |
 | 3 | Discovery files | One entry in the sitemap and one in each `llm.txt` file | Both lists hold content pages, such as `/services` (`src/app/sitemap.ts:10-47`, `scripts/generate-llm-txt.mjs:162-171`). The `llm.txt` list omits `/socials`, but the principles page has text for an agent to read. The sitemap values equal the `/socials` entry (`src/app/sitemap.ts:41-46`) | The full text in `llm.txt`: a third copy of the text. No entry: only the footer then leads to the page |
-| 4 | Metadata | The fields of `/blog`: title, description, canonical, Open Graph, and Twitter, with the shared image (`src/app/blog/page.tsx:19-45`) | A shared link then shows the title and description of this page, with an image. A page without its own `openGraph`, such as `/socials`, inherits `src/app/opengraph-image.png`. `/pricing/compare` sets `openGraph` without `images` (`src/app/pricing/compare/page.tsx:43-48`) and has no image: on 2026-12-28, `curl -s https://mifune.dev/pricing/compare \| grep -c og:image` printed `0` | The short `/socials` form has no `openGraph` (`src/app/socials/layout.tsx:4-11`): a shared link then shows the title of the home page (`src/app/layout.tsx:71-78`). Breadcrumb data: the page is top-level |
+| 4 | Metadata | The fields of `/blog`: title, description, canonical, Open Graph, and Twitter, with the shared image (`src/app/blog/page.tsx:19-45`) | `/blog` names its share image in `openGraph` and `twitter`, so a shared link has the title, description, and image of that page. `/pricing/compare` sets `openGraph` without `images` (`src/app/pricing/compare/page.tsx:43-48`) | The short `/socials` form has no `openGraph` (`src/app/socials/layout.tsx:4-11`): a shared link shows the default title of the site (`src/app/layout.tsx:71-78`). Breadcrumb data (`src/app/blog/page.tsx:81`): the issue does not need it, and `/socials` has none |
 | 5 | Source statement | Plain text that names the file and the repository, and states that the repository is private | The issue requires the source. The site links only to a repository that a visitor can open, such as `src/config/offerings.ts:3`, and has no link to the source repository: `git grep mifunedev/agro-console ba4e6d1 -- src scripts public posts` prints nothing. GitHub returns HTTP 404 for a private repository to a visitor without access (GitHub behavior) | A link: dead for each public visitor. No note: a reader then searches for a missing link |
 
 Exact values:
