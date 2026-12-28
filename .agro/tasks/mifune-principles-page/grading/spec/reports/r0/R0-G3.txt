@@ -1,0 +1,15 @@
+grader: R0-G3
+score: 0.906
+C1: 0.970 — The outcome, the T1 to T5 table (target D1 to D5, each mapped to a story), and all non-goals are present, and nothing contradicts target.md. The relabel from D to T adds a small lookup step.
+C2: 0.750 — F1 and F3 to F7 are accurate at ba4e6d1. The decision-bearing claim in D4 about the `/socials` form has no citation. F2 says that the sitemap lists each company page, but `/case-studies` is absent from it.
+C3: 0.970 — All 21 body fields and 7 names in mock M1 equal source-text.md. The verbatim rule, the public and private parts, and a check for each side are stated. The Scope text does not say that the privacy check cannot detect a paraphrase; only prd.md does.
+C4: 0.920 — Each of the 5 decisions has one selected option, rejected options, and a reason, and the page states that no operator decision is open. The D4 reason has no citation for `/socials`, and the D5 reason cites no site pattern.
+C5: 0.900 — Files, data shape, page order, source statement, entries, and failure paths are exact. The page shell and card class sources, the Open Graph `type` and `url`, and the Twitter card type are missing from the Contract table.
+C6: 0.980 — M1 shows the heading, seven complete principles, and the source statement. M2 shows the footer entry and M3 the discovery files, each with a PROPOSAL label and its files.
+C7: 0.960 — IDs, titles, files, and dependencies match prd.md and prd.json, and both stories are backlog. The page gives both stories priority P1, but prd.json has priorities 1 and 2.
+C8: 0.780 — Each decision is in one place. The story dialogs use D1 to D4 for target items, but the page reserves D for decisions, so one label has two meanings. The entries repeat across the glance list, the Contract table, and the mocks.
+top_gaps:
+1. C2 — Scope, Decisions, row D4: the claim that the `/socials` form shows the home page title on a shared link has no citation. It needs `src/app/socials/layout.tsx` and the `openGraph` block of `src/app/layout.tsx`. F2 also overstates sitemap coverage, because `src/app/case-studies/page.tsx` exists and `src/app/sitemap.ts:10-47` does not list it.
+2. C8 — `STORIES` acceptance criteria: "(D1)", "(D1, D2)", "(D3)", and "(D4)" mean target items, but the Scope note says that this page uses D for decisions. A reader of the US-001 or US-002 dialog resolves D1 to the route decision instead of T1.
+3. C4 — Scope, Decisions, rows D4 and D5: D4 rests on an uncited site pattern, and D5 gives a visitor reason but names no existing site pattern.
+citation_errors: `src/app/sitemap.ts:10-47` (F2) only partly supports "the sitemap lists each one by hand", because `/case-studies` is absent. D3 says that each file lists the top-level pages, but `scripts/generate-llm-txt.mjs:162-172` does not list `/socials`. Checked and correct: `src/sections/FooterSection.tsx:53-65`, `src/components/nav/TopNavBar.tsx:20-45`, `scripts/generate-llm-txt.mjs:162-183`, `scripts/generate-llm-txt.test.mjs:28-40`, `src/app/blog/page.tsx:19-45`, `src/app/pricing/compare/page.tsx:43-48`, `package.json:18`, and the F1 `git grep` command.

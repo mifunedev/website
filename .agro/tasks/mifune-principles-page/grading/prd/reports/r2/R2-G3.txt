@@ -1,0 +1,14 @@
+grader: R2-G3
+score: 0.943
+C1: 0.970 — D1 to D5 each have a criterion that names the D-ID, and the text boundary and non-goals match target.md. The page check does not assert that the statement says the repository is private, and it does not test the order or labels of the fields.
+C2: 0.930 — More than 15 citations checked at ba4e6d1 and all support their claims. Small defects: `monthly-plans-guard.test.ts:23` cites one entry of the 21-28 list, and the claims on the `agro tool install agent-browser` remedy and on the pages that carry the footer have no citation.
+C3: 0.910 — Almost every criterion names a command and one result, and the two unit-test failures before the change are stated with their messages. The plan states no failing run before the change for the page and entry checks. AC1 to AC3 only point back to US-002, and the entry check needs `NEXT_PUBLIC_SITE_URL` unset or equal to https://mifune.dev, which the plan does not state.
+C4: 0.950 — All 10 files have one owner, the order of the stories is stated, and the route grep finds no missing file. The no-change list omits `scripts/check-pricing-drift.mjs:44-51`, which scans the edited `public/llm.txt`.
+C5: 0.980 — The plan adds no dependency, framework, CI step, or needless abstraction. The separate data file has a stated reason, and the alternatives are rejected with reasons.
+C6: 0.960 — All 5 decisions have an answer, a reason, and rejected alternatives, the stories follow them, and Open Questions says none is open. Decision 1 calls the page a company page, but decision 2 puts it in the Product column because it describes the product.
+C7: 0.870 — Each decision is easy to find in one table. The footer, sitemap, and llm.txt changes appear in four places (Summary, both integration tables, Decisions), the final AC1 to AC3 repeat US-002, and the cells of decisions 3 and 4 are dense.
+top_gaps:
+1. C3 — Test Plan and US-001: no stated failing result before the change for the page check and the entry check, so the route, footer, and sitemap behavior has no red step. The entry check also omits its dependency on `NEXT_PUBLIC_SITE_URL` (`src/config/app.ts:7`).
+2. C2 — Key Integration Points and Open Questions: the `monthly-plans-guard.test.ts:23` citation covers one line of a list at 21-28, and the agent-browser install remedy has no citation.
+3. C7 — Summary, Key Integration Points, Interface Integration Points, and Acceptance Criteria: the same entry changes and the US-002 results are restated.
+citation_errors: none

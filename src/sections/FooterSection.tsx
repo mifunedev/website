@@ -63,6 +63,11 @@ const FooterSection = () => {
                   Brain &amp; hands
                 </Link>
               </li>
+              <li>
+                <Link href="/principles" className={footerLinkClass}>
+                  Principles
+                </Link>
+              </li>
             </ul>
           </div>
 

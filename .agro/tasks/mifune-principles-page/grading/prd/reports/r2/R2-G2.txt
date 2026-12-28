@@ -1,0 +1,14 @@
+grader: R2-G2
+score: 0.947
+C1: 0.970 — D1 to D5 each have a named criterion, and the text boundary and non-goals match target.md. No criterion checks the second half of the source statement ("That repository is private"), and the link check covers only hrefs that contain `agro-console`.
+C2: 0.950 — More than 10 citations and both empty `git grep` claims check out at ba4e6d1. The general claim that the site links only to repositories a visitor can open rests on one example, and the GitHub 404 claim has no checkable citation.
+C3: 0.920 — Commands are written in full with one expected output each, and the two unit cases are stated to fail first. No failing-before result is stated for the page or entry checks. AC1 to AC3 say only "equals the US-002 result". The exact title, description, Twitter, and sitemap values have no check.
+C4: 0.950 — All 10 files have one owner, the US-002 dependency is stated, and the route grep finds no missing file to edit. The no-change list omits `scripts/check-pricing-drift.mjs`, which scans `public/llm.txt`, and `scripts/prebuild.mjs`, which matches a grep for the llm.txt generator and output names.
+C5: 0.970 — No dependency, framework, CI step, or needless abstraction is added, and larger and smaller alternatives are rejected with reasons. The only reason given for the separate data file is one short line in Design Principles.
+C6: 0.970 — All 5 decisions have an answer, a reason, and rejected options, the exact values follow them, and open questions are stated as none. The home page rejection ("the text is too long") is a bare assertion.
+C7: 0.850 — Each decision is in one table, but the final AC1 to AC3 restate US-002, Out of Scope mostly repeats target.md, and the decision 3 and 4 cells are dense.
+top_gaps:
+1. C3 — The entry check (Test Plan) and US-002 do not verify the page title, description, Open Graph title, Twitter fields, or the sitemap `changeFrequency` and `priority` set in "Exact values" and "Interface Integration Points". No failing-before result is stated for the page and entry checks.
+2. C7 — The final "Acceptance Criteria" AC1 to AC3 duplicate the US-002 criteria by reference instead of stating a result, and "Out of Scope" repeats most target.md non-goals.
+3. C4 — The "need no change" list under Key Integration Points omits `scripts/check-pricing-drift.mjs:50`, which scans the edited `public/llm.txt`, and `scripts/prebuild.mjs`.
+citation_errors: none

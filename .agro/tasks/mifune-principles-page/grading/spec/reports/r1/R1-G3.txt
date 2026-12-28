@@ -1,0 +1,15 @@
+grader: R1-G3
+score: 0.968
+C1: 0.990 — The outcome, all of D1 to D5 mapped to stories, and all non-goals are present, and nothing contradicts target.md. The D4 row says only "the PR check" and does not give its name, `Test, lint, check, and build`.
+C2: 0.960 — F1 to F9 are cited, and every checked citation supports its claim. F5 says that both lists hold "main pages only", but the cited `llm.txt` list also holds deep docs pages. The HTTP 404 claim for the current URL has no citation of its own.
+C3: 0.980 — All 7 names and 21 text fields in mock M1 equal source-text.md. The verbatim rule, the public and private parts, and a check for each side are stated. The data check and the page check are only named, and their commands are in prd.md.
+C4: 0.970 — Q1 to Q5 each have one selected option, rejected options, and a reason tied to a finding, and the page states that no operator decision is open. The Q1 reasons against `/docs` and the home page have no site evidence, and Q3 gives no reason for the sitemap values.
+C5: 0.960 — Files, data shape, page order, source statement, metadata, and the sitemap, footer, and `llm.txt` entries are exact, and each stage has a failure path. The metadata row does not say that the image goes in both `openGraph.images` and `twitter.images`.
+C6: 1.000 — M1 shows the heading, seven complete principles, the source statement, and the footer entry. M2 shows the discovery files. Both have a `PROPOSAL` label and their files.
+C7: 1.000 — Story IDs, titles, files, dependencies, and acceptance criteria match prd.md and prd.json. Both stories are backlog, which agrees with `passes: false`.
+C8: 0.850 — Each decision is in one place and the prose is short. Failure paths appear three times in the Design tab, and the route and entry facts repeat across several sections.
+top_gaps:
+1. C8 — The Design tab gives failure paths in the diagram nodes, the States table, and the Stages cards. The footer, sitemap, and `llm.txt` entries repeat in "What changes at a glance", Q2 and Q3, node n4, the Contract table, and the mock.
+2. C2 — Finding F5 (Scope, Findings) says "main pages only", but `scripts/generate-llm-txt.mjs:169-170` lists `/docs/agro/intro` and `/docs/agro/harnesses/overview`. The HTTP 404 claim in "What changes at a glance" has no direct citation.
+3. C4 — Q1 (Scope, Decisions) rejects `/docs` and the home page with uncited assertions. Q3 does not say that `monthly` and `0.5` copy the `/socials` entry at `src/app/sitemap.ts:41-46`; only prd.md gives that reason.
+citation_errors: none. Checked and accurate: `src/app/sitemap.ts:18-42`, `src/app/sitemap.ts:10-47`, `src/sections/FooterSection.tsx:53-57`, `src/components/nav/TopNavBar.tsx:20-45`, `scripts/generate-llm-txt.mjs:162-171` (range correct, F5 wording imprecise), `src/app/blog/page.tsx:19-45`, `src/app/pricing/compare/page.tsx:43-48`, `src/app/pricing/compare/page.tsx:109-130`, `src/app/socials/layout.tsx:4-11`, `src/app/layout.tsx:71-78`, `src/config/offerings.ts:3`, `package.json:18`, `scripts/generate-llm-txt.test.mjs:28-40`, `src/app/services/page.tsx:221`, and both `git grep` commands (empty output)

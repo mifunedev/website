@@ -1,0 +1,15 @@
+grader: R0-G2
+score: 0.927
+C1: 0.970 — The outcome, non-goals and all five Definition of Done items (shown as T1 to T5) map to stories. The rename leaves the story acceptance text citing D1 to D4, which mean decisions elsewhere on the page.
+C2: 0.850 — F1 to F7 are cited and the cited lines support them. The D4 claim that the /socials form shares the home page title has no citation, and the D3 claim "Each file lists the top-level pages" is too broad.
+C3: 0.980 — All 21 commitment, rules-out and test texts match source-text.md verbatim, and so do the 7 names. The public and private parts are stated, with a check named for each side, but the exact check commands are only in prd.md.
+C4: 0.920 — All 5 decisions have a selected option, rejected options and a reason, and the page states that no operator decision is open. The D5 reason cites no existing site pattern, and rejected option C of D3 (no entry) has no reason.
+C5: 0.900 — Files, data shape, page order, source statement, sitemap, footer and llm.txt entries, and failure paths are exact. The page shell and card class sources are missing, and so are the Open Graph type and url and the Twitter card value.
+C6: 0.970 — M1 to M3 show the heading, all seven principles, the source statement and the footer link, each with a PROPOSAL label and files. M1 leaves out the navigation bar and footer that the contract puts on the page.
+C7: 0.980 — Story IDs, titles, files, dependencies and backlog status match prd.md and prd.json. The board shows P1 for both stories, while prd.json has priority 1 and 2.
+C8: 0.830 — Each decision is in one table and easy to find. D1 to D4 carry two meanings, and failure paths repeat across the diagram, States and Stages.
+top_gaps:
+1. C2 — Scope, Decisions row D4: the claim that a shared link with the /socials form shows the home page title has no citation (src/app/socials/layout.tsx and src/app/layout.tsx:71-83 are the relevant files). Row D3 says each file lists the top-level pages, but the llm.txt list at scripts/generate-llm-txt.mjs:162-171 omits /socials.
+2. C4 — Scope, Decisions row D5: the reason rests on the HTTP 404 only and names no site pattern. Row D3 gives no reason to reject option C.
+3. C5 — Design, Contract, rows src/app/principles/page.tsx and metadata: the layout and card class sources that prd.md names (src/app/pricing/compare/page.tsx:109-130, src/app/services/page.tsx:221) are absent, and the Open Graph type and url and the Twitter card are not stated.
+citation_errors: none; checked src/app/sitemap.ts:10-47, src/sections/FooterSection.tsx:53-65, src/components/nav/TopNavBar.tsx:20-45, scripts/generate-llm-txt.mjs:162-183, scripts/generate-llm-txt.test.mjs:28-40, src/app/blog/page.tsx:19-45, src/app/pricing/compare/page.tsx:43-48, package.json:18, and the F1 git grep command
