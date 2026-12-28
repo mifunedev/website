@@ -1,0 +1,15 @@
+grader: R1-G1
+score: 0.951
+C1: 0.970 — The outcome, the non-goals, and a D1 to D8 story map are present, and nothing contradicts `target.md`. The PR check of D8 is mapped to US-001, but no US-001 criterion covers it.
+C2: 0.930 — More than 20 citations were checked and all are accurate, including the 8 guard matches in 7 files and the 174 links over 68 pages. A few current-state claims have no citation: the 404-page behavior, "no page imports" `RegisterButton`, and the issue 58 edit of `package.json`.
+C3: 0.985 — `git grep` at `6372153` finds no missing render location. Shared components, FAQ data, Markdown, docs sidebar, and legal links are all listed, and each untagged URL has a reason. The page does not say that `src/data/faqs.ts:99` becomes a rendered link through the FAQ rule; it lists that line only as unchanged data.
+C4: 0.950 — All 4 decisions have 2 or 3 options, consequences, and a reasoned recommendation. Example values cover home, nested, blog, and docs pages. Advisor decisions are separate, and F6 states what the Console does today. O1 option C has no example value, and its reporting effect is thin.
+C5: 0.920 — The tag rule, signatures, edge cases, failure paths, and a change for each location are exact. The page omits that the consent banner renders only when `NEXT_PUBLIC_GA_ID` is set at build time (`src/app/layout.tsx:114`, `src/config/app.ts:6`), so a worker can fail to reach the D4 banner check and the D5 consent check.
+C6: 1.000 — Before and after `href` values cover a shared link, a page button, a query link, and a fragment link, each with a `PROPOSAL` label and files.
+C7: 1.000 — Story IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json` in the snapshot. Both stories are in backlog, and `passes` is false.
+C8: 0.850 — Each decision is in one place, but some facts repeat. Root cause restates F2 to F4, the component diagram restates the Contract table, and the guard test and failure paths appear in several sections. Some table cells are dense.
+top_gaps:
+1. C5 — The page does not state the `NEXT_PUBLIC_GA_ID` build prerequisite for the consent banner, which D4 and D5 need. It is also absent from the Risks prerequisites.
+2. C2 — Several current-state claims have no citation: only the consent banner shows a Console link on a 404 page, no page imports `RegisterButton`, and the issue 58 task edits `package.json`.
+3. C8 — Root cause repeats F2 to F4, and the diagram details, States table, Stages, and Risks repeat the same guard-test and failure facts.
+citation_errors: none

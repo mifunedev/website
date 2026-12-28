@@ -39,3 +39,43 @@ Findings by the advisor after the fix, for the next fix brief:
 - X1 The first risk says that no local test can run. `node --test src/lib/analytics-events.test.ts` imports no package, so only the full test run, lint, and build need the packages.
 - X2 The page gives `consoleLinkUrl(href: string | undefined, ...)`, and `prd.md` gives `href: string`. The two must match.
 - X3 The `prd.md` snapshot and `STORIES` in the page predate the complete `prd.md`. Refresh both after the PRD rounds end.
+
+## Round 1 (rubric v1)
+
+Artifact: `console-utm-links/index.html@ab06984`. Rubric: v1 at `32adf3a`.
+Personas: none
+Edits since the previous round: fix round 1 (V1 to V7)
+Graders so far: 6
+Brief change: the brief adds `evidence/external.md@cd6255a` to the read list, because the artifact now cites that file. All 3 graders got the same brief.
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.951 |
+| R1-G2 | 1 | 0.940 |
+| R1-G3 | 1 | 0.940 |
+
+n: 3 · mean: 0.944 · min: 0.940 · max: 0.951 · sd: 0.006 · mean_prev: 0.908 · sd_prev: 0.022 · spread: 0.022 · delta: 0.036 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.967 · C2 0.923 · C3 0.978 · C4 0.963 · C5 0.870 · C6 1.000 · C7 1.000 · C8 0.850
+First-gap counts: C5 3/3
+Top gaps: C5 (0.018), C2 (0.012), C8 (0.011)
+Verified findings:
+
+- Y1 (C5) The library link gives an external URL `target="_blank"` and `rel="noreferrer noopener"` — fumadocs-core `dist/link.js`. A plain `ConsoleLink` in docs Markdown and in the sidebar loses both, so the visitor sees a change.
+- Y2 (C5) The consent banner renders only when the build has `NEXT_PUBLIC_GA_ID` — `src/app/layout.tsx:114-116`, `src/config/app.ts:6`. The page omits this prerequisite of D4 and D5.
+- Y3 (C5) Stage 1 omits `DocsLink` and the guard test.
+- Y4 (C2) No citation: the 404 claim, the unused Register button, the issue 58 edit. Issue 58 is open and only proposes vitest, so the edit is expected, not certain.
+- Y5 (C8) Root cause repeats F2 to F4. The diagram, States, and Stages repeat failure facts.
+- Y6 (C1) No US-001 criterion covers the PR check of D8. It is a task criterion.
+- Y7 (C3) `src/data/faqs.ts:99` becomes a link through the FAQ rule. The page lists it only as data.
+
+Rejected findings: none
+Rubric review: no learned criterion. Each gap maps to a current criterion, so v1 stays.
+Decision: continue
+
+Fix brief, round 2: rubric v1. Targets: C5, C2, C8, C1, C3.
+Verified findings: Y1 to Y7, X1, X2. X3 waits for the final `prd.md`.
+Owned write path: `console-utm-links/index.html` in the pages worktree, and the end of `evidence/external.md` in the website task folder.
+Growth allowed: Y1, Y2, and Y4 need new facts. Cut Y5 repetition.
+Advisor design decision for Y1: `DocsLink` always renders `fumadocs-core/link` with the result of `consoleLinkUrl`. The sidebar item uses `DocsLink`.
