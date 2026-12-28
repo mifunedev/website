@@ -1,0 +1,22 @@
+grader: R1-G3
+score: 0.960
+C1: 1.000 — States the target outcome, maps criteria to D1 to D8 with none missing, and excludes jsdom, browser and e2e layers, script changes, and the issue 86 files.
+C2: 0.920 — Every source, workflow, and layout citation I checked is accurate, and both stale issue claims are named. The Node 24.22.2 exit-code claim has no citation a grader can check.
+C3: 0.980 — Requires zero writes in all 48 rows and for the legacy seed. Covers five write forms, a completion check, S5 and S6 as one-write controls, and a recorder probe.
+C4: 0.960 — S1 to S9 give literal keys, hours, OS, theme, and writes, and the 48-row comparison uses both resolvers. The attribute column says only "present", so its value comes from the assertions table.
+C5: 0.980 — B1 to B5 give exact edits, one failing group each, reasons, command, exit code, and restore check. Traced against the source, each break reaches only its named group.
+C6: 0.950 — Runner, reason, and CI evidence are cited and correct. The `package.json` edit is described as adding the path, not given as an exact resulting string or position.
+C7: 0.940 — Criteria are commands or single-reading observations, with files and dependencies stated. The `git grep` no-copy check also prints nothing while the test file is untracked.
+C8: 0.900 — No extra layer, but the "no workflow edit" and `package.json` wiring facts and the CI scope recur across Summary, integration tables, and Out of Scope.
+C9: 0.980 — OD-1 gives two options, one recommendation, a reason, and the effect of vitest. No silent deviation found.
+top_gaps:
+1. C2 — The claim that an unmatched `--test-name-pattern` exits 0 drives an acceptance rule, but it rests on an uncommitted observation on Node 24.22.2, while CI uses Node 22.
+2. C4 — The scenario table gives the attribute as "present" instead of the literal expected value for S1 to S4.
+3. C6 — The exact `package.json` `test` script edit (literal path token and position) is not shown.
+citation_errors: none
+
+findings:
+- Architectural Decisions, prd.md:89: the exit-code claim is not checkable with the commands the rubric allows and is not labeled a proposal. The Node version differs from CI (`.github/workflows/ci.yml:29`, Node 22).
+- US-001, prd.md:14: `git grep -c "function(){try" -- <file>` ignores untracked files, so it passes vacuously before the test file is added to git.
+- Test Plan, prd.md:111-114: the attribute value is "present" only; the reader needs prd.md:126 to learn that it equals the applied theme.
+- Breaks, prd.md:99: the `8bfe415` claim is accurate (its parent writes both keys in `src/lib/time-of-day-theme.ts:108`), but the plan cites no file and line for it.

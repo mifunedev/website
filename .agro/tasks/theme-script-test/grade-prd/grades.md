@@ -39,3 +39,35 @@ Owned write path: `.agro/tasks/theme-script-test/prd.md`.
 Growth allowed: the completion check in the Test Plan, and the five probe entries.
 Result: eight of eight edits done, none skipped. The worker added the title `recorder probe`. The advisor returned the fix one time for two repairs: a false claim about absent browser globals, and nested criteria that the `prd.json` conversion drops.
 Words: 1597 → 1769. ste-check exit: 0. The growth covers the named gaps and the definitions that the brief required.
+
+## Round 1 (rubric v1)
+
+Artifact: `prd.md@743d02ab956d8549a629dfdcbc76f292a9f72055`. Rubric: v1 at `6c8907ddd5e2cdb98f4767b7408d8afc532e73c5`.
+Personas: none
+Edits since the previous round: fix brief of round 1, and two repairs
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.917 |
+| R1-G2 | 1 | 0.943 |
+| R1-G3 | 1 | 0.960 |
+
+n: 3 · mean: 0.940 · min: 0.917 · max: 0.960 · sd: 0.022 · mean_prev: 0.954 · sd_prev: 0.006 · spread: 0.022 · delta: -0.014 · decision: stop
+
+Arithmetic check: all ok. No outlier: each total is within 0.050 of the median.
+Mean per criterion: C1 0.983 · C2 0.863 · C3 0.973 · C4 0.943 · C5 0.973 · C6 0.950 · C7 0.923 · C8 0.837 · C9 0.963
+First-gap counts: C2 3/3
+Verified findings:
+- Defect: no scenario stores `theme-choice=light` against OS dark. A loss of the `c==='light'` test at `src/lib/time-of-day-theme.ts:47` passes each group.
+- Defect: `git grep` ignores an untracked file, so the "no copy" check can pass with no meaning.
+- The exit-code claim for `--test-name-pattern` has no checkable source. The acceptance rule does not need the claim.
+- The plan does not give the literal position of the new path in `package.json`.
+Rejected findings: "the attribute column gives no literal": B1 isolates one group only because the attribute group compares with the applied theme.
+Rubric judgment: no new version. Two of three graders found the missing scenario under C4 of v1.
+Decision: stop: STOP-CONVERGED — delta is not more than spread. The correctness channel fixes the verified defects, and one more round records the scores.
+
+Fix brief, round 2 (correctness channel): rubric v1. Targets: C4, C2, C7, C6.
+Verified findings: the list above.
+Owned write path: `.agro/tasks/theme-script-test/prd.md`.
+Growth allowed: scenario S10, and the literal `package.json` position.

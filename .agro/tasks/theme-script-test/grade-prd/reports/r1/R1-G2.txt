@@ -1,0 +1,19 @@
+grader: R1-G2
+score: 0.943
+C1: 0.980 — The outcome matches the target, D1 to D8 are all mapped to criteria, and every required exclusion is stated. The outcome is spread over the story and the Summary instead of one statement.
+C2: 0.870 — More than 10 citations checked and all accurate, and both stale issue claims are named. The `--test-name-pattern` exit-code claim, which shapes the acceptance checks, has no checkable citation.
+C3: 0.970 — Zero writes in all 48 rows and the legacy seed, five write forms, a completion check in every run, and exactly-one-write controls (S5, S6). The automatic path is defined by scenario labels, not by an explicit storage-state rule.
+C4: 0.930 — S1 to S9 give literal keys, hours, OS, theme and attribute, and the 48-row agreement uses both resolvers. No scenario stores `theme-choice=light`, and none sets an explicit choice against OS dark.
+C5: 0.980 — B1 to B5 give exact edits, the sole failing group, the reason, the command, exit 1 and the restore check. Traced against the source, each break reaches only its named group.
+C6: 0.960 — The runner has a reason, the `package.json:18` wiring is named, and `ci.yml:37-38` shows that CI runs it with no workflow edit. The new `test` script text or insertion point is not given literally.
+C7: 0.950 — Criteria are commands with expected results or single-reading observations, with files and dependencies stated. The per-ID output checks are observations without an exact match command.
+C8: 0.860 — The change is two files with no extra layer. The two integration tables, the "Storage" section and the break and scenario prose repeat some facts from the Summary and decisions.
+C9: 0.960 — OD-1 covers the vitest deviation with two options, one recommendation, a reason and the effect of the other choice.
+top_gaps:
+1. C2 — The claim that a pattern with no match exits 0 rests on an uncommitted Node 24.22.2 run, which a grader cannot check at `6372153`.
+2. C4 — No scenario covers `theme-choice=light` or an explicit choice that conflicts with OS dark, so a defect in the `c==='light'` branch (`src/lib/time-of-day-theme.ts:47`) can pass.
+3. C8 — The integration tables and N/A sections repeat facts that the Summary and Architectural Decisions already state.
+citation_errors: none
+findings:
+- Missing item, Test Plan table: S7 is the only stored explicit-choice scenario (`dark`, OS light, hour 14). If line 47 lost its `c==='light'` test, a stored `light` would follow the OS preference. S6 would stay green, because it runs with OS light.
+- Ungrounded claim, Architectural Decisions, last bullet: the Node 24.22.2 exit-code result has no committed output. CI uses Node 22 (`.github/workflows/ci.yml:29`), and the plan does not state the result for that version.
