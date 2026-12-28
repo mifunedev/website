@@ -18,13 +18,14 @@
         "`git diff origin/master...HEAD -- src/lib/time-of-day-theme.ts` has no removed line. (D8)"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Advisor executed each check. 1: the new test file against the old module exits 1 with no export AUTOMATIC_THEME_RULE; on the commit, 35 of 35 pass. 2: the literal copy case passes. 3: with DAY_START_HOUR 8, the copy case fails and the actual value contains 08:00 (the hour-7 case S2 also fails, as expected); after git restore, git status prints nothing. 4: the legacy-key case passes. 5: 0 removed lines.",
       "dependsOn": [],
       "files": [
         "src/lib/time-of-day-theme.ts",
         "src/lib/time-of-day-theme.test.ts"
-      ]
+      ],
+      "commit": "e02dfcd540570bd67592bff51132c9eea2f7c596"
     },
     {
       "id": "US-002",
