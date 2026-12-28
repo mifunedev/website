@@ -1,0 +1,14 @@
+grader: R2-G3
+score: 0.939
+C1: 0.970 — D1 to D10 each have a named criterion or browser row and the non-goals match `target.md`, but D3 is proved from one start mode only (B6, Light).
+C2: 0.930 — More than 10 spot-checked citations are accurate, but the claim that a new provider must repeat the transition code cites L9 and L3, which do not show it, and the claim that a same-value write sends no storage event has no citation.
+C3: 0.910 — Almost every criterion gives a start state, a controlled hour and device, exact values, and a computer, and unit cases fail first; "visible", "shows the listed facts", and "inside the viewport" have no measurable check, and B6 assumes that a new tab inherits the init script and the device setting without a check.
+C4: 0.960 — File owners, signatures, the four-mode state table, ordered return steps, legacy keys, second tab, blocked storage, and dependencies are all present; the exact placement and layering of the menu portal inside the mobile docs drawer is not specified.
+C5: 0.950 — No dependency, framework, or CI step is added and most alternatives are rejected with reasons; the `w-64` width has no stated reason, and no smaller alternative to the new context is weighed.
+C6: 0.960 — The operator decision is recorded and separate from 11 advisor decisions with reasons, and no question stays open; some choices (width, copy color, `textValue`) sit in the interface section outside the decision list.
+C7: 0.860 — Decisions are easy to find and nothing conflicts, but US-002 restates row B2, return and multi-tab behavior is spread over the Summary, Interface, Storage, and Decisions sections, and "Selected approach: decisions 1 to 4" is only a pointer that omits decisions 5 to 11.
+top_gaps:
+1. C3 — Visibility and screenshot criteria ("visible", "shows the listed facts", "inside the viewport") name no measurable check, and B6 does not verify that tab 2 has the controlled hour and device preference.
+2. C2 — Decision 8 cites L9 and L3 for the transition code, which neither excerpt shows, and the statement that a same-value write sends no storage event to other tabs is uncited.
+3. C7 — US-002 repeats row B2 and the state table, and the return, key-removal, and multi-tab facts recur across four sections.
+citation_errors: Decision 8 (prd.md:177) cites `evidence/libraries.md` L9 and L3 for the transition code, and neither excerpt contains it; all checked `src`, `package.json`, and `ci.yml` file:line citations are accurate

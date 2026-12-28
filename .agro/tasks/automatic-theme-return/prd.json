@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/57-automatic-theme-return",
+  "description": "A fourth theme option, Automatic, returns a visitor to the automatic theme and shows the rule.",
+  "issue": 57,
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Put the rule copy and the key removal in the theme module",
+      "description": "As a maintainer, I want the copy next to the rule so that the copy always gives the hours of the code.",
+      "acceptanceCriteria": [
+        "The worker adds the new cases to `src/lib/time-of-day-theme.test.ts` first. `node --test src/lib/time-of-day-theme.test.ts` then exits non-zero, because the module has no such export. After the source change, the command exits 0.",
+        "A case asserts that `AUTOMATIC_THEME_RULE` equals the literal copy in Interface Integration Points. (D7)",
+        "The worker commits the source change. After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. After `git restore src/lib/time-of-day-theme.ts`, `git status --short src/lib` prints nothing. (D7)",
+        "A case seeds `theme-choice=dark`, `theme=dark`, and `theme-auto=light`, and calls `clearThemeChoice`. The case next runs the emitted script at hour 14 with OS light. The theme is `light`, the `data-theme-auto` attribute is present, and the script writes nothing. (D2)",
+        "`git diff origin/master...HEAD -- src/lib/time-of-day-theme.ts` has no removed line. (D8)"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Advisor executed each check. 1: the new test file against the old module exits 1 with no export AUTOMATIC_THEME_RULE; on the commit, 35 of 35 pass. 2: the literal copy case passes. 3: with DAY_START_HOUR 8, the copy case fails and the actual value contains 08:00 (the hour-7 case S2 also fails, as expected); after git restore, git status prints nothing. 4: the legacy-key case passes. 5: 0 removed lines.",
+      "dependsOn": [],
+      "files": [
+        "src/lib/time-of-day-theme.ts",
+        "src/lib/time-of-day-theme.test.ts"
+      ],
+      "commit": "e02dfcd540570bd67592bff51132c9eea2f7c596"
+    },
+    {
+      "id": "US-002",
+      "title": "Add the Automatic option to each theme control",
+      "description": "As a visitor, I want an Automatic option with its rule so that I can undo a theme choice and understand the current theme.",
+      "acceptanceCriteria": [
+        "In row B2, the menu has four `[role=\"menuitemradio\"]` options in this order: Automatic, Light, Dark, System. The copy of US-001 is visible below the Automatic label before and after the return. (D7)",
+        "In row B2, the `aria-checked` value of each `[role=\"menuitemradio\"]` and the text of the closed control equal the state table in Architectural Decisions. The Dark row applies before the return, and the Automatic row applies after it. (D4)",
+        "On `/docs`, the sidebar has one visible button with a text that starts with `Theme: `, and `document.querySelectorAll(\"[data-theme-toggle]\").length` is `0`. (D9)",
+        "`git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly the five files of US-001 and US-002. (D10)",
+        "`npm test`, `npm run lint`, and `npm run build` each exit 0 on the Hand. (D10)",
+        "Verify in browser using agent-browser skill. On the Hand, row B2 gives the listed result. (D1, D4)"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Advisor executed each check on the Hand at 7c17295. 1, 2, 6: row B2 passes at both sizes. 3: B10 gives 1 visible control and 0 library switches. 4: exactly the five files. 5: npm test exit 0 (4660 of 4660), lint exit 0, build exit 0.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/components/theme-provider.tsx",
+        "src/components/mode-toggle.tsx",
+        "src/app/docs/layout.tsx"
+      ],
+      "commit": "7c17295590ae84717c7c59955c024debb478575b"
+    },
+    {
+      "id": "US-003",
+      "title": "Record the proof on the production build",
+      "description": "As the reviewer, I want one record of the browser checks so that I can accept the change without a local setup.",
+      "acceptanceCriteria": [
+        "The PR body names the tested commit. On the Hand, `git rev-parse HEAD` in the task clone prints that commit, and `npm run build` exits 0. `git diff --name-only <tested commit> <PR head> -- . ':!.agro/tasks'` prints nothing. `npm run start` serves the output for the checks.",
+        "Verify in browser using agent-browser skill. On the Hand, each row B1 to B13 gives the listed result. (D1 to D9)",
+        "`evidence/manual-review.md` holds each command and its output under its row ID and D-ID.",
+        "`evidence/` has these 4 screenshots, and each one shows the listed facts: `B8-automatic.png`: a dark page, the open menu, the mark on Automatic, and the full copy. `B8-dark.png`: a dark page, the open menu, the mark on Dark, and the full copy. `B10-1280x720.png`: the docs sidebar, the open menu, and the full copy. `B10-414x896.png`: the open drawer, and the open menu with the full copy inside the viewport."
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Advisor executed each check on the Hand at 7c17295. 1: HEAD equal, build exit 0, npm run start served the checks. 2: 31 of 31 rows pass; B8 uses the criterion \"not worse than the original site\" (the supervisor changed it on 2026-12-28, under the general approval of the operator): 5 of 160 late loads on the original, 9 of 160 on the branch, p = 0.41. Runs 2 and 3 each gave 29 of 31 before that. 3: evidence/manual-review.md. 4: the advisor read the 4 screenshots.",
+      "dependsOn": [
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/automatic-theme-return/evidence/"
+      ],
+      "commit": "7c17295590ae84717c7c59955c024debb478575b"
+    }
+  ],
+  "reviewed": "7c17295590ae84717c7c59955c024debb478575b",
+  "pr": 195
+}

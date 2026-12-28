@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
+import { useThemeMode, type ThemeMode } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,33 +12,29 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { AUTOMATIC_THEME_RULE } from "@/lib/time-of-day-theme";
 
 const THEME_OPTIONS = [
+  { value: "automatic", label: "Automatic" },
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
   { value: "system", label: "System" },
 ] as const;
 
-function subscribeToNothing() {
-  return () => {};
-}
-
 export function ModeToggle() {
-  const { theme, resolvedTheme, setTheme: chooseTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
+  const { mode, chooseMode } = useThemeMode();
+  const automaticLabelId = React.useId();
+  const automaticRuleId = React.useId();
 
-  const mounted = React.useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
-    () => false,
-  );
-
-  const selected = THEME_OPTIONS.find((option) => option.value === theme);
-  const triggerLabel =
-    mounted && selected
-      ? selected.value === "system"
-        ? `Theme: System (currently ${resolvedTheme === "dark" ? "dark" : "light"})`
-        : `Theme: ${selected.label}`
-      : "Toggle theme";
+  const selected = THEME_OPTIONS.find((option) => option.value === mode);
+  const followsRule = mode === "automatic" || mode === "system";
+  const suffix = followsRule
+    ? ` (currently ${resolvedTheme === "dark" ? "dark" : "light"})`
+    : "";
+  const triggerLabel = selected
+    ? `Theme: ${selected.label}${suffix}`
+    : "Toggle theme";
 
   return (
     <DropdownMenu>
@@ -52,20 +49,36 @@ export function ModeToggle() {
           <span className="sr-only">{triggerLabel}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuRadioGroup
-          value={mounted ? theme : undefined}
-          onValueChange={chooseTheme}
+          value={mode}
+          onValueChange={(value) => chooseMode(value as ThemeMode)}
         >
-          {THEME_OPTIONS.map((option) => (
-            <DropdownMenuRadioItem
-              key={option.value}
-              value={option.value}
-              className="min-h-11"
-            >
-              {option.label}
-            </DropdownMenuRadioItem>
-          ))}
+          {THEME_OPTIONS.map((option) => {
+            const isAutomatic = option.value === "automatic";
+
+            return (
+              <DropdownMenuRadioItem
+                key={option.value}
+                value={option.value}
+                textValue={option.label}
+                aria-labelledby={isAutomatic ? automaticLabelId : undefined}
+                aria-describedby={isAutomatic ? automaticRuleId : undefined}
+                className="min-h-11"
+              >
+                <span className="flex flex-col">
+                  <span id={isAutomatic ? automaticLabelId : undefined}>
+                    {option.label}
+                  </span>
+                  {isAutomatic ? (
+                    <span id={automaticRuleId} className="text-xs">
+                      {AUTOMATIC_THEME_RULE}
+                    </span>
+                  ) : null}
+                </span>
+              </DropdownMenuRadioItem>
+            );
+          })}
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

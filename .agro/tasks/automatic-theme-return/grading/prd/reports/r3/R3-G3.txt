@@ -1,0 +1,14 @@
+grader: R3-G3
+score: 0.945
+C1: 0.970 — Each of D1 to D10 has a named criterion or row and the non-goals match `target.md`; the keyboard row B7 selects only System and Automatic, not Light or Dark.
+C2: 0.960 — I checked more than 10 citations at `ba4e6d1` and all were accurate; the contrast claim cites the color tokens but gives no computed ratio.
+C3: 0.930 — Criteria are binary, control the clock and device, state the fail-first test and name the Hand; small gaps remain in the head-commit check and the location of some US-002 checks.
+C4: 0.950 — Files have one owner each, and signatures, state table, return order, legacy keys, second tab, blocked storage and dependencies are all given; the string type of `onValueChange` against `ThemeMode` is not addressed.
+C5: 0.960 — No dependency, test framework or CI step is added, and the alternatives are rejected with reasons; the need for the new context and provider is stated only briefly.
+C6: 0.970 — The operator decision is recorded and kept apart from 11 advisor decisions with reasons, and no question is left open; decision 3 has a thin reason and no rejected alternative.
+C7: 0.820 — The text is dense but navigable; decisions 5, 6, 10 and 11 repeat behavior already given in the Summary and Interface sections, and the state rules are spread over three sections.
+top_gaps:
+1. C3 — US-003 requires the clone HEAD to equal the branch head, but the evidence commit then moves that head, and the plan does not say which commit the proof covers; the US-002 `/docs` check does not name its viewport or computer.
+2. C7 — The return order, the stopped removal event, the three-key removal and the unchanged behaviors each appear in both the Interface or Summary text and the Architectural Decisions.
+3. C4 — The plan does not say how the string from the radio group's `onValueChange` becomes a `ThemeMode`, or how the control behaves inside the docs drawer beyond the B10 result.
+citation_errors: none

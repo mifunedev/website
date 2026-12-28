@@ -1,0 +1,16 @@
+grader: R1-G3
+score: 0.943
+C1: 0.970 — Both outcomes, the build decision, the D1 to D10 mapping and the four non-goals match `target.md`; the "Close" entry for D10 is not a defined story.
+C2: 0.960 — F1 to F6 are cited and every citation I checked is accurate, and the issue comment is both confirmed (F1) and corrected (F2); minor supporting claims, such as the current scope of the site navigation control, have no citation.
+C3: 0.980 — Selects a fourth radio option and rejects two other shapes with reasons, gives the full 4x4 `aria-checked` table and closed-control names, separates mode from theme, and answers the fourth-state objection.
+C4: 0.950 — Same tab, reload, legacy keys, second tab, blocked storage and the docs control each have a mechanism; the blocked-storage steps are terse and do not say how a throw is caught or where.
+C5: 0.960 — Exact copy with both inputs, always below the Automatic label, `aria-describedby`, and hours built from the constants with a literal test; the hour format rule is only implied by the literal.
+C6: 0.865 — Files, signatures, ordered return steps and failure paths are present; the 16rem menu width appears only under Risks, and the page does not say how the option name excludes the nested copy or how the provider catches storage errors.
+C7: 0.920 — O1 (operator) is separate from A1 to A6 (advisor), and the page states that no question is open; O1 records a date but no reason.
+C8: 0.950 — M1 and M2 show the open menu in Automatic and Dark with the exact copy, PROPOSAL labels and files, consistent with the design; the closed control and M3 are text only.
+C9: 0.820 — Each decision has one place, but the full copy appears four times, the M1 and M2 file lists are identical, and the diagram details mostly point to the stages and States table.
+top_gaps:
+1. C6 — Stage 3 omits build details: the fixed 16rem menu width is stated only in the Risks table, and no mechanism (such as `aria-labelledby`) keeps the nested copy out of the option's accessible name.
+2. C9 — Repetition: the copy is repeated in the contract and three mock menus, the file lists are duplicated, and the component detail panel restates or defers to other sections.
+3. C4 — Blocked storage says only that "step 4 still runs"; the page does not say where the exception from `localStorage` access or `clearThemeChoice` is caught.
+citation_errors: none

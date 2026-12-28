@@ -1,0 +1,16 @@
+grader: R0-G1
+score: 0.921
+C1: 0.960 — Both outcomes, the closed decision to build, all of D1 to D10 mapped to stories, and the four non-goals are present with no contradiction. D6 rests only on rows B1 to B10, which the page does not show.
+C2: 0.950 — F1 to F6 are cited, the citations checked are accurate, and the page confirms one claim of the issue comment and corrects another. The "as today" claim about blocked storage in the state table has no citation.
+C3: 0.950 — One shape is selected and two others are rejected with reasons. The full `aria-checked` table and closed-control names cover all four modes, and mode is separate from theme. The fourth-state objection is answered only in passing ("adds no state") and is not named as the objection of the issue.
+C4: 0.930 — Same tab, reload, legacy choice, second tab, blocked storage, and the docs control each have a mechanism. The page does not say how a second tab updates its mode on the write event that comes before the removal, or on a full storage clear.
+C5: 0.970 — The copy is exact and names both inputs (hour and device preference). It always shows below the label, reaches screen readers through `aria-describedby`, and builds its hours from the constants with a literal test.
+C6: 0.750 — Files, main signatures, ordered return steps, and failure paths are given. Missing are the source of the initial mode after hydration, the steps of `chooseMode` for Light, Dark, and System, and the placement of `ThemeModeProvider` relative to the next-themes provider.
+C7: 0.950 — O1 is an operator decision and A1 to A6 are advisor decisions, each with options and a reason, and the page states that no question is open. The O1 reason is only that the operator decided it.
+C8: 0.950 — The mock shows the open menu in Automatic and Dark modes, and after a return, with the copy, `PROPOSAL` labels, and files, and it agrees with the design. The docs sidebar mock is text only.
+C9: 0.800 — Each decision is in one table and the text is short. The at-a-glance list, decisions, stages, and diagram nodes repeat some facts, and the stories point to plan sections and rows B1 to B10 that are not on the page.
+top_gaps:
+1. C6 — The page does not state how `ThemeModeProvider` gets the initial mode after hydration, what `chooseMode` does for Light, Dark, and System, or where the provider sits relative to next-themes.
+2. C9 — Facts repeat across the at-a-glance list, decisions, stages, and nodes, and references to the Test Plan, Interface Integration Points, Architectural Decisions, and B1 to B10 have no target on the page.
+3. C4 — The mode update of a second tab on a write event for `theme-choice`, and on a full storage clear (null key), is not specified.
+citation_errors: none

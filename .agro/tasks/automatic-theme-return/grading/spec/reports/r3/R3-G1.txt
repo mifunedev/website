@@ -1,0 +1,16 @@
+grader: R3-G1
+score: 0.954
+C1: 0.960 — Both outcomes, the decision to build, all of D1 to D10, and the four non-goals are present with no contradiction. D9 requires D1 to D7 on the docs control, but the docs row B10 checks only a return from Dark, a reload, and the copy.
+C2: 0.960 — All spot-checked citations (F1 to F6, `readAutoTheme`, `mode-toggle.tsx` lines, `z-50`, contrast lines, `theme-color`, L1 to L6) are accurate, and the page confirms and corrects the issue comment. A few "as today" claims have no citation, such as that a device change in Automatic mode shows only after a reload.
+C3: 0.980 — A fourth radio option is selected, and two other shapes are rejected with reasons. The full `aria-checked` and closed-name table covers all four modes, mode is separate from theme, and the fourth-state objection is answered. The rejection reasons are one sentence each.
+C4: 0.965 — Same tab, reload, legacy key, second tab (removal, new value, full clear), blocked storage, and the docs switch each have a mechanism. The page does not cover a second tab that still runs the old code after a deploy and writes the key again.
+C5: 0.960 — The page gives the exact copy, its permanent place below the Automatic label, `aria-describedby`, hours built from the constants with a literal test, and both inputs of the rule. It does not state that a visitor who never opens the menu gets no explanation.
+C6: 0.950 — Files, signatures, the ordered return steps, the hydration rules, and the failure path of each stage are specific. The registration and cleanup of the capture listener, and the hour formatting to `07:00`, are left to the worker.
+C7: 0.950 — O1 (operator) is separate from A1 to A6 (advisor), each has a recommendation, and the page states that no question is open. O1 gives only the fact of the decision, and the A6 reason only argues against option B.
+C8: 0.920 — The mock shows the open menu in Automatic and Dark modes with the copy, `PROPOSAL` labels, and files, and agrees with the design. The docs screen M3 is text only, the closed control is not drawn, and one menu shows "(the same copy)" as a placeholder.
+C9: 0.850 — Each decision has one home, but the return behavior is spread over the Contract table, the States table, and stage 2. The D-ID results repeat in the target table and the test plan, and the table cells are dense.
+top_gaps:
+1. C9 — The return and tab behavior is split over the Contract table, the States table, and stage 2, with dense cells and cross-references such as "rules 2 and 3" and "L1", so a reader must assemble one flow from three places.
+2. C1 — D9 requires the docs control to meet D1 to D7, but B10 runs only the return from Dark, the reload, and the copy there. The keyboard, second-tab, and other-mode checks on `/docs` are not stated.
+3. C4 — No behavior is given for a second tab that still runs the previous site version, where the next-themes listener writes `theme-choice` again after a return and ends Automatic mode.
+citation_errors: none

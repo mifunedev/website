@@ -1,0 +1,16 @@
+grader: R4-G3
+score: 0.959
+C1: 0.980 — Both outcomes, the decision to build (O1), all of D1 to D10 mapped to stories, and all four non-goals are present with no contradiction. The D3 row leaves out that both tabs report Automatic mode, which appears only in B6.
+C2: 0.970 — F1 to F6 cite accurate lines or committed library excerpts, and F1 and F2 confirm and correct the issue comment. More than 10 citations were checked and none was wrong. The contrast claim cites color values but shows no computed ratio.
+C3: 0.980 — A fourth radio option is selected with reasons, two other shapes are rejected, and the fourth-state objection is answered. The States table gives every `aria-checked` value and closed name in all four modes. The rejections of B and C are one line each.
+C4: 0.970 — Same tab, reload, legacy key, second tab, blocked storage, full clear, and the docs switch each have a mechanism. A second tab that gets no event only keeps its stale mode until a reload.
+C5: 0.970 — The copy is exact, always visible below the label, exposed through `aria-describedby`, built from both constants, and names the hour and the device preference. How the numeric constants become `18:00` and `07:00` is not stated.
+C6: 0.930 — Files, signatures, ordered return steps, and failure paths are given. Stage 1 gives no build steps or hour formatting, and the wiring of `ModeToggle` to `useThemeMode` is mostly implied.
+C7: 0.950 — O1 is separated from A1 to A7, each has a reason, and the page states that no question is open. The reason for A7 is only that the target asks for no change.
+C8: 0.930 — Open menus show Automatic and Dark with the copy, `PROPOSAL` labels, and files, and they agree with the States table. The after-return menu shortens the copy to a placeholder, and M3 is text only.
+C9: 0.850 — Each decision has one place, but the return, legacy, and second-tab facts recur across Findings, Contract, States, and Stages. Dense cross-references (F, L, A, B, and rule numbers, plus aliased section names) slow the reader.
+top_gaps:
+1. C9 — Return, legacy-key, and second-tab behavior is spread over Findings, Contract, States, and Stage 2, with many cross-references and aliased section names to resolve.
+2. C6 — Stage 1 does not say how the hour constants are formatted as `HH:00`, and the wiring of `ModeToggle` to `useThemeMode` (value, selection handler, label) is not stated explicitly.
+3. C4 — A second tab that receives no storage event keeps a stale mode until a reload, with no recovery mechanism.
+citation_errors: none

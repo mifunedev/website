@@ -27,6 +27,18 @@ export function resolveAutoTheme(
   return prefersDark ? "dark" : resolveTimeOfDayTheme(hour);
 }
 
+function formatHour(hour: number): string {
+  return `${String(hour).padStart(2, "0")}:00`;
+}
+
+export const AUTOMATIC_THEME_RULE = `The site picks the theme. Dark from ${formatHour(NIGHT_START_HOUR)} to ${formatHour(DAY_START_HOUR)} your time, and at any time if your device is set to dark. Otherwise light.`;
+
+export function clearThemeChoice(storage: Pick<Storage, "removeItem">): void {
+  storage.removeItem(THEME_CHOICE_STORAGE_KEY);
+  storage.removeItem(LEGACY_THEME_STORAGE_KEY);
+  storage.removeItem(LEGACY_THEME_AUTO_STORAGE_KEY);
+}
+
 export function buildTimeOfDayThemeScript(): string {
   return [
     "(function(){try{",

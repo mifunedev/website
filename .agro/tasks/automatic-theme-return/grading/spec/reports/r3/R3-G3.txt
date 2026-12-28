@@ -1,0 +1,16 @@
+grader: R3-G3
+score: 0.955
+C1: 0.970 — Both outcomes, the operator decision (O1), all of D1 to D10, and the four non-goals are present with no contradiction. D5 and D6 map only to the proof story, and the D3 row omits that both tabs report Automatic (B6 covers it).
+C2: 0.950 — F1 to F6 are cited and accurate on a spot check, and the page confirms one claim of the issue comment and corrects another. Some supporting claims have no citation: typeahead behavior, focus return, capture-listener order, and the contrast figure (only its color tokens are cited).
+C3: 0.980 — A fourth radio option is selected, and two other shapes are rejected with reasons. The page gives the full `aria-checked` matrix and the closed-control names for four modes, separates mode from theme, and answers the fourth-state objection. The rejection of the Reset command is brief and assumes that its menu keeps a theme checked.
+C4: 0.970 — Same tab, reload, legacy key, second tab, blocked storage, and the docs switch each have a mechanism. The removal listener sets only the mode, and the page does not say that the second tab depends on the earlier write event for its theme.
+C5: 0.970 — The copy is exact, always shows below the Automatic label, reaches screen readers through `aria-describedby`, names the hour and the device preference, and builds its hours from the constants. The conversion of an hour number to `07:00` is only implied.
+C6: 0.930 — Files, signatures, ordered return steps, and failure paths are given. Stage 1 is thin, its test file appears only in the story data, and the lifecycle of the storage listener (registration and cleanup) is not stated.
+C7: 0.970 — O1 is separated from A1 to A6, each has a reason, and the page states that no question is open. The O1 reason is only that the operator decided.
+C8: 0.920 — The mock shows the open menu in Automatic and Dark modes with the copy, `PROPOSAL` labels, and files, and it agrees with the design. The closed control and the docs sidebar are text only, and one menu shortens the copy to "(the same copy)".
+C9: 0.840 — Each decision is in one place, but return and second-tab behavior is split across the Contract, States, and Stage 2 parts. The copy appears in full three times, the `ThemeModeProvider` cell is dense, and an alias note must map plan section names to page tables.
+top_gaps:
+1. C9 — Return and second-tab behavior is spread over the Contract table, the States table, and Stage 2, with a dense `ThemeModeProvider` cell, repeated copy, and section aliases that the reader must resolve.
+2. C2 — Supporting claims about typeahead, focus return, capture-listener order, and the contrast ratio have no direct citation or checkable measurement.
+3. C6 — Stage 1 does not state the hour format or name its test file, and Stage 2 does not state how the storage listener is registered and removed.
+citation_errors: none

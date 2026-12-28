@@ -1,0 +1,16 @@
+grader: R4-G2
+score: 0.957
+C1: 0.980 — States both outcomes, the decision to build (O1), a story for each of D1 to D10, and all four non-goals; no statement contradicts `target.md`, but the D rows are shortened (D3 omits that both tabs report Automatic mode).
+C2: 0.950 — F1 to F6 are cited and accurate in the spot check, and the page confirms one claim of the issue comment and corrects another; most library claims cite only an L section with no line range, and the focus return to the control has no source.
+C3: 0.980 — Selects a fourth radio option with reasons, rejects two other shapes, gives every `aria-checked` value and closed name in four modes, separates mode from theme, and answers the fourth-state objection; the rejections are one sentence each.
+C4: 0.970 — Same tab, reload, legacy choice, second tab, blocked storage, and the docs switch each have a stated mechanism; after a return with blocked storage, a second tab stays in its old mode until a reload.
+C5: 0.980 — Gives the exact copy with both inputs, its place, `aria-describedby`, and hours built from the constants with a literal test; the hour format is shown only by example.
+C6: 0.930 — Names files, signatures, return order, and failure paths; the source that `ThemeModeProvider` reads for the first mode in rules 2 and 3 is not explicit (`useTheme().theme` or `localStorage`).
+C7: 0.960 — Separates O1 from A1 to A7, gives reasons, and states that no question is open; A7 joins two questions and its reason is only that the target asks for no change.
+C8: 0.920 — Shows the open menu in Automatic and Dark modes with the copy, `PROPOSAL` labels, and files, in agreement with the design; the closed control and the docs sidebar are text only, and one menu shortens the copy to "(the same copy)".
+C9: 0.850 — Each decision has one place, but the return and second-tab behavior is spread over findings, contract, states, stage 2, and test rows, and the contract and stage cells are dense.
+top_gaps:
+1. C9 — The return and second-tab behavior is spread over five parts, and the long contract cells and the 13-row test table slow an operator who wants only the plan and the choices.
+2. C2 — Most library-based claims cite only an L section with no line range, and the focus return to the control after a selection has no citation.
+3. C6 — The design does not name the value that `ThemeModeProvider` reads for the first mode in rules 2 and 3, so a worker must choose between the next-themes state and a direct storage read.
+citation_errors: none
