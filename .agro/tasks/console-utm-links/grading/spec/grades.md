@@ -148,3 +148,7 @@ Verified findings:
 Rejected findings: "The 50-character maximum covers only posts" — the sitemap paths of the live crawl give no longer name; the longest docs name has 36 characters.
 Rubric review: no learned criterion. v1 stays.
 Decision: stop: STOP-CONVERGED. Q1, Q2, and X3 go through the correctness channel after the final `prd.md`.
+
+## Rubric v2
+
+Reason: the operator decided the 4 questions (`operator-decisions.md`), so v1 anchor C4 would score a correct page as wrong. Rubric v2 is frozen at `d58c99e`. The v1 result stands as history. No delta crosses the versions. Round 0-v2 grades the original baseline `be85996` again.
