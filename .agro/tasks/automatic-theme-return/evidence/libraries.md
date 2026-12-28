@@ -1,6 +1,6 @@
 # Library excerpts
 
-Each block is a verbatim copy from the installed package. The installed version equals the version in `package-lock.json`.
+Each block in L1 to L7 is a verbatim copy from the installed package. The installed version equals the version in `package-lock.json`. The block in L8 is a verbatim copy from a web standard.
 
 ## L1: next-themes 0.4.6, `setTheme` always writes the key
 
@@ -75,4 +75,44 @@ H=(e,i)=>{if(O)return;let s;try{s=localStorage.getItem(e)||void 0}catch(u){}retu
 	}
 ...
 				themeSwitch: themeSwitchEnabled && (slots.themeSwitch ?? InlineThemeSwitch),
+```
+
+## L7: @radix-ui/react-menu 2.2.1, `textValue` replaces the text content in the typeahead
+
+`dist/index.mjs`, lines 237-240 and 471. The typeahead compares the `textValue` of each item. The item uses its text content only when the `textValue` property is absent.
+
+```js
+      const currentMatch = items.find((item) => item.ref.current === currentItem)?.textValue;
+      const values = items.map((item) => item.textValue);
+      const nextMatch = getNextMatch(values, search, currentMatch);
+      const newItem = items.find((item) => item.textValue === nextMatch)?.ref.current;
+...
+        textValue: textValue ?? textContent,
+```
+
+## L8: DOM standard, a web standard and not an installed package, the order of capture listeners
+
+`dom.bs` in the repository `whatwg/dom` at commit `b86566b9cb3a6bd21feaf0ebc9e8c61a78f68111`, lines 1505-1518 and 1697-1701. The first part is from the dispatch steps. The browser does the capturing pass over the whole path first, and the path includes the target. The second part is from the inner invoke steps. The capturing pass skips each listener without capture, so that listener runs in a later pass.
+
+```html
+   <li>
+    <p><a for=list>For each</a> <var>item</var> of <var>event</var>'s <a for=Event>path</a>, in
+    reverse order:
+
+    <ol>
+     <li><p>If <var>item</var>'s <a for="event path item">shadow-adjusted target</a> is non-null, then
+     set <var>event</var>'s {{Event/eventPhase}} attribute to {{Event/AT_TARGET}}.
+
+     <li><p>Otherwise, set <var>event</var>'s {{Event/eventPhase}} attribute to
+     {{Event/CAPTURING_PHASE}}.
+
+     <li><p><a>Invoke</a> with <var>item</var>, <var>event</var>, "<code>capturing</code>", and
+     <var>legacyOutputDidListenersThrowFlag</var> if given.
+    </ol>
+...
+   <li><p>If <var>phase</var> is "<code>capturing</code>" and <var>listener</var>'s
+   <a for="event listener">capture</a> is false, then <a for=iteration>continue</a>.
+
+   <li><p>If <var>phase</var> is "<code>bubbling</code>" and <var>listener</var>'s
+   <a for="event listener">capture</a> is true, then <a for=iteration>continue</a>.
 ```
