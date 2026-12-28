@@ -1,0 +1,14 @@
+grader: R2-G1
+score: 0.955
+C1: 0.975 — D1 to D5 are each named and proven by a story or task criterion, and the text boundary and non-goals match target.md; the D2 link count checks only `agro-console` hrefs, not every link on the page.
+C2: 0.940 — More than 15 citations were checked at ba4e6d1 and all are accurate; the claim that the site links only to repositories a visitor can open rests on one example (`src/config/offerings.ts:3`), and the GitHub 404 claim is labelled "GitHub behavior" with no checkable source.
+C3: 0.930 — Criteria are binary with exact outputs, the failing-first state is stated, and the check scripts are written in full; the browser criterion gives no agent-browser commands, and several values fixed in the plan have no check.
+C4: 0.980 — All 10 files have one owner, the US-002 dependency is stated, and the route-list grep finds no missing file; other pages with route links are covered only by a grouped reason.
+C5: 0.970 — No dependency, framework, CI step, or abstraction is added, and larger and smaller alternatives are rejected with reasons; the reason for a separate evidence story appears only in its user-story line.
+C6: 0.980 — All 5 decisions have an answer, a reason, and rejected options, the stories follow them, and Open Questions states none; decision 4 does not mention the existing root `src/app/opengraph-image.png` when it argues for the explicit share image.
+C7: 0.860 — Each decision is in one place, but the final AC1 to AC3 restate US-002 by indirection, and Out of Scope and the footer and discovery edits repeat content found elsewhere.
+top_gaps:
+1. C3 — US-002 browser criterion (line 30) names no agent-browser commands, and the entry check (lines 144-155) does not verify the sitemap `changeFrequency` and `priority` (line 72), the page title, the description, or the Twitter fields (lines 99-100).
+2. C2 — Decision 5 (line 89) supports "The site links only to a repository that a visitor can open" with one example and gives no checkable source for the GitHub 404 behavior.
+3. C7 — Acceptance Criteria AC1 to AC3 (lines 188-192) repeat the US-002 criteria (lines 27-28) by reference and give no result of their own, so a reader must go back to US-002.
+citation_errors: none

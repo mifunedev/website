@@ -85,3 +85,27 @@ Defects: none. No grader found a false claim or a wrong citation.
 Decision: stop
 
 Outcome: `STOP-CONVERGED`. Final mean 0.959, rubric v1, 3 rounds.
+
+Correctness fix after `STOP-CONVERGED`: rubric v1. Defects: F7 and Q4 named the home page title in place of the default title of the site (`src/app/layout.tsx:71-78`, `src/app/page.tsx:20-37`). The browser criterion of US-002 counted the `h2` headings of the whole page, but the footer has 4 more (`src/sections/FooterSection.tsx:32,70,108,138`). The prd graders found both. The fix also aligns the shell citations and the breadcrumb option with `prd.md`.
+Result: accepted at `590f62b91959fd49fbf4d6e0095bd0f13fd88006`.
+Words: 5501 before and 5531 after (`wc -w`), for the longer criterion and the breadcrumb option.
+
+## Round 3 (rubric v1, scores only)
+
+Artifact: `mifune-principles-page/index.html@d0534eaf4d252f2919793527acbaf0fc0166603b`. Rubric: v1 at `881bf2f`.
+Edits since the previous round: the correctness fix
+Graders so far: 12
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.958 |
+| R3-G2 | 1 | 0.959 |
+| R3-G3 | 1 | 0.956 |
+
+n: 3 · mean: 0.958 · min: 0.956 · max: 0.959 · sd: 0.002 · delta: -0.001 · spread: 0.003
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.967 · C2 0.963 · C3 0.978 · C4 0.953 · C5 0.930 · C6 0.997 · C7 0.980 · C8 0.883
+Defects: none. No grader found a false claim or a wrong citation.
+
+Outcome: `STOP-CONVERGED`. Final mean 0.958, rubric v1, 4 rounds.

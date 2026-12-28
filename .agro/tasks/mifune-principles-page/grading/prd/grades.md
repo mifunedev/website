@@ -63,3 +63,27 @@ Correctness fix brief: rubric v1. Defects:
 
 Owned write paths: `prd.md` for defects 1 to 4, and `mifune-principles-page/index.html` in the spec repository for defects 1 and 5.
 Growth allowed: none.
+Result: accepted. `prd.md` at `a297ecc7042fe4d6e361f4fafabd4a529cfaacc9`, and the spec page at `590f62b91959fd49fbf4d6e0095bd0f13fd88006`. Each defect holds at the source.
+Words: `prd.md` 2177 before and 2177 after. ste-check exit: 0.
+
+## Round 2 (rubric v1, scores only)
+
+Artifact: `prd.md@a297ecc7042fe4d6e361f4fafabd4a529cfaacc9`. Rubric: v1 at `881bf2f`.
+Edits since the previous round: the correctness fix
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.955 |
+| R2-G2 | 1 | 0.947 |
+| R2-G3 | 1 | 0.943 |
+
+n: 3 · mean: 0.948 · min: 0.943 · max: 0.955 · sd: 0.006 · delta: 0.033 · spread: 0.021
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.972 · C2 0.940 · C3 0.920 · C4 0.960 · C5 0.973 · C6 0.970 · C7 0.860
+Remaining gaps: the entry check does not test the page title, the description, the Twitter fields, or the sitemap values (C3). AC1 to AC3 point to US-002 (C7). The no-change list omits `scripts/check-pricing-drift.mjs:44-51`, which scans `public/llm.txt` for prices (C4).
+Defects: none. No grader found a false claim or a wrong citation.
+Decision: `stats.mjs` prints `continue`. The outcome does not change, because this round follows `STOP-CONVERGED` and records scores only.
+
+Outcome: `STOP-CONVERGED`. Final mean 0.948, rubric v1, 3 rounds.

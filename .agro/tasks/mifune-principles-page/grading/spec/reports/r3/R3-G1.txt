@@ -1,0 +1,15 @@
+grader: R3-G1
+score: 0.958
+C1: 0.960 — The outcome, the D1 to D5 story map, and all non-goals match target.md. However, D5 (privacy) and the PR check of D4 map to stories whose acceptance criteria never mention them.
+C2: 0.960 — F1 to F10 are cited, and every spot-checked citation and grep is accurate. Small supporting claims in Q1 ("Docs explain product use", "the text is too long for the home page") have no citation.
+C3: 0.980 — All 28 fields in M1 equal source-text.md by diff. The verbatim rule, the public and private parts, and a check for each side are stated, but the page check and data check commands are only in prd.md.
+C4: 0.960 — Q1 to Q5 each have one selected option, two rejected options, and a reason, and the page states that no operator decision is open. The Q1 rejection reasons and the Q5 GitHub 404 reason are assertions, not site patterns.
+C5: 0.930 — All 10 files, the data shape, part order, source statement, metadata, and the sitemap, footer, and llm.txt entries are exact. No failure path covers a failed privacy check or a failed lint or PR check, and the h2, dt, and dd classes are not given.
+C6: 1.000 — M1 shows the heading, seven complete principles, the source statement, and the marked footer entry. M2 shows the discovery files, and both screens have a PROPOSAL label and their files.
+C7: 0.980 — IDs, titles, files, dependencies, and acceptance criteria match prd.md, and both stories are backlog with passes false. The page shows P1 for both stories, while prd.json has priority 1 and 2.
+C8: 0.890 — Each decision is in one table row, but the source statement is in full in both Contract and M1, the file lists occur in Contract, the Mock table, the screen lists, and the story dialogs, and the Q3 and Contract cells are dense.
+top_gaps:
+1. C5 — The Design tab (States, Stages, nodes n1 to n4) gives no action for a FAIL of the privacy check or for a failed `npm run lint` or PR check, and the Contract row for `page.tsx` gives no classes for the principle `h2`, `dt`, and `dd`.
+2. C1 — The Definition of Done table maps D5 to US-001 and US-002 and the PR check of D4 to US-002, but no acceptance criterion in the STORIES constant covers the privacy check or the PR check.
+3. C8 — The Mock table repeats the file lists of M1 and M2, Contract repeats the source statement of M1, and the Q3 and metadata cells pack many facts into one paragraph.
+citation_errors: none (checked `src/app/sitemap.ts:10-47`, `:18-42`, `:41-46`; `src/sections/FooterSection.tsx:53-57`, `:126-130`; `src/components/nav/TopNavBar.tsx:20-45`; `scripts/generate-llm-txt.mjs:162-171`; `src/app/blog/page.tsx:19-45`; `src/app/pricing/compare/page.tsx:43-48`, `:110-117`, `:118-133`, `:250-251`; `src/app/services/page.tsx:221`; `src/app/socials/layout.tsx:4-11`; `src/app/socials/page.tsx:8-33`; `src/app/layout.tsx:71-78`; `src/config/offerings.ts:3`; `package.json:18`; `scripts/generate-llm-txt.test.mjs:28-40`; the F1 and F8 greps; the `breadcrumbSchema` claim of Q4)
