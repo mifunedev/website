@@ -31,7 +31,7 @@ Run each command from the root of the website worktree. D2 to D5 need the output
 
 ## Non-goals
 
-- Any change to mifunedev/agro-console, which includes storage or reports of the tags.
+- Any change to the Console repository, which includes storage or reports of the tags.
 - UTM tags on links to other hosts, or on internal links.
 - `utm_content`, `utm_term`, or a new analytics event.
 - A new test framework or a new dependency.

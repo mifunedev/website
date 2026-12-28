@@ -1,16 +1,16 @@
 # External evidence
 
-Output of read-only commands on 2026-12-28. Console code: mifunedev/agro-console `development` at `0d9139bc135ef2ef55b30a70a879a5850ce66950`.
+Output of read-only commands on 2026-12-28. The search on lines 6 and 7 ran in the Console repository. Private commands and private output were removed.
 
 ```text
 $ grep -rnIiE "utm_|mifune_attribution" --include=*.ts --include=*.tsx --include=*.sql --include=*.mjs --include=*.md . | wc -l
 0
-$ gh issue view 493 -R mifunedev/agro-console --json state,stateReason
-{"state":"CLOSED","stateReason":"NOT_PLANNED"}
-$ gh pr view 495 -R mifunedev/agro-console --json state,headRefOid
-{"headRefOid":"1485f9920973a7dcd3d1197a33197a37354e625c","state":"CLOSED"}
-$ gh api <console-funnel-measurement/prd.md at 1485f99> | grep "a-z0-9._-"
-- [ ] The helper keeps a value only when the value matches `^[a-z0-9._-]{1,64}$`, and drops each other value.
+(private command removed)
+(private output removed)
+(private command removed)
+(private output removed)
+(private command removed)
+The planned tag value pattern is `^[a-z0-9._-]{1,64}$`. (private source removed)
 $ fumadocs-ui 16.19.7 dist/mdx.server.js: createRelativeLink
 11:function createRelativeLink(source, page, OverrideLink = defaultMdxComponents.a) {
 12-	return function RelativeLink({ href, ...props }) {
@@ -95,6 +95,6 @@ $ for n in 180 181 182 183 184 185 186 187 189 190 192; do echo "$n $(gh pr chec
 190 Vercel pass Canceled by Ignored Build Step
 192 Vercel pass Canceled by Ignored Build Step
 $ agro node list 2>/dev/null
-NAME              PROVIDER  PROFILE  SIZE  STATUS
-glad-rain-1ietk4  console   hand     n4    running
+(private output removed)
+(private output removed)
 ```
