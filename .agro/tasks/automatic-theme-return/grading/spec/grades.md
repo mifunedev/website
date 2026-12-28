@@ -43,3 +43,47 @@ Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
 Growth allowed: findings 1 to 7, because the page omits these facts. Finding 8, one compact check table, because references must resolve. No growth for finding 9, which removes text.
 Result: findings 1 to 9 done, none skipped. Commit `33e5470c4f87c33f975eba1b45830935a350b274`. Accepted.
 Words: 4996 → 5319. The growth is in findings 1 to 8. ste-check exit: 0 on the added prose.
+
+## Round 1 (rubric v1)
+
+Artifact: `.agro/tasks/automatic-theme-return/grading/spec/index.html@33e5470c4f87c33f975eba1b45830935a350b274`. Rubric: v1 at `1f793d7f6be4386459d67bcadf89e1cd16cb366b`.
+Personas: none
+Edits since the previous round: findings 1 to 9 of the fix brief, round 1
+Graders so far: 6
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R1-G1 | 1 | 0.935 |
+| R1-G2 | 1 | 0.944 |
+| R1-G3 | 1 | 0.943 |
+
+n: 3 · mean: 0.941 · min: 0.935 · max: 0.944 · sd: 0.005 · mean_prev: 0.917 · sd_prev: 0.005 · spread: 0.005 · delta: 0.024 · decision: continue
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.967 · C2 0.938 · C3 0.970 · C4 0.950 · C5 0.960 · C6 0.872 · C7 0.947 · C8 0.943 · C9 0.843
+First-gap counts: C6 3/3
+Top gaps: C6 (0.013), C9 (0.009), C2 (0.009), C4 (0.009)
+Verified findings: the list in the fix brief, round 2.
+Rejected findings:
+- No browser row covers blocked storage (R1-G2): `target.md` has no such item. The design states the behavior.
+- O1 has no reason (3 of 3): the operator gave the decision and no reason. The page must not invent one.
+- The copy appears four times (3 of 3): criterion C8 asks for the copy in the mock of each mode. One of the three mock copies can go.
+Note: R1-G2 disclosed one broad `git grep` that printed lines from the grading files of other tasks. None concerned this artifact, so the report stands.
+Decision: continue
+
+Fix brief, round 2: rubric v1. Targets: C6, C9, C2, C4.
+Verified findings:
+1. C6, C5, accessible name: the page gives no naming attribute. The option has `aria-labelledby` with the ID of the label element and `aria-describedby` with the ID of the copy. Each `ModeToggle` makes its IDs with `React.useId()`, because `src/components/nav/TopNavBar.tsx:146,151` renders two controls.
+2. C6, menu width: only the Risks table has it. It belongs in stage 3: class `w-64` (16rem) on `DropdownMenuContent`.
+3. C6, step 1 of a return: the source of the device preference is `window.matchMedia("(prefers-color-scheme: dark)").matches`, and the source of the hour is `new Date().getHours()`.
+4. C6, C4, storage failure: `chooseMode` puts the access to `window.localStorage` and the `clearThemeChoice` call in one `try` block with an empty `catch`. `setTheme` of next-themes sets its state before its own caught write (L1).
+5. C6, `theme-color` meta: the page script sets it on load only (`src/lib/time-of-day-theme.ts:57-58`), and no other code changes it. A return leaves it unchanged until a reload, the same as a choice of Light or Dark today.
+6. C2, C4, inventory of controls: the site has two kinds. `src/components/nav/TopNavBar.tsx:146,151` renders `ModeToggle`, and `src/app/docs/layout.tsx:16` renders the docs layout with its switch. Check: `git grep -nE "useTheme|<ModeToggle|<DocsLayout" ba4e6d1 -- src`. The only other user of `useTheme`, `src/components/ui/MermaidDiagram.tsx:76`, reads the theme.
+7. C2, "as today" for blocked storage: L1 supports it.
+8. C4, device preference change in Automatic mode: the page shows the new result after a reload, as today. Only System follows the device with no reload.
+9. C4, selection of the checked Automatic option: it runs the return again (L4), as decision 7 of `prd.md` states. The page omits it.
+10. C1: the D4 row omits the current theme in the name. "Close" in the D10 row has no definition: it is the step that opens the PR and checks CI. The story criteria say "Hand": it is the test node.
+11. C3: A1 answers the objection of the issue about a fourth state, but does not name it as that objection.
+12. C9: M1 and M2 have the same file list, and one mock copy repeats without need.
+Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
+Growth allowed: findings 1 to 11, one or two short sentences each, because the page omits these facts. None for finding 12.

@@ -1,0 +1,16 @@
+grader: R1-G2
+score: 0.944
+C1: 0.970 — Both outcomes, the 2026-12-28 build decision, all of D1 to D10 mapped to stories, and all four non-goals are present with no contradiction. The D4 row omits the current-theme part, which only the States table gives.
+C2: 0.930 — F1 to F6 are cited and accurate, and the page both confirms and corrects the issue comment. The site navigation control (`src/components/nav/TopNavBar.tsx:146,151`) and the claim that the site has only two theme controls have no citation.
+C3: 0.970 — A fourth radio option is selected and two other shapes are rejected with reasons. The States table gives every `aria-checked` value and closed name in four modes. The fourth-state objection is answered but not identified as the objection of the issue.
+C4: 0.950 — Same tab, reload, legacy key, second tab, blocked storage, and the docs switch each have a mechanism. The navigation control is covered only implicitly, and blocked storage is described by its result more than by its mechanism.
+C5: 0.970 — The copy is exact, always visible below the label, exposed through `aria-describedby`, built from both hour constants, and names the hour and device inputs.
+C6: 0.890 — Files, signatures, ordered return steps, and most failure paths are given. The `theme-color` meta after a return is not addressed, and the `ModeToggle` failure path covers only the time before hydration.
+C7: 0.960 — O1 is separated from A1 to A6, each has options and a reason, and the page states that no question is open. The reason for O1 is only that the operator decided it.
+C8: 0.940 — The mock shows the open menu in Automatic and Dark modes with the copy, `PROPOSAL` labels, and files, and it agrees with the design. The closed control and the docs sidebar are described only in prose.
+C9: 0.860 — Each decision has one place, but the full copy appears four times, the fourth-option choice is restated across sections, and the design node failures only point to other sections.
+top_gaps:
+1. C6 — The page does not say what happens to the `theme-color` meta on a return. The page script sets it only on load (`src/lib/time-of-day-theme.ts:57-58`), so a worker must guess whether to update it.
+2. C2 — No citation or inventory supports the claim that the navigation control and the docs switch are the only theme controls, although D9 depends on it.
+3. C4 — The blocked-storage case does not state how the theme and mode hold without storage (the next-themes state set before its caught write, L1), and no test row B1 to B10 covers it.
+citation_errors: none (checked and accurate: `src/lib/time-of-day-theme.ts:40-53`, `:41-44`, `:23-28,51`, `:48`; `src/components/theme-provider.tsx:14-18`, `:25`; `src/components/mode-toggle.tsx:40`, `:57`; `src/app/docs/layout.tsx:16-33`; `src/components/ui/dropdown-menu.tsx:68`; `src/app/globals.css:150-151`; `evidence/libraries.md:13-19`). Read-rule note: one broad `git grep` at the evidence base printed single lines from the `grades.md` and `reports/` files of other tasks (`theme-script-test`, `blog-grade-loop`); none concerned this artifact, and none was used in the scores.

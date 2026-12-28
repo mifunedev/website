@@ -1,0 +1,16 @@
+grader: R1-G1
+score: 0.935
+C1: 0.960 — Both outcomes, the decision to build, all of D1 to D10, and the four non-goals are present with no contradiction of `target.md`. The CI part of D10 maps to "Close", which is not a story.
+C2: 0.925 — F1 to F6 are cited and accurate, and F1 and F2 confirm and correct the issue comment. A few current-state claims have no citation: the "as today" behavior with blocked storage, that the site has only two kinds of theme control, and where the site navigation renders its control.
+C3: 0.960 — A fourth radio option is selected, and Reset and second click are rejected with reasons. The States table gives every `aria-checked` value and closed-control name in all four modes. The answer to the fourth-state objection is one short line in A1 and is not marked as an answer to the issue.
+C4: 0.950 — Same tab, reload, legacy key, second tab, blocked storage, and the docs control each have a mechanism. The page does not say what happens when the device preference changes after a return, and does not state that the list of theme controls is complete.
+C5: 0.950 — The copy is exact, names the hour and the device preference, always shows below the label, uses `aria-describedby`, and is built from the constants with a literal test. The page does not say how the copy, which is inside the option, stays out of its accessible name.
+C6: 0.860 — Files, signatures, ordered return steps, and failure paths are present. A worker must still guess the attribute that limits the option name to "Automatic", the unique description ID for more than one `ModeToggle`, and the source of the device preference in step 1. The 16rem menu width appears only in Risks.
+C7: 0.960 — O1 is separated from A1 to A6, each advisor decision has options and a reason, and the page states that no question is open. O1 gives only the fact and date of the decision as its reason.
+C8: 0.940 — The open menu shows in Automatic mode and in Dark mode, before and after a return, with the exact copy, `PROPOSAL` labels, and files that agree with the design. The docs screen M3 is text only, and the closed control is not drawn.
+C9: 0.850 — Each decision is in one place and the prose is short. The full copy appears four times, the Target items table restates the story criteria, and one design fact (the menu width) is only in the Risks table.
+top_gaps:
+1. C6 — The control stage does not give the naming attribute for the Automatic option, a unique description ID for each `ModeToggle` instance, or the call that reads the device preference, and it puts the 16rem width only in Risks.
+2. C2 — The "as today" behavior with blocked storage, the count of theme controls, and the location of the site navigation control have no file and line citation.
+3. C9 — The copy and the D-item results are repeated across the Contract, Mock, Target items, and story criteria.
+citation_errors: none
