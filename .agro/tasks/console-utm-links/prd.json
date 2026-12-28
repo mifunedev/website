@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/86-console-utm-links",
+  "description": "DRAFT, not approved by the operator. UTM tags on each link into the Console: one link component adds utm_source, utm_medium, and a utm_campaign value for the page.",
+  "issue": 86,
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Tag each Console link with the campaign of its page",
+      "description": "As the operator, I want each Console link to name its page so that the Console can attribute a visit to the website.",
+      "acceptanceCriteria": [
+        "The new cases in `src/lib/analytics-events.test.ts` fail before the change. After the change, `node --test src/lib/analytics-events.test.ts` exits 0 (D1).",
+        "The cases cover the three tags, `home` for `/`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, and an unchanged non-Console URL (D1).",
+        "One case fails when a `.tsx` file under `src` puts a Console entry of `OFFERING_URLS` in the `href` of a raw `<a>` element. At `6372153` the case reports 8 places in 7 files.",
+        "`git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).",
+        "`npm test` and `npm run lint` each exit 0 (D8).",
+        "`npm run build` exits 0 (D7)."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/lib/analytics-events.ts",
+        "src/lib/analytics-events.test.ts",
+        "src/components/ConsoleLink.tsx",
+        "src/components/ConsoleStartButton.tsx",
+        "src/components/buttons/RegisterButton.tsx",
+        "src/components/consent/AnalyticsConsent.tsx",
+        "src/components/nav/TopNavBar.tsx",
+        "src/components/pricing/CompareTable.tsx",
+        "src/components/ui/MarkdownContent.tsx",
+        "src/sections/FAQSection.tsx",
+        "src/sections/FooterSection.tsx",
+        "src/app/pricing/page.tsx",
+        "src/app/services/page.tsx",
+        "src/app/docs/layout.tsx",
+        "src/app/docs/[[...slug]]/page.tsx"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Record the proof on the local production build",
+      "description": "As the reviewer, I want one short record of the tagged links so that I can accept the change without opening each page.",
+      "acceptanceCriteria": [
+        "On the output of `npm run build`, the D2 command of `target.md` prints `0` untagged links, and the D3 command prints `0 mismatches`.",
+        "Verify in browser using agent-browser skill. The session opens each FAQ answer, the mobile menu, the consent banner, and the docs mobile sidebar. The session reports 0 untagged Console links (D4).",
+        "In the same session, the D5 checks pass for the compare link, the free-tier terms link, and the `checkout_start` event.",
+        "`.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID, and annotated screenshots of the docs sidebar before and after the change."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        ".agro/tasks/console-utm-links/evidence/"
+      ]
+    }
+  ]
+}
