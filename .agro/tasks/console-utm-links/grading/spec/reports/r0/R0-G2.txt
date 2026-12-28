@@ -1,0 +1,15 @@
+grader: R0-G2
+score: 0.884
+C1: 0.970 — The outcome, all of D1 to D8 mapped to stories, and the non-goals are present, and nothing contradicts `target.md`. The exact tag values appear only in the quoted request, and the D-items are shortened.
+C2: 0.720 — Every website citation I checked is accurate. Decision-bearing claims F6 and F7 (Console tag handling, value pattern) rest on another repository with no checkable file and line range. The docs-library "fixed URL" limit, the `npm test` list claim, and the 50-character maximum have no citation.
+C3: 0.880 — Every rendering anchor is covered: shared button, FAQ, Markdown, docs navigation, and legal links. Untagged URLs each have a reason, and `git grep` finds no missing render site. The FAQ link data (`FAQSection.tsx:31-33,68,83,106,116-117`), `LEGAL_LINKS` (`offerings.ts:19-23`), and the policy link data (`pricing/page.tsx:119-127`) are not listed. Shared-button callers are named without files.
+C4: 0.970 — All 4 decisions have 2 or 3 options, consequences, and a reasoned recommendation. The four example page types are present, advisor decisions are separate, and the Console's current handling of the tags is stated. The consequence for reports of legal-page tags is thin.
+C5: 0.840 — The tag rule, signatures, query, fragment, and non-Console behavior, failure paths, and a change for each location are clear. The docs link wrapper has no name, and the sidebar classes and the guard-test detection method are left to the worker. A malformed or missing `href`, an existing `utm_*` value, and a name over 64 characters are not covered.
+C6: 1.000 — M1 to M4 give before and after `href` values for a shared link, a page button, a query link, and a fragment link, each with a PROPOSAL label and files.
+C7: 0.900 — IDs, titles, criteria, files, dependencies, and backlog status match the snapshot. The page shows US-002 as priority P1, but `prd.json` has priority 2.
+C8: 0.780 — Each decision is easy to find in one table. Root cause repeats F2 to F4, and the diagram nodes, States, and Stages repeat the same failure paths. Table cells are dense.
+top_gaps:
+1. C2 — F6 and F7 (the Console ignores the tags; the accepted value pattern) and the docs-library limit have no citation that a grader can check. Add a committed command output with a line range, or label them as unverified.
+2. C5 — Name the docs link wrapper, give the sidebar item's classes and the guard-test matching rule, and state the behavior for a malformed or missing `href`, an existing `utm_*` value, and a campaign over 64 characters.
+3. C3 — List the link data sources (FAQ rules and `FAQ_LINKS`, `LEGAL_LINKS`, pricing policy links) and the file and line of each `ConsoleStartButton` caller.
+citation_errors: none (checked, among others: `offerings.ts:2,10-14`; `TopNavBar.tsx:134,221`; `FooterSection.tsx:37,141-144`; `AnalyticsConsent.tsx:118`; `MarkdownContent.tsx:223-237`; `docs/[[...slug]]/page.tsx:55,75-76`; `analytics-events.ts:61-68`; `CompareTable.tsx:296-305`; `FAQSection.tsx:140-142,246-248`; `docs/layout.tsx:18`; `pricing-copy.ts:533,538,705`; `schema.ts:81`; `evidence/inventory.md:113-181`)
