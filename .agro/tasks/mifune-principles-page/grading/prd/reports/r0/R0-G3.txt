@@ -1,0 +1,14 @@
+grader: R0-G3
+score: 0.939
+C1: 0.980 — D1 to D5 each have a story or task criterion that names the D-ID (prd.md:15, 26-28, 186-190), and the text boundary and non-goals match `target.md`; D5 is proved only by a task criterion, and the short text boundary (line 39) relies on `target.md` for the ban on summaries.
+C2: 0.900 — More than 12 citations were checked and all support their claims; "has no link to the source repository" (line 86), the private registry for `@mifunedev/pricing` (line 181), and the HTTP 404 claims (lines 67, 86) have no citation or checkable command.
+C3: 0.930 — Criteria name commands with one expected result, the failing-first run is stated, and the check scripts are written in full; the browser criterion (line 30) names no command to serve the build, and the "field filter" of the source match (line 158) is not defined.
+C4: 0.930 — The 10 files of US-001 and the evidence folder of US-002 have one owner each, the dependency is stated, and no file that needs an edit is missing; "Three files list site routes" (line 57) omits other files with route literals, such as `src/lib/analytics-events.test.ts:93`, `scripts/check-pricing-drift.mjs:49`, and `src/sections/FAQSection.tsx:70-92`, with no reason for no change.
+C5: 0.960 — No dependency, framework, CI step, or abstraction is added, and alternatives are rejected with reasons; the plan gives no reason to reject inline page text in place of a separate data file and its test.
+C6: 0.970 — All 5 decisions have an answer, a reason, and a rejected option, the stories follow them, and open questions are stated as none; the Reason cell of decision 4 (line 85) describes a gap on another page instead of stating the reason directly.
+C7: 0.850 — Decisions sit in one table with exact values below it, but AC1 to AC3 (lines 186-188) repeat US-002 (lines 27-28), and line 46 says that the test pins the three text fields while line 103 checks only that they are non-empty.
+top_gaps:
+1. C2 — Uncited current-state claims: no link to the source repository (line 86), the private registry pin (line 181), and the HTTP 404 results (lines 67, 86); add a `git grep` command or a file and line, or label the claim.
+2. C3 — The browser criterion (line 30) gives no serve command or base URL for the production build, and the "field filter" in the source match (line 158) has no definition.
+3. C4 — The no-change list (lines 57-61) claims three files but omits `src/lib/analytics-events.test.ts:93`, `scripts/check-pricing-drift.mjs:49`, and `src/sections/FAQSection.tsx:70-92`, which also hold route literals.
+citation_errors: none

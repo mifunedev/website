@@ -1,0 +1,14 @@
+grader: R0-G2
+score: 0.917
+C1: 0.980 — D1 to D5 each have a named criterion (US-001, US-002, and the task criteria), and the text boundary and non-goals match target.md; D5 is proven only by task criteria, which the rubric permits.
+C2: 0.920 — More than 15 citations were checked and all are accurate, but several claims have no citation: the site has no link to the source repository, `@mifunedev/pricing` comes from a private registry, and `/principles` returns HTTP 404 today.
+C3: 0.780 — Almost every criterion has a full command and one expected result, and the test-first failure is stated; but the US-002 browser criterion (prd.md:30) expects `/principles` to show 7 `h2` headings, while the footer adds 4 more (`src/sections/FooterSection.tsx:32,70,108,138`), so a correct page has 11.
+C4: 0.960 — The 10 files each have one owner, US-002 depends on US-001, and a route grep finds no missing file; the plan does not say that `check:docs-drift` scans the new `src` files and needs no change.
+C5: 0.950 — The plan adds no dependency, framework, or CI step, and it rejects alternatives with reasons; it gives no reason for a separate evidence story in place of PR-body output alone.
+C6: 0.980 — All 5 decisions have an answer, a reason, and rejected options, the stories follow them, and the plan states that no question is open; the decision 4 reason depends on uncited framework behavior for share images.
+C7: 0.850 — Each decision is in one place, but AC1 to AC3 repeat US-002 criteria, Out of Scope repeats target.md, and the decision table cells are dense.
+top_gaps:
+1. C3 — prd.md:30 (also US-002 in prd.json): the count of 7 `h2` headings is wrong for the whole page because `FooterSection` renders 4 `h2` elements; limit the count to `main h2` or `ol h2`.
+2. C2 — prd.md:86, 181, and 67: the claims about no existing link to the source repository, the private registry, and the current HTTP 404 have no citation or checkable command; decision 4 (prd.md:85) also omits the root image `src/app/opengraph-image.png` when it says that a page without `images` has no share image.
+3. C7 — prd.md:186-188 repeats the US-002 criteria at prd.md:27-28, and prd.md:170-174 repeats the non-goals of target.md.
+citation_errors: none
