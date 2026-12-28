@@ -1,0 +1,22 @@
+grader: R2-G3
+score: 0.964
+C1: 0.980 — States the outcome, maps D1 to D8 with none missing, and excludes jsdom, browser and e2e layers, script changes and the issue 86 files.
+C2: 0.960 — All 12 citations I checked are accurate and both stale issue claims are named. The `8bfe415` history claim and the "issue and PR 54 do not list it" claim have no rubric-form citation.
+C3: 0.960 — Covers five write forms, zero writes in 48 rows and the legacy seed, a completion check in each run, and one-write controls (S5, S6) plus a probe. The automatic path is defined only by pointing to S1 to S4.
+C4: 0.980 — S1 to S10 give literal keys, OS, hour, theme, attribute and writes. The boundary values are literal, and the 48-row and 24-row resolver comparisons are explicit.
+C5: 0.980 — B1 to B5 give exact edits, and tracing them against the source shows each one reaches only its named group. Command, exit code, restore check and the uncommitted rule are stated.
+C6: 0.990 — Gives the runner with its reason and the exact insertion point in `package.json:18`. `ci.yml:3-6` and `:37-38` show that CI runs it with no workflow edit.
+C7: 0.940 — Criteria are commands with results, and files and dependencies are stated. "Names S1 to S10 under" a group is an output reading with no exact command filter.
+C8: 0.860 — The change is two files plus evidence, but wiring, test-file and completion-check facts repeat across sections, and some template tables add little.
+C9: 0.950 — OD-1 has two options, a recommendation, a reason and the effect of vitest. The effect of option A on the issue's literal text is only implied.
+top_gaps:
+1. C3 — The automatic path has no explicit storage-state definition in prose (no stored choice, or `theme` equal to `theme-auto`). The reader must infer it from rows S1 to S4.
+2. C8 — The wiring and file facts repeat in Summary, Key Integration Points and Interface Integration Points, and the completion-check rule repeats in Architectural Decisions and Test Plan.
+3. C2 — The claim about commit `8bfe415` and the claim about what the issue and PR 54 list have no file:line or allowed-command citation at `6372153`.
+citation_errors: none
+findings:
+- prd.md:107-109 — Missing item: "S1 to S4 are the automatic path" does not state the storage condition that makes a run automatic.
+- prd.md:99 — Uncited: the `8bfe415` claim has no file:line. The commit message supports it, so it is not false.
+- prd.md:143 — Uncited: "The issue and PR 54 do not list it" has no citation that a grader can check.
+- prd.md:14 — Minor: `grep -c` that prints `0` exits 1, and the criterion does not state that exit code.
+- prd.md:54, :60-72 — Repetition: the test file and the `package.json:18` wiring appear in three places.

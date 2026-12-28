@@ -108,3 +108,27 @@ Fix brief, round 3 (correctness channel): rubric v1. Targets: C2, C4, C1.
 Verified findings: the two defects and the D2 row of round 2, plus the plan changes: S10, the refreshed criteria, and the B1 reason.
 Owned write path: `theme-script-test/index.html` and the snapshot `.agro/tasks/theme-script-test/` in the pages worktree.
 Growth allowed: S10, the second stale claim, and the D2 row.
+Result: seven of seven items done, none skipped. The worker also aligned the B3 reason with the plan.
+Words: 5051 → 5176. ste-check exit: not applicable (HTML).
+
+## Round 3 (rubric v1, recorded after the stop)
+
+Artifact: `theme-script-test/index.html@4a8e970bef283a0ed9c6c7aedcc6ed4593e33435`. Rubric: v1 at `6c8907ddd5e2cdb98f4767b7408d8afc532e73c5`.
+Personas: none
+Edits since the previous round: the correctness brief of round 3
+Graders so far: 12
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.949 |
+| R3-G2 | 1 | 0.937 |
+| R3-G3 | 1 | 0.953 |
+
+n: 3 · mean: 0.946 · min: 0.937 · max: 0.953 · sd: 0.008 · mean_prev: 0.950 · sd_prev: 0.007 · spread: 0.008 · delta: -0.004 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.970 · C2 0.910 · C3 0.957 · C4 0.947 · C5 0.970 · C6 0.923 · C7 1.000 · C8 0.960 · C9 0.850
+First-gap counts: C2 2/3, C9 1/3
+Verified findings: no false claim. The mock omits the nested test lines and does not say so. The page gives the probe entries as a count, and the plan names them.
+Rejected findings: none
+Decision: stop: STOP-CONVERGED — the round records scores only

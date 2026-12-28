@@ -1,0 +1,20 @@
+grader: R3-G3
+score: 0.953
+C1: 0.970 — The request, the outcome, D1 to D8 and all target non-goals are present. The D3 row does not say that the attribute equals the theme.
+C2: 0.950 — More than 10 citations are accurate, and stale issue claims are marked "no longer true". The PR 54 body claim and the claim that the issue does not list unavailable storage have no checkable citation.
+C3: 0.960 — The page covers the cross-tab cause, three automatic-path states, all five write forms, both catch cases, and the S5/S6 controls plus the probe. The probe's expected entries are given only as a count.
+C4: 0.950 — The diagram, stub contracts, scenarios, states and stages agree, with literal expected values. The page does not state the operation and key of each of the five probe entries, which the plan does.
+C5: 0.980 — B1 to B5 each give the line edit, the only group that fails, and the reason, and breaks stay uncommitted. By reading the source, each break reaches only its named group.
+C6: 0.880 — Green and red runs show exit codes, group names, PROPOSAL labels and design links. The mock omits the scenario titles that US-001 requires in the output, and does not say so.
+C7: 1.000 — IDs, titles, criteria, files, dependencies and unfinished states match the plan snapshot. Estimates are 5 and 4 minutes.
+C8: 0.970 — OD-1 gives options, one recommendation, a reason and the effect of B. The CI result is cited, and the page says no workflow edit is necessary. The effect of B is labeled an estimate.
+C9: 0.850 — Each decision is in one place. The break and restore flow, the completion check and the write forms recur across the Definition of Done, risks, contracts, states, stages and mock.
+top_gaps:
+1. C9 — The completion check, write forms and break/restore flow are repeated across several panels.
+2. C2 — The claims about the PR 54 body scenario list and the issue's silence on unavailable storage have no citation that a grader can check.
+3. C6 — The mock runs omit the S1 to S10, `48 rows` and `recorder probe` lines, with no note about the omission.
+citation_errors: none
+findings:
+- Missing item: the mock says only "Durations and counts are omitted", but it also omits the scenario titles that the US-001 criteria require in the output (Mock, M1 and M2).
+- Missing item: "the recorder must hold exactly five entries" does not name the operation and key of each entry, which `prd.md` does (Design, Stage 1, item 3).
+- Ungrounded claim: "S1 to S10 cover the scenario list of the PR 54 body (section Verification)" has no checkable citation (Design, scenario contract note).

@@ -1,0 +1,21 @@
+grader: R2-G1
+score: 0.961
+C1: 0.985 — The criteria map to D1 to D8 with no D-ID missing. All four required exclusions are present. The outcome is stated through US-001 and the Summary, not as one explicit outcome statement.
+C2: 0.950 — I checked more than 10 citations at `6372153` and all are accurate. Both stale issue claims are named. The B3 rationale cites commit `8bfe415` with no file:line or checkable command.
+C3: 0.970 — Zero writes are required in 48 rows plus S4. All five write forms, the completion check, the inner-catch guard and one-write controls (S5, S6) are present. The automatic path is defined only by pointing at S1 to S4, not by a stated storage rule.
+C4: 0.970 — S1 to S10 give literal keys, OS, hours, themes and attribute state, and the 48-row comparison uses both resolvers. The legacy automatic seed has one combination only (dark seed, OS light, hour 14).
+C5: 0.980 — B1 to B5 give exact edits, the single failing group, a reason, the command, exit 1, and the restore and its check. I traced each edit against the source, and each reaches only its named group.
+C6: 0.980 — The runner, its reason, the exact insertion point in `package.json:18` and the CI evidence (`ci.yml:3-6`, `:37-38`) are given, and "no workflow edit" is justified. The runner reason appears only in OD-1.
+C7: 0.950 — Criteria are binary, and files and dependencies are stated. The "`package.json` diff changes only the `test` script" check has no command of its own.
+C8: 0.800 — The code change is minimal. The write counts appear in both the scenario table and the group table, and four near-identical output-name criteria and N/A-type sections add length.
+C9: 0.970 — OD-1 has two options, one recommendation, a reason and the effect of choosing vitest. No silent deviation was found.
+top_gaps:
+1. C8 — Expected write counts and group coverage are repeated across the acceptance criteria, the scenario table and the group table.
+2. C2 — The B3 claim about removed `theme` and `theme-auto` writes rests on a commit SHA, not on a file:line or permitted command at `6372153`.
+3. C3 — The automatic path is identified by scenario IDs, not by an explicit rule (no `theme-choice`, and legacy `theme` absent or equal to `theme-auto`).
+citation_errors: none
+findings:
+- Missing item: no explicit storage-state definition of the automatic path (prd.md:56, prd.md:107).
+- Missing item: the `8bfe415` claim has no rubric-valid citation, although the commit diff confirms that it is true (prd.md:99).
+- Missing item: no command is given for the "changes only the `test` script" check (prd.md:22).
+- Redundancy: the expected writes for S4 to S10 are stated in the scenario table and again in the `storage writes` row (prd.md:114-120, prd.md:130).

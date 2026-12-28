@@ -1,0 +1,21 @@
+grader: R3-G1
+score: 0.949
+C1: 0.980 — The page has the request block, the outcome, D1 to D8 and all target non-goals. The D7 row drops the explicit lint and build steps.
+C2: 0.900 — All file:line citations I checked are accurate, and stale and still-true issue claims are separated. The `storage`-event and next-themes mechanism and the removed writes cite only the message of commit `8bfe415`, with no checkable command. `prd.md:144` supports only the general rule.
+C3: 0.970 — The page covers the cross-tab reason, the three automatic states, the five write forms, the completion check, the S5/S6 controls and the recorder probe. The unavailable-storage state is on the automatic path but has no scenario, which the page discloses.
+C4: 0.950 — The diagram, stub contracts, scenarios, states and stages agree, and expected values are literal. Node n1 calls all rows literals, but the 48 agreement rows take their expected values from the resolvers.
+C5: 0.950 — B1 to B5 each give an exact edit, the one failing group and a reason, and breaks stay uncommitted. The B3 and B4 reasons give history and do not say why the other three groups stay green.
+C6: 0.950 — Green and red runs show exit codes and group names, are labeled PROPOSAL and link to design states. The mock omits the nested scenario lines that the acceptance criteria require, and does not say so.
+C7: 1.000 — IDs, titles, criteria, files, dependencies and unfinished states match `prd.md` and `prd.json`. Both stories have estimates.
+C8: 0.970 — OD-1 has options, one recommendation, a reason and the effect of B. CI wiring is cited, and the page says no workflow edit is necessary. The effect of B is an unmeasured estimate, labeled as such.
+C9: 0.850 — Each decision has one place and nothing conflicts. Group assertions repeat across the Definition of Done, the scenarios, the stage 1 list and the story criteria.
+top_gaps:
+1. C2 — The storage-event and next-themes claims, and the writes removed by `8bfe415`, rest on a commit message with no checkable citation at `6372153`.
+2. C9 — Group coverage and assertions are restated in the Definition of Done, stage 1 and the story criteria.
+3. C4 — The n1 failure text calls every row a literal, which does not fit the 48 resolver-derived rows.
+citation_errors: none (checked `package.json:18` with a count of 27 files, `ci.yml:3-6` and `:37-38`, `time-of-day-theme.ts:19-30`, `:20`, `:27`, `:32`, `:35`, `:38-43`, `:47`, `:51-52`, `:57-59`, `theme-provider.tsx:5-10`, `layout.tsx:87`, `strip-code-comments/prd.md:144`, and the F5 `git grep`). The `8bfe415` message, the PR 54 body and the issue 58 quotes are outside the read rule and were not checked.
+findings:
+- Design, `DESIGN` node n1, failure text: "the rows are literals in the test file" is imprecise for the 48 rows, whose expected values come from the resolvers.
+- Scope, "Why the zero-write invariant matters": the event mechanism cites only a commit message, with no checkable command.
+- Mock M1 and M2: the output omits the nested S1 to S10, `48 rows` and `recorder probe` lines that US-001 requires. The caption discloses only omitted durations and counts.
+- Design, stage 2, B3 and B4 reasons: neither says why the other three groups stay green.

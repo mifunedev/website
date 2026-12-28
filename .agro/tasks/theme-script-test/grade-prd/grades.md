@@ -73,3 +73,25 @@ Owned write path: `.agro/tasks/theme-script-test/prd.md`.
 Growth allowed: scenario S10, and the literal `package.json` position.
 Result: five of five items done, none skipped. The worker ran the script string without the `c==='light'` test: S6 stays light, and S10 becomes dark.
 Words: 1769 → 1804. ste-check exit: 0.
+
+## Round 2 (rubric v1, recorded after the stop)
+
+Artifact: `prd.md@de855dbbc40ca9f41fae1c3cc3358e55f8f06106`. Rubric: v1 at `6c8907ddd5e2cdb98f4767b7408d8afc532e73c5`.
+Personas: none
+Edits since the previous round: the correctness brief of round 2
+Graders so far: 9
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R2-G1 | 1 | 0.961 |
+| R2-G2 | 1 | 0.961 |
+| R2-G3 | 1 | 0.964 |
+
+n: 3 · mean: 0.962 · min: 0.961 · max: 0.964 · sd: 0.002 · mean_prev: 0.940 · sd_prev: 0.022 · spread: 0.022 · delta: 0.022 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.982 · C2 0.950 · C3 0.970 · C4 0.970 · C5 0.980 · C6 0.983 · C7 0.943 · C8 0.840 · C9 0.960
+First-gap counts: C8 1/3, C2 1/3, C3 1/3
+Verified findings: no defect. The remaining gaps are repetition, the citation form of commit `8bfe415`, and a storage definition by scenario ID.
+Rejected findings: none
+Decision: stop: STOP-CONVERGED — the round records scores only, as the correctness channel requires
