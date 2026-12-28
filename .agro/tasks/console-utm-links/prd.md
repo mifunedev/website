@@ -10,15 +10,15 @@ Status: APPROVED. The operator approved the plan on 2026-12-28, with option A as
 
 **Acceptance Criteria:**
 
-- [ ] The worker adds the guard case to `src/lib/analytics-events.test.ts` first. The guard reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. `node --test src/lib/analytics-events.test.ts` then fails, and the guard reports 8 matches in 7 files.
-- [ ] The worker adds the rule cases second. The same command exits non-zero, because the functions do not exist. After the source change, the command exits 0 (D1), and the guard reports 0 matches.
-- [ ] The cases cover the three tags, `home` for `/` and for `/index`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).
-- [ ] Kept query: `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h` at `/pricing/compare` gives `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing-compare` (D1).
-- [ ] Kept fragment: `https://console.mifune.dev/legal/terms#charges-and-metering` at `/pricing` gives `https://console.mifune.dev/legal/terms?utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#charges-and-metering` (D1).
-- [ ] Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).
-- [ ] `git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).
-- [ ] `npm test` and `npm run lint` each exit 0 on this VM (D8).
-- [ ] The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7).
+- [x] The worker adds the guard case to `src/lib/analytics-events.test.ts` first. The guard reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. `node --test src/lib/analytics-events.test.ts` then fails, and the guard reports 8 matches in 7 files.
+- [x] The worker adds the rule cases second. The same command exits non-zero, because the functions do not exist. After the source change, the command exits 0 (D1), and the guard reports 0 matches.
+- [x] The cases cover the three tags, `home` for `/` and for `/index`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).
+- [x] Kept query: `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h` at `/pricing/compare` gives `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing-compare` (D1).
+- [x] Kept fragment: `https://console.mifune.dev/legal/terms#charges-and-metering` at `/pricing` gives `https://console.mifune.dev/legal/terms?utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#charges-and-metering` (D1).
+- [x] Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).
+- [x] `git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).
+- [x] `npm test` and `npm run lint` each exit 0 on this VM (D8).
+- [x] The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7).
 
 ### US-002: Record the proof on the production build
 
