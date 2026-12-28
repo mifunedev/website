@@ -1,0 +1,21 @@
+grader: R2-G2
+score: 0.943
+C1: 0.970 — The page has the request, the outcome, D1 to D8, and every target non-goal. The D2 row drops the required hours and scenario classes, which appear only in the Design tab.
+C2: 0.880 — All the file:line citations I checked are accurate, and findings carry an issue-claim status. The stale issue claim "No `test` script in `package.json`", which the plan marks, is not marked on the page. The claim that `--test-name-pattern` with no match exits 0 has no citation.
+C3: 0.960 — The page explains the cross-tab cause, the automatic path, the five write forms with a probe, both catch cases, and the S5/S6 controls. It names unavailable storage as an automatic state but leaves it untested, with a stated reason.
+C4: 0.950 — The diagram, stub contracts, scenarios, states and stages are consistent, with literal expected values. The write probe is described only in the stage text, not in the contract or scenario tables.
+C5: 0.980 — B1 to B5 each give the exact edit, the single failing group and the reason. I traced each one against the source and it holds. Breaks are stated as uncommitted.
+C6: 0.950 — Green and red runs show group names and exit codes, a PROPOSAL label and links to design states. The red mock omits the step that applies B3 and the fail count.
+C7: 0.980 — IDs, titles, criteria, files, dependencies and unfinished states match `prd.md` and `prd.json`, and both stories have estimates. The Gantt note mentions gates, but none exist.
+C8: 0.950 — OD-1 has options, one recommendation, a reason and the effect of B. The CI wiring is cited, with no workflow edit needed. The effect of B is labeled an unmeasured estimate.
+C9: 0.860 — The page is compact and each decision has one place. The zero-write, completion-check and break facts recur across the Definition of Done, Risks, contracts, states and stages.
+top_gaps:
+1. C2 — The page does not mark the stale "No `test` script" issue claim, and the `--test-name-pattern` exit-code claim has no citation.
+2. C9 — The completion check, the zero-write facts and the failure rules repeat across several Scope and Design sections.
+3. C4 — The recorder probe with five write forms and five entries is not in the contract or scenario tables, only in stage 1 prose.
+citation_errors: none (checked `package.json:18` with 27 files; `ci.yml:3-6` and `:37-38`; `time-of-day-theme.ts:19-30`, `:20`, `:27`, `:32`, `:35`, `:38-43`, `:51`, `:57-59`; `theme-provider.tsx:5-10`; `layout.tsx:87`; `strip-code-comments/prd.md:144`; the F5 `git grep`; the commit `8bfe415` message and its removed `setItem` line)
+findings:
+- Missing item: Scope, Findings F1 marks only "No test framework at all" as stale. The plan Summary also lists "No `test` script in `package.json`" as no longer true.
+- Uncited claim: Scope, Risks row 3, "A `--test-name-pattern` that matches no group exits 0" has no citation or proposal label.
+- Missing detail: Scope, Definition of Done D2 omits the required hours and the explicit, `system` and legacy scenarios.
+- Inaccurate note: Gantt, "Gates are milestones", but `STORIES` has no gate, so the chart shows 0 gates and no approval or CI milestone.

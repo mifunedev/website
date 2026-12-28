@@ -1,0 +1,23 @@
+grader: R2-G1
+score: 0.956
+C1: 0.970 — The request, outcome, D1 to D8 and all target non-goals are present. The D2 row drops the exact hours, and D7 drops the lint and build steps.
+C2: 0.920 — All spot-checked file:line citations are accurate and issue claims are marked. The stale claim "No `test` script" is not marked, and the PR 54 body and issue-content claims have no checkable citation.
+C3: 0.970 — The cross-tab reason, automatic path, recorder traps, both catch cases, one-write controls and five-form probe are all explained. The unavailable-storage path is named but deliberately untested.
+C4: 0.960 — The diagram, stub contracts, literal scenarios, states and stages agree. The diagram omits the completion check's dependency on `THEME_COLORS`.
+C5: 0.980 — B1 to B5 give the exact edit, the only failing group and the reason, and they stay uncommitted. I traced each against the source and each reaches only its named group.
+C6: 0.950 — Green and red runs show group names and exit codes, are labeled PROPOSAL, and link to design states. The red run omits the fail summary, and nested scenario lines are omitted without a note.
+C7: 0.990 — IDs, titles, criteria, files, dependencies and backlog states match prd.md, with estimates of 5 and 4 minutes. One criterion cites a "Test Plan" that the page does not name.
+C8: 0.960 — OD-1 has options, one recommendation, a reason and the effect of B. The CI result is cited and no workflow edit is needed. The effect of B is an unmeasured estimate, labeled as such.
+C9: 0.880 — Each decision has one place and nothing conflicts. The outcome, Definition of Done, stage text and story criteria restate the same group results.
+top_gaps:
+1. C2 — The stale issue claim "No `test` script in `package.json`" is not listed as no longer true, and the PR 54 body and issue-scope claims have no checkable citation.
+2. C9 — The Definition of Done, stage 1 and story criteria repeat the four-group results, and "What changes at a glance" partly repeats the outcome.
+3. C4 — The diagram does not show that the completion check depends on `THEME_COLORS` from the theme module.
+citation_errors: none
+
+findings:
+- Missing item: Findings F1 marks only "No test framework at all" as stale. The plan's Summary also lists "No `test` script in `package.json`" as no longer true.
+- Uncheckable source: the scenarios panel cites "the PR 54 body (section Verification)", which the permitted git commands cannot check.
+- Uncheckable source: "the issue and PR 54 do not list it" (zero-write panel, unavailable storage) has no citation.
+- Undefined reference: the fourth US-001 criterion in `STORIES` requires "each row of the Test Plan", but the page has no section with that name.
+- Missing item: mock M2 shows no `fail` summary line, although M1 shows `fail 0`.

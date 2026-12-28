@@ -1,0 +1,23 @@
+grader: R0-G2
+score: 0.935
+C1: 0.960 — The page states the request, outcome, D1 to D8, and every target non-goal. The D4 row leaves out the recorder's write forms and the one-write control, which appear only in Design.
+C2: 0.900 — F1 to F7 cite 6372153, the citations checked are accurate, and stale and still-true issue claims are separated. The PR 54 claims have no citation, and F7 overstates the catch behavior.
+C3: 0.950 — The page covers the cross-tab reason, the automatic path, five write forms, the completion check, the S5/S6 control, and the probe. The next-themes listener has no library citation, and the storage-unavailable automatic path is not mentioned.
+C4: 0.900 — Stub contracts, literal scenarios, states, and stages are specific and largely consistent. The diagram edges do not match the stated input of node n2, and no group asserts the zero writes listed for S7 to S9.
+C5: 0.970 — B1 to B5 give the edited line, the only failing group, and the reason, and they stay uncommitted. By reading the source, each break reaches only its named group.
+C6: 0.950 — Green and red terminal runs show group names and exit codes, have PROPOSAL labels, and name their design state. The state reference is plain text, not a link, and the red run shows no failure detail.
+C7: 0.950 — IDs, titles, criteria, and unfinished states match the prd.md snapshot, and both stories have estimates. The snapshot has no files or dependencies to compare, and one criterion names a "Test Plan" that neither document contains.
+C8: 0.970 — OD-1 gives options, one recommendation, a reason, and the effect of vitest. CI wiring is cited correctly, and the page states that no workflow edit is necessary.
+C9: 0.850 — Each decision is in one place, but the early-stop and completion-check fact is repeated in several sections, and the Definition of Done overlaps the story criteria.
+top_gaps:
+1. C2 — The PR 54 claims (the cross-tab defect it removed, and its scenarios) have no citation, and F7 ignores the inner catch at `src/lib/time-of-day-theme.ts:38`.
+2. C4 — The diagram has no edge from n4 to n2 although n2 takes the emitted script as input, and no group asserts the zero writes of S7 to S9.
+3. C9 — The completion-check and swallowed-error facts repeat across Findings, Risks, the stub contract, the state table, and the node details.
+citation_errors: none (checked `package.json:18` with 27 files, `ci.yml:3-6` and `:37-38`, `time-of-day-theme.ts:19-30`, `:20`, `:27`, `:32`, `:35`, `:40-43`, `:51`, `:57-58`, `:59`, `theme-provider.tsx:5-10`, `strip-code-comments/prd.md:144`, and the F5 `git grep`)
+findings:
+- Findings F7: "The script catches each error and stops" is imprecise. The inner catch at `src/lib/time-of-day-theme.ts:38` swallows a `localStorage` access error, and the script continues on the automatic path.
+- Why the zero-write invariant matters: "The automatic path has two storage states" leaves out the case where `localStorage` is unavailable (`src/lib/time-of-day-theme.ts:38-39`), which also reaches the automatic branch.
+- Design diagram, `DESIGN.nodes`: n2 lists "the emitted script" as input, but the edges are n2 to n4 and n4 to n3, with no n4 to n2 edge.
+- Scenario table and Stage 1 step 3: S7 to S9 list 0 writes, but the `storage writes` group asserts only the 48 rows, S4, S5, S6, and the probe.
+- US-001 criterion 4: it refers to "the Test Plan", but neither the page nor the prd.md snapshot has a section with that name.
+- Scenario note and break B3: the PR 54 statements have no file:line or checkable command.

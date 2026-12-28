@@ -1,0 +1,22 @@
+grader: R0-G2
+score: 0.950
+C1: 0.980 — The outcome, D1 to D8, and every required exclusion are present, and no criterion materially weakens its D-ID.
+C2: 0.960 — All spot-checked citations are accurate and two stale issue claims are named. The Node runner behavior (a no-match pattern exits 0) has no citation.
+C3: 0.955 — The plan has zero writes in 48 rows plus the legacy seed, five write forms, a completion check, and one-write controls. The completion check is not in the Test Plan or a named criterion, and the probe states only an entry count.
+C4: 0.950 — S1 to S9 give literal keys, hours, OS, theme, and attribute, and the 48-row comparison uses both resolvers. The agreement row does not state its storage state.
+C5: 0.980 — B1 to B5 are exact edits, and tracing them against the source shows that each reaches only its named group. The command, exit code, and restore check are stated.
+C6: 0.940 — The runner, its reason, the `package.json:18` addition, and the CI evidence are correct. The resulting script text or position is not shown.
+C7: 0.880 — Most criteria are commands with results, and order and files are stated. "Holds each scenario and each row" and "holds no copy of the script text" need manual inspection.
+C8: 0.850 — The change is two files with no extra abstraction. The runner and CI facts, the file roles, and the no-source-change rule repeat across sections.
+C9: 0.970 — OD-1 has options, one recommendation, a reason, and the effect of vitest. No silent deviation was found.
+top_gaps:
+1. C3 — The completion check is only in Architectural Decisions. The `storage writes` assertions and US-001 criteria do not name it, and the probe checks five entries without their expected kinds.
+2. C4 — The `agreement with the resolvers` row does not say that its 48 runs use no stored key.
+3. C8 — Runner and CI facts repeat in Summary, Key Integration Points, and OD-1, and the no-source-change rule repeats in three places.
+citation_errors: none
+findings:
+- Missing item: Test Plan, `storage writes` row (prd.md:120) and US-001 criteria (prd.md:13-18) do not name the completion check that prd.md:82 requires.
+- Missing item: prd.md:120 requires "five entries" from the probe but not the operation and key of each entry.
+- Missing item: prd.md:121 does not state the storage state of the 48 agreement rows.
+- Uncited claim: prd.md:84 states that a `--test-name-pattern` with no match exits 0, with no citation or committed output.
+- Limit of this check: the issue 58 and PR 54 texts are outside the read rule, so I did not verify the quotes at prd.md:47-48 and prd.md:141 or the PR 54 claim at prd.md:135.

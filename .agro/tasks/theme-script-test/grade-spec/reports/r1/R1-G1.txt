@@ -1,0 +1,22 @@
+grader: R1-G1
+score: 0.929
+C1: 0.950 — The page quotes the request and states the outcome, D1 to D8 and every target non-goal. The D4 and D5 rows drop target detail: the five write forms, the one-write control, and the 24-row check against `resolveTimeOfDayTheme`.
+C2: 0.850 — F1 to F7 are accurate at `6372153` and mark stale versus still-true issue claims. The next-themes `storage`-event behavior and the scenario-coverage claim rest only on the PR 54 body, which is not a checkable citation.
+C3: 0.910 — The page explains the cross-tab cause, the automatic path, the five write forms, the completion check for a caught error, and the S5/S6 and probe controls. It names unavailable storage as an automatic-path state but gives it no scenario, and says only briefly how the Proxy catches each write form.
+C4: 0.930 — The diagram, stub contracts, scenarios, states and stages agree, and expected values are literal. The meta stub's `setAttribute`/content contract and the exact `documentElement` methods are not written out.
+C5: 0.970 — B1 to B5 each give the edited line, the one group that fails and the reason, and stay uncommitted. Traced against the source, each break reaches only its named group.
+C6: 0.970 — Green and red terminal mocks show group names and exit codes, carry PROPOSAL labels and link to design states. The red mock omits the summary counts.
+C7: 1.000 — IDs, titles, criteria, files and dependencies match the plan snapshot. Both stories are in backlog and have estimates.
+C8: 0.960 — OD-1 gives options, one recommendation, a reason and the effect of B. CI wiring is cited, and the page says no workflow edit is necessary. The costs of B are asserted with no citation or proposal label.
+C9: 0.870 — Each decision is easy to find. The shared-constant reason appears in Risks, stage 1 and B1, and the group expectations recur across the Definition of Done, the scenario table and stage 1.
+top_gaps:
+1. C2 — The claim that next-themes applies another tab's storage write, which the invariant depends on, cites only the PR 54 body. The repository file at `.agro/tasks/strip-code-comments/prd.md:144` supports the general rule, but not the next-themes mechanism.
+2. C3 — Unavailable storage is listed as a state that reaches the automatic path, but no scenario tests it and the page gives no reason for the omission.
+3. C4 — The stub contract is incomplete for the meta element's `setAttribute`/content and for the `documentElement` methods that the script calls.
+citation_errors: none
+findings:
+- Missing item: Scope, "Why the zero-write invariant matters", third bullet. It says "The plan has no scenario for this state" with no reason or accepted-risk note.
+- Uncheckable citation: Scope, same panel. "next-themes listens for that event and applies the new value" cites the PR 54 body, section 1.
+- Uncheckable citation: Design, "Contract: scenarios with literal results". The claim that S1 to S9 cover the PR 54 scenario list cites only the PR body.
+- Missing item: Design, "Contract: stub globals", `document.querySelector` row. "One meta stub" does not state its `setAttribute` or content behavior, although the completion check reads that content.
+- Missing item: Scope, Definition of Done, D4 and D5 rows. They omit the target's recorder forms, the one-write control and the 24-row `resolveTimeOfDayTheme` agreement, which appear only in the Design tab.

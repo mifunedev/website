@@ -1,0 +1,21 @@
+grader: R1-G1
+score: 0.917
+C1: 0.970 — The outcome matches the target. D1 to D8 are all mapped, and jsdom, browser/e2e, script source, CI, and issue 86 files are excluded. The outcome is spread across the story and Summary, not stated once.
+C2: 0.800 — All file:line citations checked are accurate, and two stale issue claims are named. The `--test-name-pattern` exit-0 claim, which the acceptance checks depend on, rests on an uncommitted Node 24.22.2 observation that a grader cannot check.
+C3: 0.970 — The automatic path is defined by storage state (S1 to S4), and five write forms are listed. Zero writes is required in all 48 rows plus S4. The completion check handles the outer catch, S5 and S6 handle the inner catch, and each records exactly one write.
+C4: 0.940 — S1 to S9 give literal keys, OS, hour, theme, attribute, and writes, and all match the script at `6372153`. The 48-row and 24-row comparisons are present. No scenario stores `theme-choice=light`.
+C5: 0.960 — B1 to B5 give exact edits, the only failing group, a reason, the command, exit 1, and a restore check. Tracing the source confirms that each break reaches only its named group.
+C6: 0.940 — The runner is named with its reason, and CI inclusion is shown from `ci.yml:3-6` and `:37-38` with no workflow edit needed. The `package.json` change is described as "adds its path", not shown as an exact edit.
+C7: 0.880 — Criteria are mostly commands with expected results, and files and dependencies are stated. The `git grep -c` check passes vacuously while the test file is untracked, and "runs its return value" needs code reading.
+C8: 0.750 — The change itself is minimal. The five write forms, the no-workflow-edit fact, the file list, and the exclusions repeat across sections, and the integration and Storage sections add little.
+C9: 0.950 — OD-1 has two options, one recommendation, a reason, and the effect of vitest. No settled matter is posed as open.
+top_gaps:
+1. C2 — The claim that a non-matching `--test-name-pattern` exits 0 has no committed output or checkable command. The Node version cited (24.22.2) also differs from the CI version (22).
+2. C8 — Facts repeat across Summary, Key Integration Points, Interface Integration Points, Architectural Decisions, Test Plan, and the acceptance lists.
+3. C4 — No scenario covers an explicit stored `theme-choice=light`, for example under OS dark or at night. Explicit light is reached only through the legacy migration in S6.
+citation_errors: none (checked `src/lib/time-of-day-theme.ts:14-17`, `:19-28`, `:20`, `:27`, `:30-61`, `:38-39`, `:41`, `:43`, `:51`, `:57-59`; `package.json:18` with 27 files; `.github/workflows/ci.yml:3-6`, `:37-38`; `src/app/layout.tsx:87`; `.agro/tasks/strip-code-comments/prd.md:144`; the `git grep -n time-of-day-theme` command; commit `8bfe415`)
+findings:
+- Missing evidence: Architectural Decisions, last bullet. The Node 24.22.2 exit-code observation has no command and no committed output.
+- Weak check: US-001 criterion 2. `git grep` without `--untracked` prints nothing for an uncommitted test file, so the check can pass before the file is tracked.
+- Missing item: Test Plan table. No row has `theme-choice=light`, so a defect limited to an explicit stored light choice passes all four groups.
+- Missing item: Summary and Key Integration Points. The exact text and position of the `package.json:18` edit are not given.

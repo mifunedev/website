@@ -1,0 +1,22 @@
+grader: R1-G3
+score: 0.950
+C1: 0.970 — Request, recommendation, outcome, D1–D8 and all target non-goals are present. The D4 row omits the five write forms and the one-write control that the target puts in D4.
+C2: 0.920 — I checked every file:line citation in F1–F7 and found each accurate, and the table marks stale and still-true issue claims. The next-themes listener claim and the PR 54 scenario list cite only the "PR 54 body", with no file:line or checkable command.
+C3: 0.960 — The page covers the cross-tab mechanism, the automatic path (three storage states), the five write forms, both catch cases, the completion check, and the S5/S6 and probe controls. The unavailable-storage state is on the automatic path but has no scenario, which the page discloses. The write/event claim is slightly overbroad.
+C4: 0.930 — Diagram, contract, states and stages are consistent, with literal expected values for S1–S9 and the 48 rows. The meta and element stub contracts omit their methods and the initial meta `content`. The "unnamed global is absent" statement is inexact.
+C5: 0.970 — B1–B5 each give the exact edit, the only group that fails, and a reason. The breaks match the source lines, and the page states that they stay uncommitted.
+C6: 0.970 — Green and red terminal runs show group names and exit codes, are labeled PROPOSAL, and link to their design states.
+C7: 0.980 — IDs, titles, criteria, files, dependencies and backlog states match the plan snapshot, and both stories have estimates (5 and 4 min).
+C8: 0.960 — OD-1 has options, one recommendation, a reason and the effect of B. The CI result is cited to `ci.yml:3-6,37-38`, and the page states that no workflow edit is needed. The effect of B is asserted without a citation or a proposal label.
+C9: 0.900 — Each decision is in one place and sections are short. Group assertions, zero-write rules and automatic-path facts recur across the DoD, scenario table, stages and risks.
+top_gaps:
+1. C2 — The next-themes listener claim and the PR 54 scenario-coverage claim rest on a PR body that a grader cannot check under the citation rule.
+2. C4 — The `document.documentElement` and meta stub contracts do not list the methods the script calls or the initial `content` value that the completion check depends on.
+3. C3 — The unavailable-storage state is named as part of the automatic path but has no scenario, and the page gives no reason for leaving it out.
+citation_errors: none
+findings:
+- Scope, "Why the zero-write invariant matters": "A `localStorage` write fires a `storage` event in each other open tab" is overbroad. The commit message of `8bfe415` states that an unchanged `setItem` fires no storage event.
+- Scope, "Why the zero-write invariant matters": unavailable storage (`src/lib/time-of-day-theme.ts:38-39`) is listed as an automatic-path state with "The plan has no scenario for this state" and no reason.
+- Scope, Definition of Done, D4 row: omits the recorder's five write forms and the exactly-one-write control that the target's D4 requires. They appear only in Design and Risks.
+- Design, "Contract: stub globals": "A global that this table does not name is absent" is inexact. A `vm` context still has the JavaScript built-ins, for example `JSON` and `Math`, and `window` is present but described only in the prose.
+- Design, "Contract: stub globals": the meta stub has no stated `setAttribute` behavior and no stated initial `content`. If the initial value equals a theme color, the completion check can pass with no meaning.

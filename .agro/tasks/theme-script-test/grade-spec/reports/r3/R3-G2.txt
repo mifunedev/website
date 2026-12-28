@@ -1,0 +1,22 @@
+grader: R3-G2
+score: 0.937
+C1: 0.960 — The page has the request, outcome, D1 to D8, and all target non-goals. D3 omits that the attribute equals the theme, and D6 omits its command.
+C2: 0.880 — All spot-checked `6372153` citations are accurate, and stale issue claims are marked. The next-themes listener, the unchanged-value rule, and the removed writes rest on a commit message, not on a `6372153` file:line.
+C3: 0.940 — Covers the cross-tab reason, automatic path, five write forms, both catches, and the S5, S6 and probe controls. It does not say that next-themes uses `theme-choice` as its storage key.
+C4: 0.940 — The diagram, contracts, states, stages, and literal scenarios are consistent. The probe's expected entries are given only as a count.
+C5: 0.980 — B1 to B5 give exact edits, one failing group each, and reasons that hold against the source. Breaks stay uncommitted.
+C6: 0.940 — Green and red runs show group names, exit codes, PROPOSAL labels, and design links. The mocks omit the S1 to S10, `48 rows`, and `recorder probe` lines without saying so.
+C7: 1.000 — `STORIES` matches the plan snapshot in IDs, titles, criteria, files, dependencies, and unfinished state. Each story has an estimate.
+C8: 0.940 — OD-1 has options, one recommendation, a reason, and the effect of B. CI wiring is cited, and no workflow edit is needed. The effect of B is an unmeasured estimate.
+C9: 0.850 — Each decision has one home. The four groups are described in the Definition of Done and again in Stage 1, and the CI wiring appears in three places.
+top_gaps:
+1. C2 — The storage-event and next-themes claims, and the quoted removed code, cite commit `8bfe415` or the PR 54 body instead of a `6372153` file:line or a checkable command.
+2. C3 — The page does not cite `src/components/theme-provider.tsx:24` (`storageKey={THEME_CHOICE_STORAGE_KEY}`), the link that makes a `theme-choice` write retheme another tab.
+3. C9 — Group assertions and the CI wiring fact repeat across Scope and Design.
+citation_errors: none
+findings:
+- Missing grounding: Scope, "Why the zero-write invariant matters". "An unchanged value fires no event" and "next-themes listens for the event" have no `6372153` citation. `.agro/tasks/strip-code-comments/prd.md:144` supports only the general rule that `storage` events retheme other tabs.
+- Missing item: Scope, same panel, and Design, breaks B3 and B4. The page does not state that next-themes uses `theme-choice` as its storage key, so the reader cannot see why these writes are the same class of defect.
+- Missing item: Design, Stage 1, item 3. The probe requires "exactly five entries", but the page omits the operation and key of each entry. The plan snapshot lists them.
+- Missing item: Mock M1 and M2. The note says that durations and counts are omitted, but it does not say that the scenario subtest lines are also omitted. The US-001 criteria require those lines in the output.
+- Missing item: Scope, D3. The target requires that the attribute equals the theme on the automatic path. The D3 row says only that it is present; the equality appears only in Design, Stage 1.

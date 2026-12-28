@@ -1,0 +1,23 @@
+grader: R0-G1
+score: 0.922
+C1: 0.970 — The request is quoted, and the outcome, D1 to D8, and every target non-goal are present. The D2, D4 and D5 rows are condensed: the hours, write forms and OS-light rows appear only in Design.
+C2: 0.900 — F1 to F7 have accurate citations and mark which issue claims are stale or still true. The next-themes listener claim and the PR 54 history have no citation of their own.
+C3: 0.930 — The page covers the cross-tab reason, the automatic path, five recorded write forms, the completion check, and the S5/S6 and probe controls. The listener mechanism is asserted without direct evidence, and the Proxy trap for each form is not spelled out.
+C4: 0.870 — The stub contracts, S1 to S9, the states and the group expectations are exact. The diagram edges do not match the described data flow.
+C5: 0.970 — B1 to B5 give the edited line, the only failing group and a reason, and all are stated as uncommitted. The edits match the source, and by reading each one reaches only its named group.
+C6: 0.950 — The green and red terminal mocks have group names, exit codes and PROPOSAL labels. The design element is named in text but not hyperlinked, and the red run omits failure detail.
+C7: 0.900 — IDs, titles, story text, criteria and unfinished states match the plan snapshot, and both stories have estimates. The snapshot has no explicit files or dependency fields to confirm those values, and one criterion cites a missing "Test Plan".
+C8: 0.950 — OD-1 has options, one recommendation, a reason and the effect of B. CI wiring is cited, and "no workflow edit" is explicit. The effect of B omits that D1 to D8 must change.
+C9: 0.850 — The page is compact, and each decision has one place. The early-stop check, the mock file lists and the "reopens US-001" rule are repeated across sections.
+top_gaps:
+1. C4 — The diagram has no edge that carries the emitted script from `buildTimeOfDayThemeScript()` (n4) into the stub harness (n2). It draws n2→n4 and n4→n3 instead, which conflicts with n2's stated input.
+2. C2 — The claims that next-themes listens for `storage` events and that PR 54 removed the cross-tab write have no file:line or checkable command.
+3. C3 — The recorder contract lists the five write forms but does not say how the Proxy detects each one. The next-themes half of the cross-tab mechanism has no direct citation.
+citation_errors: none
+findings:
+- Contradiction: `theme-script-test/index.html:361` and `:363`. n2 takes "One scenario and the emitted script" as input, but the edges are n2→n4 and n4→n3, so no edge delivers the script to n2.
+- Missing item: `theme-script-test/index.html:354`. The US-001 criterion refers to "each row of the Test Plan", but neither the page nor `prd.md` at the graded SHA has a Test Plan section.
+- Uncited claim: `theme-script-test/index.html:162`. "next-themes listens for that event and applies the new value" has no direct citation. The cited `.agro/tasks/strip-code-comments/prd.md:144` supports only that `storage` events re-theme other tabs.
+- Uncited claim: `theme-script-test/index.html:243` and `:277`. The PR 54 scenarios and the statement that PR 54 removed the defect have no checkable source.
+- Missing item: `theme-script-test/index.html:170`. The effect of option B does not say that D1 to D8 must change, which the target states.
+- Missing item: `prd.md` at the graded SHA has no files, dependencies or estimates for the stories, and there is no `prd.json` in that folder. Those `STORIES` fields at `theme-script-test/index.html:353-356` cannot be checked directly against the plan.

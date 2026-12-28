@@ -1,0 +1,23 @@
+grader: R2-G3
+score: 0.951
+C1: 0.970 — The page quotes the request and states the outcome, D1 to D8, and every target non-goal. The D2 row drops the required hours and scenario families, which appear only in the Design tab.
+C2: 0.900 — All spot-checked line citations are accurate, and stale and still-true issue claims are separated. The next-themes listener claim and the removed-write text rest on a commit message, and the PR 54 scenario list rests on a PR body. None of these has a checkable `6372153` citation.
+C3: 0.950 — The page covers the cross-tab reason, the automatic path, the five-form recorder and probe, the completion check for the outer catch, and the S5/S6 controls for the inner catch. The event mechanism has no code-level citation, and unavailable storage is named as an automatic path but left untested.
+C4: 0.950 — The diagram, stub contracts, S1 to S9 literals, states, and stages are consistent, and each group has expected values. The claim that any use of an unnamed browser global fails the completion check is too strong.
+C5: 0.980 — B1 to B5 give exact edits, the single failing group, and the reason. They match the source lines and are stated as uncommitted. B1's reason does not say why `storage writes` stays green.
+C6: 0.950 — Green and red terminal runs show group names and exit codes, carry PROPOSAL labels, and link to design states. The recorder and probe detail is not visible in the mock.
+C7: 1.000 — IDs, titles, criteria, files, dependencies, and unfinished states match `prd.md` and `prd.json`. Both stories have estimates (5 and 4 min).
+C8: 0.980 — OD-1 gives both options, one recommendation, a reason, and the effect of vitest. CI execution is cited, and the page states that no workflow edit is necessary. The effect of B is an unmeasured estimate, labeled as such.
+C9: 0.880 — Each decision is easy to find, but the group expectations repeat across the Definition of Done, scenario table, stages, and story criteria. The vacuous-pass explanation is also spread over F7, Risks, and the stub contract.
+top_gaps:
+1. C2 — The next-themes listener behavior, the removed writes `s.setItem(A,t);s.setItem(K,t);`, and the PR 54 scenario list lack a file:line or permitted command citation at `6372153`.
+2. C3 — The storage-event mechanism depends on the message of commit `8bfe415`. The unavailable-storage automatic path has no scenario, so its zero-write result is argued and not tested.
+3. C9 — Group assertions and the zero-write rule are restated in several sections.
+citation_errors: none. Checked and accurate: `package.json:18` (27 files), `.github/workflows/ci.yml:3-6` and `:37-38`, `src/lib/time-of-day-theme.ts:19-30`, `:20`, `:27`, `:32`, `:35`, `:38-39`, `:40-43`, `:51`, `:57-58`, `:59`, `src/app/layout.tsx:87`, `src/components/theme-provider.tsx:5-10`, `.agro/tasks/strip-code-comments/prd.md:144`, and `git grep -n time-of-day-theme 6372153 -- src scripts`.
+findings:
+- Uncheckable citation: Scope, "Why the zero-write invariant matters", cites the message of commit `8bfe415` (PR 54) for the next-themes behavior. The repository record at `.agro/tasks/strip-code-comments/prd.md:144` supports only the general rule that `storage` events re-theme other tabs.
+- Uncheckable citation: Design, stage 2, row B3, quotes the removed code from commit `8bfe415` with no file and line.
+- Uncheckable citation: Design, "Contract: scenarios with literal results", attributes the scenario list to the PR 54 body with no checkable source.
+- Overstated claim: Design, "Contract: stub globals", says the use of any unnamed browser global fails the completion check. A guarded read such as `window.foo && ...` returns `undefined`, does not throw, and lets the script finish.
+- Missing item: Scope, Definition of Done, row D2, omits the hours (3, 6, 7, 14, 17, 18, 21, and OS dark at 14) and the explicit, `system`, and legacy scenarios that the target requires.
+- Missing item: Design, stage 2, row B1, explains why the attribute and agreement groups stay green but not the `storage writes` group.

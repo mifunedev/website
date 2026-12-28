@@ -1,0 +1,20 @@
+grader: R2-G2
+score: 0.961
+C1: 0.980 — The outcome matches the target, D1 to D8 are all mapped, and jsdom, browser/e2e, script-source changes and issue 86 files are all excluded.
+C2: 0.940 — Every file:line citation I checked is accurate and two stale issue claims are named, but the `8bfe415` and PR 54 claims have no `6372153` file:line or checkable command.
+C3: 0.980 — The automatic path is defined by storage state (S1 to S4). All five write forms are recorded, and 48 rows plus S4 require zero writes. The completion check covers the outer catch, S5/S6 cover the inner catch, and S5/S6 each record exactly one write.
+C4: 0.960 — S1 to S10 give literal keys, hour, OS preference and theme, and the 48-row comparison uses both resolvers. The attribute column says only "present", so its value comes from a rule stated elsewhere.
+C5: 0.980 — B1 to B5 give exact edits, the single failing group, the reason, the command, exit 1 and the restore check. Traced against the source, each break reaches only its named group.
+C6: 0.980 — The runner and its reason, the exact insertion point in `package.json:18`, and the workflow evidence (`ci.yml:3-6`, `:37-38`) are given, with no workflow edit needed.
+C7: 0.940 — Criteria are commands or single-reading observations, with files and dependencies stated. The check that `package.json` changes only the `test` script has no command.
+C8: 0.860 — The change is two files with no new layer, but some facts repeat across sections and some template sections add little.
+C9: 0.960 — OD-1 has two options, one recommendation, a reason and the effect of vitest. No settled matter is posed as open.
+top_gaps:
+1. C2 — The claim that commit `8bfe415` removed the automatic-path writes, and the claim about which scenarios PR 54 lists, have no `6372153` file:line or permitted command citation.
+2. C8 — The two-file wiring, the no-workflow-edit statement and the runner facts repeat across Summary, Integration Points, Out of Scope and OD-1.
+3. C4 — The scenario table gives the attribute as "present" instead of a literal value, so the worker must combine it with the group assertion table.
+citation_errors: none (checked `time-of-day-theme.ts:1`, `:14-17`, `:19-28`, `:30-61`, `:38-39`, `:41`, `:43`, `:47`, `:51`, `:52`, `:57-59`; `package.json:18` with 27 files; `ci.yml:3-6`, `:37-38`; `src/app/layout.tsx:87`; `strip-code-comments/prd.md:144`; and the `git grep` for `time-of-day-theme`, which returns only `src/components/theme-provider.tsx:10`)
+findings:
+- Missing citation: Breaks table, row B3. The `8bfe415` claim is true per that commit's diff, but it is cited only by commit SHA.
+- Missing citation: Out of Scope, unavailable-storage bullet. "The issue and PR 54 do not list it" has no checkable source.
+- Missing command: US-001, last criterion. "The `package.json` diff changes only the `test` script" gives no command or expected output.
