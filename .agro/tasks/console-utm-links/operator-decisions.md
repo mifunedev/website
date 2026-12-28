@@ -17,3 +17,12 @@ The four questions are in `target.md`, section "Decisions that the operator owns
 - No lint and no build runs until the supervisor confirms that the install is complete.
 - No work uses the Hand `glad-rain-1ietk4` until the supervisor relays that it is free.
 - The operator approves the plan in a separate message.
+
+## Later facts from the supervisor (2026-12-28)
+
+These facts replace the matching constraints above. They are not plan approval.
+
+- The install in the main website clone is complete, and `@mifunedev/pricing` is present. `npm test` and `npm run lint` can run on this VM after plan approval.
+- No `next build` runs on this VM. The build for issue 58 passed 2.2 GiB, left 284 MiB available with no swap, and the supervisor stopped it.
+- The plan names the source of the build output for D2, D3, and D4. The target outcomes stay unchanged.
+- The Hand `glad-rain-1ietk4` is busy until the operator says that it is free.
