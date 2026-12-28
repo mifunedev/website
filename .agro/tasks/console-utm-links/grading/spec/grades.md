@@ -217,3 +217,27 @@ Owned write path: `console-utm-links/index.html`, the snapshot, and the generate
 Growth allowed: the open decision on the build source, and the US-002 prerequisites.
 Result: all targets done in pages commits `3cb3ff8` and `a22519e`. No skipped finding. The advisor inspected both diffs and accepted the fix.
 Words: 5319 → 5721. ste-check exit: not applicable (HTML).
+
+## Round 5 (rubric v2)
+
+Artifact: `console-utm-links/index.html@a22519e`. Rubric: v2 at `d58c99e`. External evidence and operator decisions: `9088b6b`.
+Personas: none
+Edits since the previous round: fix round 5
+Graders so far: 22
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R5-G1 | 1 | 0.964 |
+| R5-G2 | 1 | 0.970 |
+| R5-G3 | 1 | 0.956 |
+
+n: 3 · mean: 0.963 · min: 0.956 · max: 0.970 · sd: 0.007 · mean_prev: 0.970 · sd_prev: 0.003 · spread: 0.007 · delta: -0.007 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.983 · C2 0.957 · C3 0.973 · C4 0.982 · C5 0.947 · C6 1.000 · C7 1.000 · C8 0.830
+First-gap counts: C8 3/3
+Top gaps: C8 (0.012), C5 (0.007), C2 (0.006)
+Verified findings: the failure text of the `ConsoleLink` node describes normal behavior (N3).
+Rejected findings: "The D3 to D5 expressions are not on the page" — `prd.md` owns them, and the snapshot is beside the page.
+Rubric review: no learned criterion. v2 stays.
+Decision: stop: STOP-CONVERGED

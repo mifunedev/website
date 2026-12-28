@@ -1,0 +1,14 @@
+grader: R3-G3
+score: 0.961
+C1: 1.000 — Each of D1 to D8 has a criterion that names its D-ID (D1, D6, D7 and D8 in US-001; D2 to D5 in US-002), and the non-goals match `target.md`.
+C2: 0.940 — More than 20 spot-checked citations and both count commands (11 and 7 lines) hold. One supporting citation, `monthly-plans-guard.test.ts:21-28`, covers only the list of guarded files; the pattern that rejects plan copy is at lines 30-31.
+C3: 0.955 — Criteria give commands or expressions with exact results, and the plan says the new tests fail before the change. The guard's 8 matches in 7 files reproduce at `6372153`. The screenshot criterion checks only that the files exist, and the review-record and PR-body criteria name no checking command.
+C4: 0.990 — `git grep` finds no missing rendering file or pinning test. US-001 owns every source edit, US-002 depends on it, and unchanged sources and tests have stated reasons.
+C5: 0.950 — The plan adds no dependency, test framework or CI step, and it justifies `DocsLink`, the raw-link guard and the render-time rule with rejected alternatives. It also edits the unused `RegisterButton`, mainly to keep the guard free of exceptions.
+C6: 0.980 — All 4 operator decisions are recorded with the selected answers, and the tag rule and stories follow them. Only the build location and real prerequisites stay open. US-002 is written for the recommended option A before the operator has answered.
+C7: 0.800 — Each decision is easy to find, but the text is dense. The `llm.txt` treatment appears in three places, the Hand and build constraints repeat across US-002 and Open Questions, and the tag-check code repeats in the browser expressions.
+top_gaps:
+1. C7 — Repeated facts (the `llm.txt` exclusion, the Hand constraints, near-identical browser expressions) and very dense table cells slow a worker who has no session memory.
+2. C3 — The screenshot criterion proves only that the files exist, and the `manual-review.md` and PR-body criteria need a manual read instead of a command with one expected result.
+3. C2 — The citation for the plan-copy guard points to the file list, not to the pattern or assertion that rejects the copy.
+citation_errors: `src/config/monthly-plans-guard.test.ts:21-28` — partly wrong: the lines list the guarded files, and the rejecting pattern is at lines 30-31. No other error found in the citations checked.

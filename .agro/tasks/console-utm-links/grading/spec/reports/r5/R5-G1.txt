@@ -1,0 +1,15 @@
+grader: R5-G1
+score: 0.964
+C1: 0.980 — The page states the outcome, maps D1 to D8 to stories, and lists the non-goals. The non-goal on link text, style, and position appears only under "What changes". I found no contradiction with `target.md`.
+C2: 0.970 — I checked more than 20 file and line citations at `6372153` and in the committed evidence, and all are accurate. A few minor claims have no direct citation: the behavior of the built-in 404 page, and that docs synced from AGRO pass through the same hook.
+C3: 0.960 — `git grep` finds no missing render location. All 11 `ConsoleStartButton` callers, the FAQ data, the 7 Markdown links, the docs sidebar, and the legal links are listed. Untagged URLs have reasons, but the Console URLs in `pricing-copy.test.ts` and `analytics-events.test.ts` have no row.
+C4: 0.990 — All 4 decisions are recorded with answer, consequence, and rejected options. The page gives the four example values, separates the advisor decisions, states what the Console does today, and says the plan is not approved.
+C5: 0.950 — The page gives exact signatures, tag order, and query, fragment, and non-Console behavior, with a change for each location and a failure path for each stage. The D3, D4, D5, and sidebar check expressions are only in `prd.md`. The diagram's failure path for `ConsoleLink` and `DocsLink` describes normal pass-through, not a failure.
+C6: 1.000 — Four mocks show before and after `href` values for a shared link, a page button, a query link, and a fragment link. Each has a `PROPOSAL` label and its files.
+C7: 1.000 — Story IDs, titles, descriptions, criteria, files, and dependencies match `prd.json` exactly, and the criteria text matches `prd.md`. Both stories are in backlog.
+C8: 0.820 — Each decision is easy to find in one place, but the page is dense. The Hand wait, the `NEXT_PUBLIC_GA_ID` build value, and the before and after screenshots repeat across the open decision, Risks, Stage 2, and US-002.
+top_gaps:
+1. C8 — The Hand, `NEXT_PUBLIC_GA_ID`, and screenshot facts repeat across Scope, Risks, Stages, and the story criteria, and the contract and location cells are long.
+2. C5 — The verification expressions and browser states for US-002 are not on the page, and the `ConsoleLink` and `DocsLink` node names no real failure path.
+3. C3 — The untagged-URL table omits the test-file Console URLs (`src/config/pricing-copy.test.ts:164,197,275,531-533`, `src/lib/analytics-events.test.ts:10,64-75`), which the page mentions only as "existing tests".
+citation_errors: none

@@ -1,0 +1,14 @@
+grader: R3-G2
+score: 0.946
+C1: 0.980 — Each of D1 to D8 has at least one story or task criterion that names the D-ID, and the non-goals match `target.md`. The raw-link guard and the sidebar criteria carry no D-ID.
+C2: 0.970 — Over 25 citations and both `git grep` counts (11 start-button lines, 7 Markdown links) check out at `6372153`. The home-page prerender path `/index` is inferred from live-site output, not shown directly.
+C3: 0.910 — Almost every criterion names a command and one expected result, and the plan requires the new cases to fail first. The guard's "8 matches before the source change" cannot appear as written: the same test file imports functions that do not exist yet, so the file fails at load. The US-002 criteria also depend on the open build-location question.
+C4: 0.970 — `git grep` finds no missing render site or pinning test. US-001 owns every source file, and the US-002 dependency is stated. The `check-docs-drift` scan of `src` is not listed among the checks that read edited source.
+C5: 0.940 — The plan adds no dependency, test framework, or CI step. The guard, `DocsLink`, and the custom sidebar item each have a stated need, and alternatives are rejected with reasons. The edit to the unused `RegisterButton` and the before/after screenshots are small extras.
+C6: 0.960 — All 4 operator decisions are recorded with the selected answer, and the stories and tag rule follow them. The build location is correctly shown as open. The completed package install still sits under "prerequisites need action".
+C7: 0.800 — Each decision is in one place, but the Hand and build conditions recur across US-002, the Test Plan, the Open Questions, and the prerequisites. The long inline scripts repeat the tag and link logic.
+top_gaps:
+1. C3 — The guard's "8 matches in 7 files before the source change" is not observable while the test file imports missing exports. The plan needs a step order, such as adding the guard first or adding stubs. US-002 is also written only for option A of an open question.
+2. C7 — Hand availability and build-location facts repeat in several sections, and near-duplicate browser expressions lengthen the Test Plan.
+3. C5 — The edit to the unused `RegisterButton` and the screenshot pair go slightly beyond the smallest change.
+citation_errors: none

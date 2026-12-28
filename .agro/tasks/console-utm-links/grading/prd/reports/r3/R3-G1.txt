@@ -1,0 +1,14 @@
+grader: R3-G1
+score: 0.954
+C1: 0.985 — D1 to D8 are each named by at least one criterion that proves them, and the non-goals match `target.md`. D3's PR-body output is covered only by the plan-level criterion.
+C2: 0.960 — I checked more than 20 citations across source, tests, CI and evidence files, and all are accurate. A few minor library or prerender statements are inferred from live-site output rather than shown directly.
+C3: 0.930 — Nearly every criterion has a command or expression with one expected result, and the plan states the fail-before test. The weak points are US-002's `manual-review.md` and screenshot criteria, which check only that a record exists, and its criteria, which change if the operator does not choose option A.
+C4: 0.980 — `git grep` finds no missing render site or pinning test. US-001 owns every source file, US-002 depends on it, and the files left unedited have reasons. The other start-button callers are covered only by a grep count.
+C5: 0.950 — The plan adds no dependency, framework or CI step, and it gives reasons for rejecting the alternatives. The edit to the unused `RegisterButton` and the raw-link guard are justified extras, slightly beyond the minimum.
+C6: 0.970 — All 4 operator decisions are recorded with the selected answer and rejected options, and the stories and tag rule follow them. The one open question (where the build runs) is genuinely open, though US-002 is already written for the unconfirmed option A.
+C7: 0.820 — Each decision is easy to find, but the text is dense. The Hand's status appears in both the open question and the prerequisites, and the campaign and tag logic is restated in the interface table, the D3 script and the browser expressions.
+top_gaps:
+1. C3 — US-002's criteria are tied to the unapproved Hand option and would need rewriting under another answer. The screenshot and `manual-review.md` criteria prove only that a record exists.
+2. C7 — The tag rule and the Hand constraint are repeated across sections, and long table cells and inline scripts make the plan slow to read.
+3. C2 — Some library behavior and prerender path claims rest on inference from short excerpts and live-site output, not on a direct source citation.
+citation_errors: none

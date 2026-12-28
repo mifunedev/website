@@ -143,3 +143,30 @@ Owned write path: `prd.md`, `prd.json`, and `evidence/external.md`.
 Growth allowed: full expected URLs, the import check, and the open decision on the build source.
 Result: done in `97ee61b` and `9088b6b`. No skipped finding. The advisor inspected both diffs and accepted the fix.
 Words: 2302 → 2606. ste-check exit: 0.
+
+## Round 3 (rubric v2, scores only after STOP-CONVERGED)
+
+Artifact: `.agro/tasks/console-utm-links/prd.md@9088b6b`. Rubric: v2 at `d58c99e`.
+Personas: none
+Edits since the previous round: the correctness passes `97ee61b` and `9088b6b`
+Graders so far: 15
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.954 |
+| R3-G2 | 1 | 0.946 |
+| R3-G3 | 1 | 0.961 |
+
+n: 3 · mean: 0.954 · min: 0.946 · max: 0.961 · sd: 0.008 · mean_prev: 0.958 · sd_prev: 0.011 · spread: 0.011 · delta: -0.004 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.988 · C2 0.957 · C3 0.932 · C4 0.980 · C5 0.947 · C6 0.970 · C7 0.807
+First-gap counts: C3 2/3, C7 1/3
+Verified findings:
+
+- N1 (correctness) The guard cannot report 8 matches while the test file imports functions that do not exist. The file fails at load. An advisor fixture confirms this: `node --test` gives a SyntaxError and runs no case. The plan needs the order: guard first, then the rule cases.
+- N2 (citation) `src/config/monthly-plans-guard.test.ts:21-28` is the file list. The rejecting pattern is at 30-31.
+
+Rejected findings: "US-002 is written for option A before the answer" — the plan states this and says what a different answer changes.
+Rubric review: no learned criterion. v2 stays.
+Decision: stop: STOP-CONVERGED stays.

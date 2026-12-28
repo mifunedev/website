@@ -1,0 +1,15 @@
+grader: R5-G2
+score: 0.970
+C1: 0.990 — The outcome is stated, D1 to D8 each map to a story, and the non-goals are listed. Nothing contradicts `target.md`. The non-goal on link text, style, and position appears only under "What changes at a glance".
+C2: 0.970 — Every decision-bearing claim has a citation. More than 25 checked citations at `6372153`, in `inventory.md`, and in `external.md` are accurate. The page never gives the commit or full path of the `evidence/` files. The list of parts absent from the HTML omits the docs mobile sidebar.
+C3: 0.980 — `git grep` finds no missing location. The page covers the 11 start-button callers, FAQ data and answer-text rule, 7 Markdown links, docs sidebar, legal links, the unused register button, and the 404 page. Each untagged URL has a reason. The docs mobile sidebar is not named as a separate render of `layout.tsx:18`.
+C4: 0.985 — All 4 decisions are recorded with answer, consequence, and rejected options, plus example values for home, nested, blog, and docs pages. Advisor decisions are separate, Console behavior today is stated (F6), and plan approval is shown as open. The `DocsLink`/custom sidebar item and guard-test choices are not in the advisor table.
+C5: 0.950 — The page gives exact signatures, the tag rule and order, query, fragment, and non-Console behavior, stage failure paths, and a change for each location. The exact D3 to D5 checks and the import check are only in `prd.md`. The compare-table event edit is one short phrase.
+C6: 1.000 — Four mocks show before and after `href` values for a shared link, a page button, a query link, and a fragment link. Each has a `PROPOSAL` label and its files.
+C7: 1.000 — Story IDs, titles, criteria, files, and dependencies match `prd.md` and `prd.json`. Both stories are backlog and `passes` is false.
+C8: 0.850 — Each decision is in one place and no facts conflict. The Hand and build prerequisite, the `NEXT_PUBLIC_GA_ID` placeholder, the guard regex, and the sidebar and screenshot proof repeat across Scope, Design, and the story cards. Some table cells are dense.
+top_gaps:
+1. C8 — The Hand/build constraint, the GA placeholder, and the guard-test details repeat across Risks, the open decision, Contract, Stages, and the US-001 and US-002 criteria.
+2. C5 — The page points to `prd.md` for the exact D3, D4, D5, and sidebar checks and the import check. A worker cannot run stage 2 from the page alone.
+3. C2 — The `evidence/external.md`, `evidence/inventory.md`, and `operator-decisions.md` citations give no commit or full path. The "Three closed parts" list omits the docs mobile sidebar that D4 also covers.
+citation_errors: none
