@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "mifunedev/website",
   "branchName": "task/58-theme-script-test",
-  "description": "Unapproved draft. Test the pre-paint theme script: execute the emitted script in the node --test suite and prove that each assertion group can fail.",
+  "description": "Approved by the operator on 2026-12-28. Test the pre-paint theme script: execute the emitted script in the node --test suite and prove that each assertion group can fail.",
   "review": true,
   "userStories": [
     {

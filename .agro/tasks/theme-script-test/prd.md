@@ -1,6 +1,8 @@
 # PRD: Test the pre-paint theme script
 
-Status: DRAFT
+Status: APPROVED
+
+The operator approved this plan on 2026-12-28. The supervisor relayed the approval. The approval covers Phase 2 of this task only. The merge stays with the operator.
 
 ## User Stories
 
@@ -146,9 +148,11 @@ Every run of the emitted script in every group includes the completion check. Th
 
 ## Open Questions
 
-- OD-1: which runner does the test use? Item 1 of the issue says "Add vitest".
-  - A. `node:test` (recommended). The issue asks for vitest because the repository had no runner. The repository now has one, and CI runs it.
-  - B. vitest. Effect: one new development dependency, a lockfile change, a second runner next to 27 `node:test` files, and a second command in `npm test`. The operator then changes D1 to D8 of `target.md`.
+None.
+
+Decided by the operator on 2026-12-28:
+
+- OD-1: the test uses the built-in `node:test` runner (option A). Item 1 of the issue says "Add vitest", because the repository had no runner. The repository now has one, and CI runs it. The rejected option B was vitest. D1 to D8 of `target.md` stand unchanged.
 
 ## Acceptance Criteria
 
