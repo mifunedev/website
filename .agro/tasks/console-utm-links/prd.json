@@ -6,6 +6,7 @@
   "issue": 86,
   "pr": 193,
   "review": true,
+  "reviewed": "00eb65b01fb07a3156ad1677b060591306f04cd8",
   "userStories": [
     {
       "id": "US-001",
@@ -63,14 +64,15 @@
         "`.agro/tasks/console-utm-links/evidence/manual-review.md` holds each command and its output under its D-ID."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Advisor executed each check on the test machine at eddd16c, the PR head at that time. Later commits change only .agro/tasks. 1: HEAD equal. 2: npm ci exit 0; npm test exit 0, 4625 of 4625. 3: build exit 0 in 256 s; npm run start served port 3000. 4: 221 lines, then 0. 5: 76 pages, 221 links, 0 mismatches. 6: banner 1, FAQ on / 3, FAQ on /pricing 3, mobile menu 1, docs mobile sidebar 1; each 0 untagged. 7: three times true. 8: true on the build and on the live site. 9: both files exist and are byte-identical. 10: advisor read evidence/manual-review.md. No src edit came after 00eb65b, so the simplify and security checks needed no new run.",
       "dependsOn": [
         "US-001"
       ],
       "files": [
         ".agro/tasks/console-utm-links/evidence/"
-      ]
+      ],
+      "commit": "fa4bef3870c0783a11dc282950f5780eb94f6598"
     }
   ]
 }
