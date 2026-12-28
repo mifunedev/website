@@ -27,3 +27,17 @@ Verified findings:
 - C9: the page refers to rows B1 to B10 and to plan sections that it does not contain.
 Rejected findings: none
 Decision: continue
+
+Fix brief, round 1: rubric v1. Targets: C6, C4, C9, C5.
+Verified findings:
+1. C6, first mode: absent from the page. After hydration, the first mode is Automatic when `readAutoTheme()` returns a theme (`src/components/theme-provider.tsx:14-18`). Otherwise it is the stored choice that next-themes reads (L3): `light` or `dark`, and System for each other value, because the page script follows the device for each other value (`src/lib/time-of-day-theme.ts:48`).
+2. C6, `chooseMode` for Light, Dark, and System: absent from the page. Steps: call `setTheme(mode)` of next-themes, which writes the key (L1), then set the mode.
+3. C6, provider: `ThemeModeProvider({ children })` has no signature or place on the page. It renders inside `NextThemesProvider` and wraps `children`.
+4. C6, stop call: the page says "stops". The call is `stopImmediatePropagation()`, in a capture listener on `window`.
+5. C4, event with a new value for `theme-choice`: absent from the page. The listener sets the explicit mode by the rule of finding 1 and lets next-themes get the event, which then sets the theme (L2).
+6. C4, full storage clear in another tab: the event has a `null` key, and next-themes ignores it (L2). Each open tab keeps its mode until a reload, as next-themes does today. After the reload, no key exists, and the mode is Automatic.
+7. C5, `textValue="Automatic"` on the option: absent from the page. With it, the typeahead of the menu ignores the copy.
+8. C9, C1: rows B1 to B10 and the plan sections in the story criteria have no target on the page.
+9. C9: the at-a-glance list, the decisions, the stages, the component nodes, and the mock tables repeat facts.
+Owned write path: `.agro/tasks/automatic-theme-return/grading/spec/index.html`.
+Growth allowed: findings 1 to 7, because the page omits these facts. Finding 8, one compact check table, because references must resolve. No growth for finding 9, which removes text.
