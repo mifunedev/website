@@ -79,11 +79,11 @@ The advisor made these decisions. The numbers match `target.md`.
 
 | # | Decision | Selected | Reason | Rejected |
 |---|---|---|---|---|
-| 1 | Route | `/principles` | The site gives each company page a short top-level route: `/pricing`, `/services`, `/blog`, `/socials` (`src/app/sitemap.ts:18-42`) | A docs page under `/docs`: docs explain product use. A home page section: the text is too long |
+| 1 | Route | `/principles` | The site gives company pages short top-level routes: `/pricing`, `/services`, `/blog`, `/socials` (`src/app/sitemap.ts:18-42`) | A docs page under `/docs`: docs explain product use. A home page section: the text is too long |
 | 2 | Navigation | Footer, Product column | The column already holds secondary pages, such as `Compare providers` (`src/sections/FooterSection.tsx:53-57`) | The navigation bar: the bar has 6 entries already (`src/components/nav/TopNavBar.tsx:20-45`), and the page is not a purchase step. A new footer column: one link does not need one |
-| 3 | Discovery files | One entry in the sitemap and one in each `llm.txt` file | Each file lists the top-level pages (`src/app/sitemap.ts:10-47`, `scripts/generate-llm-txt.mjs:162-171`). The values equal the `/socials` entry | The full text in `llm.txt`: a third copy of the text |
-| 4 | Metadata | The fields of `/blog`: title, description, canonical, Open Graph, and Twitter, with the shared image (`src/app/blog/page.tsx:19-45`) | A page with its own `openGraph` and no `images` has no share image. `/pricing/compare` has this gap today (`src/app/pricing/compare/page.tsx:43-48`) | The short `/socials` form: a shared link then shows the title of the home page. Breadcrumb data: the page is top-level |
-| 5 | Source statement | Plain text that names the file and the repository, and states that the repository is private | The issue requires the source. A visitor who follows a link to a private repository gets HTTP 404 | A link: dead for each public visitor. No note: a reader then searches for a missing link |
+| 3 | Discovery files | One entry in the sitemap and one in each `llm.txt` file | Both lists hold main pages of the site (`src/app/sitemap.ts:10-47`, `scripts/generate-llm-txt.mjs:162-171`). The sitemap values equal the `/socials` entry (`src/app/sitemap.ts:41-46`) | The full text in `llm.txt`: a third copy of the text. No entry: search engines and agents then find the page only through the footer |
+| 4 | Metadata | The fields of `/blog`: title, description, canonical, Open Graph, and Twitter, with the shared image (`src/app/blog/page.tsx:19-45`) | A page with its own `openGraph` and no `images` has no share image. `/pricing/compare` has this gap today (`src/app/pricing/compare/page.tsx:43-48`) | The short `/socials` form has no `openGraph` (`src/app/socials/layout.tsx:4-11`): a shared link then shows the title of the home page (`src/app/layout.tsx:71-78`). Breadcrumb data: the page is top-level |
+| 5 | Source statement | Plain text that names the file and the repository, and states that the repository is private | The issue requires the source. The site links only to a repository that a visitor can open, such as `src/config/offerings.ts:3`, and has no link to the source repository. A link to a private repository gives HTTP 404 | A link: dead for each public visitor. No note: a reader then searches for a missing link |
 
 Exact values:
 
@@ -93,7 +93,7 @@ Exact values:
 - Source statement, under the introduction: `The canonical source is <code>docs/principles.md</code> in <code>mifunedev/agro-console</code>. That repository is private, so this page has no link to it.`
 - Each principle: one `<li>` of an `<ol>`, with an `h2` of the form `1. Harness-neutral` and a `<dl>`. The three `<dt>` labels are `Commitment`, `Rules out`, and `Test`.
 - Page shell and text classes: the first section of `src/app/pricing/compare/page.tsx:109-130`, without its buttons. Card classes: `src/app/services/page.tsx:221`.
-- Title: `Principles`. Open Graph and Twitter title: `Principles | Mifune`. Image `alt`: `Mifune principles`.
+- Title: `Principles`. Open Graph and Twitter title: `Principles | Mifune`. Open Graph `type`: `website`, `url`: `/principles`. Twitter `card`: `summary_large_image`. Image `alt`: `Mifune principles`.
 - Description: `The seven Mifune principles. Each principle has a commitment, a line that it rules out, and a test.`
 
 ## Test Plan (TDD)
@@ -156,7 +156,7 @@ Checks that read the private source. The advisor alone runs both, and neither co
 | Check | Input | Rule | Output |
 |---|---|---|---|
 | Source match (D1) | The source at the commit in `source-text.md`, through the field filter | The filter output equals `source-text.md` after its introduction | `PASS` or `FAIL` |
-| Privacy (D5) | The branch diff, the commit messages, the spec page, and the PR body | No sequence of 5 words from a private line occurs in the input, except a sequence that the permitted text or the public issue 87 also has | A count for each input, and `PASS` at 0. The source itself as input gives `FAIL`, which proves that the check detects private text |
+| Privacy (D5) | The branch diff, the commit messages, the spec page, and the PR body | No sequence of 5 words from a private line occurs in the input. A sequence that the permitted text or the public issue 87 also has is allowed | A count for each input, and `PASS` at 0. The source itself as input gives `FAIL`, which proves that the check detects private text |
 
 The privacy check runs before each push. The check cannot detect a paraphrase. The text boundary prevents a paraphrase, because no author, worker, or grader reads the private lines.
 
