@@ -47,4 +47,27 @@ npm error code E401
 npm error 401 Unauthorized - GET https://npm.pkg.github.com/@mifunedev%2fpricing
 $ command -v agent-browser
 (no output, exit 1)
+$ fumadocs-core 16.19.7 dist/link.js: external branch of Link
+5:function Link({ ref, href = "#", external = !!(href.match(/^\w+:/) || href.startsWith("//")), prefetch, children, ...props }) {
+6-	if (external) return /* @__PURE__ */ jsx("a", {
+7-		ref,
+8-		href,
+9-		rel: "noreferrer noopener",
+10-		target: "_blank",
+11-		...props,
+12-		children
+13-	});
+$ fumadocs-ui 16.19.7 dist/mdx.js: default link component
+6:import Link from "fumadocs-core/link";
+35:	a: Link,
+$ fumadocs-ui 16.19.7 dist/components/sidebar/base.js: SidebarItem icon
+193:		children: [icon ?? (props.external ? /* @__PURE__ */ jsx(ExternalLink, {}) : null), children]
+$ gh issue view 58 -R mifunedev/website --json state,title
+{"state":"OPEN","title":"The pre-paint theme script is pinned by nothing"}
+$ gh issue view 58 -R mifunedev/website --json body --jq .body | grep "Add vitest"
+1. Add vitest (nothing heavier — no jsdom needed; the existing verification ran fine under plain node with a stub DOM).
+$ git grep -n RegisterButton 6372153 -- src
+6372153:src/components/buttons/RegisterButton.tsx:4:interface RegisterButtonProps {
+6372153:src/components/buttons/RegisterButton.tsx:10:export default function RegisterButton({
+6372153:src/components/buttons/RegisterButton.tsx:14:}: RegisterButtonProps) {
 ```
