@@ -19,7 +19,7 @@ The node page has a **Connect** card. The card has one tile for each way to open
 
 A hand shows the **Terminal**, **Editor**, **Desktop**, **SSH**, and **VS Code** tiles.
 
-The [introduction](/docs) tells you what the Console is. Mifune reviews each new account, and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
+The [introduction](/docs) tells you what the Console is. A new account needs [access](/docs/console/getting-started#get-access), and manual snapshots are paid-only; read [Free tier](/docs/console/free-tier) and [Snapshots](/docs/console/snapshots).
 
 ## Use the Connect card
 

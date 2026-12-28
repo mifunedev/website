@@ -12,6 +12,7 @@ import { billingExamples } from "@/config/billing-scenarios";
 import {
   countWord,
   planBySpec,
+  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
 } from "@/config/cloud-pricing";
 import { consoleStartLink } from "@/config/pricing-copy";
@@ -80,7 +81,7 @@ const lookElsewhere: FitLine[] = [
     : []),
   {
     lead: `A short job under $${smallestPackUsd}`,
-    detail: `the smallest prepaid pack is $${smallestPackUsd}; unused credit stays in your wallet.`,
+    detail: `the smallest prepaid pack is $${smallestPackUsd}, or $${REVIEW_BYPASS_MIN_USD} to skip the access review; unused credit stays in your wallet.`,
   },
   ...(largerDisk.length > 0
     ? [

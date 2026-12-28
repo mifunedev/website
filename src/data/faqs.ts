@@ -46,10 +46,13 @@ import {
 import { monthlyPlansEnabled } from "../config/features.ts";
 import {
   ALL_IN_RATE_ESTIMATE_SENTENCE,
+  CHECKOUT_SENTENCE,
+  CREDIT_MINIMUM_SENTENCE,
   eightGbMonthEstimate,
   METERING_SENTENCE,
   monthlyCapTerms,
   PAYMENT_METHOD_SENTENCE,
+  REVIEW_BYPASS_SENTENCE,
   shortSessionExample,
 } from "../config/pricing-copy.ts";
 
@@ -96,7 +99,7 @@ export function buildFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "How do I start?",
-      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email support@mifune.dev for support.`,
+      answer: `Open console.mifune.dev to start free after a short review (no card): ${freeTierOffer}, with ${FREE_TIER_PAUSED_RETENTION_DAYS}-day paused retention. When free hours run out, add a payment method and buy credit from $${TOP_UP_AMOUNTS_USD[0]} (nodes from ${formatHourlyUsd(fullHourUsd(entryPlan))}/hr; manual snapshots are available on ${monthlyPlans ? "paid plans" : "Pay-As-You-Go"}). ${REVIEW_BYPASS_SENTENCE} Self-host via github.com/mifunedev/agro or mifune.dev/docs/agro/intro, or email support@mifune.dev for support.`,
     },
   ];
 }
@@ -167,7 +170,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
     },
     {
       question: "Do I need a card to start?",
-      answer: `Not for the free tier. Everyone joins through one short access review. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a card.`,
+      answer: `Not for the free tier. Apply through a short access review. Approved personal accounts get ${freeTierOffer}, $0 paused storage for up to ${FREE_TIER_PAUSED_RETENTION_DAYS} days, 2–60 minute idle auto-pause, and browser access. ${monthlyPlans ? "Monthly plans and Pay-As-You-Go packs require" : "Pay-As-You-Go packs require"} a payment method. ${REVIEW_BYPASS_SENTENCE} A declined or revoked account cannot skip the review.`,
     },
     {
       question: "Can my team try it first?",
@@ -182,7 +185,7 @@ export function buildPricingFaqs(monthlyPlans: boolean): Faq[] {
       question: monthlyPlans
         ? "How do monthly plans and Pay-As-You-Go work together?"
         : "How does Pay-As-You-Go credit work?",
-      answer: `${monthlyPlans ? `Monthly plans hold plan credit. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold PAYG credit that never expires. Usage spends plan credit first, then PAYG credit. Teams can also run on PAYG credit alone and share it across members and brains.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold prepaid credit that never expires, with no monthly commitment. Solo developers and teams buy the same packs, and an org shares its credit across members and brains.`} When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at current spend, org admins and billing managers get an email and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; with no top-up, running paid nodes pause.`,
+      answer: `${monthlyPlans ? `Monthly plans hold plan credit. Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold PAYG credit that never expires. Usage spends plan credit first, then PAYG credit. Teams can also run on PAYG credit alone and share it across members and brains.` : `Pay-As-You-Go packs (${formatTopUpAmounts(TOP_UP_AMOUNTS_USD)}) hold prepaid credit that never expires, with no monthly commitment. Solo developers and teams buy the same packs, and an org shares its credit across members and brains.`} ${CREDIT_MINIMUM_SENTENCE} ${CHECKOUT_SENTENCE} When the balance covers less than ${LOW_BALANCE_WARNING_HOURS} hours at current spend, org admins and billing managers get an email and the Console shows a banner. A negative balance starts a ${GRACE_WINDOW_HOURS}-hour grace window; with no top-up, running paid nodes pause.`,
     },
     {
       question: "What happens when my free hours run out?",

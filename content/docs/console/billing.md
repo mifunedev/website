@@ -14,7 +14,7 @@ A free node needs no card. For the free tier, read [Free tier](/docs/console/fre
 
 You fund a context with prepaid pay-as-you-go (PAYG) wallet packs. PAYG is the paid path for solo developers, small teams, agencies, and organizations.
 
-- **Packs**: $10, $25, $50, $75, $100, $250, or $500, with no monthly commitment.
+- **Packs**: $10, $25, $50, $75, $100, $250, or $500, with no monthly commitment. If your account has access to the Console, the minimum is $10. To skip the access review, the minimum is $25. For the two ways in, read [Get access](/docs/console/getting-started#get-access).
 - **Shared wallet**: an organization shares one wallet across its members and its brains.
 - **No expiry**: usage drains the wallet funds of the context. Wallet funds never expire.
 - **Included**: 3 free paused days per node each UTC calendar month, and manual snapshots.
@@ -129,6 +129,10 @@ A paid node needs a positive prepaid wallet balance. Before you create the first
 3. Select **Buy $** and the amount, for example **Buy $25**. The checkout page of Stripe opens.
 4. Enter the payment details and complete the checkout. The Console opens the **Billing** page again.
 5. Confirm that the **Credit** card shows the new wallet balance.
+
+The checkout adds no tax. You pay the listed amount.
+
+You can pay with a card, Apple Pay, Google Pay, or Link. The checkout shows Apple Pay and Google Pay only on supported devices.
 
 If you try to create a paid node with no wallet balance, the Console prompts you to fund the context.
 

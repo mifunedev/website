@@ -142,3 +142,16 @@ test("the pricing FAQ covers Always On vs PAYG break-even and intermittent use",
     }
   }
 });
+
+test("the FAQs state both ways in and both credit minimums", () => {
+  const bypass = "To skip the review, buy $25 or more of prepaid credit. This way includes no free hours.";
+  const answerTo = (list: typeof faqs, question: string) =>
+    list.find((faq) => faq.question === question)?.answer ?? "";
+  assert.ok(answerTo(faqs, "How do I start?").includes(bypass));
+  const card = answerTo(pricingFaqs, "Do I need a card to start?");
+  assert.ok(card.includes(bypass));
+  assert.match(card, /A declined or revoked account cannot skip the review\./);
+  const credit = answerTo(pricingFaqs, "How does Pay-As-You-Go credit work?");
+  assert.match(credit, /the smallest pack is \$10\. To skip the access review, the minimum is \$25\./);
+  assert.match(credit, /Checkout adds no tax: you pay the listed amount\./);
+});

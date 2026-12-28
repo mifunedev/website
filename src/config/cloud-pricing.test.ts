@@ -38,6 +38,7 @@ import {
   planBySpec,
   PLUS_PLAN_MONTHLY_USD,
   PRO_PLAN_MONTHLY_USD,
+  REVIEW_BYPASS_MIN_USD,
   TOP_UP_AMOUNTS_USD,
   type NodeSpec,
 } from "./cloud-pricing.ts";
@@ -218,4 +219,9 @@ test("Always On reservation pricing exports n4 and n8 monthly rates, pilot metad
   }
   assert.equal(alwaysOnBreakEvenHours(planBySpec("n4")), 556);
   assert.equal(alwaysOnBreakEvenHours(planBySpec("n8")), 517);
+});
+
+test("the minimum purchase that skips the access review is the $25 pack", () => {
+  assert.equal(REVIEW_BYPASS_MIN_USD, 25);
+  assert.ok(TOP_UP_AMOUNTS_USD.includes(REVIEW_BYPASS_MIN_USD));
 });
