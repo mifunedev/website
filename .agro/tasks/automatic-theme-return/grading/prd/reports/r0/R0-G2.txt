@@ -1,0 +1,14 @@
+grader: R0-G2
+score: 0.861
+C1: 0.720 — Every D-ID is named and has a criterion, and the non-goals match. Proof is partial for D1 (no return row with the device set to dark), D5 (no row reaches System by keyboard), and D9 (the docs control is tested only for the return from Dark, the reload, and the copy).
+C2: 0.940 — Every citation checked is accurate at `ba4e6d1`, and the library claims match L1 to L6. Small claims have no citation, such as the absence of a React test framework.
+C3: 0.820 — Most criteria are binary, the unit cases fail first, and the browser rows control the hour and the device preference. Some US-002 criteria defer to a table or to US-003, B8 lists no expected class or state per mode, and "annotated" screenshots need judgment.
+C4: 0.940 — File ownership, signatures, the four-mode state table, ordered return steps, legacy keys, second tab, blocked storage, and dependencies are all given. How the provider gets the stored choice for the first mode is left partly implicit.
+C5: 0.920 — The plan adds no dependency, test framework, or CI step, and it rejects alternatives with reasons. It gives no alternative for the docs switch, such as turning it off.
+C6: 0.930 — The operator decision is recorded and kept apart from eight reasoned advisor decisions, and no question is open. The docs switch replacement and the removal of all three keys are not listed as decisions.
+C7: 0.860 — The text is precise and each main decision is easy to find. The docs replacement, the three-key removal, and the second-tab behavior are each stated in more than one section.
+top_gaps:
+1. C1 — B1 to B7 and B10 all use a light device, so no row proves that a return applies the device-dark input (D1). No row reaches System by keyboard (D5), and the docs control has no row for D3, D5, or D6 (D9).
+2. C3 — B8 gives no expected class, key, or state for each mode. The US-002 criteria "follows the state table" and "Verify in browser" give no steps or observed values of their own.
+3. C4 — The plan does not say which value or call supplies the "stored choice that next-themes reads" to `ThemeModeProvider` for the first mode.
+citation_errors: none

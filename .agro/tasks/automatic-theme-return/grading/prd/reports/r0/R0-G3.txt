@@ -1,0 +1,14 @@
+grader: R0-G3
+score: 0.853
+C1: 0.820 — Every D-ID is named in at least one criterion and the non-goals match. Two are only partly proved: no row returns with the device set to dark (D1), and the docs control gets only the B2 steps, not D3, D5, D6 or the other start modes (D9).
+C2: 0.850 — All spot-checked source and library citations are accurate. Two claims the design relies on have no citation: a capture listener on `window` runs before the next-themes listener, and the menu typeahead uses `textValue`.
+C3: 0.790 — Most criteria are binary, the unit test is shown to fail first, and the browser rows fix the clock and the device preference. Exceptions: "The control follows the state table" has no steps, no row observes the Light state row, B8 gives no expected class or state per mode, US-002 defers its browser check to US-003, and "the Hand" is never identified.
+C4: 0.930 — Each file has one owner, and signatures, state table, ordered return steps, legacy keys, second tab, blocked storage and dependencies are all given. Minor flaw: the `git restore` step in US-001 also discards the worker's own source change if it is not yet committed, and the plan does not say to commit first.
+C5: 0.920 — No dependency, test framework or CI step is added, and larger and smaller alternatives are rejected with reasons. The docs sidebar change does not weigh the smaller option of removing the library switch.
+C6: 0.900 — The operator decision is recorded and kept apart from eight advisor decisions with reasons, and no question is open. The choices to replace the docs switch and to delete the legacy keys are explained elsewhere but are not in the decision list.
+C7: 0.800 — Dense and consistent, but the write-then-remove order and the second-tab behavior are each explained in several sections, and the summary comes after the stories that depend on it.
+top_gaps:
+1. C3 — The state-table criterion has no steps, the Light state row is never observed, B8 lacks expected class and state values per mode, and "the Hand" is not identified.
+2. C1 — No return is tested with the device set to dark (D1), and the docs sidebar control is not tested for a second tab, keyboard use, no flash, or a return from Light and System (D9).
+3. C2 — The claim that the capture listener receives the storage event before next-themes, on which decision 6 depends, has no citation or library excerpt; the `textValue` typeahead claim also has none.
+citation_errors: none

@@ -1,0 +1,14 @@
+grader: R0-G1
+score: 0.894
+C1: 0.850 — Every D-ID is named and has a criterion, and the non-goals match. Proof is partial for D1 (no return with a dark device in daytime), D4 (no row observes the Light state after load or selection), D5 (System is never reached by keyboard) and D9 (D3, D5 and D6 are not checked on `/docs`).
+C2: 0.930 — More than 10 citations checked at `ba4e6d1` and in `libraries.md` are accurate. The claim that the repository has no React test framework and the CI check name have no citation.
+C3: 0.850 — Unit cases fail first, and the browser rows control the hour and the device preference and give exact values. "The control follows the state table" names no procedure in US-002, B8 does not say how each mode is seeded or what text counts as a hydration error, and blocked storage has no check.
+C4: 0.950 — File ownership, signatures, the four-mode state table, ordered return steps, and the legacy, second-tab and blocked-storage behavior are all given, with story dependencies. The source of the first mode after hydration (`useTheme().theme` or a direct storage read) is left slightly implicit.
+C5: 0.930 — No dependency, test framework or CI step is added, the context has a stated need, and alternatives are rejected with reasons. No alternative is weighed for the docs sidebar control.
+C6: 0.950 — The operator decision is recorded and kept separate from eight advisor decisions with reasons, and nothing is left open. The choices to replace the docs switch and to clear all three keys are justified only outside the decision list.
+C7: 0.820 — The plan is dense but navigable. The return order, the removal-event handling and the absent-key rule are each repeated across Summary, Interface Integration Points, Storage and Architectural Decisions.
+top_gaps:
+1. C3 — The US-002 state-table criterion has no steps or observation of its own, B8 omits the seeding steps and the exact hydration-error match, and the blocked-storage behavior has no criterion.
+2. C1 — No browser row returns to Automatic with the device set to dark in daytime, observes the Light state row, reaches System by keyboard, or checks the second tab, keyboard and no-flash results on `/docs`.
+3. C7 — The return order and the removal-event rationale are stated in both Interface Integration Points and decisions 5 and 6, and the absent-key and reload facts recur in Summary and Storage.
+citation_errors: none
