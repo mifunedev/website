@@ -1,6 +1,6 @@
 # PRD: Public Mifune principles page
 
-Status: DRAFT. The operator approved the plan in advance. The build starts after the supervisor shows the plan to the operator.
+Status: built. The operator approved the plan in advance and saw it before the build.
 
 ## User Stories
 
@@ -195,3 +195,36 @@ US-002 holds the exact results for AC1 to AC3.
 - [ ] The PR body holds the output of AC1, AC2, and AC3 under each ID.
 
 ## Lessons
+
+### Findings of the reviews
+
+1. **A line of principle 2 and the offer of disposable hands need an operator decision.**
+   - Evidence: the independent code review compared two texts. The first is the "Rules out" line in `src/data/principles.ts`. The second is the offer in `src/data/faqs.ts:90` and `public/llm.txt`. A reader can see a contradiction.
+   - Outcome: dropped from this PR, because the issue requires the text verbatim. The operator decides if a text changes.
+2. **The simplify review and the security check found nothing to change.**
+   - Evidence: four independent reviews reported no finding. The diff adds no script, dependency, or secret.
+   - Outcome: dropped, because no action remains.
+
+### Findings of the plan
+
+3. **A graded plan can hold a criterion that fails on a correct page.**
+   - Evidence: US-002 counted all `h2` headings, but the footer has 4 more. Two graders found the error in the first prd round.
+   - Outcome: fixed in this PR.
+4. **The spec and the plan shared a false claim about the title of a shared link.**
+   - Evidence: three spec rounds accepted the claim, and one prd grader found the error.
+   - Outcome: fixed in this PR.
+
+### Findings of the process
+
+5. **A privacy check on whole files gives false alarms on older public text.**
+   - Evidence: the check fails on three files at the base commit and passes on the branch diff. One saved grader report omits two quoted titles of the website for the same reason.
+   - Outcome: fixed in this PR. The check reads the diff.
+6. **A click check must wait for the new URL.**
+   - Evidence: the first desktop run read the URL too early. The second run waited for the URL and passed. The first run also left a server process, and the advisor stopped the process.
+   - Outcome: fixed in this PR.
+7. **Guards denied five advisor commands.**
+   - Evidence: three commands named the registry settings file. One script read the process environment. One command named a user configuration folder. The advisor removed each part and used no workaround.
+   - Outcome: dropped, because the task needs none of these parts.
+8. **The run used `next.sh` without `--claim`.**
+   - Evidence: the stop hook of a claim starts an escalation after 3 blocks. The supervisor owns escalation in this run.
+   - Outcome: dropped, because the finding is a process observation.

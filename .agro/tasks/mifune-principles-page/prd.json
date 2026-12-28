@@ -50,15 +50,18 @@
         "`evidence/manual-review.md` holds each command, its exit code, and its output."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Advisor executed each check on the test machine at ec77b55, the PR head at that time. 1: executed: git rev-parse HEAD equals the PR head. 2: executed: npm ci exit 0, npm test exit 0 with 4659 of 4659, npm run lint exit 0 with 0 errors and 1 warning that the baseline also has. 3: executed: npm run build exit 0 in 303 s. 4: executed: page check exit 0, 28 of 28 fields, source statement true, source links 0. 5: executed: entry check exit 0, sitemap 1, footer true, canonical true, image true. 6: executed: 7 main h2 and no horizontal overflow at each viewport; the footer link opens /principles. The first desktop click read the URL too early, and the second run passed. 7: executed: evidence/manual-review.md inspected against the logs.",
       "dependsOn": [
         "US-001"
       ],
       "files": [
         ".agro/tasks/mifune-principles-page/evidence/"
-      ]
+      ],
+      "commit": "19f30e96eac5760f8682eed5406077abc7d9188d",
+      "rounds": 0
     }
   ],
-  "pr": 194
+  "pr": 194,
+  "reviewed": "ec77b55f68dc75861a25f91396c87d6fab81e49d"
 }
