@@ -4,6 +4,8 @@ Status: DRAFT
 
 ## User Stories
 
+The Hand is the paired remote test node. The Test Plan gives the browser method and each row B1 to B11.
+
 ### US-001: Put the rule copy and the key removal in the theme module
 
 **Description:** As a maintainer, I want the copy next to the rule so that the copy always gives the hours of the code.
@@ -12,7 +14,7 @@ Status: DRAFT
 
 - [ ] The worker adds the new cases to `src/lib/time-of-day-theme.test.ts` first. `node --test src/lib/time-of-day-theme.test.ts` then exits non-zero, because the module has no such export. After the source change, the command exits 0.
 - [ ] A case asserts that `AUTOMATIC_THEME_RULE` equals the literal copy in Interface Integration Points. (D7)
-- [ ] After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. `git restore src/lib/time-of-day-theme.ts` removes the edit. (D7)
+- [ ] The worker commits the source change. After a temporary edit of `DAY_START_HOUR` from `7` to `8`, that case fails, and the actual value contains `08:00`. After `git restore src/lib/time-of-day-theme.ts`, `git status --short src/lib` prints nothing. (D7)
 - [ ] A case seeds `theme-choice=dark`, `theme=dark`, and `theme-auto=light`, and calls `clearThemeChoice`. The case next runs the emitted script at hour 14 with OS light. The theme is `light`, the `data-theme-auto` attribute is present, and the script writes nothing. (D2)
 - [ ] `git diff origin/master...HEAD -- src/lib/time-of-day-theme.ts` has no removed line. (D8)
 
@@ -26,12 +28,12 @@ Status: DRAFT
 
 **Acceptance Criteria:**
 
-- [ ] The menu has four `menuitemradio` options in this order: Automatic, Light, Dark, System. The copy of US-001 shows below the Automatic label in each mode. (D7)
-- [ ] The control follows the state table in Architectural Decisions. (D4)
-- [ ] The docs sidebar renders `ModeToggle`. On `/docs`, `document.querySelectorAll("[data-theme-toggle]").length` is `0`. (D9)
+- [ ] In row B2, the menu has four `[role="menuitemradio"]` options in this order: Automatic, Light, Dark, System. The copy of US-001 is visible below the Automatic label before and after the return. (D7)
+- [ ] In row B2, the `aria-checked` value of each `[role="menuitemradio"]` and the text of the closed control equal the state table in Architectural Decisions. The Dark row applies before the return, and the Automatic row applies after it. (D4)
+- [ ] On `/docs`, the sidebar has one visible button with a text that starts with `Theme: `, and `document.querySelectorAll("[data-theme-toggle]").length` is `0`. (D9)
 - [ ] `git diff --name-only origin/master...HEAD -- . ':!.agro/tasks'` prints exactly the five files of US-001 and US-002. (D10)
 - [ ] `npm test`, `npm run lint`, and `npm run build` each exit 0 on the Hand. (D10)
-- [ ] Verify in browser using agent-browser skill. US-003 records the journey.
+- [ ] Verify in browser using agent-browser skill. On the Hand, row B2 gives the listed result. (D1, D4)
 
 **Files:** `src/components/theme-provider.tsx`, `src/components/mode-toggle.tsx`, `src/app/docs/layout.tsx`
 
@@ -44,8 +46,13 @@ Status: DRAFT
 **Acceptance Criteria:**
 
 - [ ] On the Hand, `git rev-parse HEAD` in the task clone equals the head commit of the branch, and `npm run build` exits 0. `npm run start` serves the output for the checks.
-- [ ] Verify in browser using agent-browser skill. Each row B1 to B10 of the Test Plan gives the listed result. (D1 to D9)
-- [ ] `evidence/manual-review.md` holds each command and its output under its row ID and D-ID. The file has 4 annotated screenshots: the open menu in Automatic mode, in Dark mode, at 414x896, and in the docs sidebar.
+- [ ] Verify in browser using agent-browser skill. On the Hand, each row B1 to B11 gives the listed result. (D1 to D9)
+- [ ] `evidence/manual-review.md` holds each command and its output under its row ID and D-ID.
+- [ ] `evidence/` has these 4 screenshots, and each one shows the listed facts:
+  - `B8-automatic.png`: a dark page, the open menu, the mark on Automatic, and the full copy.
+  - `B8-dark.png`: a dark page, the open menu, the mark on Dark, and the full copy.
+  - `B10-1280x720.png`: the docs sidebar, the open menu, and the full copy.
+  - `B10-414x896.png`: the open drawer, and the open menu with the full copy inside the viewport.
 
 **Files:** `.agro/tasks/automatic-theme-return/evidence/`
 
@@ -64,7 +71,7 @@ The comment on the issue is right that an absent `theme-choice` key is the autom
 
 The rule also has an input that the issue does not name. A device that prefers dark always gets dark (`src/lib/time-of-day-theme.ts:23-28,51`).
 
-Selected approach: a fourth radio option, Automatic, with the rule as its description. A small context in the theme provider holds the mode apart from the theme.
+Selected approach: decisions 1 to 4.
 
 ## Key Integration Points
 
@@ -76,7 +83,7 @@ Selected approach: a fourth radio option, Automatic, with the rule as its descri
 | `src/components/mode-toggle.tsx` | `THEME_OPTIONS` (15-19), `triggerLabel` (35-40), radio group (56-69) | The control |
 | `src/app/docs/layout.tsx` | `DocsLayout` props (16-33) | `themeSwitch={{ component: <ModeToggle /> }}` |
 
-The site has two kinds of theme control: `ModeToggle` and the docs switch. `git grep -nE "useTheme|<ModeToggle|<DocsLayout" ba4e6d1 -- src` lists each use. `src/components/nav/TopNavBar.tsx:146,151` renders `ModeToggle` two times and needs no edit. `src/components/ui/MermaidDiagram.tsx:76` reads `resolvedTheme` and needs no edit, because a return sets the next-themes state.
+The site has no theme control other than `ModeToggle` and the docs switch. `git grep -nE "useTheme|<ModeToggle|<DocsLayout" ba4e6d1 -- src` lists each use. `src/components/nav/TopNavBar.tsx:146,151` renders `ModeToggle` two times and needs no edit. `src/components/ui/MermaidDiagram.tsx:76` reads `resolvedTheme` and needs no edit, because a return sets the next-themes state.
 
 ## Interface Integration Points
 
@@ -93,7 +100,7 @@ The site has two kinds of theme control: `ModeToggle` and the docs switch. `git 
 **Value of `mode`.** `ThemeModeProvider` detects the end of hydration with `React.useSyncExternalStore` and a server value of `false`, the pattern of `src/components/mode-toggle.tsx:28-32`. Before hydration ends, `mode` is `undefined`. After hydration, `mode` is the last mode that `chooseMode` or the listener set. If neither set a mode, `mode` is the first mode:
 
 1. If `readAutoTheme()` returns a theme, the first mode is Automatic (`src/components/theme-provider.tsx:14-18`).
-2. Otherwise, the first mode comes from the stored choice that next-themes reads (L3). `light` gives Light, and `dark` gives Dark.
+2. Otherwise, the first mode comes from the stored choice, which is `theme` of `useTheme()` (L3). `light` gives Light, and `dark` gives Dark.
 3. Each other stored value gives System, because the page script follows the device for it (`src/lib/time-of-day-theme.ts:48`).
 
 **`chooseMode` with Light, Dark, or System.**
@@ -104,11 +111,11 @@ The site has two kinds of theme control: `ModeToggle` and the docs switch. `git 
 **`chooseMode("automatic")`, the return.** One event handler does these steps in order:
 
 1. Compute the theme with `resolveAutoTheme`. The hour is `new Date().getHours()`. The device preference is `window.matchMedia("(prefers-color-scheme: dark)").matches`.
-2. Call `setTheme` of next-themes with that theme. This call updates the page and writes `theme-choice` (L1).
+2. Call `setTheme` of next-themes with that theme.
 3. Call `clearThemeChoice(window.localStorage)`. One `try` block with an empty `catch` holds this call and the access to `window.localStorage`.
 4. Set the mode to Automatic.
 
-**Listener for other tabs.** `ThemeModeProvider` adds a capture listener for `storage` on `window`, which gets each event before next-themes. The listener writes nothing.
+**Listener for other tabs.** A `React.useEffect` of `ThemeModeProvider` adds a capture listener for `storage` on `window`, and its cleanup removes the listener. The browser runs capture listeners first, also at the target (L8). Thus this listener gets each event before next-themes, which listens without capture (L2).
 
 - `theme-choice` with a `null` new value: call `stopImmediatePropagation()` and set the mode to Automatic.
 - `theme-choice` with another value: set the mode by rules 2 and 3 of the first mode. Next-themes then gets the event and sets the theme (L2).
@@ -123,7 +130,7 @@ A return in one tab sends two events to each other tab. The write in step 2 give
 - The accessible name of the option is `Automatic`. The option has `aria-labelledby` with the ID of the label element.
 - The copy is the accessible description. The option has `aria-describedby` with the ID of the copy.
 - Each `ModeToggle` makes its IDs with `React.useId()`, because the navigation renders two controls.
-- The option sets `textValue="Automatic"`, so that the typeahead of the menu ignores the copy.
+- The option sets `textValue="Automatic"`, so that the typeahead of the menu ignores the copy (L7).
 - The copy uses the text color of the option. In the light theme, the muted color on the highlight has a contrast below 4.5:1 (`src/app/globals.css:150-151`).
 - The current theme in the name of the closed control is `resolvedTheme` of `useTheme()`, as today for System (`src/components/mode-toggle.tsx:26,38`).
 
@@ -134,9 +141,9 @@ A return in one tab sends two events to each other tab. The write in step 2 give
 
 ## Storage
 
-`localStorage`. No new key and no new value. Automatic mode stays the absence of `theme-choice`. A return removes the three keys of `clearThemeChoice`.
+`localStorage`. No new key and no new value.
 
-On the reload after a return, no key and no legacy key exist. The page script applies the rule and sets `data-theme-auto` (`src/lib/time-of-day-theme.ts:49-53`). Thus the first mode is Automatic.
+On the reload after a return, the page script applies the rule and sets `data-theme-auto` (`src/lib/time-of-day-theme.ts:49-53`). Thus the first mode is Automatic.
 
 If the browser blocks storage:
 
@@ -166,10 +173,14 @@ Advisor decisions:
    Before hydration ends, the menu checks no option, and the name stays `Toggle theme` (`src/components/mode-toggle.tsx:40`).
 3. **The copy is always in the menu.** A visitor can read the rule before a return.
 4. **The mode is React state in one context.** One context keeps the two navigation controls equal. The state also works when the browser blocks storage.
-5. **A return calls next-themes first and removes the keys second.** `setTheme` updates the page with no reload, but it also writes the key. Thus the removal comes after it.
-6. **The provider stops the removal event before next-themes gets it.** Otherwise, next-themes writes the key again (fact 2 of the Summary). The other tab already has the automatic theme from step 2 of the return. The listener has nothing to write, so two tabs cannot start a loop.
+5. **A return calls next-themes first and removes the keys second.** `setTheme` updates the page with no reload, but it also writes the key (L1).
+6. **The provider stops the removal event before next-themes gets it.** The reason is fact 2 of the Summary. The other tab already has the automatic theme from step 2 of the return. Thus the listener writes nothing, and two tabs cannot start a loop.
 7. **Selection of the checked Automatic option runs the return again.** The menu reports each selection (L4). The page then shows the theme for the current hour.
 8. **No replacement of next-themes.** A new provider removes the need for decision 6. The new provider must also repeat the code for System, for the transitions, and for the first state.
+9. **The site control replaces the docs switch.** The layout has an option for this (L6).
+   - Rejected: keep the switch. The switch gives no way back on the docs pages.
+   - Rejected: turn the switch off. The docs sidebar then has no theme control.
+10. **A return removes all three keys.** The reason is fact 1 of the Summary.
 
 ## Test Plan (TDD)
 
@@ -178,7 +189,15 @@ Advisor decisions:
 | `src/lib/time-of-day-theme.test.ts` | Literal copy, return with legacy keys | US-001, D2, D7 |
 | `src/lib/time-of-day-theme.test.ts` | S1 to S10 and the 48 rows, unchanged | D8 |
 
-The browser rows run on the Hand against `http://localhost:3000`. An init script (`agent-browser open --init-script <path>`) sets the hour with `Date.prototype.getHours = () => <hour>`. It also records each change of the theme class on `<html>` with its time. `agent-browser set media <light|dark>` sets the device preference. "Key" is `localStorage.getItem("theme-choice")`. "Auto" is the state row Automatic of decision 2.
+The browser rows run on the Hand against `http://localhost:3000`, at 1280x720 on `/` unless the row gives another value.
+
+- **Hour:** `agent-browser open --init-script <path>` registers a script that sets `Date.prototype.getHours = () => <hour>`. The script also records each change of the theme class on `<html>` with its `performance.now()` time.
+- **Device:** `agent-browser set media <light|dark>`.
+- **Hydration error:** a line of `agent-browser errors` or `agent-browser console` that matches `/hydrat|Minified React error #(418|423|425)/i`.
+- **Start:** `agent-browser eval` removes `theme-choice`, `theme`, and `theme-auto`. `agent-browser storage local set <key> <value>` writes each stored value of the row. `agent-browser reload` then loads the page. Light, Dark, and System are `light`, `dark`, and `system` in `theme-choice`. Automatic has no key.
+- **Key:** `localStorage.getItem("theme-choice")`.
+- **Class:** the theme class on `<html>`.
+- **State:** the `aria-checked` value of each `[role="menuitemradio"]` in the open menu, and the text of the closed control. Both equal the named row of the table in decision 2, and the current theme in the text equals the class. "Auto" is the row Automatic.
 
 | Row | Start | Steps | Result | D-ID |
 |---|---|---|---|---|
@@ -186,12 +205,13 @@ The browser rows run on the Hand against `http://localhost:3000`. An init script
 | B2 | Dark, hour 12, device light | Select Automatic | Key `null`, class `light`, Auto | D1, D4 |
 | B3 | System, hour 21, device light | Select Automatic | Key `null`, class `dark`, Auto | D1, D4 |
 | B4 | B1, B2, and B3, each after its result | Reload | The same key, class, and state as before the reload | D2 |
-| B5 | `theme=dark` and `theme-auto=light`, no key, hour 12, device light | Load, select Automatic, reload | After the load: key `dark`. After the reload: key `null`, class `light`, Auto | D2 |
-| B6 | Two tabs, Light, hour 21, device light | Select Automatic in tab 1. Read both tabs | Key `null` and Auto in both tabs, class `dark` in both tabs | D3 |
-| B7 | Automatic, hour 21, device light | Focus the control. Press Enter, then ArrowDown until Dark has the focus, then Enter. Open the menu again, press Home, then Enter | After the first Enter on an option: key `dark`, state row Dark. At the end: key `null`, Auto, and the focus is on the control | D4, D5 |
-| B8 | Each of the four modes, hour 21, device light | Load | No class change after `first-paint`. `agent-browser errors` and `agent-browser console` print no hydration error | D6 |
-| B9 | System, hour 21, device light | Set the device to dark, with no reload | Before: class `light`. After: class `dark`. Key `system`, state row System | D4, D8 |
-| B10 | `/docs`, Dark, hour 12, device light, at 1280x720 and at 414x896 with the sidebar open | Run the steps of B2, then a reload | The result of B2, before and after the reload. The menu shows the copy | D7, D9 |
+| B5 | `theme=dark` and `theme-auto=light`, no `theme-choice`, hour 12, device light | Read the key, select Automatic, reload | Before the selection: key `dark`. After the reload: key `null`, class `light`, Auto | D2 |
+| B6 | Two tabs, Light, hour 21, device light | Select Automatic in tab 1. Read both tabs | Key `null`, class `dark`, and Auto in both tabs | D3 |
+| B7 | Automatic, hour 21, device light | 1. Focus the control. Press Enter, Home, and ArrowDown three times. 2. Press Enter. 3. Press Enter, Home, and Enter | 1. From Home, the focus goes to Automatic, Light, Dark, and System in this order. 2. Key `system`, class `light`, state System. 3. `document.activeElement` is the control. Key `null`, class `dark`, Auto | D4, D5 |
+| B8 | Each of the four modes, hour 21, device light | Before the reload of the start, run `agent-browser errors --clear` and `agent-browser console --clear`. After it, read the page | Class: Automatic `dark`, Light `light`, Dark `dark`, System `light`. The state is the row of the mode, and the copy is visible. The last class change is not later than the `first-paint` entry of `performance.getEntriesByType("paint")`. No hydration error exists | D4, D6, D7 |
+| B9 | System, hour 21, device light | Set the device to dark, with no reload | Before: class `light`. After: class `dark`. Key `system` and state System, before and after | D4, D8 |
+| B10 | `/docs`, with the sidebar control | Run B1 to B8 and B11 at 1280x720. Run B2 at 414x896 with the drawer open | The result of each of these rows | D1 to D7, D9 |
+| B11 | Light, hour 12, device dark | Select Automatic | Key `null`, class `dark`, Auto | D1, D4 |
 
 Each heavy command on the Hand runs under `flock ~/heavy.lock`. The server and its browser rows are one locked job with an end.
 
@@ -206,7 +226,7 @@ Each heavy command on the Hand runs under `flock ~/heavy.lock`. The server and i
 - Grace windows, hysteresis, and smoothing of the 07:00/18:00 boundary.
 - A change of the automatic rule, a theme change at the boundary with no reload, and a change of the `System` option.
 - Measurement of how many visitors make a choice.
-- A React test framework. The repository has none, and rows B1 to B10 prove the components.
+- A React test framework. The repository has none, because `package.json:18` runs `node --test` only. Rows B1 to B11 prove the components.
 
 ## Open Questions
 
@@ -215,7 +235,7 @@ None.
 ## Acceptance Criteria
 
 - [ ] Each criterion of US-001 to US-003 passes when the advisor runs it. (D1 to D9)
-- [ ] The CI check `Test, lint, check, and build` is green on the head commit of the PR. (D10)
+- [ ] The CI check `Test, lint, check, and build` (`.github/workflows/ci.yml:17`) is green on the head commit of the PR. (D10)
 - [ ] The PR body holds the output for each of D1 to D10 under its ID.
 
 ## Lessons
