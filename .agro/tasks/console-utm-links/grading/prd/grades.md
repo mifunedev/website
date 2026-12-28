@@ -105,3 +105,5 @@ Fix brief, round 2: rubric v2. Targets: C3, C2, C7, C5.
 Verified findings: U1 to U7.
 Owned write path: `prd.md`, and new lines at the end of `evidence/external.md`.
 Growth allowed: U1, U2, U5.
+Result: U1 to U7 done in `acef300`. No skipped finding. The advisor inspected the diff and accepted the fix. The advisor also accepts the growth outside U1, U2, and U5, because the brief asked for that text (U3, U6, the full non-goals, and the first-build proof).
+Words: 1971 → 2302. ste-check exit: 0.
