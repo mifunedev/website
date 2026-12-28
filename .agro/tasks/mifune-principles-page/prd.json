@@ -44,7 +44,7 @@
         "In that checkout, `npm run build` exits 0 (D3).",
         "The page check in the Test Plan prints `28 of 28 fields, source statement true, source links 0` for `.next/server/app/principles.html` (D1, D2).",
         "The entry check in the Test Plan prints `sitemap 1, footer true, canonical true, image true`.",
-        "Verify in browser using agent-browser skill: at 1280x800 and at 390x844, `/principles` shows 7 `h2` headings, and `document.documentElement.scrollWidth <= innerWidth` is `true`. A click on the footer link `Principles` on `/` opens `/principles`. `evidence/` holds one full-page screenshot for each viewport.",
+        "Verify in browser using agent-browser skill: `npm start` (`package.json:12`) serves the build at `http://localhost:3000`. At 1280x800 and at 390x844 on `/principles`, `document.querySelectorAll(\"main h2\").length` is `7`, and `document.documentElement.scrollWidth <= innerWidth` is `true`. A click on the footer link `Principles` on `/` opens `/principles`. `evidence/` holds one full-page screenshot for each viewport.",
         "`evidence/manual-review.md` holds each command, its exit code, and its output."
       ],
       "priority": 2,

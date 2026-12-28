@@ -27,14 +27,14 @@ Status: DRAFT. The operator approved the plan in advance. The build starts after
 - [ ] In that checkout, `npm run build` exits 0 (D3).
 - [ ] The page check in the Test Plan prints `28 of 28 fields, source statement true, source links 0` for `.next/server/app/principles.html` (D1, D2).
 - [ ] The entry check in the Test Plan prints `sitemap 1, footer true, canonical true, image true`.
-- [ ] Verify in browser using agent-browser skill: at 1280x800 and at 390x844, `/principles` shows 7 `h2` headings, and `document.documentElement.scrollWidth <= innerWidth` is `true`. A click on the footer link `Principles` on `/` opens `/principles`. `evidence/` holds one full-page screenshot for each viewport.
+- [ ] Verify in browser using agent-browser skill: `npm start` (`package.json:12`) serves the build at `http://localhost:3000`. At 1280x800 and at 390x844 on `/principles`, `document.querySelectorAll("main h2").length` is `7`, and `document.documentElement.scrollWidth <= innerWidth` is `true`. A click on the footer link `Principles` on `/` opens `/principles`. `evidence/` holds one full-page screenshot for each viewport.
 - [ ] `evidence/manual-review.md` holds each command, its exit code, and its output.
 
 ## Summary
 
 mifune.dev has no principles page. `git grep -il principles ba4e6d1 -- src` prints nothing, so no route, data file, or link exists.
 
-The change adds one static route, `/principles`. A typed data file holds the text of `source-text.md`, and the page renders the data. The page gets one footer link, one sitemap entry, and one line in `llm.txt` and `llms.txt`.
+The change adds one static route, `/principles`, that renders a typed data file with the text of `source-text.md`. The page gets one footer link, one sitemap entry, and one line in each `llm.txt` file.
 
 The text boundary of `target.md` applies to each story: a worker copies text only from `source-text.md` and never opens the source.
 
@@ -43,7 +43,7 @@ The text boundary of `target.md` applies to each story: a worker copies text onl
 | File | Function(s) / Symbol(s) | Role |
 |---|---|---|
 | `src/data/principles.ts` (new) | `Principle`, `principles` | The 7 principles, in source order |
-| `src/data/principles.test.ts` (new) | One test case | Pins the 7 names and the three text fields |
+| `src/data/principles.test.ts` (new) | One test case | Checks the 7 names, the exact keys, and that each value is non-empty |
 | `src/app/principles/page.tsx` (new) | `metadata`, `PrinciplesPage` | The route |
 | `src/app/sitemap.ts:41-46` | `staticRoutes` | New entry after `/socials` |
 | `src/sections/FooterSection.tsx:58-65` | Product column | New link after `Brain & hands` |
@@ -54,36 +54,38 @@ The text boundary of `target.md` applies to each story: a worker copies text onl
 
 US-001 owns these 10 files. US-002 owns only `.agro/tasks/mifune-principles-page/evidence/`. US-002 depends on US-001.
 
-Three files list site routes or pin the footer and need no change:
+These files hold site routes, pin the footer, or scan `src`, and need no change:
 
 - `src/components/nav/TopNavBar.tsx:20-45`: decision 2 keeps the bar unchanged.
 - `src/config/monthly-plans-guard.test.ts:23`: the list covers pages with price copy. The principles page shows no price.
 - `src/config/pricing-copy.test.ts:539-542`: the assertions cover the legal links and the copyright line, and the change keeps both.
+- `scripts/check-docs-drift.mjs:7`: `check:docs-drift` scans `src` for retired terms, not for routes.
+- The other hits of `git grep -nE '/(services|socials|pricing)\b' ba4e6d1 -- src scripts`: none is a list of all pages. Most are import paths or links to one page, such as `src/sections/FAQSection.tsx:43` and `src/lib/schema.ts:118`.
 
 ## Interface Integration Points
 
 | Surface | Change Type | Description |
 |---|---|---|
-| `https://mifune.dev/principles` | New | Static page, HTTP 200. The URL returns HTTP 404 before the change |
+| `https://mifune.dev/principles` | New | Static page, HTTP 200. Before the change, the URL returns HTTP 404, because no route exists (the `git grep` in Summary) |
 | Footer on each page with `FooterSection` | Edit | Link `Principles` |
 | `/sitemap.xml` | Edit | One URL, `changeFrequency: "monthly"`, `priority: 0.5` |
 | `/llm.txt`, `/llms.txt` | Edit | `- Principles: https://mifune.dev/principles` |
 
 ## Storage
 
-N/A. The page is static, and the text is in `src/data/principles.ts`.
+N/A. The page is static.
 
 ## Architectural Decisions
 
-The advisor made these decisions. The numbers match `target.md`.
+The numbers match `target.md`.
 
 | # | Decision | Selected | Reason | Rejected |
 |---|---|---|---|---|
 | 1 | Route | `/principles` | The site gives company pages short top-level routes: `/pricing`, `/services`, `/blog`, `/socials` (`src/app/sitemap.ts:18-42`) | A docs page under `/docs`: docs explain product use. A home page section: the text is too long |
-| 2 | Navigation | Footer, Product column | The column already holds secondary pages, such as `Compare providers` (`src/sections/FooterSection.tsx:53-57`). The page describes the product. `/socials` lists outside accounts (`src/app/socials/page.tsx:8-33`), and its link is in the Engineering column (`src/sections/FooterSection.tsx:126-130`) | The navigation bar: the bar has 6 entries already (`src/components/nav/TopNavBar.tsx:20-45`), and the page is not a purchase step. A new footer column: one link does not need one |
-| 3 | Discovery files | One entry in the sitemap and one in each `llm.txt` file | Both lists hold content pages, such as `/services` (`src/app/sitemap.ts:10-47`, `scripts/generate-llm-txt.mjs:162-171`). The `llm.txt` list omits `/socials`, but the principles page has text for an agent to read. The sitemap values equal the `/socials` entry (`src/app/sitemap.ts:41-46`) | The full text in `llm.txt`: a third copy of the text. No entry: search engines and agents then find the page only through the footer |
-| 4 | Metadata | The fields of `/blog`: title, description, canonical, Open Graph, and Twitter, with the shared image (`src/app/blog/page.tsx:19-45`) | A page with its own `openGraph` and no `images` has no share image. `/pricing/compare` has this gap today (`src/app/pricing/compare/page.tsx:43-48`) | The short `/socials` form has no `openGraph` (`src/app/socials/layout.tsx:4-11`): a shared link then shows the title of the home page (`src/app/layout.tsx:71-78`). Breadcrumb data: the page is top-level |
-| 5 | Source statement | Plain text that names the file and the repository, and states that the repository is private | The issue requires the source. The site links only to a repository that a visitor can open, such as `src/config/offerings.ts:3`, and has no link to the source repository. A link to a private repository gives HTTP 404 | A link: dead for each public visitor. No note: a reader then searches for a missing link |
+| 2 | Navigation | Footer, Product column | The column already holds secondary pages, such as `Compare providers` (`src/sections/FooterSection.tsx:53-57`). The page describes the product | The navigation bar: the bar has 6 entries already (`src/components/nav/TopNavBar.tsx:20-45`), and the page is not a purchase step. A new footer column: one link does not need one |
+| 3 | Discovery files | One entry in the sitemap and one in each `llm.txt` file | Both lists hold content pages, such as `/services` (`src/app/sitemap.ts:10-47`, `scripts/generate-llm-txt.mjs:162-171`). The `llm.txt` list omits `/socials`, but the principles page has text for an agent to read. The sitemap values equal the `/socials` entry (`src/app/sitemap.ts:41-46`) | The full text in `llm.txt`: a third copy of the text. No entry: only the footer then leads to the page |
+| 4 | Metadata | The fields of `/blog`: title, description, canonical, Open Graph, and Twitter, with the shared image (`src/app/blog/page.tsx:19-45`) | A shared link then shows the title and description of this page, with an image. A page without its own `openGraph`, such as `/socials`, inherits `src/app/opengraph-image.png`. `/pricing/compare` sets `openGraph` without `images` (`src/app/pricing/compare/page.tsx:43-48`) and has no image: on 2026-12-28, `curl -s https://mifune.dev/pricing/compare \| grep -c og:image` printed `0` | The short `/socials` form has no `openGraph` (`src/app/socials/layout.tsx:4-11`): a shared link then shows the title of the home page (`src/app/layout.tsx:71-78`). Breadcrumb data: the page is top-level |
+| 5 | Source statement | Plain text that names the file and the repository, and states that the repository is private | The issue requires the source. The site links only to a repository that a visitor can open, such as `src/config/offerings.ts:3`, and has no link to the source repository: `git grep mifunedev/agro-console ba4e6d1 -- src scripts public posts` prints nothing. GitHub returns HTTP 404 for a private repository to a visitor without access (GitHub behavior) | A link: dead for each public visitor. No note: a reader then searches for a missing link |
 
 Exact values:
 
@@ -92,7 +94,7 @@ Exact values:
 - Introduction: `Seven commitments behind Mifune. Each one has a line that it rules out and a test.`
 - Source statement, under the introduction: `The canonical source is <code>docs/principles.md</code> in <code>mifunedev/agro-console</code>. That repository is private, so this page has no link to it.`
 - Each principle: one `<li>` of an `<ol>`, with an `h2` of the form `1. Harness-neutral` and a `<dl>`. The three `<dt>` labels are `Commitment`, `Rules out`, and `Test`.
-- Page shell and text classes: the first section of `src/app/pricing/compare/page.tsx:109-130`, without its buttons. Card classes: `src/app/services/page.tsx:221`.
+- Page shell: `TopNavBar` in `<header>`, then `<main>`, then `FooterSection` after `</main>`, as in `src/app/pricing/compare/page.tsx:110-117` and `:250-251`. Text classes: `src/app/pricing/compare/page.tsx:118-133`. Card classes: `src/app/services/page.tsx:221`.
 - Title: `Principles`. Open Graph and Twitter title: `Principles | Mifune`. Open Graph `type`: `website`, `url`: `/principles`. Twitter `card`: `summary_large_image`. Image: `/brand/mifune/og-1200x630.png` in `openGraph.images` (1200x630, `alt` `Mifune principles`) and in `twitter.images`.
 - Description, also for Open Graph and Twitter: `The seven Mifune principles. Each principle has a commitment, a line that it rules out, and a test.`
 
@@ -103,7 +105,7 @@ Exact values:
 | `src/data/principles.test.ts` | The 7 names equal the source order. Each entry has exactly the keys `commitment`, `name`, `rulesOut`, and `test`, and each value is a non-empty string | D1. A fifth field or an eighth principle fails the test |
 | `scripts/generate-llm-txt.test.mjs` | The Website case also requires `https://mifune.dev/principles` | Decision 3 |
 
-Run each check from the root of the checkout.
+Run each check from the root of the checkout. The data check proves the text before a build. The page check proves that the page renders the text.
 
 Data check (D1):
 
@@ -155,15 +157,14 @@ Checks that read the private source. The advisor alone runs both, and neither co
 
 | Check | Input | Rule | Output |
 |---|---|---|---|
-| Source match (D1) | The source at the commit in `source-text.md`, through the field filter | The filter output equals `source-text.md` after its introduction | `PASS` or `FAIL` |
-| Privacy (D5) | The branch diff, the commit messages, the spec page, and the PR body | No sequence of 5 words from a private line occurs in the input. The check allows a sequence that the permitted text or the public issue 87 also has | A count for each input, and `PASS` at 0. The source itself as input gives `FAIL`, which proves that the check detects private text |
+| Source match (D1) | The source at the commit in `source-text.md`, through the field filter. The filter keeps each heading number and name and each Commitment, Rules out, and Test text, joins wrapped lines, and drops all other lines | The filter output equals `source-text.md` after its introduction | `PASS` or `FAIL` |
+| Privacy (D5) | The branch diff, the commit messages, the spec page, and the PR body | No sequence of 5 words from a private line occurs in the input. The check allows a sequence that the permitted text or the public issue 87 also has | A count for each input, and `PASS` at 0. The source itself as input gives `FAIL`, which proves detection |
 
-The privacy check runs before each push. The check cannot detect a paraphrase. The text boundary prevents a paraphrase, because no author, worker, or grader reads the private lines.
+The privacy check runs before each push. The check cannot detect a paraphrase. The text boundary prevents one, because no author, worker, or grader reads the private lines.
 
 ## Design Principles
 
-- One copy of the text in the site: the data file. The page and the test read the data file.
-- The proof uses the built page, not the source code.
+- One copy of the text in the site: the data file. The page, the test, and the data check import this file. Inline page text does not permit that import.
 
 ## Out of Scope
 
@@ -178,14 +179,16 @@ The privacy check runs before each push. The check cannot detect a paraphrase. T
 
 None. Two prerequisites apply to US-002:
 
-- The test machine must have the package `@mifunedev/pricing` for `npm ci`, because `package.json` pins it from a private registry. If the machine has no access, the advisor seeds the npm cache from an existing install and copies no token.
+- The test machine must have the package `@mifunedev/pricing` for `npm ci`, because `package-lock.json:3122-3124` resolves it from a private registry. If the machine has no access, the advisor seeds the npm cache from an existing install and copies no token.
 - `agent-browser` must exist on the test machine. If `command -v agent-browser` prints nothing, the advisor runs `agro tool install agent-browser --yes` there.
 
 ## Acceptance Criteria
 
-- [ ] AC1: the page check on the built page prints `28 of 28 fields` (D1).
-- [ ] AC2: the same check prints `source statement true, source links 0` (D2).
-- [ ] AC3: `npm run build` exits 0 (D3).
+US-002 holds the exact results for AC1 to AC3.
+
+- [ ] AC1: the field count of the page check equals the US-002 result (D1).
+- [ ] AC2: the source statement and the link count of the page check equal the US-002 result (D2).
+- [ ] AC3: the build exit code equals the US-002 result (D3).
 - [ ] The PR check `Test, lint, check, and build` is green on the head commit (D4).
 - [ ] The source match and the privacy check each print `PASS` before each push and for the PR body (D1, D5).
 - [ ] The PR body holds the output of AC1, AC2, and AC3 under each ID.
