@@ -10,12 +10,12 @@ Status: DRAFT
 
 **Acceptance Criteria:**
 
-- [ ] The new cases in `src/lib/analytics-events.test.ts` fail before the source change. After the change, `node --test src/lib/analytics-events.test.ts` exits 0 (D1).
+- [ ] The worker adds the guard case to `src/lib/analytics-events.test.ts` first. The guard reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. `node --test src/lib/analytics-events.test.ts` then fails, and the guard reports 8 matches in 7 files.
+- [ ] The worker adds the rule cases second. The same command exits non-zero, because the functions do not exist. After the source change, the command exits 0 (D1), and the guard reports 0 matches.
 - [ ] The cases cover the three tags, `home` for `/` and for `/index`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).
 - [ ] Kept query: `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h` at `/pricing/compare` gives `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing-compare` (D1).
 - [ ] Kept fragment: `https://console.mifune.dev/legal/terms#charges-and-metering` at `/pricing` gives `https://console.mifune.dev/legal/terms?utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#charges-and-metering` (D1).
 - [ ] Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).
-- [ ] One case reads each `.tsx` file under `src` and fails on a match of `/<a\s(?:[^>]*\s)?href=\{OFFERING_URLS\.(cloud|terms|freeTierTerms|privacy|refunds)\}/`. The case reports 8 matches in 7 files before the source change and 0 after.
 - [ ] `git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).
 - [ ] `npm test` and `npm run lint` each exit 0 on this VM (D8).
 - [ ] The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7).
@@ -78,7 +78,7 @@ These sources hold a Console URL and need no edit:
 These tests read edited source and stay unchanged:
 
 - `src/config/pricing-copy.test.ts:539-542,547-550` needs `LEGAL_LINKS.map` and the copyright line in the footer. The test also needs one `{PRICE_CURRENCY_SENTENCE}` and both `<PolicyLinkAnchor link={...}` calls on the pricing page. The edits there change only `<a>` elements and imports.
-- `src/config/monthly-plans-guard.test.ts:21-28` rejects plan copy in the pricing page and in `CompareTable.tsx`. `scripts/check-pricing-drift.test.mjs:33` checks the dollar figures of the pricing page. The edits add neither.
+- `src/config/monthly-plans-guard.test.ts:21-31` rejects plan copy in the pricing page and in `CompareTable.tsx`. `scripts/check-pricing-drift.test.mjs:33` checks the dollar figures of the pricing page. The edits add neither.
 
 ## Interface Integration Points
 

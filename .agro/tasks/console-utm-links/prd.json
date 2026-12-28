@@ -11,12 +11,12 @@
       "title": "Tag each Console link with the campaign of its page",
       "description": "As the operator, I want each Console link to name its page so that the Console can attribute a visit to the website.",
       "acceptanceCriteria": [
-        "The new cases in `src/lib/analytics-events.test.ts` fail before the source change. After the change, `node --test src/lib/analytics-events.test.ts` exits 0 (D1).",
+        "The worker adds the guard case to `src/lib/analytics-events.test.ts` first. The guard reads each `.tsx` file under `src` and fails on a match of `/<a\\s(?:[^>]*\\s)?href=\\{OFFERING_URLS\\.(cloud|terms|freeTierTerms|privacy|refunds)\\}/`. `node --test src/lib/analytics-events.test.ts` then fails, and the guard reports 8 matches in 7 files.",
+        "The worker adds the rule cases second. The same command exits non-zero, because the functions do not exist. After the source change, the command exits 0 (D1), and the guard reports 0 matches.",
         "The cases cover the three tags, `home` for `/` and for `/index`, and `pricing-compare` for `/pricing/compare`. The cases also cover a kept query, a kept fragment, a replaced `utm_campaign`, and an unchanged relative, `mailto:`, non-Console, missing, and unparsable `href` (D1).",
         "Kept query: `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h` at `/pricing/compare` gives `https://console.mifune.dev/?src=compare&scenario=brain-4gb-730h&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing-compare` (D1).",
         "Kept fragment: `https://console.mifune.dev/legal/terms#charges-and-metering` at `/pricing` gives `https://console.mifune.dev/legal/terms?utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#charges-and-metering` (D1).",
         "Replaced `utm_campaign` in front of another value: `https://console.mifune.dev/?utm_campaign=old&src=compare` at `/pricing` gives `https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing` (D1).",
-        "One case reads each `.tsx` file under `src` and fails on a match of `/<a\\s(?:[^>]*\\s)?href=\\{OFFERING_URLS\\.(cloud|terms|freeTierTerms|privacy|refunds)\\}/`. The case reports 8 matches in 7 files before the source change and 0 after.",
         "`git diff --stat origin/master...HEAD -- content posts public scripts src/config src/lib/schema.ts package.json package-lock.json` prints nothing (D6).",
         "`npm test` and `npm run lint` each exit 0 on this VM (D8).",
         "The step `Build` of the PR check `Test, lint, check, and build` is green on the head commit of the draft PR (D7)."
