@@ -4,6 +4,7 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import { ExternalLink } from "lucide-react";
 import { DocsLink } from "@/components/ConsoleLink";
 import MifuneLockup from "@/components/brand/MifuneLockup";
+import { ModeToggle } from "@/components/mode-toggle";
 import { OFFERING_URLS } from "@/config/offerings";
 import { source } from "@/lib/source";
 
@@ -16,6 +17,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <DocsLayout
         tree={source.getPageTree()}
         nav={{ title: <MifuneLockup size={28} />, url: "/" }}
+        themeSwitch={{ component: <ModeToggle /> }}
         links={[
           { text: "Pricing", url: OFFERING_URLS.pricing },
           { text: "Support", url: OFFERING_URLS.support },
