@@ -204,7 +204,7 @@
     "mins": 45,
     "link": "#stage-4",
     "ac": [
-      "On the Hand, `git rev-parse HEAD` in the task clone equals the head commit of the branch, and `npm run build` exits 0. `npm run start` serves the output for the checks.",
+      "The PR body names the tested commit. On the Hand, `git rev-parse HEAD` in the task clone prints that commit, and `npm run build` exits 0. `git diff --name-only <tested commit> <PR head> -- . ':!.agro/tasks'` prints nothing. `npm run start` serves the output for the checks.",
       "Verify in browser using agent-browser skill. On the Hand, each row B1 to B13 gives the listed result. (D1 to D9)",
       "`evidence/manual-review.md` holds each command and its output under its row ID and D-ID.",
       "`evidence/` has these 4 screenshots, and each one shows the listed facts: `B8-automatic.png`: a dark page, the open menu, the mark on Automatic, and the full copy. `B8-dark.png`: a dark page, the open menu, the mark on Dark, and the full copy. `B10-1280x720.png`: the docs sidebar, the open menu, and the full copy. `B10-414x896.png`: the open drawer, and the open menu with the full copy inside the viewport."
