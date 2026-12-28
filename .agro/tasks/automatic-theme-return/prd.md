@@ -4,7 +4,7 @@ Status: DRAFT
 
 ## User Stories
 
-The Hand is the paired remote test node. The Test Plan gives the browser method and each row B1 to B13.
+The Hand is the paired remote test node. The commands of US-001 run in the worktree of the worker. The Test Plan gives the browser method and each row B1 to B13.
 
 ### US-001: Put the rule copy and the key removal in the theme module
 
@@ -71,7 +71,7 @@ The comment on the issue is right that an absent `theme-choice` key is the autom
 
 The rule also has an input that the issue does not name. A device that prefers dark always gets dark (`src/lib/time-of-day-theme.ts:23-28,51`).
 
-Selected approach: decisions 1 to 4.
+Selected approach: decisions 1 to 11.
 
 ## Key Integration Points
 
@@ -119,7 +119,7 @@ The site has no theme control other than `ModeToggle` and the docs switch. `git 
 - `theme-choice` with another value: set the mode by rules 2 and 3 of the first mode. Next-themes then gets the event and sets the theme (L2).
 - A `null` key, from a full storage clear: do nothing. Next-themes ignores this event (L2). The tab keeps its mode until a reload, and the mode is then Automatic.
 
-If step 2 of a return changes the stored value, each other tab gets that value first and has an explicit mode for a moment. If the value stays the same, the other tab gets no event for step 2 and already shows that theme. The removal in step 3 then gives Automatic.
+If step 2 of a return changes the stored value, each other tab gets that value first and has an explicit mode for a moment. If the value stays the same, the other tab gets no event for step 2 (L10) and already shows that theme. The removal in step 3 then gives Automatic.
 
 **Theme menu.**
 
@@ -174,7 +174,7 @@ Advisor decisions:
 5. **A return calls next-themes first and removes the keys second.** Only `setTheme` updates the page with no reload, and it also writes the key (L1).
 6. **The provider stops the removal event before next-themes gets it.** This prevents fact 2 of the Summary. The listener writes nothing, so two tabs cannot start a loop.
 7. **Selection of the checked Automatic option runs the return again.** The menu reports each selection (L4). The page then shows the theme for the current hour.
-8. **No replacement of next-themes.** A new provider removes the need for decision 6. The new provider must also repeat the code for System, for the transitions, and for the first state (L9, L3).
+8. **No replacement of next-themes.** A new provider removes the need for decision 6. The new provider must also repeat the code for System (L9), for the transitions (`src/app/layout.tsx:110`), and for the first state (L3).
 9. **The site control replaces the docs switch.** The layout has an option for this (L6).
    - Rejected: keep the switch. The switch gives no way back on the docs pages.
    - Rejected: turn the switch off. The docs sidebar then has no theme control.

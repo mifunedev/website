@@ -1,6 +1,6 @@
 # Library excerpts
 
-Each block in L1 to L7 and in L9 is a verbatim copy from the installed package. The installed version equals the version in `package-lock.json`. The block in L8 is a verbatim copy from a web standard.
+Each block in L1 to L7 and in L9 is a verbatim copy from the installed package. The installed version equals the version in `package-lock.json`. The blocks in L8 and L10 are verbatim copies from web standards.
 
 ## L1: next-themes 0.4.6, `setTheme` always writes the key
 
@@ -125,4 +125,35 @@ import { useTheme } from "next-themes";
 
 ```js
 A=t.useCallback(o=>{let r=E(o);y(r),c==="system"&&s&&!e&&S("system")},[c,e]);t.useEffect(()=>{let o=window.matchMedia(I);return o.addListener(A),A(o),()=>o.removeListener(A)},[A])
+```
+
+## L10: HTML standard, a web standard and not an installed package, `setItem` with an equal value
+
+`source` in the repository `whatwg/html` at commit `dfb63a41172a0a91253f9165cf6db69cd6a396ca`, lines 141724-141744 and 141755-141756. If the new value equals the stored value, the steps return before the broadcast. The broadcast sends the `storage` event to the other tabs.
+
+```html
+  <p>The <dfn method for="Storage"><code data-x="dom-Storage-setItem">setItem(<var>key</var>,
+  <var>value</var>)</code></dfn> method steps are:</p>
+
+  <ol>
+   <li><p>Let <var>oldValue</var> be null.</p></li>
+
+   <li><p>Let <var>reorder</var> be true.</p></li>
+
+   <li>
+    <p>If <span>this</span>'s <span data-x="concept-Storage-map">map</span>[<var>key</var>]
+    <span data-x="map exists">exists</span>:</p>
+
+    <ol>
+     <li><p>Set <var>oldValue</var> to <span>this</span>'s <span
+     data-x="concept-Storage-map">map</span>[<var>key</var>].</p></li>
+
+     <li><p>If <var>oldValue</var> <span>is</span> <var>value</var>, then return.</p></li>
+
+     <li><p>Set <var>reorder</var> to false.</p></li>
+    </ol>
+   </li>
+...
+   <li><p><span data-x="concept-Storage-broadcast">Broadcast</span> <span>this</span> with
+   <var>key</var>, <var>oldValue</var>, and <var>value</var>.</p></li>
 ```
