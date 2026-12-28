@@ -37,8 +37,8 @@ At `6372153` no Console link carries a UTM tag: 0 of 174 links over the 68 sitem
 One config object holds the Console URLs (`src/config/offerings.ts:2,10-14`), and each component writes a URL into its own `<a>` element.
 Shared parts such as the navigation render the same link on many pages (`src/components/nav/TopNavBar.tsx:134,221`), so only the render step knows the page.
 
-Selected approach: one client component, `ConsoleLink`, reads the page path and adds the three tags to a Console URL.
-Each place that renders a Console link uses the component.
+Selected approach: two client components, `ConsoleLink` and `DocsLink`, read the page path and apply one tag rule to a Console URL.
+Each place that renders a Console link uses one of the two components.
 
 The Console does not read or store UTM tags today, and issue 493 for its funnel plan has the state `NOT_PLANNED` (`evidence/external.md:6-9`).
 A report needs a separate Console change.
@@ -69,7 +69,7 @@ These sources hold a Console URL and need no edit:
 
 - `src/config/offerings.ts`, `src/config/pricing-copy.ts:533,538,705`, and `src/data/faqs.ts:99` are data for the components above. `src/config/pricing-copy.test.ts:164,197,275,531-533` pins the untagged values and stays valid.
 - `content/docs` and `posts` hold 7 Markdown links: `git grep -nE '\]\(https://console\.mifune\.dev' 6372153 -- content posts` prints 7 lines. The two renderers above tag them. The other Console URLs in those folders are inline code or a `curl` command.
-- `src/lib/schema.ts:81` is an identifier. `scripts/generate-llm-txt.mjs:111` and its two output files are plain text (open question 4).
+- `src/lib/schema.ts:81` is an identifier. `scripts/generate-llm-txt.mjs:111` and its two output files are plain text (operator decision 4).
 
 These tests read edited source and stay unchanged:
 
@@ -91,6 +91,15 @@ These tests read edited source and stay unchanged:
 N/A. The change stores nothing.
 
 ## Architectural Decisions
+
+Operator decisions (2026-12-28, `operator-decisions.md`):
+
+1. `utm_campaign` is the page path, with each `/` as `-`. Examples: `home`, `pricing-compare`, `blog-agro-getting-started`, `docs-console-connect`. A new page needs no work, and a renamed page starts a new value. Rejected: the site section, and a hand-written name for each page.
+2. Links in the navigation, the footer, and the consent banner carry the campaign of the page of the click. A report cannot separate a navigation click from a click in the page body. Rejected: fixed values such as `nav`, and a fourth tag, `utm_content`.
+3. Links to the Console legal pages carry the tags. The rule needs no exception. Rejected: legal links without tags.
+4. The Console URL in `llm.txt` and `llms.txt` stays unchanged. A visit from an AI assistant stays unattributed. Rejected: tags with `utm_campaign=llms-txt`.
+
+Advisor decisions:
 
 - Tag at render time. A click listener would leave the tags out of the HTML and out of a copied link. A campaign argument would need an edit on each page. One fixed URL in `src/config/offerings.ts` cannot name the page, and D6 forbids the edit.
 - Put the rule in `src/lib/analytics-events.ts`. Its test file is already in the `npm test` list (`package.json:18`), so `package.json` stays unchanged. Open issue 58 proposes vitest (`evidence/external.md:65-68`), so the plan expects another edit of that file. That edit is not certain.
@@ -168,29 +177,13 @@ Sidebar expression. The item `Blog` has the library classes, and `size-4` gives 
 
 ## Open Questions
 
-Each question needs an operator answer. The stories assume option A.
+No design question is open. The operator must still approve the plan.
 
-1. How does a page get its `utm_campaign` value?
-   - A (recommended): the page path, with each `/` as `-`. Examples: `home`, `pricing-compare`, `blog-agro-getting-started`, `docs-console-connect`. A new page needs no work.
-   - B: the site section, such as `blog`. No report can then compare two posts.
-   - C: a hand-written name for each page. Each new page then needs an entry.
-   - B or C changes `consoleCampaign` in US-001, and D1 and D3.
-2. Which campaign do links in the navigation, the footer, and the consent banner carry?
-   - A (recommended): the campaign of the page where the visitor clicks. The issue asks for a value for the page.
-   - B: fixed values `nav`, `footer`, and `consent`. A report then loses the page.
-   - C: option A plus `utm_content` for the position. The issue does not ask for a fourth tag.
-   - B changes US-001 and D3. C changes US-001, D1, D2, and the `utm_content` non-goal.
-3. Do links to the Console legal pages carry the tags?
-   - A (recommended): yes. The issue says each link.
-   - B: no. The rule then needs an exception. B changes US-001 and D2 to D5.
-4. Does the plain-text Console URL in `llm.txt` and `llms.txt` carry the tags?
-   - A (recommended): no. The URL is text for a machine reader, and `utm_medium=website` would label an AI visit as a website click.
-   - B: yes, with `utm_campaign=llms-txt`. B changes US-001, which then owns the generator and both files, and D6.
+These prerequisites need action:
 
-Two prerequisites need action before the first story:
-
-- `npm ci` needs `NODE_AUTH_TOKEN` with `read:packages`. This VM gets HTTP 401 for `@mifunedev/pricing` (`evidence/external.md:45-47`). The operator supplies the token.
+- Packages, before US-001: the operator runs `npm ci` in the main website clone. No worker runs `npm ci` or `npm install`. No lint or build runs before the supervisor confirms the install. The HTTP 401 in `evidence/external.md:45-47` is the state before the operator renewed the sign-in. The worktree is inside that clone, so Node finds the packages in the parent folder. The advisor confirms the package path with one import check before US-001 starts.
 - US-002 needs `agent-browser` (`evidence/external.md:48-49`). The advisor runs `agro tool install agent-browser --yes` after approval.
+- No work uses the Hand `glad-rain-1ietk4` until the supervisor relays that the Hand is free.
 
 ## Acceptance Criteria
 
