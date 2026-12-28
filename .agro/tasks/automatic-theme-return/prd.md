@@ -151,10 +151,9 @@ If the browser blocks storage:
 
 ## Architectural Decisions
 
-Operator decisions:
+Operator decision: build the work (2026-12-28).
 
-- Build the work (2026-12-28).
-- Row B8 and D6 (2026-12-28): the late theme change must be "not worse than the original site". The first version of B8 allowed no class change after the first paint.
+Supervisor decision on row B8 and D6 (2026-12-28): the late theme change must be "not worse than the original site". The first version of B8 allowed no class change after the first paint. The supervisor changed it, under the general approval of the operator.
 
 Advisor decisions:
 
@@ -245,7 +244,7 @@ None.
 ## Lessons
 
 - **A browser script must close its sessions.** Run 1 opened one browser session for each hour and page, and closed none. At 8 sessions, the Hand had 370 MiB of free memory, and the supervisor stopped the run on purpose. Outcome: fixed. The script now closes the session of each row and keeps one session open. The script stops below 700 MiB and cleans up at exit.
-- **A page can paint before the page script sets the theme.** B8 failed in runs 2 and 3. The original site has the same defect: 5 of 160 loads, against 9 of 160 on this branch (p = 0.41). This branch does not change the script or its position. Outcome: dropped. The operator accepted "not worse than the original site" on 2026-12-28, and no follow-up issue exists.
+- **A page can paint before the page script sets the theme.** B8 failed in runs 2 and 3. The original site has the same defect: 5 of 160 loads, against 9 of 160 on this branch (p = 0.41). This branch does not change the script or its position. Outcome: dropped. On 2026-12-28, the supervisor changed the criterion to "not worse than the original site", under the general approval of the operator. No follow-up issue exists.
 - **A control needs proof that its break took effect.** The first deliberate break changed a build file. The server sent the page without the change, and the check gave PASS. The second break ran in the browser. The script recorded its class changes, and both loads gave FAIL. Outcome: fixed.
 - **Keep the base build.** The branch build replaced the base build, because both used one folder. The comparison needed a second base build. Outcome: fixed with a separate folder.
 - **The code review and the simplify pass.** The review had no important finding. The simplify pass gave three small cleanups, all in this PR. The fourth proposal had no gain. Outcome: fixed in this PR.

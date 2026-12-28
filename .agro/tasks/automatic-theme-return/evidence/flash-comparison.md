@@ -1,6 +1,6 @@
 # Row B8 on the original site and on this branch
 
-Operator decision of 2026-12-28: compare the late theme change of row B8 on both builds with one method.
+Supervisor decision of 2026-12-28, under the general approval of the operator: compare the late theme change of row B8 on both builds with one method.
 
 | Build | Commit |
 |---|---|

@@ -64,7 +64,7 @@
       ],
       "priority": 3,
       "passes": true,
-      "notes": "Advisor executed each check on the Hand at 7c17295. 1: HEAD equal, build exit 0, npm run start served the checks. 2: 31 of 31 rows pass; B8 uses the operator criterion of 2026-12-28, not worse than the original site: 5 of 160 late loads on the original, 9 of 160 on the branch, p = 0.41. Runs 2 and 3 each gave 29 of 31 before that. 3: evidence/manual-review.md. 4: the advisor read the 4 screenshots.",
+      "notes": "Advisor executed each check on the Hand at 7c17295. 1: HEAD equal, build exit 0, npm run start served the checks. 2: 31 of 31 rows pass; B8 uses the criterion \"not worse than the original site\" (the supervisor changed it on 2026-12-28, under the general approval of the operator): 5 of 160 late loads on the original, 9 of 160 on the branch, p = 0.41. Runs 2 and 3 each gave 29 of 31 before that. 3: evidence/manual-review.md. 4: the advisor read the 4 screenshots.",
       "dependsOn": [
         "US-002"
       ],

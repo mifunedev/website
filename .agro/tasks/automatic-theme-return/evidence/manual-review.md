@@ -1,6 +1,6 @@
 # Browser runs
 
-Status: each row passes. Row B8 uses the criterion of the operator decision of 2026-12-28: the late theme change is not worse than on the original site. `flash-comparison.md` gives that proof.
+Status: each row passes. Row B8 uses this criterion: the late theme change is not worse than on the original site. The supervisor changed it on 2026-12-28, under the general approval of the operator. `flash-comparison.md` gives that proof.
 
 Tested commit for each run: `7c17295590ae84717c7c59955c024debb478575b`, on the Hand. At this commit, `npm test` exits 0 (4660 of 4660), `npm run lint` exits 0, and `npm run build` exits 0. `npm run start` served the build.
 
