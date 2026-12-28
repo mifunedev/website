@@ -3,12 +3,12 @@ import {
   readAnalyticsConsent,
   type ConsentStorage,
 } from "./analytics-consent.ts";
+import { OFFERING_URLS } from "../config/offerings.ts";
 
 export const CHECKOUT_SOURCE = "compare";
 export const SCENARIO_PARAM_PATTERN = /^[a-z0-9-]+$/;
 
-const CONSOLE_HOST = "console.mifune.dev";
-const PAGE_TAG_NAMES = ["utm_source", "utm_medium", "utm_campaign"];
+const CONSOLE_HOST = new URL(OFFERING_URLS.cloud).host;
 
 export type AnalyticsEventParams = {
   comparison_view: { scenario_id: string };
@@ -86,11 +86,6 @@ function parseUrl(href: string): URL | null {
   }
 }
 
-function isPageTag(parameter: string): boolean {
-  const [name] = new URLSearchParams(parameter).keys();
-  return PAGE_TAG_NAMES.includes(name);
-}
-
 export function consoleLinkUrl(
   href: string | undefined,
   pathname: string,
@@ -99,18 +94,14 @@ export function consoleLinkUrl(
   const url = parseUrl(href);
   if (url?.host !== CONSOLE_HOST) return href;
 
-  const [, query = "", fragment = ""] =
-    /^[^?#]*(?:\?([^#]*))?(#[^]*)?$/.exec(href) ?? [];
-  const kept = query
-    .split("&")
-    .filter((parameter) => parameter !== "" && !isPageTag(parameter));
-  url.search = "";
-  url.hash = "";
-  const parameters = [
-    ...kept,
-    "utm_source=mifune.dev",
-    "utm_medium=website",
-    `utm_campaign=${consoleCampaign(pathname)}`,
-  ];
-  return `${url.href}?${parameters.join("&")}${fragment}`;
+  const tags = {
+    utm_source: "mifune.dev",
+    utm_medium: "website",
+    utm_campaign: consoleCampaign(pathname),
+  };
+  for (const [name, value] of Object.entries(tags)) {
+    url.searchParams.delete(name);
+    url.searchParams.append(name, value);
+  }
+  return url.href;
 }

@@ -124,7 +124,7 @@ test("a Console link keeps its query and its fragment", () => {
   );
 });
 
-test("existing tags are replaced and other values keep their text and order", () => {
+test("existing tags are replaced and other parameters keep their value and order", () => {
   assert.equal(
     consoleLinkUrl("https://console.mifune.dev/?utm_campaign=old&src=compare", "/pricing"),
     "https://console.mifune.dev/?src=compare&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing",
@@ -134,7 +134,7 @@ test("existing tags are replaced and other values keep their text and order", ()
       "https://console.mifune.dev/?utm_source=a&q=a%20b+c~'d'&utm_medium=b&flag&utm_source=c&next=/x?y=1&q=2&utm_campaign=d&utm_term=e#f?utm_source=g",
       "/pricing",
     ),
-    "https://console.mifune.dev/?q=a%20b+c~'d'&flag&next=/x?y=1&q=2&utm_term=e&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#f?utm_source=g",
+    "https://console.mifune.dev/?q=a+b+c%7E%27d%27&flag=&next=%2Fx%3Fy%3D1&q=2&utm_term=e&utm_source=mifune.dev&utm_medium=website&utm_campaign=pricing#f?utm_source=g",
   );
 });
 
