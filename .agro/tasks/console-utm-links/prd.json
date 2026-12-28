@@ -4,6 +4,7 @@
   "branchName": "feat/86-console-utm-links",
   "description": "Approved by the operator on 2026-12-28 with build location option A, the Hand glad-rain-1ietk4 after its release. UTM tags on each link into the Console: two link components add utm_source, utm_medium, and a utm_campaign value for the page.",
   "issue": 86,
+  "pr": 193,
   "review": true,
   "userStories": [
     {
