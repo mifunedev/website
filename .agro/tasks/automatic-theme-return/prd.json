@@ -41,7 +41,7 @@
       ],
       "priority": 2,
       "passes": false,
-      "notes": "",
+      "notes": "Not accepted while US-003 is blocked. Results at 7c17295 on the Hand: npm test 4660 of 4660, lint 0, build 0; exactly the five files; row B2 passes at both sizes in runs 2 and 3; the /docs control check passes.",
       "dependsOn": [
         "US-001"
       ],
@@ -63,7 +63,7 @@
       ],
       "priority": 3,
       "passes": false,
-      "notes": "",
+      "notes": "Blocked: B8 failed in runs 2 and 3. evidence/manual-review.md has each failure and each load of run 3.",
       "dependsOn": [
         "US-002"
       ],
@@ -71,5 +71,6 @@
         ".agro/tasks/automatic-theme-return/evidence/"
       ]
     }
-  ]
+  ],
+  "blocked": "US-003: row B8 (D6, no theme flash) failed in two full runs: on 3 loads the theme class changed after the first paint, by 1 ms, 8.8 ms, and 114 ms. The supervisor must decide the next step."
 }

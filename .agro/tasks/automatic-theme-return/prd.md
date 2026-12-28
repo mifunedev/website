@@ -240,3 +240,7 @@ None.
 - [ ] The PR body holds the output for each of D1 to D10 under its ID.
 
 ## Lessons
+
+- **A browser script must close its sessions.** Run 1 opened one browser session for each hour and page, and closed none. At 8 sessions, the Hand had 370 MiB of free memory, and the run was stopped on purpose. Outcome: fixed. The script now closes the session of each row, keeps one session open, stops below 700 MiB, and cleans up at exit.
+- **A page can paint before the page script sets the theme.** Row B8 failed in runs 2 and 3. This branch does not change the script or its position. No base build ran with this method, so it is not known whether `origin/master` has the same flash. Outcome: open, blocked for a supervisor decision.
+- **A control needs proof that its break took effect.** The deliberate break for B8 gave PASS, but each load recorded only one class change. Outcome: open. The control is void, and B8 has no valid control.
