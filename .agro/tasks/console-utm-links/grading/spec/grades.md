@@ -120,3 +120,31 @@ Owned write path: `console-utm-links/index.html` in the pages worktree.
 Growth allowed: Z3 markup, Z5 rows, Z6 D-IDs. Cut Z1 repetition.
 Result: Z1 to Z6 done in pages commit `a9cc543`. No skipped finding. The worker corrected the advisor citation of Z5 to `src/lib/schema.ts:193-201`; the file has 203 lines. The advisor inspected the diff and accepted the fix.
 Words: 5304 → 5436. The growth is the Z3 panel, the Z5 rows, and the Z6 effects. ste-check exit: not applicable (HTML).
+
+## Round 3 (rubric v1)
+
+Artifact: `console-utm-links/index.html@a9cc543`. Rubric: v1 at `32adf3a`. External evidence: `de8c275`.
+Personas: none
+Edits since the previous round: fix round 3 (Z1 to Z6)
+Graders so far: 12
+
+| Grader | Batch | Total |
+| --- | --- | ---: |
+| R3-G1 | 1 | 0.960 |
+| R3-G2 | 1 | 0.961 |
+| R3-G3 | 1 | 0.969 |
+
+n: 3 · mean: 0.963 · min: 0.960 · max: 0.969 · sd: 0.005 · mean_prev: 0.958 · sd_prev: 0.005 · spread: 0.005 · delta: 0.005 · decision: stop
+
+Arithmetic check: all ok
+Mean per criterion: C1 0.972 · C2 0.960 · C3 0.982 · C4 0.975 · C5 0.943 · C6 1.000 · C7 0.993 · C8 0.860
+First-gap counts: C8 3/3
+Top gaps: C8 (0.010), C5 (0.008), C2 (0.006)
+Verified findings:
+
+- Q1 The change cell "Same" of the harness overview row follows the 404 row, so its meaning is wrong for a reader. It must name the replacement.
+- Q2 The page does not state that `ConsoleLink` passes `ref` through. The mobile menu link sits in `DropdownMenuItem asChild` — `src/components/nav/TopNavBar.tsx:219-221`.
+
+Rejected findings: "The 50-character maximum covers only posts" — the sitemap paths of the live crawl give no longer name; the longest docs name has 36 characters.
+Rubric review: no learned criterion. v1 stays.
+Decision: stop: STOP-CONVERGED. Q1, Q2, and X3 go through the correctness channel after the final `prd.md`.

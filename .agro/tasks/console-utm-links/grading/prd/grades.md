@@ -35,3 +35,8 @@ Verified findings:
 Rejected findings: "Lessons is empty" — `/prd` requires an empty Lessons body before Close.
 Rubric review: no learned criterion. Each gap maps to a current criterion, so v1 stays.
 Decision: continue. The supervisor paused new rounds for a context compaction, so no fix worker started.
+
+Fix brief, round 1: rubric v1. Targets: C3, C4, C2, C6, C5, C7.
+Verified findings: W1 to W10, and four design changes of the converged spec page `a9cc543`: `DocsLink` on the library link, the `consoleLinkUrl` signature, the wider guard pattern, and the `NEXT_PUBLIC_GA_ID` placeholder.
+Owned write path: `.agro/tasks/console-utm-links/prd.md`.
+Growth allowed: the design changes, W1, W2, W4, W7.

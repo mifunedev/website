@@ -1,0 +1,15 @@
+grader: R3-G2
+score: 0.961
+C1: 0.970 — States the outcome and all non-goals, and maps D1 to D8 with no contradiction of `target.md`. The PR-check part of D8 belongs to no story; it is left as an advisor check.
+C2: 0.960 — More than 20 citations checked at `6372153` and in the committed evidence, all accurate. The claim that the built-in 404 page shows only the consent banner is inferred from the layout and a missing file, not directly shown.
+C3: 0.980 — `git grep` finds no missing location. Shared components, FAQ data and inline rule, Markdown, docs sidebar, legal links and unused `RegisterButton` are listed, and each untagged URL has a reason. Pages that only inherit the shared navigation (socials, offline, case studies) are not named in the location table.
+C4: 0.970 — All 4 decisions have 2 or 3 options, consequences and a reasoned recommendation. The four example values are present, advisor decisions are separate, and the page states that the Console ignores the tags today. O3 and O4 give thin reasons.
+C5: 0.940 — Gives exact signatures, the tag rule, edge cases, the guard regex, a change for each location, and failure paths. The `checkout_start` change is one short clause, and ref forwarding for the `asChild` mobile menu link is only implied by "passes each other prop through".
+C6: 1.000 — M1 to M4 show before and after `href` values for a shared link, page button, query link and fragment link, each with a `PROPOSAL` label and files.
+C7: 1.000 — IDs, titles, criteria, files and dependencies match `prd.md` and `prd.json`; both stories are backlog.
+C8: 0.850 — Each decision is in one place, but some facts repeat: the option A recommendation, the 0 of 174 count, the root cause (restates F2 to F4), and the guard test. Some table cells are dense.
+top_gaps:
+1. C8 — Root cause restates F2 to F4, the link count and guard test appear in several panels, and long citation cells slow the reader.
+2. C5 — The `checkout_start` handler change (`link_url` from `event.currentTarget.href`) has no code or contract row, and ref forwarding through `ConsoleLink` under `DropdownMenuItem asChild` is not explicit.
+3. C2 — The 404-page behavior (built-in page, only the consent banner, campaign from the requested path) rests on inference, with no direct evidence for the Next.js behavior.
+citation_errors: none
