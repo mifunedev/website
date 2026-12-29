@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "project": "website",
+  "branchName": "task/26-claude-code-slash-commands",
+  "description": "Claude Code slash command best practices post: draft one blog post for issue #26 from current primary sources and end with a draft pull request.",
+  "review": false,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Draft the post",
+      "description": "As a Claude Code user, I want current guidance on slash commands so that I write commands in the supported format.",
+      "acceptanceCriteria": [
+        "D1: One new file exists in `posts/` with `title`, `date`, `excerpt`, `categories`, and `authors: [\"ryan\"]` in valid YAML frontmatter.",
+        "D2: Each technical claim maps to a primary source URL that the run fetched.",
+        "D3: The post contains no invented number, quote, experience, or test result.",
+        "D4: The post applies the operator's answer to the open question.",
+        "`node scripts/check-docs-drift.mjs` exits 0.",
+        "`node scripts/check-ste.mjs` exits 0."
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Operator answer (via supervisor): Option A, current best practices, skills first. Keep \"slash commands\" in the title. D1 executed: python3 yaml.safe_load exit 0; field comparison with neighbours reasoned. D2 executed: advisor compared the claims with sources fetched in this run, and every linked skills anchor resolves. D3 reasoned: read-through of the full post. D4 reasoned: skills first, \"slash commands\" in the title. check-docs-drift.mjs executed: exit 0. check-ste.mjs executed: exit 0. Round 1: disclosed the width of the git log rule.",
+      "dependsOn": [],
+      "files": [
+        "posts/claude-code-slash-command-best-practices.md"
+      ],
+      "rounds": 1,
+      "commit": "e0bef8b"
+    }
+  ]
+}
