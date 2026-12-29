@@ -4,7 +4,6 @@
   "branchName": "task/26-claude-code-slash-commands",
   "description": "Claude Code slash command best practices post: draft one blog post for issue #26 from current primary sources and end with a draft pull request.",
   "review": false,
-  "blocked": "DECISION NEEDED: Which angle does the post for issue #26 take?\n\nContext: The issue body is only a claude.ai share link. The link returned HTTP 200, but the page held no conversation text without a browser. I did not read the conversation and I use none of its content. The issue title says \"Slash Command Best Practices\". Since then, Claude Code merged custom commands into skills. Files in .claude/commands/ still work, but the documentation says to prefer a skill for new work (https://code.claude.com/docs/en/skills).\n\nA. Current best practices, skills first. The title keeps \"slash commands\" and the post teaches how to write one as a skill: who can invoke it, arguments, live context, tool permissions, and file size. Consequence: the post serves new and existing users, but it gives migration only a short section.\nB. Migration guide. The post shows how to move .claude/commands/ files to .claude/skills/ and when to leave them alone. Consequence: the post is short and specific, but it helps only readers who already have command files.\nC. AGRO case study. The post explains the practices through real skills in the public AGRO repository. Consequence: the post is the most distinctive and promotes AGRO, but it depends on AGRO design choices and serves general Claude Code searches less.\nD. Original conversation first. The operator pastes the conversation text, and the post follows it. Consequence: the post keeps the original intent, but drafting waits for the text, and outdated advice in it needs correction.\n\nRecommendation: A.\nReason: A is closest to the issue title, stays correct for the current product, and needs no unread source. It can link one AGRO skill as an example without becoming a case study.",
   "userStories": [
     {
       "id": "US-001",
@@ -19,12 +18,14 @@
         "`node scripts/check-ste.mjs` exits 0."
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Operator answer (via supervisor): Option A, current best practices, skills first. Keep \"slash commands\" in the title. D1 executed: python3 yaml.safe_load exit 0; field comparison with neighbours reasoned. D2 executed: advisor compared the claims with sources fetched in this run, and every linked skills anchor resolves. D3 reasoned: read-through of the full post. D4 reasoned: skills first, \"slash commands\" in the title. check-docs-drift.mjs executed: exit 0. check-ste.mjs executed: exit 0. Round 1: disclosed the width of the git log rule.",
       "dependsOn": [],
       "files": [
-        "posts/<post-slug>.md"
-      ]
+        "posts/claude-code-slash-command-best-practices.md"
+      ],
+      "rounds": 1,
+      "commit": "e0bef8b"
     }
   ]
 }

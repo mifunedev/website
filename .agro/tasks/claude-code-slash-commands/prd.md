@@ -1,6 +1,6 @@
 # PRD: Claude Code slash command best practices post
 
-Status: BLOCKED
+Status: APPROVED
 
 ## User Stories
 
@@ -10,12 +10,12 @@ Status: BLOCKED
 
 **Acceptance Criteria:**
 
-- [ ] D1: One new file exists in `posts/` with `title`, `date`, `excerpt`, `categories`, and `authors: ["ryan"]` in valid YAML frontmatter.
-- [ ] D2: Each technical claim maps to a primary source URL that the run fetched.
-- [ ] D3: The post contains no invented number, quote, experience, or test result.
-- [ ] D4: The post applies the operator's answer to the open question.
-- [ ] `node scripts/check-docs-drift.mjs` exits 0.
-- [ ] `node scripts/check-ste.mjs` exits 0.
+- [x] D1: One new file exists in `posts/` with `title`, `date`, `excerpt`, `categories`, and `authors: ["ryan"]` in valid YAML frontmatter.
+- [x] D2: Each technical claim maps to a primary source URL that the run fetched.
+- [x] D3: The post contains no invented number, quote, experience, or test result.
+- [x] D4: The post applies the operator's answer to the open question.
+- [x] `node scripts/check-docs-drift.mjs` exits 0.
+- [x] `node scripts/check-ste.mjs` exits 0.
 
 ## Summary
 
@@ -27,7 +27,7 @@ The current documentation says that Claude Code merged custom commands into skil
 
 | File | Function(s) / Symbol(s) | Role |
 |---|---|---|
-| `posts/<post-slug>.md` | frontmatter and body | The new post |
+| `posts/claude-code-slash-command-best-practices.md` | frontmatter and body | The new post |
 | `src/lib/posts.ts` | `coverImage` | Reads the optional cover |
 | `src/components/cards/BlogCard.tsx` | `imageSrc` | Shows the brand image when a post has no cover |
 
@@ -36,7 +36,7 @@ The current documentation says that Claude Code merged custom commands into skil
 | Surface | Change Type | Description |
 |---|---|---|
 | `/blog` | Added | One post in the list |
-| `/blog/<post-slug>` | Added | The post page |
+| `/blog/claude-code-slash-command-best-practices` | Added | The post page |
 
 ## Storage
 
@@ -68,7 +68,7 @@ N/A. The post is a static Markdown file.
 
 ## Open Questions
 
-- Which angle does the post take? `prd.json` holds the options in `blocked`.
+None. The operator chose option A: current best practices, skills first, with "slash commands" in the title.
 
 ## Acceptance Criteria
 
@@ -76,3 +76,7 @@ N/A. The post is a static Markdown file.
 - [ ] D6: Each CI check has finished, and the advisor reports each result.
 
 ## Lessons
+
+- **The share link needs a browser.** Evidence: the link returned HTTP 200 and an application shell with no conversation text. Outcome: dropped. The operator chose an angle without the source.
+- **The first draft broke its own advice on narrow tool rules.** Evidence: `Bash(git log *)` also covers `git log --output=<file>`, which writes a file. Outcome: fixed in this PR.
+- **The clone has no Git identity.** Evidence: the first commit failed with `Author identity unknown`. Outcome: dropped. Each commit passes the noreply identity, and the Git configuration stays unchanged.
