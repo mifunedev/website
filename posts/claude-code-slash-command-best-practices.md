@@ -125,7 +125,7 @@ The example loads only the tag list this way. Claude runs `git log` later, after
 
 The field also matters for `!` commands. These commands [never prompt](https://code.claude.com/docs/en/skills#permission-checks-on-injected-commands). Outside auto mode, a command without permission stops the skill.
 
-Keep each rule narrow. [A rule with no `*` matches one exact command](https://code.claude.com/docs/en/permissions#wildcard-patterns). The example pre-approves one exact `git tag` command, because `Bash(git tag *)` also covers `git tag -d`, which deletes a tag.
+Keep each rule narrow. [A rule with no `*` matches one exact command](https://code.claude.com/docs/en/permissions#wildcard-patterns). The example pre-approves one exact `git tag` command, because `Bash(git tag *)` also covers `git tag -d`, which deletes a tag. The `git log` rule needs a `*` because the starting tag varies, so it also covers `git log --output=<file>`, which writes a file. If you do not accept that wider rule, remove `Bash(git log *)` and answer any `git log` permission prompt yourself.
 
 Before you run Claude Code in a repository, read the `allowed-tools` line of each skill in it. A skill can grant itself broad access.
 
