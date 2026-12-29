@@ -10,14 +10,14 @@ Status: APPROVED
 
 **Acceptance Criteria:**
 
-- [ ] `posts/docker-ai-sandboxes.md` exists. Its frontmatter has `title`, `date`, `excerpt`, `categories`, and `authors`, in the format of `posts/coding-agent-brain-and-hand.md`. (D1)
-- [ ] Each technical claim maps to a primary source that this run fetched. (D2)
-- [ ] The post contains no invented number, quote, experience, or test result. (D3)
-- [ ] The post states that its author did not run the `sbx` commands. (D3)
-- [ ] The post follows the option that the operator chose. (D4)
-- [ ] The post states that Docker is the only provisionable AGRO runtime. (D2)
-- [ ] The STE checker exits 0 for the post. (D1)
-- [ ] `node scripts/check-docs-drift.mjs` exits 0. (D1)
+- [x] `posts/docker-ai-sandboxes.md` exists. Its frontmatter has `title`, `date`, `excerpt`, `categories`, and `authors`, in the format of `posts/coding-agent-brain-and-hand.md`. (D1)
+- [x] Each technical claim maps to a primary source that this run fetched. (D2)
+- [x] The post contains no invented number, quote, experience, or test result. (D3)
+- [x] The post states that its author did not run the `sbx` commands. (D3)
+- [x] The post follows the option that the operator chose. (D4)
+- [x] The post states that Docker is the only provisionable AGRO runtime. (D2)
+- [x] The STE checker exits 0 for the post. (D1)
+- [x] `node scripts/check-docs-drift.mjs` exits 0. (D1)
 
 ## Summary
 
@@ -89,3 +89,6 @@ None. The operator chose Option A on 2026-12-29.
 - [ ] Each CI check has finished, and the report quotes each result. (D6)
 
 ## Lessons
+
+- Docker moved its page. `https://docs.docker.com/ai/sandboxes/` redirects to `https://docs.docker.com/sandboxes/`, and the product name is Docker Sandboxes. Outcome: fixed in this PR. The post uses the new name and links.
+- `posts/containers-microvms-vms.md` says that a microVM needs bare metal and cannot use a bind mount. That post studies Firecracker. Docker documents a filesystem passthrough and nested virtualization for its own product. Outcome: fixed in this PR. The new post states what Docker documents and leaves the older post unchanged.

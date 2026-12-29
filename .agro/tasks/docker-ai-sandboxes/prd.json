@@ -21,12 +21,13 @@
         "`node scripts/check-docs-drift.mjs` exits 0. (D1)"
       ],
       "priority": 1,
-      "passes": false,
-      "notes": "Operator decision, relayed by the supervisor on 2026-12-29: Option A, decision guide. State plainly that AGRO has no Docker Sandboxes integration.",
+      "passes": true,
+      "notes": "Operator decision, relayed by the supervisor on 2026-12-29: Option A, decision guide. State plainly that AGRO has no Docker Sandboxes integration. Acceptance on 2026-12-29 by the advisor. Executed: ste-check.sh on the post, exit 0; check-docs-drift.mjs, exit 0; 25 source phrases matched in the fetched files, 0 missing; 12 docs.docker.com links returned HTTP 200. Reasoned after a full read: frontmatter, no invented facts, untested-commands notice, Option A, Docker as the only provisionable runtime.",
       "dependsOn": [],
       "files": [
         "posts/docker-ai-sandboxes.md"
-      ]
+      ],
+      "commit": "cf9763221215c88c6a6059eadd5e553d0573589c"
     }
   ]
 }
