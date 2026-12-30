@@ -519,6 +519,12 @@ export const brainAndHands: ArchitecturePattern = {
     label: "Roadmap: GPU support for these computers.",
     status: "Not available yet.",
   },
+  credit: {
+    label: "Concept",
+    title: "Decouple the brain from the hands",
+    source: "Anthropic",
+    href: "https://www.anthropic.com/research/managed-agents#decouple-the-brain-from-the-hands",
+  },
   parts: [
     OPERATOR.id,
     CONNECT.id,

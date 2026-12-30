@@ -133,6 +133,27 @@ describe("product claims", () => {
     );
   });
 
+  it("credits the source of the concept with a link in a new tab", () => {
+    assert.deepEqual(brainAndHands.credit, {
+      label: "Concept",
+      title: "Decouple the brain from the hands",
+      source: "Anthropic",
+      href: "https://www.anthropic.com/research/managed-agents#decouple-the-brain-from-the-hands",
+    });
+    const component = readFileSync(
+      new URL(
+        "../../components/architecture-pattern/ArchitecturePattern.tsx",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    assert.match(component, /\{pattern\.credit \? \(/);
+    assert.match(
+      component,
+      /href=\{pattern\.credit\.href\}\s+target="_blank"\s+rel="noopener noreferrer"/,
+    );
+  });
+
   const sources: [string, string, RegExp][] = [
     ["browser terminal", "console/connect", /Ghostty terminal in your browser/],
     ["browser editor", "console/connect", /code-server in your browser/],

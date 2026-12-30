@@ -78,6 +78,7 @@ export type ArchitecturePattern = {
   subtitle: string;
   caption: string;
   roadmap?: { label: string; status: string };
+  credit?: { label: string; title: string; source: string; href: string };
   parts: string[];
   computers: Computer[];
   connectors: Record<string, Connector>;

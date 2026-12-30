@@ -48,6 +48,21 @@ export function ArchitecturePattern({
           </span>
         </p>
       ) : null}
+      {pattern.credit ? (
+        <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed wrap-break-word text-(--graph-muted) @min-[61rem]:max-w-none">
+          {pattern.credit.label}:{" "}
+          <a
+            href={pattern.credit.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded py-4 underline underline-offset-4 hover:text-(--graph-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--oh-focus)"
+          >
+            {pattern.credit.title}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          , by {pattern.credit.source}
+        </p>
+      ) : null}
       <SetupBuilder computers={pattern.computers} setup={pattern.setup} />
     </div>
   );
