@@ -1,8 +1,11 @@
 import { ALWAYS_ON_PILOT_REGION } from "../../config/cloud-pricing.ts";
 import {
+  commandText,
+  computerSummary,
   connectorsById,
   type ArchitecturePattern,
   type Computer,
+  type SetupCommand,
   type WalkthroughStep,
 } from "./pattern.ts";
 
@@ -349,6 +352,66 @@ const WALKTHROUGH: WalkthroughStep[] = [
 
 const APP_PORT = 3000;
 const ON_BRAIN = { computer: BRAIN.id };
+const COMPUTERS: Computer[] = [BRAIN, ...HANDS];
+
+const APP_COMMANDS = {
+  create: `agro app create --node <${HAND_A.id}> --port ${APP_PORT} --operator`,
+  promote: `agro app promote --node <${HAND_A.id}> --to <${HAND_B.id}> --operator`,
+  publish: `agro app publish --node <${HAND_B.id}> --operator`,
+  addDomain: `agro domain add ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
+  verifyDomain: `agro domain verify ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
+};
+
+const PAUSE_COMMANDS = [HAND_A, HAND_C].map(
+  ({ id }) => `agro node pause <${id}>`,
+);
+
+const brainCommand = (command: SetupCommand) =>
+  commandText({ computers: COMPUTERS }, { place: ON_BRAIN }, command);
+
+const summary = (hand: Hand) => `${computerSummary(hand)} Job: ${hand.job}.`;
+
+const PROMPT = `Goal:
+You are the agent on my Brain. Use agro and three Hands to build an app, host it on my domain, and record a demo of it.
+If I did not tell you which repository and which feature to use, ask me first.
+
+Before you create anything:
+- Run \`agro node list --json\`. If a Hand already has a name from the list below, reuse it. Do not make a duplicate.
+- That list does not show Hands that I created with --operator. Ask me if I have any.
+- Show me the three Hands with their sizes and billing. Wait for my OK before you create, fork, or resume a paid Hand.
+
+The three Hands:
+- ${summary(HAND_A)}
+- ${summary(HAND_B)} Make it as a fork of ${HAND_A.name}, not as a new node.
+- ${summary(HAND_C)}
+
+The agents:
+- You are the Supervisor. Open one Herdr tab for each Advisor and brief all three.
+- ${DEV_ADVISOR.title} (${DEV_ADVISOR.tab}): manages ${HAND_A.name} over SSH, then forks it to ${HAND_B.name} and prepares the promotion.
+- ${VIDEO_ADVISOR.title} (${VIDEO_ADVISOR.tab}): controls the desktop of ${HAND_C.name} and records the demo as MP4 files.
+- ${SOCIAL_ADVISOR.title} (${SOCIAL_ADVISOR.tab}): copies the MP4 files from ${HAND_C.name} to the Brain.
+
+Steps:
+1. Create ${HAND_A.name} with \`${brainCommand({ create: HAND_A.id })}\` and ${HAND_C.name} with \`${brainCommand({ create: HAND_C.id })}\`.
+2. Build and start the app on ${HAND_A.name}. It must listen on port ${APP_PORT}. Then hand me command A.
+3. Remove development credentials from ${HAND_A.name}, because a fork copies the whole disk. Then run \`${brainCommand({ fork: HAND_B.id })}\`.
+4. Start the app on ${HAND_B.name} on port ${APP_PORT}, because running processes do not carry over. Then hand me command B.
+5. Ask me for my domain. ${APP_DOMAIN} is only an example. Then hand me commands C, D and E.
+6. Ask an admin to switch ${HAND_B.name} to ${HAND_B.billing} in the Console. Without migration, there is no way back to hourly billing.
+7. Record the live app on ${HAND_C.name} and copy the MP4 files to the Brain.
+8. When they are idle, run ${PAUSE_COMMANDS.map((command) => `\`${command}\``).join(" and ")}.
+
+Commands that I run:
+The Console refuses your Brain token for these. Give me each one when its step comes, with real node indexes in place of the angle brackets. I run it on my own computer after \`agro auth login\`. Wait for my reply.
+A. Give the app an address: \`${APP_COMMANDS.create}\`
+B. Promote the app: \`${APP_COMMANDS.promote}\`
+C. Publish the app: \`${APP_COMMANDS.publish}\`
+D. Add the domain: \`${APP_COMMANDS.addDomain}\`. I create the two DNS records that it prints.
+E. Verify the domain: \`${APP_COMMANDS.verifyDomain}\`
+Do not sign in as me and do not ask for my credentials. If you cannot connect to a Hand or its desktop, tell me what to approve and wait.
+
+At the end:
+Report each Hand, its address, and its state.`;
 
 export const brainAndHands: ArchitecturePattern = {
   name: "Brain & Hands",
@@ -367,11 +430,16 @@ export const brainAndHands: ArchitecturePattern = {
     "address-a",
     "address-b",
   ],
-  computers: [BRAIN, ...HANDS],
+  computers: COMPUTERS,
   connectors: CONNECTORS,
   walkthrough: WALKTHROUGH,
   setup: {
     title: "Build this setup with agro",
+    prompt: {
+      intro:
+        "Paste this prompt into the agent on your Brain. The Brain must exist, and you must be connected to it with an agent running. Steps 1 and 2 of the CLI commands create the Brain and start the agent.",
+      text: PROMPT,
+    },
     intro:
       "Replace each value in angle brackets with the index or alias that agro prints for that computer. A display name does not resolve.",
     steps: [
@@ -401,27 +469,22 @@ export const brainAndHands: ArchitecturePattern = {
         title: "Give the app an address",
         place: "operator",
         note: `The app must listen on port ${APP_PORT}. It starts private at its <alias>.mifune.app address.`,
-        commands: [
-          `agro app create --node <${HAND_A.id}> --port ${APP_PORT} --operator`,
-        ],
+        commands: [APP_COMMANDS.create],
       },
       {
         title: "Fork Hand-A and promote the app",
         place: "operator",
         note: "Remove development credentials first, because the fork copies the whole disk. Start the app on Hand-B before you promote it, because running processes do not carry over.",
-        commands: [
-          { fork: HAND_B.id },
-          `agro app promote --node <${HAND_A.id}> --to <${HAND_B.id}> --operator`,
-        ],
+        commands: [{ fork: HAND_B.id }, APP_COMMANDS.promote],
       },
       {
         title: "Add your domain",
         place: "operator",
         note: "Before you verify, create the CNAME and TXT records that the add command prints.",
         commands: [
-          `agro app publish --node <${HAND_B.id}> --operator`,
-          `agro domain add ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
-          `agro domain verify ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
+          APP_COMMANDS.publish,
+          APP_COMMANDS.addDomain,
+          APP_COMMANDS.verifyDomain,
         ],
       },
       {
@@ -438,10 +501,7 @@ export const brainAndHands: ArchitecturePattern = {
         title: "Pause what is idle",
         place: ON_BRAIN,
         note: "Pause Hand-C after the MP4 files are on the Brain.",
-        commands: [
-          `agro node pause <${HAND_A.id}>`,
-          `agro node pause <${HAND_C.id}>`,
-        ],
+        commands: PAUSE_COMMANDS,
       },
     ],
   },

@@ -2,6 +2,13 @@ import { planBySpec, type NodeSpec } from "../../config/cloud-pricing.ts";
 
 export type ComputerTool = "code-server" | "t3" | "docker" | "desktop";
 
+export const TOOL_LABELS: Record<ComputerTool, string> = {
+  "code-server": "Editor",
+  t3: "T3 Code",
+  docker: "Docker",
+  desktop: "Desktop",
+};
+
 export type Computer = {
   id: string;
   name: string;
@@ -48,8 +55,15 @@ export type ArchitecturePattern = {
   computers: Computer[];
   connectors: Record<string, Connector>;
   walkthrough: WalkthroughStep[];
-  setup: { title: string; intro: string; steps: SetupStep[] };
+  setup: {
+    title: string;
+    prompt: { intro: string; text: string };
+    intro: string;
+    steps: SetupStep[];
+  };
 };
+
+type WithComputers = Pick<ArchitecturePattern, "computers">;
 
 export function connectorsById<K extends string>(
   connectors: Record<K, Omit<Connector, "id">>,
@@ -67,7 +81,18 @@ export function specLabel(name: NodeSpec) {
   return `${spec} · ${vcpu} vCPU · ${ramGb} GB RAM`;
 }
 
-export function computerById({ computers }: ArchitecturePattern, id: string) {
+export function computerSummary({ name, spec, tools, billing }: Computer) {
+  const facts = [
+    spec ? specLabel(spec) : "Default size",
+    ...(tools.length > 0
+      ? [`Tools: ${tools.map((tool) => TOOL_LABELS[tool]).join(", ")}`]
+      : []),
+    ...(billing ? [`Billing: ${billing}`] : []),
+  ];
+  return `${name}: ${facts.join(". ")}.`;
+}
+
+export function computerById({ computers }: WithComputers, id: string) {
   const computer = computers.find((candidate) => candidate.id === id);
   if (!computer) throw new Error(`unknown computer: ${id}`);
   return computer;
@@ -109,8 +134,8 @@ function forkCommand(fork: Computer, source: Computer, isOperator: boolean) {
 }
 
 export function commandText(
-  pattern: ArchitecturePattern,
-  { place }: SetupStep,
+  pattern: WithComputers,
+  { place }: Pick<SetupStep, "place">,
   command: SetupCommand,
 ) {
   if (typeof command === "string") return command;

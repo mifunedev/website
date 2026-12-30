@@ -182,6 +182,36 @@ describe("product claims", () => {
     ["Always On role", "console/nodes", /Switch to Always On \| `admin`/],
     ["Always On return", "console/nodes", /irreversible without migration/],
     [
+      "Brain creates Hands",
+      "console/nodes",
+      /A brain creates hands\. A brain token cannot create `--profile brain`/,
+    ],
+    [
+      "Brain forks and pauses its Hands",
+      "console/nodes",
+      /Run `agro node pause <hand>`[^\n]*`agro node fork <hand>` to copy the hand[^\n]*The brain token acts only on your hands/,
+    ],
+    [
+      "refused Brain token",
+      "agro/lifecycle-commands",
+      /The console refuses a brain token for each app and domain route/,
+    ],
+    [
+      "unlisted operator Hands",
+      "agro/lifecycle-commands",
+      /A brain token does not list the hands that `--operator` created/,
+    ],
+    [
+      "SSH access approval",
+      "console/connect",
+      /For each other hand, grant access before the brain connects/,
+    ],
+    [
+      "app before fork",
+      "agro/lifecycle-commands",
+      /The app must exist before the fork/,
+    ],
+    [
       "node references",
       "agro/lifecycle-commands",
       /accept an index, an alias, or a UUID\. A display name does\s+not resolve/,
@@ -226,6 +256,11 @@ const EXPECTED_COMMANDS = [
   [],
   ["agro node pause <hand-a>", "agro node pause <hand-c>"],
 ];
+
+const promptText = setup.prompt.text;
+const codeSpans = (text: string) =>
+  [...text.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
+const promptCommands = codeSpans(promptText);
 
 const flagValue = (command: string, flag: string) =>
   command.match(new RegExp(` --${flag} (\\S+)`))?.[1];
@@ -321,7 +356,7 @@ describe("setup commands", () => {
     const reference = docs("agro/lifecycle-commands").replaceAll("\\|", "|");
     const spans = [...reference.matchAll(/`(agro [^`\n]+)`/g)].map((m) => m[1]);
     const rows = reference.split("\n").filter((line) => line.startsWith("| `"));
-    for (const line of commands.flat()) {
+    for (const line of [...commands.flat(), ...promptCommands]) {
       if (!line.startsWith("agro ")) continue;
       const [, group, verb] = line.split(" ");
       const matches = (span: string) => {
@@ -341,6 +376,147 @@ describe("setup commands", () => {
       for (const flag of line.match(/--[\w-]+/g) ?? [])
         assert.ok(flags.has(flag), `${flag} in ${line}`);
     }
+  });
+});
+
+const HAND_FACTS = [
+  "- Hand-A: n4 · 2 vCPU · 4 GB RAM. Tools: Docker. Billing: Pay as you go. Job: Development.",
+  "- Hand-B: n4 · 2 vCPU · 4 GB RAM. Tools: Docker. Billing: Always On. Job: Live app. Make it as a fork of Hand-A, not as a new node.",
+  "- Hand-C: n8 · 4 vCPU · 8 GB RAM. Tools: Desktop. Billing: Pay as you go. Job: Demo desktop.",
+];
+
+const PROMPT_COMMANDS = [
+  "agro node list --json",
+  "agro node create --name Hand-A --spec n4",
+  "agro node create --name Hand-C --spec n8 --desktop",
+  "agro node fork <hand-a> --name Hand-B",
+  "agro node pause <hand-a>",
+  "agro node pause <hand-c>",
+  "agro auth login",
+  "agro app create --node <hand-a> --port 3000 --operator",
+  "agro app promote --node <hand-a> --to <hand-b> --operator",
+  "agro app publish --node <hand-b> --operator",
+  "agro domain add app.example.com --node <hand-b> --operator",
+  "agro domain verify app.example.com --node <hand-b> --operator",
+];
+
+const TOOL_NAMES = { docker: "Docker", desktop: "Desktop" };
+
+function promptDrift(text: string) {
+  const problems: string[] = [];
+  const rows = [...text.matchAll(/^- (.+?): (n\d+) · (.+)$/gm)];
+  if (rows.map((row) => row[1]).join() !== HANDS.map((h) => h.name).join())
+    problems.push("names");
+  HANDS.forEach(({ spec, tools, billing, job }, index) => {
+    const [, , size, facts] = rows[index] ?? ["", "", "", ""];
+    const { vcpu, ramGb } = planBySpec(spec);
+    if (size !== spec || !facts.startsWith(`${vcpu} vCPU · ${ramGb} GB RAM.`))
+      problems.push(`size ${index}`);
+    const names = tools.map((tool) => TOOL_NAMES[tool as "docker" | "desktop"]);
+    if (facts.match(/Tools: ([^.]+)\./)?.[1] !== names.join(", "))
+      problems.push(`tools ${index}`);
+    if (!facts.includes(`Billing: ${billing}. Job: ${job}.`))
+      problems.push(`job ${index}`);
+  });
+  problems.push(
+    ...drift(
+      codeSpans(text),
+      HANDS.map((hand) => hand as Computer),
+    ),
+  );
+  const graphPort = flagValue(commands.flat().join("\n"), "port");
+  const ports = [...text.matchAll(/\bport (\d+)/g)].map((match) => match[1]);
+  if (ports.length < 3 || ports.some((port) => port !== graphPort))
+    problems.push("port");
+  const hosts = text.match(/\b[\w-]+(?:\.[\w-]+)*\.(?:com|app|dev)\b/g) ?? [];
+  if (
+    hosts.length < 3 ||
+    hosts.some((host) => host !== entry.HAND_B.address?.host)
+  )
+    problems.push("domain");
+  return problems;
+}
+
+describe("Brain prompt", () => {
+  it("gives the exact facts of each Hand", () => {
+    for (const line of HAND_FACTS)
+      assert.ok(promptText.split("\n").includes(line), line);
+  });
+
+  it("gives exactly the verified commands in order", () => {
+    assert.deepEqual(promptCommands, PROMPT_COMMANDS);
+    assert.doesNotMatch(
+      promptText.replace(/`[^`]+`/g, ""),
+      /\bagro (node|app|domain|auth|tool|harness)\b/,
+    );
+  });
+
+  it("agrees with the graph", () => {
+    assert.deepEqual(promptDrift(promptText), []);
+  });
+
+  for (const [change, from, to] of [
+    ["name", "- Hand-A:", "- Hand-X:"],
+    ["name in a command", "--name Hand-B", "--name Hand-X"],
+    ["size", "n8 · 4 vCPU", "n4 · 4 vCPU"],
+    ["memory size", "8 GB RAM", "16 GB RAM"],
+    ["size in a command", "--spec n8", "--spec n4"],
+    ["tool", "Tools: Desktop", "Tools: Docker"],
+    ["tool in a command", " --desktop", ""],
+    ["port", "--port 3000", "--port 4000"],
+    ["port in a step", "on port 3000", "on port 4000"],
+    ["domain", "domain add app.example.com", "domain add web.example.com"],
+    ["domain in a step", "app.example.com is", "web.example.com is"],
+    ["fork source", "fork <hand-a>", "fork <hand-c>"],
+  ])
+    it(`finds a changed ${change}`, () => {
+      assert.ok(promptText.includes(from), from);
+      assert.notDeepEqual(promptDrift(promptText.replace(from, to)), []);
+    });
+
+  it("asks before it creates a paid Hand", () => {
+    const ask = promptText.indexOf(
+      "Wait for my OK before you create, fork, or resume a paid Hand.",
+    );
+    assert.ok(ask > 0);
+    assert.ok(ask < promptText.indexOf("agro node create"));
+  });
+
+  it("hands each operator command to the operator", () => {
+    const [before, after] = promptText.split("\n\nCommands that I run:\n");
+    assert.ok(after);
+    assert.ok(
+      !codeSpans(before).some((line) =>
+        /^agro (app|domain)|--operator/.test(line),
+      ),
+    );
+    for (const line of codeSpans(after))
+      assert.match(line, /^agro (app|domain) .+ --operator$|^agro auth login$/);
+    assert.match(after, /I run it on my own computer[^\n]*Wait for my reply\./);
+    assert.match(
+      after,
+      /Do not sign in as me and do not ask for my credentials/,
+    );
+    for (const letter of "ABCDE") {
+      assert.match(before, new RegExp(`commands? [^.]*\\b${letter}\\b`));
+      assert.match(after, new RegExp(`^${letter}\\. `, "m"));
+    }
+  });
+
+  it("names each agent tab and its part", () => {
+    for (const { title, tab } of [
+      entry.DEV_ADVISOR,
+      entry.VIDEO_ADVISOR,
+      entry.SOCIAL_ADVISOR,
+    ])
+      assert.ok(promptText.includes(`- ${title} (${tab}): `), tab);
+    assert.match(promptText, /You are the Supervisor\. Open one Herdr tab/);
+  });
+
+  it("has unique lines and stays short", () => {
+    const lines = promptText.split("\n").filter(Boolean);
+    assert.equal(new Set(lines).size, lines.length);
+    assert.ok(lines.length <= 40, String(lines.length));
   });
 });
 
@@ -378,6 +554,17 @@ const distributed: ArchitecturePattern = {
   ],
   setup: {
     title: "Build it",
+    prompt: {
+      intro: "Paste it into lead.",
+      text: [
+        "Use lab and make these computers:",
+        "- api: n4 · 2 vCPU · 4 GB RAM.",
+        "- web: n2 · 1 vCPU · 2 GB RAM.",
+        "- web-2: n4 · 2 vCPU · 4 GB RAM. Fork <web>.",
+        "- edge: Default size.",
+        "- check: n2 · 1 vCPU · 2 GB RAM.",
+      ].join("\n"),
+    },
     intro: "Test data.",
     steps: [
       {
@@ -450,6 +637,17 @@ describe("a distributed pattern", () => {
   });
   const [brains, leadHands, labHands] = distributed.setup.steps;
 
+  const withPrompt = (
+    prompt: Partial<ArchitecturePattern["setup"]["prompt"]>,
+  ): ArchitecturePattern => ({
+    ...distributed,
+    setup: {
+      ...distributed.setup,
+      prompt: { ...distributed.setup.prompt, ...prompt },
+    },
+  });
+  const { text } = distributed.setup.prompt;
+
   const broken: [string, ArchitecturePattern, RegExp][] = [
     [
       "a repeated id",
@@ -508,6 +706,22 @@ describe("a distributed pattern", () => {
         { ...brains, commands: ["agro node create --name extra"] },
       ]),
       /come from the computers/,
+    ],
+    ["an empty prompt", withPrompt({ text: "" }), /no summary of api/],
+    [
+      "a prompt without an intro",
+      withPrompt({ intro: "" }),
+      /prompt: no intro/,
+    ],
+    [
+      "a prompt with a changed size",
+      withPrompt({ text: text.replace("web: n2", "web: n4") }),
+      /^prompt: no summary of web$/,
+    ],
+    [
+      "a prompt with an unknown computer",
+      withPrompt({ text: `${text} Pause <ghost>.` }),
+      /prompt: unknown computer ghost/,
     ],
     [
       "console tools on another provider",

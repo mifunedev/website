@@ -19,7 +19,7 @@ const WalkthroughContext = createContext<{
   triggerRef: RefObject<HTMLButtonElement | null> | null;
 }>({ step: null, start: () => {}, triggerRef: null });
 
-const controlClassName =
+export const controlClassName =
   "inline-flex min-h-(--graph-control) max-w-full min-w-(--graph-control) items-center justify-center gap-2 rounded-lg border border-(--graph-border) bg-(--graph-card) text-sm font-semibold text-(--graph-ink) transition-colors hover:bg-(--graph-tint) aria-disabled:cursor-not-allowed aria-disabled:border-(--graph-rule) aria-disabled:text-(--graph-muted) aria-disabled:hover:bg-(--graph-card)";
 
 const glowClassName =

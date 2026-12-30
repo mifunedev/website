@@ -1,4 +1,8 @@
-import type { ArchitecturePattern, Computer } from "./pattern.ts";
+import {
+  computerSummary,
+  type ArchitecturePattern,
+  type Computer,
+} from "./pattern.ts";
 
 function computerProblems({ id, provider, spec, role, tools }: Computer) {
   const problems: string[] = [];
@@ -73,6 +77,16 @@ export function patternProblems(pattern: ArchitecturePattern): string[] {
         requireMade(id, where);
     }
   });
+  if (!setup.prompt.intro) problems.push("prompt: no intro");
+  for (const computer of computers)
+    if (
+      computer.role !== "brain" &&
+      !setup.prompt.text.includes(computerSummary(computer))
+    )
+      problems.push(`prompt: no summary of ${computer.id}`);
+  for (const [, id] of setup.prompt.text.matchAll(/<([^>]+)>/g))
+    requireMade(id, "prompt");
+
   for (const { id } of computers)
     if (!made.has(id)) problems.push(`${id}: no setup command`);
 

@@ -9,7 +9,7 @@ import {
 } from "@/lib/architecture-patterns/brain-and-hands";
 import {
   specLabel,
-  type ComputerTool,
+  TOOL_LABELS,
   type Connector,
 } from "@/lib/architecture-patterns/pattern";
 import { HandArt } from "./art";
@@ -21,13 +21,6 @@ import {
   VerticalStroke,
 } from "../edges";
 import { GraphEdge, GraphNode } from "../Walkthrough";
-
-const TOOL_LABELS: Record<ComputerTool, string> = {
-  "code-server": "Editor",
-  t3: "T3 Code",
-  docker: "Docker",
-  desktop: "Desktop",
-};
 
 function HandCard({ hand }: { hand: Hand }) {
   const NoteIcon = hand.billing === "Always On" ? Clock : Pause;
