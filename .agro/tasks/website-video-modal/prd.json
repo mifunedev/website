@@ -68,8 +68,8 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 2,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Executed by the advisor on 222823e: npm test 0 (4956 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser: label Watch Video; brain node 32 px below the subline and 32 px above the AGRO card at 1024x768 and 1440x900 (14 px and 14 px before the change); one row at 1440; See pricing and Start free both start at x=16 at 1024; pulse glow-breathe 3 s; reduced motion gives animation none and static opacity 0.6; close button, backdrop click, and Escape each remove the video and return focus. The advisor inspected rest and peak screenshots of both themes from the worker. Executed by the worker only: clearance at 1280x720, 1280x800, and 1920x1080; one row at 1280; the layout test failed with the old 14 px value; accessible name. Not executed: the hover style, because headless Chrome reports hover: none.",
       "dependsOn": [
         "US-001"
       ],
@@ -79,7 +79,8 @@
         "src/lib/hero-terminal/heroLayout.ts",
         "src/lib/hero-terminal/heroLayout.test.ts",
         "src/app/globals.css"
-      ]
+      ],
+      "commit": "222823e60a8a977096093308fedfec2f853a95f0"
     }
   ],
   "design": {
@@ -109,6 +110,8 @@
     "The gates ran in the task worktree, not in the main website checkout, because that checkout has no @mifunedev/pricing package and is 12 commits behind.",
     "Guard blocks: one advisor command named .npmrc, and one tested whether a token variable was set. The advisor removed both checks and read neither value. The worker had one block on a source command and used the remedy that the guard named.",
     "agent-browser needs Chrome libraries that the sandbox does not have. The worker unpacked Debian packages into the session scratchpad. Nothing is installed in the system.",
-    "No issue, claim, push, or pull request exists, per D6. The branch name therefore has no issue number."
+    "No issue, claim, push, or pull request exists, per D6. The branch name therefore has no issue number.",
+    "The sandbox has a limit of 1024 processes. The advisor ran the build, the tests, and four browsers at the same time and reached that limit. The session then stopped, and the advisor probably caused that stop. All gates and browser checks ran again in small groups and passed.",
+    "The hover style of the video button is not verified in a browser. The round 1 hover screenshots do not show it."
   ]
 }
