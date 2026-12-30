@@ -105,8 +105,8 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Executed by the advisor on 4782525: npm test 0 (4958 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser in the dark theme on the end state: 51 size and zoom entries gave no overlap and exactly one diagram each. Minimum distance is 18 px in the full layout and 32 px in the compact layout; the nav keeps 24 px and the AGRO card 24 px or more. The full layout shows at 1024 px and wider at 100% text; the compact diagram takes over below 1024 px, at 1280x720 from 175% text, at 1440x900 with 200% text, and at 1024x768 with 200% text. Reduced motion: no running hero animation, no change in 2.5 s, no Pause button, and each chapter button shows a complete state. Modal recheck: close button, backdrop click, and Escape each remove the video and return focus. The advisor inspected screenshots at 1440x960 in both themes and at 390 px. Executed by the worker only: computed contrast tests, new layout tests against the old code, resize sweep for oscillation, live change of the motion preference, timer stop and restart in the browser. Dimmed connector lines are held to 2:1.",
       "dependsOn": [
         "US-003"
       ],
@@ -114,7 +114,8 @@
         "src/components/hero-terminal/",
         "src/lib/hero-terminal/",
         "src/sections/HeroSection.tsx"
-      ]
+      ],
+      "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f"
     }
   ],
   "design": {
@@ -162,13 +163,15 @@
     "The sandbox has a limit of 1024 processes. The advisor ran the build, the tests, and four browsers at the same time and reached that limit. The session then stopped, and the advisor probably caused that stop. All gates and browser checks ran again in small groups and passed.",
     "The hover style of the video button is not verified in a browser. The round 1 hover screenshots do not show it.",
     "Guard block in US-002: the guard refused an advisor command that ran a script through a variable path. The advisor used the named remedy, a literal command string.",
-    "With reduced motion, the dev overlay shows two errors: a hydration mismatch in src/components/mocks/BrainAndHandsGraphic.tsx and a script tag warning from src/components/theme-provider.tsx. This branch changes neither file."
+    "With reduced motion, the dev overlay shows two errors: a hydration mismatch in src/components/mocks/BrainAndHandsGraphic.tsx and a script tag warning from src/components/theme-provider.tsx. This branch changes neither file.",
+    "US-004 guard blocks: the guard refused a worker probe through bash -c with variables, and the worker ran the probe again with literal arguments. The guard also refused git checkout of one file. The worker did not use the suggested stash, because the brief forbids a bare stash. The worker instead edited only its own formatting changes back.",
+    "US-004 replaced existing tests where the contract changed: hue tests became accent and neutral tests, the opacity cap for dimmed shapes is gone, and complete-state tests replaced the reduced-motion playback tests.",
+    "At 1024x768 with 200% text, the page scrolls sideways by 151 px. The site header causes the scroll, and this branch does not change the header."
   ],
   "gates": {
-    "commit": "222823e60a8a977096093308fedfec2f853a95f0",
-    "note": "No product file changed after this commit, so the gates did not run again after the review.",
+    "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f",
     "results": {
-      "npm test": "exit 0, 4956 pass",
+      "npm test": "exit 0, 4958 pass",
       "npm run lint": "exit 0, 1 baseline warning",
       "npx tsc --noEmit": "exit 0",
       "npm run build": "exit 0",
