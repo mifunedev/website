@@ -43,8 +43,8 @@
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
       "priority": 9,
-      "passes": false,
-      "notes": "Reopened: US-005 to US-008 change the home page, so a new review must cover the new commit.",
+      "passes": true,
+      "notes": "Executed by the advisor: screenshots of 58f5f02 in both themes on desktop, tablet, and mobile, with the three headlines. An independent designer issued APPROVED on 58f5f02. Later commits change only files in .agro/tasks. The dev server in wJ:p3 returns HTTP 200.",
       "dependsOn": [
         "US-001",
         "US-003",
@@ -58,7 +58,7 @@
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
       ],
-      "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f"
+      "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be"
     },
     {
       "id": "US-003",
@@ -318,33 +318,37 @@
     {
       "id": "US-009",
       "title": "Present the Product Demo Advisor",
-      "description": "As a visitor, I want to see how a Product Demo Advisor works so that I can build a product demo agent for my own factory.",
+      "description": "As a visitor, I want to see a Product Demo Advisor so that I can build a product demo agent for my factory.",
       "acceptanceCriteria": [
         "The pattern title of `advisor-editor` is `Product Demo Advisor` in the graph, the connectors, the walkthrough, and the full prompt. The text `Video Advisor` is not in `src/`.",
         "The Product Demo Advisor card says that the visitor can build a product demo agent with this role. The card names OpenScreen on the desktop node and the three explainer-video tools: Playwright, `edge-tts`, and `ffmpeg`.",
         "The full prompt gives the same tools to `advisor-editor` and keeps 25 lines of text or fewer. The free prompt does not change.",
         "No copy says that the tools are part of AGRO or come installed on the node.",
+        "A quiet line below the graphic credits Anthropic for the concept and links to the article section. The link opens in a new tab with `rel=\"noopener noreferrer\"`.",
         "`EXPECTED_COMMANDS` does not change, and each walkthrough caption has 110 characters or fewer.",
         "From 320 px to 1920 px, and with text zoom to 200%, the card cuts no text and adds no sideways scroll.",
         "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
         "Verify in browser using agent-browser skill."
       ],
       "priority": 8.5,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Commits ff8e9ae and 58f5f02. Executed by the advisor on 58f5f02: all gates in `gates`; no `Video Advisor` in the source outside a test; both prompts (17 and 23 lines) copied equal to the displayed text; no sideways scroll from 320 px to 1920 px and with text zoom to 200%, except the known header scroll at 1024x768; no hydration message; the walkthrough; the modal; the Anthropic URL returns 200 and has the section anchor. Tool names come from the explainer-video skill (commit 3001161 of ryaneggz/pages) and from the reference pages. Executed by the worker only: link contrast and tap height.",
       "dependsOn": [
         "US-008"
       ],
       "files": [
         "src/lib/architecture-patterns/",
         "src/components/architecture-pattern/"
-      ]
+      ],
+      "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be"
     }
   ],
   "design": {
     "requirement": "D7: an independent expert designer must issue APPROVED before the task is ready",
-    "verdict": "PENDING",
-    "evidence": [],
+    "verdict": "APPROVED",
+    "evidence": [
+      ".agro/tasks/website-video-modal/evidence/"
+    ],
     "revisions": [
       {
         "round": 1,
@@ -380,9 +384,26 @@
           "The native video controls cover the chapter labels in the video. The header says 30s, and the player shows 0:33. Not adopted."
         ],
         "superseded": "The operator chose a terminal-only hero in US-005."
+      },
+      {
+        "round": 4,
+        "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be",
+        "verdict": "APPROVED",
+        "requiredChanges": [],
+        "optionalNotes": [
+          "The site header overflows at 1280 px with 150% or 200% root text. Page zoom works. Not adopted, out of scope.",
+          "The two rows of the tools box in the Product Demo Advisor card do not stack in the same way. Not adopted.",
+          "The Development Advisor card has large gaps, and the Social Media Advisor card sits about 28 px to the left. Not adopted.",
+          "Some small text does not grow with the root text size. Not adopted.",
+          "At 390 px, Prompt your Brain wraps to two lines, and one placeholder breaks at its hyphen. Not adopted.",
+          "Copied is left-aligned in the button. Not adopted.",
+          "The video label says 30s, and the player shows 0:33. Not adopted."
+        ],
+        "pulses": "The two pulses do not compete.",
+        "note": "The first pass could not verify the copy feedback and the end of the prompts. The reviewer confirmed APPROVED after new captures of the same commit."
       }
     ],
-    "reviewer": "New independent review subagent with an expert product and visual designer lens. It opened all 53 screenshots and did not read the earlier verdicts.",
+    "reviewer": "New independent review subagent with a senior product and visual designer lens. It opened all screenshots and did not read the plan, the earlier verdicts, or the earlier headline pick.",
     "headline": {
       "options": {
         "A": "On-demand compute for AI agents",
@@ -391,8 +412,10 @@
       },
       "shipped": "C",
       "reason": "An independent designer chose C from 24 screenshots. C names the product in plain words and matches the supporting line. A smaller title at 1024 px keeps three lines and shows the whole Start free button.",
-      "final": "PENDING the US-002 review"
-    }
+      "final": "C. The reviewer ranks C, A, B. C names the product and matches the supporting line. A is generic, and B says AI twice. Approval depends on not using B."
+    },
+    "reviewedCommit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be",
+    "evidenceCount": 130
   },
   "preview": {
     "url": "http://localhost:3010",
@@ -426,16 +449,21 @@
     "US-008: the operator authorized the Edit tool for the blocked edit, and the worker applied it with that tool. A later guard block stopped a scratch browser command of the worker. The worker used a literal script path, which is the remedy that the guard named."
   ],
   "gates": {
-    "commit": "8cd8886c56e565612cf8bd3870435add08bc096d",
+    "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be",
     "results": {
-      "npm test": "exit 0, 530 pass",
+      "npm test": "exit 0, 533 pass",
       "npm run lint": "exit 0, 1 baseline warning",
       "npx tsc --noEmit": "exit 0",
       "npm run build": "exit 0",
       "check:docs-drift": "exit 0",
       "check:ste": "exit 0",
       "check:pricing-drift": "exit 0",
-      "check:pricing-package": "not run"
+      "check:pricing-package": "runs in CI"
     }
+  },
+  "release": {
+    "authorizedBy": "operator",
+    "scope": "Push, pull request, green CI, squash merge, and production check. This replaces the D6 hold.",
+    "status": "pending"
   }
 }
