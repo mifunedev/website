@@ -185,13 +185,6 @@ test("one start path: a short review, the free hours, then a card and the minimu
   }
 });
 
-test("the home factory band leads with a concise lights-out software factory pitch", () => {
-  assert.equal(
-    homeFactoryCopy().lead,
-    "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
-  );
-});
-
 test("the home factory call to action uses the free-tier label and the Console URL", () => {
   assert.deepEqual(homeFactoryCopy().cta, {
     href: "https://console.mifune.dev",
@@ -199,36 +192,9 @@ test("the home factory call to action uses the free-tier label and the Console U
   });
 });
 
-test("the home factory band pins its heading, three roles, harness strip, and docs links", () => {
+test("the home factory band pins its three roles, harness strip, and docs links", () => {
   assert.deepEqual(homeFactoryCopy(), {
     eyebrow: "Mifune Console",
-    heading: "One brain plans. Hands do the work.",
-    lead: "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
-    commandsHeading: "Five commands with the docker provider",
-    commands: [
-      {
-        command: "agro node create --provider docker --name agro-hand",
-        caption: "Create a hand for your repositories.",
-      },
-      {
-        command: "agro node destroy agro-base --provider docker --yes",
-        caption: "Destroy a base, a node made with --profile base for one build and test run.",
-      },
-      {
-        command: "agro node pause agro-hand --provider docker",
-        caption: "Pause the hand to stop its compute. The disk stays.",
-      },
-      {
-        command: "agro node fork agro-hand --provider docker --name agro-hand-2",
-        caption: "Fork the paused hand. A docker fork needs a stopped source.",
-      },
-      {
-        command: "agro node resume agro-hand --provider docker",
-        caption: "Resume the hand. Its disk is as you left it.",
-      },
-    ],
-    commandsClose:
-      "Pause a hand to stop its compute, fork it into a second hand, and resume it when you need it again.",
     roles: [
       {
         step: "01",
@@ -274,45 +240,6 @@ test("the home factory band pins its heading, three roles, harness strip, and do
     ],
     cta: { href: "https://console.mifune.dev", label: planCards(false)[0].cta },
   });
-});
-
-test("the home factory command strip pins five agro node commands with the docker provider", () => {
-  const { commands } = homeFactoryCopy();
-  assert.deepEqual(
-    commands.map((step) => step.command),
-    [
-      "agro node create --provider docker --name agro-hand",
-      "agro node destroy agro-base --provider docker --yes",
-      "agro node pause agro-hand --provider docker",
-      "agro node fork agro-hand --provider docker --name agro-hand-2",
-      "agro node resume agro-hand --provider docker",
-    ],
-  );
-  for (const { command, caption } of commands) {
-    assert.ok(command.startsWith("agro node "), command);
-    assert.match(command, /--provider docker\b/, command);
-    assert.ok(caption.length > 0, command);
-  }
-  const positionals = (command: string) =>
-    command
-      .split(" ")
-      .slice(3)
-      .filter((token, i, tokens) => !token.startsWith("-") && !["--provider", "--name"].includes(tokens[i - 1]));
-  for (const [verb, expected] of [
-    ["create", []],
-    ["fork", ["agro-hand"]],
-  ] as const) {
-    const command = commands.find((step) => step.command.startsWith(`agro node ${verb} `))!.command;
-    assert.match(command, / --name [a-z0-9-]+/, command);
-    assert.deepEqual(positionals(command), expected, command);
-  }
-  assert.match(commands[3].caption, /docker fork needs a stopped source/);
-});
-
-test("the home factory command strip shows no unshipped app or domain verb", () => {
-  const copy = homeFactoryCopy();
-  const text = [copy.commandsHeading, copy.commandsClose, ...copy.commands.flatMap((step) => [step.command, step.caption])].join("\n");
-  assert.doesNotMatch(text, /agro (app|domain)\b|promote|Eight steps/i);
 });
 
 test("services deployment planning pins its text and proof links", () => {
@@ -424,7 +351,7 @@ test("with monthly plans off, pricing copy shows only the free tier and Pay-As-Y
   }
   assert.deepEqual(homeConsoleCard(false), {
     summary:
-      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 free hours, no card.",
+      "Give your agent a primary computer in the cloud, plus task computers to build, host, and demo your app.",
     price: "Then prepaid Pay-As-You-Go credit from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(false), [
@@ -467,7 +394,7 @@ test("with monthly plans on, pricing copy matches the monthly plan lineup", () =
   assert.equal(planCards(true).find((card) => card.primary)?.id, "pro");
   assert.deepEqual(homeConsoleCard(true), {
     summary:
-      "Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: 12 free hours, no card.",
+      "Give your agent a primary computer in the cloud, plus task computers to build, host, and demo your app.",
     price: "Then plans from $20/mo or Pay-As-You-Go from $10, nodes from $0.0301/hr.",
   });
   assert.deepEqual(pricingHeroStats(true).at(-1), {

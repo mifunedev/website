@@ -76,6 +76,12 @@ jobs:
         if: steps.check.outputs.update == 'true'
         run: node scripts/pricing-update.mjs rates "$RUNNER_TEMP/new-rates.json"
 
+      - name: Sync the AGRO documentation that the tests read
+        if: steps.check.outputs.update == 'true'
+        run: node scripts/sync-agro-docs.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Test
         if: steps.check.outputs.update == 'true'
         run: npm test

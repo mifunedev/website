@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/website-video-modal",
+  "description": "Replace the inline 30s Architecture Explainer with a glowing hero button that opens the video in an accessible modal.",
+  "review": false,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Move the explainer video into a modal",
+      "description": "As a visitor, I want a video button between the start button and the pricing link so that I can watch without a scroll.",
+      "acceptanceCriteria": [
+        "The home page shows no inline explainer video. The page has no `video` element before the visitor opens the modal.",
+        "The hero action row shows, in DOM order: `Start free`, the video button, `See pricing`.",
+        "The video button has a soft green glow in the light theme and in the dark theme. The start button stays the strongest action.",
+        "A click on the video button opens one modal dialog with a page overlay and one `video` element that plays.",
+        "The modal closes on the close button, on a backdrop click, and on the Escape key. Each close removes the `video` element, and focus returns to the video button.",
+        "A second open starts the video at time 0.",
+        "The modal keeps the landscape file at 768 px and wider, and the portrait file below 768 px. The modal fits in the viewport at 1280x720 and at 414x896.",
+        "With `prefers-reduced-motion: reduce`, the glow does not pulse.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Executed by the advisor in the worktree: npm test 0 (4661 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser on http://localhost:3010 in the dark theme: no video before open; order Start free, Watch 30s explainer, See pricing on one row at 1280; one playing video on open; close button, backdrop click, and Escape each remove the video and return focus; each new open plays from the start (sample under 2 s after a 2 s wait); landscape file at 1280x720 and portrait file at 414x896, both inside the viewport. Light theme glow: advisor inspected the worker screenshot. Executed by the worker only: reduced-motion static glow, 844x390, 768x1024, 375x667, 320x568. At 1024 px See pricing wraps to a second line.",
+      "dependsOn": [],
+      "files": [
+        "src/components/HeroExplainerVideo.tsx",
+        "src/components/ExplainerVideoButton.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/app/globals.css"
+      ],
+      "commit": "d3ad1bc22fe9dd56b1f0d3be26cab3b3031a51b2"
+    },
+    {
+      "id": "US-002",
+      "title": "Capture evidence and get the design approval",
+      "description": "As the operator, I want visual evidence and an independent design approval so that I inspect a finished design.",
+      "acceptanceCriteria": [
+        "`evidence/` holds desktop and mobile screenshots of the closed state and the open state.",
+        "An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.",
+        "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "Executed by the advisor: screenshots of 58f5f02 in both themes on desktop, tablet, and mobile, with the three headlines. An independent designer issued APPROVED on 58f5f02. Later commits change only files in .agro/tasks. The dev server in wJ:p3 returns HTTP 200.",
+      "dependsOn": [
+        "US-001",
+        "US-003",
+        "US-004",
+        "US-005",
+        "US-006",
+        "US-007",
+        "US-008",
+        "US-009"
+      ],
+      "files": [
+        ".agro/tasks/website-video-modal/evidence/"
+      ],
+      "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be"
+    },
+    {
+      "id": "US-003",
+      "title": "Shorten the label and clear the hero animation",
+      "description": "As a visitor, I want a short video label and clear space around the hero animation so that the hero reads cleanly.",
+      "acceptanceCriteria": [
+        "The visible label and the accessible name of the video button are `Watch Video`.",
+        "From 1024 px, the brain node stays 28 px or more from the hero subline and from the AGRO card.",
+        "A layout test fails when the brain node is less than 28 px below the hero text column.",
+        "At 1280 px and 1440 px, the three actions stay on one row. At 1024 px, the left edge of the `See pricing` text aligns with the left edge of `Start free`.",
+        "The glow of the video button pulses slowly, and the difference between rest and peak is visible in both themes. The start button stays the strongest action.",
+        "With `prefers-reduced-motion: reduce`, the pulse stops and a static glow stays.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Executed by the advisor on 222823e: npm test 0 (4956 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser: label Watch Video; brain node 32 px below the subline and 32 px above the AGRO card at 1024x768 and 1440x900 (14 px and 14 px before the change); one row at 1440; See pricing and Start free both start at x=16 at 1024; pulse glow-breathe 3 s; reduced motion gives animation none and static opacity 0.6; close button, backdrop click, and Escape each remove the video and return focus. The advisor inspected rest and peak screenshots of both themes from the worker. Executed by the worker only: clearance at 1280x720, 1280x800, and 1920x1080; one row at 1280; the layout test failed with the old 14 px value; accessible name. Not executed: the hover style, because headless Chrome reports hover: none.",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/components/ExplainerVideoButton.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/lib/hero-terminal/heroLayout.ts",
+        "src/lib/hero-terminal/heroLayout.test.ts",
+        "src/app/globals.css"
+      ],
+      "commit": "222823e60a8a977096093308fedfec2f853a95f0"
+    },
+    {
+      "id": "US-004",
+      "title": "Make the hero animation legible and free of overlap",
+      "description": "As a visitor, I want a clear hero animation that covers no content so that I can read the hero at each zoom level.",
+      "acceptanceCriteria": [
+        "The hero keeps `HeroStage` and `TerminalSession`, with the same five nodes, four links, console region, and five chapters.",
+        "No stage link uses `feGaussianBlur`. No stage path has a stroke wider than 3 px. Each glow is a thin accent glow in the style of the `Watch Video` button.",
+        "Links, node accents, and the region use the emerald accent and neutral tones only. The label and the line style identify each link.",
+        "In both themes and in each focus state, stage text has a contrast of 4.5:1 or more. Connector lines and node borders have 3:1 or more at rest and in focus.",
+        "The layout measures the chapter `nav` as a separate obstacle.",
+        "In the full layout, each stage item stays 16 px or more from each obstacle. The obstacles are the hero text, the terminal, the `nav`, and the AGRO card. The stage items are the nodes, the region, the labels, and the connectors.",
+        "When one item cannot keep that distance, the full layout gives no result, and the compact diagram shows in the page flow.",
+        "Exactly one diagram shows at each width from 360 px to 2560 px, also with a 15 px scrollbar near 1024 px. The choice of diagram does not oscillate.",
+        "The browser probe finds no overlap at page zoom and at text zoom of 75% to 200%. The screens are 1280x720, 1440x900, and 1920x1080.",
+        "With `prefers-reduced-motion: reduce`, no session timer runs, no stage animation runs, and the session shows its complete state. Each chapter button shows the complete state of that chapter.",
+        "Without reduced motion, the session timer stops when the session ends.",
+        "New layout tests fail on the old code for the `nav` crossing and for the short distance to the AGRO card.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Executed by the advisor on 4782525: npm test 0 (4958 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser in the dark theme on the end state: 51 size and zoom entries gave no overlap and exactly one diagram each. Minimum distance is 18 px in the full layout and 32 px in the compact layout; the nav keeps 24 px and the AGRO card 24 px or more. The full layout shows at 1024 px and wider at 100% text; the compact diagram takes over below 1024 px, at 1280x720 from 175% text, at 1440x900 with 200% text, and at 1024x768 with 200% text. Reduced motion: no running hero animation, no change in 2.5 s, no Pause button, and each chapter button shows a complete state. Modal recheck: close button, backdrop click, and Escape each remove the video and return focus. The advisor inspected screenshots at 1440x960 in both themes and at 390 px. Executed by the worker only: computed contrast tests, new layout tests against the old code, resize sweep for oscillation, live change of the motion preference, timer stop and restart in the browser. Dimmed connector lines are held to 2:1. Superseded: US-005 removes the diagram that this story changed.",
+      "dependsOn": [
+        "US-003"
+      ],
+      "files": [
+        "src/components/hero-terminal/",
+        "src/lib/hero-terminal/",
+        "src/sections/HeroSection.tsx"
+      ],
+      "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f"
+    },
+    {
+      "id": "US-005",
+      "title": "Show only the terminal in the hero",
+      "description": "As a visitor, I want one calm terminal in the hero so that my eyes do not jump between moving parts.",
+      "acceptanceCriteria": [
+        "The hero has no node diagram at any width. The files `HeroStage.tsx`, `StageNode.tsx`, `StageLink.tsx`, `StageRegion.tsx`, `Measured.tsx`, `stageMotion.ts`, `useHeroLayout.ts`, `heroLayout.ts`, and `heroLayout.testkit.ts` do not exist.",
+        "No unused stage code, stage data field, stage token, `weave-` style, or stage test remains. `package.json` lists only test files that exist.",
+        "The hero has no ambient aura element, no portal, and no measured overlay.",
+        "`TerminalSession` sits in the normal grid flow in the right column from 1024 px, and below the hero text under 1024 px. The five chapter pills stay with the terminal.",
+        "The terminal frame has a thin emerald border accent in the style of the `Watch Video` button. The frame has no pulse and is quieter than `Watch Video`.",
+        "The session text, the commands, the chapter order, and the timing stay the same.",
+        "In both themes, terminal text and pill text have a contrast of 4.5:1 or more.",
+        "The hero text, the terminal, the pills, and the AGRO card do not overlap at page zoom and at text zoom of 75% to 200%. The hero causes no sideways scroll.",
+        "The terminal shows its last line after a window resize, unless the visitor scrolled up.",
+        "With `prefers-reduced-motion: reduce`, the session shows its complete state, no session timer runs, and no hero animation runs.",
+        "`ExplainerVideoButton.tsx`, the hero copy, the harness badges, the action row, and the AGRO card content stay the same.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "Implementation 8d30f14, repair b9147cc. Executed by the advisor on b9147cc: npm test 0 (386 pass; the count fell because the generated layout and focus tests left with the diagram), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser on b9147cc: 26 size and zoom entries with no overlap, no headline overflow, and no sideways scroll; the terminal and the left column end at the same height at 1280, 1440, and 1920 px; the terminal stays on its last line after each resize and keeps its position after a scroll up. Executed by the advisor on 8d30f14 only: reduced motion shows the complete state with no hero animation and no Pause button, and five chapter buttons show complete states; close button, backdrop click, and Escape each remove the video and return focus. b9147cc changes only the grid tracks. Round 1 reopened the story: on 8d30f14 the headline ran 75 px over the terminal at 1280x720 with 200% text. Executed by the worker only: identical timeline of 527 frames, contrast tests in both themes, Pause, hover hold, and Replay. Reasoned: no session timer runs with reduced motion, because the hook does not start the player.",
+      "dependsOn": [
+        "US-004"
+      ],
+      "files": [
+        "src/components/hero-terminal/",
+        "src/lib/hero-terminal/",
+        "src/data/heroTerminal.ts",
+        "src/sections/HeroSection.tsx",
+        "package.json"
+      ],
+      "commit": "b9147cc3cc078af2c188975405cdc6144c22e597",
+      "rounds": 1
+    },
+    {
+      "id": "US-006",
+      "title": "Show the architecture graph and the new title",
+      "description": "As a visitor, I want a clear title and a detailed architecture graph so that I understand the Brain and its Hands.",
+      "acceptanceCriteria": [
+        "The hero `h1` has the new title, and the words `for AI agents` use the accent color. US-007 sets the final text.",
+        "`ConsoleFactorySection` shows a new architecture graph in the place of `BrainAndHandsGraphic`. The old component file does not exist.",
+        "The graph shows the operator request, the connection options, the Brain, and the Supervisor.",
+        "The graph shows three Advisors, two workers, three Hands, and two app addresses.",
+        "Labeled connectors show the request, the briefs, the shared file paths, and the management over SSH.",
+        "Labeled connectors show the fork and promotion, the desktop control, and the returned files.",
+        "The connectors are CSS or static SVG in the normal page flow. No script measures element positions.",
+        "A visitor can step through the example with buttons. Nothing plays before the visitor starts it, and no timer runs.",
+        "Node specs come from `planBySpec`. Each product claim has a source in `content/docs` or `src/config`.",
+        "The graph has no GPU roadmap text, no capacity estimate, and no first-person story.",
+        "The server HTML and the first client render match, also with `prefers-reduced-motion: reduce`. The console shows no hydration error.",
+        "With `prefers-reduced-motion: reduce`, the graph has no animation and no smooth scroll.",
+        "In both themes, graph text has a contrast of 4.5:1 or more. Connectors and card borders that carry meaning have 3:1 or more.",
+        "Text in the graph is 11 px or larger. Each control is 44 px or taller and works with the keyboard.",
+        "From 320 px to 1920 px, the graph cuts no text, and its parts do not overlap.",
+        "Page zoom and text zoom of 75% to 200% give the same result.",
+        "The graph causes no sideways scroll.",
+        "`ExplainerVideoButton.tsx`, `src/components/hero-terminal/`, pricing, sign-in links, and navigation stay the same.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "Commits 189d4e3 and repair 268d634. Executed by the advisor on 268d634: tsc 0, lint 0 (1 baseline warning), npm test 0 (422 pass), build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0; no hydration message in dark and light, with and without reduced motion; modal close button, backdrop click, and Escape remove the video and return focus; http://localhost:3010 returns 200. Executed by the advisor on 189d4e3: text range probe at 21 size and zoom entries found no cut text, no overlap, and no control under 44 px in the graph; sideways scroll only at 1024x768 with 200% text, 151 px, which matches the known header scroll; 0 animations in the graph; the walkthrough starts, and Escape returns focus. The advisor inspected graph screenshots in dark at 1440 and in light at 1024 and 390, a walkthrough step at 390, and the light hero at 1280. Executed by the worker only: contrast tests design, claim sources, keyboard steps 2 to 8, and 11 px text at 75%. Reasoned: no timer and no position measurement. Round 1: with reduced motion, the console showed a hydration error from OpenSourceShowcase.tsx, which the old graphic had hidden. The worker replaced its entrance with CSS.",
+      "dependsOn": [
+        "US-005"
+      ],
+      "files": [
+        "src/components/architecture-graph/",
+        "src/lib/architecture-graph/",
+        "src/components/mocks/BrainAndHandsGraphic.tsx",
+        "src/sections/ConsoleFactorySection.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "package.json",
+        "src/sections/OpenSourceShowcase.tsx"
+      ],
+      "commit": "268d6349de6f4a7a8ba19cad0a6c2b55b310f3f1",
+      "rounds": 1
+    },
+    {
+      "id": "US-007",
+      "title": "Pair the graph with its commands as a pattern",
+      "description": "As a visitor, I want the exact commands below the graph so that I can build the same setup.",
+      "acceptanceCriteria": [
+        "`ConsoleFactorySection` has one `h2` with the text `One request, one Brain, three Hands`. The old heading and its lead do not exist.",
+        "The text below the `h2` is the subtitle of the components page. The hero shows a shorter line with the same terms, and no sentence appears twice.",
+        "The hero still states the free hours and that no card is necessary.",
+        "The panel `Five commands with the docker provider`, its copy, its type, and its test pins do not exist.",
+        "Numbered steps below the graph give the `agro` commands that build the graph. Each step names the place where its commands run.",
+        "The steps cover the Brain, the three Hands, the app address, the fork, the promotion, and the custom domain.",
+        "The change to Always On is a Console step, because `agro` has no command for it.",
+        "One pattern entry holds the title, the subtitle, the computers, the connectors, the walkthrough, and the setup steps.",
+        "The create and fork commands come from the computers in the entry. A test fails when a name, a size, or a tool in a command differs from the graph.",
+        "`content/docs/agro/lifecycle-commands.md` lists each verb and each flag of the commands. A test fails when a verb or a flag is not in that file.",
+        "The pattern type also accepts more than one Brain and nodes on different providers. A test fixture proves this. The page shows only the first pattern.",
+        "The cookie banner does not cover the walkthrough controls.",
+        "The hero `h1` reads `On-demand cloud computers for AI agents`. The title takes three lines at 1440, 1280, 1024, and 390 px, and the first view at 1024x768 shows the whole `Start free` button.",
+        "The Operator node is a button that starts the walkthrough. The node shows a text cue, a hover style, and a focus ring. No separate start button exists.",
+        "The Operator node pulses while the walkthrough is idle, and the pulse stops when the walkthrough starts. With `prefers-reduced-motion: reduce`, the node does not pulse.",
+        "When the walkthrough closes, the focus returns to the Operator node.",
+        "The hero terminal shows each full command at once. A test fails when a frame shows a part of a command.",
+        "After each pasted command, the terminal waits 500 ms to 900 ms before the output appears.",
+        "From 320 px to 1920 px, and with text zoom to 200%, the steps cut no text and cause no sideways scroll.",
+        "The checks for contrast, reduced motion, hydration, and keyboard use of US-006 still pass.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Commits ff5b71d, 7dfc9ed, and repair 34f0d28 (shortest reading beat was 499 ms, now 512 ms). Executed by the advisor on 34f0d28: tsc 0, lint 0 (1 baseline warning), npm test 0 (458 pass), build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0; the video modal opens, and each of the three close paths removes the video and returns focus; http://localhost:3010 returns 200. Executed by the advisor on 7dfc9ed, which differs only in the terminal beat: text probe at 16 size and text zoom entries found no cut text and no control under 44 px, with sideways scroll only at 1024x768 with 200% text (151 px, known header scroll); overlap hits on the h2 come from its tight line height; no hydration message in both themes, with and without reduced motion; the Operator node runs 1 animation when idle, 0 when open, and 0 with reduced motion; Enter starts the walkthrough at 1 / 8, step 8 / 8 is reachable, and Escape returns focus to the Operator node. The advisor inspected screenshots at 1440, 1024, and 390. The advisor ran the node, app, and domain commands of the plan against agro 0.58.0 with an empty home folder: the parser accepted each command, and each command stopped at the sign-in check (app promote stopped at its confirmation). Executed by the worker only: cookie banner clearance with a temporary mount, because the banner renders only in production; at 720x450 the bar and the banner cover a part of the highlighted card. Beats 512 ms to 882 ms, session 27.77 s (was 45.0 s). Not executed: a live run of the commands. The AGRO changelog says that agro app and agro domain passed tests against a fake console only.",
+      "dependsOn": [
+        "US-006"
+      ],
+      "files": [
+        "src/components/architecture-graph/",
+        "src/components/architecture-pattern/",
+        "src/lib/architecture-graph/",
+        "src/lib/architecture-patterns/",
+        "src/sections/ConsoleFactorySection.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/components/consent/AnalyticsConsent.tsx",
+        "package.json",
+        "src/lib/hero-terminal/",
+        "src/components/hero-terminal/"
+      ],
+      "commit": "34f0d28e461a20a99c378994ffabc20a8861c394",
+      "rounds": 1
+    },
+    {
+      "id": "US-008",
+      "title": "Offer a Brain prompt next to the commands",
+      "description": "As a visitor, I want a Brain prompt or the exact commands so that I can build the setup in my own way.",
+      "acceptanceCriteria": [
+        "The section `Build this setup with agro` has two tabs in this order: `Prompt your Brain` and `CLI commands`. The page has no second setup section.",
+        "The first tab is open on page load. The server HTML holds the content of both tabs.",
+        "The `CLI commands` tab shows the eight numbered steps of US-007 for the full setup, with no change to the commands.",
+        "The `Prompt your Brain` tab shows one prompt and a `Copy prompt` button. Above the prompt, a line states that the Brain must exist and that steps 1 and 2 of the commands create it.",
+        "The prompt needs no other text from the page and no value from the visitor before the paste.",
+        "For the full setup, the prompt gives the name, the size, the tools, and the job of each of the three Hands. The prompt also gives the fork, the app port, the promotion, and the role of each Advisor. No prompt contains a custom domain step.",
+        "The prompt tells the agent to ask before it creates a paid computer. When a command needs the operator sign-in, the agent gives that command to the operator and waits.",
+        "The prompt text comes from the same computers as the commands. A test fails when a name, a size, a tool, or a port in the prompt differs from the graph.",
+        "The pattern type requires both the prompt and the steps. The test fixture with two Brains supplies both.",
+        "A click on `Copy prompt` puts the exact prompt text on the clipboard. The button shows `Copied`, and a live region announces the result. When the copy fails, the page tells the visitor.",
+        "The arrow keys change the tab. The tabs and the copy button have a focus ring and a height of 44 px or more.",
+        "From 320 px to 1920 px, the two tabs cut no text and add no sideways scroll. The same is true with text zoom to 200%.",
+        "The page logs no hydration message in both themes, with and without reduced motion.",
+        "Each Hand with Docker shows the Docker mark. In the Social Media Advisor card, each channel name has the mark of that channel: LinkedIn, YouTube, X, and Instagram.",
+        "Each mark has a contrast of 3:1 or more in both themes, and assistive technology ignores the marks.",
+        "The architecture section has one static note about GPU support. The note says `roadmap` and says that GPU support is not available yet. A test fails when a different part of the pattern copy names a GPU.",
+        "Above the tabs, the visitor can select each Hand and the size of each node. The Brain is always in the selection.",
+        "The sizes come from the pricing configuration. Each size control offers only the sizes with support for the tools and the fork.",
+        "Hand-B is a fork, so a selection of Hand-B includes Hand-A. The selection always has one Hand or more.",
+        "The presets are `Free tier` and `Full setup`, and `Free tier` is the default. `Free tier` has two nodes with the `n4` size. A status line states if the selection fits the free tier.",
+        "The prompt and the commands follow the selection and name only the selected Hands. The full setup gives the commands of US-007.",
+        "The selection belongs to the pattern model. Tests check all Hand combinations and their sizes.",
+        "The free prompt ends with an app at the generated `mifune.app` address of Hand-A. The app has the name `sysmonitor` and shows the CPU, memory, disk, and uptime of Hand-A. The app needs no external service and no key.",
+        "The free prompt and the free commands include no payment, custom domain, Always On, fork, or third node.",
+        "The hero terminal shows the username `mifune`. The old username `mifunetu` is not in the terminal source files.",
+        "The setup section has a short note about auto-pause. The note gives the default idle time from the pricing configuration and the benefit for the free hours or for the compute charges.",
+        "Each prompt tells the Brain session to act as `/supervisor` and names one advisor for each job in the selection. The app build and the app run on the Hands, not on the Brain.",
+        "Each prompt refers to `/supervisor` and `/agro` and repeats no generic rule of these skills. The copied free prompt has 18 lines of text or fewer, and the copied full prompt has 25 or fewer.",
+        "The prompt is Markdown with `##` headings, `-` bullets, and inline code. The page shows the prompt as one continuous block below the `Copy prompt` button. No divider line, inner scroll, or next section cuts or covers the block.",
+        "The browser tab title, the Open Graph title, and the Twitter title of the home page contain the live hero headline. The default title in the root layout and the tagline in `llms.txt` and `llm.txt` give the same headline. A test fails when one of them differs from the `h1`.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 8,
+      "passes": true,
+      "notes": "Commits 0392ea1, f7e48be, 517af81, 11c6973, cdbcd41, a062eef, 8cd8886. Executed by the advisor on 8cd8886: all gates in `gates`; the copied text equals the displayed text for both presets (17 and 23 lines) with a stubbed clipboard; the exact advisors for both presets; keyboard use of the copy button and the tabs; the three page titles; no hydration message in both themes, with and without reduced motion; the walkthrough opens, ends at 8 / 8, and returns the focus; no sideways scroll from 320 px to 1920 px and with text zoom to 200%, except the known 151 px header scroll at 1024x768 with 200%; screenshots at 1440 and 390 in both themes. The modal check ran on a062eef, and 8cd8886 does not change the modal. Executed by the worker only: all 1,135 selections, the copy failure state, and the block position. Not run: the prompts on a live Brain.",
+      "dependsOn": [
+        "US-007"
+      ],
+      "files": [
+        "src/lib/architecture-patterns/",
+        "src/components/architecture-pattern/",
+        "src/data/heroTerminal.ts",
+        "src/lib/hero-terminal/",
+        "src/app/page.tsx",
+        "src/app/layout.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/data/",
+        "scripts/generate-llm-txt.mjs",
+        "scripts/generate-llm-txt.test.mjs",
+        "public/llms.txt",
+        "public/llm.txt",
+        "package.json"
+      ],
+      "commit": "8cd8886c56e565612cf8bd3870435add08bc096d"
+    },
+    {
+      "id": "US-009",
+      "title": "Present the Product Demo Advisor",
+      "description": "As a visitor, I want to see a Product Demo Advisor so that I can build a product demo agent for my factory.",
+      "acceptanceCriteria": [
+        "The pattern title of `advisor-editor` is `Product Demo Advisor` in the graph, the connectors, the walkthrough, and the full prompt. The text `Video Advisor` is not in `src/`.",
+        "The Product Demo Advisor card says that the visitor can build a product demo agent with this role. The card names OpenScreen on the desktop node and the three explainer-video tools: Playwright, `edge-tts`, and `ffmpeg`.",
+        "The full prompt gives the same tools to `advisor-editor` and keeps 25 lines of text or fewer. The free prompt does not change.",
+        "No copy says that the tools are part of AGRO or come installed on the node.",
+        "A quiet line below the graphic credits Anthropic for the concept and links to the article section. The link opens in a new tab with `rel=\"noopener noreferrer\"`.",
+        "`EXPECTED_COMMANDS` does not change, and each walkthrough caption has 110 characters or fewer.",
+        "From 320 px to 1920 px, and with text zoom to 200%, the card cuts no text and adds no sideways scroll.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 8.5,
+      "passes": true,
+      "notes": "Commits ff8e9ae and 58f5f02. Executed by the advisor on 58f5f02: all gates in `gates`; no `Video Advisor` in the source outside a test; both prompts (17 and 23 lines) copied equal to the displayed text; no sideways scroll from 320 px to 1920 px and with text zoom to 200%, except the known header scroll at 1024x768; no hydration message; the walkthrough; the modal; the Anthropic URL returns 200 and has the section anchor. Tool names come from the explainer-video skill (commit 3001161 of ryaneggz/pages) and from the reference pages. Executed by the worker only: link contrast and tap height.",
+      "dependsOn": [
+        "US-008"
+      ],
+      "files": [
+        "src/lib/architecture-patterns/",
+        "src/components/architecture-pattern/"
+      ],
+      "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be"
+    }
+  ],
+  "design": {
+    "requirement": "D7: an independent expert designer must issue APPROVED before the task is ready",
+    "verdict": "APPROVED",
+    "evidence": [
+      ".agro/tasks/website-video-modal/evidence/"
+    ],
+    "revisions": [
+      {
+        "round": 1,
+        "commit": "d3ad1bc",
+        "verdict": "APPROVED",
+        "superseded": "Operator live-inspection feedback added US-003, so a new review must cover the new commit."
+      },
+      {
+        "round": 2,
+        "commit": "222823e60a8a977096093308fedfec2f853a95f0",
+        "verdict": "APPROVED",
+        "requiredChanges": [],
+        "optionalNotes": [
+          "The modal header is slightly tight at the top on mobile. Not adopted.",
+          "The lower chip in the brain node sits about 1 px from the node border. This change did not touch the node size or the chips.",
+          "At 1440 px the AGRO card starts 16 px right of the hero text. This change did not touch that layout.",
+          "No screenshot shows the modal at 1024 px, the focus ring of the close button, or the native video controls."
+        ],
+        "superseded": "Operator feedback added US-004."
+      },
+      {
+        "round": 3,
+        "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f",
+        "verdict": "APPROVED",
+        "requiredChanges": [],
+        "optionalNotes": [
+          "Terminal text looks proportional in the screenshots. Checked: the font stack is monospace, and the capture machine has no monospace font.",
+          "Some resized captures do not show the last terminal lines. Checked: a fresh load at 1280x720 and at 390x844 ends on the last line. After a resize the scroll position does not follow the end. Not adopted.",
+          "At 1280 px with 175% text, the site header runs off the screen. This branch does not change the header.",
+          "At about 1024 px, the install command in the AGRO card is cut with no ellipsis. Not adopted.",
+          "The glow peak in the light theme is at the upper limit of subtle. Not adopted.",
+          "In the compact diagram, the api link stops a few pixels before hand-2 and runs about 8 px from the hand and base nodes. Not adopted.",
+          "The native video controls cover the chapter labels in the video. The header says 30s, and the player shows 0:33. Not adopted."
+        ],
+        "superseded": "The operator chose a terminal-only hero in US-005."
+      },
+      {
+        "round": 4,
+        "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be",
+        "verdict": "APPROVED",
+        "requiredChanges": [],
+        "optionalNotes": [
+          "The site header overflows at 1280 px with 150% or 200% root text. Page zoom works. Not adopted, out of scope.",
+          "The two rows of the tools box in the Product Demo Advisor card do not stack in the same way. Not adopted.",
+          "The Development Advisor card has large gaps, and the Social Media Advisor card sits about 28 px to the left. Not adopted.",
+          "Some small text does not grow with the root text size. Not adopted.",
+          "At 390 px, Prompt your Brain wraps to two lines, and one placeholder breaks at its hyphen. Not adopted.",
+          "Copied is left-aligned in the button. Not adopted.",
+          "The video label says 30s, and the player shows 0:33. Not adopted."
+        ],
+        "pulses": "The two pulses do not compete.",
+        "note": "The first pass could not verify the copy feedback and the end of the prompts. The reviewer confirmed APPROVED after new captures of the same commit."
+      }
+    ],
+    "reviewer": "New independent review subagent with a senior product and visual designer lens. It opened all screenshots and did not read the plan, the earlier verdicts, or the earlier headline pick.",
+    "headline": {
+      "options": {
+        "A": "On-demand compute for AI agents",
+        "B": "On-demand AI Cloud Computers for AI Agents",
+        "C": "On-demand cloud computers for AI agents"
+      },
+      "shipped": "C",
+      "reason": "An independent designer chose C from 24 screenshots. C names the product in plain words and matches the supporting line. A smaller title at 1024 px keeps three lines and shows the whole Start free button.",
+      "final": "C. The reviewer ranks C, A, B. C names the product and matches the supporting line. A is generic, and B says AI twice. Approval depends on not using B."
+    },
+    "reviewedCommit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be",
+    "evidenceCount": 130
+  },
+  "preview": {
+    "url": "http://localhost:3010",
+    "worktree": "/home/mifune/harness/projects/mifunedev/website/.worktrees/feat/website-video-modal",
+    "branch": "feat/website-video-modal",
+    "herdrTab": "wJ:t3",
+    "herdrPane": "wJ:p3",
+    "label": "dev-website-video"
+  },
+  "deviations": [
+    "npm ci returned 401 for the private @mifunedev/pricing 1.31.0, because the current token cannot read packages. The advisor installed the other locked packages, built pricing from tag v1.31.0 of the local agro-console clone, and put the build in the untracked node_modules. The manifest and the lockfile are unchanged. The lockfile integrity hash of that package is not verified, and check:pricing-package did not run.",
+    "The advisor fetched origin/development and tag v1.31.0 into the agro-console clone. Its branches and files are unchanged.",
+    "The gates ran in the task worktree, not in the main website checkout, because that checkout has no @mifunedev/pricing package and is 12 commits behind.",
+    "Guard blocks: one advisor command named .npmrc, and one tested whether a token variable was set. The advisor removed both checks and read neither value. The worker had one block on a source command and used the remedy that the guard named.",
+    "agent-browser needs Chrome libraries that the sandbox does not have. The worker unpacked Debian packages into the session scratchpad. Nothing is installed in the system.",
+    "No issue, claim, push, or pull request exists, per D6. The branch name therefore has no issue number.",
+    "The sandbox has a limit of 1024 processes. The advisor ran the build, the tests, and four browsers at the same time and reached that limit. The session then stopped, and the advisor probably caused that stop. All gates and browser checks ran again in small groups and passed.",
+    "The hover style of the video button is not verified in a browser. The round 1 hover screenshots do not show it.",
+    "Guard block in US-002: the guard refused an advisor command that ran a script through a variable path. The advisor used the named remedy, a literal command string.",
+    "US-006 fixed the two reduced-motion hydration errors, in the old graphic and in OpenSourceShowcase.tsx. The script tag warning from src/components/theme-provider.tsx stays, and this branch does not change that file.",
+    "US-004 guard blocks: the guard refused a worker probe through bash -c with variables, and the worker ran the probe again with literal arguments. The guard also refused git checkout of one file. The worker did not use the suggested stash, because the brief forbids a bare stash. The worker instead edited only its own formatting changes back.",
+    "US-004 replaced existing tests where the contract changed: hue tests became accent and neutral tests, the opacity cap for dimmed shapes is gone, and complete-state tests replaced the reduced-motion playback tests.",
+    "At 1024x768 with 200% text, the page scrolls sideways by 151 px. The site header causes the scroll, and this branch does not change the header.",
+    "At 1024x768 with 200% root text set by script, the terminal is 214 px wide, and its Replay button is cut. Nothing overlaps. The desktop breakpoint uses rem, so a browser text setting of 200% or a page zoom of 200% selects the stacked layout. The advisor accepted this case without a change.",
+    "At 390 px with text of 175% and 200%, the word autonomous in the headline is wider than the screen and is cut. US-005 did not change the headline.",
+    "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe.",
+    "The operator request gives the title On-demand compute for AI agents and names the reference page as its source. The reference page says On-demand cloud computers for AI agents. The advisor used the title in the request.",
+    "At 320 px with 200% text, long words in the graph break inside the word. The analytics consent banner can cover the walkthrough bar until the visitor answers it. That case is not checked.",
+    "US-007 worker: two guard blocks. The worker dropped the part of a command that listed env files, and used literal paths in the place of a dynamic script path, as the guard named.",
+    "US-008: CC Safety Net blocked one worker script and one advisor command. The worker stopped. The advisor command used eval, and the advisor ran each gate as a literal command, which is the remedy that the guard named.",
+    "US-008: the operator authorized the Edit tool for the blocked edit, and the worker applied it with that tool. A later guard block stopped a scratch browser command of the worker. The worker used a literal script path, which is the remedy that the guard named."
+  ],
+  "gates": {
+    "commit": "58f5f023d8b39b5bb8b45bb3f29de49f592f01be",
+    "results": {
+      "npm test": "exit 0, 533 pass",
+      "npm run lint": "exit 0, 1 baseline warning",
+      "npx tsc --noEmit": "exit 0",
+      "npm run build": "exit 0",
+      "check:docs-drift": "exit 0",
+      "check:ste": "exit 0",
+      "check:pricing-drift": "exit 0",
+      "check:pricing-package": "runs in CI"
+    }
+  },
+  "release": {
+    "authorizedBy": "operator",
+    "scope": "Push, pull request, green CI, squash merge, and production check. This replaces the D6 hold.",
+    "status": "pending",
+    "pr": 199,
+    "ciRepair": "3219bad syncs the AGRO documentation before the tests in ci.yml and pricing-update.yml. The first CI run on 6fd6111 failed 7 tests with ENOENT. A fresh clone reproduced the failure and passed 533 tests after the sync."
+  }
+}

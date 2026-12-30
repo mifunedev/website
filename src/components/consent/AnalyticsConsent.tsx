@@ -80,6 +80,20 @@ export default function AnalyticsConsent({ gaId }: { gaId: string }) {
     }
   }, [bannerOpen]);
 
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!bannerOpen || !banner) return;
+    const { style } = document.documentElement;
+    const observer = new ResizeObserver(() =>
+      style.setProperty("--consent-banner-height", `${banner.offsetHeight}px`),
+    );
+    observer.observe(banner);
+    return () => {
+      observer.disconnect();
+      style.removeProperty("--consent-banner-height");
+    };
+  }, [bannerOpen]);
+
   const accept = () => {
     writeAnalyticsConsent(browserStorage(), "granted");
     setBannerOpen(false);

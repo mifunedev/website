@@ -2,27 +2,25 @@ import {
   Fragment,
   useEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type FocusEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
 import { chapters, type OutputLine, type Shell } from "@/data/heroTerminal";
-import { deriveEmphasis, deriveFocus, hereOf } from "@/lib/hero-terminal/focus";
-import { COMPACT_HEIGHT, layoutCompact } from "@/lib/hero-terminal/heroLayout";
-import { SPINNER_FRAME_MS } from "@/lib/hero-terminal/motion";
 import type { SessionEntry } from "@/lib/hero-terminal/sessionTimeline";
-import { deriveStage } from "@/lib/hero-terminal/stage";
 import { useTerminalSession } from "@/lib/hero-terminal/useTerminalSession";
 import { cn } from "@/lib/utils";
-import { HeroStage, StageLayer } from "./HeroStage";
-import { Measured } from "./Measured";
+import "./hero-terminal.css";
 
 const SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 
-const FAINT = "text-(--stage-faint)";
+const SPINNER_FRAME_MS = 80;
+
+const PINNED_TOLERANCE_PX = 4;
+
+const FAINT = "text-(--terminal-faint)";
 
 function Prompt({ shell }: { shell: Shell }) {
   return (
@@ -31,7 +29,7 @@ function Prompt({ shell }: { shell: Shell }) {
         {shell.user}@{shell.host}
       </span>
       <span className="text-muted-foreground">:</span>
-      <span className="text-(--stage-path)">{shell.cwd}</span>
+      <span className="text-(--terminal-path)">{shell.cwd}</span>
       <span className="text-muted-foreground">$ </span>
     </>
   );
@@ -120,25 +118,30 @@ function Output({
 function Entry({ entry, frame }: { entry: SessionEntry; frame: number }) {
   if (entry.kind === "prompt") {
     return (
-      <div data-chapter={entry.chapter}>
-        <CommandLine shell={entry.shell}>
-          <span className="text-foreground">
-            <Words text={entry.text} />
-          </span>
-        </CommandLine>
-      </div>
+      <CommandLine shell={entry.shell}>
+        <span className="text-foreground">
+          <Words text={entry.text} />
+        </span>
+      </CommandLine>
     );
   }
   return <Output line={entry.line} spinning={entry.spinning} frame={frame} />;
 }
 
-export function TerminalSession({
-  reduceMotion,
-  stageHost,
-}: {
-  reduceMotion: boolean;
-  stageHost: HTMLElement | null;
-}) {
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+const subscribeToReducedMotion = (notify: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
+
+export function TerminalSession() {
+  const reduceMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false,
+  );
   const [userPaused, setUserPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [keyboardFocused, setKeyboardFocused] = useState(false);
@@ -148,14 +151,10 @@ export function TerminalSession({
     reducedMotion: reduceMotion,
     paused,
   });
-  const stage = useMemo(() => deriveStage(view.entries), [view.entries]);
-  const focus = useMemo(() => deriveFocus(view), [view]);
-  const here = hereOf(view.shell);
-  const [restored, setRestored] = useState(false);
   const [frame, setFrame] = useState(0);
 
-  if (restored && view.draft) setRestored(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const pinnedRef = useRef(true);
   const spinning = view.entries.some(
     (entry) => entry.kind === "output" && entry.spinning,
   );
@@ -168,19 +167,27 @@ export function TerminalSession({
 
   useLayoutEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    el.scrollTop = el.scrollHeight;
+    pinnedRef.current = true;
   }, [view]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      if (pinnedRef.current) el.scrollTop = el.scrollHeight;
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const title = `${view.shell.user}@${view.shell.host}: ${view.shell.cwd} — zsh`;
 
   return (
-    <div className="relative flex min-w-0 flex-col" data-stage="card">
+    <div className="flex min-w-0 flex-col gap-4">
       <div
-        className="pointer-events-none absolute -inset-6 bg-[radial-gradient(closest-side,var(--stage-glow-core),var(--stage-glow-mid)_60%,transparent)]"
-        aria-hidden="true"
-      />
-      <div
-        className="border-border bg-card/95 relative flex flex-col overflow-hidden rounded-2xl border shadow-[0_28px_80px_-30px_var(--stage-terminal-shadow)]"
+        className="terminal-frame bg-card border-oh-accent/30 flex flex-col overflow-hidden rounded-2xl border"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onFocus={(event) =>
@@ -200,7 +207,7 @@ export function TerminalSession({
           <span className="text-muted-foreground ml-2 min-w-0 flex-1 truncate text-center font-mono text-[11px] sm:text-xs">
             {title}
           </span>
-          {held && !ended ? (
+          {held && !ended && !reduceMotion ? (
             <span
               aria-hidden="true"
               className={cn(
@@ -211,32 +218,33 @@ export function TerminalSession({
               held
             </span>
           ) : null}
-          <button
-            type="button"
-            onClick={() => {
-              if (ended) {
-                setRestored(false);
-                replay();
-                setUserPaused(false);
-              } else {
-                setUserPaused((value) => !value);
-              }
-              setHovered(false);
-              setKeyboardFocused(false);
-            }}
-            className={cn(
-              "hover:text-foreground focus-visible:ring-oh-focus inline-flex min-h-8 min-w-[4.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 font-mono text-[11px] tracking-wider uppercase transition-colors hover:border-green-500/50 focus-visible:ring-2 focus-visible:outline-hidden",
-              userPaused || ended
-                ? "text-foreground border-green-500/60 bg-green-500/10"
-                : "border-border text-muted-foreground",
-            )}
-          >
-            <span aria-hidden="true" className="text-oh-accent">
-              {ended ? "↻" : userPaused ? "▶" : "❚❚"}
-            </span>
-            {ended ? "Replay" : userPaused ? "Play" : "Pause"}
-            <span className="sr-only"> session</span>
-          </button>
+          {reduceMotion ? null : (
+            <button
+              type="button"
+              onClick={() => {
+                if (ended) {
+                  replay();
+                  setUserPaused(false);
+                } else {
+                  setUserPaused((value) => !value);
+                }
+                setHovered(false);
+                setKeyboardFocused(false);
+              }}
+              className={cn(
+                "hover:text-foreground focus-visible:ring-oh-focus inline-flex min-h-8 min-w-[4.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 font-mono text-[11px] tracking-wider uppercase transition-colors hover:border-green-500/50 focus-visible:ring-2 focus-visible:outline-hidden",
+                userPaused || ended
+                  ? "text-foreground border-green-500/60 bg-green-500/10"
+                  : "border-border text-muted-foreground",
+              )}
+            >
+              <span aria-hidden="true" className="text-oh-accent">
+                {ended ? "↻" : userPaused ? "▶" : "❚❚"}
+              </span>
+              {ended ? "Replay" : userPaused ? "Play" : "Pause"}
+              <span className="sr-only"> session</span>
+            </button>
+          )}
         </div>
         <div
           ref={scrollRef}
@@ -244,6 +252,11 @@ export function TerminalSession({
           aria-label="agro CLI session"
           aria-live="off"
           tabIndex={0}
+          onScroll={({ currentTarget: el }) => {
+            pinnedRef.current =
+              el.scrollHeight - el.clientHeight - el.scrollTop <=
+              PINNED_TOLERANCE_PX;
+          }}
           className="terminal-scroll terminal-screen terminal-text text-foreground focus-visible:outline-oh-focus overflow-y-auto px-4 py-4 font-mono leading-[1.6] focus-visible:outline-2 sm:px-5"
         >
           <div className="break-words whitespace-pre-wrap">
@@ -259,46 +272,7 @@ export function TerminalSession({
           </div>
         </div>
       </div>
-      <Measured
-        layoutFor={layoutCompact}
-        initialHeight={COMPACT_HEIGHT}
-        data-stage-diagram
-        className="mx-auto mt-6 w-full max-w-[29rem] lg:hidden"
-      >
-        {(layout) => (
-          <StageLayer
-            layout={layout}
-            stage={stage}
-            m={{
-              focus,
-              here,
-              animate: !reduceMotion,
-              births: !reduceMotion && !restored,
-              paused,
-              emphasis: deriveEmphasis(focus, stage),
-            }}
-          />
-        )}
-      </Measured>
-
-      {stageHost
-        ? createPortal(
-            <HeroStage
-              host={stageHost}
-              stage={stage}
-              focus={focus}
-              here={here}
-              animate={!reduceMotion}
-              births={!reduceMotion && !restored}
-              paused={paused}
-            />,
-            stageHost,
-          )
-        : null}
-      <nav
-        aria-label="Session chapters"
-        className="relative order-first mb-3 flex flex-wrap justify-center gap-2 lg:order-none lg:mt-4 lg:mb-0 lg:justify-start"
-      >
+      <nav aria-label="Session chapters" className="flex flex-wrap gap-2">
         {chapters.map((c, i) => {
           const active = c.id === chapter;
           return (
@@ -306,10 +280,7 @@ export function TerminalSession({
               key={c.id}
               type="button"
               aria-current={active ? "step" : undefined}
-              onClick={() => {
-                setRestored(true);
-                jumpTo(c.id);
-              }}
+              onClick={() => jumpTo(c.id)}
               className={cn(
                 "focus-visible:ring-oh-focus inline-flex min-h-9 items-center gap-2 rounded-full border px-3 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-hidden",
                 active

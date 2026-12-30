@@ -27,35 +27,9 @@
     "cwd": "~"
   },
   "brainShell": {
-    "user": "mifunetu",
+    "user": "mifune",
     "host": "agro-brain",
     "cwd": "~/harness"
-  },
-  "shellNodes": {
-    "laptop": "laptop",
-    "agro-brain": "brain"
-  },
-  "stageNodes": {
-    "laptop": {
-      "name": "laptop",
-      "label": "you@laptop"
-    },
-    "brain": {
-      "name": "brain",
-      "label": "agro-brain"
-    },
-    "hand": {
-      "name": "hand",
-      "label": "agro-hand"
-    },
-    "base": {
-      "name": "base",
-      "label": "agro-base"
-    },
-    "consoleHand": {
-      "name": "hand-2",
-      "label": "agro-hand-2"
-    }
   },
   "sessionSteps": [
     {
@@ -66,22 +40,9 @@
           "text": "Installed @mifune/agro",
           "style": "ok",
           "spinnerMs": 1400,
-          "took": "2.1s",
-          "scene": [
-            {
-              "add": "laptop"
-            },
-            {
-              "badge": "laptop",
-              "text": "agro"
-            }
-          ]
+          "took": "2.1s"
         }
       ],
-      "focus": {
-        "nodes": ["laptop"],
-        "links": []
-      },
       "holdMs": 720
     },
     {
@@ -92,52 +53,25 @@
           "text": "Docker socket mounted",
           "style": "ok",
           "spinnerMs": 500,
-          "took": "0.4s",
-          "scene": [
-            {
-              "add": "brain",
-              "from": "laptop"
-            },
-            {
-              "link": "laptop→brain",
-              "kind": "socket",
-              "label": "docker.sock"
-            }
-          ]
+          "took": "0.4s"
         },
         {
           "text": "Workspace created: agro-brain",
           "style": "ok",
           "spinnerMs": 800,
-          "took": "1.2s",
-          "scene": [
-            {
-              "chip": "brain",
-              "text": "workspace"
-            }
-          ]
+          "took": "1.2s"
         },
         {
           "text": "claude installed",
           "style": "ok",
           "spinnerMs": 1200,
-          "took": "3.8s",
-          "scene": [
-            {
-              "chip": "brain",
-              "text": "claude"
-            }
-          ]
+          "took": "3.8s"
         },
         {
           "text": "  size n4 (default)",
           "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["laptop"],
-        "links": []
-      },
       "holdMs": 500
     },
     {
@@ -149,19 +83,10 @@
           "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["brain"],
-        "links": ["laptop→brain"]
-      },
       "enterShell": {
-        "user": "mifunetu",
+        "user": "mifune",
         "host": "agro-brain",
         "cwd": "~/harness"
-      },
-      "shellFocus": {
-        "nodes": ["brain"],
-        "links": ["laptop→brain"],
-        "packets": "laptop→brain"
       },
       "holdMs": 1500
     },
@@ -173,22 +98,7 @@
           "text": "Cloned mifunedev/website",
           "style": "ok",
           "spinnerMs": 900,
-          "took": "1.6s",
-          "scene": [
-            {
-              "add": "hand",
-              "from": "brain"
-            },
-            {
-              "link": "brain→hand",
-              "kind": "ssh",
-              "label": "ssh"
-            },
-            {
-              "repo": "hand",
-              "text": "mifunedev/website"
-            }
-          ]
+          "took": "1.6s"
         },
         {
           "text": "Hand agro-hand running",
@@ -201,10 +111,6 @@
           "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["brain"],
-        "links": []
-      },
       "holdMs": 1500
     },
     {
@@ -215,24 +121,13 @@
           "text": "Dev server ready",
           "style": "ok",
           "spinnerMs": 1400,
-          "took": "3.1s",
-          "scene": [
-            {
-              "badge": "hand",
-              "text": "● dev :3000"
-            }
-          ]
+          "took": "3.1s"
         },
         {
           "text": "  Local: http://localhost:3000",
           "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["brain", "hand"],
-        "links": ["brain→hand"],
-        "packets": "brain→hand"
-      },
       "holdMs": 900
     },
     {
@@ -243,22 +138,7 @@
           "text": "Checked out mifunedev/website",
           "style": "ok",
           "spinnerMs": 700,
-          "took": "1.2s",
-          "scene": [
-            {
-              "add": "base",
-              "from": "brain"
-            },
-            {
-              "link": "brain→base",
-              "kind": "exec",
-              "label": "docker exec"
-            },
-            {
-              "caption": "base",
-              "text": "no agro · no socket"
-            }
-          ]
+          "took": "1.2s"
         },
         {
           "text": "Sandbox agro-base running",
@@ -275,10 +155,6 @@
           "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["brain"],
-        "links": []
-      },
       "holdMs": 1670
     },
     {
@@ -295,23 +171,13 @@
           "text": "18 test files passed",
           "style": "ok",
           "spinnerMs": 1600,
-          "took": "6.2s",
-          "scene": [
-            {
-              "tests": "base",
-              "total": 18
-            }
-          ]
+          "took": "6.2s"
         },
         {
           "text": "  ran on agro-base; the dev server on agro-hand kept its CPU",
           "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["brain", "base"],
-        "links": ["brain→base"]
-      },
       "holdMs": 700
     },
     {
@@ -325,10 +191,6 @@
           "took": "0.8s"
         }
       ],
-      "focus": {
-        "nodes": ["brain"],
-        "links": []
-      },
       "holdMs": 400
     },
     {
@@ -339,42 +201,13 @@
           "text": "Node agro-hand-2 running",
           "style": "ok",
           "spinnerMs": 1600,
-          "took": "14.2s",
-          "scene": [
-            {
-              "region": "console"
-            },
-            {
-              "add": "consoleHand",
-              "from": "brain"
-            },
-            {
-              "link": "brain→consoleHand",
-              "kind": "api",
-              "label": "api"
-            },
-            {
-              "chip": "consoleHand",
-              "text": "console"
-            }
-          ]
+          "took": "14.2s"
         },
         {
           "text": "  n4 · 2 vCPU · 4 GB",
-          "style": "dim",
-          "scene": [
-            {
-              "chip": "consoleHand",
-              "text": "n4 · 2 vCPU · 4 GB"
-            }
-          ]
+          "style": "dim"
         }
       ],
-      "focus": {
-        "nodes": ["brain"],
-        "links": [],
-        "packets": "brain→consoleHand"
-      },
       "holdMs": 2800
     },
     {
@@ -388,46 +221,24 @@
         {
           "text": "agro-brain   docker    brain    n4    running",
           "style": "tableRow",
-          "focus": {
-            "nodes": ["brain"],
-            "links": ["laptop→brain"]
-          },
           "afterMs": 550
         },
         {
           "text": "agro-hand    docker    hand     n4    running",
           "style": "tableRow",
-          "focus": {
-            "nodes": ["hand"],
-            "links": ["brain→hand"]
-          },
           "afterMs": 550
         },
         {
           "text": "agro-hand-2  console   hand     n4    running",
           "style": "tableRow",
-          "focus": {
-            "nodes": ["consoleHand"],
-            "links": ["brain→consoleHand"],
-            "region": true
-          },
           "afterMs": 550
         },
         {
           "text": "agro-base    docker    base     n4    running",
           "style": "tableRow",
-          "focus": {
-            "nodes": ["base"],
-            "links": ["brain→base"]
-          },
           "afterMs": 550
         }
       ],
-      "focus": {
-        "nodes": [],
-        "links": []
-      },
-      "settle": true,
       "holdMs": 0
     }
   ],

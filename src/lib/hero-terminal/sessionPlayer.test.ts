@@ -10,8 +10,6 @@ import {
   sandboxName,
   SESSION_END_HOLD_MS,
   sessionSteps,
-  shellNodes,
-  stageNodes,
   type ChapterId,
   type Shell,
 } from "../../data/heroTerminal.ts";
@@ -19,13 +17,11 @@ import { SessionPlayer } from "./sessionPlayer.ts";
 import {
   activeChapter,
   buildTimeline,
+  completeFrame,
   firstStepOf,
   SESSION_SPEED,
   type Frame,
 } from "./sessionTimeline.ts";
-import { deriveStage } from "./stage.ts";
-
-const ALL_NODES = ["laptop", "brain", "hand", "base", "consoleHand"];
 
 const closeTo = (actual: number, expected: number, message?: string) =>
   assert.ok(
@@ -48,12 +44,42 @@ describe("command nouns", () => {
       assert.match(cmd, /^agro node (create|shell|exec|list)( |$)/);
     }
   });
+
+  it("serves dev on the hand and runs build and test on the base", () => {
+    assert.deepEqual(
+      sessionSteps
+        .map((step) => step.cmd)
+        .filter((cmd) => cmd.startsWith("agro node exec")),
+      [
+        "agro node exec agro-hand -- pnpm dev",
+        "agro node exec agro-base -- sh -c 'pnpm build && pnpm test'",
+      ],
+    );
+  });
+
+  it("moves the prompt from the laptop to the brain only after the shell command", () => {
+    const shellStep = sessionSteps.findIndex((step) =>
+      step.cmd.startsWith("agro node shell"),
+    );
+    for (const { view } of buildTimeline().frames) {
+      view.entries
+        .filter((entry) => entry.kind === "prompt")
+        .forEach((entry, i) =>
+          assert.equal(entry.shell, i > shellStep ? brainShell : laptopShell),
+        );
+      if (view.draft)
+        assert.equal(
+          view.shell,
+          view.stepIndex > shellStep ? brainShell : laptopShell,
+        );
+    }
+  });
 });
 
 describe("console node and fleet table", () => {
   const fleet = sessionSteps.find((step) => step.cmd === "agro node list")!;
 
-  it("names the console node agro-hand-2 in the command, its output, and the stage", () => {
+  it("names the console node agro-hand-2 in the command and its output", () => {
     const create = sessionSteps.find((step) =>
       step.cmd.includes("--provider console"),
     )!;
@@ -62,30 +88,18 @@ describe("console node and fleet table", () => {
       "agro node create agro-hand-2 --provider console --profile hand --spec n4 --operator",
     );
     assert.equal(create.output[0].text, "Node agro-hand-2 running");
-    assert.deepEqual(stageNodes.consoleHand, {
-      name: "hand-2",
-      label: "agro-hand-2",
-    });
-    assert.ok(
-      create.output[0].scene?.some(
-        (event) =>
-          "chip" in event &&
-          event.chip === "consoleHand" &&
-          event.text === "console",
-      ),
-    );
   });
 
-  it("names every sandbox agro-<profile>[-<n>] and matches the fleet table to the stage labels", () => {
+  it("names every sandbox agro-<profile>[-<n>] and lists in the fleet table exactly the sandboxes that the commands create", () => {
     assert.equal(sandboxName("brain"), "agro-brain");
     assert.equal(sandboxName("hand", 2), "agro-hand-2");
     const tableNames = fleet.output
       .slice(1)
       .map((line) => line.text.split(/\s+/)[0]);
-    const stageLabels = (["brain", "hand", "consoleHand", "base"] as const).map(
-      (id) => stageNodes[id].label,
+    const created = sessionSteps.flatMap(
+      ({ cmd }) => cmd.match(/^agro node create (\S+)/)?.[1] ?? [],
     );
-    assert.deepEqual(tableNames, stageLabels);
+    assert.deepEqual(tableNames.sort(), created.sort());
   });
 
   it("passes --profile to every create and prints a size default only where --spec is absent", () => {
@@ -147,14 +161,12 @@ const RECORDED_V053_LINES = new Set([
 const promptOf = (shell: Shell) => `${shell.user}@${shell.host}:${shell.cwd}$`;
 
 describe("approved mock session", () => {
-  it("plays the approved mock session step for step: commands, output, scene events, focus, and timing", () => {
+  it("plays the approved mock session step for step: commands, output, and timing", () => {
     assert.deepEqual(
       asData({
         chapters,
         laptopShell,
         brainShell,
-        shellNodes,
-        stageNodes,
         sessionSteps,
         SESSION_END_HOLD_MS,
       }),
@@ -229,14 +241,12 @@ function spinnerLines() {
   );
 }
 
-function assertCompleteRun(run: Frame[], keystrokes = true) {
+function assertCompleteRun(run: Frame[]) {
   sessionSteps.forEach((step, i) => {
     const drafts = new Set(
       run.filter((f) => f.view.stepIndex === i).map((f) => f.view.draft),
     );
-    for (let k = keystrokes ? 1 : step.cmd.length; k <= step.cmd.length; k++) {
-      assert.ok(drafts.has(step.cmd.slice(0, k)), `${step.cmd} typed to ${k}`);
-    }
+    assert.ok(drafts.has(step.cmd), step.cmd);
   });
   const last = run[run.length - 1].view;
   for (const line of spinnerLines()) {
@@ -255,16 +265,6 @@ function assertCompleteRun(run: Frame[], keystrokes = true) {
       line.text,
     );
   }
-  const firstSeen = ALL_NODES.map((id) =>
-    run.findIndex((f) =>
-      deriveStage(f.view.entries).nodes.some((node) => node.id === id),
-    ),
-  );
-  assert.ok(firstSeen.every((index) => index > 0));
-  assert.deepEqual(
-    [...firstSeen].sort((a, b) => a - b),
-    firstSeen,
-  );
 }
 
 describe("SessionPlayer", () => {
@@ -288,33 +288,25 @@ describe("SessionPlayer", () => {
       end.entries.filter((e) => e.kind === "prompt").length,
       sessionSteps.length,
     );
-    assert.deepEqual(
-      deriveStage(end.entries).nodes.map((n) => n.id),
-      ALL_NODES,
-    );
   }
 
-  function assertReplay(
-    player: SessionPlayer,
-    seen: Frame[],
-    keystrokes = true,
-  ) {
+  function assertReplay(player: SessionPlayer, seen: Frame[]) {
     const timeline = player.timeline;
     const fromReplay = seen.length;
     player.replay();
     assert.equal(player.getEnded(), false);
     assert.equal(player.time, 0);
     assert.equal(player.getSnapshot(), timeline.frames[0]);
-    assert.deepEqual(deriveStage(player.getSnapshot().view.entries).nodes, []);
+    assert.deepEqual(player.getSnapshot().view.entries, []);
     advance(timeline.total * 3);
     const run = seen.slice(fromReplay);
     assert.equal(run.length, timeline.frames.length);
     run.forEach((frame, i) => assert.equal(frame, timeline.frames[i]));
-    assertCompleteRun(run, keystrokes);
+    assertCompleteRun(run);
     assertHeldEnd(player, run);
   }
 
-  it("plays every frame once, types every command, resolves every spinner, and holds the final state", () => {
+  it("plays every frame once, pastes every command, resolves every spinner, and holds the final state", () => {
     const timeline = buildTimeline();
     const player = new SessionPlayer(timeline);
     const seen = record(player);
@@ -329,7 +321,7 @@ describe("SessionPlayer", () => {
     player.stop();
   });
 
-  it("restarts from step 0 on Replay with an empty terminal and diagram, and plays to the end again", () => {
+  it("restarts from step 0 on Replay with an empty terminal, and plays to the end again", () => {
     const timeline = buildTimeline();
     const player = new SessionPlayer(timeline);
     const seen = record(player);
@@ -364,6 +356,35 @@ describe("SessionPlayer", () => {
     player.stop();
   });
 
+  it("shows each command in one frame, and no part of a command", () => {
+    const { frames } = buildTimeline();
+    sessionSteps.forEach((step, i) => {
+      const drafts = frames
+        .filter(({ view }) => view.stepIndex === i && view.draft)
+        .map(({ view }) => view.draft);
+      assert.deepEqual(drafts, [step.cmd]);
+    });
+  });
+
+  it("holds each pasted command for 500 ms to 900 ms, and longer commands for more time", () => {
+    const beats = buildTimeline()
+      .frames.filter(({ view }) => view.draft)
+      .map(({ start, end, view }) => ({
+        length: view.draft!.length,
+        ms: end - start,
+      }))
+      .sort((a, b) => a.length - b.length);
+    assert.equal(beats.length, sessionSteps.length);
+    beats.forEach(({ length, ms }, i) => {
+      assert.ok(ms >= 500 && ms <= 900, `${length} characters: ${ms} ms`);
+      if (i > 0) assert.ok(ms >= beats[i - 1].ms - 1e-6);
+    });
+  });
+
+  it("plays the whole session in 27.8 seconds", () => {
+    assert.equal(Math.round(buildTimeline().total), 27770);
+  });
+
   it("scales every duration by SESSION_SPEED", () => {
     const base = buildTimeline({ speed: 1 });
     const timeline = buildTimeline();
@@ -375,41 +396,6 @@ describe("SessionPlayer", () => {
         (base.frames[i].end - base.frames[i].start) / SESSION_SPEED,
       );
     });
-  });
-
-  it("plays once under reduced motion, with whole-line commands and the same pacing, and holds the final state", () => {
-    const timeline = buildTimeline({ reducedMotion: true });
-    closeTo(timeline.total, buildTimeline().total);
-    const player = new SessionPlayer(timeline);
-    const seen = record(player);
-    player.start();
-    advance(timeline.total * 3 + 60000);
-
-    sessionSteps.forEach((step, i) => {
-      const drafts = new Set(
-        seen
-          .filter((f) => f.view.stepIndex === i && f.view.draft !== null)
-          .map((f) => f.view.draft),
-      );
-      assert.ok(
-        [...drafts].every((d) => d === "" || d === step.cmd),
-        step.cmd,
-      );
-      assert.ok(drafts.has(step.cmd), step.cmd);
-    });
-    assert.equal(seen.length, timeline.frames.length);
-    assertHeldEnd(player, seen);
-    player.stop();
-  });
-
-  it("restarts from step 0 on Replay under reduced motion", () => {
-    const timeline = buildTimeline({ reducedMotion: true });
-    const player = new SessionPlayer(timeline);
-    const seen = record(player);
-    player.start();
-    advance(timeline.total + 500);
-    assertReplay(player, seen, false);
-    player.stop();
   });
 
   it("continues to the end and stops after a chapter jump mid-session", () => {
@@ -497,7 +483,7 @@ describe("SessionPlayer", () => {
   });
 
   for (const chapter of chapters) {
-    it(`types the ${chapter.label} chapter's own first command after its button jump, with ${chapter.label} active`, () => {
+    it(`pastes the ${chapter.label} chapter's own first command after its button jump, with ${chapter.label} active`, () => {
       const player = new SessionPlayer(buildTimeline());
       const seen = record(player);
       player.start();
@@ -506,13 +492,9 @@ describe("SessionPlayer", () => {
       const fromJump = seen.length - 1;
       assert.equal(activeChapter(player.getSnapshot().view), chapter.id);
       advance(1200);
-      const typing = seen.slice(fromJump).find((frame) => frame.view.draft)!;
-      assert.ok(CHAPTER_COMMANDS[chapter.id].startsWith(typing.view.draft!));
-      assert.equal(
-        sessionSteps[typing.view.stepIndex].cmd,
-        CHAPTER_COMMANDS[chapter.id],
-      );
-      assert.equal(activeChapter(typing.view), chapter.id);
+      const pasted = seen.slice(fromJump).find((frame) => frame.view.draft)!;
+      assert.equal(pasted.view.draft, CHAPTER_COMMANDS[chapter.id]);
+      assert.equal(activeChapter(pasted.view), chapter.id);
       player.stop();
     });
   }
@@ -537,6 +519,74 @@ describe("SessionPlayer", () => {
     player.stop();
   });
 
+  describe("timer", () => {
+    let live: Set<unknown>;
+
+    beforeEach(() => {
+      live = new Set();
+      const { setInterval: set, clearInterval: clear } = globalThis;
+      mock.method(globalThis, "setInterval", (run: () => void, ms: number) => {
+        const timer = set(run, ms);
+        live.add(timer);
+        return timer;
+      });
+      mock.method(
+        globalThis,
+        "clearInterval",
+        (timer: ReturnType<typeof setInterval>) => {
+          live.delete(timer);
+          clear(timer);
+        },
+      );
+    });
+
+    afterEach(() => {
+      mock.restoreAll();
+    });
+
+    it("stops when the session ends and starts again on Replay and on a chapter jump", () => {
+      const player = new SessionPlayer(buildTimeline());
+      assert.equal(live.size, 0);
+      player.start();
+      player.start();
+      assert.equal(live.size, 1);
+      advance(player.timeline.total + 500);
+      assert.equal(player.getEnded(), true);
+      assert.equal(live.size, 0);
+      player.replay();
+      assert.equal(live.size, 1);
+      advance(player.timeline.total + 500);
+      assert.equal(live.size, 0);
+      player.jumpToStep(firstStepOf("console"));
+      assert.equal(live.size, 1);
+      player.stop();
+      assert.equal(live.size, 0);
+    });
+
+    it("stops while paused and resumes without a time jump", () => {
+      const player = new SessionPlayer(buildTimeline());
+      player.start();
+      advance(1000);
+      player.setPaused(true);
+      assert.equal(live.size, 0);
+      const at = player.time;
+      mock.timers.tick(5000);
+      player.setPaused(false);
+      assert.equal(live.size, 1);
+      advance(160);
+      assert.ok(player.time - at <= 160);
+      player.stop();
+    });
+
+    it("starts no timer on a jump while the player is stopped", () => {
+      const player = new SessionPlayer(buildTimeline());
+      player.jumpToStep(firstStepOf("hand"));
+      player.replay();
+      player.setPaused(false);
+      assert.equal(live.size, 0);
+    });
+  });
+
   it("freezes at any step through jumpToStep, including the final state", () => {
     const timeline = buildTimeline();
     const player = new SessionPlayer(timeline);
@@ -549,10 +599,37 @@ describe("SessionPlayer", () => {
       view.entries.filter((e) => e.kind === "prompt").length,
       sessionSteps.length,
     );
-    assert.deepEqual(
-      deriveStage(view.entries).nodes.map((n) => n.id),
-      ALL_NODES,
-    );
     player.stop();
   });
+});
+
+describe("complete states for reduced motion", () => {
+  const timeline = buildTimeline();
+
+  it("shows the final state of the session with no chapter chosen", () => {
+    assert.equal(completeFrame(timeline, null), timeline.frames.at(-1));
+  });
+
+  for (const { id, label } of chapters) {
+    it(`shows every command and output of ${label} and nothing after it`, () => {
+      const { view } = completeFrame(timeline, id);
+      const last = sessionSteps.findLastIndex((step) => step.chapter === id);
+      const shown = sessionSteps.slice(0, last + 1);
+      assert.equal(activeChapter(view), id);
+      assert.equal(view.draft, "");
+      assert.deepEqual(
+        view.entries.map((entry) =>
+          entry.kind === "prompt" ? entry.text : entry.line.text,
+        ),
+        shown.flatMap((step) => [
+          step.cmd,
+          ...step.output.map((line) => line.text),
+        ]),
+      );
+      assert.equal(
+        view.entries.some((entry) => entry.kind === "output" && entry.spinning),
+        false,
+      );
+    });
+  }
 });

@@ -5,6 +5,7 @@ import { SITE_URL } from "@/config/app";
 import { monthlyPlansEnabled } from "@/config/features";
 import { homeMetaDescription } from "@/config/pricing-copy";
 import { faqs } from "@/data/faqs";
+import { HOME_TITLE } from "@/data/headline";
 import {
   cloudServiceSchema,
   faqPageSchema,
@@ -17,7 +18,6 @@ import HeroSection from "@/sections/HeroSection";
 import ConsoleFactorySection from "@/sections/ConsoleFactorySection";
 import OpenSourceSection from "@/sections/OpenSourceSection";
 
-const HOME_TITLE = "AGRO by Mifune: a portable home for autonomous coding agents";
 const HOME_DESCRIPTION = homeMetaDescription(monthlyPlansEnabled());
 
 export const metadata: Metadata = {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   Box,
   ExternalLink,
@@ -68,7 +67,6 @@ export default function OpenSourceShowcase({
   const [selectedPath, setSelectedPath] = useState<string>(
     WORKSPACE_REPOS[0].path,
   );
-  const reduceMotion = useReducedMotion();
   const selectedRepo =
     WORKSPACE_REPOS.find((repo) => repo.path === selectedPath) ??
     WORKSPACE_REPOS[0];
@@ -150,15 +148,12 @@ export default function OpenSourceShowcase({
                 })}
               </ul>
 
-              <motion.p
+              <p
                 key={selectedRepo.path}
-                initial={reduceMotion ? false : { opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.18 }}
-                className="mt-3 rounded-lg border border-border/80 bg-muted/45 px-3 py-2 font-mono text-xs text-foreground/80"
+                className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-1 duration-180 ease-in-out mt-3 rounded-lg border border-border/80 bg-muted/45 px-3 py-2 font-mono text-xs text-foreground/80"
               >
                 {selectedRepo.note}
-              </motion.p>
+              </p>
             </div>
 
             <ul className="mt-5 grid list-none gap-3 border-t border-border pt-4 p-0 sm:grid-cols-3">

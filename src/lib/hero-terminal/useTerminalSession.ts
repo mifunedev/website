@@ -1,9 +1,16 @@
-import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import type { ChapterId } from "../../data/heroTerminal.ts";
 import { SessionPlayer } from "./sessionPlayer.ts";
 import {
   activeChapter,
   buildTimeline,
+  completeFrame,
   firstStepOf,
 } from "./sessionTimeline.ts";
 
@@ -14,15 +21,14 @@ export function useTerminalSession({
   reducedMotion: boolean;
   paused: boolean;
 }) {
-  const player = useMemo(
-    () => new SessionPlayer(buildTimeline({ reducedMotion })),
-    [reducedMotion],
-  );
+  const player = useMemo(() => new SessionPlayer(buildTimeline()), []);
+  const [completed, setCompleted] = useState<ChapterId | null>(null);
 
   useEffect(() => {
+    if (reducedMotion) return;
     player.start();
     return () => player.stop();
-  }, [player]);
+  }, [player, reducedMotion]);
 
   useEffect(() => {
     player.setPaused(paused);
@@ -40,17 +46,24 @@ export function useTerminalSession({
   );
 
   const jumpTo = useCallback(
-    (chapter: ChapterId) => player.jumpToStep(firstStepOf(chapter)),
-    [player],
+    (chapter: ChapterId) => {
+      if (reducedMotion) setCompleted(chapter);
+      else player.jumpToStep(firstStepOf(chapter));
+    },
+    [player, reducedMotion],
   );
 
   const replay = useCallback(() => player.replay(), [player]);
 
+  const { view } = reducedMotion
+    ? completeFrame(player.timeline, completed)
+    : frame;
+
   return {
-    view: frame.view,
+    view,
     ended,
     jumpTo,
     replay,
-    chapter: activeChapter(frame.view),
+    chapter: activeChapter(view),
   };
 }
