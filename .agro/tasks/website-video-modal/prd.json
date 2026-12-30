@@ -8,7 +8,7 @@
     {
       "id": "US-001",
       "title": "Move the explainer video into a modal",
-      "description": "As a visitor, I want a video button between the start button and the pricing link so that I can watch the explainer without a scroll.",
+      "description": "As a visitor, I want a video button between the start button and the pricing link so that I can watch without a scroll.",
       "acceptanceCriteria": [
         "The home page shows no inline explainer video. The page has no `video` element before the visitor opens the modal.",
         "The hero action row shows, in DOM order: `Start free`, the video button, `See pricing`.",

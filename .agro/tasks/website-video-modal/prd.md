@@ -6,7 +6,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 
 ### US-001: Move the explainer video into a modal
 
-**Description:** As a visitor, I want a video button between the start button and the pricing link so that I can watch the explainer without a scroll.
+**Description:** As a visitor, I want a video button between the start button and the pricing link so that I can watch without a scroll.
 
 **Acceptance Criteria:**
 
