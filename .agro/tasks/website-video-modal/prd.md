@@ -180,7 +180,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The hero terminal shows the username `mifune`. The old username `mifunetu` is not in the terminal source files.
 - [ ] The setup section has a short note about auto-pause. The note gives the default idle time from the pricing configuration and the benefit for the free hours or for the compute charges.
 - [ ] Each prompt tells the Brain session to act as `/supervisor` and names one advisor for each job in the selection. The app build and the app run on the Hands, not on the Brain.
-- [ ] The copied free prompt has 20 lines of text or fewer, and the copied full prompt has 28 or fewer. No prompt repeats generic rules of the `/supervisor` skill.
+- [ ] Each prompt refers to `/supervisor` and `/agro` and repeats no generic rule of these skills. The copied free prompt has 18 lines of text or fewer, and the copied full prompt has 25 or fewer.
 - [ ] The browser tab title, the Open Graph title, and the Twitter title of the home page contain the live hero headline. The default title in the root layout and the tagline in `llms.txt` and `llm.txt` give the same headline. A test fails when one of them differs from the `h1`.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
