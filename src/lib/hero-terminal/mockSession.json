@@ -27,7 +27,7 @@
     "cwd": "~"
   },
   "brainShell": {
-    "user": "mifunetu",
+    "user": "mifune",
     "host": "agro-brain",
     "cwd": "~/harness"
   },
@@ -84,7 +84,7 @@
         }
       ],
       "enterShell": {
-        "user": "mifunetu",
+        "user": "mifune",
         "host": "agro-brain",
         "cwd": "~/harness"
       },

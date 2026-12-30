@@ -45,7 +45,7 @@ export const chapters: { id: Exclude<ChapterId, "install">; label: string }[] =
 export const laptopShell: Shell = { user: "you", host: "laptop", cwd: "~" };
 
 export const brainShell: Shell = {
-  user: "mifunetu",
+  user: "mifune",
   host: BRAIN,
   cwd: "~/harness",
 };
