@@ -284,6 +284,7 @@
         "The free prompt and the free commands include no payment, custom domain, Always On, fork, or third node.",
         "The hero terminal shows the username `mifune`. The old username `mifunetu` is not in the terminal source files.",
         "The setup section has a short note about auto-pause. The note gives the default idle time from the pricing configuration and the benefit for the free hours or for the compute charges.",
+        "Each prompt tells the Brain session to act as `/supervisor` and names one advisor for each job in the selection. The app build and the app run on the Hands, not on the Brain.",
         "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
         "Verify in browser using agent-browser skill."
       ],
