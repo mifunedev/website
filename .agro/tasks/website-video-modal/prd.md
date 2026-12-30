@@ -155,7 +155,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 
 - [ ] The section `Build this setup with agro` has two tabs in this order: `Prompt your Brain` and `CLI commands`. The page has no second setup section.
 - [ ] The first tab is open on page load. The server HTML holds the content of both tabs.
-- [ ] The `CLI commands` tab shows the eight numbered steps of US-007 with no change to the commands.
+- [ ] The `CLI commands` tab shows the eight numbered steps of US-007 for the full setup, with no change to the commands.
 - [ ] The `Prompt your Brain` tab shows one prompt and a `Copy prompt` button. Above the prompt, a line states that the Brain must exist and that steps 1 and 2 of the commands create it.
 - [ ] The prompt needs no other text from the page and no value from the visitor before the paste.
 - [ ] The prompt gives the name, the size, the tools, and the job of each of the three Hands. The prompt also gives the fork, the app port, the promotion, the domain, and the role of each Advisor.
@@ -169,6 +169,12 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] Each Hand with Docker shows the Docker mark. In the Social Media Advisor card, each channel name has the mark of that channel: LinkedIn, YouTube, X, and Instagram.
 - [ ] Each mark has a contrast of 3:1 or more in both themes, and assistive technology ignores the marks.
 - [ ] The architecture section has one static note about GPU support. The note says `roadmap` and says that GPU support is not available yet. A test fails when a different part of the pattern copy names a GPU.
+- [ ] Above the tabs, the visitor can select each Hand and the size of each node. The Brain is always in the selection.
+- [ ] The sizes come from the pricing configuration. Each size control offers only the sizes with support for the tools and the fork.
+- [ ] Hand-B is a fork, so a selection of Hand-B includes Hand-A. The selection always has one Hand or more.
+- [ ] The presets are `Full setup` and `Free tier`. `Free tier` has two nodes with the `n4` size. A status line states if the selection fits the free tier.
+- [ ] The prompt and the commands follow the selection and name only the selected Hands. The full setup gives the commands of US-007.
+- [ ] The selection belongs to the pattern model. Tests check all Hand combinations and their sizes.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
@@ -196,9 +202,11 @@ The operator added US-006 before the final review. The source is the page `mifun
 
 The operator added US-007 before the final review. The graph becomes the first architecture pattern, and later patterns use the same data type. Each pattern supplies its own diagram from shared parts, so no layout engine is necessary. The commands use the Console provider, because the graph shows Console computers. AGRO v0.57.0 added `agro app` and `agro domain`, so the promotion and the domain are commands. US-007 adds no product state, so the state-machines check stays not eligible. US-002 runs after US-007.
 
-The operator added US-008 before the final review. A Brain is an agent, so the visitor can give it one prompt instead of the commands. The prompt and the commands use the same data. The prompt keeps the operator sign-in off the Brain: the operator runs those commands. The open tab is local interface state, so the state-machines check stays not eligible. US-002 runs after US-008.
+The operator added US-008 before the final review. A Brain is an agent, so the visitor can give it one prompt instead of the commands. The prompt and the commands use the same data. The prompt keeps the operator sign-in off the Brain: the operator runs those commands. The open tab and the selection are local interface state, so the state-machines check stays not eligible. US-002 runs after US-008.
 
 The operator added the brand marks and the GPU note to US-008 after a live inspection. The source page of US-006 has the marks. The documentation names no GPU product, so the note makes no other claim.
+
+The operator also added the selection of Hands and sizes. The full setup needs four nodes, and the free tier has two. The selection lets a visitor on the free tier try the pattern.
 
 ## Key Integration Points
 
