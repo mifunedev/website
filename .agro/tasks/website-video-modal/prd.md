@@ -180,6 +180,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The hero terminal shows the username `mifune`. The old username `mifunetu` is not in the terminal source files.
 - [ ] The setup section has a short note about auto-pause. The note gives the default idle time from the pricing configuration and the benefit for the free hours or for the compute charges.
 - [ ] Each prompt tells the Brain session to act as `/supervisor` and names one advisor for each job in the selection. The app build and the app run on the Hands, not on the Brain.
+- [ ] The browser tab title, the Open Graph title, and the Twitter title of the home page contain the live hero headline. The default title in the root layout and the tagline in `llms.txt` and `llm.txt` give the same headline. A test fails when one of them differs from the `h1`.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
@@ -210,6 +211,8 @@ The operator added US-007 before the final review. The graph becomes the first a
 The operator added US-008 before the final review. A Brain is an agent, so the visitor can give it one prompt instead of the commands. The prompt and the commands use the same data. The prompt keeps the operator sign-in off the Brain: the operator runs those commands. The open tab and the selection are local interface state, so the state-machines check stays not eligible. US-002 runs after US-008.
 
 The operator added the brand marks and the GPU note to US-008 after a live inspection. The source page of US-006 has the marks. The documentation names no GPU product, so the note makes no other claim.
+
+The operator approved the new headline for the page metadata. The titles and the hero then come from one value.
 
 The operator also added the selection of Hands and sizes. The full setup needs four nodes, and the free tier has two. The selection lets a visitor on the free tier try the pattern.
 
