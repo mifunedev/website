@@ -46,6 +46,27 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
+### US-004: Make the hero animation legible and free of overlap
+
+**Description:** As a visitor, I want a clear hero animation that covers no content so that I can read the hero at each zoom level.
+
+**Acceptance Criteria:**
+
+- [ ] The hero keeps `HeroStage` and `TerminalSession`, with the same five nodes, four links, console region, and five chapters.
+- [ ] No stage link uses `feGaussianBlur`. No stage path has a stroke wider than 3 px. Each glow is a thin accent glow in the style of the `Watch Video` button.
+- [ ] Links, node accents, and the region use the emerald accent and neutral tones only. The label and the line style identify each link.
+- [ ] In both themes and in each focus state, stage text has a contrast of 4.5:1 or more. Connector lines and node borders have 3:1 or more at rest and in focus.
+- [ ] The layout measures the chapter `nav` as a separate obstacle.
+- [ ] In the full layout, each stage item stays 16 px or more from each obstacle. The obstacles are the hero text, the terminal, the `nav`, and the AGRO card. The stage items are the nodes, the region, the labels, and the connectors.
+- [ ] When one item cannot keep that distance, the full layout gives no result, and the compact diagram shows in the page flow.
+- [ ] Exactly one diagram shows at each width from 360 px to 2560 px, also with a 15 px scrollbar near 1024 px. The choice of diagram does not oscillate.
+- [ ] The browser probe finds no overlap at page zoom and at text zoom of 75% to 200%. The screens are 1280x720, 1440x900, and 1920x1080.
+- [ ] With `prefers-reduced-motion: reduce`, no session timer runs, no stage animation runs, and the session shows its complete state. Each chapter button shows the complete state of that chapter.
+- [ ] Without reduced motion, the session timer stops when the session ends.
+- [ ] New layout tests fail on the old code for the `nav` crossing and for the short distance to the AGRO card.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
 ## Summary
 
 The home page is `src/app/page.tsx`. `src/sections/HeroSection.tsx` renders `HeroExplainerVideo` below the hero grid. The operator does not want the video in that position.
@@ -55,6 +76,14 @@ The selected approach replaces `HeroExplainerVideo` with one client component th
 State-machines check: not eligible. The change is only in the user interface. The only state is one local open or closed value in one component. The change has no persisted state, no external resource, no concurrency, no retry, and no payment or lease lifecycle.
 
 The operator added US-003 after a live inspection on 2026-12-29. `layoutHero` puts the brain node 14 px below the hero text, and the hero reserves 80 px of bottom padding for a node of 52 px. The node therefore crowds the subline and the AGRO card. US-002 runs after US-003.
+
+The operator added US-004 after a second inspection. The advisor measured three defects on the current code:
+
+- At 1920x1080 with text zoom of 125% and 150%, the `api` connector crosses the chapter `nav`.
+- In tall viewports, the console region stays only 8 px to 10 px from the AGRO card.
+- With a scrollbar of 15 px and a window of 1030 px, the page shows no diagram.
+
+US-004 adds one derived layout choice and stops one timer. The state-machines check stays not eligible. US-002 runs again after US-004.
 
 ## Key Integration Points
 
@@ -110,7 +139,7 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] US-001, US-002, and US-003 pass.
+- [ ] US-001, US-002, US-003, and US-004 pass.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons
