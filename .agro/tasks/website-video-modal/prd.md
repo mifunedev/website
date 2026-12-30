@@ -67,6 +67,26 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
+### US-005: Show only the terminal in the hero
+
+**Description:** As a visitor, I want one calm terminal in the hero so that my eyes do not jump between moving parts.
+
+**Acceptance Criteria:**
+
+- [ ] The hero has no node diagram at any width. The files `HeroStage.tsx`, `StageNode.tsx`, `StageLink.tsx`, `StageRegion.tsx`, `Measured.tsx`, `stageMotion.ts`, `useHeroLayout.ts`, `heroLayout.ts`, and `heroLayout.testkit.ts` do not exist.
+- [ ] No unused stage code, stage data field, stage token, `weave-` style, or stage test remains. `package.json` lists only test files that exist.
+- [ ] The hero has no ambient aura element, no portal, and no measured overlay.
+- [ ] `TerminalSession` sits in the normal grid flow in the right column from 1024 px, and below the hero text under 1024 px. The five chapter pills stay with the terminal.
+- [ ] The terminal frame has a thin emerald border accent in the style of the `Watch Video` button. The frame has no pulse and is quieter than `Watch Video`.
+- [ ] The session text, the commands, the chapter order, and the timing stay the same.
+- [ ] In both themes, terminal text and pill text have a contrast of 4.5:1 or more.
+- [ ] The hero text, the terminal, the pills, and the AGRO card do not overlap at page zoom and at text zoom of 75% to 200%. The hero causes no sideways scroll.
+- [ ] The terminal shows its last line after a window resize, unless the visitor scrolled up.
+- [ ] With `prefers-reduced-motion: reduce`, the session shows its complete state, no session timer runs, and no hero animation runs.
+- [ ] `ExplainerVideoButton.tsx`, the hero copy, the harness badges, the action row, and the AGRO card content stay the same.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
 ## Summary
 
 The home page is `src/app/page.tsx`. `src/sections/HeroSection.tsx` renders `HeroExplainerVideo` below the hero grid. The operator does not want the video in that position.
@@ -84,6 +104,8 @@ The operator added US-004 after a second inspection. The advisor measured three 
 - With a scrollbar of 15 px and a window of 1030 px, the page shows no diagram.
 
 US-004 adds one derived layout choice and stops one timer. The state-machines check stays not eligible. US-002 runs again after US-004.
+
+The operator added US-005 after a third inspection. The diagram makes the hero noisy, because the eyes follow parts around the page. US-005 therefore removes the diagram that US-004 changed, and keeps the terminal. The change deletes state and adds none, so the state-machines check stays not eligible. US-002 runs again after US-005.
 
 ## Key Integration Points
 
@@ -139,7 +161,7 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] US-001, US-002, US-003, and US-004 pass.
+- [ ] US-001, US-002, US-003, US-004, and US-005 pass.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons

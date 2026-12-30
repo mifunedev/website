@@ -42,13 +42,14 @@
         "An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.",
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
-      "priority": 5,
-      "passes": true,
-      "notes": "Executed by the advisor: 53 screenshots of 4782525 captured with one browser at a time, in both themes, at desktop, tablet, mobile, and zoom-equivalent sizes; pulse opacity 0.05 at rest and 1 at peak; reduced motion gives animation none; http://localhost:3010 returns 200 from Herdr tab wJ:t3. The independent designer opened all 53 images and issued APPROVED with no required change. Not shown by the evidence: hover style, Safari, real devices, and light theme at tablet and zoom sizes.",
+      "priority": 6,
+      "passes": false,
+      "notes": "Reopened: US-005 changes the hero, so a new review must cover the new commit. Earlier result: Executed by the advisor: 53 screenshots of 4782525 captured with one browser at a time, in both themes, at desktop, tablet, mobile, and zoom-equivalent sizes; pulse opacity 0.05 at rest and 1 at peak; reduced motion gives animation none; http://localhost:3010 returns 200 from Herdr tab wJ:t3. The independent designer opened all 53 images and issued APPROVED with no required change. Not shown by the evidence: hover style, Safari, real devices, and light theme at tablet and zoom sizes.",
       "dependsOn": [
         "US-001",
         "US-003",
-        "US-004"
+        "US-004",
+        "US-005"
       ],
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
@@ -106,7 +107,7 @@
       ],
       "priority": 4,
       "passes": true,
-      "notes": "Executed by the advisor on 4782525: npm test 0 (4958 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser in the dark theme on the end state: 51 size and zoom entries gave no overlap and exactly one diagram each. Minimum distance is 18 px in the full layout and 32 px in the compact layout; the nav keeps 24 px and the AGRO card 24 px or more. The full layout shows at 1024 px and wider at 100% text; the compact diagram takes over below 1024 px, at 1280x720 from 175% text, at 1440x900 with 200% text, and at 1024x768 with 200% text. Reduced motion: no running hero animation, no change in 2.5 s, no Pause button, and each chapter button shows a complete state. Modal recheck: close button, backdrop click, and Escape each remove the video and return focus. The advisor inspected screenshots at 1440x960 in both themes and at 390 px. Executed by the worker only: computed contrast tests, new layout tests against the old code, resize sweep for oscillation, live change of the motion preference, timer stop and restart in the browser. Dimmed connector lines are held to 2:1.",
+      "notes": "Executed by the advisor on 4782525: npm test 0 (4958 pass), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser in the dark theme on the end state: 51 size and zoom entries gave no overlap and exactly one diagram each. Minimum distance is 18 px in the full layout and 32 px in the compact layout; the nav keeps 24 px and the AGRO card 24 px or more. The full layout shows at 1024 px and wider at 100% text; the compact diagram takes over below 1024 px, at 1280x720 from 175% text, at 1440x900 with 200% text, and at 1024x768 with 200% text. Reduced motion: no running hero animation, no change in 2.5 s, no Pause button, and each chapter button shows a complete state. Modal recheck: close button, backdrop click, and Escape each remove the video and return focus. The advisor inspected screenshots at 1440x960 in both themes and at 390 px. Executed by the worker only: computed contrast tests, new layout tests against the old code, resize sweep for oscillation, live change of the motion preference, timer stop and restart in the browser. Dimmed connector lines are held to 2:1. Superseded: US-005 removes the diagram that this story changed.",
       "dependsOn": [
         "US-003"
       ],
@@ -116,66 +117,45 @@
         "src/sections/HeroSection.tsx"
       ],
       "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f"
+    },
+    {
+      "id": "US-005",
+      "title": "Show only the terminal in the hero",
+      "description": "As a visitor, I want one calm terminal in the hero so that my eyes do not jump between moving parts.",
+      "acceptanceCriteria": [
+        "The hero has no node diagram at any width. The files `HeroStage.tsx`, `StageNode.tsx`, `StageLink.tsx`, `StageRegion.tsx`, `Measured.tsx`, `stageMotion.ts`, `useHeroLayout.ts`, `heroLayout.ts`, and `heroLayout.testkit.ts` do not exist.",
+        "No unused stage code, stage data field, stage token, `weave-` style, or stage test remains. `package.json` lists only test files that exist.",
+        "The hero has no ambient aura element, no portal, and no measured overlay.",
+        "`TerminalSession` sits in the normal grid flow in the right column from 1024 px, and below the hero text under 1024 px. The five chapter pills stay with the terminal.",
+        "The terminal frame has a thin emerald border accent in the style of the `Watch Video` button. The frame has no pulse and is quieter than `Watch Video`.",
+        "The session text, the commands, the chapter order, and the timing stay the same.",
+        "In both themes, terminal text and pill text have a contrast of 4.5:1 or more.",
+        "The hero text, the terminal, the pills, and the AGRO card do not overlap at page zoom and at text zoom of 75% to 200%. The hero causes no sideways scroll.",
+        "The terminal shows its last line after a window resize, unless the visitor scrolled up.",
+        "With `prefers-reduced-motion: reduce`, the session shows its complete state, no session timer runs, and no hero animation runs.",
+        "`ExplainerVideoButton.tsx`, the hero copy, the harness badges, the action row, and the AGRO card content stay the same.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-004"
+      ],
+      "files": [
+        "src/components/hero-terminal/",
+        "src/lib/hero-terminal/",
+        "src/data/heroTerminal.ts",
+        "src/sections/HeroSection.tsx",
+        "package.json"
+      ]
     }
   ],
   "design": {
     "requirement": "D7: an independent expert designer must issue APPROVED before the task is ready",
-    "verdict": "APPROVED",
-    "evidence": [
-      ".agro/tasks/website-video-modal/evidence/closed-1280-dark.png",
-      ".agro/tasks/website-video-modal/evidence/closed-1280-light.png",
-      ".agro/tasks/website-video-modal/evidence/focus-1440-dark.png",
-      ".agro/tasks/website-video-modal/evidence/focus-1440-light.png",
-      ".agro/tasks/website-video-modal/evidence/glow-desktop-dark-peak.png",
-      ".agro/tasks/website-video-modal/evidence/glow-desktop-dark-rest.png",
-      ".agro/tasks/website-video-modal/evidence/glow-desktop-light-peak.png",
-      ".agro/tasks/website-video-modal/evidence/glow-desktop-light-rest.png",
-      ".agro/tasks/website-video-modal/evidence/glow-desktop-reduced.png",
-      ".agro/tasks/website-video-modal/evidence/glow-mobile-dark-peak.png",
-      ".agro/tasks/website-video-modal/evidence/glow-mobile-dark-rest.png",
-      ".agro/tasks/website-video-modal/evidence/glow-mobile-light-peak.png",
-      ".agro/tasks/website-video-modal/evidence/glow-mobile-light-rest.png",
-      ".agro/tasks/website-video-modal/evidence/lower-1024-dark.png",
-      ".agro/tasks/website-video-modal/evidence/lower-1030-scrollbar.png",
-      ".agro/tasks/website-video-modal/evidence/lower-1280-dark.png",
-      ".agro/tasks/website-video-modal/evidence/lower-1440-dark.png",
-      ".agro/tasks/website-video-modal/evidence/lower-1440-light.png",
-      ".agro/tasks/website-video-modal/evidence/lower-zoom-page-075.png",
-      ".agro/tasks/website-video-modal/evidence/lower-zoom-text-125-1920.png",
-      ".agro/tasks/website-video-modal/evidence/lower-zoom-text-150-1920.png",
-      ".agro/tasks/website-video-modal/evidence/mobile-390-dark-cta.png",
-      ".agro/tasks/website-video-modal/evidence/mobile-390-dark-stage.png",
-      ".agro/tasks/website-video-modal/evidence/mobile-390-dark-top.png",
-      ".agro/tasks/website-video-modal/evidence/mobile-390-light-cta.png",
-      ".agro/tasks/website-video-modal/evidence/mobile-390-light-stage.png",
-      ".agro/tasks/website-video-modal/evidence/mobile-390-light-top.png",
-      ".agro/tasks/website-video-modal/evidence/modal-1024-dark.png",
-      ".agro/tasks/website-video-modal/evidence/modal-1280-dark.png",
-      ".agro/tasks/website-video-modal/evidence/modal-1280-light.png",
-      ".agro/tasks/website-video-modal/evidence/modal-1440-dark.png",
-      ".agro/tasks/website-video-modal/evidence/modal-1440-light.png",
-      ".agro/tasks/website-video-modal/evidence/modal-390-dark.png",
-      ".agro/tasks/website-video-modal/evidence/modal-390-light.png",
-      ".agro/tasks/website-video-modal/evidence/modal-768-dark.png",
-      ".agro/tasks/website-video-modal/evidence/reduced-1440-dark.png",
-      ".agro/tasks/website-video-modal/evidence/stage-1440-dark-end.png",
-      ".agro/tasks/website-video-modal/evidence/stage-1440-dark-mid.png",
-      ".agro/tasks/website-video-modal/evidence/stage-1440-light-end.png",
-      ".agro/tasks/website-video-modal/evidence/stage-1440-light-mid.png",
-      ".agro/tasks/website-video-modal/evidence/tablet-1024-dark.png",
-      ".agro/tasks/website-video-modal/evidence/tablet-768-dark-stage.png",
-      ".agro/tasks/website-video-modal/evidence/tablet-768-dark.png",
-      ".agro/tasks/website-video-modal/evidence/window-1030-scrollbar.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-page-075.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-page-150-stage.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-page-150.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-page-200-stage.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-page-200.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-text-125-1920.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-text-150-1920.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-text-175-1280-stage.png",
-      ".agro/tasks/website-video-modal/evidence/zoom-text-175-1280.png"
-    ],
+    "verdict": "PENDING",
+    "evidence": [],
     "revisions": [
       {
         "round": 1,
@@ -209,11 +189,11 @@
           "The glow peak in the light theme is at the upper limit of subtle. Not adopted.",
           "In the compact diagram, the api link stops a few pixels before hand-2 and runs about 8 px from the hand and base nodes. Not adopted.",
           "The native video controls cover the chapter labels in the video. The header says 30s, and the player shows 0:33. Not adopted."
-        ]
+        ],
+        "superseded": "The operator chose a terminal-only hero in US-005."
       }
     ],
-    "reviewer": "New independent review subagent with an expert product and visual designer lens. It opened all 53 screenshots and did not read the earlier verdicts.",
-    "reviewedCommit": "4782525a85afc50ea5f7a025a4941fa37422d39f"
+    "reviewer": "New independent review subagent with an expert product and visual designer lens. It opened all 53 screenshots and did not read the earlier verdicts."
   },
   "preview": {
     "url": "http://localhost:3010",
