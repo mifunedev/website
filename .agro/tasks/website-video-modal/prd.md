@@ -41,6 +41,8 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] From 1024 px, the brain node stays 28 px or more from the hero subline and from the AGRO card.
 - [ ] A layout test fails when the brain node is less than 28 px below the hero text column.
 - [ ] At 1280 px and 1440 px, the three actions stay on one row. At 1024 px, the left edge of the `See pricing` text aligns with the left edge of `Start free`.
+- [ ] The glow of the video button pulses slowly, and the difference between rest and peak is visible in both themes. The start button stays the strongest action.
+- [ ] With `prefers-reduced-motion: reduce`, the pulse stops and a static glow stays.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
