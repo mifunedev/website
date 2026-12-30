@@ -28,7 +28,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 **Acceptance Criteria:**
 
 - [ ] `evidence/` holds desktop and mobile screenshots of the closed state and the open state.
-- [ ] An independent expert designer issues the verdict `APPROVED` on the final commit.
+- [ ] An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.
 - [ ] The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200.
 
 ## Summary
