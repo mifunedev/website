@@ -99,8 +99,10 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 
 - [ ] The hero `h1` reads `On-demand compute for AI agents`. The words `for AI agents` use the accent color.
 - [ ] `ConsoleFactorySection` shows a new architecture graph in the place of `BrainAndHandsGraphic`. The old component file does not exist.
-- [ ] The graph shows the operator request, the connection options, the Brain, the Supervisor, three Advisors, two workers, three Hands, and the two app addresses.
-- [ ] Labeled connectors show each relation: request, briefs, shared file paths, management over SSH, fork and promote, desktop control, and returned files.
+- [ ] The graph shows the operator request, the connection options, the Brain, and the Supervisor.
+- [ ] The graph shows three Advisors, two workers, three Hands, and two app addresses.
+- [ ] Labeled connectors show the request, the briefs, the shared file paths, and the management over SSH.
+- [ ] Labeled connectors show the fork and promotion, the desktop control, and the returned files.
 - [ ] The connectors are CSS or static SVG in the normal page flow. No script measures element positions.
 - [ ] A visitor can step through the example with buttons. Nothing plays before the visitor starts it, and no timer runs.
 - [ ] Node specs come from `planBySpec`. Each product claim has a source in `content/docs` or `src/config`.
@@ -109,7 +111,8 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] With `prefers-reduced-motion: reduce`, the graph has no animation and no smooth scroll.
 - [ ] In both themes, graph text has a contrast of 4.5:1 or more. Connectors and card borders that carry meaning have 3:1 or more.
 - [ ] Text in the graph is 11 px or larger. Each control is 44 px or taller and works with the keyboard.
-- [ ] From 320 px to 1920 px, and at page zoom and text zoom of 75% to 200%, no graph text is cut and no graph parts overlap.
+- [ ] From 320 px to 1920 px, the graph cuts no text, and its parts do not overlap.
+- [ ] Page zoom and text zoom of 75% to 200% give the same result.
 - [ ] The graph causes no sideways scroll.
 - [ ] `ExplainerVideoButton.tsx`, `src/components/hero-terminal/`, pricing, sign-in links, and navigation stay the same.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
