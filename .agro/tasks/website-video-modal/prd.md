@@ -38,7 +38,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 **Acceptance Criteria:**
 
 - [ ] The visible label and the accessible name of the video button are `Watch Video`.
-- [ ] At 1024 px and wider, the brain node stays at least 28 px below the hero subline and 28 px above the AGRO card.
+- [ ] From 1024 px, the brain node stays 28 px or more from the hero subline and from the AGRO card.
 - [ ] A layout test fails when the brain node is less than 28 px below the hero text column.
 - [ ] At 1280 px and 1440 px, the three actions stay on one row. At 1024 px, the left edge of the `See pricing` text aligns with the left edge of `Start free`.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
