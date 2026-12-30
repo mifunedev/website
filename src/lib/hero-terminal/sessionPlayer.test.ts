@@ -246,9 +246,7 @@ function assertCompleteRun(run: Frame[]) {
     const drafts = new Set(
       run.filter((f) => f.view.stepIndex === i).map((f) => f.view.draft),
     );
-    for (let k = 1; k <= step.cmd.length; k++) {
-      assert.ok(drafts.has(step.cmd.slice(0, k)), `${step.cmd} typed to ${k}`);
-    }
+    assert.ok(drafts.has(step.cmd), step.cmd);
   });
   const last = run[run.length - 1].view;
   for (const line of spinnerLines()) {
@@ -308,7 +306,7 @@ describe("SessionPlayer", () => {
     assertHeldEnd(player, run);
   }
 
-  it("plays every frame once, types every command, resolves every spinner, and holds the final state", () => {
+  it("plays every frame once, pastes every command, resolves every spinner, and holds the final state", () => {
     const timeline = buildTimeline();
     const player = new SessionPlayer(timeline);
     const seen = record(player);
@@ -356,6 +354,35 @@ describe("SessionPlayer", () => {
     advance(timeline.total);
     assertHeldEnd(player, seen);
     player.stop();
+  });
+
+  it("shows each command in one frame, and no part of a command", () => {
+    const { frames } = buildTimeline();
+    sessionSteps.forEach((step, i) => {
+      const drafts = frames
+        .filter(({ view }) => view.stepIndex === i && view.draft)
+        .map(({ view }) => view.draft);
+      assert.deepEqual(drafts, [step.cmd]);
+    });
+  });
+
+  it("holds each pasted command for 480 ms to 900 ms, and longer commands for more time", () => {
+    const beats = buildTimeline()
+      .frames.filter(({ view }) => view.draft)
+      .map(({ start, end, view }) => ({
+        length: view.draft!.length,
+        ms: end - start,
+      }))
+      .sort((a, b) => a.length - b.length);
+    assert.equal(beats.length, sessionSteps.length);
+    beats.forEach(({ length, ms }, i) => {
+      assert.ok(ms >= 480 && ms <= 900, `${length} characters: ${ms} ms`);
+      if (i > 0) assert.ok(ms >= beats[i - 1].ms - 1e-6);
+    });
+  });
+
+  it("plays the whole session in 27.6 seconds", () => {
+    assert.equal(Math.round(buildTimeline().total), 27640);
   });
 
   it("scales every duration by SESSION_SPEED", () => {
@@ -456,7 +483,7 @@ describe("SessionPlayer", () => {
   });
 
   for (const chapter of chapters) {
-    it(`types the ${chapter.label} chapter's own first command after its button jump, with ${chapter.label} active`, () => {
+    it(`pastes the ${chapter.label} chapter's own first command after its button jump, with ${chapter.label} active`, () => {
       const player = new SessionPlayer(buildTimeline());
       const seen = record(player);
       player.start();
@@ -465,13 +492,9 @@ describe("SessionPlayer", () => {
       const fromJump = seen.length - 1;
       assert.equal(activeChapter(player.getSnapshot().view), chapter.id);
       advance(1200);
-      const typing = seen.slice(fromJump).find((frame) => frame.view.draft)!;
-      assert.ok(CHAPTER_COMMANDS[chapter.id].startsWith(typing.view.draft!));
-      assert.equal(
-        sessionSteps[typing.view.stepIndex].cmd,
-        CHAPTER_COMMANDS[chapter.id],
-      );
-      assert.equal(activeChapter(typing.view), chapter.id);
+      const pasted = seen.slice(fromJump).find((frame) => frame.view.draft)!;
+      assert.equal(pasted.view.draft, CHAPTER_COMMANDS[chapter.id]);
+      assert.equal(activeChapter(pasted.view), chapter.id);
       player.stop();
     });
   }
