@@ -290,7 +290,7 @@
       ],
       "priority": 8,
       "passes": false,
-      "notes": "",
+      "notes": "Not accepted. Commits 0392ea1, f7e48be, 517af81, 11c6973. Open: the name sysmonitor, the /supervisor framing with exact advisors, the workspace folder note in step 2, and their tests (see blocked). Executed by the advisor on 11c6973: all gates in `gates`; no hydration message in both themes, with and without reduced motion; the walkthrough still opens, ends at 8 / 8, and returns the focus; screenshots of the setup section at 1440 and 390 and of the graph at 1440. Executed by the worker only: all 1,135 selections, copy success and failure, keyboard, 320 px to 1920 px, and 200% text. The Full setup gives the same commands as US-007.",
       "dependsOn": [
         "US-007"
       ],
@@ -299,7 +299,8 @@
         "src/components/architecture-pattern/",
         "src/data/heroTerminal.ts",
         "src/lib/hero-terminal/"
-      ]
+      ],
+      "commit": "11c697370e7a7e34b620d5d3ce92327ba03632b5"
     }
   ],
   "design": {
@@ -382,12 +383,13 @@
     "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe.",
     "The operator request gives the title On-demand compute for AI agents and names the reference page as its source. The reference page says On-demand cloud computers for AI agents. The advisor used the title in the request.",
     "At 320 px with 200% text, long words in the graph break inside the word. The analytics consent banner can cover the walkthrough bar until the visitor answers it. That case is not checked.",
-    "US-007 worker: two guard blocks. The worker dropped the part of a command that listed env files, and used literal paths in the place of a dynamic script path, as the guard named."
+    "US-007 worker: two guard blocks. The worker dropped the part of a command that listed env files, and used literal paths in the place of a dynamic script path, as the guard named.",
+    "US-008: CC Safety Net blocked one worker script and one advisor command. The worker stopped. The advisor command used eval, and the advisor ran each gate as a literal command, which is the remedy that the guard named."
   ],
   "gates": {
-    "commit": "34f0d28e461a20a99c378994ffabc20a8861c394",
+    "commit": "11c697370e7a7e34b620d5d3ce92327ba03632b5",
     "results": {
-      "npm test": "exit 0, 458 pass",
+      "npm test": "exit 0, 526 pass",
       "npm run lint": "exit 0, 1 baseline warning",
       "npx tsc --noEmit": "exit 0",
       "npm run build": "exit 0",
@@ -396,5 +398,6 @@
       "check:pricing-drift": "exit 0",
       "check:pricing-package": "not run"
     }
-  }
+  },
+  "blocked": "US-008: CC Safety Net blocked the worker edit for the last two operator items (the name sysmonitor and the /supervisor framing). The guard matched a word in visitor copy as a sensitive path. No secret was read and no part of the edit was applied. The guard permits no retry and no other tool. Operator decision needed: allow this edit through the Edit tool, or change the guard rule."
 }
