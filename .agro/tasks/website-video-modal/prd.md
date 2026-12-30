@@ -140,6 +140,8 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The Operator node is a button that starts the walkthrough. The node shows a text cue, a hover style, and a focus ring. No separate start button exists.
 - [ ] The Operator node pulses while the walkthrough is idle, and the pulse stops when the walkthrough starts. With `prefers-reduced-motion: reduce`, the node does not pulse.
 - [ ] When the walkthrough closes, the focus returns to the Operator node.
+- [ ] The hero terminal shows each full command at once. A test fails when a frame shows a part of a command.
+- [ ] After each pasted command, the terminal waits 500 ms to 900 ms before the output appears.
 - [ ] From 320 px to 1920 px, and with text zoom to 200%, the steps cut no text and cause no sideways scroll.
 - [ ] The checks for contrast, reduced motion, hydration, and keyboard use of US-006 still pass.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
