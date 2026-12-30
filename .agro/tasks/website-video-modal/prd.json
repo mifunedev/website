@@ -42,6 +42,29 @@
         "An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.",
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
+      "priority": 3,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001",
+        "US-003"
+      ],
+      "files": [
+        ".agro/tasks/website-video-modal/evidence/"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Shorten the label and clear the hero animation",
+      "description": "As a visitor, I want a short video label and clear space around the hero animation so that the hero reads cleanly.",
+      "acceptanceCriteria": [
+        "The visible label and the accessible name of the video button are `Watch Video`.",
+        "At a desktop width of 1024 px or more, the brain node keeps at least 28 px of clearance below the hero subline and at least 28 px above the AGRO card.",
+        "A layout test fails when the brain node is less than 28 px below the hero text column.",
+        "At 1280 px and 1440 px, the three actions stay on one row. At 1024 px, the left edge of the `See pricing` text aligns with the left edge of `Start free`.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
       "priority": 2,
       "passes": false,
       "notes": "",
@@ -49,7 +72,11 @@
         "US-001"
       ],
       "files": [
-        ".agro/tasks/website-video-modal/evidence/"
+        "src/components/ExplainerVideoButton.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/lib/hero-terminal/heroLayout.ts",
+        "src/lib/hero-terminal/heroLayout.test.ts",
+        "src/app/globals.css"
       ]
     }
   ],
@@ -57,7 +84,14 @@
     "requirement": "D7: an independent expert designer must issue APPROVED before the task is ready",
     "verdict": "PENDING",
     "evidence": [],
-    "revisions": []
+    "revisions": [
+      {
+        "round": 1,
+        "commit": "d3ad1bc",
+        "verdict": "APPROVED",
+        "superseded": "Operator live-inspection feedback added US-003, so a new review must cover the new commit."
+      }
+    ]
   },
   "preview": {
     "url": "http://localhost:3010",

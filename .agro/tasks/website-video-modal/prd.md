@@ -31,6 +31,19 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.
 - [ ] The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200.
 
+### US-003: Shorten the label and clear the hero animation
+
+**Description:** As a visitor, I want a short video label and clear space around the hero animation so that the hero reads cleanly.
+
+**Acceptance Criteria:**
+
+- [ ] The visible label and the accessible name of the video button are `Watch Video`.
+- [ ] At a desktop width of 1024 px or more, the brain node keeps at least 28 px of clearance below the hero subline and at least 28 px above the AGRO card.
+- [ ] A layout test fails when the brain node is less than 28 px below the hero text column.
+- [ ] At 1280 px and 1440 px, the three actions stay on one row. At 1024 px, the left edge of the `See pricing` text aligns with the left edge of `Start free`.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
 ## Summary
 
 The home page is `src/app/page.tsx`. `src/sections/HeroSection.tsx` renders `HeroExplainerVideo` below the hero grid. The operator does not want the video in that position.
@@ -39,6 +52,8 @@ The selected approach replaces `HeroExplainerVideo` with one client component th
 
 State-machines check: not eligible. The change is only in the user interface. The only state is one local open or closed value in one component. The change has no persisted state, no external resource, no concurrency, no retry, and no payment or lease lifecycle.
 
+The operator added US-003 after a live inspection on 2026-12-29. `layoutHero` puts the brain node 14 px below the hero text, and the hero reserves 80 px of bottom padding for a node of 52 px. The node therefore crowds the subline and the AGRO card. US-002 runs after US-003.
+
 ## Key Integration Points
 
 | File | Function(s) / Symbol(s) | Role |
@@ -46,6 +61,7 @@ State-machines check: not eligible. The change is only in the user interface. Th
 | `src/components/HeroExplainerVideo.tsx` | `HeroExplainerVideo` | Current inline video. The change replaces this file. |
 | `src/sections/HeroSection.tsx` | `HeroSection` | Holds the action row and the old placement |
 | `src/components/ConsoleStartButton.tsx` | `ConsoleStartButton` | Shape and height reference for the button |
+| `src/lib/hero-terminal/heroLayout.ts` | `layoutHero` | Position of the brain node on desktop |
 | `src/app/globals.css` | `--oh-accent`, `--oh-focus`, reduced-motion rule | Theme tokens |
 
 ## Interface Integration Points
@@ -68,6 +84,7 @@ N/A. The change stores no data.
 
 | Test File | Case(s) | Validates |
 |---|---|---|
+| `src/lib/hero-terminal/heroLayout.test.ts` | Brain node below the hero text | Clearance on desktop |
 | Existing `npm test` suite | All | No regression |
 | agent-browser session on the dev server | Open, three close paths, second open, two viewports | Modal behavior |
 
@@ -91,7 +108,7 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] US-001 and US-002 pass.
+- [ ] US-001, US-002, and US-003 pass.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons
