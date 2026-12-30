@@ -97,7 +97,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 
 **Acceptance Criteria:**
 
-- [ ] The hero `h1` reads `On-demand compute for AI agents`. The words `for AI agents` use the accent color.
+- [ ] The hero `h1` has the new title, and the words `for AI agents` use the accent color. US-007 sets the final text.
 - [ ] `ConsoleFactorySection` shows a new architecture graph in the place of `BrainAndHandsGraphic`. The old component file does not exist.
 - [ ] The graph shows the operator request, the connection options, the Brain, and the Supervisor.
 - [ ] The graph shows three Advisors, two workers, three Hands, and two app addresses.
@@ -136,6 +136,10 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] Numbered steps below the graph give the `agro` commands that build the graph. Each step names the place where its commands run.
 - [ ] The pattern type also accepts more than one Brain and nodes on different providers. A test fixture proves this. The page shows only the first pattern.
 - [ ] The cookie banner does not cover the walkthrough controls.
+- [ ] The hero `h1` reads `On-demand cloud computers for AI agents`. The title takes three lines at 1440, 1280, 1024, and 390 px, and the first view at 1024x768 shows the whole `Start free` button.
+- [ ] The Operator node is a button that starts the walkthrough. The node shows a text cue, a hover style, and a focus ring. No separate start button exists.
+- [ ] The Operator node pulses only while the walkthrough is closed. With `prefers-reduced-motion: reduce`, the node does not pulse.
+- [ ] When the walkthrough closes, the focus returns to the Operator node.
 - [ ] From 320 px to 1920 px, and with text zoom to 200%, the steps cut no text and cause no sideways scroll.
 - [ ] The checks for contrast, reduced motion, hydration, and keyboard use of US-006 still pass.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
