@@ -118,6 +118,29 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
+### US-007: Pair the graph with its commands as a pattern
+
+**Description:** As a visitor, I want the exact commands below the graph so that I can build the same setup.
+
+**Acceptance Criteria:**
+
+- [ ] `ConsoleFactorySection` has one `h2` with the text `One request, one Brain, three Hands`. The old heading and its lead do not exist.
+- [ ] The text below the `h2` is the subtitle of the components page. The hero shows a shorter line with the same terms, and no sentence appears twice.
+- [ ] The hero still states the free hours and that no card is necessary.
+- [ ] The panel `Five commands with the docker provider`, its copy, its type, and its test pins do not exist.
+- [ ] Numbered steps below the graph give the `agro` commands that build the graph. The steps name the place where each command runs.
+- [ ] The steps cover the Brain, the three Hands, the app address, the fork, the promotion, and the custom domain.
+- [ ] The change to Always On is a Console step, because `agro` has no command for it.
+- [ ] One pattern entry holds the title, the subtitle, the computers, the connectors, the walkthrough, and the setup steps.
+- [ ] The create and fork commands come from the computers in the entry. A test fails when a name, a size, or a tool in a command differs from the graph.
+- [ ] Numbered steps below the graph give the `agro` commands that build the graph. Each step names the place where its commands run.
+- [ ] The pattern type also accepts more than one Brain and nodes on different providers. A test fixture proves this. The page shows only the first pattern.
+- [ ] The cookie banner does not cover the walkthrough controls.
+- [ ] From 320 px to 1920 px, and with text zoom to 200%, the steps cut no text and cause no sideways scroll.
+- [ ] The checks for contrast, reduced motion, hydration, and keyboard use of US-006 still pass.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
 ## Summary
 
 The home page is `src/app/page.tsx`. `src/sections/HeroSection.tsx` renders `HeroExplainerVideo` below the hero grid. The operator does not want the video in that position.
@@ -139,6 +162,8 @@ US-004 adds one derived layout choice and stops one timer. The state-machines ch
 The operator added US-005 after a third inspection. The diagram makes the hero noisy, because the eyes follow parts around the page. US-005 therefore removes the diagram that US-004 changed, and keeps the terminal. The change deletes state and adds none, so the state-machines check stays not eligible. US-002 runs again after US-005.
 
 The operator added US-006 before the final review. The source is the page `mifune-agro-components/index.html` in the repository `ryaneggz/pages`, which this task only reads. US-006 ports the graph of that page to React. The graph replaces `BrainAndHandsGraphic`, which has a hydration mismatch. The graph keeps one local value for the current example step, so the state-machines check stays not eligible. US-002 runs after US-006.
+
+The operator added US-007 before the final review. The graph becomes the first architecture pattern, and later patterns use the same data type. Each pattern supplies its own diagram from shared parts, so no layout engine is necessary. The commands use the Console provider, because the graph shows Console computers. AGRO v0.57.0 added `agro app` and `agro domain`, so the promotion and the domain are commands. US-007 adds no product state, so the state-machines check stays not eligible. US-002 runs after US-007.
 
 ## Key Integration Points
 
@@ -194,7 +219,7 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] US-001, US-002, US-003, US-004, US-005, and US-006 pass.
+- [ ] US-001, US-002, US-003, US-004, US-005, US-006, and US-007 pass.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons

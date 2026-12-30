@@ -42,15 +42,16 @@
         "An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.",
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
-      "priority": 7,
+      "priority": 8,
       "passes": false,
-      "notes": "Reopened: US-005 and US-006 change the home page, so a new review must cover the new commit.",
+      "notes": "Reopened: US-005, US-006, and US-007 change the home page, so a new review must cover the new commit.",
       "dependsOn": [
         "US-001",
         "US-003",
         "US-004",
         "US-005",
-        "US-006"
+        "US-006",
+        "US-007"
       ],
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
@@ -199,6 +200,47 @@
       ],
       "commit": "268d6349de6f4a7a8ba19cad0a6c2b55b310f3f1",
       "rounds": 1
+    },
+    {
+      "id": "US-007",
+      "title": "Pair the graph with its commands as a pattern",
+      "description": "As a visitor, I want the exact commands below the graph so that I can build the same setup.",
+      "acceptanceCriteria": [
+        "`ConsoleFactorySection` has one `h2` with the text `One request, one Brain, three Hands`. The old heading and its lead do not exist.",
+        "The text below the `h2` is the subtitle of the components page. The hero shows a shorter line with the same terms, and no sentence appears twice.",
+        "The hero still states the free hours and that no card is necessary.",
+        "The panel `Five commands with the docker provider`, its copy, its type, and its test pins do not exist.",
+        "Numbered steps below the graph give the `agro` commands that build the graph. Each step names the place where its commands run.",
+        "The steps cover the Brain, the three Hands, the app address, the fork, the promotion, and the custom domain.",
+        "The change to Always On is a Console step, because `agro` has no command for it.",
+        "One pattern entry holds the title, the subtitle, the computers, the connectors, the walkthrough, and the setup steps.",
+        "The create and fork commands come from the computers in the entry. A test fails when a name, a size, or a tool in a command differs from the graph.",
+        "A test fails when a command uses a verb or a flag that `content/docs/agro/lifecycle-commands.md` does not list.",
+        "The pattern type also accepts more than one Brain and nodes on different providers. A test fixture proves this. The page shows only the first pattern.",
+        "The cookie banner does not cover the walkthrough controls.",
+        "From 320 px to 1920 px, and with text zoom to 200%, the steps cut no text and cause no sideways scroll.",
+        "The checks for contrast, reduced motion, hydration, and keyboard use of US-006 still pass.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-006"
+      ],
+      "files": [
+        "src/components/architecture-graph/",
+        "src/components/architecture-pattern/",
+        "src/lib/architecture-graph/",
+        "src/lib/architecture-patterns/",
+        "src/sections/ConsoleFactorySection.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "src/components/consent/AnalyticsConsent.tsx",
+        "package.json"
+      ]
     }
   ],
   "design": {
