@@ -4,6 +4,7 @@ const TICK_MS = 16;
 
 export class SessionPlayer {
   private t = 0;
+  private active = false;
   private paused = false;
   private last = 0;
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -35,24 +36,24 @@ export class SessionPlayer {
   }
 
   start() {
-    if (this.timer !== null) return;
-    this.last = this.now();
-    this.timer = setInterval(() => this.tick(), TICK_MS);
+    this.active = true;
+    this.syncTimer();
   }
 
   stop() {
-    if (this.timer === null) return;
-    clearInterval(this.timer);
-    this.timer = null;
+    this.active = false;
+    this.syncTimer();
   }
 
   setPaused(paused: boolean) {
     this.paused = paused;
+    this.syncTimer();
   }
 
   seek(t: number) {
     this.t = Math.min(Math.max(t, 0), this.timeline.total);
     this.publish();
+    this.syncTimer();
   }
 
   jumpToStep(index: number) {
@@ -71,8 +72,19 @@ export class SessionPlayer {
     const now = this.now();
     const elapsed = now - this.last;
     this.last = now;
-    if (this.paused || this.ended) return;
     this.seek(this.t + elapsed);
+  }
+
+  private syncTimer() {
+    const running = this.active && !this.paused && !this.ended;
+    if (running === (this.timer !== null)) return;
+    if (this.timer !== null) {
+      clearInterval(this.timer);
+      this.timer = null;
+      return;
+    }
+    this.last = this.now();
+    this.timer = setInterval(() => this.tick(), TICK_MS);
   }
 
   private publish() {

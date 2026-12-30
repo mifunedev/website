@@ -19,6 +19,7 @@ import { SessionPlayer } from "./sessionPlayer.ts";
 import {
   activeChapter,
   buildTimeline,
+  completeFrame,
   firstStepOf,
   SESSION_SPEED,
   type Frame,
@@ -229,12 +230,12 @@ function spinnerLines() {
   );
 }
 
-function assertCompleteRun(run: Frame[], keystrokes = true) {
+function assertCompleteRun(run: Frame[]) {
   sessionSteps.forEach((step, i) => {
     const drafts = new Set(
       run.filter((f) => f.view.stepIndex === i).map((f) => f.view.draft),
     );
-    for (let k = keystrokes ? 1 : step.cmd.length; k <= step.cmd.length; k++) {
+    for (let k = 1; k <= step.cmd.length; k++) {
       assert.ok(drafts.has(step.cmd.slice(0, k)), `${step.cmd} typed to ${k}`);
     }
   });
@@ -294,11 +295,7 @@ describe("SessionPlayer", () => {
     );
   }
 
-  function assertReplay(
-    player: SessionPlayer,
-    seen: Frame[],
-    keystrokes = true,
-  ) {
+  function assertReplay(player: SessionPlayer, seen: Frame[]) {
     const timeline = player.timeline;
     const fromReplay = seen.length;
     player.replay();
@@ -310,7 +307,7 @@ describe("SessionPlayer", () => {
     const run = seen.slice(fromReplay);
     assert.equal(run.length, timeline.frames.length);
     run.forEach((frame, i) => assert.equal(frame, timeline.frames[i]));
-    assertCompleteRun(run, keystrokes);
+    assertCompleteRun(run);
     assertHeldEnd(player, run);
   }
 
@@ -375,41 +372,6 @@ describe("SessionPlayer", () => {
         (base.frames[i].end - base.frames[i].start) / SESSION_SPEED,
       );
     });
-  });
-
-  it("plays once under reduced motion, with whole-line commands and the same pacing, and holds the final state", () => {
-    const timeline = buildTimeline({ reducedMotion: true });
-    closeTo(timeline.total, buildTimeline().total);
-    const player = new SessionPlayer(timeline);
-    const seen = record(player);
-    player.start();
-    advance(timeline.total * 3 + 60000);
-
-    sessionSteps.forEach((step, i) => {
-      const drafts = new Set(
-        seen
-          .filter((f) => f.view.stepIndex === i && f.view.draft !== null)
-          .map((f) => f.view.draft),
-      );
-      assert.ok(
-        [...drafts].every((d) => d === "" || d === step.cmd),
-        step.cmd,
-      );
-      assert.ok(drafts.has(step.cmd), step.cmd);
-    });
-    assert.equal(seen.length, timeline.frames.length);
-    assertHeldEnd(player, seen);
-    player.stop();
-  });
-
-  it("restarts from step 0 on Replay under reduced motion", () => {
-    const timeline = buildTimeline({ reducedMotion: true });
-    const player = new SessionPlayer(timeline);
-    const seen = record(player);
-    player.start();
-    advance(timeline.total + 500);
-    assertReplay(player, seen, false);
-    player.stop();
   });
 
   it("continues to the end and stops after a chapter jump mid-session", () => {
@@ -537,6 +499,74 @@ describe("SessionPlayer", () => {
     player.stop();
   });
 
+  describe("timer", () => {
+    let live: Set<unknown>;
+
+    beforeEach(() => {
+      live = new Set();
+      const { setInterval: set, clearInterval: clear } = globalThis;
+      mock.method(globalThis, "setInterval", (run: () => void, ms: number) => {
+        const timer = set(run, ms);
+        live.add(timer);
+        return timer;
+      });
+      mock.method(
+        globalThis,
+        "clearInterval",
+        (timer: ReturnType<typeof setInterval>) => {
+          live.delete(timer);
+          clear(timer);
+        },
+      );
+    });
+
+    afterEach(() => {
+      mock.restoreAll();
+    });
+
+    it("stops when the session ends and starts again on Replay and on a chapter jump", () => {
+      const player = new SessionPlayer(buildTimeline());
+      assert.equal(live.size, 0);
+      player.start();
+      player.start();
+      assert.equal(live.size, 1);
+      advance(player.timeline.total + 500);
+      assert.equal(player.getEnded(), true);
+      assert.equal(live.size, 0);
+      player.replay();
+      assert.equal(live.size, 1);
+      advance(player.timeline.total + 500);
+      assert.equal(live.size, 0);
+      player.jumpToStep(firstStepOf("console"));
+      assert.equal(live.size, 1);
+      player.stop();
+      assert.equal(live.size, 0);
+    });
+
+    it("stops while paused and resumes without a time jump", () => {
+      const player = new SessionPlayer(buildTimeline());
+      player.start();
+      advance(1000);
+      player.setPaused(true);
+      assert.equal(live.size, 0);
+      const at = player.time;
+      mock.timers.tick(5000);
+      player.setPaused(false);
+      assert.equal(live.size, 1);
+      advance(160);
+      assert.ok(player.time - at <= 160);
+      player.stop();
+    });
+
+    it("starts no timer on a jump while the player is stopped", () => {
+      const player = new SessionPlayer(buildTimeline());
+      player.jumpToStep(firstStepOf("hand"));
+      player.replay();
+      player.setPaused(false);
+      assert.equal(live.size, 0);
+    });
+  });
+
   it("freezes at any step through jumpToStep, including the final state", () => {
     const timeline = buildTimeline();
     const player = new SessionPlayer(timeline);
@@ -555,4 +585,35 @@ describe("SessionPlayer", () => {
     );
     player.stop();
   });
+});
+
+describe("complete states for reduced motion", () => {
+  const timeline = buildTimeline();
+
+  it("shows the final state of the session with no chapter chosen", () => {
+    assert.equal(completeFrame(timeline, null), timeline.frames.at(-1));
+  });
+
+  for (const { id, label } of chapters) {
+    it(`shows every command and output of ${label} and nothing after it`, () => {
+      const { view } = completeFrame(timeline, id);
+      const last = sessionSteps.findLastIndex((step) => step.chapter === id);
+      const shown = sessionSteps.slice(0, last + 1);
+      assert.equal(activeChapter(view), id);
+      assert.equal(view.draft, "");
+      assert.deepEqual(
+        view.entries.map((entry) =>
+          entry.kind === "prompt" ? entry.text : entry.line.text,
+        ),
+        shown.flatMap((step) => [
+          step.cmd,
+          ...step.output.map((line) => line.text),
+        ]),
+      );
+      assert.equal(
+        view.entries.some((entry) => entry.kind === "output" && entry.spinning),
+        false,
+      );
+    });
+  }
 });

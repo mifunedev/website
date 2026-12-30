@@ -1,63 +1,19 @@
-import { useLayoutEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
-import type { StageNodeId } from "@/data/heroTerminal";
-import { deriveEmphasis, type FocusState } from "@/lib/hero-terminal/focus";
 import {
-  layoutHero,
+  COMPACT_HEIGHT,
+  layoutCompact,
   pathOf,
-  type HeroContent,
-  type Rect,
   type StageLayout,
 } from "@/lib/hero-terminal/heroLayout";
 import type { StageState } from "@/lib/hero-terminal/stage";
+import { cn } from "@/lib/utils";
+import { Measured } from "./Measured";
 import { StageLink, StageLinkLabel } from "./StageLink";
 import { StageNode } from "./StageNode";
 import { StageRegion } from "./StageRegion";
 import type { StageMotion } from "./stageMotion";
-
-const CONTENT_PARTS = ["text", "title", "card"] as const;
-
-function useHeroMeasure(host: HTMLElement) {
-  const [measure, setMeasure] = useState<{
-    width: number;
-    height: number;
-    content: HeroContent;
-  } | null>(null);
-
-  useLayoutEffect(() => {
-    const hero = host.parentElement;
-    if (!hero) return;
-    const parts = CONTENT_PARTS.map((part) =>
-      hero.querySelector<HTMLElement>(`[data-stage="${part}"]`),
-    );
-    if (parts.some((el) => !el)) return;
-    const read = () => {
-      const origin = hero.getBoundingClientRect();
-      const rectOf = (el: HTMLElement): Rect => {
-        const r = el.getBoundingClientRect();
-        return {
-          x: r.left - origin.left,
-          y: r.top - origin.top,
-          w: r.width,
-          h: r.height,
-        };
-      };
-      const [text, title, card] = parts.map((el) => rectOf(el!));
-      setMeasure({
-        width: origin.width,
-        height: origin.height,
-        content: { text, title, card },
-      });
-    };
-    read();
-    const observer = new ResizeObserver(read);
-    observer.observe(hero);
-    parts.forEach((el) => observer.observe(el!));
-    return () => observer.disconnect();
-  }, [host]);
-
-  return measure;
-}
+import { useHeroLayout } from "./useHeroLayout";
 
 export function StageLayer({
   layout,
@@ -77,21 +33,11 @@ export function StageLayer({
     <>
       <AnimatePresence initial={false}>
         {stage.consoleRegion && layout.region ? (
-          <StageRegion
-            key="region"
-            box={layout.region}
-            m={m}
-            compact={layout.compact}
-          />
+          <StageRegion key="region" box={layout.region} m={m} />
         ) : null}
       </AnimatePresence>
 
       <svg className="absolute inset-0 h-full w-full overflow-visible">
-        <defs>
-          <filter id="weave-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="4" />
-          </filter>
-        </defs>
         <AnimatePresence initial={false}>
           {links.map(({ link, d }) => (
             <StageLink key={link.id} link={link} d={d} m={m} />
@@ -134,29 +80,26 @@ export function StageLayer({
 export function HeroStage({
   host,
   stage,
-  focus,
-  here,
-  animate,
-  births,
-  paused,
+  m,
 }: {
-  host: HTMLElement;
+  host: HTMLElement | null;
   stage: StageState;
-  focus: FocusState | null;
-  here: StageNodeId | null;
-  animate: boolean;
-  births: boolean;
-  paused: boolean;
+  m: StageMotion;
 }) {
-  const measure = useHeroMeasure(host);
-  const layout = measure ? layoutHero(measure, measure.content) : null;
-  if (!layout) return null;
-  const emphasis = deriveEmphasis(focus, stage);
+  const full = useHeroLayout(host);
+  if (host && full)
+    return createPortal(<StageLayer layout={full} stage={stage} m={m} />, host);
   return (
-    <StageLayer
-      layout={layout}
-      stage={stage}
-      m={{ focus, here, animate, births, paused, emphasis }}
-    />
+    <Measured
+      layoutFor={full === null ? layoutCompact : () => null}
+      initialHeight={COMPACT_HEIGHT}
+      data-stage-diagram
+      className={cn(
+        "mx-auto mt-[24px] w-full max-w-[464px]",
+        full === undefined && "lg:hidden",
+      )}
+    >
+      {(layout) => <StageLayer layout={layout} stage={stage} m={m} />}
+    </Measured>
   );
 }

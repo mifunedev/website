@@ -1,55 +1,39 @@
-import type { StageLinkKind, StageNodeId } from "../../data/heroTerminal.ts";
-
 export type Rgb = [number, number, number];
 
-export const accent: Record<StageNodeId, string> = {
-  laptop: "var(--stage-accent-laptop)",
-  brain: "var(--oh-accent)",
-  hand: "var(--stage-accent-hand)",
-  base: "var(--stage-accent-base)",
-  consoleHand: "var(--stage-accent-console)",
-};
+export const LINE = "var(--stage-line)";
 
-export const linkColor: Record<StageLinkKind, string> = {
-  socket: "var(--stage-link-socket)",
-  ssh: "var(--stage-link-ssh)",
-  api: "var(--stage-link-api)",
-  exec: "var(--stage-link-exec)",
-};
+export const ACCENT = "var(--oh-accent)";
 
-export const linkLabelColor: Record<StageLinkKind, string> = {
-  socket: "var(--stage-link-label-socket)",
-  ssh: "var(--stage-link-label-ssh)",
-  api: "var(--stage-link-label-api)",
-  exec: "var(--stage-link-label-exec)",
-};
+export const toneOf = (accented: boolean) => (accented ? ACCENT : LINE);
 
 export const STAGE_TEXT = {
   name: "hsl(var(--foreground))",
   label: "var(--stage-label)",
-  region: "var(--stage-region)",
-  badgeText: "var(--stage-badge-text)",
-  badgeFill: "var(--oh-solid)",
-  passed: "var(--stage-passed)",
+  accent: ACCENT,
 };
 
 export const SIGNAL_CORE = "hsl(var(--foreground))";
 
-export const HERE = {
-  border: "var(--oh-accent)",
-  ring: "var(--stage-here-ring)",
+export const HERE_RING = "var(--stage-here-ring)";
+
+export const NODE_GLOW = "var(--stage-node-glow)";
+
+export const LINK_GLOW = "drop-shadow(0 0 3px var(--stage-link-glow))";
+
+export const CHIP = {
+  fill: "var(--stage-chip-fill)",
+  border: "var(--stage-chip-border)",
 };
 
-export const CHIP_FILL = "var(--stage-chip-fill)";
+export const BADGE = {
+  fill: "var(--stage-badge-fill)",
+  border: "var(--stage-badge-border)",
+};
 
-export const NODE_BORDER_ALPHA = "var(--stage-node-border-alpha)";
-
-export const LINK_BORDER_ALPHA = "var(--stage-link-border-alpha)";
-
-export const REGION_FILL_ALPHA = { lit: "7.843%", rest: "3.922%" };
-
-export const fade = (color: string, alpha: string) =>
-  `color-mix(in srgb, ${color} ${alpha}, transparent)`;
+export const REGION_FILL = {
+  lit: "var(--stage-region-fill-lit)",
+  rest: "var(--stage-region-fill)",
+};
 
 export const STAGE_BACKING: Record<"light" | "dark", Rgb> = {
   light: [255, 255, 255],

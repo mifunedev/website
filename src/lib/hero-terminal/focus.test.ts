@@ -10,8 +10,10 @@ import {
   deriveEmphasis,
   deriveFocus,
   hereOf,
+  isAccented,
+  isLinkAccented,
   isLit,
-  isPreviewed,
+  isRegionAccented,
   labelOpacity,
   linkOpacity,
   nodeOpacity,
@@ -170,6 +172,18 @@ function expectFull(
     assert.equal(linkOpacity(id, focus), OPACITY.link.focus, `${label}: ${id}`);
 }
 
+const quietFocus = (): FocusState => ({
+  step: 0,
+  nodes: [],
+  links: [],
+  region: false,
+  packets: null,
+  running: false,
+  flashKey: null,
+  calm: false,
+  preview: false,
+});
+
 describe("deriveFocus", () => {
   it("maps every step to its lit set once its output has printed", () => {
     assert.equal(FOCUS_MAP.length, sessionSteps.length);
@@ -294,7 +308,7 @@ describe("deriveFocus", () => {
             focus.nodes.includes(id) ? OPACITY.node.focus : OPACITY.node.dim,
             id,
           );
-          assert.equal(isPreviewed(id, focus), focus.nodes.includes(id), id);
+          assert.equal(isAccented(id, focus), focus.nodes.includes(id), id);
         }
         assert.deepEqual(deriveEmphasis(focus, finalStage), {
           birthStep: null,
@@ -536,17 +550,28 @@ describe("focus opacity", () => {
   });
 
   it("dims below resting and lights above resting", () => {
-    for (const level of [OPACITY.node, OPACITY.link, OPACITY.text]) {
+    for (const level of Object.values(OPACITY)) {
       assert.ok(level.dim < level.rest);
       assert.ok(level.focus > level.rest);
     }
     assert.ok(OPACITY.text.dim > OPACITY.node.dim);
   });
 
-  it("separates lit shapes at full strength from dimmed shapes at 0.4 or lower", () => {
-    assert.equal(OPACITY.node.focus, 1);
-    assert.ok(OPACITY.node.dim <= 0.4);
-    assert.ok(OPACITY.link.focus >= 0.95);
-    assert.ok(OPACITY.link.dim <= 0.4);
+  it("accents the focused parts and every part at the calm end, and nothing at rest", () => {
+    const calm = { ...quietFocus(), calm: true };
+    const hand = { ...quietFocus(), nodes: ["hand" as const] };
+    assert.equal(isAccented("hand", null), false);
+    assert.equal(isAccented("hand", hand), true);
+    assert.equal(isAccented("base", hand), false);
+    assert.equal(isAccented("base", calm), true);
+    assert.equal(isLinkAccented("brain→hand", hand), false);
+    assert.equal(
+      isLinkAccented("brain→hand", { ...hand, links: ["brain→hand"] }),
+      true,
+    );
+    assert.equal(isLinkAccented("brain→hand", calm), true);
+    assert.equal(isRegionAccented(hand), false);
+    assert.equal(isRegionAccented({ ...hand, region: true }), true);
+    assert.equal(isRegionAccented(calm), true);
   });
 });

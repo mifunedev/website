@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import {
   FREE_TIER_STARTER_HOURS,
@@ -82,17 +82,21 @@ const InstallCommand = () => {
 const focusRingClassName =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-const subscribeToNothing = () => () => {};
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+const subscribeToReducedMotion = (notify: () => void) => {
+  const query = window.matchMedia(REDUCED_MOTION_QUERY);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+};
 
 const HeroSection = () => {
   const consoleCard = homeConsoleCard(monthlyPlansEnabled());
-  const hydrated = useSyncExternalStore(
-    subscribeToNothing,
-    () => true,
+  const reduceMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
     () => false,
   );
-  const prefersReducedMotion = useReducedMotion() ?? false;
-  const reduceMotion = hydrated && prefersReducedMotion;
   const [stageHost, setStageHost] = useState<HTMLElement | null>(null);
 
   return (
@@ -105,20 +109,24 @@ const HeroSection = () => {
         aria-hidden="true"
         animate={
           reduceMotion
-            ? undefined
+            ? { opacity: 1, scale: 1 }
             : { opacity: [0.75, 1, 0.75], scale: [1, 1.04, 1] }
         }
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { duration: 8, repeat: Infinity, ease: "easeInOut" }
+        }
         className="pointer-events-none absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]"
       />
 
-      <div className="relative min-w-0 px-4 pt-12 lg:pb-29 lg:pt-36">
+      <div className="relative min-w-0 px-4 pt-12 lg:pt-[148px] lg:pb-[132px]">
         <div
           ref={setStageHost}
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
-        <div className="relative mx-auto grid w-full min-w-0 max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-18">
+        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-[72px]">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -198,7 +206,10 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full min-w-0 max-w-7xl px-4">
+      <div
+        className="relative mx-auto w-full max-w-7xl min-w-0 px-4"
+        data-stage="agro"
+      >
         <motion.article
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

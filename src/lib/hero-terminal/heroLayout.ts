@@ -8,7 +8,24 @@ export type Cubic = { from: Point; c1: Point; c2: Point; to: Point };
 
 export type HeroSize = { width: number; height: number };
 
-export type HeroContent = { text: Rect; title: Rect; card: Rect };
+export type HeroContent = {
+  text: Rect;
+  title: Rect;
+  terminal: Rect;
+  nav: Rect;
+  agro: Rect;
+};
+
+export type HeroMeasure = {
+  width: number;
+  padTop: number;
+  padBottom: number;
+  text: { x: number; w: number; h: number };
+  title: { dy: number; h: number };
+  terminal: { x: number; w: number; h: number };
+  nav: { gap: number; h: number };
+  agro: { x: number; w: number; h: number };
+};
 
 export type StageLayout = {
   nodes: Partial<Record<StageNodeId, Rect>>;
@@ -37,10 +54,9 @@ export type CompactLayout = StageLayout & {
   height: number;
 };
 
-export const CHAR_11 = 6.7;
 export const CHAR_12 = 7.3;
 export const NODE_PAD_X = 10;
-export const NODE_PAD_Y = 5;
+export const NODE_PAD_Y = 6;
 export const NODE_BORDER = 1;
 export const CHIP_H = 18;
 export const CHIP_GAP = 4;
@@ -53,17 +69,21 @@ export const CARD_CLEARANCE = 24;
 export const REGION_PAD = 8;
 export const REGION_TITLE_H = 22;
 export const LABEL_H = 20;
+export const OBSTACLE_CLEARANCE = 16;
 const LABEL_PAD_X = 16;
 export const HEADLINE_CLEARANCE = 24;
+const HAND_INSET = 40;
+const BASE_INSET = 12;
 const STACK_GAP = 8;
 const CORNER = 16;
-const SOCKET_LANE = 16;
+const SOCKET_LANE = 18;
 const SSH_LANE = 24;
-export const EXEC_LANE = 32;
+export const EXEC_LANE = 33;
 export const EXEC_TRACK = 18;
-const EXEC_OUT = 19;
 export const EXEC_STUB = 28;
-export const FULL_MIN_WIDTH = 1024;
+const PORT = { socket: 9, exec: 21, ssh: 33, api: 45 };
+const API_LANE = 32;
+const API_INSET = 12;
 
 export const TEXT_COLUMN: Record<StageNodeId, number> = {
   laptop: 72,
@@ -74,11 +94,11 @@ export const TEXT_COLUMN: Record<StageNodeId, number> = {
 };
 
 const CHIP_COLUMN: Record<StageNodeId, number> = {
-  laptop: 40,
-  brain: 72,
-  hand: 128,
-  base: 140,
-  consoleHand: 134,
+  laptop: 44,
+  brain: 80,
+  hand: 140,
+  base: 154,
+  consoleHand: 146,
 };
 
 export const NODE_W = Object.fromEntries(
@@ -109,31 +129,6 @@ export const labelAt = (text: string, center: Point): Rect => {
   const w = text.length * CHAR_12 + LABEL_PAD_X;
   return { x: center.x - w / 2, y: center.y - LABEL_H / 2, w, h: LABEL_H };
 };
-
-export function weave(
-  points: Point[],
-  startDir: Point,
-  endDir: Point,
-): Cubic[] {
-  const n = points.length;
-  const at = (i: number): Point =>
-    i < 0
-      ? { x: points[0].x - startDir.x, y: points[0].y - startDir.y }
-      : i >= n
-        ? { x: points[n - 1].x + endDir.x, y: points[n - 1].y + endDir.y }
-        : points[i];
-  const cubics: Cubic[] = [];
-  for (let i = 0; i < n - 1; i++) {
-    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    cubics.push({
-      from: p1,
-      c1: { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 },
-      c2: { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 },
-      to: p2,
-    });
-  }
-  return cubics;
-}
 
 const lerp = (a: Point, b: Point, t: number): Point => ({
   x: a.x + (b.x - a.x) * t,
@@ -216,11 +211,49 @@ export function clearance(a: Rect, b: Rect) {
 const overlaps = (a: Rect, b: Rect) =>
   a.x < right(b) && b.x < right(a) && a.y < bottom(b) && b.y < bottom(a);
 
+const spans = (cubics: Cubic[]): Rect[] => {
+  const points = sample(cubics);
+  return points.slice(1).map((p, i) => ({
+    x: Math.min(p.x, points[i].x),
+    y: Math.min(p.y, points[i].y),
+    w: Math.abs(p.x - points[i].x),
+    h: Math.abs(p.y - points[i].y),
+  }));
+};
+
+const keeps = (r: Rect, others: Rect[], distance: number) =>
+  others.every((other) => clearance(r, other) >= distance - 0.01);
+
+export function settle(m: HeroMeasure): {
+  hero: HeroSize;
+  content: HeroContent;
+} {
+  const cardH = m.terminal.h + m.nav.gap + m.nav.h;
+  const rowH = Math.max(m.text.h, cardH);
+  const textY = m.padTop + (rowH - m.text.h) / 2;
+  const cardY = m.padTop + (rowH - cardH) / 2;
+  const height = m.padTop + rowH + m.padBottom;
+  return {
+    hero: { width: m.width, height },
+    content: {
+      text: { ...m.text, y: textY },
+      title: { ...m.text, y: textY + m.title.dy, h: m.title.h },
+      terminal: { ...m.terminal, y: cardY },
+      nav: {
+        ...m.terminal,
+        y: cardY + m.terminal.h + m.nav.gap,
+        h: m.nav.h,
+      },
+      agro: { ...m.agro, y: height },
+    },
+  };
+}
+
 export function layoutHero(
   hero: HeroSize,
-  { text, title, card }: HeroContent,
+  { text, title, terminal, nav, agro }: HeroContent,
 ): HeroLayout | null {
-  if (hero.width < FULL_MIN_WIDTH || card.x <= right(text)) return null;
+  if (terminal.x <= right(text)) return null;
   const node = (id: StageNodeId, x: number, y: number): Rect => ({
     x,
     y,
@@ -228,37 +261,29 @@ export function layoutHero(
     h: NODE_H,
   });
 
-  const top = EDGE;
-  const floor = (h: number) => hero.height - EDGE - h;
-
-  const laptop = node(
-    "laptop",
-    text.x,
-    Math.max(top, title.y - HEADLINE_CLEARANCE - NODE_H),
-  );
+  const laptop = node("laptop", text.x, title.y - HEADLINE_CLEARANCE - NODE_H);
   const brain = node(
     "brain",
     right(text) - NODE_W.brain,
-    Math.min(floor(NODE_H), bottom(text) + BRAIN_CLEARANCE),
+    bottom(text) + BRAIN_CLEARANCE,
   );
-  const baseX = right(card) - 20 - NODE_W.base;
-  const sideBySide = card.x + 20 + NODE_W.hand + 2 * GAP <= baseX;
+  const baseX = right(terminal) - BASE_INSET - NODE_W.base;
+  const sideBySide = terminal.x + HAND_INSET + NODE_W.hand + 2 * GAP <= baseX;
   const hand = node(
     "hand",
-    card.x + 20,
-    Math.max(top, card.y - CARD_CLEARANCE - NODE_H),
+    terminal.x + HAND_INSET,
+    terminal.y - CARD_CLEARANCE - NODE_H,
   );
   const base = node(
     "base",
     baseX,
-    sideBySide ? hand.y : Math.max(top, hand.y - STACK_GAP - NODE_H),
+    sideBySide ? hand.y : hand.y - STACK_GAP - NODE_H,
   );
-  const regionH = REGION_TITLE_H + NODE_H + REGION_PAD;
   const region: Rect = {
-    x: right(card) - NODE_W.consoleHand - 2 * REGION_PAD,
-    y: Math.min(floor(regionH), bottom(card) + CARD_CLEARANCE),
+    x: right(terminal) - NODE_W.consoleHand - 2 * REGION_PAD,
+    y: bottom(nav) + CARD_CLEARANCE,
     w: NODE_W.consoleHand + 2 * REGION_PAD,
-    h: regionH,
+    h: REGION_TITLE_H + NODE_H + REGION_PAD,
   };
   const consoleHand = node(
     "consoleHand",
@@ -269,10 +294,10 @@ export function layoutHero(
   const nodes = { laptop, brain, hand, base, consoleHand };
 
   const socketLane = right(text) + SOCKET_LANE;
-  const sshLane = card.x - SSH_LANE;
-  const socketIn = brain.y + 12;
-  const sshOut = mid(brain).y;
-  const apiOut = bottom(brain) - 12;
+  const sshLane = terminal.x - SSH_LANE;
+  const socketIn = brain.y + PORT.socket;
+  const sshOut = brain.y + PORT.ssh;
+  const apiOut = brain.y + PORT.api;
 
   const socket = elbow([
     { x: right(laptop), y: mid(laptop).y },
@@ -288,17 +313,28 @@ export function layoutHero(
     { x: hand.x, y: mid(hand).y },
   ]);
 
-  const api = weave(
-    [
-      { x: right(brain), y: apiOut },
-      { x: region.x, y: mid(consoleHand).y },
-    ],
-    { x: 160, y: 120 },
-    { x: 240, y: -40 },
-  );
+  const apiAbove = apiOut < region.y + API_INSET;
+  const apiBelow = apiOut > bottom(region) - API_INSET;
+  const apiLane = apiAbove ? sshLane : region.x - API_LANE;
+  const api =
+    apiAbove || apiBelow
+      ? elbow([
+          { x: right(brain), y: apiOut },
+          { x: apiLane, y: apiOut },
+          { x: apiLane, y: mid(consoleHand).y },
+          { x: region.x, y: mid(consoleHand).y },
+        ])
+      : elbow([
+          { x: right(brain), y: apiOut },
+          { x: region.x, y: apiOut },
+        ]);
+  const apiLabel = labelAt(LINK_TEXT.api, {
+    x: ((apiAbove ? sshLane : right(brain)) + region.x) / 2,
+    y: apiAbove ? mid(consoleHand).y : apiOut,
+  });
 
   const execLane = right(text) + EXEC_LANE;
-  const execOut = brain.y + EXEC_OUT;
+  const execOut = brain.y + PORT.exec;
   const track = hand.y - EXEC_TRACK;
   const laneFits = execLane <= sshLane - 12 && (!sideBySide || track >= EDGE);
   const stubEnd = { x: brain.x - EXEC_STUB, y: mid(brain).y };
@@ -339,19 +375,31 @@ export function layoutHero(
       "ssh",
       labelAt(LINK_TEXT.ssh, { x: (sshLane + hand.x) / 2, y: mid(hand).y }),
     ],
-    ["api", labelAt(LINK_TEXT.api, sample(api, 2)[1])],
+    ["api", apiLabel],
     ["exec", execLabel],
   ];
-  const blockers = [text, card, region, ...Object.values(nodes)];
+  const card = [terminal, nav];
+  const obstacles = [text, ...card, agro];
+  const boxes = [region, ...Object.values(nodes)];
   const linkLabels: Partial<Record<StageLinkKind, Rect>> = {};
   for (const [kind, label] of candidates) {
-    const placed = Object.values(linkLabels);
     const clear =
       fits(label, hero) &&
-      clearance(label, card) >= CARD_CLEARANCE &&
-      [...blockers, ...placed].every((r) => !overlaps(label, r));
+      keeps(label, card, CARD_CLEARANCE) &&
+      keeps(label, obstacles, OBSTACLE_CLEARANCE) &&
+      [...boxes, ...Object.values(linkLabels)].every(
+        (r) => !overlaps(label, r),
+      );
     if (clear) linkLabels[kind] = label;
+    else if (kind !== "exec") return null;
   }
+  const links = { socket, ssh, api, exec };
+  const placed = [...boxes, ...Object.values(links).flatMap(spans)];
+  if (
+    !boxes.every((r) => fits(r, hero)) ||
+    !placed.every((r) => keeps(r, obstacles, OBSTACLE_CLEARANCE))
+  )
+    return null;
   const execRoute: ExecRoute = !laneFits
     ? "stub"
     : linkLabels.exec
@@ -362,12 +410,12 @@ export function layoutHero(
     nodes,
     region,
     linkLabels,
-    links: { socket, ssh, api, exec },
+    links,
     execRoute,
   };
 }
 
-export const COMPACT_H = 66;
+export const COMPACT_H = 70;
 export const compactChipWidth = (text: string) =>
   [...text].length * CHAR_12 + 14;
 export const COMPACT_MIN_W = 140;

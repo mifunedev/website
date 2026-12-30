@@ -47,12 +47,10 @@ function keystrokeMs(char: string, random: () => number) {
 }
 
 export function buildTimeline({
-  reducedMotion = false,
   seed = 7,
   steps = sessionSteps,
   speed = SESSION_SPEED,
 }: {
-  reducedMotion?: boolean;
   seed?: number;
   steps?: SessionStep[];
   speed?: number;
@@ -83,15 +81,7 @@ export function buildTimeline({
     stepStarts.push(clock);
     emit(THINK_MS, "", i);
     const keys = [...step.cmd].map((char) => keystrokeMs(char, random));
-    if (reducedMotion) {
-      emit(
-        keys.reduce((sum, ms) => sum + ms, 0),
-        step.cmd,
-        i,
-      );
-    } else {
-      keys.forEach((ms, k) => emit(ms, step.cmd.slice(0, k + 1), i));
-    }
+    keys.forEach((ms, k) => emit(ms, step.cmd.slice(0, k + 1), i));
     emit((260 + random() * 280) * RESPONSE_WAIT_SCALE, step.cmd, i);
     entries.push({
       kind: "prompt",
@@ -140,6 +130,14 @@ export const activeChapter = (
   view: SessionView,
   steps: SessionStep[] = sessionSteps,
 ) => steps[view.stepIndex].chapter;
+
+export const completeFrame = (
+  { frames }: Timeline,
+  chapter: ChapterId | null,
+): Frame =>
+  frames.findLast(
+    ({ view }) => chapter === null || activeChapter(view) === chapter,
+  ) ?? frames[frames.length - 1];
 
 export function firstStepOf(
   chapter: ChapterId,

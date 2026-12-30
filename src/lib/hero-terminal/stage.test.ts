@@ -191,50 +191,43 @@ describe("element appearance", () => {
     ),
   );
 
-  for (const reducedMotion of [false, true]) {
-    const timeline = buildTimeline({ reducedMotion });
-    const label = reducedMotion ? "under reduced motion" : "with motion";
+  const timeline = buildTimeline();
 
-    it(`starts empty at t=0, holds the full stage at the end, and starts empty again after Replay ${label}`, () => {
-      const empty = { nodes: [], links: [], consoleRegion: false };
-      const pick = (entries: SessionEntry[]) => {
-        const { nodes, links, consoleRegion } = deriveStage(entries);
-        return { nodes, links, consoleRegion };
-      };
-      assert.deepEqual(pick(timeline.frames[0].view.entries), empty);
-      const player = new SessionPlayer(timeline, () => 0);
-      player.seek(timeline.total);
-      assert.equal(
-        deriveStage(player.getSnapshot().view.entries).nodes.length,
-        5,
-      );
-      player.replay();
-      assert.deepEqual(pick(player.getSnapshot().view.entries), empty);
-    });
+  it("starts empty at t=0, holds the full stage at the end, and starts empty again after Replay", () => {
+    const empty = { nodes: [], links: [], consoleRegion: false };
+    const pick = (entries: SessionEntry[]) => {
+      const { nodes, links, consoleRegion } = deriveStage(entries);
+      return { nodes, links, consoleRegion };
+    };
+    assert.deepEqual(pick(timeline.frames[0].view.entries), empty);
+    const player = new SessionPlayer(timeline, () => 0);
+    player.seek(timeline.total);
+    assert.equal(
+      deriveStage(player.getSnapshot().view.entries).nodes.length,
+      5,
+    );
+    player.replay();
+    assert.deepEqual(pick(player.getSnapshot().view.entries), empty);
+  });
 
-    it(`shows each node only from the frame where its creating line resolves ${label}`, () => {
-      assert.deepEqual(
-        creators.map((creator) => creator.id),
-        ["laptop", "brain", "hand", "base", "consoleHand"],
-      );
-      for (const { id, line } of creators) {
-        for (const frame of timeline.frames) {
-          const created = frame.view.entries.some(
-            (entry) =>
-              entry.kind === "output" && entry.line === line && !entry.spinning,
-          );
-          const present = deriveStage(frame.view.entries).nodes.some(
-            (node) => node.id === id,
-          );
-          assert.equal(
-            present,
-            created,
-            `${id} at ${frame.start.toFixed(0)} ms`,
-          );
-        }
+  it("shows each node only from the frame where its creating line resolves", () => {
+    assert.deepEqual(
+      creators.map((creator) => creator.id),
+      ["laptop", "brain", "hand", "base", "consoleHand"],
+    );
+    for (const { id, line } of creators) {
+      for (const frame of timeline.frames) {
+        const created = frame.view.entries.some(
+          (entry) =>
+            entry.kind === "output" && entry.line === line && !entry.spinning,
+        );
+        const present = deriveStage(frame.view.entries).nodes.some(
+          (node) => node.id === id,
+        );
+        assert.equal(present, created, `${id} at ${frame.start.toFixed(0)} ms`);
       }
-    });
-  }
+    }
+  });
 
   it("leaves time for appear, trace, link, and highlight before the next command is typed", () => {
     const timeline = buildTimeline();

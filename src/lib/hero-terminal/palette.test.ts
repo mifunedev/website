@@ -3,17 +3,15 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { OPACITY } from "./focus.ts";
 import {
-  accent,
-  CHIP_FILL,
+  ACCENT,
+  BADGE,
+  CHIP,
   contrast,
   fadedContrast,
-  HERE,
-  LINK_BORDER_ALPHA,
-  linkColor,
-  linkLabelColor,
-  NODE_BORDER_ALPHA,
+  HERE_RING,
+  LINE,
   over,
-  REGION_FILL_ALPHA,
+  REGION_FILL,
   SIGNAL_CORE,
   STAGE_BACKING,
   STAGE_TEXT,
@@ -22,14 +20,11 @@ import {
 
 type Theme = "light" | "dark";
 type Tokens = Map<string, string>;
-type Level = { rest: number; dim: number };
 type Paint = { rgb: Rgb; alpha: number };
 
 const AA = 4.5;
 const CLEAR_LINE = 3;
-const REST_LINE = 1.6;
-const DIM_LINE = 1.15;
-const dim = OPACITY.text.dim;
+const DIM_LINE = 2;
 
 const read = (path: string) =>
   readFileSync(new URL(path, import.meta.url), "utf8");
@@ -42,7 +37,8 @@ const components = readdirSync(new URL(COMPONENTS, import.meta.url))
   .filter((name) => name.endsWith(".tsx"))
   .map((name): [string, string] => [name, read(`${COMPONENTS}${name}`)]);
 
-const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegExp = (text: string) =>
+  text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function tokensOf(css: string, selector: string): Tokens {
   const block = css.match(
@@ -104,8 +100,6 @@ function parse(color: string): Paint {
 
 const paint = (theme: Theme, value: string) => parse(resolve(theme, value));
 const colorOf = (theme: Theme, value: string) => paint(theme, value).rgb;
-const percentOf = (theme: Theme, value: string) =>
-  parseFloat(resolve(theme, value)) / 100;
 
 const lay = (theme: Theme, value: string, bg: Rgb) => {
   const { rgb, alpha } = paint(theme, value);
@@ -162,40 +156,61 @@ const surfaces: [string, Theme, Rgb][] = [
 ];
 
 for (const [surface, theme, open] of surfaces) {
-  describe(`dimmed diagram text on the ${surface} backing`, () => {
-    const card =
-      theme === "light" ? over(STAGE_BACKING.light, open, 0.9) : open;
-    const regionFill = over(
-      colorOf(theme, accent.consoleHand),
-      open,
-      percentOf(theme, REGION_FILL_ALPHA.rest),
-    );
+  describe(`diagram text on the ${surface} backing`, () => {
+    const card = STAGE_BACKING[theme];
+    const badge = lay(theme, BADGE.fill, card);
     const cases: [string, string, Rgb, Rgb][] = [
       ["node name", STAGE_TEXT.name, card, card],
       ["node sublabel", STAGE_TEXT.label, card, card],
-      ["chip text", STAGE_TEXT.label, lay(theme, CHIP_FILL, card), card],
-      [
-        "badge text",
-        STAGE_TEXT.badgeText,
-        colorOf(theme, STAGE_TEXT.badgeFill),
-        card,
-      ],
-      ["passed tests", STAGE_TEXT.passed, card, card],
-      ["region title", STAGE_TEXT.region, regionFill, open],
-      ...Object.entries(linkLabelColor).map(
-        ([kind, color]): [string, string, Rgb, Rgb] => [
-          `${kind} label`,
-          color,
-          card,
-          card,
+      ["chip text", STAGE_TEXT.label, lay(theme, CHIP.fill, card), card],
+      ["badge text", STAGE_TEXT.accent, badge, card],
+      ["passed tests", STAGE_TEXT.accent, card, card],
+      ["quiet link label", STAGE_TEXT.label, card, card],
+      ["accented link label", STAGE_TEXT.accent, card, card],
+      ...Object.entries(REGION_FILL).map(
+        ([state, fill]): [string, string, Rgb, Rgb] => [
+          `region title on the ${state} fill`,
+          STAGE_TEXT.label,
+          lay(theme, fill, open),
+          open,
         ],
       ),
     ];
     for (const [name, fg, bg, base] of cases) {
-      it(`keeps the ${name} at AA contrast while dimmed`, () => {
-        atLeast(fadedContrast(colorOf(theme, fg), bg, dim, base), AA);
+      it(`keeps the ${name} at AA contrast in every focus state`, () => {
+        for (const opacity of Object.values(OPACITY.text))
+          atLeast(fadedContrast(colorOf(theme, fg), bg, opacity, base), AA);
       });
     }
+  });
+
+  describe(`diagram lines on the ${surface} backing`, () => {
+    const against = (color: string, opacity: number, bg: Rgb) => {
+      const { rgb, alpha } = paint(theme, color);
+      return contrast(over(rgb, bg, alpha * opacity), bg);
+    };
+    const backings = [open, STAGE_BACKING[theme]];
+    const shapes = { connector: OPACITY.link, border: OPACITY.node };
+    for (const [shape, { rest, dim, focus }] of Object.entries(shapes)) {
+      it(`keeps each ${shape} at 3:1 at rest and in focus`, () => {
+        for (const bg of backings) {
+          atLeast(against(LINE, rest, bg), CLEAR_LINE);
+          atLeast(against(ACCENT, focus, bg), CLEAR_LINE);
+        }
+      });
+
+      it(`keeps each dimmed ${shape} clearly visible and quieter than the focused one`, () => {
+        for (const bg of backings) {
+          atLeast(against(LINE, dim, bg), DIM_LINE);
+          atLeast(against(ACCENT, focus, bg), 1.5 * against(LINE, dim, bg));
+        }
+      });
+    }
+
+    it("keeps the comet and packet core clear", () => {
+      for (const bg of backings)
+        atLeast(against(SIGNAL_CORE, 1, bg), CLEAR_LINE);
+    });
   });
 }
 
@@ -214,72 +229,15 @@ describe("light hero text over the green tints", () => {
   }
 });
 
-describe("light diagram lines and borders", () => {
+describe("light diagram details", () => {
   const lineContrast = (theme: Theme, color: string, alpha: number) => {
     const bg = STAGE_BACKING[theme];
     const { rgb, alpha: own } = paint(theme, color);
     return contrast(over(rgb, bg, own * alpha), bg);
   };
-  const lines: [string, string, number][] = [
-    ...Object.entries(linkColor).map(([kind, color]): [
-      string,
-      string,
-      number,
-    ] => [`${kind} link`, color, OPACITY.link.focus]),
-    ...Object.entries(accent).map(([id, color]): [string, string, number] => [
-      `${id} border`,
-      color,
-      OPACITY.node.focus,
-    ]),
-    ["here border", HERE.border, OPACITY.node.focus],
-    ["comet and packet core", SIGNAL_CORE, OPACITY.link.focus],
-  ];
-  for (const [name, color, alpha] of lines) {
-    it(`keeps the lit ${name} clear`, () => {
-      const rgb = colorOf("light", color);
-      for (const bg of [STAGE_BACKING.light, tinted])
-        atLeast(contrast(over(rgb, bg, alpha), bg), CLEAR_LINE);
-    });
-  }
-
-  const quiet: [string, string, string | null, Level][] = [
-    ...Object.entries(linkColor).map(
-      ([kind, color]): [string, string, string | null, Level] => [
-        `${kind} link`,
-        color,
-        null,
-        OPACITY.link,
-      ],
-    ),
-    ...Object.entries(accent).map(
-      ([id, color]): [string, string, string | null, Level] => [
-        `${id} border`,
-        color,
-        NODE_BORDER_ALPHA,
-        OPACITY.node,
-      ],
-    ),
-    ["region border", accent.consoleHand, LINK_BORDER_ALPHA, OPACITY.node],
-    ["here border", HERE.border, null, OPACITY.node],
-  ];
-  for (const [name, color, own, { rest, dim: dimmed }] of quiet) {
-    it(`keeps the ${name} visible at rest and while dimmed`, () => {
-      const alpha = own ? percentOf("light", own) : 1;
-      atLeast(lineContrast("light", color, rest * alpha), REST_LINE);
-      atLeast(lineContrast("light", color, dimmed * alpha), DIM_LINE);
-    });
-  }
-
-  for (const [kind, color] of Object.entries(linkColor)) {
-    it(`keeps the ${kind} label border visible`, () => {
-      const alpha = percentOf("light", LINK_BORDER_ALPHA);
-      atLeast(lineContrast("light", color, alpha), REST_LINE);
-    });
-  }
-
   const details: [string, string, number[]][] = [
-    ["here ring", HERE.ring, [1, OPACITY.node.rest, OPACITY.node.dim]],
-    ["chip border", "var(--stage-chip-border)", Object.values(OPACITY.text)],
+    ["here ring", HERE_RING, Object.values(OPACITY.node)],
+    ["chip border", CHIP.border, Object.values(OPACITY.text)],
     ["test bar track", "var(--stage-bar-track)", Object.values(OPACITY.text)],
   ];
   for (const [name, color, opacities] of details) {
@@ -291,6 +249,37 @@ describe("light diagram lines and borders", () => {
         );
     });
   }
+});
+
+describe("stage strokes", () => {
+  it("draws no stage path wider than 3px and blurs none", () => {
+    const widths = components.flatMap(([, source]) =>
+      [...source.matchAll(/strokeWidth=\{([^}]*)\}/g)].flatMap((m) =>
+        [...m[1].matchAll(/[\d.]+/g)].map((n) => Number(n[0])),
+      ),
+    );
+    assert.ok(widths.length > 0);
+    assert.ok(Math.max(...widths) <= 3);
+    for (const [name, source] of components)
+      assert.equal(source.includes("feGaussianBlur"), false, name);
+  });
+
+  it("uses only the emerald accent and neutral tones for lines and fills", () => {
+    for (const theme of ["light", "dark"] as const)
+      for (const color of [
+        LINE,
+        ACCENT,
+        HERE_RING,
+        STAGE_TEXT.label,
+        ...Object.values(CHIP),
+        ...Object.values(BADGE),
+        ...Object.values(REGION_FILL),
+      ]) {
+        const [r, g, b] = colorOf(theme, color);
+        const neutral = Math.max(r, g, b) - Math.min(r, g, b) <= 12;
+        assert.ok(neutral || (g > r && g > b), `${theme} ${color}`);
+      }
+  });
 });
 
 describe("theme guard", () => {

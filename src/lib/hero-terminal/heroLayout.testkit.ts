@@ -1,6 +1,6 @@
 import type { StageNodeId } from "../../data/heroTerminal.ts";
 import {
-  CHAR_11,
+  CHAR_12,
   CHIP_GAP,
   CHIP_H,
   COLUMN_GAP,
@@ -32,7 +32,7 @@ export function chipRects(layout: HeroLayout, stage: StageState): Rect[] {
       rects.push({
         x: box.x + NODE_BORDER + NODE_PAD_X + TEXT_COLUMN[id] + COLUMN_GAP,
         y: box.y + NODE_BORDER + NODE_PAD_Y + i * (CHIP_H + CHIP_GAP),
-        w: text.length * CHAR_11 + 12,
+        w: text.length * CHAR_12 + 14,
         h: CHIP_H,
       });
     });
@@ -56,7 +56,7 @@ export function regionTitleRect(layout: HeroLayout, title: string): Rect {
   return {
     x: layout.region.x + REGION_PAD,
     y: layout.region.y + 3,
-    w: title.length * CHAR_11 + 4,
+    w: title.length * CHAR_12 + 4,
     h: REGION_TITLE_LINE,
   };
 }

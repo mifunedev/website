@@ -8,17 +8,14 @@ import {
   type FocusEvent,
   type ReactNode,
 } from "react";
-import { createPortal } from "react-dom";
 import { chapters, type OutputLine, type Shell } from "@/data/heroTerminal";
 import { deriveEmphasis, deriveFocus, hereOf } from "@/lib/hero-terminal/focus";
-import { COMPACT_HEIGHT, layoutCompact } from "@/lib/hero-terminal/heroLayout";
 import { SPINNER_FRAME_MS } from "@/lib/hero-terminal/motion";
 import type { SessionEntry } from "@/lib/hero-terminal/sessionTimeline";
 import { deriveStage } from "@/lib/hero-terminal/stage";
 import { useTerminalSession } from "@/lib/hero-terminal/useTerminalSession";
 import { cn } from "@/lib/utils";
-import { HeroStage, StageLayer } from "./HeroStage";
-import { Measured } from "./Measured";
+import { HeroStage } from "./HeroStage";
 
 const SPINNER = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
 
@@ -174,12 +171,13 @@ export function TerminalSession({
   const title = `${view.shell.user}@${view.shell.host}: ${view.shell.cwd} — zsh`;
 
   return (
-    <div className="relative flex min-w-0 flex-col" data-stage="card">
+    <div className="relative flex min-w-0 flex-col">
       <div
         className="pointer-events-none absolute -inset-6 bg-[radial-gradient(closest-side,var(--stage-glow-core),var(--stage-glow-mid)_60%,transparent)]"
         aria-hidden="true"
       />
       <div
+        data-stage="terminal"
         className="border-border bg-card/95 relative flex flex-col overflow-hidden rounded-2xl border shadow-[0_28px_80px_-30px_var(--stage-terminal-shadow)]"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -200,7 +198,7 @@ export function TerminalSession({
           <span className="text-muted-foreground ml-2 min-w-0 flex-1 truncate text-center font-mono text-[11px] sm:text-xs">
             {title}
           </span>
-          {held && !ended ? (
+          {held && !ended && !reduceMotion ? (
             <span
               aria-hidden="true"
               className={cn(
@@ -211,32 +209,34 @@ export function TerminalSession({
               held
             </span>
           ) : null}
-          <button
-            type="button"
-            onClick={() => {
-              if (ended) {
-                setRestored(false);
-                replay();
-                setUserPaused(false);
-              } else {
-                setUserPaused((value) => !value);
-              }
-              setHovered(false);
-              setKeyboardFocused(false);
-            }}
-            className={cn(
-              "hover:text-foreground focus-visible:ring-oh-focus inline-flex min-h-8 min-w-[4.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 font-mono text-[11px] tracking-wider uppercase transition-colors hover:border-green-500/50 focus-visible:ring-2 focus-visible:outline-hidden",
-              userPaused || ended
-                ? "text-foreground border-green-500/60 bg-green-500/10"
-                : "border-border text-muted-foreground",
-            )}
-          >
-            <span aria-hidden="true" className="text-oh-accent">
-              {ended ? "↻" : userPaused ? "▶" : "❚❚"}
-            </span>
-            {ended ? "Replay" : userPaused ? "Play" : "Pause"}
-            <span className="sr-only"> session</span>
-          </button>
+          {reduceMotion ? null : (
+            <button
+              type="button"
+              onClick={() => {
+                if (ended) {
+                  setRestored(false);
+                  replay();
+                  setUserPaused(false);
+                } else {
+                  setUserPaused((value) => !value);
+                }
+                setHovered(false);
+                setKeyboardFocused(false);
+              }}
+              className={cn(
+                "hover:text-foreground focus-visible:ring-oh-focus inline-flex min-h-8 min-w-[4.75rem] shrink-0 items-center justify-center gap-1.5 rounded-md border px-2 font-mono text-[11px] tracking-wider uppercase transition-colors hover:border-green-500/50 focus-visible:ring-2 focus-visible:outline-hidden",
+                userPaused || ended
+                  ? "text-foreground border-green-500/60 bg-green-500/10"
+                  : "border-border text-muted-foreground",
+              )}
+            >
+              <span aria-hidden="true" className="text-oh-accent">
+                {ended ? "↻" : userPaused ? "▶" : "❚❚"}
+              </span>
+              {ended ? "Replay" : userPaused ? "Play" : "Pause"}
+              <span className="sr-only"> session</span>
+            </button>
+          )}
         </div>
         <div
           ref={scrollRef}
@@ -259,45 +259,10 @@ export function TerminalSession({
           </div>
         </div>
       </div>
-      <Measured
-        layoutFor={layoutCompact}
-        initialHeight={COMPACT_HEIGHT}
-        data-stage-diagram
-        className="mx-auto mt-6 w-full max-w-[29rem] lg:hidden"
-      >
-        {(layout) => (
-          <StageLayer
-            layout={layout}
-            stage={stage}
-            m={{
-              focus,
-              here,
-              animate: !reduceMotion,
-              births: !reduceMotion && !restored,
-              paused,
-              emphasis: deriveEmphasis(focus, stage),
-            }}
-          />
-        )}
-      </Measured>
-
-      {stageHost
-        ? createPortal(
-            <HeroStage
-              host={stageHost}
-              stage={stage}
-              focus={focus}
-              here={here}
-              animate={!reduceMotion}
-              births={!reduceMotion && !restored}
-              paused={paused}
-            />,
-            stageHost,
-          )
-        : null}
       <nav
         aria-label="Session chapters"
-        className="relative order-first mb-3 flex flex-wrap justify-center gap-2 lg:order-none lg:mt-4 lg:mb-0 lg:justify-start"
+        data-stage="nav"
+        className="relative order-first mb-3 flex flex-wrap justify-center gap-2 lg:order-none lg:mt-[16px] lg:mb-0 lg:justify-start"
       >
         {chapters.map((c, i) => {
           const active = c.id === chapter;
@@ -331,6 +296,18 @@ export function TerminalSession({
           );
         })}
       </nav>
+      <HeroStage
+        host={stageHost}
+        stage={stage}
+        m={{
+          focus,
+          here,
+          animate: !reduceMotion,
+          births: !reduceMotion && !restored,
+          paused,
+          emphasis: deriveEmphasis(focus, stage),
+        }}
+      />
     </div>
   );
 }

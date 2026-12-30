@@ -1,23 +1,13 @@
 :root {
-  --stage-accent-laptop: #27272a;
-  --stage-accent-hand: #075985;
-  --stage-accent-base: #52525b;
-  --stage-accent-console: #6d28d9;
+  --stage-line: #71717a;
   --stage-here-ring: rgba(22, 101, 52, 0.25);
-  --stage-node-border-alpha: 45%;
-  --stage-link-socket: #92400e;
-  --stage-link-ssh: #075985;
-  --stage-link-api: #5b21b6;
-  --stage-link-exec: #38383f;
-  --stage-link-border-alpha: 40%;
-  --stage-link-label-socket: #6a2a00;
-  --stage-link-label-ssh: #003f63;
-  --stage-link-label-api: #43188a;
-  --stage-link-label-exec: #27272a;
+  --stage-node-glow: 0 0 12px 1px rgba(34, 197, 94, 0.34);
+  --stage-link-glow: rgba(34, 197, 94, 0.6);
   --stage-label: #27272a;
-  --stage-region: #3b1580;
-  --stage-badge-text: #000000;
-  --stage-passed: #0c3b20;
+  --stage-badge-fill: rgba(34, 197, 94, 0.12);
+  --stage-badge-border: rgba(22, 101, 52, 0.45);
+  --stage-region-fill: rgba(34, 197, 94, 0.03);
+  --stage-region-fill-lit: rgba(34, 197, 94, 0.08);
   --stage-chip-fill: rgba(9, 9, 11, 0.06);
   --stage-chip-border: rgba(9, 9, 11, 0.2);
   --stage-bar-track: rgba(9, 9, 11, 0.12);
@@ -30,25 +20,15 @@
 }
 
 .dark {
-  --stage-accent-laptop: #d4d4d8;
-  --stage-accent-hand: #38bdf8;
-  --stage-accent-base: #a1a1aa;
-  --stage-accent-console: #a78bfa;
+  --stage-line: #7f7f89;
   --stage-here-ring: rgba(74, 222, 128, 0.18);
-  --stage-node-border-alpha: 33.333%;
-  --stage-link-socket: #fbbf24;
-  --stage-link-ssh: #38bdf8;
-  --stage-link-api: #a78bfa;
-  --stage-link-exec: #a1a1aa;
-  --stage-link-border-alpha: 34.902%;
-  --stage-link-label-socket: #fcd34d;
-  --stage-link-label-ssh: #7dd3fc;
-  --stage-link-label-api: #c4b5fd;
-  --stage-link-label-exec: #d4d4d8;
+  --stage-node-glow: 0 0 12px 1px rgba(34, 197, 94, 0.34);
+  --stage-link-glow: rgba(34, 197, 94, 0.6);
   --stage-label: #c4c4ca;
-  --stage-region: #c4b5fd;
-  --stage-badge-text: #000000;
-  --stage-passed: #4ade80;
+  --stage-badge-fill: rgba(34, 197, 94, 0.12);
+  --stage-badge-border: rgba(74, 222, 128, 0.45);
+  --stage-region-fill: rgba(34, 197, 94, 0.03);
+  --stage-region-fill-lit: rgba(34, 197, 94, 0.08);
   --stage-chip-fill: rgba(255, 255, 255, 0.07);
   --stage-chip-border: rgba(255, 255, 255, 0.15);
   --stage-bar-track: rgba(255, 255, 255, 0.1);
@@ -229,14 +209,14 @@
 
 @keyframes weave-comet-tail {
   0% {
-    stroke-dashoffset: 14;
+    stroke-dashoffset: 6;
     opacity: 1;
   }
   85% {
     opacity: 1;
   }
   100% {
-    stroke-dashoffset: -86;
+    stroke-dashoffset: -94;
     opacity: 0;
   }
 }
@@ -267,7 +247,7 @@
     opacity: 0.9;
   }
   to {
-    transform: scale(1.22);
+    transform: scale(1.05);
     opacity: 0;
   }
 }
@@ -279,7 +259,7 @@
     opacity: 0.25;
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.015);
     opacity: 0.9;
   }
 }
@@ -293,7 +273,7 @@
     opacity: 1;
   }
   100% {
-    transform: scale(1.12);
+    transform: scale(1.03);
     opacity: 0;
   }
 }

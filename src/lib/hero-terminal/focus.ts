@@ -31,12 +31,10 @@ export type FocusState = {
 type Level = { rest: number; dim: number; focus: number };
 
 export const OPACITY = {
-  node: { rest: 0.8, dim: 0.35, focus: 1 },
-  link: { rest: 0.4, dim: 0.12, focus: 0.95 },
-  text: { rest: 0.9, dim: 0.7, focus: 1 },
+  node: { rest: 0.9, dim: 0.65, focus: 1 },
+  link: { rest: 0.9, dim: 0.65, focus: 1 },
+  text: { rest: 0.95, dim: 0.85, focus: 1 },
 } satisfies Record<string, Level>;
-
-export const LINK_GLOW = 0.4;
 
 export type Emphasis = {
   birthStep: number | null;
@@ -81,8 +79,14 @@ const touchesLink = (focus: FocusState | null, id: StageLinkId) =>
 export const isLit = (id: StageNodeId, focus: FocusState | null) =>
   touches(focus, id) && !focus!.preview;
 
-export const isPreviewed = (id: StageNodeId, focus: FocusState | null) =>
-  touches(focus, id) && focus!.preview;
+export const isAccented = (id: StageNodeId, focus: FocusState | null) =>
+  Boolean(focus?.calm) || touches(focus, id);
+
+export const isLinkAccented = (id: StageLinkId, focus: FocusState | null) =>
+  Boolean(focus?.calm) || touchesLink(focus, id);
+
+export const isRegionAccented = (focus: FocusState | null) =>
+  Boolean(focus?.calm || focus?.region);
 
 export const isLinkLit = (id: StageLinkId, focus: FocusState | null) =>
   touchesLink(focus, id) && !focus!.preview;
