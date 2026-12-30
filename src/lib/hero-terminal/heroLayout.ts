@@ -48,6 +48,7 @@ export const COLUMN_GAP = 10;
 
 const EDGE = 8;
 const GAP = 14;
+export const BRAIN_CLEARANCE = 32;
 export const CARD_CLEARANCE = 24;
 export const REGION_PAD = 8;
 export const REGION_TITLE_H = 22;
@@ -238,7 +239,7 @@ export function layoutHero(
   const brain = node(
     "brain",
     right(text) - NODE_W.brain,
-    Math.min(floor(NODE_H), bottom(text) + GAP),
+    Math.min(floor(NODE_H), bottom(text) + BRAIN_CLEARANCE),
   );
   const baseX = right(card) - 20 - NODE_W.base;
   const sideBySide = card.x + 20 + NODE_W.hand + 2 * GAP <= baseX;

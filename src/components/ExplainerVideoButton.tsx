@@ -57,7 +57,7 @@ export function ExplainerVideoButton() {
         type="button"
         aria-haspopup="dialog"
         onClick={open}
-        className="group relative inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-oh-accent/45 bg-green-500/10 px-4 py-2.75 font-montserrat text-base font-semibold text-foreground shadow-[0_0_14px_rgb(34_197_94/0.28)] transition duration-300 before:pointer-events-none before:absolute before:-inset-px before:animate-glow-breathe before:rounded-xl before:shadow-[0_0_26px_2px_rgb(34_197_94/0.38)] hover:border-oh-accent/75 hover:bg-green-500/16 hover:shadow-[0_0_24px_2px_rgb(34_197_94/0.45)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:before:animate-none motion-reduce:before:opacity-60 sm:w-auto lg:px-3"
+        className="group relative inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-oh-accent/45 bg-green-500/10 px-4 py-2.75 font-montserrat text-base font-semibold text-foreground shadow-[0_0_10px_rgb(34_197_94/0.14)] transition duration-300 before:pointer-events-none before:absolute before:-inset-px before:animate-glow-breathe before:rounded-xl before:shadow-[0_0_12px_1px_rgb(34_197_94/0.34),0_0_32px_5px_rgb(34_197_94/0.30)] hover:border-oh-accent/75 hover:bg-green-500/16 hover:shadow-[0_0_24px_3px_rgb(34_197_94/0.55)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:before:animate-none focus-visible:before:opacity-0 motion-reduce:before:animate-none motion-reduce:before:opacity-60 sm:w-auto"
       >
         <span
           aria-hidden="true"
@@ -65,7 +65,7 @@ export function ExplainerVideoButton() {
         >
           <Play className="ml-px h-3 w-3 fill-current" />
         </span>
-        Watch 30s explainer
+        Watch Video
       </button>
 
       <Dialog open={isOpen} onClose={close} className="relative z-100">
@@ -84,7 +84,7 @@ export function ExplainerVideoButton() {
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-oh-accent">
                     30s Architecture Explainer
                   </p>
-                  <DialogTitle className="font-montserrat text-base font-bold leading-snug text-foreground sm:text-lg">
+                  <DialogTitle className="text-balance font-montserrat text-base font-bold leading-snug text-foreground sm:text-lg">
                     See how Mifune runs your agents.
                   </DialogTitle>
                 </div>

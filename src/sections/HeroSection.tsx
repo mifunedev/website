@@ -112,7 +112,7 @@ const HeroSection = () => {
         className="pointer-events-none absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]"
       />
 
-      <div className="relative min-w-0 px-4 pt-12 lg:pb-20 lg:pt-36">
+      <div className="relative min-w-0 px-4 pt-12 lg:pb-29 lg:pt-36">
         <div
           ref={setStageHost}
           className="pointer-events-none absolute inset-0"
@@ -176,12 +176,12 @@ const HeroSection = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start lg:gap-x-2">
+            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
               <ConsoleStartButton link={consoleStartLink()} />
               <ExplainerVideoButton />
               <Link
                 href={OFFERING_URLS.pricing}
-                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground sm:w-auto lg:px-1 ${focusRingClassName}`}
+                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground sm:w-auto lg:px-0 xl:px-4 ${focusRingClassName}`}
               >
                 See pricing
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

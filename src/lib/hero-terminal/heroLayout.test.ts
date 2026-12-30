@@ -39,7 +39,7 @@ import { deriveStage } from "./stage.ts";
 
 const SIDE_PADDING = 16;
 const PAD_TOP = 96;
-const PAD_BOTTOM = 80;
+const PAD_BOTTOM = 116;
 const CONTAINER_MAX = 1280;
 const COLUMN_GAP = 72;
 const TITLE_GAP = 24;
@@ -281,6 +281,14 @@ describe("layoutHero", () => {
             HEADLINE_CLEARANCE,
         );
         assert.ok(HEADLINE_CLEARANCE >= 24);
+      });
+
+      it("keeps the brain node at least 28px below the text column and above the hero floor", () => {
+        const { brain } = layout.nodes;
+        const above = brain.y - (content.text.y + content.text.h);
+        const below = hero.height - (brain.y + brain.h);
+        assert.ok(above >= 28, `${above}px below the text column`);
+        assert.ok(below >= 28, `${below}px above the hero floor`);
       });
 
       it("routes docker exec from the brain with 24px card clearance and no text overlap", () => {
