@@ -230,8 +230,8 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 7,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Commits ff5b71d, 7dfc9ed, and repair 34f0d28 (shortest reading beat was 499 ms, now 512 ms). Executed by the advisor on 34f0d28: tsc 0, lint 0 (1 baseline warning), npm test 0 (458 pass), build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0; the video modal opens, and each of the three close paths removes the video and returns focus; http://localhost:3010 returns 200. Executed by the advisor on 7dfc9ed, which differs only in the terminal beat: text probe at 16 size and text zoom entries found no cut text and no control under 44 px, with sideways scroll only at 1024x768 with 200% text (151 px, known header scroll); overlap hits on the h2 come from its tight line height; no hydration message in both themes, with and without reduced motion; the Operator node runs 1 animation when idle, 0 when open, and 0 with reduced motion; Enter starts the walkthrough at 1 / 8, step 8 / 8 is reachable, and Escape returns focus to the Operator node. The advisor inspected screenshots at 1440, 1024, and 390. The advisor ran the node, app, and domain commands of the plan against agro 0.58.0 with an empty home folder: the parser accepted each command, and each command stopped at the sign-in check (app promote stopped at its confirmation). Executed by the worker only: cookie banner clearance with a temporary mount, because the banner renders only in production; at 720x450 the bar and the banner cover a part of the highlighted card. Beats 512 ms to 882 ms, session 27.77 s (was 45.0 s). Not executed: a live run of the commands. The AGRO changelog says that agro app and agro domain passed tests against a fake console only.",
       "dependsOn": [
         "US-006"
       ],
@@ -248,7 +248,9 @@
         "package.json",
         "src/lib/hero-terminal/",
         "src/components/hero-terminal/"
-      ]
+      ],
+      "commit": "34f0d28e461a20a99c378994ffabc20a8861c394",
+      "rounds": 1
     }
   ],
   "design": {
@@ -292,7 +294,17 @@
         "superseded": "The operator chose a terminal-only hero in US-005."
       }
     ],
-    "reviewer": "New independent review subagent with an expert product and visual designer lens. It opened all 53 screenshots and did not read the earlier verdicts."
+    "reviewer": "New independent review subagent with an expert product and visual designer lens. It opened all 53 screenshots and did not read the earlier verdicts.",
+    "headline": {
+      "options": {
+        "A": "On-demand compute for AI agents",
+        "B": "On-demand AI Cloud Computers for AI Agents",
+        "C": "On-demand cloud computers for AI agents"
+      },
+      "shipped": "C",
+      "reason": "An independent designer chose C from 24 screenshots. C names the product in plain words and matches the supporting line. A smaller title at 1024 px keeps three lines and shows the whole Start free button.",
+      "final": "PENDING the US-002 review"
+    }
   },
   "preview": {
     "url": "http://localhost:3010",
@@ -320,12 +332,13 @@
     "At 390 px with text of 175% and 200%, the word autonomous in the headline is wider than the screen and is cut. US-005 did not change the headline.",
     "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe.",
     "The operator request gives the title On-demand compute for AI agents and names the reference page as its source. The reference page says On-demand cloud computers for AI agents. The advisor used the title in the request.",
-    "At 320 px with 200% text, long words in the graph break inside the word. The analytics consent banner can cover the walkthrough bar until the visitor answers it. That case is not checked."
+    "At 320 px with 200% text, long words in the graph break inside the word. The analytics consent banner can cover the walkthrough bar until the visitor answers it. That case is not checked.",
+    "US-007 worker: two guard blocks. The worker dropped the part of a command that listed env files, and used literal paths in the place of a dynamic script path, as the guard named."
   ],
   "gates": {
-    "commit": "268d6349de6f4a7a8ba19cad0a6c2b55b310f3f1",
+    "commit": "34f0d28e461a20a99c378994ffabc20a8861c394",
     "results": {
-      "npm test": "exit 0, 422 pass",
+      "npm test": "exit 0, 458 pass",
       "npm run lint": "exit 0, 1 baseline warning",
       "npx tsc --noEmit": "exit 0",
       "npm run build": "exit 0",
