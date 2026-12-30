@@ -82,7 +82,8 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The terminal frame has a thin emerald border accent in the style of the `Watch Video` button. The frame has no pulse and is quieter than `Watch Video`.
 - [ ] The session text, the commands, the chapter order, and the timing stay the same.
 - [ ] In both themes, terminal text and pill text have a contrast of 4.5:1 or more.
-- [ ] The hero text, the terminal, the pills, and the AGRO card do not overlap at page zoom and at text zoom of 75% to 200%. The hero causes no sideways scroll.
+- [ ] The hero text, the terminal, the pills, and the AGRO card do not overlap at page zoom and text zoom of 75% to 200%.
+- [ ] The hero causes no sideways scroll.
 - [ ] The terminal shows its last line after a window resize, unless the visitor scrolled up.
 - [ ] With `prefers-reduced-motion: reduce`, the session shows its complete state, no session timer runs, and no hero animation runs.
 - [ ] `ExplainerVideoButton.tsx`, the hero copy, the harness badges, the action row, and the AGRO card content stay the same.
