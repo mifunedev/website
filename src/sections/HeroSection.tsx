@@ -11,7 +11,7 @@ import {
 import { monthlyPlansEnabled } from "@/config/features";
 import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
-import { HeroExplainerVideo } from "@/components/HeroExplainerVideo";
+import { ExplainerVideoButton } from "@/components/ExplainerVideoButton";
 import { TerminalSession } from "@/components/hero-terminal/TerminalSession";
 import "@/components/hero-terminal/hero-terminal.css";
 import { motionCssVars } from "@/lib/hero-terminal/motion";
@@ -176,11 +176,12 @@ const HeroSection = () => {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
+            <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start lg:gap-x-2">
               <ConsoleStartButton link={consoleStartLink()} />
+              <ExplainerVideoButton />
               <Link
                 href={OFFERING_URLS.pricing}
-                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground sm:w-auto ${focusRingClassName}`}
+                className={`inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 font-montserrat text-base font-semibold text-oh-accent underline decoration-current/40 underline-offset-4 transition-colors hover:text-foreground sm:w-auto lg:px-1 ${focusRingClassName}`}
               >
                 See pricing
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -198,14 +199,12 @@ const HeroSection = () => {
       </div>
 
       <div className="relative mx-auto w-full min-w-0 max-w-7xl px-4">
-        <HeroExplainerVideo reduceMotion={reduceMotion} />
-
         <motion.article
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: "easeOut" }}
           aria-labelledby="hero-agro-heading"
-          className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+          className="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:mt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
           <div className="min-w-0 shrink-0">
             <div className="flex flex-wrap items-center gap-2">
