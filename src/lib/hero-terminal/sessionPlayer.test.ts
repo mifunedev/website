@@ -366,7 +366,7 @@ describe("SessionPlayer", () => {
     });
   });
 
-  it("holds each pasted command for 480 ms to 900 ms, and longer commands for more time", () => {
+  it("holds each pasted command for 500 ms to 900 ms, and longer commands for more time", () => {
     const beats = buildTimeline()
       .frames.filter(({ view }) => view.draft)
       .map(({ start, end, view }) => ({
@@ -376,13 +376,13 @@ describe("SessionPlayer", () => {
       .sort((a, b) => a.length - b.length);
     assert.equal(beats.length, sessionSteps.length);
     beats.forEach(({ length, ms }, i) => {
-      assert.ok(ms >= 480 && ms <= 900, `${length} characters: ${ms} ms`);
+      assert.ok(ms >= 500 && ms <= 900, `${length} characters: ${ms} ms`);
       if (i > 0) assert.ok(ms >= beats[i - 1].ms - 1e-6);
     });
   });
 
-  it("plays the whole session in 27.6 seconds", () => {
-    assert.equal(Math.round(buildTimeline().total), 27640);
+  it("plays the whole session in 27.8 seconds", () => {
+    assert.equal(Math.round(buildTimeline().total), 27770);
   });
 
   it("scales every duration by SESSION_SPEED", () => {

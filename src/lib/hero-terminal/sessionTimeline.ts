@@ -28,7 +28,7 @@ const THINK_MS = 450;
 const STREAM_LINE_MS = 90;
 const RESPONSE_WAIT_SCALE = 0.448;
 
-const readingBeatMs = (command: string) => 650 + command.length * 8.2;
+const readingBeatMs = (command: string) => 670 + command.length * 8.2;
 
 export function buildTimeline({
   steps = sessionSteps,
