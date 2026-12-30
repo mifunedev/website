@@ -157,7 +157,7 @@
     {
       "id": "US-006",
       "title": "Show the architecture graph and the new title",
-      "description": "As a visitor, I want a clear title and a detailed architecture graph so that I understand how a Brain and its Hands do one job.",
+      "description": "As a visitor, I want a clear title and a detailed architecture graph so that I understand the Brain and its Hands.",
       "acceptanceCriteria": [
         "The hero `h1` reads `On-demand compute for AI agents`. The words `for AI agents` use the accent color.",
         "`ConsoleFactorySection` shows a new architecture graph in the place of `BrainAndHandsGraphic`. The old component file does not exist.",

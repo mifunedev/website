@@ -93,7 +93,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 
 ### US-006: Show the architecture graph and the new title
 
-**Description:** As a visitor, I want a clear title and a detailed architecture graph so that I understand how a Brain and its Hands do one job.
+**Description:** As a visitor, I want a clear title and a detailed architecture graph so that I understand the Brain and its Hands.
 
 **Acceptance Criteria:**
 
