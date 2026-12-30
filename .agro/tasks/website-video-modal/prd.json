@@ -181,8 +181,8 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 6,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Commits 189d4e3 and repair 268d634. Executed by the advisor on 268d634: tsc 0, lint 0 (1 baseline warning), npm test 0 (422 pass), build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0; no hydration message in dark and light, with and without reduced motion; modal close button, backdrop click, and Escape remove the video and return focus; http://localhost:3010 returns 200. Executed by the advisor on 189d4e3: text range probe at 21 size and zoom entries found no cut text, no overlap, and no control under 44 px in the graph; sideways scroll only at 1024x768 with 200% text, 151 px, which matches the known header scroll; 0 animations in the graph; the walkthrough starts, and Escape returns focus. The advisor inspected graph screenshots in dark at 1440 and in light at 1024 and 390, a walkthrough step at 390, and the light hero at 1280. Executed by the worker only: contrast tests design, claim sources, keyboard steps 2 to 8, and 11 px text at 75%. Reasoned: no timer and no position measurement. Round 1: with reduced motion, the console showed a hydration error from OpenSourceShowcase.tsx, which the old graphic had hidden. The worker replaced its entrance with CSS.",
       "dependsOn": [
         "US-005"
       ],
@@ -194,8 +194,11 @@
         "src/sections/HeroSection.tsx",
         "src/config/pricing-copy.ts",
         "src/config/pricing-copy.test.ts",
-        "package.json"
-      ]
+        "package.json",
+        "src/sections/OpenSourceShowcase.tsx"
+      ],
+      "commit": "268d6349de6f4a7a8ba19cad0a6c2b55b310f3f1",
+      "rounds": 1
     }
   ],
   "design": {
@@ -259,19 +262,20 @@
     "The sandbox has a limit of 1024 processes. The advisor ran the build, the tests, and four browsers at the same time and reached that limit. The session then stopped, and the advisor probably caused that stop. All gates and browser checks ran again in small groups and passed.",
     "The hover style of the video button is not verified in a browser. The round 1 hover screenshots do not show it.",
     "Guard block in US-002: the guard refused an advisor command that ran a script through a variable path. The advisor used the named remedy, a literal command string.",
-    "With reduced motion, the dev overlay shows two errors: a hydration mismatch in src/components/mocks/BrainAndHandsGraphic.tsx and a script tag warning from src/components/theme-provider.tsx. This branch changes neither file.",
+    "US-006 fixed the two reduced-motion hydration errors, in the old graphic and in OpenSourceShowcase.tsx. The script tag warning from src/components/theme-provider.tsx stays, and this branch does not change that file.",
     "US-004 guard blocks: the guard refused a worker probe through bash -c with variables, and the worker ran the probe again with literal arguments. The guard also refused git checkout of one file. The worker did not use the suggested stash, because the brief forbids a bare stash. The worker instead edited only its own formatting changes back.",
     "US-004 replaced existing tests where the contract changed: hue tests became accent and neutral tests, the opacity cap for dimmed shapes is gone, and complete-state tests replaced the reduced-motion playback tests.",
     "At 1024x768 with 200% text, the page scrolls sideways by 151 px. The site header causes the scroll, and this branch does not change the header.",
     "At 1024x768 with 200% root text set by script, the terminal is 214 px wide, and its Replay button is cut. Nothing overlaps. The desktop breakpoint uses rem, so a browser text setting of 200% or a page zoom of 200% selects the stacked layout. The advisor accepted this case without a change.",
     "At 390 px with text of 175% and 200%, the word autonomous in the headline is wider than the screen and is cut. US-005 did not change the headline.",
     "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe.",
-    "The operator request gives the title On-demand compute for AI agents and names the reference page as its source. The reference page says On-demand cloud computers for AI agents. The advisor used the title in the request."
+    "The operator request gives the title On-demand compute for AI agents and names the reference page as its source. The reference page says On-demand cloud computers for AI agents. The advisor used the title in the request.",
+    "At 320 px with 200% text, long words in the graph break inside the word. The analytics consent banner can cover the walkthrough bar until the visitor answers it. That case is not checked."
   ],
   "gates": {
-    "commit": "b9147cc3cc078af2c188975405cdc6144c22e597",
+    "commit": "268d6349de6f4a7a8ba19cad0a6c2b55b310f3f1",
     "results": {
-      "npm test": "exit 0, 386 pass",
+      "npm test": "exit 0, 422 pass",
       "npm run lint": "exit 0, 1 baseline warning",
       "npx tsc --noEmit": "exit 0",
       "npm run build": "exit 0",
