@@ -149,3 +149,7 @@ None.
 - The guard blocked four commands. Two advisor commands named a credential file or a token variable, and the advisor removed them. One worker command and one advisor command used the remedy that the guard named. Outcome: dropped, because no change is necessary.
 - Headless Chrome does not render the hover style. Outcome: dropped, because the operator can check the style with a mouse.
 - `BrainAndHandsGraphic` has a hydration mismatch with reduced motion. The dev overlay shows it, and this branch does not change that file. Outcome: dropped from this branch, because the file is out of scope. The final report tells the operator.
+- Page zoom checks alone did not find the hero layout defects. Text zoom, tall viewports, and a scrollbar of 15 px showed three defects. Outcome: fixed in this branch by US-004, with layout tests.
+- The guard blocked two worker commands in US-004. The worker ran one again with literal arguments. For the refused `git checkout` of one file, the worker edited its own formatting changes back. The worker did not use the suggested stash, because the brief forbids a bare stash. Outcome: dropped, because no change is necessary.
+- The site header scrolls sideways at 1024x768 with 200% text. Outcome: dropped from this branch, because the header is out of scope. The final report tells the operator.
+- The capture machine has no monospace font, so the terminal columns look uneven in the screenshots. Outcome: dropped, because the page asks for a monospace font.
