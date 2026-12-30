@@ -178,6 +178,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The free prompt ends with an app at the generated `mifune.app` address of Hand-A. The app is a system monitor that shows the CPU, memory, disk, and uptime of Hand-A. The app needs no external service and no key.
 - [ ] The free prompt and the free commands include no payment, custom domain, Always On, fork, or third node.
 - [ ] The hero terminal shows the username `mifune`. The old username `mifunetu` is not in the terminal source files.
+- [ ] The setup section has a short note about auto-pause. The note gives the default idle time from the pricing configuration and the benefit for the free hours or for the compute charges.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
