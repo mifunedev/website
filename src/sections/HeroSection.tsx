@@ -89,7 +89,7 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
 
       <div className="relative mx-auto w-full max-w-7xl min-w-0 px-4 pt-12 lg:pb-12">
-        <div className="grid min-w-0 gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[minmax(min-content,0.9fr)_minmax(0,1.1fr)]">
           <div className="motion-safe:animate-in fade-in-0 duration-420 ease-out min-w-0 max-w-full text-center lg:text-left">
             <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
               Mifune Console · Powered by AGRO
