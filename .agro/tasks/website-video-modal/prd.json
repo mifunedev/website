@@ -43,15 +43,16 @@
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
       "priority": 3,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Executed by the advisor: 35 screenshots of 222823e captured with one browser at a time; brain node 32 px from the subline and from the AGRO card at 1024, 1280, and 1440 px; pulse opacity 0.05 at rest and 1 at peak on desktop and mobile in both themes; reduced motion gives animation none; http://localhost:3010 returns 200 from Herdr tab wJ:t3. The independent designer issued APPROVED on 222823e with no required change.",
       "dependsOn": [
         "US-001",
         "US-003"
       ],
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
-      ]
+      ],
+      "commit": "222823e60a8a977096093308fedfec2f853a95f0"
     },
     {
       "id": "US-003",
@@ -85,16 +86,66 @@
   ],
   "design": {
     "requirement": "D7: an independent expert designer must issue APPROVED before the task is ready",
-    "verdict": "PENDING",
-    "evidence": [],
+    "verdict": "APPROVED",
+    "evidence": [
+      ".agro/tasks/website-video-modal/evidence/desktop-1280-dark-brain.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1280-dark-closed.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1280-dark-open.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1280-dark-top.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-dark-brain.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-dark-closed.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-dark-open.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-dark-top.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-light-brain.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-light-closed.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-light-open.png",
+      ".agro/tasks/website-video-modal/evidence/desktop-1440-light-top.png",
+      ".agro/tasks/website-video-modal/evidence/focus-dark.png",
+      ".agro/tasks/website-video-modal/evidence/focus-light.png",
+      ".agro/tasks/website-video-modal/evidence/glow-desktop-dark-peak.png",
+      ".agro/tasks/website-video-modal/evidence/glow-desktop-dark-rest.png",
+      ".agro/tasks/website-video-modal/evidence/glow-desktop-light-peak.png",
+      ".agro/tasks/website-video-modal/evidence/glow-desktop-light-rest.png",
+      ".agro/tasks/website-video-modal/evidence/glow-desktop-reduced.png",
+      ".agro/tasks/website-video-modal/evidence/glow-mobile-dark-peak.png",
+      ".agro/tasks/website-video-modal/evidence/glow-mobile-dark-rest.png",
+      ".agro/tasks/website-video-modal/evidence/glow-mobile-light-peak.png",
+      ".agro/tasks/website-video-modal/evidence/glow-mobile-light-rest.png",
+      ".agro/tasks/website-video-modal/evidence/mobile-390-dark-closed.png",
+      ".agro/tasks/website-video-modal/evidence/mobile-390-dark-open.png",
+      ".agro/tasks/website-video-modal/evidence/mobile-390-dark-top.png",
+      ".agro/tasks/website-video-modal/evidence/mobile-390-light-closed.png",
+      ".agro/tasks/website-video-modal/evidence/mobile-390-light-open.png",
+      ".agro/tasks/website-video-modal/evidence/mobile-390-light-top.png",
+      ".agro/tasks/website-video-modal/evidence/tablet-1024-dark-brain.png",
+      ".agro/tasks/website-video-modal/evidence/tablet-1024-dark-closed.png",
+      ".agro/tasks/website-video-modal/evidence/tablet-1024-dark-top.png",
+      ".agro/tasks/website-video-modal/evidence/tablet-768-dark-closed.png",
+      ".agro/tasks/website-video-modal/evidence/tablet-768-dark-open.png",
+      ".agro/tasks/website-video-modal/evidence/tablet-768-dark-top.png"
+    ],
     "revisions": [
       {
         "round": 1,
         "commit": "d3ad1bc",
         "verdict": "APPROVED",
         "superseded": "Operator live-inspection feedback added US-003, so a new review must cover the new commit."
+      },
+      {
+        "round": 2,
+        "commit": "222823e60a8a977096093308fedfec2f853a95f0",
+        "verdict": "APPROVED",
+        "requiredChanges": [],
+        "optionalNotes": [
+          "The modal header is slightly tight at the top on mobile. Not adopted.",
+          "The lower chip in the brain node sits about 1 px from the node border. This change did not touch the node size or the chips.",
+          "At 1440 px the AGRO card starts 16 px right of the hero text. This change did not touch that layout.",
+          "No screenshot shows the modal at 1024 px, the focus ring of the close button, or the native video controls."
+        ]
       }
-    ]
+    ],
+    "reviewedCommit": "222823e60a8a977096093308fedfec2f853a95f0",
+    "reviewer": "Independent review subagent with a senior product and visual designer lens. It opened all 35 screenshots."
   },
   "preview": {
     "url": "http://localhost:3010",
@@ -112,6 +163,22 @@
     "agent-browser needs Chrome libraries that the sandbox does not have. The worker unpacked Debian packages into the session scratchpad. Nothing is installed in the system.",
     "No issue, claim, push, or pull request exists, per D6. The branch name therefore has no issue number.",
     "The sandbox has a limit of 1024 processes. The advisor ran the build, the tests, and four browsers at the same time and reached that limit. The session then stopped, and the advisor probably caused that stop. All gates and browser checks ran again in small groups and passed.",
-    "The hover style of the video button is not verified in a browser. The round 1 hover screenshots do not show it."
-  ]
+    "The hover style of the video button is not verified in a browser. The round 1 hover screenshots do not show it.",
+    "Guard block in US-002: the guard refused an advisor command that ran a script through a variable path. The advisor used the named remedy, a literal command string.",
+    "With reduced motion, the dev overlay shows two errors: a hydration mismatch in src/components/mocks/BrainAndHandsGraphic.tsx and a script tag warning from src/components/theme-provider.tsx. This branch changes neither file."
+  ],
+  "gates": {
+    "commit": "222823e60a8a977096093308fedfec2f853a95f0",
+    "note": "No product file changed after this commit, so the gates did not run again after the review.",
+    "results": {
+      "npm test": "exit 0, 4956 pass",
+      "npm run lint": "exit 0, 1 baseline warning",
+      "npx tsc --noEmit": "exit 0",
+      "npm run build": "exit 0",
+      "check:docs-drift": "exit 0",
+      "check:ste": "exit 0",
+      "check:pricing-drift": "exit 0",
+      "check:pricing-package": "not run"
+    }
+  }
 }

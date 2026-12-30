@@ -114,3 +114,9 @@ None.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons
+
+- Parallel heavy checks can stop the session. The build, the tests, and four browsers together reached the limit of 1024 processes. Outcome: fixed in this branch, because the checks ran again in sequence.
+- `npm ci` fails without package read access. The registry returned 401 for `@mifunedev/pricing`, so the advisor built tag `v1.31.0` from source. Outcome: dropped, because the cause is a node credential.
+- The guard blocked four commands. Two advisor commands named a credential file or a token variable, and the advisor removed them. One worker command and one advisor command used the remedy that the guard named. Outcome: dropped, because no change is necessary.
+- Headless Chrome does not render the hover style. Outcome: dropped, because the operator can check the style with a mouse.
+- `BrainAndHandsGraphic` has a hydration mismatch with reduced motion. The dev overlay shows it, and this branch does not change that file. Outcome: dropped from this branch, because the file is out of scope. The final report tells the operator.
