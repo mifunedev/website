@@ -308,3 +308,4 @@ None.
 - The guard blocked one worker edit in US-008. The worker stopped, and the operator authorized `Edit`. Outcome: dropped, because no change is necessary.
 - The first final screenshots of the copy state and of the prompt end showed the wrong place. The reviewer reported the gap, and the advisor captured both again. Outcome: fixed in this branch.
 - The design review left optional notes. The main note is the site header, which is wider than a 1280 px screen with 200% text. Outcome: dropped, because the header is out of scope and page zoom works.
+- The first CI run failed 7 tests. The tests read the synced AGRO documentation, which git ignores, and CI wrote that folder only in the build. The local worktree already had the folder. Outcome: fixed in this branch, because both workflows now sync the documentation before the tests.

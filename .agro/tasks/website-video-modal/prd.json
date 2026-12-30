@@ -464,6 +464,8 @@
   "release": {
     "authorizedBy": "operator",
     "scope": "Push, pull request, green CI, squash merge, and production check. This replaces the D6 hold.",
-    "status": "pending"
+    "status": "pending",
+    "pr": 199,
+    "ciRepair": "3219bad syncs the AGRO documentation before the tests in ci.yml and pricing-update.yml. The first CI run on 6fd6111 failed 7 tests with ENOENT. A fresh clone reproduced the failure and passed 533 tests after the sync."
   }
 }
