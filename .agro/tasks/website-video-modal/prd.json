@@ -280,6 +280,8 @@
         "The presets are `Full setup` and `Free tier`. `Free tier` has two nodes with the `n4` size. A status line states if the selection fits the free tier.",
         "The prompt and the commands follow the selection and name only the selected Hands. The full setup gives the commands of US-007.",
         "The selection belongs to the pattern model. Tests check all Hand combinations and their sizes.",
+        "The free prompt ends with an app at the generated `mifune.app` address of Hand-A. A visitor without a repository gets a starter app.",
+        "The free prompt and the free commands include no payment, custom domain, Always On, fork, or third node.",
         "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
         "Verify in browser using agent-browser skill."
       ],
