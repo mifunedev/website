@@ -91,6 +91,30 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
+### US-006: Show the architecture graph and the new title
+
+**Description:** As a visitor, I want a clear title and a detailed architecture graph so that I understand how a Brain and its Hands do one job.
+
+**Acceptance Criteria:**
+
+- [ ] The hero `h1` reads `On-demand compute for AI agents`. The words `for AI agents` use the accent color.
+- [ ] `ConsoleFactorySection` shows a new architecture graph in the place of `BrainAndHandsGraphic`. The old component file does not exist.
+- [ ] The graph shows the operator request, the connection options, the Brain, the Supervisor, three Advisors, two workers, three Hands, and the two app addresses.
+- [ ] Labeled connectors show each relation: request, briefs, shared file paths, management over SSH, fork and promote, desktop control, and returned files.
+- [ ] The connectors are CSS or static SVG in the normal page flow. No script measures element positions.
+- [ ] A visitor can step through the example with buttons. Nothing plays before the visitor starts it, and no timer runs.
+- [ ] Node specs come from `planBySpec`. Each product claim has a source in `content/docs` or `src/config`.
+- [ ] The graph has no GPU roadmap text, no capacity estimate, and no first-person story.
+- [ ] The server HTML and the first client render match, also with `prefers-reduced-motion: reduce`. The console shows no hydration error.
+- [ ] With `prefers-reduced-motion: reduce`, the graph has no animation and no smooth scroll.
+- [ ] In both themes, graph text has a contrast of 4.5:1 or more. Connectors and card borders that carry meaning have 3:1 or more.
+- [ ] Text in the graph is 11 px or larger. Each control is 44 px or taller and works with the keyboard.
+- [ ] From 320 px to 1920 px, and at page zoom and text zoom of 75% to 200%, no graph text is cut and no graph parts overlap.
+- [ ] The graph causes no sideways scroll.
+- [ ] `ExplainerVideoButton.tsx`, `src/components/hero-terminal/`, pricing, sign-in links, and navigation stay the same.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
 ## Summary
 
 The home page is `src/app/page.tsx`. `src/sections/HeroSection.tsx` renders `HeroExplainerVideo` below the hero grid. The operator does not want the video in that position.
@@ -110,6 +134,8 @@ The operator added US-004 after a second inspection. The advisor measured three 
 US-004 adds one derived layout choice and stops one timer. The state-machines check stays not eligible. US-002 runs again after US-004.
 
 The operator added US-005 after a third inspection. The diagram makes the hero noisy, because the eyes follow parts around the page. US-005 therefore removes the diagram that US-004 changed, and keeps the terminal. The change deletes state and adds none, so the state-machines check stays not eligible. US-002 runs again after US-005.
+
+The operator added US-006 before the final review. The source is the page `mifune-agro-components/index.html` in the repository `ryaneggz/pages`, which this task only reads. US-006 ports the graph of that page to React. The graph replaces `BrainAndHandsGraphic`, which has a hydration mismatch. The graph keeps one local value for the current example step, so the state-machines check stays not eligible. US-002 runs after US-006.
 
 ## Key Integration Points
 
@@ -165,7 +191,7 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] US-001, US-002, US-003, US-004, and US-005 pass.
+- [ ] US-001, US-002, US-003, US-004, US-005, and US-006 pass.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons

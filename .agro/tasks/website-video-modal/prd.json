@@ -42,14 +42,15 @@
         "An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.",
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
-      "priority": 6,
+      "priority": 7,
       "passes": false,
-      "notes": "Reopened: US-005 changes the hero, so a new review must cover the new commit. Earlier result: Executed by the advisor: 53 screenshots of 4782525 captured with one browser at a time, in both themes, at desktop, tablet, mobile, and zoom-equivalent sizes; pulse opacity 0.05 at rest and 1 at peak; reduced motion gives animation none; http://localhost:3010 returns 200 from Herdr tab wJ:t3. The independent designer opened all 53 images and issued APPROVED with no required change. Not shown by the evidence: hover style, Safari, real devices, and light theme at tablet and zoom sizes.",
+      "notes": "Reopened: US-005 and US-006 change the home page, so a new review must cover the new commit.",
       "dependsOn": [
         "US-001",
         "US-003",
         "US-004",
-        "US-005"
+        "US-005",
+        "US-006"
       ],
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
@@ -152,6 +153,46 @@
       ],
       "commit": "b9147cc3cc078af2c188975405cdc6144c22e597",
       "rounds": 1
+    },
+    {
+      "id": "US-006",
+      "title": "Show the architecture graph and the new title",
+      "description": "As a visitor, I want a clear title and a detailed architecture graph so that I understand how a Brain and its Hands do one job.",
+      "acceptanceCriteria": [
+        "The hero `h1` reads `On-demand compute for AI agents`. The words `for AI agents` use the accent color.",
+        "`ConsoleFactorySection` shows a new architecture graph in the place of `BrainAndHandsGraphic`. The old component file does not exist.",
+        "The graph shows the operator request, the connection options, the Brain, the Supervisor, three Advisors, two workers, three Hands, and the two app addresses.",
+        "Labeled connectors show each relation: request, briefs, shared file paths, management over SSH, fork and promote, desktop control, and returned files.",
+        "The connectors are CSS or static SVG in the normal page flow. No script measures element positions.",
+        "A visitor can step through the example with buttons. Nothing plays before the visitor starts it, and no timer runs.",
+        "Node specs come from `planBySpec`. Each product claim has a source in `content/docs` or `src/config`.",
+        "The graph has no GPU roadmap text, no capacity estimate, and no first-person story.",
+        "The server HTML and the first client render match, also with `prefers-reduced-motion: reduce`. The console shows no hydration error.",
+        "With `prefers-reduced-motion: reduce`, the graph has no animation and no smooth scroll.",
+        "In both themes, graph text has a contrast of 4.5:1 or more. Connectors and card borders that carry meaning have 3:1 or more.",
+        "Text in the graph is 11 px or larger. Each control is 44 px or taller and works with the keyboard.",
+        "From 320 px to 1920 px, and at page zoom and text zoom of 75% to 200%, no graph text is cut and no graph parts overlap.",
+        "The graph causes no sideways scroll.",
+        "`ExplainerVideoButton.tsx`, `src/components/hero-terminal/`, pricing, sign-in links, and navigation stay the same.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-005"
+      ],
+      "files": [
+        "src/components/architecture-graph/",
+        "src/lib/architecture-graph/",
+        "src/components/mocks/BrainAndHandsGraphic.tsx",
+        "src/sections/ConsoleFactorySection.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/config/pricing-copy.ts",
+        "src/config/pricing-copy.test.ts",
+        "package.json"
+      ]
     }
   ],
   "design": {
@@ -221,7 +262,8 @@
     "At 1024x768 with 200% text, the page scrolls sideways by 151 px. The site header causes the scroll, and this branch does not change the header.",
     "At 1024x768 with 200% root text set by script, the terminal is 214 px wide, and its Replay button is cut. Nothing overlaps. The desktop breakpoint uses rem, so a browser text setting of 200% or a page zoom of 200% selects the stacked layout. The advisor accepted this case without a change.",
     "At 390 px with text of 175% and 200%, the word autonomous in the headline is wider than the screen and is cut. US-005 did not change the headline.",
-    "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe."
+    "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe.",
+    "The operator request gives the title On-demand compute for AI agents and names the reference page as its source. The reference page says On-demand cloud computers for AI agents. The advisor used the title in the request."
   ],
   "gates": {
     "commit": "b9147cc3cc078af2c188975405cdc6144c22e597",
