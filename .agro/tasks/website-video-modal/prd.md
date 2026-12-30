@@ -186,6 +186,21 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
+### US-009: Present the Product Demo Advisor
+
+**Description:** As a visitor, I want to see how a Product Demo Advisor works so that I can build a product demo agent for my own factory.
+
+**Acceptance Criteria:**
+
+- [ ] The pattern title of `advisor-editor` is `Product Demo Advisor` in the graph, the connectors, the walkthrough, and the full prompt. The text `Video Advisor` is not in `src/`.
+- [ ] The Product Demo Advisor card says that the visitor can build a product demo agent with this role. The card names OpenScreen on the desktop node and the three explainer-video tools: Playwright, `edge-tts`, and `ffmpeg`.
+- [ ] The full prompt gives the same tools to `advisor-editor` and keeps 25 lines of text or fewer. The free prompt does not change.
+- [ ] No copy says that the tools are part of AGRO or come installed on the node.
+- [ ] `EXPECTED_COMMANDS` does not change, and each walkthrough caption has 110 characters or fewer.
+- [ ] From 320 px to 1920 px, and with text zoom to 200%, the card cuts no text and adds no sideways scroll.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
 ## Summary
 
 The home page is `src/app/page.tsx`. `src/sections/HeroSection.tsx` renders `HeroExplainerVideo` below the hero grid. The operator does not want the video in that position.

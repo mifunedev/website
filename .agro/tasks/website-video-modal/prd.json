@@ -52,7 +52,8 @@
         "US-005",
         "US-006",
         "US-007",
-        "US-008"
+        "US-008",
+        "US-009"
       ],
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
@@ -313,6 +314,31 @@
         "package.json"
       ],
       "commit": "8cd8886c56e565612cf8bd3870435add08bc096d"
+    },
+    {
+      "id": "US-009",
+      "title": "Present the Product Demo Advisor",
+      "description": "As a visitor, I want to see how a Product Demo Advisor works so that I can build a product demo agent for my own factory.",
+      "acceptanceCriteria": [
+        "The pattern title of `advisor-editor` is `Product Demo Advisor` in the graph, the connectors, the walkthrough, and the full prompt. The text `Video Advisor` is not in `src/`.",
+        "The Product Demo Advisor card says that the visitor can build a product demo agent with this role. The card names OpenScreen on the desktop node and the three explainer-video tools: Playwright, `edge-tts`, and `ffmpeg`.",
+        "The full prompt gives the same tools to `advisor-editor` and keeps 25 lines of text or fewer. The free prompt does not change.",
+        "No copy says that the tools are part of AGRO or come installed on the node.",
+        "`EXPECTED_COMMANDS` does not change, and each walkthrough caption has 110 characters or fewer.",
+        "From 320 px to 1920 px, and with text zoom to 200%, the card cuts no text and adds no sideways scroll.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 8.5,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-008"
+      ],
+      "files": [
+        "src/lib/architecture-patterns/",
+        "src/components/architecture-pattern/"
+      ]
     }
   ],
   "design": {
