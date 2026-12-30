@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "feat/website-video-modal",
+  "description": "Replace the inline 30s Architecture Explainer with a glowing hero button that opens the video in an accessible modal.",
+  "review": false,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Move the explainer video into a modal",
+      "description": "As a visitor, I want a video button between the start button and the pricing link so that I can watch the explainer without a scroll.",
+      "acceptanceCriteria": [
+        "The home page shows no inline explainer video. The page has no `video` element before the visitor opens the modal.",
+        "The hero action row shows, in DOM order: `Start free`, the video button, `See pricing`.",
+        "The video button has a soft green glow in the light theme and in the dark theme. The start button stays the strongest action.",
+        "A click on the video button opens one modal dialog with a page overlay and one `video` element that plays.",
+        "The modal closes on the close button, on a backdrop click, and on the Escape key. Each close removes the `video` element, and focus returns to the video button.",
+        "A second open starts the video at time 0.",
+        "The modal keeps the landscape file at 768 px and wider, and the portrait file below 768 px. The modal fits in the viewport at 1280x720 and at 414x896.",
+        "With `prefers-reduced-motion: reduce`, the glow does not pulse.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/components/HeroExplainerVideo.tsx",
+        "src/components/ExplainerVideoButton.tsx",
+        "src/sections/HeroSection.tsx",
+        "src/app/globals.css"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Capture evidence and get the design approval",
+      "description": "As the operator, I want visual evidence and an independent design approval so that I inspect a finished design.",
+      "acceptanceCriteria": [
+        "`evidence/` holds desktop and mobile screenshots of the closed state and the open state.",
+        "An independent expert designer issues the verdict `APPROVED` on the final commit.",
+        "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        ".agro/tasks/website-video-modal/evidence/"
+      ]
+    }
+  ]
+}
