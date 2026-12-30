@@ -4,13 +4,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { ArrowRight, Brain, Check, Copy, SquareTerminal } from "lucide-react";
 import type { ResolvedSetup } from "@/lib/architecture-patterns/selection";
-import { CommandWords } from "./CommandWords";
 import { controlClassName } from "./Walkthrough";
 
 type Prompt = ResolvedSetup["prompt"];
 
 const COPIED_MS = 2000;
-const CODE_SPANS = /(`[^`]+`)/;
+const HEADINGS_AND_CODE = /(^## .+$|`[^`]+`)/m;
 const CLI_TAB = 1;
 
 const tabClassName =
@@ -78,38 +77,23 @@ function CopyPrompt({ text }: { text: string }) {
   );
 }
 
-function lineClassName(line: string) {
-  if (line.startsWith("- ")) return "pl-2.5 -indent-2.5";
-  return /^\w\. /.test(line) ? "pl-4 -indent-4" : undefined;
-}
-
-function PromptText({ text }: { text: string }) {
-  return text.split("\n\n").map((group) => {
-    const [label, ...lines] = group.split("\n");
-    return (
-      <div
-        key={label}
-        className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-2 p-3 @min-[18rem]:p-4 @min-[61rem]:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] @min-[61rem]:p-5"
-      >
-        <p className="text-base font-bold tracking-tight">{label}</p>
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2 text-sm leading-relaxed hyphens-auto @min-[18rem]:hyphens-manual">
-          {lines.map((line) => (
-            <p key={line} className={lineClassName(line)}>
-              {line.split(CODE_SPANS).map((part, index) =>
-                index % 2 === 1 ? (
-                  <code key={index} className="font-mono text-(--graph-accent)">
-                    <CommandWords text={part} />
-                  </code>
-                ) : (
-                  part
-                ),
-              )}
-            </p>
-          ))}
-        </div>
-      </div>
-    );
-  });
+function PromptSource({ text }: { text: string }) {
+  return (
+    <pre className="px-3 pt-5 pb-6 font-mono text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap @min-[18rem]:px-4 @min-[61rem]:px-5">
+      {text.split(HEADINGS_AND_CODE).map((part, index) => {
+        if (index % 2 === 0) return part;
+        return part.startsWith("#") ? (
+          <strong key={index} className="font-bold">
+            {part}
+          </strong>
+        ) : (
+          <code key={index} className="font-mono text-(--graph-accent)">
+            {part}
+          </code>
+        );
+      })}
+    </pre>
+  );
 }
 
 export function SetupTabs({
@@ -157,9 +141,7 @@ export function SetupTabs({
           </button>
           <div className="mt-3 rounded-2xl border border-(--graph-border) bg-(--graph-card)">
             <CopyPrompt key={prompt.text} text={prompt.text} />
-            <div className="divide-y divide-(--graph-rule)">
-              <PromptText text={prompt.text} />
-            </div>
+            <PromptSource text={prompt.text} />
           </div>
         </TabPanel>
         <TabPanel unmount={false} className={panelClassName}>

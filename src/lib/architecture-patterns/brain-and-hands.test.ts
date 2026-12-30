@@ -363,7 +363,9 @@ const EXPECTED_COMMANDS = [
 const promptText = full.prompt.text;
 const codeSpans = (text: string) =>
   [...text.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
-const promptCommands = codeSpans(promptText);
+const agroCommandsIn = (text: string) =>
+  codeSpans(text).filter((span) => span.startsWith("agro "));
+const promptCommands = agroCommandsIn(promptText);
 
 const flagValue = (command: string, flag: string) =>
   command.match(new RegExp(` --${flag} (\\S+)`))?.[1];
@@ -505,53 +507,45 @@ describe("setup commands", () => {
 });
 
 const HAND_FACTS = [
-  "- Hand-A: n4 · 2 vCPU · 4 GB RAM. Tools: Docker. Billing: Pay as you go. Job: Development.",
-  "- Hand-B: n4 · 2 vCPU · 4 GB RAM. Tools: Docker. Billing: Always On. Job: Live app. Make it as a fork of Hand-A, not as a new node.",
-  "- Hand-C: n8 · 4 vCPU · 8 GB RAM. Tools: Desktop. Billing: Pay as you go. Job: Demo desktop.",
-];
-
-const PROMPT_COMMANDS = [
-  "agro node list --json",
-  "agro node create --name Hand-A --spec n4",
-  "agro node create --name Hand-C --spec n8 --desktop",
-  "agro app create --node <hand-a> --port 3000 --operator",
-  "agro node fork <hand-a> --name Hand-B",
-  "agro app promote --node <hand-a> --to <hand-b> --operator",
-  "agro app publish --node <hand-b> --operator",
-  "agro node pause <hand-c>",
-  "agro node pause <hand-a>",
-  "agro auth login",
+  "- Hand-A: `n4` · 2 vCPU · 4 GB RAM, Docker, Pay as you go. Job: Development.",
+  "- Hand-B: `n4` · 2 vCPU · 4 GB RAM, Docker, Always On. Job: Live app. Fork of Hand-A.",
+  "- Hand-C: `n8` · 4 vCPU · 8 GB RAM, Desktop, Pay as you go. Job: Demo desktop.",
 ];
 
 const TOOL_NAMES = { docker: "Docker", desktop: "Desktop" };
 
 const advisorsIn = (text: string) =>
-  [...text.matchAll(/^- (advisor-[\w-]+): /gm)].map((match) => match[1]);
+  [...text.matchAll(/^- `(advisor-[\w-]+)`: /gm)].map((match) => match[1]);
+
+const textLines = (text: string) => text.split("\n").filter(Boolean);
 
 const DOMAIN_SETUP =
   /\bdomain|\bDNS\b|\bCNAME\b|\bTXT\b|example\.com|agro domain/i;
 
 function promptDrift(text: string, computers: Computer[] = HANDS) {
   const problems: string[] = [];
-  const rows = [...text.matchAll(/^- (.+?): (n\d+) · (.+)$/gm)];
+  const rows = [
+    ...text.matchAll(
+      /^- (.+?): `(n\d+)` · (.+? GB RAM), (.+?)\. Job: (.+?)\.(?: Fork of (.+)\.)?$/gm,
+    ),
+  ];
   if (rows.map((row) => row[1]).join() !== computers.map((h) => h.name).join())
     problems.push("names");
-  computers.forEach(({ spec, tools, billing, job }, index) => {
-    const [, , size, facts] = rows[index] ?? ["", "", "", ""];
+  computers.forEach(({ spec, tools, billing, job, forkOf }, index) => {
+    const [, , size, resources, facts, work, source] = rows[index] ?? [];
     assert.ok(spec);
     const { vcpu, ramGb } = planBySpec(spec);
-    if (size !== spec || !facts.startsWith(`${vcpu} vCPU · ${ramGb} GB RAM.`))
+    if (size !== spec || resources !== `${vcpu} vCPU · ${ramGb} GB RAM`)
       problems.push(`size ${index}`);
     const names = tools.map((tool) => TOOL_NAMES[tool as "docker" | "desktop"]);
-    if (facts.match(/Tools: ([^.]+)\./)?.[1] !== names.join(", "))
-      problems.push(`tools ${index}`);
-    if (facts.match(/Billing: ([^.]+)\./)?.[1] !== billing)
-      problems.push(`billing ${index}`);
-    if (!facts.includes(` Job: ${job}.`)) problems.push(`job ${index}`);
+    if (facts !== [...names, ...(billing ? [billing] : [])].join(", "))
+      problems.push(`tools or billing ${index}`);
+    if (work !== job) problems.push(`job ${index}`);
+    if (source !== computers.find(({ id }) => id === forkOf)?.name)
+      problems.push(`fork source ${index}`);
   });
-  problems.push(...drift(codeSpans(text), computers));
   const ids = computers.map(({ id }) => id);
-  const ports = [...text.matchAll(/\bport (\d+)/g)].map((match) => match[1]);
+  const ports = [...text.matchAll(/\bport `(\d+)`/gi)].map((match) => match[1]);
   if (
     ports.some((port) => port !== "3000") ||
     ids.includes("hand-a") !== ports.length > 0
@@ -567,8 +561,10 @@ describe("Brain prompt", () => {
       assert.ok(promptText.split("\n").includes(line), line);
   });
 
-  it("gives exactly the verified commands in order", () => {
-    assert.deepEqual(promptCommands, PROMPT_COMMANDS);
+  it("gives only the command that the operator runs", () => {
+    assert.deepEqual(promptCommands, [
+      "agro app promote --node <hand-a> --to <hand-b> --operator",
+    ]);
     assert.doesNotMatch(
       promptText.replace(/`[^`]+`/g, ""),
       /\bagro (node|app|domain|auth|tool|harness)\b/,
@@ -581,16 +577,14 @@ describe("Brain prompt", () => {
 
   for (const [change, from, to] of [
     ["name", "- Hand-A:", "- Hand-X:"],
-    ["name in a command", "--name Hand-B", "--name Hand-X"],
-    ["size", "n8 · 4 vCPU", "n4 · 4 vCPU"],
+    ["size", "`n8` · 4 vCPU", "`n4` · 4 vCPU"],
     ["memory size", "8 GB RAM", "16 GB RAM"],
-    ["size in a command", "--spec n8", "--spec n4"],
-    ["tool", "Tools: Desktop", "Tools: Docker"],
-    ["tool in a command", " --desktop", ""],
-    ["port", "--port 3000", "--port 4000"],
-    ["port in a step", "on port 3000", "on port 4000"],
-    ["address to a domain", "the same app URL", "app.example.com"],
-    ["fork source", "fork <hand-a>", "fork <hand-c>"],
+    ["tool", "RAM, Desktop", "RAM, Docker"],
+    ["billing", "Always On. Job", "Pay as you go. Job"],
+    ["job", "Job: Live app", "Job: Development"],
+    ["port", "port `3000`", "port `4000`"],
+    ["address to a domain", "The same app URL", "app.example.com"],
+    ["fork source", "Fork of Hand-A", "Fork of Hand-C"],
   ])
     it(`finds a changed ${change}`, () => {
       assert.ok(promptText.includes(from), from);
@@ -600,36 +594,22 @@ describe("Brain prompt", () => {
   it("ends the full setup at the generated app address", () => {
     assert.match(
       promptText,
-      /After the promotion, the same app URL serves Hand-B, and I confirm/,
-    );
-    assert.match(promptText, /https:\/\/<alias>\.mifune\.app/);
-    assert.match(
-      promptText,
-      /Only if I want everyone to open it, give me `agro app publish/,
+      /## Done when\n- The same app URL, `https:\/\/<alias>\.mifune\.app`, serves my app from Hand-B\.\n- The MP4 files/,
     );
   });
 
-  it("asks before it creates a paid Hand", () => {
-    const ask = promptText.indexOf(
-      "Wait for my OK before you create, fork, or resume a paid Hand.",
-    );
-    assert.ok(ask > 0);
-    assert.ok(ask < promptText.indexOf("agro node create"));
-  });
-
-  it("hands each operator command to the operator", () => {
-    for (const line of promptText.split("\n"))
-      if (/`agro (app|domain) /.test(line)) assert.match(line, /\bgive me\b/i);
-    for (const line of promptCommands)
-      assert.equal(/^agro (app|domain) /.test(line), / --operator$/.test(line));
-    assert.match(
-      promptText,
-      /I run it on my own computer[^\n]*Wait for my reply/,
-    );
-    assert.match(
-      promptText,
-      /Do not sign in as me and do not ask for my credentials/,
-    );
+  it("keeps the facts that an agent gets wrong without them", () => {
+    for (const fact of [
+      /Wait for my OK before you create or resume a paid Hand\./,
+      /Remove development credentials from Hand-A before the fork\./,
+      /After the fork, start it again on Hand-B\./,
+      /I create the app address in the Console:[^\n]*\n- Then, when the app runs on Hand-B, give me `agro app promote/,
+      /Always On in the Console\. Without migration, there is no way back/,
+      /Pauses Hand-A when it is idle\./,
+      /to the Brain, then pauses Hand-C\./,
+      /Never ask for my credentials\./,
+    ])
+      assert.match(promptText, fact);
   });
 
   it("assigns each advisor of the graph", () => {
@@ -654,9 +634,9 @@ describe("Brain prompt", () => {
   });
 
   it("has unique lines and stays short", () => {
-    const lines = promptText.split("\n").filter(Boolean);
+    const lines = textLines(promptText);
     assert.equal(new Set(lines).size, lines.length);
-    assert.ok(lines.length <= 40, String(lines.length));
+    assert.ok(lines.length <= 25, String(lines.length));
   });
 });
 
@@ -676,42 +656,28 @@ const FREE_COMMANDS = [
   ["agro node pause <hand-a>"],
 ];
 
-const FREE_PROMPT = `Act as /supervisor in this AGRO Brain.
-- I talk only to you. Brief the advisors below, monitor them, and bring me each approval and each step that needs me. Write no app code yourself.
-- Each advisor owns its result and works on its Hand over SSH. Builds, tests, servers and apps run on the Hand, never on the Brain.
+const FREE_PROMPT = `Act as \`/supervisor\` in this AGRO Brain. Use \`/agro\` for the Hands.
 
-Goal:
-Build and host sysmonitor, a system monitor for Hand-A: one web page with its live CPU, memory, disk and uptime.
+## Goal
+- Get \`sysmonitor\` live on Hand-A: one web page with its live CPU, memory, disk and uptime.
+- The page refreshes every few seconds, is readable on a phone and needs no external service or key.
+- It is read-only and shows no environment values or secrets.
+- It runs on port \`3000\` as a service that starts again after Hand-A resumes.
 
-Launch exactly these advisors, each in its own Herdr tab:
-- advisor-sysmonitor: owns Hand-A. It builds and hosts sysmonitor there.
+## Hands
+- Hand-A: \`n4\` · 2 vCPU · 4 GB RAM, Docker. Job: Development.
+- Wait for my OK before you create it. Stay in the free tier: at most two free nodes, \`n2\` or \`n4\`.
 
-The Hands:
-- Hand-A: n4 · 2 vCPU · 4 GB RAM. Tools: Docker. Job: Development.
+## Advisors
+- \`advisor-sysmonitor\`: builds and runs \`sysmonitor\` on Hand-A, not on the Brain.
 
-Before you create anything:
-- Run \`agro node list --json\` and reuse each Hand that already has a name from the list above. The command does not show Hands that I created with --operator, so ask me if I have any.
-- Show me the Hand and its size. Wait for my OK before you create it.
-- Stay inside the free tier: at most two free nodes, n2 or n4. If the Console refuses, stop and tell me.
+## My part
+- I create the app address in the Console: Hand-A page, Apps card, port \`3000\`, Create app. Ask me, then wait for the URL.
+- I do each sign-in myself. Never ask for my credentials.
 
-Steps:
-1. Create Hand-A: \`agro node create --name Hand-A --spec n4\`.
-2. Build the page on Hand-A. It refreshes every few seconds and is readable on a phone. Use few dependencies and no external API, key, account, database or CDN.
-3. Keep it read-only: no command input, file access or process control. It shows no environment values or secrets.
-4. Run it on port 3000 as a service that survives a closed terminal and starts again after Hand-A resumes.
-5. Ask me to create the app address in the Console: open the page of Hand-A, find the Apps card, keep port 3000 and select Create app, wait for Ready, then open the URL. As an alternative, give me \`agro app create --node <hand-a> --port 3000 --operator\`.
-6. Ask me for the URL and the status. If the status stays Starting or shows Unavailable, start sysmonitor again. After Unavailable, also tell me to select Retry.
-7. When the work is done, offer to build my own app on Hand-A next or to run \`agro node pause <hand-a>\`. Tell me that Hand-A auto-pauses when it is idle, even while sysmonitor runs. When I open the URL later, I can wake it there.
-8. Tell me that my free hours are a one-time 12 hours and that each running node uses them. The free tier allows one paused node at a time.
-
-What I do myself:
-- The Console refuses your Brain token for the app commands. Give me each command with real node indexes in place of the angle brackets. I run it on my own computer after \`agro auth login\`. Wait for my reply.
-- Do not sign in as me and do not ask for my credentials. If you cannot connect to a Hand, tell me what to approve and wait.
-
-Done when:
-- sysmonitor answers on port 3000 on Hand-A, and its numbers match \`free\`, \`df\` and \`uptime\` there.
-- I created the app in the Console, and https://<alias>.mifune.app shows me live values. The app is private, so I open it while I am signed in.
-- You reported each Hand and its state to me.`;
+## Done when
+- Port \`3000\` answers on Hand-A, and the numbers match \`free\`, \`df\` and \`uptime\` there.
+- \`https://<alias>.mifune.app\` shows me live values.`;
 
 const SPECS: NodeSpec[] = ["n2", "n4", "n8", "n16", "n32", "n64"];
 
@@ -757,8 +723,8 @@ describe("Hand and size selection", () => {
       "hand-a": "n4",
     });
     assert.match(setup.hint, /^Start with one free Hand, or add Hands/);
-    const lines = free.prompt.text.split("\n").filter(Boolean);
-    assert.ok(lines.length <= 30, String(lines.length));
+    const lines = textLines(free.prompt.text);
+    assert.ok(lines.length <= 18, String(lines.length));
   });
 
   it("states what Auto-pause does for the selection", () => {
@@ -774,26 +740,14 @@ describe("Hand and size selection", () => {
     assert.doesNotMatch(autoPauseNote(large.computers), /Hand-B|Always On/);
     assert.match(docs("console/nodes"), /^## Lifecycle$/m);
     assert.equal(AUTO_PAUSE_GUIDE.href, "/docs/console/nodes#lifecycle");
-    assert.match(
-      free.prompt.text,
-      /Hand-A auto-pauses when it is idle[^\n]*open the URL[^\n]*wake it/,
-    );
   });
 
   it("leads the free tier to an app address without a paid step", () => {
     for (const text of [free.prompt.text, free.steps[3].note])
-      for (const fact of [/mifune\.app/, /port 3000/, /Create app/])
+      for (const fact of [/mifune\.app/, /port `?3000/, /Create app/])
         assert.match(text, fact);
-    assert.match(
-      free.prompt.text,
-      /sysmonitor, a system monitor for Hand-A[^\n]*CPU, memory, disk and uptime/,
-    );
     for (const text of [free.steps[3].note, setup.presets[0].outcome])
       assert.match(text, /sysmonitor, a system monitor for Hand-A/);
-    assert.match(
-      free.prompt.text,
-      /answers on port 3000 on Hand-A, and its numbers match[^\n]*\n- I created the app in the Console, and https:\/\/<alias>\.mifune\.app shows me live values/,
-    );
     assert.doesNotMatch(
       freeOutput,
       /custom domain|\bDNS\b|CNAME|Always On|\bfork|promot|\bn8\b|Hand-B|Hand-C|payment|snapshot|repository|GPU/i,
@@ -872,11 +826,18 @@ describe("Hand and size selection", () => {
       const hasMonitor = "hand-a" in selection && !hasB;
       assert.equal(output.includes("sysmonitor"), hasMonitor, where);
       assert.doesNotMatch(
-        [...lines, ...codeSpans(resolved.prompt.text)].join("\n"),
+        [...lines, ...agroCommandsIn(resolved.prompt.text)].join("\n"),
         /sysmonitor/,
       );
       assert.doesNotMatch(output, /sysmonitor[\w-]*\.mifune\.app/);
-      assert.match(resolved.prompt.text, /^Act as \/supervisor in this AGRO/);
+      assert.match(
+        resolved.prompt.text,
+        /^Act as `\/supervisor` in this AGRO Brain\. Use `\/agro` for the Hands\.\n\n## Goal\n- /,
+      );
+      assert.doesNotMatch(
+        resolved.prompt.text,
+        /Herdr|SSH|agro node|talk only|Write no app code/,
+      );
       assert.deepEqual(
         advisorsIn(resolved.prompt.text),
         [
@@ -890,7 +851,7 @@ describe("Hand and size selection", () => {
       );
       assert.match(
         resolved.prompt.text,
-        /servers and apps run on the Hand, never on the Brain/,
+        /^- `advisor-[^\n]* Hand-[ABC], not on the Brain\./m,
       );
       assert.equal(
         output.includes("is a paid size"),
@@ -1010,10 +971,10 @@ const distributed: ArchitecturePattern = {
     ],
     prompt: {
       intro: "Paste it into lead.",
+      opening: "Build it.",
       sections: [
         {
-          label: "Computers:",
-          list: "bullets",
+          heading: "Computers",
           lines: [
             "{summary api}",
             "{summary web}",
@@ -1067,12 +1028,14 @@ describe("a distributed pattern", () => {
     assert.equal(
       everything.prompt.text,
       [
-        "Computers:",
-        "- api: n4 · 2 vCPU · 4 GB RAM.",
-        "- web: n2 · 1 vCPU · 2 GB RAM.",
-        "- web-2: n4 · 2 vCPU · 4 GB RAM. Run `agro node pause <web>` first.",
+        "Build it.",
+        "",
+        "## Computers",
+        "- api: `n4` · 2 vCPU · 4 GB RAM.",
+        "- web: `n2` · 1 vCPU · 2 GB RAM.",
+        "- web-2: `n4` · 2 vCPU · 4 GB RAM. Run `agro node pause <web>` first.",
         "- edge: Default size.",
-        "- check: n2 · 1 vCPU · 2 GB RAM.",
+        "- check: `n2` · 1 vCPU · 2 GB RAM.",
       ].join("\n"),
     );
     const small = resolveSetup(
@@ -1081,7 +1044,7 @@ describe("a distributed pattern", () => {
     );
     assert.equal(
       small.prompt.text,
-      "Computers:\n- api: n2 · 1 vCPU · 2 GB RAM.",
+      "Build it.\n\n## Computers\n- api: `n2` · 1 vCPU · 2 GB RAM.",
     );
     assert.deepEqual(commandsOf(small).slice(1), [
       ["agro node create --name api --spec n2"],
@@ -1227,7 +1190,7 @@ describe("a distributed pattern", () => {
       withPrompt({
         sections: [
           ...distributed.setup.prompt.sections,
-          { label: "End", lines: ["Run `agro node pause <ghost>`."] },
+          { heading: "End", lines: ["Run `agro node pause <ghost>`."] },
         ],
       }),
       /prompt: unknown computer ghost/,
@@ -1237,7 +1200,7 @@ describe("a distributed pattern", () => {
       withPrompt({
         sections: [
           ...distributed.setup.prompt.sections,
-          { label: "End", lines: ["Stop edge."] },
+          { heading: "End", lines: ["Stop edge."] },
         ],
       }),
       /^Small: setup: names edge, which is not selected$/,

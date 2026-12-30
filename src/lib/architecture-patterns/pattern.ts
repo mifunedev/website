@@ -60,8 +60,7 @@ export type Need = {
 export type Text = string | (string | (Need & { text: string }))[];
 
 export type PromptSection = {
-  label: string;
-  list?: "bullets" | "numbers";
+  heading: string;
   lines: Text;
 };
 
@@ -87,7 +86,7 @@ export type ArchitecturePattern = {
     title: string;
     hint: string;
     presets: [Preset, ...Preset[]];
-    prompt: { intro: Text; sections: PromptSection[] };
+    prompt: { intro: Text; opening: string; sections: PromptSection[] };
     intro: string;
     steps: SetupStepTemplate[];
   };
@@ -113,13 +112,11 @@ export function specLabel(name: NodeSpec) {
 
 export function computerSummary({ name, spec, tools, billing }: Computer) {
   const facts = [
-    spec ? specLabel(spec) : "Default size",
-    ...(tools.length > 0
-      ? [`Tools: ${tools.map((tool) => TOOL_LABELS[tool]).join(", ")}`]
-      : []),
-    ...(billing ? [`Billing: ${billing}`] : []),
+    spec ? specLabel(spec).replace(spec, "`$&`") : "Default size",
+    ...tools.map((tool) => TOOL_LABELS[tool]),
+    ...(billing ? [billing] : []),
   ];
-  return `${name}: ${facts.join(". ")}.`;
+  return `${name}: ${facts.join(", ")}.`;
 }
 
 export function computerById({ computers }: WithComputers, id: string) {

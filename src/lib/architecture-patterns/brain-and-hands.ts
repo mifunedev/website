@@ -5,7 +5,6 @@ import {
   FREE_TIER_NODE_COUNT,
   FREE_TIER_NODE_SPECS,
   FREE_TIER_PAUSED_NODE_CAP,
-  FREE_TIER_STARTER_HOURS,
 } from "../../config/cloud-pricing.ts";
 import {
   connectorsById,
@@ -383,34 +382,47 @@ export const STARTER_APP = {
 };
 const CREATE_APP = `open the page of ${HAND_A.name}, find the Apps card, keep port ${APP_PORT} and select Create app`;
 const APP_ADDRESS = "https://<alias>.mifune.app";
-const FREE_NODE_LIMIT = `${countWord(FREE_TIER_NODE_COUNT)} free nodes, ${formatSpecList(FREE_TIER_NODE_SPECS)}`;
+const MONITOR = `\`${STARTER_APP.name}\``;
+const FREE_NODE_LIMIT = `${countWord(FREE_TIER_NODE_COUNT)} free nodes, ${formatSpecList(FREE_TIER_NODE_SPECS).replace(/n\d+/g, "`$&`")}`;
 const ONE_PAUSED_NODE = `The free tier allows ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused node at a time.`;
 
 const summary = ({ id, job }: Hand) => `{summary ${id}} Job: ${job}.`;
 
 const PROMPT: PromptSection[] = [
   {
-    label: "Act as /supervisor in this AGRO Brain.",
-    list: "bullets",
-    lines: [
-      "I talk only to you. Brief the advisors below, monitor them, and bring me each approval and each step that needs me. Write no app code yourself.",
-      "Each advisor owns its result and works on its Hand over SSH. Builds, tests, servers and apps run on the Hand, never on the Brain.",
-    ],
-  },
-  {
-    label: "Goal:",
+    heading: "Goal",
     lines: [
       {
         ...WITH_APP,
-        text: `Build my app and host it on ${HAND_B.name}. If I did not tell you which repository and which feature to use, ask me first.`,
+        text: `Get my app live on ${HAND_B.name}. If I did not name the repository and the feature, ask me first.`,
       },
       {
         ...WITH_MONITOR,
-        text: `Build and host ${STARTER_APP.name}, ${STARTER_APP.description}: one web page with its live CPU, memory, disk and uptime.`,
+        text: `Get ${MONITOR} live on ${HAND_A.name}: one web page with its live CPU, memory, disk and uptime.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: "The page refreshes every few seconds, is readable on a phone and needs no external service or key.",
+      },
+      {
+        ...WITH_MONITOR,
+        text: "It is read-only and shows no environment values or secrets.",
+      },
+      {
+        ...WITH_MONITOR,
+        text: `It runs on port \`${APP_PORT}\` as a service that starts again after ${HAND_A.name} resumes.`,
+      },
+      {
+        ...WITH_APP,
+        text: `The app listens on port \`${APP_PORT}\`. After the fork, start it again on ${HAND_B.name}.`,
+      },
+      {
+        ...WITH_APP,
+        text: `Remove development credentials from ${HAND_A.name} before the fork.`,
       },
       {
         with: [HAND_A.id, HAND_C.id],
-        text: `Then record a demo of it on ${HAND_C.name}.`,
+        text: `When the app URL works, record a demo of it on ${HAND_C.name}.`,
       },
       {
         ...DEMO_ONLY,
@@ -419,150 +431,73 @@ const PROMPT: PromptSection[] = [
     ],
   },
   {
-    label: "Launch exactly these advisors, each in its own Herdr tab:",
-    list: "bullets",
-    lines: [
-      {
-        ...WITH_MONITOR,
-        text: `advisor-${STARTER_APP.name}: owns ${HAND_A.name}. It builds and hosts ${STARTER_APP.name} there.`,
-      },
-      {
-        ...WITH_APP,
-        text: `${DEV_ADVISOR.tab}: owns ${HAND_A.name} and ${HAND_B.name}. It builds the app, makes the fork and prepares the promotion.`,
-      },
-      {
-        ...WITH_DEMO,
-        text: `${VIDEO_ADVISOR.tab}: owns ${HAND_C.name}. It records the demo on the desktop there as MP4 files.`,
-      },
-      {
-        ...WITH_DEMO,
-        text: `${SOCIAL_ADVISOR.tab}: copies the MP4 files from ${HAND_C.name} to the Brain.`,
-      },
-    ],
-  },
-  {
-    label: "The Hands:",
-    list: "bullets",
+    heading: "Hands",
     lines: [
       summary(HAND_A),
-      `${summary(HAND_B)} Make it as a fork of ${HAND_A.name}, not as a new node.`,
+      `${summary(HAND_B)} Fork of ${HAND_A.name}.`,
       summary(HAND_C),
-    ],
-  },
-  {
-    label: "Before you create anything:",
-    list: "bullets",
-    lines: [
-      "Run `agro node list --json` and reuse each Hand that already has a name from the list above. The command does not show Hands that I created with --operator, so ask me if I have any.",
       {
-        ...WITH_APP,
-        text: "Show me the Hands with their sizes and billing. Wait for my OK before you create, fork, or resume a paid Hand.",
-      },
-      {
-        without: [HAND_B.id],
         freeTier: false,
-        text: "Show me each Hand with its size and billing. Wait for my OK before you create or resume a paid Hand.",
+        text: "Wait for my OK before you create or resume a paid Hand.",
       },
       {
         freeTier: true,
-        text: "Show me the Hand and its size. Wait for my OK before you create it.",
-      },
-      {
-        freeTier: true,
-        text: `Stay inside the free tier: at most ${FREE_NODE_LIMIT}. If the Console refuses, stop and tell me.`,
+        text: `Wait for my OK before you create it. Stay in the free tier: at most ${FREE_NODE_LIMIT}.`,
       },
     ],
   },
   {
-    label: "Steps:",
-    list: "numbers",
+    heading: "Advisors",
     lines: [
-      `Create ${HAND_A.name}: \`{create ${HAND_A.id}}\`.`,
-      `Create ${HAND_C.name}: \`{create ${HAND_C.id}}\`.`,
+      {
+        ...WITH_MONITOR,
+        text: `\`advisor-${STARTER_APP.name}\`: builds and runs ${MONITOR} on ${HAND_A.name}, not on the Brain.`,
+      },
       {
         ...WITH_APP,
-        text: `Build and start my app on ${HAND_A.name}. It must listen on port ${APP_PORT}.`,
+        text: `\`${DEV_ADVISOR.tab}\`: builds my app on ${HAND_A.name} and runs it on ${HAND_B.name}, not on the Brain. Pauses ${HAND_A.name} when it is idle.`,
       },
       {
-        ...WITH_MONITOR,
-        text: `Build the page on ${HAND_A.name}. It refreshes every few seconds and is readable on a phone. Use few dependencies and no external API, key, account, database or CDN.`,
+        ...WITH_DEMO,
+        text: `\`${VIDEO_ADVISOR.tab}\`: records the demo on the desktop of ${HAND_C.name}, not on the Brain.`,
       },
       {
-        ...WITH_MONITOR,
-        text: "Keep it read-only: no command input, file access or process control. It shows no environment values or secrets.",
-      },
-      {
-        ...WITH_MONITOR,
-        text: `Run it on port ${APP_PORT} as a service that survives a closed terminal and starts again after ${HAND_A.name} resumes.`,
-      },
-      `Ask me to create the app address in the Console: ${CREATE_APP}, wait for Ready, then open the URL. As an alternative, give me \`${APP_COMMANDS.create}\`.`,
-      {
-        ...WITH_MONITOR,
-        text: `Ask me for the URL and the status. If the status stays Starting or shows Unavailable, start ${STARTER_APP.name} again. After Unavailable, also tell me to select Retry.`,
-      },
-      `Remove development credentials from ${HAND_A.name}, because a fork copies the whole disk. Then run \`{fork ${HAND_B.id}}\`.`,
-      `Start the app on ${HAND_B.name} on port ${APP_PORT}, because running processes do not carry over. Then give me the command that promotes the app: \`${APP_COMMANDS.promote}\`.`,
-      `The app stays private. Only if I want everyone to open it, give me \`${APP_COMMANDS.publish}\`.`,
-      {
-        alwaysOn: HAND_B.id,
-        text: `Ask an admin to switch ${HAND_B.name} to Always On in the Console. Without migration, there is no way back to hourly billing.`,
-      },
-      {
-        with: [HAND_A.id, HAND_C.id],
-        text: `Open the app URL on the desktop of ${HAND_C.name}. While the app is private, ask me to sign in to the Console there. Then record the demo and copy the MP4 files to the Brain.`,
-      },
-      {
-        ...DEMO_ONLY,
-        text: `Record the demo on the desktop of ${HAND_C.name} and copy the MP4 files to the Brain.`,
-      },
-      `After the copy, run \`${pauseCommand(HAND_C)}\`.`,
-      {
-        ...WITH_APP,
-        text: `When ${HAND_A.name} is idle, run \`${pauseCommand(HAND_A)}\`.`,
-      },
-      {
-        ...WITH_MONITOR,
-        text: `When the work is done, offer to build my own app on ${HAND_A.name} next or to run \`${pauseCommand(HAND_A)}\`. Tell me that ${HAND_A.name} auto-pauses when it is idle, even while ${STARTER_APP.name} runs. When I open the URL later, I can wake it there.`,
-      },
-      {
-        freeTier: true,
-        text: `Tell me that my free hours are a one-time ${FREE_TIER_STARTER_HOURS} hours and that each running node uses them. ${ONE_PAUSED_NODE}`,
+        ...WITH_DEMO,
+        text: `\`${SOCIAL_ADVISOR.tab}\`: copies the MP4 files from ${HAND_C.name} to the Brain, then pauses ${HAND_C.name}.`,
       },
     ],
   },
   {
-    label: "What I do myself:",
-    list: "bullets",
+    heading: "My part",
     lines: [
       {
         with: [HAND_A.id],
-        text: "The Console refuses your Brain token for the app commands. Give me each command with real node indexes in place of the angle brackets. I run it on my own computer after `agro auth login`. Wait for my reply.",
+        text: `I create the app address in the Console: ${HAND_A.name} page, Apps card, port \`${APP_PORT}\`, Create app. Ask me, then wait for the URL.`,
       },
-      "Do not sign in as me and do not ask for my credentials. If you cannot connect to a Hand, tell me what to approve and wait.",
+      `Then, when the app runs on ${HAND_B.name}, give me \`${APP_COMMANDS.promote}\` with real node indexes. The Console refuses your Brain token.`,
       {
-        ...WITH_DEMO,
-        text: "If the desktop needs a sign-in or a password, tell me what to do and wait.",
+        alwaysOn: HAND_B.id,
+        text: `An admin switches ${HAND_B.name} to Always On in the Console. Without migration, there is no way back to hourly billing.`,
       },
+      "I do each sign-in myself. Never ask for my credentials.",
     ],
   },
   {
-    label: "Done when:",
-    list: "bullets",
+    heading: "Done when",
     lines: [
       {
         ...WITH_MONITOR,
-        text: `${STARTER_APP.name} answers on port ${APP_PORT} on ${HAND_A.name}, and its numbers match \`free\`, \`df\` and \`uptime\` there.`,
+        text: `Port \`${APP_PORT}\` answers on ${HAND_A.name}, and the numbers match \`free\`, \`df\` and \`uptime\` there.`,
       },
       {
         ...WITH_MONITOR,
-        text: `I created the app in the Console, and ${APP_ADDRESS} shows me live values. The app is private, so I open it while I am signed in.`,
+        text: `\`${APP_ADDRESS}\` shows me live values.`,
       },
       {
         ...WITH_APP,
-        text: `The app runs on ${HAND_B.name}. After the promotion, the same app URL serves ${HAND_B.name}, and I confirm that the app works at ${APP_ADDRESS}.`,
+        text: `The same app URL, \`${APP_ADDRESS}\`, serves my app from ${HAND_B.name}.`,
       },
       { ...WITH_DEMO, text: "The MP4 files of the demo are on the Brain." },
-      "You reported each Hand and its state to me.",
     ],
   },
 ];
@@ -619,6 +554,8 @@ export const brainAndHands: ArchitecturePattern = {
           text: "The free tier needs an approved access review and works only in your personal space.",
         },
       ],
+      opening:
+        "Act as `/supervisor` in this AGRO Brain. Use `/agro` for the Hands.",
       sections: PROMPT,
     },
     intro:

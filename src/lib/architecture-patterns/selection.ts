@@ -12,7 +12,6 @@ import {
   type NodeSpec,
 } from "../../config/cloud-pricing.ts";
 import {
-  commandText,
   computerById,
   computerSummary,
   type ArchitecturePattern,
@@ -190,8 +189,8 @@ function selectedComputers(all: Computer[], selection: Selection) {
   });
 }
 
-const TOKEN = /\{(create|fork|summary|spec|names) ([^}]+)\}/g;
-const REFERENCES = /\{(?:create|fork|summary|spec) ([^}]+)\}|<([^>]+)>/g;
+const TOKEN = /\{(summary|spec|names) ([^}]+)\}/g;
+const REFERENCES = /\{(?:summary|spec) ([^}]+)\}|<([^>]+)>/g;
 
 export function resolveSetup(
   { computers: all, setup }: Selectable,
@@ -226,15 +225,9 @@ export function resolveSetup(
           .flatMap((id) => byId.get(id)?.name ?? [])
           .join(" and ");
       const computer = computerById({ computers }, value);
-      if (token === "summary") return computerSummary(computer);
-      if (token === "spec") return computer.spec ?? "";
-      const command: SetupCommand =
-        token === "create" ? { create: value } : { fork: value };
-      return commandText(
-        { computers },
-        { place: { computer: value } },
-        command,
-      );
+      return token === "summary"
+        ? computerSummary(computer)
+        : (computer.spec ?? "");
     });
 
   const linesOf = (text: Text) =>
@@ -248,12 +241,9 @@ export function resolveSetup(
     return !isRemoved("create" in command ? command.create : command.fork);
   };
 
-  const sections = setup.prompt.sections.flatMap(({ label, list, lines }) => {
-    const kept = linesOf(lines).map((line, index) => {
-      if (list === "numbers") return `${index + 1}. ${line}`;
-      return list === "bullets" ? `- ${line}` : line;
-    });
-    return kept.length > 0 ? [[label, ...kept].join("\n")] : [];
+  const sections = setup.prompt.sections.flatMap(({ heading, lines }) => {
+    const kept = linesOf(lines).map((line) => `- ${line}`);
+    return kept.length > 0 ? [[`## ${heading}`, ...kept].join("\n")] : [];
   });
 
   const steps = setup.steps.flatMap((step): SetupStep[] => {
@@ -279,7 +269,7 @@ export function resolveSetup(
     fitsFreeTier: isFree,
     prompt: {
       intro: linesOf(setup.prompt.intro).join(" "),
-      text: sections.join("\n\n"),
+      text: [setup.prompt.opening, ...sections].join("\n\n"),
     },
     steps,
   };
