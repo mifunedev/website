@@ -9,7 +9,7 @@ import {
   CONNECT,
   CONNECTIONS,
   type ConnectionId,
-} from "@/lib/architecture-graph/graph";
+} from "@/lib/architecture-patterns/brain-and-hands";
 import { AgentLogo } from "@/sections/AgentPickerSection";
 
 const ICONS: Record<ConnectionId, ReactNode> = {
@@ -28,7 +28,7 @@ export function ConnectPanel() {
   return (
     <div className="rounded-2xl border border-(--graph-edge) bg-(--graph-card) p-2.5 @min-[18rem]:p-4 @min-[61rem]:p-5">
       <div className="-mt-1.5 flex flex-wrap items-center justify-between gap-x-4">
-        <h4 className="text-lg font-bold tracking-tight">{CONNECT.title}</h4>
+        <h3 className="text-lg font-bold tracking-tight">{CONNECT.title}</h3>
         <Link
           href={CONNECT.guide.href}
           className="inline-flex min-h-(--graph-control) items-center rounded text-sm font-semibold text-(--graph-accent) underline decoration-current/40 underline-offset-4 hover:text-(--graph-ink)"

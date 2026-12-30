@@ -1,7 +1,14 @@
 import type { ReactNode } from "react";
 import { SquareTerminal } from "lucide-react";
-import type { Session } from "@/lib/architecture-graph/graph";
 import { GraphNode } from "./Walkthrough";
+
+type Session = {
+  id: string;
+  tab: string;
+  number: string;
+  title: string;
+  description: string;
+};
 
 export function SessionCard({
   session,
@@ -23,7 +30,7 @@ export function SessionCard({
           <span className="text-(--graph-session-muted)">{session.number}</span>
         </div>
         <div className="flex flex-1 flex-col p-2.5 @min-[18rem]:p-4 @min-[61rem]:p-5">
-          <h5 className="text-lg font-bold tracking-tight">{session.title}</h5>
+          <h4 className="text-lg font-bold tracking-tight">{session.title}</h4>
           <p className="mt-1.5 text-sm leading-relaxed text-(--graph-session-muted)">
             {session.description}
           </p>

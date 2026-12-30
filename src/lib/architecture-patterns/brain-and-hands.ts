@@ -1,36 +1,12 @@
+import { ALWAYS_ON_PILOT_REGION } from "../../config/cloud-pricing.ts";
 import {
-  planBySpec,
-  type CloudNodePlan,
-  type NodeSpec,
-} from "../../config/cloud-pricing.ts";
+  connectorsById,
+  type ArchitecturePattern,
+  type Computer,
+  type WalkthroughStep,
+} from "./pattern.ts";
 
-export const NODE_IDS = [
-  "operator",
-  "connect",
-  "brain",
-  "supervisor",
-  "advisor-dev",
-  "workers",
-  "advisor-editor",
-  "advisor-social",
-  "hand-a",
-  "hand-b",
-  "hand-c",
-  "address-a",
-  "address-b",
-] as const;
-
-export type NodeId = (typeof NODE_IDS)[number];
-
-export type Edge = {
-  from: NodeId;
-  to: NodeId;
-  label: string;
-  stackedLabel?: string;
-  meaning: string;
-};
-
-export const EDGES = {
+export const CONNECTORS = connectorsById({
   open: {
     from: "operator",
     to: "connect",
@@ -96,24 +72,10 @@ export const EDGES = {
     label: "",
     meaning: "Hand-B serves this address after promotion.",
   },
-} as const satisfies Record<string, Edge>;
-
-export type EdgeId = keyof typeof EDGES;
-
-export const edge = (id: EdgeId): Edge => EDGES[id];
-
-export function specLabel({ spec, vcpu, ramGb }: CloudNodePlan) {
-  return `${spec} · ${vcpu} vCPU · ${ramGb} GB RAM`;
-}
-
-export const GRAPH_INTRO = {
-  title: "One request, one\u00a0Brain, three\u00a0Hands",
-  summary: "An example: build a feature, host the app, and record a demo.",
-  caption:
-    "Pausing a pay-as-you-go computer stops compute charges. Storage may still cost extra. Always On is a pilot for persistent n4 and n8 nodes in US-EAST-VA-1.",
-};
+});
 
 export const OPERATOR = {
+  id: "operator",
   name: "Operator",
   request: "Ship email sign-in and promote it with a demo.",
 };
@@ -130,9 +92,12 @@ export type ConnectionOption = {
 };
 
 export const CONNECT = {
+  id: "connect",
   title: "Connect to the Brain",
   guide: { label: "Setup guide", href: "/docs/console/connect" },
 };
+
+const SSH_COMMAND = "ssh ssh.mifune.dev";
 
 export const CONNECTIONS: ConnectionOption[] = [
   {
@@ -164,7 +129,7 @@ export const CONNECTIONS: ConnectionOption[] = [
     label: "SSH",
     title: "Your own terminal",
     detail: "Approve your key, then pick the Brain:",
-    command: "ssh ssh.mifune.dev",
+    command: SSH_COMMAND,
   },
   {
     id: "vscode",
@@ -175,11 +140,15 @@ export const CONNECTIONS: ConnectionOption[] = [
 ];
 
 export const BRAIN = {
+  id: "brain",
   name: "Brain",
-  spec: specLabel(planBySpec("n8")),
+  role: "brain",
+  provider: "console",
+  spec: "n8",
+  tools: ["code-server", "t3", "desktop"],
   modes: "Always On, or pay as you go and pause between sessions",
   harnessTitle: "Bring your own subscription or API key",
-};
+} satisfies Computer & Record<string, unknown>;
 
 export const BRAIN_HARNESSES = [
   "claude-code",
@@ -190,7 +159,7 @@ export const BRAIN_HARNESSES = [
 ] as const;
 
 export type Session = {
-  id: NodeId;
+  id: string;
   tab: string;
   number: string;
   title: string;
@@ -219,10 +188,13 @@ export const USER_STORY = {
   text: "As a returning user, I want to sign in with a code sent to my email.",
 };
 
-export const WORKERS = [
-  { name: "UI worker", task: "Build the code entry form." },
-  { name: "API worker", task: "Verify the code on the server." },
-];
+export const WORKERS = {
+  id: "workers",
+  items: [
+    { name: "UI worker", task: "Build the code entry form." },
+    { name: "API worker", task: "Verify the code on the server." },
+  ],
+};
 
 export const DEV_CHECKS = {
   title: "Checks on Hand-A",
@@ -252,81 +224,73 @@ export const CHANNELS = [
 
 export type HandArtKind = "terminal" | "globe" | "video";
 
-export type Hand = {
-  id: NodeId;
-  name: string;
-  role: string;
+export type Hand = Computer & {
+  spec: NonNullable<Computer["spec"]>;
+  job: string;
   art: HandArtKind;
   description: string;
-  nodeSpec: NodeSpec;
-  spec: string;
-  billing: "Pay as you go" | "Always On";
   note: string;
-  tool: "Docker" | "Desktop";
-  address?: { id: NodeId; label: string; host: string };
+  address?: { id: string; label: string; host: string };
 };
 
-const hand = (data: Omit<Hand, "spec">): Hand => ({
-  ...data,
-  spec: specLabel(planBySpec(data.nodeSpec)),
-});
+const APP_DOMAIN = "app.example.com";
 
-export const HAND_A = hand({
+export const HAND_A: Hand = {
   id: "hand-a",
   name: "Hand-A",
-  role: "Development",
+  role: "hand",
+  provider: "console",
+  job: "Development",
   art: "terminal",
   description: "The dev server and a PostgreSQL container for the new feature.",
-  nodeSpec: "n4",
+  spec: "n4",
   billing: "Pay as you go",
   note: "Pause it between dev sessions.",
-  tool: "Docker",
+  tools: ["docker"],
   address: {
     id: "address-a",
     label: "Before promotion",
     host: "<alias>.mifune.app",
   },
-});
+};
 
-export const HAND_B = hand({
+export const HAND_B: Hand = {
   id: "hand-b",
   name: "Hand-B",
-  role: "Live app",
+  forkOf: "hand-a",
+  role: "hand",
+  provider: "console",
+  job: "Live app",
   art: "globe",
   description: "The app and PostgreSQL, forked with the whole disk of Hand-A.",
-  nodeSpec: "n4",
+  spec: "n4",
   billing: "Always On",
   note: "Stays on when Hand-A pauses.",
-  tool: "Docker",
+  tools: ["docker"],
   address: {
     id: "address-b",
     label: "Custom domain",
-    host: "app.example.com",
+    host: APP_DOMAIN,
   },
-});
+};
 
-export const HAND_C = hand({
+export const HAND_C: Hand = {
   id: "hand-c",
   name: "Hand-C",
-  role: "Demo desktop",
+  role: "hand",
+  provider: "console",
+  job: "Demo desktop",
   art: "video",
   description: "A Linux desktop to open the app and record the demo.",
-  nodeSpec: "n8",
+  spec: "n8",
   billing: "Pay as you go",
   note: "Pause it after the file transfer.",
-  tool: "Desktop",
-});
+  tools: ["desktop"],
+};
 
 export const HANDS = [HAND_A, HAND_B, HAND_C];
 
-export type Step = {
-  target: NodeId;
-  nodes: NodeId[];
-  edges: EdgeId[];
-  caption: string;
-};
-
-export const STEPS: Step[] = [
+const WALKTHROUGH: WalkthroughStep[] = [
   {
     target: "operator",
     nodes: ["operator"],
@@ -382,3 +346,103 @@ export const STEPS: Step[] = [
       "The MP4 files come back to the Brain for the posts. Hand-A and Hand-C can then pause.",
   },
 ];
+
+const APP_PORT = 3000;
+const ON_BRAIN = { computer: BRAIN.id };
+
+export const brainAndHands: ArchitecturePattern = {
+  name: "Brain & Hands",
+  title: "One request, one Brain, three Hands",
+  subtitle:
+    "Your agent works on a primary computer (Brain). In this example, it uses three task computers (Hands) to build an app, host it and record a demo.",
+  caption: `Pausing a pay-as-you-go computer stops compute charges. Storage may still cost extra. Always On is a pilot for persistent n4 and n8 nodes in ${ALWAYS_ON_PILOT_REGION}.`,
+  parts: [
+    OPERATOR.id,
+    CONNECT.id,
+    SUPERVISOR.id,
+    DEV_ADVISOR.id,
+    WORKERS.id,
+    VIDEO_ADVISOR.id,
+    SOCIAL_ADVISOR.id,
+    "address-a",
+    "address-b",
+  ],
+  computers: [BRAIN, ...HANDS],
+  connectors: CONNECTORS,
+  walkthrough: WALKTHROUGH,
+  setup: {
+    title: "Build this setup with agro",
+    intro:
+      "Replace each value in angle brackets with the index or alias that agro prints for that computer. A display name does not resolve.",
+    steps: [
+      {
+        title: "Create the Brain",
+        place: "operator",
+        note: "The three tool flags turn on the Editor, T3 Code and Desktop options shown above. n8 is a paid size. After you connect, pick the Brain in the list.",
+        commands: ["agro auth login", { create: BRAIN.id }, SSH_COMMAND],
+      },
+      {
+        title: "Start the agents",
+        place: ON_BRAIN,
+        note: "Claude Code is one example of a harness. Start it in Herdr and give it the request. The Supervisor opens the three Advisor tabs, so they need no command.",
+        commands: [
+          "agro harness install claude --host",
+          "agro tool install herdr --host",
+          "herdr",
+        ],
+      },
+      {
+        title: "Create Hand-A and Hand-C",
+        place: ON_BRAIN,
+        note: "A Hand that the Brain creates gets its SSH grant automatically.",
+        commands: [{ create: HAND_A.id }, { create: HAND_C.id }],
+      },
+      {
+        title: "Give the app an address",
+        place: "operator",
+        note: `The app must listen on port ${APP_PORT}. It starts private at its <alias>.mifune.app address.`,
+        commands: [
+          `agro app create --node <${HAND_A.id}> --port ${APP_PORT} --operator`,
+        ],
+      },
+      {
+        title: "Fork Hand-A and promote the app",
+        place: "operator",
+        note: "Remove development credentials first, because the fork copies the whole disk. Start the app on Hand-B before you promote it, because running processes do not carry over.",
+        commands: [
+          { fork: HAND_B.id },
+          `agro app promote --node <${HAND_A.id}> --to <${HAND_B.id}> --operator`,
+        ],
+      },
+      {
+        title: "Add your domain",
+        place: "operator",
+        note: "Before you verify, create the CNAME and TXT records that the add command prints.",
+        commands: [
+          `agro app publish --node <${HAND_B.id}> --operator`,
+          `agro domain add ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
+          `agro domain verify ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
+        ],
+      },
+      {
+        title: "Switch Hand-B to Always On",
+        place: "console",
+        note: `This needs the admin role and a node in the ${ALWAYS_ON_PILOT_REGION} pilot. Without migration, there is no way back to hourly billing.`,
+        commands: [],
+        link: {
+          label: "How to switch to Always On",
+          href: "/docs/console/nodes#switch-to-always-on",
+        },
+      },
+      {
+        title: "Pause what is idle",
+        place: ON_BRAIN,
+        note: "Pause Hand-C after the MP4 files are on the Brain.",
+        commands: [
+          `agro node pause <${HAND_A.id}>`,
+          `agro node pause <${HAND_C.id}>`,
+        ],
+      },
+    ],
+  },
+};

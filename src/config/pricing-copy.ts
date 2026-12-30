@@ -331,18 +331,8 @@ export type FactoryRole = {
   highlights: string[];
 };
 
-export type NodeCommandStep = {
-  command: string;
-  caption: string;
-};
-
 export type HomeFactoryCopy = {
   eyebrow: string;
-  heading: string;
-  lead: string;
-  commandsHeading: string;
-  commands: NodeCommandStep[];
-  commandsClose: string;
   roles: FactoryRole[];
   harnessesLabel: string;
   harnessesMoreLabel: string;
@@ -358,33 +348,6 @@ export function homeFactoryCopy(): HomeFactoryCopy {
   const largestPlan = bySize[bySize.length - 1];
   return {
     eyebrow: "Mifune Console",
-    heading: "One brain plans. Hands do the work.",
-    lead: "A lights-out cloud software factory. Right-size each machine, auto-pause idle compute, and bring your own subscription.",
-    commandsHeading: "Five commands with the docker provider",
-    commands: [
-      {
-        command: "agro node create --provider docker --name agro-hand",
-        caption: "Create a hand for your repositories.",
-      },
-      {
-        command: "agro node destroy agro-base --provider docker --yes",
-        caption: "Destroy a base, a node made with --profile base for one build and test run.",
-      },
-      {
-        command: "agro node pause agro-hand --provider docker",
-        caption: "Pause the hand to stop its compute. The disk stays.",
-      },
-      {
-        command: "agro node fork agro-hand --provider docker --name agro-hand-2",
-        caption: "Fork the paused hand. A docker fork needs a stopped source.",
-      },
-      {
-        command: "agro node resume agro-hand --provider docker",
-        caption: "Resume the hand. Its disk is as you left it.",
-      },
-    ],
-    commandsClose:
-      "Pause a hand to stop its compute, fork it into a second hand, and resume it when you need it again.",
     roles: [
       {
         step: "01",
@@ -461,7 +424,8 @@ export function homeConsoleCard(monthlyPlans: boolean): {
   price: string;
 } {
   return {
-    summary: `Mifune runs dedicated VMs for your agents, and idle nodes pause. Try it on your own work first: ${FREE_TIER_STARTER_HOURS} free hours, no card.`,
+    summary:
+      "Give your agent a primary computer in the cloud, plus task computers to build, host, and demo your app.",
     price: `Then ${homePaidPaths(monthlyPlans)}, nodes from ${entryHourlyLabel}.`,
   };
 }

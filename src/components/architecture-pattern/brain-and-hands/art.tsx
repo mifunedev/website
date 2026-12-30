@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { HandArtKind } from "@/lib/architecture-graph/graph";
+import type { HandArtKind } from "@/lib/architecture-patterns/brain-and-hands";
 
 export function OperatorPortrait() {
   return (

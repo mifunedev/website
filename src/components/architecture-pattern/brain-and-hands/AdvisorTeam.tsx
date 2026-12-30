@@ -1,13 +1,14 @@
 import { Check } from "lucide-react";
 import {
   CHANNELS,
+  CONNECTORS,
   DEV_ADVISOR,
   DEV_CHECKS,
   SOCIAL_ADVISOR,
   USER_STORY,
   VIDEO_ADVISOR,
   WORKERS,
-} from "@/lib/architecture-graph/graph";
+} from "@/lib/architecture-patterns/brain-and-hands";
 import {
   Arrowhead,
   DesktopOnly,
@@ -16,9 +17,9 @@ import {
   EdgeMeaning,
   HorizontalStroke,
   VerticalStroke,
-} from "./edges";
-import { SessionCard } from "./SessionCard";
-import { GraphEdge, GraphNode } from "./Walkthrough";
+} from "../edges";
+import { SessionCard } from "../SessionCard";
+import { GraphEdge, GraphNode } from "../Walkthrough";
 
 const insetClassName =
   "rounded-lg border border-(--graph-session-rule) bg-(--graph-session-inset) p-2 text-sm @min-[18rem]:p-3 leading-relaxed";
@@ -28,7 +29,7 @@ const stackedRailClassName = "absolute -left-5 w-5 @min-[61rem]:hidden";
 function StackedRail({ isLast = false }: { isLast?: boolean }) {
   return (
     <GraphEdge
-      id="briefs"
+      id={CONNECTORS.briefs.id}
       className={`${stackedRailClassName} -top-4 bottom-0`}
     >
       <VerticalStroke
@@ -44,17 +45,17 @@ function StackedRail({ isLast = false }: { isLast?: boolean }) {
 
 export function BriefsEdge() {
   return (
-    <GraphEdge id="briefs">
-      <EdgeMeaning id="briefs" />
+    <GraphEdge id={CONNECTORS.briefs.id}>
+      <EdgeMeaning connector={CONNECTORS.briefs} />
       <div className="flex flex-col items-start @min-[61rem]:hidden">
         <VerticalStroke className="ml-2 h-4" />
-        <EdgeLabel id="briefs" />
+        <EdgeLabel connector={CONNECTORS.briefs} />
         <VerticalStroke className="ml-2 h-5" />
       </div>
       <DesktopOnly>
         <div className="flex flex-col items-center">
           <VerticalStroke className="h-4" />
-          <EdgeLabel id="briefs" />
+          <EdgeLabel connector={CONNECTORS.briefs} />
           <VerticalStroke className="h-3" />
         </div>
         <div className="grid h-7 grid-cols-3 gap-x-6">
@@ -104,7 +105,7 @@ function DevelopmentAdvisor() {
         {USER_STORY.text}
       </p>
       <GraphNode
-        id="workers"
+        id={WORKERS.id}
         className="flex flex-1 flex-col rounded-lg outline-(--graph-session-accent)"
       >
         <WorkerBranch />
@@ -112,7 +113,7 @@ function DevelopmentAdvisor() {
           aria-label="Worker subagents"
           className="grid gap-3 @min-[20rem]:grid-cols-2 @min-[20rem]:gap-4"
         >
-          {WORKERS.map(({ name, task }) => (
+          {WORKERS.items.map(({ name, task }) => (
             <li key={name} className={insetClassName}>
               <strong className="block font-semibold text-(--graph-session-accent)">
                 {name}
@@ -167,7 +168,7 @@ export function AdvisorTeam() {
             <StackedRail />
             <DesktopOnly>
               <GraphEdge
-                id="briefs"
+                id={CONNECTORS.briefs.id}
                 className="absolute inset-y-0 left-3 flex w-0.5 flex-col items-center"
               >
                 <VerticalStroke className="flex-1" />
@@ -176,9 +177,12 @@ export function AdvisorTeam() {
             </DesktopOnly>
             <SessionCard session={VIDEO_ADVISOR} />
             <div className="relative @min-[61rem]:-ml-7">
-              <DownEdge id="paths" />
+              <DownEdge connector={CONNECTORS.paths} />
               <DesktopOnly>
-                <GraphEdge id="desktop" className="absolute inset-y-0 right-3">
+                <GraphEdge
+                  id={CONNECTORS.desktop.id}
+                  className="absolute inset-y-0 right-3"
+                >
                   <VerticalStroke className="h-full" />
                 </GraphEdge>
               </DesktopOnly>
@@ -190,7 +194,10 @@ export function AdvisorTeam() {
               <Channels />
             </SessionCard>
             <DesktopOnly>
-              <GraphEdge id="desktop" className="absolute inset-y-0 right-3">
+              <GraphEdge
+                id={CONNECTORS.desktop.id}
+                className="absolute inset-y-0 right-3"
+              >
                 <VerticalStroke className="h-full" />
               </GraphEdge>
             </DesktopOnly>
@@ -199,21 +206,24 @@ export function AdvisorTeam() {
       </div>
       <DesktopOnly>
         <div className="grid h-6 grid-cols-3 gap-x-6">
-          <GraphEdge id="ssh" className="flex justify-center">
+          <GraphEdge id={CONNECTORS.ssh.id} className="flex justify-center">
             <VerticalStroke className="h-full" />
           </GraphEdge>
-          <GraphEdge id="fork" className="flex justify-center">
+          <GraphEdge id={CONNECTORS.fork.id} className="flex justify-center">
             <VerticalStroke className="h-full" />
           </GraphEdge>
           <div className="relative">
             <GraphEdge
-              id="files"
+              id={CONNECTORS.files.id}
               className="flex h-full w-[44%] flex-col items-center"
             >
               <Arrowhead direction="up" />
               <VerticalStroke className="flex-1" />
             </GraphEdge>
-            <GraphEdge id="desktop" className="absolute inset-y-0 right-3">
+            <GraphEdge
+              id={CONNECTORS.desktop.id}
+              className="absolute inset-y-0 right-3"
+            >
               <VerticalStroke className="h-full" />
             </GraphEdge>
           </div>

@@ -3,10 +3,13 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 
 const COMPONENTS = new URL(
-  "../../components/architecture-graph/",
+  "../../components/architecture-pattern/",
   import.meta.url,
 );
-const css = readFileSync(new URL("architecture-graph.css", COMPONENTS), "utf8");
+const css = readFileSync(
+  new URL("architecture-pattern.css", COMPONENTS),
+  "utf8",
+);
 const siteCss = readFileSync(
   new URL("../../app/globals.css", import.meta.url),
   "utf8",
@@ -63,7 +66,7 @@ describe("graph tokens", () => {
   });
 
   it("defines each graph token that a component uses", () => {
-    const used = readdirSync(COMPONENTS)
+    const used = readdirSync(COMPONENTS, { encoding: "utf8", recursive: true })
       .filter((name) => name.endsWith(".tsx"))
       .flatMap((name) => [
         ...readFileSync(new URL(name, COMPONENTS), "utf8").matchAll(

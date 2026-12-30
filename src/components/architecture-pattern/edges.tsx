@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { edge, type EdgeId } from "@/lib/architecture-graph/graph";
+import type { Connector } from "@/lib/architecture-patterns/pattern";
 import { GraphEdge } from "./Walkthrough";
 
 export function VerticalStroke({ className = "h-5" }: { className?: string }) {
@@ -53,8 +53,8 @@ export function Arrowhead({
   );
 }
 
-export function EdgeLabel({ id }: { id: EdgeId }) {
-  const { label, stackedLabel } = edge(id);
+export function EdgeLabel({ connector }: { connector: Connector }) {
+  const { label, stackedLabel } = connector;
   return (
     <span
       aria-hidden="true"
@@ -72,24 +72,27 @@ export function EdgeLabel({ id }: { id: EdgeId }) {
   );
 }
 
-export function EdgeMeaning({ id }: { id: EdgeId }) {
-  return <p className="sr-only">{edge(id).meaning}</p>;
+export function EdgeMeaning({ connector }: { connector: Connector }) {
+  return <p className="sr-only">{connector.meaning}</p>;
 }
 
 export function DownEdge({
-  id,
+  connector,
   className = "",
 }: {
-  id: EdgeId;
+  connector: Connector;
   className?: string;
 }) {
   return (
-    <GraphEdge id={id} className={`flex flex-col items-center ${className}`}>
-      <EdgeMeaning id={id} />
+    <GraphEdge
+      id={connector.id}
+      className={`flex flex-col items-center ${className}`}
+    >
+      <EdgeMeaning connector={connector} />
       <VerticalStroke className="h-5 min-h-5 flex-auto" />
-      {edge(id).label ? (
+      {connector.label ? (
         <>
-          <EdgeLabel id={id} />
+          <EdgeLabel connector={connector} />
           <VerticalStroke className="h-4" />
         </>
       ) : null}
