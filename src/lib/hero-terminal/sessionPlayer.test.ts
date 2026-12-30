@@ -10,8 +10,6 @@ import {
   sandboxName,
   SESSION_END_HOLD_MS,
   sessionSteps,
-  shellNodes,
-  stageNodes,
   type ChapterId,
   type Shell,
 } from "../../data/heroTerminal.ts";
@@ -24,9 +22,6 @@ import {
   SESSION_SPEED,
   type Frame,
 } from "./sessionTimeline.ts";
-import { deriveStage } from "./stage.ts";
-
-const ALL_NODES = ["laptop", "brain", "hand", "base", "consoleHand"];
 
 const closeTo = (actual: number, expected: number, message?: string) =>
   assert.ok(
@@ -49,12 +44,42 @@ describe("command nouns", () => {
       assert.match(cmd, /^agro node (create|shell|exec|list)( |$)/);
     }
   });
+
+  it("serves dev on the hand and runs build and test on the base", () => {
+    assert.deepEqual(
+      sessionSteps
+        .map((step) => step.cmd)
+        .filter((cmd) => cmd.startsWith("agro node exec")),
+      [
+        "agro node exec agro-hand -- pnpm dev",
+        "agro node exec agro-base -- sh -c 'pnpm build && pnpm test'",
+      ],
+    );
+  });
+
+  it("moves the prompt from the laptop to the brain only after the shell command", () => {
+    const shellStep = sessionSteps.findIndex((step) =>
+      step.cmd.startsWith("agro node shell"),
+    );
+    for (const { view } of buildTimeline().frames) {
+      view.entries
+        .filter((entry) => entry.kind === "prompt")
+        .forEach((entry, i) =>
+          assert.equal(entry.shell, i > shellStep ? brainShell : laptopShell),
+        );
+      if (view.draft)
+        assert.equal(
+          view.shell,
+          view.stepIndex > shellStep ? brainShell : laptopShell,
+        );
+    }
+  });
 });
 
 describe("console node and fleet table", () => {
   const fleet = sessionSteps.find((step) => step.cmd === "agro node list")!;
 
-  it("names the console node agro-hand-2 in the command, its output, and the stage", () => {
+  it("names the console node agro-hand-2 in the command and its output", () => {
     const create = sessionSteps.find((step) =>
       step.cmd.includes("--provider console"),
     )!;
@@ -63,30 +88,18 @@ describe("console node and fleet table", () => {
       "agro node create agro-hand-2 --provider console --profile hand --spec n4 --operator",
     );
     assert.equal(create.output[0].text, "Node agro-hand-2 running");
-    assert.deepEqual(stageNodes.consoleHand, {
-      name: "hand-2",
-      label: "agro-hand-2",
-    });
-    assert.ok(
-      create.output[0].scene?.some(
-        (event) =>
-          "chip" in event &&
-          event.chip === "consoleHand" &&
-          event.text === "console",
-      ),
-    );
   });
 
-  it("names every sandbox agro-<profile>[-<n>] and matches the fleet table to the stage labels", () => {
+  it("names every sandbox agro-<profile>[-<n>] and lists in the fleet table exactly the sandboxes that the commands create", () => {
     assert.equal(sandboxName("brain"), "agro-brain");
     assert.equal(sandboxName("hand", 2), "agro-hand-2");
     const tableNames = fleet.output
       .slice(1)
       .map((line) => line.text.split(/\s+/)[0]);
-    const stageLabels = (["brain", "hand", "consoleHand", "base"] as const).map(
-      (id) => stageNodes[id].label,
+    const created = sessionSteps.flatMap(
+      ({ cmd }) => cmd.match(/^agro node create (\S+)/)?.[1] ?? [],
     );
-    assert.deepEqual(tableNames, stageLabels);
+    assert.deepEqual(tableNames.sort(), created.sort());
   });
 
   it("passes --profile to every create and prints a size default only where --spec is absent", () => {
@@ -148,14 +161,12 @@ const RECORDED_V053_LINES = new Set([
 const promptOf = (shell: Shell) => `${shell.user}@${shell.host}:${shell.cwd}$`;
 
 describe("approved mock session", () => {
-  it("plays the approved mock session step for step: commands, output, scene events, focus, and timing", () => {
+  it("plays the approved mock session step for step: commands, output, and timing", () => {
     assert.deepEqual(
       asData({
         chapters,
         laptopShell,
         brainShell,
-        shellNodes,
-        stageNodes,
         sessionSteps,
         SESSION_END_HOLD_MS,
       }),
@@ -256,16 +267,6 @@ function assertCompleteRun(run: Frame[]) {
       line.text,
     );
   }
-  const firstSeen = ALL_NODES.map((id) =>
-    run.findIndex((f) =>
-      deriveStage(f.view.entries).nodes.some((node) => node.id === id),
-    ),
-  );
-  assert.ok(firstSeen.every((index) => index > 0));
-  assert.deepEqual(
-    [...firstSeen].sort((a, b) => a - b),
-    firstSeen,
-  );
 }
 
 describe("SessionPlayer", () => {
@@ -289,10 +290,6 @@ describe("SessionPlayer", () => {
       end.entries.filter((e) => e.kind === "prompt").length,
       sessionSteps.length,
     );
-    assert.deepEqual(
-      deriveStage(end.entries).nodes.map((n) => n.id),
-      ALL_NODES,
-    );
   }
 
   function assertReplay(player: SessionPlayer, seen: Frame[]) {
@@ -302,7 +299,7 @@ describe("SessionPlayer", () => {
     assert.equal(player.getEnded(), false);
     assert.equal(player.time, 0);
     assert.equal(player.getSnapshot(), timeline.frames[0]);
-    assert.deepEqual(deriveStage(player.getSnapshot().view.entries).nodes, []);
+    assert.deepEqual(player.getSnapshot().view.entries, []);
     advance(timeline.total * 3);
     const run = seen.slice(fromReplay);
     assert.equal(run.length, timeline.frames.length);
@@ -326,7 +323,7 @@ describe("SessionPlayer", () => {
     player.stop();
   });
 
-  it("restarts from step 0 on Replay with an empty terminal and diagram, and plays to the end again", () => {
+  it("restarts from step 0 on Replay with an empty terminal, and plays to the end again", () => {
     const timeline = buildTimeline();
     const player = new SessionPlayer(timeline);
     const seen = record(player);
@@ -578,10 +575,6 @@ describe("SessionPlayer", () => {
     assert.equal(
       view.entries.filter((e) => e.kind === "prompt").length,
       sessionSteps.length,
-    );
-    assert.deepEqual(
-      deriveStage(view.entries).nodes.map((n) => n.id),
-      ALL_NODES,
     );
     player.stop();
   });

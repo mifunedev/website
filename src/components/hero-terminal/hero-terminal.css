@@ -1,48 +1,28 @@
 :root {
-  --stage-line: #71717a;
-  --stage-here-ring: rgba(22, 101, 52, 0.25);
-  --stage-node-glow: 0 0 12px 1px rgba(34, 197, 94, 0.34);
-  --stage-link-glow: rgba(34, 197, 94, 0.6);
-  --stage-label: #27272a;
-  --stage-badge-fill: rgba(34, 197, 94, 0.12);
-  --stage-badge-border: rgba(22, 101, 52, 0.45);
-  --stage-region-fill: rgba(34, 197, 94, 0.03);
-  --stage-region-fill-lit: rgba(34, 197, 94, 0.08);
-  --stage-chip-fill: rgba(9, 9, 11, 0.06);
-  --stage-chip-border: rgba(9, 9, 11, 0.2);
-  --stage-bar-track: rgba(9, 9, 11, 0.12);
-  --stage-faint: #5c5c65;
-  --stage-path: #0369a1;
-  --stage-terminal-shadow: rgba(9, 9, 11, 0.28);
-  --stage-scrollbar: #a1a1aa;
-  --stage-glow-core: rgba(34, 197, 94, 0.2);
-  --stage-glow-mid: rgba(16, 185, 129, 0.1);
+  --terminal-faint: #5c5c65;
+  --terminal-path: #0369a1;
+  --terminal-glow: rgba(22, 101, 52, 0.12);
+  --terminal-shadow: rgba(9, 9, 11, 0.24);
+  --terminal-scrollbar: #a1a1aa;
 }
 
 .dark {
-  --stage-line: #7f7f89;
-  --stage-here-ring: rgba(74, 222, 128, 0.18);
-  --stage-node-glow: 0 0 12px 1px rgba(34, 197, 94, 0.34);
-  --stage-link-glow: rgba(34, 197, 94, 0.6);
-  --stage-label: #c4c4ca;
-  --stage-badge-fill: rgba(34, 197, 94, 0.12);
-  --stage-badge-border: rgba(74, 222, 128, 0.45);
-  --stage-region-fill: rgba(34, 197, 94, 0.03);
-  --stage-region-fill-lit: rgba(34, 197, 94, 0.08);
-  --stage-chip-fill: rgba(255, 255, 255, 0.07);
-  --stage-chip-border: rgba(255, 255, 255, 0.15);
-  --stage-bar-track: rgba(255, 255, 255, 0.1);
-  --stage-faint: hsl(240 4% 56%);
-  --stage-path: oklch(74.6% 0.16 232.661);
-  --stage-terminal-shadow: rgba(0, 0, 0, 0.72);
-  --stage-scrollbar: hsl(240 3.7% 22%);
-  --stage-glow-core: rgba(34, 197, 94, 0.2);
-  --stage-glow-mid: rgba(16, 185, 129, 0.1);
+  --terminal-faint: hsl(240 4% 56%);
+  --terminal-path: #00bcff;
+  --terminal-glow: rgba(34, 197, 94, 0.12);
+  --terminal-shadow: rgba(0, 0, 0, 0.6);
+  --terminal-scrollbar: hsl(240 3.7% 22%);
 }
 
 :root:not(.dark) .hero-surface {
   --muted-foreground: 240 5.2% 33.9%;
   --oh-accent: #166534;
+}
+
+.terminal-frame {
+  box-shadow:
+    0 0 16px var(--terminal-glow),
+    0 20px 40px -24px var(--terminal-shadow);
 }
 
 .terminal-screen {
@@ -64,8 +44,15 @@
 }
 
 @media (min-width: 64rem) {
+  .terminal-frame {
+    flex: 1 1 0px;
+    min-height: 336px;
+    max-height: 760px;
+  }
+
   .terminal-screen {
-    height: 24rem;
+    flex: 1 1 0px;
+    height: auto;
   }
 
   .terminal-text {
@@ -73,207 +60,18 @@
   }
 }
 
-@media (min-width: 64rem) and (max-height: 760px) {
-  .terminal-screen {
-    height: 18rem;
-  }
-}
-
-@media (min-width: 64rem) and (min-height: 960px) {
-  .terminal-screen {
-    height: 38rem;
-  }
-}
-
 .terminal-scroll {
+  overflow-anchor: none;
   scrollbar-width: thin;
-  scrollbar-color: var(--stage-scrollbar) transparent;
+  scrollbar-color: var(--terminal-scrollbar) transparent;
 }
 
 .caret-blink {
-  animation: caret-blink var(--motion-caret) steps(1, end) infinite;
+  animation: caret-blink 1.05s steps(1, end) infinite;
 }
 
 @keyframes caret-blink {
   50% {
-    opacity: 0;
-  }
-}
-
-.stage-bar {
-  animation-name: stage-bar-fill;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-}
-
-@keyframes stage-bar-fill {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-.weave-halo {
-  text-shadow:
-    0 0 1px hsl(var(--background)),
-    0 0 4px hsl(var(--background)),
-    0 0 10px hsl(var(--background)),
-    0 0 18px hsl(var(--background));
-}
-
-.weave-spawn {
-  animation: weave-spawn var(--motion-spawn) var(--ease-spawn) both;
-}
-
-.weave-chip {
-  animation: weave-chip var(--motion-chip) var(--ease-enter) both;
-}
-
-.weave-fade {
-  animation: weave-appear var(--motion-focus) var(--ease-enter) both;
-}
-
-.weave-highlight {
-  animation: weave-highlight var(--motion-focus) var(--ease-focus) both;
-}
-
-.weave-draw {
-  animation: weave-draw var(--motion-draw) var(--ease-draw) both;
-}
-
-.weave-comet-tail {
-  animation: weave-comet-tail var(--motion-draw) var(--ease-draw) both;
-}
-
-.weave-comet-core {
-  animation: weave-comet-core var(--motion-draw) var(--ease-draw) both;
-}
-
-.weave-packets {
-  animation: weave-packets var(--motion-packets) linear infinite;
-}
-
-.weave-appear {
-  animation: weave-appear var(--motion-focus) var(--ease-enter) both;
-}
-
-.weave-ripple {
-  animation: weave-ripple var(--motion-ripple) var(--ease-spawn) both;
-}
-
-.weave-breathe {
-  animation: weave-breathe var(--motion-breathe) var(--ease-focus) infinite;
-}
-
-.weave-flash {
-  animation: weave-flash var(--motion-flash) var(--ease-enter) both;
-}
-
-@keyframes weave-spawn {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-
-@keyframes weave-chip {
-  from {
-    opacity: 0;
-    transform: translateX(-6px);
-  }
-}
-
-@keyframes weave-highlight {
-  from {
-    border-color: var(--from-border);
-    box-shadow: none;
-  }
-}
-
-@keyframes weave-appear {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes weave-draw {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes weave-comet-tail {
-  0% {
-    stroke-dashoffset: 6;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -94;
-    opacity: 0;
-  }
-}
-
-@keyframes weave-comet-core {
-  0% {
-    stroke-dashoffset: 3;
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: -97;
-    opacity: 0;
-  }
-}
-
-@keyframes weave-packets {
-  to {
-    stroke-dashoffset: -20;
-  }
-}
-
-@keyframes weave-ripple {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(1.05);
-    opacity: 0;
-  }
-}
-
-@keyframes weave-breathe {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.25;
-  }
-  50% {
-    transform: scale(1.015);
-    opacity: 0.9;
-  }
-}
-
-@keyframes weave-flash {
-  0% {
-    transform: scale(0.98);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.03);
     opacity: 0;
   }
 }

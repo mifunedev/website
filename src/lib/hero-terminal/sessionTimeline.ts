@@ -9,7 +9,7 @@ import {
 } from "../../data/heroTerminal.ts";
 
 export type SessionEntry =
-  | { kind: "prompt"; shell: Shell; text: string; chapter?: ChapterId }
+  | { kind: "prompt"; shell: Shell; text: string }
   | { kind: "output"; line: OutputLine; spinning: boolean };
 
 export type SessionView = {
@@ -83,12 +83,7 @@ export function buildTimeline({
     const keys = [...step.cmd].map((char) => keystrokeMs(char, random));
     keys.forEach((ms, k) => emit(ms, step.cmd.slice(0, k + 1), i));
     emit((260 + random() * 280) * RESPONSE_WAIT_SCALE, step.cmd, i);
-    entries.push({
-      kind: "prompt",
-      shell,
-      text: step.cmd,
-      chapter: step.chapter,
-    });
+    entries.push({ kind: "prompt", shell, text: step.cmd });
     step.output.forEach((line, lineIndex) => {
       if (line.spinnerMs) {
         entries.push({ kind: "output", line, spinning: true });

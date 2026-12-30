@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
-import { motion } from "motion/react";
+import { useState } from "react";
 import { ArrowRight, Check, Copy } from "lucide-react";
 import {
   FREE_TIER_STARTER_HOURS,
@@ -13,8 +12,6 @@ import { OFFERING_URLS } from "@/config/offerings";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
 import { ExplainerVideoButton } from "@/components/ExplainerVideoButton";
 import { TerminalSession } from "@/components/hero-terminal/TerminalSession";
-import "@/components/hero-terminal/hero-terminal.css";
-import { motionCssVars } from "@/lib/hero-terminal/motion";
 import {
   consoleStartLink,
   homeConsoleCard,
@@ -82,66 +79,24 @@ const InstallCommand = () => {
 const focusRingClassName =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-oh-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-const subscribeToReducedMotion = (notify: () => void) => {
-  const query = window.matchMedia(REDUCED_MOTION_QUERY);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-};
-
 const HeroSection = () => {
   const consoleCard = homeConsoleCard(monthlyPlansEnabled());
-  const reduceMotion = useSyncExternalStore(
-    subscribeToReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    () => false,
-  );
-  const [stageHost, setStageHost] = useState<HTMLElement | null>(null);
 
   return (
     <section
-      style={motionCssVars}
       className="hero-surface relative flex min-w-0 max-w-full flex-col overflow-x-clip bg-background pb-14 pt-24 text-foreground sm:pb-16 sm:pt-28 lg:pt-16"
     >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,transparent_65%,hsl(var(--background))_100%),linear-gradient(to_right,#80808024_1px,transparent_1px),linear-gradient(to_bottom,#80808024_1px,transparent_1px)] bg-size-[100%_100%,24px_24px,24px_24px]" />
-      <motion.div
-        aria-hidden="true"
-        animate={
-          reduceMotion
-            ? { opacity: 1, scale: 1 }
-            : { opacity: [0.75, 1, 0.75], scale: [1, 1.04, 1] }
-        }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 8, repeat: Infinity, ease: "easeInOut" }
-        }
-        className="pointer-events-none absolute left-1/2 top-1/4 h-112 w-[min(50rem,100%)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(34,197,94,0.16),rgba(16,185,129,0.07)_55%,transparent)]"
-      />
 
-      <div className="relative min-w-0 px-4 pt-12 lg:pt-[148px] lg:pb-[132px]">
-        <div
-          ref={setStageHost}
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-        />
-        <div className="relative mx-auto grid w-full max-w-7xl min-w-0 items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-[72px]">
-          <motion.div
-            initial={reduceMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.42, ease: "easeOut" }}
-            className="weave-halo min-w-0 max-w-full text-center lg:text-left"
-            data-stage="text"
-          >
-            <div data-stage="title">
-              <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
-                Mifune Console · Powered by AGRO
-              </p>
-              <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-[3.25rem] lg:leading-[1.05]">
-                A portable home for autonomous coding agents.
-              </h1>
-            </div>
+      <div className="relative mx-auto w-full max-w-7xl min-w-0 px-4 pt-12 lg:pb-12">
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="motion-safe:animate-in fade-in-0 duration-420 ease-out min-w-0 max-w-full text-center lg:text-left">
+            <p className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-oh-accent">
+              Mifune Console · Powered by AGRO
+            </p>
+            <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-[3.25rem] lg:leading-[1.05]">
+              A portable home for autonomous coding agents.
+            </h1>
 
             <p className="mx-auto mt-5 max-w-xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0">
               {consoleCard.summary}
@@ -200,22 +155,16 @@ const HeroSection = () => {
               Short access review · {FREE_TIER_STARTER_HOURS} free hours, no
               card · PAYG credit from ${minTopUpUsd}
             </p>
-          </motion.div>
+          </div>
 
-          <TerminalSession reduceMotion={reduceMotion} stageHost={stageHost} />
+          <TerminalSession />
         </div>
       </div>
 
-      <div
-        className="relative mx-auto w-full max-w-7xl min-w-0 px-4"
-        data-stage="agro"
-      >
-        <motion.article
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.18, ease: "easeOut" }}
+      <div className="relative mx-auto w-full max-w-7xl min-w-0 px-4">
+        <article
           aria-labelledby="hero-agro-heading"
-          className="mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:mt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
+          className="motion-safe:animate-in fade-in-0 slide-in-from-bottom-3 duration-450 delay-180 fill-mode-backwards ease-out mt-10 flex flex-col gap-4 rounded-2xl border border-border bg-card/85 p-4 shadow-sm sm:p-5 lg:mt-0 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
           <div className="min-w-0 shrink-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -261,7 +210,7 @@ const HeroSection = () => {
               </svg>
             </a>
           </div>
-        </motion.article>
+        </article>
       </div>
     </section>
   );
