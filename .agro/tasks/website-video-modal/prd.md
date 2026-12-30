@@ -175,7 +175,7 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The presets are `Free tier` and `Full setup`, and `Free tier` is the default. `Free tier` has two nodes with the `n4` size. A status line states if the selection fits the free tier.
 - [ ] The prompt and the commands follow the selection and name only the selected Hands. The full setup gives the commands of US-007.
 - [ ] The selection belongs to the pattern model. Tests check all Hand combinations and their sizes.
-- [ ] The free prompt ends with an app at the generated `mifune.app` address of Hand-A. The app is a system monitor that shows the CPU, memory, disk, and uptime of Hand-A. The app needs no external service and no key.
+- [ ] The free prompt ends with an app at the generated `mifune.app` address of Hand-A. The app has the name `sysmonitor` and shows the CPU, memory, disk, and uptime of Hand-A. The app needs no external service and no key.
 - [ ] The free prompt and the free commands include no payment, custom domain, Always On, fork, or third node.
 - [ ] The hero terminal shows the username `mifune`. The old username `mifunetu` is not in the terminal source files.
 - [ ] The setup section has a short note about auto-pause. The note gives the default idle time from the pricing configuration and the benefit for the free hours or for the compute charges.
