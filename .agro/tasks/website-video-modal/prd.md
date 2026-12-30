@@ -73,7 +73,9 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 
 **Acceptance Criteria:**
 
-- [ ] The hero has no node diagram at any width. The files `HeroStage.tsx`, `StageNode.tsx`, `StageLink.tsx`, `StageRegion.tsx`, `Measured.tsx`, `stageMotion.ts`, `useHeroLayout.ts`, `heroLayout.ts`, and `heroLayout.testkit.ts` do not exist.
+- [ ] The hero has no node diagram at any width.
+- [ ] These stage files do not exist: `HeroStage.tsx`, `StageNode.tsx`, `StageLink.tsx`, `StageRegion.tsx`, `Measured.tsx`, and `stageMotion.ts`.
+- [ ] These layout files do not exist: `useHeroLayout.ts`, `heroLayout.ts`, and `heroLayout.testkit.ts`.
 - [ ] No unused stage code, stage data field, stage token, `weave-` style, or stage test remains. `package.json` lists only test files that exist.
 - [ ] The hero has no ambient aura element, no portal, and no measured overlay.
 - [ ] `TerminalSession` sits in the normal grid flow in the right column from 1024 px, and below the hero text under 1024 px. The five chapter pills stay with the terminal.

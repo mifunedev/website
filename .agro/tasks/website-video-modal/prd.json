@@ -138,8 +138,8 @@
         "Verify in browser using agent-browser skill."
       ],
       "priority": 5,
-      "passes": false,
-      "notes": "",
+      "passes": true,
+      "notes": "Implementation 8d30f14, repair b9147cc. Executed by the advisor on b9147cc: npm test 0 (386 pass; the count fell because the generated layout and focus tests left with the diagram), lint 0 (1 baseline warning), tsc --noEmit 0, build 0, check:docs-drift 0, check:ste 0, check:pricing-drift 0. Executed by the advisor with agent-browser on b9147cc: 26 size and zoom entries with no overlap, no headline overflow, and no sideways scroll; the terminal and the left column end at the same height at 1280, 1440, and 1920 px; the terminal stays on its last line after each resize and keeps its position after a scroll up. Executed by the advisor on 8d30f14 only: reduced motion shows the complete state with no hero animation and no Pause button, and five chapter buttons show complete states; close button, backdrop click, and Escape each remove the video and return focus. b9147cc changes only the grid tracks. Round 1 reopened the story: on 8d30f14 the headline ran 75 px over the terminal at 1280x720 with 200% text. Executed by the worker only: identical timeline of 527 frames, contrast tests in both themes, Pause, hover hold, and Replay. Reasoned: no session timer runs with reduced motion, because the hook does not start the player.",
       "dependsOn": [
         "US-004"
       ],
@@ -149,7 +149,9 @@
         "src/data/heroTerminal.ts",
         "src/sections/HeroSection.tsx",
         "package.json"
-      ]
+      ],
+      "commit": "b9147cc3cc078af2c188975405cdc6144c22e597",
+      "rounds": 1
     }
   ],
   "design": {
@@ -216,12 +218,15 @@
     "With reduced motion, the dev overlay shows two errors: a hydration mismatch in src/components/mocks/BrainAndHandsGraphic.tsx and a script tag warning from src/components/theme-provider.tsx. This branch changes neither file.",
     "US-004 guard blocks: the guard refused a worker probe through bash -c with variables, and the worker ran the probe again with literal arguments. The guard also refused git checkout of one file. The worker did not use the suggested stash, because the brief forbids a bare stash. The worker instead edited only its own formatting changes back.",
     "US-004 replaced existing tests where the contract changed: hue tests became accent and neutral tests, the opacity cap for dimmed shapes is gone, and complete-state tests replaced the reduced-motion playback tests.",
-    "At 1024x768 with 200% text, the page scrolls sideways by 151 px. The site header causes the scroll, and this branch does not change the header."
+    "At 1024x768 with 200% text, the page scrolls sideways by 151 px. The site header causes the scroll, and this branch does not change the header.",
+    "At 1024x768 with 200% root text set by script, the terminal is 214 px wide, and its Replay button is cut. Nothing overlaps. The desktop breakpoint uses rem, so a browser text setting of 200% or a page zoom of 200% selects the stacked layout. The advisor accepted this case without a change.",
+    "At 390 px with text of 175% and 200%, the word autonomous in the headline is wider than the screen and is cut. US-005 did not change the headline.",
+    "The earlier US-005 worker result of no overlap was wrong for large text, because its probe compared element boxes only. The repair used a text range probe."
   ],
   "gates": {
-    "commit": "4782525a85afc50ea5f7a025a4941fa37422d39f",
+    "commit": "b9147cc3cc078af2c188975405cdc6144c22e597",
     "results": {
-      "npm test": "exit 0, 4958 pass",
+      "npm test": "exit 0, 386 pass",
       "npm run lint": "exit 0, 1 baseline warning",
       "npx tsc --noEmit": "exit 0",
       "npm run build": "exit 0",
