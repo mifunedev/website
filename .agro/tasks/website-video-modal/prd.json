@@ -42,16 +42,17 @@
         "An independent expert designer reviews the evidence and issues the verdict `APPROVED` on the final commit.",
         "The dev server runs in a Herdr tab with the prefix `dev-website-video` in workspace `wJ`, and the home page returns HTTP 200."
       ],
-      "priority": 8,
+      "priority": 9,
       "passes": false,
-      "notes": "Reopened: US-005, US-006, and US-007 change the home page, so a new review must cover the new commit.",
+      "notes": "Reopened: US-005 to US-008 change the home page, so a new review must cover the new commit.",
       "dependsOn": [
         "US-001",
         "US-003",
         "US-004",
         "US-005",
         "US-006",
-        "US-007"
+        "US-007",
+        "US-008"
       ],
       "files": [
         ".agro/tasks/website-video-modal/evidence/"
@@ -215,7 +216,7 @@
         "The change to Always On is a Console step, because `agro` has no command for it.",
         "One pattern entry holds the title, the subtitle, the computers, the connectors, the walkthrough, and the setup steps.",
         "The create and fork commands come from the computers in the entry. A test fails when a name, a size, or a tool in a command differs from the graph.",
-        "A test fails when a command uses a verb or a flag that `content/docs/agro/lifecycle-commands.md` does not list.",
+        "`content/docs/agro/lifecycle-commands.md` lists each verb and each flag of the commands. A test fails when a verb or a flag is not in that file.",
         "The pattern type also accepts more than one Brain and nodes on different providers. A test fixture proves this. The page shows only the first pattern.",
         "The cookie banner does not cover the walkthrough controls.",
         "The hero `h1` reads `On-demand cloud computers for AI agents`. The title takes three lines at 1440, 1280, 1024, and 390 px, and the first view at 1024x768 shows the whole `Start free` button.",
@@ -251,6 +252,38 @@
       ],
       "commit": "34f0d28e461a20a99c378994ffabc20a8861c394",
       "rounds": 1
+    },
+    {
+      "id": "US-008",
+      "title": "Offer a Brain prompt next to the commands",
+      "description": "As a visitor, I want a Brain prompt or the exact commands so that I can build the setup in my own way.",
+      "acceptanceCriteria": [
+        "The section `Build this setup with agro` has two tabs in this order: `Prompt your Brain` and `CLI commands`. The page has no second setup section.",
+        "The first tab is open on page load. The server HTML holds the content of both tabs.",
+        "The `CLI commands` tab shows the eight numbered steps of US-007 with no change to the commands.",
+        "The `Prompt your Brain` tab shows one prompt and a `Copy prompt` button. Above the prompt, a line states that the Brain must exist and that steps 1 and 2 of the commands create it.",
+        "The prompt needs no other text from the page and no value from the visitor before the paste.",
+        "The prompt gives the name, the size, the tools, and the job of each of the three Hands. The prompt also gives the fork, the app port, the promotion, the domain, and the role of each Advisor.",
+        "The prompt tells the agent to ask before it creates a paid computer. When a command needs the operator sign-in, the agent gives that command to the operator and waits.",
+        "The prompt text comes from the same computers as the commands. A test fails when a name, a size, a tool, a port, or a domain in the prompt differs from the graph.",
+        "The pattern type requires both the prompt and the steps. The test fixture with two Brains supplies both.",
+        "A click on `Copy prompt` puts the exact prompt text on the clipboard. The button shows `Copied`, and a live region announces the result. When the copy fails, the page tells the visitor.",
+        "The arrow keys change the tab. The tabs and the copy button have a focus ring and a height of 44 px or more.",
+        "From 320 px to 1920 px, the two tabs cut no text and add no sideways scroll. The same is true with text zoom to 200%.",
+        "The page logs no hydration message in both themes, with and without reduced motion.",
+        "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
+        "Verify in browser using agent-browser skill."
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-007"
+      ],
+      "files": [
+        "src/lib/architecture-patterns/",
+        "src/components/architecture-pattern/"
+      ]
     }
   ],
   "design": {

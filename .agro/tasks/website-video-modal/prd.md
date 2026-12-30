@@ -128,12 +128,12 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The text below the `h2` is the subtitle of the components page. The hero shows a shorter line with the same terms, and no sentence appears twice.
 - [ ] The hero still states the free hours and that no card is necessary.
 - [ ] The panel `Five commands with the docker provider`, its copy, its type, and its test pins do not exist.
-- [ ] Numbered steps below the graph give the `agro` commands that build the graph. The steps name the place where each command runs.
+- [ ] Numbered steps below the graph give the `agro` commands that build the graph. Each step names the place where its commands run.
 - [ ] The steps cover the Brain, the three Hands, the app address, the fork, the promotion, and the custom domain.
 - [ ] The change to Always On is a Console step, because `agro` has no command for it.
 - [ ] One pattern entry holds the title, the subtitle, the computers, the connectors, the walkthrough, and the setup steps.
 - [ ] The create and fork commands come from the computers in the entry. A test fails when a name, a size, or a tool in a command differs from the graph.
-- [ ] Numbered steps below the graph give the `agro` commands that build the graph. Each step names the place where its commands run.
+- [ ] `content/docs/agro/lifecycle-commands.md` lists each verb and each flag of the commands. A test fails when a verb or a flag is not in that file.
 - [ ] The pattern type also accepts more than one Brain and nodes on different providers. A test fixture proves this. The page shows only the first pattern.
 - [ ] The cookie banner does not cover the walkthrough controls.
 - [ ] The hero `h1` reads `On-demand cloud computers for AI agents`. The title takes three lines at 1440, 1280, 1024, and 390 px, and the first view at 1024x768 shows the whole `Start free` button.
@@ -144,6 +144,28 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] After each pasted command, the terminal waits 500 ms to 900 ms before the output appears.
 - [ ] From 320 px to 1920 px, and with text zoom to 200%, the steps cut no text and cause no sideways scroll.
 - [ ] The checks for contrast, reduced motion, hydration, and keyboard use of US-006 still pass.
+- [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
+- [ ] Verify in browser using agent-browser skill.
+
+### US-008: Offer a Brain prompt next to the commands
+
+**Description:** As a visitor, I want a Brain prompt or the exact commands so that I can build the setup in my own way.
+
+**Acceptance Criteria:**
+
+- [ ] The section `Build this setup with agro` has two tabs in this order: `Prompt your Brain` and `CLI commands`. The page has no second setup section.
+- [ ] The first tab is open on page load. The server HTML holds the content of both tabs.
+- [ ] The `CLI commands` tab shows the eight numbered steps of US-007 with no change to the commands.
+- [ ] The `Prompt your Brain` tab shows one prompt and a `Copy prompt` button. Above the prompt, a line states that the Brain must exist and that steps 1 and 2 of the commands create it.
+- [ ] The prompt needs no other text from the page and no value from the visitor before the paste.
+- [ ] The prompt gives the name, the size, the tools, and the job of each of the three Hands. The prompt also gives the fork, the app port, the promotion, the domain, and the role of each Advisor.
+- [ ] The prompt tells the agent to ask before it creates a paid computer. When a command needs the operator sign-in, the agent gives that command to the operator and waits.
+- [ ] The prompt text comes from the same computers as the commands. A test fails when a name, a size, a tool, a port, or a domain in the prompt differs from the graph.
+- [ ] The pattern type requires both the prompt and the steps. The test fixture with two Brains supplies both.
+- [ ] A click on `Copy prompt` puts the exact prompt text on the clipboard. The button shows `Copied`, and a live region announces the result. When the copy fails, the page tells the visitor.
+- [ ] The arrow keys change the tab. The tabs and the copy button have a focus ring and a height of 44 px or more.
+- [ ] From 320 px to 1920 px, the two tabs cut no text and add no sideways scroll. The same is true with text zoom to 200%.
+- [ ] The page logs no hydration message in both themes, with and without reduced motion.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
@@ -170,6 +192,8 @@ The operator added US-005 after a third inspection. The diagram makes the hero n
 The operator added US-006 before the final review. The source is the page `mifune-agro-components/index.html` in the repository `ryaneggz/pages`, which this task only reads. US-006 ports the graph of that page to React. The graph replaces `BrainAndHandsGraphic`, which has a hydration mismatch. The graph keeps one local value for the current example step, so the state-machines check stays not eligible. US-002 runs after US-006.
 
 The operator added US-007 before the final review. The graph becomes the first architecture pattern, and later patterns use the same data type. Each pattern supplies its own diagram from shared parts, so no layout engine is necessary. The commands use the Console provider, because the graph shows Console computers. AGRO v0.57.0 added `agro app` and `agro domain`, so the promotion and the domain are commands. US-007 adds no product state, so the state-machines check stays not eligible. US-002 runs after US-007.
+
+The operator added US-008 before the final review. A Brain is an agent, so the visitor can give it one prompt instead of the commands. The prompt and the commands use the same data. The prompt keeps the operator sign-in off the Brain: the operator runs those commands. The open tab is local interface state, so the state-machines check stays not eligible. US-002 runs after US-008.
 
 ## Key Integration Points
 
@@ -225,7 +249,7 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] US-001, US-002, US-003, US-004, US-005, US-006, and US-007 pass.
+- [ ] US-001, US-002, US-003, US-004, US-005, US-006, US-007, and US-008 pass.
 - [ ] The branch exists only on the local machine.
 
 ## Lessons
