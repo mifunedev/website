@@ -95,7 +95,8 @@ const HeroSection = () => {
               Mifune Console · Powered by AGRO
             </p>
             <h1 className="text-balance font-montserrat text-4xl font-bold leading-[1.06] tracking-tight text-foreground sm:text-5xl sm:leading-none lg:text-[3.25rem] lg:leading-[1.05]">
-              A portable home for autonomous coding agents.
+              On-demand compute{" "}
+              <span className="inline-block text-oh-accent">for AI agents</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0">

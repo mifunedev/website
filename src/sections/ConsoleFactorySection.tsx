@@ -1,7 +1,7 @@
 import { ArrowRight, Check, Cpu, ExternalLink, Globe, Layers } from "lucide-react";
 import Link from "next/link";
 import ConsoleStartButton from "@/components/ConsoleStartButton";
-import BrainAndHandsGraphic from "@/components/mocks/BrainAndHandsGraphic";
+import ArchitectureGraph from "@/components/architecture-graph/ArchitectureGraph";
 import { demosPlaylistUrl } from "@/config/demos";
 import { homeFactoryCopy } from "@/config/pricing-copy";
 
@@ -51,7 +51,7 @@ export default function ConsoleFactorySection() {
           </p>
         </div>
 
-        <BrainAndHandsGraphic />
+        <ArchitectureGraph />
 
         <div className="mt-8 min-w-0 overflow-hidden rounded-2xl border border-oh-rule bg-oh-raised shadow-md shadow-black/5 ring-1 ring-oh-rule/60 dark:shadow-black/35">
           <div className="flex min-h-11 items-center gap-2 border-b border-oh-rule px-4 py-1.5">

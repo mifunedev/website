@@ -1,0 +1,53 @@
+:root {
+  --graph-canvas: #f6f3ec;
+  --graph-card: #fffefa;
+  --graph-inset: #f1eee5;
+  --graph-brain: #e3efe2;
+  --graph-ink: #0a0a0a;
+  --graph-muted: #55554f;
+  --graph-accent: #166534;
+  --graph-tint: #d9ecdb;
+  --graph-edge: #15803d;
+  --graph-border: #817a6c;
+  --graph-rule: #d8d2c2;
+  --graph-selected: #171d1a;
+  --graph-selected-ink: #f4f7f5;
+  --graph-session: #171d1a;
+  --graph-session-bar: #232b27;
+  --graph-session-inset: #20332a;
+  --graph-session-border: #171d1a;
+  --graph-session-rule: #46574d;
+  --graph-session-ink: #f4f7f5;
+  --graph-session-muted: #c0c9c3;
+  --graph-session-accent: #7ee2a2;
+}
+
+.dark {
+  --graph-canvas: #000000;
+  --graph-card: #0c0d0c;
+  --graph-inset: #181a18;
+  --graph-brain: #06170d;
+  --graph-ink: #f5f5f5;
+  --graph-muted: #a8aca9;
+  --graph-accent: #4ade80;
+  --graph-tint: #12331f;
+  --graph-edge: #3fce73;
+  --graph-border: #686c69;
+  --graph-rule: #2b2e2c;
+  --graph-selected: #14532d;
+  --graph-selected-ink: #f5f5f5;
+  --graph-session: #0b0f0d;
+  --graph-session-bar: #151c18;
+  --graph-session-inset: #11231a;
+  --graph-session-border: #5f7567;
+  --graph-session-rule: #33433a;
+  --graph-session-ink: #f5f5f5;
+  --graph-session-muted: #b0b8b3;
+  --graph-session-accent: #4ade80;
+}
+
+[data-media-slot="architecture-graph"] {
+  --text-xs: max(0.75rem, 11px);
+  --text-sm: max(0.875rem, 12px);
+  --graph-control: max(2.75rem, 44px);
+}
