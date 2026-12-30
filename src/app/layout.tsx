@@ -5,6 +5,7 @@ import AnalyticsConsent from "@/components/consent/AnalyticsConsent";
 import JsonLd from "@/components/seo/JsonLd";
 import { ThemeProvider } from "@/components/theme-provider";
 import { GA_ID, NODE_ENV, SITE_URL } from "@/config/app";
+import { HEADLINE } from "@/data/headline";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 const montserrat = Montserrat({
@@ -20,7 +21,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 const APP_NAME = "Mifune";
-const APP_DEFAULT_TITLE = "A portable home for autonomous coding agents.";
+const APP_DEFAULT_TITLE = HEADLINE;
 const APP_TITLE_TEMPLATE = "%s | Mifune";
 const APP_DESCRIPTION =
   "AGRO (Agent Governance Runtime Orchestrator) connects one repository to an isolated, persistent workspace for your preferred coding agent. Self-host it or choose the Mifune Console.";

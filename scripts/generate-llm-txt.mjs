@@ -42,6 +42,7 @@ import {
   monthlyCapTerms,
   PAYMENT_METHOD_SENTENCE,
 } from "../src/config/pricing-copy.ts";
+import { HEADLINE } from "../src/data/headline.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -83,7 +84,7 @@ const SUPPORTED_HARNESSES =
 
 export const LLM_TXT_CONTENT = `# Mifune — AGRO workspaces for coding agents
 
-> A portable home for autonomous coding agents.
+> ${HEADLINE}.
 
 ## Category and value
 

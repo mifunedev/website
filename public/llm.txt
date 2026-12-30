@@ -1,6 +1,6 @@
 # Mifune — AGRO workspaces for coding agents
 
-> A portable home for autonomous coding agents.
+> On-demand cloud computers for AI agents.
 
 ## Category and value
 

@@ -17,6 +17,7 @@ import {
   homeConsoleCard,
   homeFactoryCopy,
 } from "@/config/pricing-copy";
+import { HEADLINE_PARTS } from "@/data/headline";
 import {
   AgentLogo,
   AGENTS,
@@ -95,8 +96,11 @@ const HeroSection = () => {
               Mifune Console · Powered by AGRO
             </p>
             <h1 className="text-balance font-montserrat text-[min(2.25rem,13.5vw)] font-bold leading-[1.06] tracking-tight wrap-break-word text-foreground sm:text-5xl sm:leading-none lg:text-[2.75rem] lg:leading-[1.05] xl:text-[3.25rem]">
-              On-demand <span className="inline-block">cloud computers</span>{" "}
-              <span className="block text-oh-accent">for AI agents</span>
+              {HEADLINE_PARTS.lead}{" "}
+              <span className="inline-block">{HEADLINE_PARTS.subject}</span>{" "}
+              <span className="block text-oh-accent">
+                {HEADLINE_PARTS.audience}
+              </span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-xl font-montserrat text-lg leading-relaxed text-muted-foreground lg:mx-0">
