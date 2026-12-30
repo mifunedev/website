@@ -253,7 +253,7 @@ export function resolveSetup(
       if (list === "numbers") return `${index + 1}. ${line}`;
       return list === "bullets" ? `- ${line}` : line;
     });
-    return kept.length > 0 ? [[`${label}:`, ...kept].join("\n")] : [];
+    return kept.length > 0 ? [[label, ...kept].join("\n")] : [];
   });
 
   const steps = setup.steps.flatMap((step): SetupStep[] => {

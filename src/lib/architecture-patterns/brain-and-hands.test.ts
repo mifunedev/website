@@ -525,6 +525,9 @@ const PROMPT_COMMANDS = [
 
 const TOOL_NAMES = { docker: "Docker", desktop: "Desktop" };
 
+const advisorsIn = (text: string) =>
+  [...text.matchAll(/^- (advisor-[\w-]+): /gm)].map((match) => match[1]);
+
 const DOMAIN_SETUP =
   /\bdomain|\bDNS\b|\bCNAME\b|\bTXT\b|example\.com|agro domain/i;
 
@@ -597,7 +600,7 @@ describe("Brain prompt", () => {
   it("ends the full setup at the generated app address", () => {
     assert.match(
       promptText,
-      /After the promotion, the same app URL serves Hand-B\./,
+      /After the promotion, the same app URL serves Hand-B, and I confirm/,
     );
     assert.match(promptText, /https:\/\/<alias>\.mifune\.app/);
     assert.match(
@@ -629,14 +632,25 @@ describe("Brain prompt", () => {
     );
   });
 
-  it("names each agent tab and its part", () => {
-    for (const { title, tab } of [
-      entry.DEV_ADVISOR,
-      entry.VIDEO_ADVISOR,
-      entry.SOCIAL_ADVISOR,
-    ])
-      assert.ok(promptText.includes(`- ${title} (${tab}): `), tab);
-    assert.match(promptText, /You are the Supervisor\. Open one Herdr tab/);
+  it("assigns each advisor of the graph", () => {
+    assert.deepEqual(
+      advisorsIn(promptText),
+      [entry.DEV_ADVISOR, entry.VIDEO_ADVISOR, entry.SOCIAL_ADVISOR].map(
+        ({ tab }) => tab,
+      ),
+    );
+  });
+
+  it("names the folder that loads the supervisor skill", () => {
+    const folder = ".agro/workspaces/harness";
+    assert.ok(docs("console/getting-started").includes(folder));
+    for (const { steps, prompt } of [
+      full,
+      resolveSetup(brainAndHands, setup.presets[0].selection),
+    ]) {
+      assert.ok(steps[1].note.includes(`~/${folder}`));
+      assert.match(prompt.intro, /inside Herdr in the AGRO workspace folder/);
+    }
   });
 
   it("has unique lines and stays short", () => {
@@ -662,43 +676,42 @@ const FREE_COMMANDS = [
   ["agro node pause <hand-a>"],
 ];
 
-const FREE_PROMPT = `Goal:
-You are the agent on my Brain. Use agro and the Hands below.
-Build and host a Hand system monitor: one web page with the live CPU, memory, disk and uptime of Hand-A. I want to open it at https://<alias>.mifune.app.
+const FREE_PROMPT = `Act as /supervisor in this AGRO Brain.
+- I talk only to you. Brief the advisors below, monitor them, and bring me each approval and each step that needs me. Write no app code yourself.
+- Each advisor owns its result and works on its Hand over SSH. Builds, tests, servers and apps run on the Hand, never on the Brain.
 
-Before you create anything:
-- Run \`agro node list --json\`. If a Hand already has a name from the list below, reuse it. Do not make a duplicate.
-- That list does not show Hands that I created with --operator. Ask me if I have any.
-- Show me the Hand and its size. Wait for my OK before you create it.
-- This setup is meant to fit the free tier: at most two free nodes, n2 or n4. Do not create other or larger nodes. If the Console refuses, stop and tell me.
+Goal:
+Build and host sysmonitor, a system monitor for Hand-A: one web page with its live CPU, memory, disk and uptime.
+
+Launch exactly these advisors, each in its own Herdr tab:
+- advisor-sysmonitor: owns Hand-A. It builds and hosts sysmonitor there.
 
 The Hands:
 - Hand-A: n4 · 2 vCPU · 4 GB RAM. Tools: Docker. Job: Development.
 
-The agents:
-- You are the Supervisor. Open one Herdr tab for each Advisor below and brief it.
-- Development Advisor (advisor-dev): manages Hand-A over SSH.
+Before you create anything:
+- Run \`agro node list --json\` and reuse each Hand that already has a name from the list above. The command does not show Hands that I created with --operator, so ask me if I have any.
+- Show me the Hand and its size. Wait for my OK before you create it.
+- Stay inside the free tier: at most two free nodes, n2 or n4. If the Console refuses, stop and tell me.
 
 Steps:
 1. Create Hand-A: \`agro node create --name Hand-A --spec n4\`.
-2. Build the monitor on Hand-A. The page refreshes every few seconds and is readable on a phone. Use what is already on the Hand and few dependencies. Use no external API, key, account, database or CDN.
-3. Keep it read-only. It shows only those system values. It offers no command input, file access or process control, and it shows no environment values or secrets.
-4. Run it on port 3000 as a service. It must keep running after the terminal closes and start again after Hand-A resumes.
-5. Check on Hand-A that the page answers and that its values match \`free\`, \`df\` and \`uptime\`.
-6. Ask me to create the app address, and wait. Tell me to do this in the Console: open the page of Hand-A, find the Apps card, keep port 3000 and select Create app, wait for Ready, then open the URL. As an alternative, give me \`agro app create --node <hand-a> --port 3000 --operator\`.
-7. Ask me for the URL and the status. If the status stays Starting, start the monitor again. If it is Unavailable, start the monitor again and tell me to select Retry.
-8. The app is private, so I open it while I am signed in to the Console. It works when I see the numbers of Hand-A change at https://<alias>.mifune.app.
-9. When the work is done, offer to run \`agro node pause <hand-a>\`. The address does not serve the app while Hand-A is paused.
-10. Tell me that my free hours are a one-time 12 hours and that each running node uses them. The free tier allows one paused node at a time.
+2. Build the page on Hand-A. It refreshes every few seconds and is readable on a phone. Use few dependencies and no external API, key, account, database or CDN.
+3. Keep it read-only: no command input, file access or process control. It shows no environment values or secrets.
+4. Run it on port 3000 as a service that survives a closed terminal and starts again after Hand-A resumes.
+5. Ask me to create the app address in the Console: open the page of Hand-A, find the Apps card, keep port 3000 and select Create app, wait for Ready, then open the URL. As an alternative, give me \`agro app create --node <hand-a> --port 3000 --operator\`.
+6. Ask me for the URL and the status. If the status stays Starting or shows Unavailable, start sysmonitor again. After Unavailable, also tell me to select Retry.
+7. When the work is done, offer to build my own app on Hand-A next or to run \`agro node pause <hand-a>\`. Tell me that Hand-A auto-pauses when it is idle, even while sysmonitor runs. When I open the URL later, I can wake it there.
+8. Tell me that my free hours are a one-time 12 hours and that each running node uses them. The free tier allows one paused node at a time.
 
 What I do myself:
 - The Console refuses your Brain token for the app commands. Give me each command with real node indexes in place of the angle brackets. I run it on my own computer after \`agro auth login\`. Wait for my reply.
 - Do not sign in as me and do not ask for my credentials. If you cannot connect to a Hand, tell me what to approve and wait.
 
-At the end:
-Report each Hand, its address, and its state.
-Tell me that Hand-A auto-pauses when it is idle, even while the app runs. When I open the URL later, I can wake it there.
-Then offer to build my own app on Hand-A next.`;
+Done when:
+- sysmonitor answers on port 3000 on Hand-A, and its numbers match \`free\`, \`df\` and \`uptime\` there.
+- I created the app in the Console, and https://<alias>.mifune.app shows me live values. The app is private, so I open it while I am signed in.
+- You reported each Hand and its state to me.`;
 
 const SPECS: NodeSpec[] = ["n2", "n4", "n8", "n16", "n32", "n64"];
 
@@ -743,7 +756,9 @@ describe("Hand and size selection", () => {
       brain: "n4",
       "hand-a": "n4",
     });
-    assert.match(setup.hint, /starts with one free Hand\. Add the other Hands/);
+    assert.match(setup.hint, /^Start with one free Hand, or add Hands/);
+    const lines = free.prompt.text.split("\n").filter(Boolean);
+    assert.ok(lines.length <= 30, String(lines.length));
   });
 
   it("states what Auto-pause does for the selection", () => {
@@ -771,7 +786,13 @@ describe("Hand and size selection", () => {
         assert.match(text, fact);
     assert.match(
       free.prompt.text,
-      /Hand system monitor[^\n]*CPU, memory, disk and uptime/,
+      /sysmonitor, a system monitor for Hand-A[^\n]*CPU, memory, disk and uptime/,
+    );
+    for (const text of [free.steps[3].note, setup.presets[0].outcome])
+      assert.match(text, /sysmonitor, a system monitor for Hand-A/);
+    assert.match(
+      free.prompt.text,
+      /answers on port 3000 on Hand-A, and its numbers match[^\n]*\n- I created the app in the Console, and https:\/\/<alias>\.mifune\.app shows me live values/,
     );
     assert.doesNotMatch(
       freeOutput,
@@ -848,9 +869,28 @@ describe("Hand and size selection", () => {
         where,
       );
       assert.equal(/demo|MP4/i.test(output), "hand-c" in selection, where);
-      assert.equal(
-        output.includes("system monitor"),
-        "hand-a" in selection && !hasB,
+      const hasMonitor = "hand-a" in selection && !hasB;
+      assert.equal(output.includes("sysmonitor"), hasMonitor, where);
+      assert.doesNotMatch(
+        [...lines, ...codeSpans(resolved.prompt.text)].join("\n"),
+        /sysmonitor/,
+      );
+      assert.doesNotMatch(output, /sysmonitor[\w-]*\.mifune\.app/);
+      assert.match(resolved.prompt.text, /^Act as \/supervisor in this AGRO/);
+      assert.deepEqual(
+        advisorsIn(resolved.prompt.text),
+        [
+          ...(hasMonitor ? ["advisor-sysmonitor"] : []),
+          ...(hasB ? ["advisor-dev"] : []),
+          ...("hand-c" in selection
+            ? ["advisor-editor", "advisor-social"]
+            : []),
+        ],
+        where,
+      );
+      assert.match(
+        resolved.prompt.text,
+        /servers and apps run on the Hand, never on the Brain/,
       );
       assert.equal(
         output.includes("is a paid size"),
@@ -972,7 +1012,7 @@ const distributed: ArchitecturePattern = {
       intro: "Paste it into lead.",
       sections: [
         {
-          label: "Computers",
+          label: "Computers:",
           list: "bullets",
           lines: [
             "{summary api}",
