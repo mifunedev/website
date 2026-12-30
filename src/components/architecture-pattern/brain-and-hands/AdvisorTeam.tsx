@@ -2,11 +2,12 @@ import { Check } from "lucide-react";
 import {
   CHANNELS,
   CONNECTORS,
+  DEMO_TOOLS,
   DEV_ADVISOR,
   DEV_CHECKS,
+  PRODUCT_DEMO_ADVISOR,
   SOCIAL_ADVISOR,
   USER_STORY,
-  VIDEO_ADVISOR,
   WORKERS,
 } from "@/lib/architecture-patterns/brain-and-hands";
 import {
@@ -143,6 +144,19 @@ function DevelopmentAdvisor() {
   );
 }
 
+function DemoTools() {
+  return (
+    <dl className={`mt-4 grid gap-1 ${insetClassName}`}>
+      {DEMO_TOOLS.map(({ use, names }) => (
+        <div key={use} className="flex flex-wrap justify-between gap-x-3">
+          <dt className="font-semibold text-(--graph-session-accent)">{use}</dt>
+          <dd>{names.join(", ")}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Channels() {
   return (
     <dl className={`mt-4 grid gap-1 ${insetClassName}`}>
@@ -183,7 +197,9 @@ export function AdvisorTeam() {
                 <Arrowhead />
               </GraphEdge>
             </DesktopOnly>
-            <SessionCard session={VIDEO_ADVISOR} />
+            <SessionCard session={PRODUCT_DEMO_ADVISOR}>
+              <DemoTools />
+            </SessionCard>
             <div className="relative @min-[61rem]:-ml-7">
               <DownEdge connector={CONNECTORS.paths} />
               <DesktopOnly>

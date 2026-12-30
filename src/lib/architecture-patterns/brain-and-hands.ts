@@ -38,7 +38,7 @@ export const CONNECTORS = connectorsById({
     to: "advisor-social",
     label: "shares file paths",
     meaning:
-      "The Video Advisor shares file paths with the Social Media Advisor.",
+      "The Product Demo Advisor shares file paths with the Social Media Advisor.",
   },
   ssh: {
     from: "advisor-dev",
@@ -59,7 +59,7 @@ export const CONNECTORS = connectorsById({
     to: "hand-c",
     label: "controls desktop",
     stackedLabel: "advisor-editor controls desktop",
-    meaning: "The Video Advisor controls the desktop of Hand-C.",
+    meaning: "The Product Demo Advisor controls the desktop of Hand-C.",
   },
   files: {
     from: "hand-c",
@@ -209,13 +209,19 @@ export const DEV_CHECKS = {
   items: ["A valid code signs the user in", "An expired code fails"],
 };
 
-export const VIDEO_ADVISOR: Session = {
+export const PRODUCT_DEMO_ADVISOR: Session = {
   id: "advisor-editor",
   tab: "advisor-editor",
   number: "Tab 03",
-  title: "Video Advisor",
-  description: "Records the demo and saves two MP4 files on Hand-C.",
+  title: "Product Demo Advisor",
+  description:
+    "Build your own product demo agent. It saves the demo and the clip as MP4 files on Hand-C.",
 };
+
+export const DEMO_TOOLS = [
+  { use: "Record on Hand-C", names: ["OpenScreen"] },
+  { use: "Explainer video", names: ["Playwright", "edge-tts", "ffmpeg"] },
+];
 
 export const SOCIAL_ADVISOR: Session = {
   id: "advisor-social",
@@ -346,7 +352,8 @@ const WALKTHROUGH: WalkthroughStep[] = [
     target: "hand-c",
     nodes: ["advisor-editor", "hand-c"],
     edges: ["desktop"],
-    caption: "The Video Advisor records the live app on the desktop of Hand-C.",
+    caption:
+      "The Product Demo Advisor records the live app with OpenScreen on the desktop of Hand-C.",
   },
   {
     target: "advisor-social",
@@ -459,7 +466,7 @@ const PROMPT: PromptSection[] = [
       },
       {
         ...WITH_DEMO,
-        text: `\`${VIDEO_ADVISOR.tab}\`: records the demo on the desktop of ${HAND_C.name}, not on the Brain.`,
+        text: `\`${PRODUCT_DEMO_ADVISOR.tab}\`: is the ${PRODUCT_DEMO_ADVISOR.title}. Works on the desktop of ${HAND_C.name}, not on the Brain. Records with OpenScreen, then makes the explainer video with Playwright, \`edge-tts\` and \`ffmpeg\`.`,
       },
       {
         ...WITH_DEMO,
@@ -518,7 +525,7 @@ export const brainAndHands: ArchitecturePattern = {
     SUPERVISOR.id,
     DEV_ADVISOR.id,
     WORKERS.id,
-    VIDEO_ADVISOR.id,
+    PRODUCT_DEMO_ADVISOR.id,
     SOCIAL_ADVISOR.id,
     "address-a",
     "address-b",

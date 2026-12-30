@@ -119,7 +119,7 @@ describe("product claims", () => {
   it("has no GPU, estimate, first-person, or third-party tool copy", () => {
     assert.doesNotMatch(
       copy,
-      /\bGPU|\bEst\.|estimate|roadmap|\bmy\b (?:setup|choice)|Post-Bridge|OpenScreen|horizontal scaling/i,
+      /\bGPU|\bEst\.|estimate|roadmap|\bmy\b (?:setup|choice)|Post-Bridge|horizontal scaling/i,
     );
   });
 
@@ -615,10 +615,54 @@ describe("Brain prompt", () => {
   it("assigns each advisor of the graph", () => {
     assert.deepEqual(
       advisorsIn(promptText),
-      [entry.DEV_ADVISOR, entry.VIDEO_ADVISOR, entry.SOCIAL_ADVISOR].map(
-        ({ tab }) => tab,
-      ),
+      [
+        entry.DEV_ADVISOR,
+        entry.PRODUCT_DEMO_ADVISOR,
+        entry.SOCIAL_ADVISOR,
+      ].map(({ tab }) => tab),
     );
+  });
+
+  it("gives the Product Demo Advisor its tools on the card and in the prompt", () => {
+    const { title, description } = entry.PRODUCT_DEMO_ADVISOR;
+    const card = [
+      title,
+      description,
+      ...entry.DEMO_TOOLS.flatMap(({ use, names }) => [use, ...names]),
+    ].join("\n");
+    const line = promptText
+      .split("\n")
+      .find((text) => text.startsWith("- `advisor-editor`: "));
+    assert.ok(line);
+    for (const text of [card, line]) {
+      for (const fact of [
+        "Product Demo Advisor",
+        "OpenScreen",
+        "Playwright",
+        "edge-tts",
+        "ffmpeg",
+        "Hand-C",
+      ])
+        assert.ok(text.includes(fact), fact);
+      assert.doesNotMatch(text, /AGRO|installed|built[- ]in|included/i);
+    }
+    assert.match(description, /^Build your own product demo agent\./);
+    const component = readFileSync(
+      new URL(
+        "../../components/architecture-pattern/brain-and-hands/AdvisorTeam.tsx",
+        import.meta.url,
+      ),
+      "utf8",
+    );
+    assert.match(
+      component,
+      /<SessionCard session=\{PRODUCT_DEMO_ADVISOR\}>\s*<DemoTools \/>/,
+    );
+    assert.match(component, /\{DEMO_TOOLS\.map\(/);
+  });
+
+  it("has no old title of the Product Demo Advisor", () => {
+    assert.doesNotMatch(copy, /video\s+advisor/i);
   });
 
   it("names the folder that loads the supervisor skill", () => {
