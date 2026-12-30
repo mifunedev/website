@@ -220,7 +220,9 @@ export const SOCIAL_ADVISOR: Session = {
   description: "Copies both files to the Brain and writes the captions.",
 };
 
-export const CHANNELS = [
+export type Channel = "LinkedIn" | "YouTube" | "X" | "Instagram";
+
+export const CHANNELS: { cut: string; names: Channel[] }[] = [
   { cut: "Demo", names: ["LinkedIn", "YouTube"] },
   { cut: "Clip", names: ["X", "Instagram"] },
 ];
@@ -419,6 +421,10 @@ export const brainAndHands: ArchitecturePattern = {
   subtitle:
     "Your agent works on a primary computer (Brain). In this example, it uses three task computers (Hands) to build an app, host it and record a demo.",
   caption: `Pausing a pay-as-you-go computer stops compute charges. Storage may still cost extra. Always On is a pilot for persistent n4 and n8 nodes in ${ALWAYS_ON_PILOT_REGION}.`,
+  roadmap: {
+    label: "Roadmap: GPU support for these computers.",
+    status: "Not available yet.",
+  },
   parts: [
     OPERATOR.id,
     CONNECT.id,

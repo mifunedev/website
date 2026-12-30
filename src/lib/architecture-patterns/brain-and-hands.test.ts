@@ -31,7 +31,8 @@ const docs = (path: string) =>
     "utf8",
   );
 
-const copy = JSON.stringify(entry);
+const { roadmap, ...withoutRoadmap } = brainAndHands;
+const copy = JSON.stringify({ ...entry, brainAndHands: withoutRoadmap });
 const commands = setup.steps.map((step) =>
   step.commands.map((command) => commandText(brainAndHands, step, command)),
 );
@@ -101,6 +102,16 @@ describe("product claims", () => {
     assert.doesNotMatch(
       copy,
       /\bGPU|\bEst\.|estimate|roadmap|\bmy\b (?:setup|choice)|Post-Bridge|OpenScreen|horizontal scaling/i,
+    );
+  });
+
+  it("names GPU support only as a roadmap item that is not available", () => {
+    assert.ok(roadmap);
+    assert.match(roadmap.label, /^Roadmap: GPU support/);
+    assert.match(roadmap.status, /^Not available yet\.$/);
+    assert.doesNotMatch(
+      `${roadmap.label} ${roadmap.status}`,
+      /\d|\$|\bsoon\b|\bwill\b/,
     );
   });
 
@@ -649,6 +660,14 @@ describe("a distributed pattern", () => {
   const { text } = distributed.setup.prompt;
 
   const broken: [string, ArchitecturePattern, RegExp][] = [
+    [
+      "a roadmap note that reads as available",
+      {
+        ...distributed,
+        roadmap: { label: "Roadmap: GPU support.", status: "Try it." },
+      },
+      /roadmap: not marked as unavailable/,
+    ],
     [
       "a repeated id",
       { ...distributed, parts: ["operator", "lead"] },

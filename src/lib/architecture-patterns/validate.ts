@@ -18,7 +18,7 @@ function computerProblems({ id, provider, spec, role, tools }: Computer) {
 }
 
 export function patternProblems(pattern: ArchitecturePattern): string[] {
-  const { parts, computers, connectors, walkthrough, setup } = pattern;
+  const { roadmap, parts, computers, connectors, walkthrough, setup } = pattern;
   const problems = computers.flatMap(computerProblems);
   const ids = [...parts, ...computers.map(({ id }) => id)];
   const nodes = new Set(ids);
@@ -77,6 +77,15 @@ export function patternProblems(pattern: ArchitecturePattern): string[] {
         requireMade(id, where);
     }
   });
+  if (
+    roadmap &&
+    !(
+      /\broadmap\b/i.test(roadmap.label) &&
+      /\bnot available\b/i.test(roadmap.status)
+    )
+  )
+    problems.push("roadmap: not marked as unavailable");
+
   if (!setup.prompt.intro) problems.push("prompt: no intro");
   for (const computer of computers)
     if (

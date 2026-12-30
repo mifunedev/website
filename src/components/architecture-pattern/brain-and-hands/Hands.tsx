@@ -10,9 +10,11 @@ import {
 import {
   specLabel,
   TOOL_LABELS,
+  type ComputerTool,
   type Connector,
 } from "@/lib/architecture-patterns/pattern";
 import { HandArt } from "./art";
+import { BrandMark } from "./BrandMark";
 import {
   Arrowhead,
   DownEdge,
@@ -22,12 +24,22 @@ import {
 } from "../edges";
 import { GraphEdge, GraphNode } from "../Walkthrough";
 
+function ToolList({ tools }: { tools: ComputerTool[] }) {
+  return tools.map((tool, index) => (
+    <span key={tool} className="inline-flex items-center gap-1.5">
+      {tool === "docker" ? <BrandMark name="Docker" /> : null}
+      {TOOL_LABELS[tool]}
+      {index < tools.length - 1 ? "," : null}
+    </span>
+  ));
+}
+
 function HandCard({ hand }: { hand: Hand }) {
   const NoteIcon = hand.billing === "Always On" ? Clock : Pause;
-  const facts = [
+  const facts: [string, ReactNode][] = [
     ["Node", specLabel(hand.spec)],
     ["Billing", hand.billing],
-    ["Tools", hand.tools.map((tool) => TOOL_LABELS[tool]).join(", ")],
+    ["Tools", <ToolList key="tools" tools={hand.tools} />],
   ];
   return (
     <GraphNode id={hand.id} className="rounded-2xl">
@@ -48,7 +60,7 @@ function HandCard({ hand }: { hand: Hand }) {
           {facts.map(([term, value]) => (
             <div key={term} className="flex flex-wrap justify-between gap-x-3">
               <dt className="text-(--graph-muted)">{term}</dt>
-              <dd className="font-semibold">{value}</dd>
+              <dd className="flex flex-wrap gap-x-2 font-semibold">{value}</dd>
             </div>
           ))}
         </dl>

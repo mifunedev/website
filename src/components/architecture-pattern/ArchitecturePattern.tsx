@@ -38,6 +38,16 @@ export function ArchitecturePattern({
       >
         {diagram}
       </Walkthrough>
+      {pattern.roadmap ? (
+        <p className="mx-auto mt-4 max-w-2xl @min-[61rem]:max-w-none">
+          <span className="inline-block rounded-lg border border-dashed border-(--graph-border) px-3 py-1.5 text-sm leading-relaxed text-(--graph-muted)">
+            {pattern.roadmap.label}{" "}
+            <strong className="font-semibold text-(--graph-ink)">
+              {pattern.roadmap.status}
+            </strong>
+          </span>
+        </p>
+      ) : null}
       <SetupSteps pattern={pattern} />
     </div>
   );

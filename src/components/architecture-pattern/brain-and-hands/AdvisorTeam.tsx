@@ -18,6 +18,7 @@ import {
   HorizontalStroke,
   VerticalStroke,
 } from "../edges";
+import { BrandMark } from "./BrandMark";
 import { SessionCard } from "../SessionCard";
 import { GraphEdge, GraphNode } from "../Walkthrough";
 
@@ -148,7 +149,14 @@ function Channels() {
       {CHANNELS.map(({ cut, names }) => (
         <div key={cut} className="flex flex-wrap justify-between gap-x-3">
           <dt className="font-semibold text-(--graph-session-accent)">{cut}</dt>
-          <dd>{names.join(", ")}</dd>
+          <dd className="flex flex-wrap gap-x-3">
+            {names.map((name) => (
+              <span key={name} className="inline-flex items-center gap-1.5">
+                <BrandMark name={name} />
+                {name}
+              </span>
+            ))}
+          </dd>
         </div>
       ))}
     </dl>

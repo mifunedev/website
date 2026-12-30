@@ -58,6 +58,10 @@ const SHAPES: [string, string[]][] = [
   ["border", ["canvas", "card", "inset", "brain"]],
   ["session-border", ["brain"]],
   ["session-accent", ["session"]],
+  ["docker", ["card"]],
+  ["linkedin", ["session-inset"]],
+  ["youtube", ["session-inset"]],
+  ["instagram", ["session-inset"]],
 ];
 
 describe("graph tokens", () => {
