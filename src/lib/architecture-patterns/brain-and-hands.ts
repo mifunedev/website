@@ -1,11 +1,17 @@
-import { ALWAYS_ON_PILOT_REGION } from "../../config/cloud-pricing.ts";
 import {
-  commandText,
-  computerSummary,
+  ALWAYS_ON_PILOT_REGION,
+  countWord,
+  formatSpecList,
+  FREE_TIER_NODE_COUNT,
+  FREE_TIER_NODE_SPECS,
+  FREE_TIER_PAUSED_NODE_CAP,
+  FREE_TIER_STARTER_HOURS,
+} from "../../config/cloud-pricing.ts";
+import {
   connectorsById,
   type ArchitecturePattern,
   type Computer,
-  type SetupCommand,
+  type PromptSection,
   type WalkthroughStep,
 } from "./pattern.ts";
 
@@ -364,56 +370,207 @@ const APP_COMMANDS = {
   verifyDomain: `agro domain verify ${APP_DOMAIN} --node <${HAND_B.id}> --operator`,
 };
 
-const PAUSE_COMMANDS = [HAND_A, HAND_C].map(
-  ({ id }) => `agro node pause <${id}>`,
-);
+const pauseCommand = ({ id }: Hand) => `agro node pause <${id}>`;
 
-const brainCommand = (command: SetupCommand) =>
-  commandText({ computers: COMPUTERS }, { place: ON_BRAIN }, command);
+const WITH_APP = { with: [HAND_B.id] };
+const WITH_MONITOR = { with: [HAND_A.id], without: [HAND_B.id] };
+const WITH_DEMO = { with: [HAND_C.id] };
+const DEMO_ONLY = { with: [HAND_C.id], without: [HAND_A.id] };
 
-const summary = (hand: Hand) => `${computerSummary(hand)} Job: ${hand.job}.`;
+const CREATE_APP = `open the page of ${HAND_A.name}, find the Apps card, keep port ${APP_PORT} and select Create app`;
+const APP_ADDRESS = "https://<alias>.mifune.app";
+const FREE_NODE_LIMIT = `${countWord(FREE_TIER_NODE_COUNT)} free nodes, ${formatSpecList(FREE_TIER_NODE_SPECS)}`;
+const ONE_PAUSED_NODE = `The free tier allows ${countWord(FREE_TIER_PAUSED_NODE_CAP)} paused node at a time.`;
 
-const PROMPT = `Goal:
-You are the agent on my Brain. Use agro and three Hands to build an app, host it on my domain, and record a demo of it.
-If I did not tell you which repository and which feature to use, ask me first.
+const summary = ({ id, job }: Hand) => `{summary ${id}} Job: ${job}.`;
 
-Before you create anything:
-- Run \`agro node list --json\`. If a Hand already has a name from the list below, reuse it. Do not make a duplicate.
-- That list does not show Hands that I created with --operator. Ask me if I have any.
-- Show me the three Hands with their sizes and billing. Wait for my OK before you create, fork, or resume a paid Hand.
-
-The three Hands:
-- ${summary(HAND_A)}
-- ${summary(HAND_B)} Make it as a fork of ${HAND_A.name}, not as a new node.
-- ${summary(HAND_C)}
-
-The agents:
-- You are the Supervisor. Open one Herdr tab for each Advisor and brief all three.
-- ${DEV_ADVISOR.title} (${DEV_ADVISOR.tab}): manages ${HAND_A.name} over SSH, then forks it to ${HAND_B.name} and prepares the promotion.
-- ${VIDEO_ADVISOR.title} (${VIDEO_ADVISOR.tab}): controls the desktop of ${HAND_C.name} and records the demo as MP4 files.
-- ${SOCIAL_ADVISOR.title} (${SOCIAL_ADVISOR.tab}): copies the MP4 files from ${HAND_C.name} to the Brain.
-
-Steps:
-1. Create ${HAND_A.name} with \`${brainCommand({ create: HAND_A.id })}\` and ${HAND_C.name} with \`${brainCommand({ create: HAND_C.id })}\`.
-2. Build and start the app on ${HAND_A.name}. It must listen on port ${APP_PORT}. Then hand me command A.
-3. Remove development credentials from ${HAND_A.name}, because a fork copies the whole disk. Then run \`${brainCommand({ fork: HAND_B.id })}\`.
-4. Start the app on ${HAND_B.name} on port ${APP_PORT}, because running processes do not carry over. Then hand me command B.
-5. Ask me for my domain. ${APP_DOMAIN} is only an example. Then hand me commands C, D and E.
-6. Ask an admin to switch ${HAND_B.name} to ${HAND_B.billing} in the Console. Without migration, there is no way back to hourly billing.
-7. Record the live app on ${HAND_C.name} and copy the MP4 files to the Brain.
-8. When they are idle, run ${PAUSE_COMMANDS.map((command) => `\`${command}\``).join(" and ")}.
-
-Commands that I run:
-The Console refuses your Brain token for these. Give me each one when its step comes, with real node indexes in place of the angle brackets. I run it on my own computer after \`agro auth login\`. Wait for my reply.
-A. Give the app an address: \`${APP_COMMANDS.create}\`
-B. Promote the app: \`${APP_COMMANDS.promote}\`
-C. Publish the app: \`${APP_COMMANDS.publish}\`
-D. Add the domain: \`${APP_COMMANDS.addDomain}\`. I create the two DNS records that it prints.
-E. Verify the domain: \`${APP_COMMANDS.verifyDomain}\`
-Do not sign in as me and do not ask for my credentials. If you cannot connect to a Hand or its desktop, tell me what to approve and wait.
-
-At the end:
-Report each Hand, its address, and its state.`;
+const PROMPT: PromptSection[] = [
+  {
+    label: "Goal",
+    lines: [
+      "You are the agent on my Brain. Use agro and the Hands below.",
+      {
+        ...WITH_APP,
+        text: `Build my app and host it on ${HAND_B.name}. I want to open it at ${APP_ADDRESS}. If I did not tell you which repository and which feature to use, ask me first.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: `Build and host a Hand system monitor: one web page with the live CPU, memory, disk and uptime of ${HAND_A.name}. I want to open it at ${APP_ADDRESS}.`,
+      },
+      {
+        with: [HAND_A.id, HAND_C.id],
+        text: `Then record a demo of it on ${HAND_C.name}.`,
+      },
+      {
+        ...DEMO_ONLY,
+        text: `Record a demo of a website on ${HAND_C.name}. Ask me for its address first.`,
+      },
+    ],
+  },
+  {
+    label: "Before you create anything",
+    list: "bullets",
+    lines: [
+      "Run `agro node list --json`. If a Hand already has a name from the list below, reuse it. Do not make a duplicate.",
+      "That list does not show Hands that I created with --operator. Ask me if I have any.",
+      {
+        ...WITH_APP,
+        text: "Show me the Hands with their sizes and billing. Wait for my OK before you create, fork, or resume a paid Hand.",
+      },
+      {
+        without: [HAND_B.id],
+        freeTier: false,
+        text: "Show me each Hand with its size and billing. Wait for my OK before you create or resume a paid Hand.",
+      },
+      {
+        freeTier: true,
+        text: "Show me the Hand and its size. Wait for my OK before you create it.",
+      },
+      {
+        freeTier: true,
+        text: `This setup is meant to fit the free tier: at most ${FREE_NODE_LIMIT}. Do not create other or larger nodes. If the Console refuses, stop and tell me.`,
+      },
+    ],
+  },
+  {
+    label: "The Hands",
+    list: "bullets",
+    lines: [
+      summary(HAND_A),
+      `${summary(HAND_B)} Make it as a fork of ${HAND_A.name}, not as a new node.`,
+      summary(HAND_C),
+    ],
+  },
+  {
+    label: "The agents",
+    list: "bullets",
+    lines: [
+      "You are the Supervisor. Open one Herdr tab for each Advisor below and brief it.",
+      {
+        ...WITH_MONITOR,
+        text: `${DEV_ADVISOR.title} (${DEV_ADVISOR.tab}): manages ${HAND_A.name} over SSH.`,
+      },
+      {
+        ...WITH_APP,
+        text: `${DEV_ADVISOR.title} (${DEV_ADVISOR.tab}): manages ${HAND_A.name} over SSH, then forks it to ${HAND_B.name} and prepares the promotion.`,
+      },
+      {
+        ...WITH_DEMO,
+        text: `${VIDEO_ADVISOR.title} (${VIDEO_ADVISOR.tab}): controls the desktop of ${HAND_C.name} and records the demo as MP4 files.`,
+      },
+      {
+        ...WITH_DEMO,
+        text: `${SOCIAL_ADVISOR.title} (${SOCIAL_ADVISOR.tab}): copies the MP4 files from ${HAND_C.name} to the Brain.`,
+      },
+    ],
+  },
+  {
+    label: "Steps",
+    list: "numbers",
+    lines: [
+      `Create ${HAND_A.name}: \`{create ${HAND_A.id}}\`.`,
+      `Create ${HAND_C.name}: \`{create ${HAND_C.id}}\`.`,
+      {
+        ...WITH_APP,
+        text: `Build and start my app on ${HAND_A.name}. It must listen on port ${APP_PORT}.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: `Build the monitor on ${HAND_A.name}. The page refreshes every few seconds and is readable on a phone. Use what is already on the Hand and few dependencies. Use no external API, key, account, database or CDN.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: "Keep it read-only. It shows only those system values. It offers no command input, file access or process control, and it shows no environment values or secrets.",
+      },
+      {
+        ...WITH_MONITOR,
+        text: `Run it on port ${APP_PORT} as a service. It must keep running after the terminal closes and start again after ${HAND_A.name} resumes.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: `Check on ${HAND_A.name} that the page answers and that its values match \`free\`, \`df\` and \`uptime\`.`,
+      },
+      `Ask me to create the app address, and wait. Tell me to do this in the Console: ${CREATE_APP}, wait for Ready, then open the URL. As an alternative, give me \`${APP_COMMANDS.create}\`.`,
+      {
+        ...WITH_MONITOR,
+        text: "Ask me for the URL and the status. If the status stays Starting, start the monitor again. If it is Unavailable, start the monitor again and tell me to select Retry.",
+      },
+      {
+        ...WITH_MONITOR,
+        text: `The app is private, so I open it while I am signed in to the Console. It works when I see the numbers of ${HAND_A.name} change at ${APP_ADDRESS}.`,
+      },
+      `Remove development credentials from ${HAND_A.name}, because a fork copies the whole disk. Then run \`{fork ${HAND_B.id}}\`.`,
+      {
+        ...WITH_APP,
+        text: `Start the app on ${HAND_B.name} on port ${APP_PORT}, because running processes do not carry over.`,
+      },
+      `Give me the command that promotes the app to ${HAND_B.name}: \`${APP_COMMANDS.promote}\`.`,
+      {
+        ...WITH_APP,
+        text: `After the promotion, the same app URL serves ${HAND_B.name}. Ask me to open it again and confirm that the app works.`,
+      },
+      `The app stays private. Only if I want everyone to open it, give me \`${APP_COMMANDS.publish}\`.`,
+      {
+        alwaysOn: HAND_B.id,
+        text: `Ask an admin to switch ${HAND_B.name} to Always On in the Console. Without migration, there is no way back to hourly billing.`,
+      },
+      {
+        with: [HAND_A.id, HAND_C.id],
+        text: `Open the app URL on the desktop of ${HAND_C.name}. While the app is private, ask me to sign in to the Console there. Then record the demo and copy the MP4 files to the Brain.`,
+      },
+      {
+        ...DEMO_ONLY,
+        text: `Record the demo on the desktop of ${HAND_C.name} and copy the MP4 files to the Brain.`,
+      },
+      `After the copy, run \`${pauseCommand(HAND_C)}\`.`,
+      {
+        ...WITH_APP,
+        text: `When ${HAND_A.name} is idle, run \`${pauseCommand(HAND_A)}\`.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: `When the work is done, offer to run \`${pauseCommand(HAND_A)}\`. The address does not serve the app while ${HAND_A.name} is paused.`,
+      },
+      {
+        freeTier: true,
+        text: `Tell me that my free hours are a one-time ${FREE_TIER_STARTER_HOURS} hours and that each running node uses them. ${ONE_PAUSED_NODE}`,
+      },
+    ],
+  },
+  {
+    label: "What I do myself",
+    list: "bullets",
+    lines: [
+      {
+        with: [HAND_A.id],
+        text: "The Console refuses your Brain token for the app commands. Give me each command with real node indexes in place of the angle brackets. I run it on my own computer after `agro auth login`. Wait for my reply.",
+      },
+      "Do not sign in as me and do not ask for my credentials. If you cannot connect to a Hand, tell me what to approve and wait.",
+      {
+        ...WITH_DEMO,
+        text: "If the desktop needs a sign-in or a password, tell me what to do and wait.",
+      },
+    ],
+  },
+  {
+    label: "At the end",
+    lines: [
+      {
+        with: [HAND_A.id],
+        text: "Report each Hand, its address, and its state.",
+      },
+      { ...DEMO_ONLY, text: "Report the Hand, its state, and the MP4 files." },
+      {
+        ...WITH_MONITOR,
+        text: `Tell me that ${HAND_A.name} auto-pauses when it is idle, even while the app runs. When I open the URL later, I can wake it there.`,
+      },
+      {
+        ...WITH_MONITOR,
+        text: `Then offer to build my own app on ${HAND_A.name} next.`,
+      },
+    ],
+  },
+];
 
 export const brainAndHands: ArchitecturePattern = {
   name: "Brain & Hands",
@@ -441,10 +598,34 @@ export const brainAndHands: ArchitecturePattern = {
   walkthrough: WALKTHROUGH,
   setup: {
     title: "Build this setup with agro",
+    hint: "This starts with one free Hand. Add the other Hands or larger sizes for the full setup in the graph. Both tabs follow.",
+    presets: [
+      {
+        name: "Free tier",
+        outcome:
+          "A live system monitor on your own Hand, at its own mifune.app address.",
+        selection: { [BRAIN.id]: "n4", [HAND_A.id]: "n4" },
+      },
+      {
+        name: "Full setup",
+        outcome: "Build your app, host it on its own Hand and record a demo.",
+        selection: {
+          [BRAIN.id]: BRAIN.spec,
+          [HAND_A.id]: HAND_A.spec,
+          [HAND_B.id]: HAND_B.spec,
+          [HAND_C.id]: HAND_C.spec,
+        },
+      },
+    ],
     prompt: {
-      intro:
+      intro: [
         "Paste this prompt into the agent on your Brain. The Brain must exist, and you must be connected to it with an agent running. Steps 1 and 2 of the CLI commands create the Brain and start the agent.",
-      text: PROMPT,
+        {
+          freeTier: true,
+          text: "The free tier needs an approved access review and works only in your personal space.",
+        },
+      ],
+      sections: PROMPT,
     },
     intro:
       "Replace each value in angle brackets with the index or alias that agro prints for that computer. A display name does not resolve.",
@@ -452,13 +633,26 @@ export const brainAndHands: ArchitecturePattern = {
       {
         title: "Create the Brain",
         place: "operator",
-        note: "The three tool flags turn on the Editor, T3 Code and Desktop options shown above. n8 is a paid size. After you connect, pick the Brain in the list.",
+        note: [
+          "The three tool flags turn on the Editor, T3 Code and Desktop options shown above.",
+          { paidSize: BRAIN.id, text: `{spec ${BRAIN.id}} is a paid size.` },
+          {
+            freeTier: true,
+            text: "You can also create the Brain in the browser: select Free in Billing and Brain in Role.",
+          },
+          "After you connect, pick the Brain in the list.",
+        ],
+        link: {
+          freeTier: true,
+          label: "Create a free node in the browser",
+          href: "/docs/console/getting-started#create-your-first-free-node",
+        },
         commands: ["agro auth login", { create: BRAIN.id }, SSH_COMMAND],
       },
       {
         title: "Start the agents",
         place: ON_BRAIN,
-        note: "Claude Code is one example of a harness. Start it in Herdr and give it the request. The Supervisor opens the three Advisor tabs, so they need no command.",
+        note: "Claude Code is one example of a harness. Start it in Herdr and give it the request. The Supervisor opens the Advisor tabs, so they need no command.",
         commands: [
           "agro harness install claude --host",
           "agro tool install herdr --host",
@@ -466,7 +660,7 @@ export const brainAndHands: ArchitecturePattern = {
         ],
       },
       {
-        title: "Create Hand-A and Hand-C",
+        title: `Create {names ${HAND_A.id} ${HAND_C.id}}`,
         place: ON_BRAIN,
         note: "A Hand that the Brain creates gets its SSH grant automatically.",
         commands: [{ create: HAND_A.id }, { create: HAND_C.id }],
@@ -474,7 +668,21 @@ export const brainAndHands: ArchitecturePattern = {
       {
         title: "Give the app an address",
         place: "operator",
-        note: `The app must listen on port ${APP_PORT}. It starts private at its <alias>.mifune.app address.`,
+        note: [
+          {
+            ...WITH_APP,
+            text: `The app must listen on port ${APP_PORT}. It starts private at its <alias>.mifune.app address.`,
+          },
+          {
+            ...WITH_MONITOR,
+            text: `First, let the agent build the system monitor from the prompt. It must listen on port ${APP_PORT} on ${HAND_A.name}. It starts private at its <alias>.mifune.app address, so open it while you are signed in. You can also do this step in the Console: ${CREATE_APP}.`,
+          },
+        ],
+        link: {
+          ...WITH_MONITOR,
+          label: "How to create the app in the Console",
+          href: "/docs/console/apps#create-the-app",
+        },
         commands: [APP_COMMANDS.create],
       },
       {
@@ -484,9 +692,9 @@ export const brainAndHands: ArchitecturePattern = {
         commands: [{ fork: HAND_B.id }, APP_COMMANDS.promote],
       },
       {
-        title: "Add your domain",
+        title: "Optional: add your domain",
         place: "operator",
-        note: "Before you verify, create the CNAME and TXT records that the add command prints.",
+        note: "The app also works at its mifune.app address. Before you verify, create the CNAME and TXT records that the add command prints.",
         commands: [
           APP_COMMANDS.publish,
           APP_COMMANDS.addDomain,
@@ -494,7 +702,8 @@ export const brainAndHands: ArchitecturePattern = {
         ],
       },
       {
-        title: "Switch Hand-B to Always On",
+        title: `Switch ${HAND_B.name} to Always On`,
+        alwaysOn: HAND_B.id,
         place: "console",
         note: `This needs the admin role and a node in the ${ALWAYS_ON_PILOT_REGION} pilot. Without migration, there is no way back to hourly billing.`,
         commands: [],
@@ -506,8 +715,18 @@ export const brainAndHands: ArchitecturePattern = {
       {
         title: "Pause what is idle",
         place: ON_BRAIN,
-        note: "Pause Hand-C after the MP4 files are on the Brain.",
-        commands: PAUSE_COMMANDS,
+        note: [
+          {
+            ...WITH_DEMO,
+            text: `Pause ${HAND_C.name} after the MP4 files are on the Brain.`,
+          },
+          {
+            ...WITH_MONITOR,
+            text: `The address does not serve the app while ${HAND_A.name} is paused.`,
+          },
+          { freeTier: true, text: ONE_PAUSED_NODE },
+        ],
+        commands: [HAND_A, HAND_C].map(pauseCommand),
       },
     ],
   },

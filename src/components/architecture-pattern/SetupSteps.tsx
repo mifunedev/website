@@ -3,11 +3,10 @@ import { AppWindow, ArrowRight, Brain, Laptop } from "lucide-react";
 import {
   commandText,
   placeLabel,
-  type ArchitecturePattern,
+  type Computer,
   type SetupStep,
 } from "@/lib/architecture-patterns/pattern";
 import { CommandWords } from "./CommandWords";
-import { SetupTabs } from "./SetupTabs";
 
 function PlaceLabel({
   label,
@@ -48,67 +47,59 @@ function Command({ text }: { text: string }) {
   );
 }
 
-export function SetupSteps({ pattern }: { pattern: ArchitecturePattern }) {
-  const { title, prompt, intro, steps } = pattern.setup;
+export function SetupSteps({
+  computers,
+  steps,
+}: {
+  computers: Computer[];
+  steps: SetupStep[];
+}) {
   return (
-    <div className="mx-auto mt-12 max-w-2xl wrap-break-word @min-[61rem]:max-w-none">
-      <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
-      <SetupTabs prompt={prompt}>
-        <p className="max-w-3xl text-base leading-relaxed text-(--graph-muted)">
-          {intro}
-        </p>
-        <ol className="mt-6 divide-y divide-(--graph-rule) rounded-2xl border border-(--graph-border) bg-(--graph-card)">
-          {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="grid gap-x-8 gap-y-3 p-4 @min-[61rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @min-[61rem]:p-5"
+    <ol className="divide-y divide-(--graph-rule) rounded-2xl border border-(--graph-border) bg-(--graph-card)">
+      {steps.map((step, index) => (
+        <li
+          key={step.title}
+          className="grid gap-x-8 gap-y-3 p-4 @min-[61rem]:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @min-[61rem]:p-5"
+        >
+          <div className="flex min-w-0 flex-col gap-x-4 gap-y-1 @min-[18rem]:flex-row">
+            <span
+              aria-hidden="true"
+              className="w-6 shrink-0 font-mono text-lg leading-7 font-bold text-(--graph-accent)"
             >
-              <div className="flex min-w-0 flex-col gap-x-4 gap-y-1 @min-[18rem]:flex-row">
-                <span
-                  aria-hidden="true"
-                  className="w-6 shrink-0 font-mono text-lg leading-7 font-bold text-(--graph-accent)"
-                >
-                  {index + 1}
-                </span>
-                <div className="min-w-0">
-                  <h4 className="text-lg font-bold tracking-tight">
-                    {step.title}
-                  </h4>
-                  <p className="mt-1.5 text-sm leading-relaxed text-(--graph-muted)">
-                    {step.note}
-                  </p>
-                </div>
-              </div>
-              <div className="min-w-0 @min-[18rem]:pl-10 @min-[61rem]:pl-0">
-                <PlaceLabel
-                  place={step.place}
-                  label={placeLabel(pattern, step.place)}
-                />
-                {step.commands.length > 0 ? (
-                  <ul className="mt-2 grid gap-2 rounded-lg bg-(--graph-inset) px-3 py-3 font-mono text-sm leading-relaxed @min-[30rem]:px-4">
-                    {step.commands.map((command) => {
-                      const text = commandText(pattern, step, command);
-                      return <Command key={text} text={text} />;
-                    })}
-                  </ul>
-                ) : null}
-                {step.link ? (
-                  <Link
-                    href={step.link.href}
-                    className="inline-flex min-h-(--graph-control) items-center gap-2 rounded text-sm font-semibold text-(--graph-accent) underline decoration-current/40 underline-offset-4 hover:text-(--graph-ink)"
-                  >
-                    {step.link.label}
-                    <ArrowRight
-                      className="size-4 shrink-0"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                ) : null}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </SetupTabs>
-    </div>
+              {index + 1}
+            </span>
+            <div className="min-w-0">
+              <h4 className="text-lg font-bold tracking-tight">{step.title}</h4>
+              <p className="mt-1.5 text-sm leading-relaxed text-(--graph-muted)">
+                {step.note}
+              </p>
+            </div>
+          </div>
+          <div className="min-w-0 @min-[18rem]:pl-10 @min-[61rem]:pl-0">
+            <PlaceLabel
+              place={step.place}
+              label={placeLabel({ computers }, step.place)}
+            />
+            {step.commands.length > 0 ? (
+              <ul className="mt-2 grid gap-2 rounded-lg bg-(--graph-inset) px-3 py-3 font-mono text-sm leading-relaxed @min-[30rem]:px-4">
+                {step.commands.map((command) => {
+                  const text = commandText({ computers }, step, command);
+                  return <Command key={text} text={text} />;
+                })}
+              </ul>
+            ) : null}
+            {step.link ? (
+              <Link
+                href={step.link.href}
+                className="inline-flex min-h-(--graph-control) items-center gap-2 rounded text-sm font-semibold text-(--graph-accent) underline decoration-current/40 underline-offset-4 hover:text-(--graph-ink)"
+              >
+                {step.link.label}
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            ) : null}
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

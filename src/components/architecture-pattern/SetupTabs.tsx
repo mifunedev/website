@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Tab, TabGroup, TabList, TabPanel, TabPanels } from "@headlessui/react";
 import { ArrowRight, Brain, Check, Copy, SquareTerminal } from "lucide-react";
-import type { ArchitecturePattern } from "@/lib/architecture-patterns/pattern";
+import type { ResolvedSetup } from "@/lib/architecture-patterns/selection";
 import { CommandWords } from "./CommandWords";
 import { controlClassName } from "./Walkthrough";
 
-type Prompt = ArchitecturePattern["setup"]["prompt"];
+type Prompt = ResolvedSetup["prompt"];
 
 const COPIED_MS = 2000;
 const CODE_SPANS = /(`[^`]+`)/;
@@ -128,7 +128,7 @@ export function SetupTabs({
   };
 
   return (
-    <TabGroup selectedIndex={selected} onChange={setSelected} className="mt-4">
+    <TabGroup selectedIndex={selected} onChange={setSelected} className="mt-6">
       <TabList
         aria-label="Ways to build this setup"
         className="grid grid-cols-[minmax(0,1fr)] gap-2 @min-[18rem]:grid-cols-2 @min-[30rem]:flex"
@@ -156,7 +156,7 @@ export function SetupTabs({
             <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
           </button>
           <div className="mt-3 rounded-2xl border border-(--graph-border) bg-(--graph-card)">
-            <CopyPrompt text={prompt.text} />
+            <CopyPrompt key={prompt.text} text={prompt.text} />
             <div className="divide-y divide-(--graph-rule)">
               <PromptText text={prompt.text} />
             </div>

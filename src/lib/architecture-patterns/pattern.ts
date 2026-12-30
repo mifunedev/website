@@ -17,6 +17,7 @@ export type Computer = {
   spec?: NodeSpec;
   tools: ComputerTool[];
   forkOf?: string;
+  job?: string;
   billing?: "Pay as you go" | "Always On";
 };
 
@@ -46,6 +47,32 @@ export type SetupStep = {
   link?: { label: string; href: string };
 };
 
+export type Selection = Record<string, NodeSpec | undefined>;
+
+export type Need = {
+  with?: string[];
+  without?: string[];
+  alwaysOn?: string;
+  paidSize?: string;
+  freeTier?: boolean;
+};
+
+export type Text = string | (string | (Need & { text: string }))[];
+
+export type PromptSection = {
+  label: string;
+  list?: "bullets" | "numbers";
+  lines: Text;
+};
+
+export type SetupStepTemplate = Need &
+  Omit<SetupStep, "note" | "link"> & {
+    note: Text;
+    link?: Need & NonNullable<SetupStep["link"]>;
+  };
+
+export type Preset = { name: string; outcome: string; selection: Selection };
+
 export type ArchitecturePattern = {
   name: string;
   title: string;
@@ -58,9 +85,11 @@ export type ArchitecturePattern = {
   walkthrough: WalkthroughStep[];
   setup: {
     title: string;
-    prompt: { intro: string; text: string };
+    hint: string;
+    presets: [Preset, ...Preset[]];
+    prompt: { intro: Text; sections: PromptSection[] };
     intro: string;
-    steps: SetupStep[];
+    steps: SetupStepTemplate[];
   };
 };
 
@@ -148,10 +177,7 @@ export function commandText(
   return forkCommand(fork, computerById(pattern, fork.forkOf), isOperator);
 }
 
-export function placeLabel(
-  pattern: ArchitecturePattern,
-  place: SetupStep["place"],
-) {
+export function placeLabel(pattern: WithComputers, place: SetupStep["place"]) {
   if (place === "operator") return "On your computer";
   if (place === "console") return "In the Console";
   const { name, role } = computerById(pattern, place.computer);

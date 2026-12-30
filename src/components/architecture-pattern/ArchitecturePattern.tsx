@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { ArchitecturePattern as Pattern } from "@/lib/architecture-patterns/pattern";
-import { SetupSteps } from "./SetupSteps";
+import { SetupBuilder } from "./SetupBuilder";
 import { Walkthrough } from "./Walkthrough";
 import "./architecture-pattern.css";
 
@@ -48,7 +48,7 @@ export function ArchitecturePattern({
           </span>
         </p>
       ) : null}
-      <SetupSteps pattern={pattern} />
+      <SetupBuilder computers={pattern.computers} setup={pattern.setup} />
     </div>
   );
 }
