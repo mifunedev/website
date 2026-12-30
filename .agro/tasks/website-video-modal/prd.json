@@ -271,6 +271,9 @@
         "The arrow keys change the tab. The tabs and the copy button have a focus ring and a height of 44 px or more.",
         "From 320 px to 1920 px, the two tabs cut no text and add no sideways scroll. The same is true with text zoom to 200%.",
         "The page logs no hydration message in both themes, with and without reduced motion.",
+        "Each Hand with Docker shows the Docker mark. In the Social Media Advisor card, each channel name has the mark of that channel: LinkedIn, YouTube, X, and Instagram.",
+        "Each mark has a contrast of 3:1 or more in both themes, and assistive technology ignores the marks.",
+        "The architecture section has one static note about GPU support. The note says `roadmap` and says that GPU support is not available yet. A test fails when a different part of the pattern copy names a GPU.",
         "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
         "Verify in browser using agent-browser skill."
       ],

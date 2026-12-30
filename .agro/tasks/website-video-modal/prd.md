@@ -166,6 +166,9 @@ Status: APPROVED by the operator on 2026-12-29 through the task contract. The co
 - [ ] The arrow keys change the tab. The tabs and the copy button have a focus ring and a height of 44 px or more.
 - [ ] From 320 px to 1920 px, the two tabs cut no text and add no sideways scroll. The same is true with text zoom to 200%.
 - [ ] The page logs no hydration message in both themes, with and without reduced motion.
+- [ ] Each Hand with Docker shows the Docker mark. In the Social Media Advisor card, each channel name has the mark of that channel: LinkedIn, YouTube, X, and Instagram.
+- [ ] Each mark has a contrast of 3:1 or more in both themes, and assistive technology ignores the marks.
+- [ ] The architecture section has one static note about GPU support. The note says `roadmap` and says that GPU support is not available yet. A test fails when a different part of the pattern copy names a GPU.
 - [ ] `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.
 - [ ] Verify in browser using agent-browser skill.
 
@@ -194,6 +197,8 @@ The operator added US-006 before the final review. The source is the page `mifun
 The operator added US-007 before the final review. The graph becomes the first architecture pattern, and later patterns use the same data type. Each pattern supplies its own diagram from shared parts, so no layout engine is necessary. The commands use the Console provider, because the graph shows Console computers. AGRO v0.57.0 added `agro app` and `agro domain`, so the promotion and the domain are commands. US-007 adds no product state, so the state-machines check stays not eligible. US-002 runs after US-007.
 
 The operator added US-008 before the final review. A Brain is an agent, so the visitor can give it one prompt instead of the commands. The prompt and the commands use the same data. The prompt keeps the operator sign-in off the Brain: the operator runs those commands. The open tab is local interface state, so the state-machines check stays not eligible. US-002 runs after US-008.
+
+The operator added the brand marks and the GPU note to US-008 after a live inspection. The source page of US-006 has the marks. The documentation names no GPU product, so the note makes no other claim.
 
 ## Key Integration Points
 
