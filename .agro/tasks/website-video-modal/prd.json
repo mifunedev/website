@@ -59,7 +59,7 @@
       "description": "As a visitor, I want a short video label and clear space around the hero animation so that the hero reads cleanly.",
       "acceptanceCriteria": [
         "The visible label and the accessible name of the video button are `Watch Video`.",
-        "At a desktop width of 1024 px or more, the brain node keeps at least 28 px of clearance below the hero subline and at least 28 px above the AGRO card.",
+        "At 1024 px and wider, the brain node stays at least 28 px below the hero subline and 28 px above the AGRO card.",
         "A layout test fails when the brain node is less than 28 px below the hero text column.",
         "At 1280 px and 1440 px, the three actions stay on one row. At 1024 px, the left edge of the `See pricing` text aligns with the left edge of `Start free`.",
         "`npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build` each exit with code 0.",
