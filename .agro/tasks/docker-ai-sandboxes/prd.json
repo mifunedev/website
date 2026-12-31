@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "task/27-docker-ai-sandboxes",
+  "description": "Draft the Docker Sandboxes blog post for issue #27. The operator approved this drafting run.",
+  "review": false,
+  "blocked": "",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Draft the Docker Sandboxes post",
+      "description": "As a reader who runs coding agents, I want a sourced post about Docker Sandboxes so that I can choose where my agent runs.",
+      "acceptanceCriteria": [
+        "`posts/docker-ai-sandboxes.md` exists. Its frontmatter has `title`, `date`, `excerpt`, `categories`, and `authors`, in the format of `posts/coding-agent-brain-and-hand.md`. (D1)",
+        "Each technical claim maps to a primary source that this run fetched. (D2)",
+        "The post contains no invented number, quote, experience, or test result. (D3)",
+        "The post states that its author did not run the `sbx` commands. (D3)",
+        "The post follows the option that the operator chose. (D4)",
+        "The post states that Docker is the only provisionable AGRO runtime. (D2)",
+        "The STE checker exits 0 for the post. (D1)",
+        "`node scripts/check-docs-drift.mjs` exits 0. (D1)"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Operator decision, relayed by the supervisor on 2026-12-29: Option A, decision guide. State plainly that AGRO has no Docker Sandboxes integration. Acceptance on 2026-12-29 by the advisor. Executed: ste-check.sh on the post, exit 0; check-docs-drift.mjs, exit 0; 25 source phrases matched in the fetched files, 0 missing; 12 docs.docker.com links returned HTTP 200. Reasoned after a full read: frontmatter, no invented facts, untested-commands notice, Option A, Docker as the only provisionable runtime.",
+      "dependsOn": [],
+      "files": [
+        "posts/docker-ai-sandboxes.md"
+      ],
+      "commit": "cf9763221215c88c6a6059eadd5e553d0573589c"
+    }
+  ]
+}
