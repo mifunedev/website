@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "project": "mifunedev/website",
+  "branchName": "bug/200-free-tier-setup",
+  "description": "Use explicit Free billing for the homepage free-tier recipe and keep paid creation out of both tabs.",
+  "review": true,
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Resolve free provisioning steps",
+      "description": "As a visitor, I want a free recipe that selects Free billing so that the two computers do not consume paid credit.",
+      "acceptanceCriteria": [
+        "Add a regression test that fails against the current default free recipe. Detect both ordinary node create commands.",
+        "For every selection with `fitsFreeTier: true`, display creation steps in the Console. Emit no `agro node create` or `agro node fork` command.",
+        "Select Personal and Billing: Free for each computer. Show the name, selected size, role, and tools from the resolved computer.",
+        "Require an approved access review and available free allowance. If Free is unavailable, tell the operator to stop.",
+        "After both computers report Running, pair the existing Hand from the Brain page with `Pair Existing Hand` before the agent connects.",
+        "Keep the existing harness setup, private app, and pause steps. The operator creates the private app on port `3000` for the sysmonitor recipe.",
+        "For each paid selection, retain the paid status and existing CLI commands. Returning to a free selection removes paid-default creation commands.",
+        "Verify in browser using agent-browser skill"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [],
+      "files": [
+        "src/lib/architecture-patterns/selection.ts",
+        "src/lib/architecture-patterns/pattern.ts",
+        "src/lib/architecture-patterns/brain-and-hands.ts",
+        "src/lib/architecture-patterns/validate.ts",
+        "src/components/architecture-pattern/SetupBuilder.tsx",
+        "src/components/architecture-pattern/SetupSteps.tsx",
+        "src/lib/architecture-patterns/brain-and-hands.test.ts"
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Make the copyable Brain prompt free-only",
+      "description": "As an operator, I want the Brain to use my existing free Hand so that the agent does not provision a billable computer.",
+      "acceptanceCriteria": [
+        "For each free selection, the prompt asks the operator to create and pair the selected Free computers in the Console.",
+        "The agent waits until the operator confirms the existing Hand has Free billing and the Brain grant works.",
+        "The prompt prohibits automatic computer creation, forking, paid resume, and paid conversion. If a free computer is unavailable, the agent reports the blocker.",
+        "Keep the default sysmonitor task, port `3000`, and operator-created private app address. Never ask the operator for credentials.",
+        "The selected size and tool labels in the prompt match the resolved Console steps. The prompt for the full setup still requires approval before paid actions.",
+        "Update `FREE_COMMANDS`, `FREE_PROMPT`, and the selection drift tests. Test the existing valid selection matrix, including transitions between free and paid.",
+        "The copied prompt matches the visible prompt. No stale free or paid instruction remains after a selection change.",
+        "Verify in browser using agent-browser skill"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001"
+      ],
+      "files": [
+        "src/lib/architecture-patterns/brain-and-hands.ts",
+        "src/lib/architecture-patterns/brain-and-hands.test.ts",
+        "src/components/architecture-pattern/SetupTabs.tsx",
+        "src/components/architecture-pattern/SetupBuilder.tsx"
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Capture final customer-path evidence",
+      "description": "As the operator, I want reproducible evidence of the free and paid recipes so that I can approve the change without a paid test.",
+      "acceptanceCriteria": [
+        "Run `npm test`, `npm run lint`, `npx tsc --noEmit`, and `npm run build`. Each exits with code 0.",
+        "Run `npm run check:docs-drift`, `npm run check:ste`, and `npm run check:pricing-drift`. Each exits with code 0.",
+        "Before the local browser check, check the dev server port. If the port is in use, report the conflict without stopping the existing process.",
+        "Use agent-browser to open the local homepage on desktop and mobile. Capture the default free steps, copied prompt, full setup, and return to free.",
+        "Record the checks in `evidence/manual-review.md`. Include annotated screenshots of both tabs. Record failures and unexecuted checks.",
+        "Use a read-only or mocked account fixture to show that the free recipe does not request paid creation for a funded or ineligible account.",
+        "Do not provision a computer without separate operator approval. No live funded-account creation is part of this task.",
+        "If the operator later approves a disposable no-card QA account, first check eligibility and capacity read-only. Stop if the check fails.",
+        "For that approved check, confirm both computers show Free, the paired Hand responds, and the private app reaches Ready. Record free-hour usage during concurrent operation.",
+        "Clean up only resources created for that approved check. Do not delete or pause existing computers.",
+        "An independent reviewer checks the final scope and evidence. The operator decides whether to merge.",
+        "Verify in browser using agent-browser skill"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "",
+      "dependsOn": [
+        "US-001",
+        "US-002"
+      ],
+      "files": [
+        ".agro/tasks/free-tier-setup/evidence/",
+        "src/lib/architecture-patterns/brain-and-hands.test.ts"
+      ]
+    }
+  ]
+}
